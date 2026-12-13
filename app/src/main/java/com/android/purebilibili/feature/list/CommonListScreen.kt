@@ -201,7 +201,11 @@ import com.android.purebilibili.core.ui.rememberAppFolderIcon
 import com.android.purebilibili.core.ui.rememberAppHeadphonesIcon
 import com.android.purebilibili.core.ui.transition.BiliPaiSharedElementKey
 import com.android.purebilibili.core.util.FormatUtils
+<<<<<<< HEAD
 import com.android.purebilibili.core.util.VideoGridItemSkeleton
+=======
+import com.android.purebilibili.core.ui.skeleton.ContentVideoGridItemSkeleton
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import com.android.purebilibili.core.util.CardPositionManager
 import com.android.purebilibili.feature.home.components.cards.ElegantVideoCard
 import com.android.purebilibili.core.util.LocalWindowSizeClass
@@ -2117,8 +2121,18 @@ fun CommonListScreen(
                     }
 
                     if (favoriteViewModel != null && !(isSearchDestination && isSubscribedBrowse)) {
+<<<<<<< HEAD
                         val favoriteSectionOptions = FavoriteSection.entries.map { section ->
                             AppSegmentOption(value = section, label = localizedFavoriteSectionLabel(section))
+=======
+                        val favoriteSectionLabels = FavoriteSection.entries.map { section ->
+                            localizedFavoriteSectionLabel(section)
+                        }
+                        val favoriteSectionOptions = remember(favoriteSectionLabels) {
+                            FavoriteSection.entries.mapIndexed { index, section ->
+                                AppSegmentOption(value = section, label = favoriteSectionLabels[index])
+                            }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                         }
                         val glassEnabled = LocalAppThemeConfig.current.liquidGlassEnabled
                         val useNativeMd3Tabs = !glassEnabled && LocalAppUiStyle.current == AppUiStyle.MATERIAL3
@@ -3393,7 +3407,11 @@ internal fun CommonListContent(
     // 整屏重建、滚动锚点丢失。改为把骨架铺进内容网格（同一个 resolvedGridState），
     // 数据到达时是 item 原地替换。
     val showInitialSkeleton = isLoading && items.isEmpty()
+<<<<<<< HEAD
     val historySkeletonBlockColor = if (showInitialSkeleton && isPersonalList) {
+=======
+    val skeletonBlockColor = if (showInitialSkeleton) {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         com.android.purebilibili.core.ui.skeleton.rememberContentSkeletonBlockColor(
             com.android.purebilibili.core.ui.skeleton.rememberContentSkeletonPulseState(animated = skeletonAnimationGate.active)
         )
@@ -3631,24 +3649,42 @@ internal fun CommonListContent(
                             HistoryPersonalCardSkeleton(
                                 stacked = columns > 1,
                                 modifier = Modifier.animateItem(),
+<<<<<<< HEAD
                                 blockColor = historySkeletonBlockColor,
+=======
+                                blockColor = skeletonBlockColor,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             )
                         } else if (cardVariant == CommonListVideoCardVariant.FAVORITE_PERSONAL) {
                             FavoritePersonalCardSkeleton(
                                 stacked = columns > 1,
+<<<<<<< HEAD
                                 blockColor = requireNotNull(historySkeletonBlockColor),
+=======
+                                blockColor = requireNotNull(skeletonBlockColor),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                                 modifier = Modifier.animateItem(),
                             )
                         } else if (cardVariant == CommonListVideoCardVariant.FAVORITE_SEARCH_RESULT) {
                             HistoryPersonalCardSkeleton(
                                 stacked = columns > 1,
+<<<<<<< HEAD
                                 blockColor = historySkeletonBlockColor,
+=======
+                                blockColor = skeletonBlockColor,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                                 modifier = Modifier.animateItem(),
                             )
                         } else {
                             Box(modifier = Modifier.animateItem()) {
+<<<<<<< HEAD
                                 VideoGridItemSkeleton(
                                     coverAspectRatio = skeletonCoverAspectRatio,
+=======
+                                ContentVideoGridItemSkeleton(
+                                    coverAspectRatio = skeletonCoverAspectRatio,
+                                    blockColorProvider = skeletonBlockColor,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                                     horizontal = useHorizontalSingleColumnCard(columns, singleColumnCardStyle),
                                 )
                             }
@@ -4640,7 +4676,11 @@ private fun LikedVideoManagementDialogs(
                     AppText(stringResource(R.string.pm_lst_no_folders))
                 } else {
                     LazyColumn(modifier = Modifier.heightIn(max = 360.dp)) {
+<<<<<<< HEAD
                         items(likedFavoriteFolders, key = { it.id }) { folder ->
+=======
+                        items(likedFavoriteFolders, key = { it.id }, contentType = { "liked_favorite_folder" }) { folder ->
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             com.android.purebilibili.core.ui.components.AppSingleChoiceRow(
                                 selected = selectedLikedFolderId == folder.id,
                                 onClick = { selectedLikedFolderId = folder.id },
@@ -4787,6 +4827,10 @@ private fun FavoriteFolderTransferDialogHost(
                     items(
                         items = foldersState.filterIndexed { index, _ -> index != selectedFolderIndex },
                         key = { folder -> resolveFavoriteFolderMediaId(folder) },
+<<<<<<< HEAD
+=======
+                        contentType = { "favorite_transfer_folder" },
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                     ) { folder ->
                         AppSurface(
                             onClick = {
@@ -4855,6 +4899,10 @@ private fun FavoriteDetailTransferDialogHost(
                             items(
                                 items = transferFolders,
                                 key = { folder -> folder.id },
+<<<<<<< HEAD
+=======
+                                contentType = { "favorite_detail_transfer_folder" },
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             ) { folder ->
                                 AppSurface(
                                     onClick = { selectedFavoriteDetailTransferFolderId = folder.id },

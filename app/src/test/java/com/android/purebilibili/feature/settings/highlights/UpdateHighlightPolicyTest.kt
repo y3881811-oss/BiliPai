@@ -274,7 +274,11 @@ class UpdateHighlightPolicyTest {
 
     @Test
     fun recentBuildsShowSupportFirstEvenAfterPreviousHighlightsWereRead() {
+<<<<<<< HEAD
         for (versionCode in listOf(661, 662, 663, 664)) {
+=======
+        for (versionCode in listOf(661, 662, 663, 664, 665)) {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             val highlights = latestReleaseHighlights(versionCode)
             assertEquals(UpdateHighlightAction.OPEN_DONATE, highlights.first().action)
             assertTrue(highlights.all { it.introducedVersionCode == versionCode })

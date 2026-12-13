@@ -2545,8 +2545,13 @@ fun ReplyItemView(
                             .fillMaxWidth()
                             // This preview is already inside the indented body column.
                             .clip(AppShapes.container(ContainerLevel.Chip))
+<<<<<<< HEAD
                             .background(appearance.composerHintBackgroundColor)
                             .padding(start = 8.dp, top = 8.dp, end = 8.dp),
+=======
+                            .background(appearance.subReplyPreviewBackgroundColor)
+                            .padding(start = 8.dp, top = 6.dp, end = 8.dp),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                     ) {
                         previewReplies.forEachIndexed { index, subReply ->
                             key(subReply.rpid) {

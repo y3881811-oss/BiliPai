@@ -1,10 +1,15 @@
 package com.android.purebilibili.feature.video.screen
 
 import com.android.purebilibili.core.store.TabletCommentPanelWidthPreset
+<<<<<<< HEAD
 import com.android.purebilibili.core.store.TabletSecondaryDefaultTab
 import com.android.purebilibili.core.util.AppFoldPosture
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
+=======
+import com.android.purebilibili.core.util.AppFoldPosture
+import androidx.compose.runtime.compositionLocalOf
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
 internal data class TabletTheaterModeController(
     val isActive: Boolean,
@@ -75,6 +80,7 @@ data class TabletVideoLayoutPolicy(
     val useTabletopLayout: Boolean = false
 )
 
+<<<<<<< HEAD
 data class TabletCinemaLayoutPolicy(
     val curtainPeekWidthDp: Int,
     val curtainOpenWidthDp: Int,
@@ -96,6 +102,8 @@ internal enum class TabletSideCurtainState {
     OPEN
 }
 
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 internal enum class TabletSecondaryPaneMode {
     EXPANDED,
     COMPACT,
@@ -185,14 +193,18 @@ internal fun resolveTabletSecondaryDefaultTabIndex(
 internal fun resolveTabletCommentTabIndex(tabs: List<TabletSecondaryTab>): Int =
     tabs.indexOf(TabletSecondaryTab.COMMENTS)
 
+<<<<<<< HEAD
 internal fun resolveTabletCinemaDefaultTab(tab: TabletSecondaryDefaultTab): Int =
     if (tab == TabletSecondaryDefaultTab.RELATED) 1 else 0
 
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 /** 发弹幕 / 弹幕开关跟随设置项；默认开启以对齐手机详情页。 */
 internal fun shouldShowTabletSecondaryDanmakuActions(
     enabled: Boolean = true,
 ): Boolean = enabled
 
+<<<<<<< HEAD
 internal fun shouldShowTabletCinemaDanmakuActions(
     curtainState: TabletSideCurtainState
 ): Boolean = curtainState == TabletSideCurtainState.OPEN
@@ -205,12 +217,61 @@ internal fun resolveCinemaPlayerViewportWidthDp(
     playerMaxWidthDp.coerceAtLeast(1),
 )
 
+=======
+internal data class TabletSecondaryTabLabelSet(
+    val displayLabels: List<String>,
+    val measurementLabels: List<String>,
+)
+
+/**
+ * 大屏右栏标签文案与槽位测量基准分离：
+ * 开启「视频详情显示评论数」时，评论槽位使用固定宽度模板预留空间，避免异步评论数到达或变化时标签跳动。
+ */
+internal fun resolveTabletSecondaryTabLabels(
+    tabs: List<TabletSecondaryTab>,
+    externalQueueTitle: String,
+    showCommentCount: Boolean,
+    formattedCommentCount: String?,
+    commentCountPattern: String,
+    resolveBaseLabel: (TabletSecondaryTab) -> String,
+    formatCommentLabelWithCount: (String) -> String,
+): TabletSecondaryTabLabelSet {
+    val displayLabels = ArrayList<String>(tabs.size)
+    val measurementLabels = ArrayList<String>(tabs.size)
+    for (tab in tabs) {
+        val baseLabel = if (tab == TabletSecondaryTab.QUEUE) {
+            externalQueueTitle
+        } else {
+            resolveBaseLabel(tab)
+        }
+        if (tab == TabletSecondaryTab.COMMENTS && showCommentCount) {
+            displayLabels.add(
+                if (formattedCommentCount != null) {
+                    formatCommentLabelWithCount(formattedCommentCount)
+                } else {
+                    baseLabel
+                }
+            )
+            measurementLabels.add(commentCountPattern)
+        } else {
+            displayLabels.add(baseLabel)
+            measurementLabels.add(baseLabel)
+        }
+    }
+    return TabletSecondaryTabLabelSet(
+        displayLabels = displayLabels,
+        measurementLabels = measurementLabels,
+    )
+}
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 internal fun TabletCommentPanelWidthPreset.scaleWidth(widthDp: Float): Float = when (this) {
     TabletCommentPanelWidthPreset.COMPACT -> widthDp * 0.85f
     TabletCommentPanelWidthPreset.STANDARD -> widthDp
     TabletCommentPanelWidthPreset.WIDE -> widthDp * 1.15f
     TabletCommentPanelWidthPreset.ULTRA_WIDE -> widthDp * 1.30f
 }
+<<<<<<< HEAD
 
 fun resolveTabletCinemaLayoutPolicy(
     widthDp: Int,
@@ -371,3 +432,5 @@ private fun interpolateByWidth(
     val progress = (widthDp - minWidthDp).toFloat() / (maxWidthDp - minWidthDp).toFloat()
     return (minValue + (maxValue - minValue) * progress).toInt()
 }
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b

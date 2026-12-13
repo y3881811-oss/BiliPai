@@ -143,6 +143,10 @@ internal fun Modifier.biliPaiProgressiveTopBlur(
     shape: Shape = BiliPaiProgressiveTopBlurShape,
     blurRadiusDp: Float = BILIPAI_PROGRESSIVE_TOP_BLUR_RADIUS_DP,
     gradient: ProgressiveBlur = BILIPAI_PROGRESSIVE_TOP_BLUR_DEFAULT_GRADIENT,
+<<<<<<< HEAD
+=======
+    progressiveCompositeEnabled: Boolean = true,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 ): Modifier {
     val blurColors = remember(surfaceColor) {
         if (surfaceColor.alpha > 0.001f) {
@@ -158,6 +162,10 @@ internal fun Modifier.biliPaiProgressiveTopBlur(
         blurRadiusDp = blurRadiusDp,
         gradient = gradient,
         colors = blurColors,
+<<<<<<< HEAD
+=======
+        progressiveCompositeEnabled = progressiveCompositeEnabled,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     )
 }
 

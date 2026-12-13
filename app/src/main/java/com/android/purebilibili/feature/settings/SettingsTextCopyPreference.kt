@@ -4,6 +4,10 @@ import com.android.purebilibili.core.ui.AppContentColors
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.remember
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -17,7 +21,11 @@ import androidx.compose.ui.res.stringResource
 internal fun SettingsTextCopyPreference() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+<<<<<<< HEAD
     val enabled by SettingsManager.getGlobalTextTapCopyEnabled(context)
+=======
+    val enabled by remember(context) { SettingsManager.getGlobalTextTapCopyEnabled(context) }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         .collectAsStateWithLifecycle(initialValue = false)
     SettingsItemAnchor("animation.global_text_tap_copy_enabled") {
         AppSwitchPreference(

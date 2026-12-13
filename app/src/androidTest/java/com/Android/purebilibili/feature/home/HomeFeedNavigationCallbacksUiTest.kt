@@ -17,10 +17,22 @@ class HomeFeedNavigationCallbacksUiTest {
         val calls = mutableListOf<String>()
         lateinit var current: HomeFeedNavigationCallbacks
         var received: HomeVideoClickRequest? = null
+<<<<<<< HEAD
         rule.setContent {
             val revision = generation.intValue
             val callbacks = rememberHomeFeedNavigationCallbacks(
                 onVideoClick = { received = it; calls.add("video:$revision") },
+=======
+        var commitVideoNavigation: (() -> Unit)? = null
+        rule.setContent {
+            val revision = generation.intValue
+            val callbacks = rememberHomeFeedNavigationCallbacks(
+                onVideoClick = { request, onNavigationCommitted ->
+                    received = request
+                    commitVideoNavigation = onNavigationCommitted
+                    calls.add("video:$revision")
+                },
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 onUpClick = { calls.add("up:$revision:$it") },
                 onLiveClick = { room, title, up -> calls.add("live:$revision:$room:$title:$up") },
             )
@@ -39,11 +51,20 @@ class HomeFeedNavigationCallbacksUiTest {
                 bvid = "BV-current", cid = 456L, coverUrl = "current-cover",
                 sourceRoute = "home?category=RECOMMEND",
             )
+<<<<<<< HEAD
             original.onVideoClick(request)
+=======
+            original.onVideoClick(request) { calls.add("committed") }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             original.onUpClick(123L)
             original.onLiveClick(789L, "标题", "UP")
             assertSame(request, received)
             assertEquals(listOf("video:2", "up:2:123", "live:2:789:标题:UP"), calls)
+<<<<<<< HEAD
+=======
+            checkNotNull(commitVideoNavigation).invoke()
+            assertEquals("committed", calls.last())
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         }
     }
 }

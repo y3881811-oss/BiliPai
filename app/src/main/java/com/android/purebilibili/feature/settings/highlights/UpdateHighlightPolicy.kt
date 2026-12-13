@@ -1495,7 +1495,12 @@ internal val updateHighlightCatalog: List<UpdateHighlight>
     ),
 ) + communityReleaseHighlights(658) + communityReleaseHighlights(659) + communityReleaseHighlights(660) +
     release0129Highlights(661) + release0129Highlights(662) +
+<<<<<<< HEAD
     release0130Highlights(663) + release0130Highlights(664)
+=======
+    release0130Highlights(663) + release0130Highlights(664) +
+    release0131Highlights(665) + release0132Highlights(666)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
 private fun supportAuthorHighlight(versionCode: Int): UpdateHighlight = UpdateHighlight(
     id = "support_author_polish_$versionCode",
@@ -1508,6 +1513,89 @@ private fun supportAuthorHighlight(versionCode: Int): UpdateHighlight = UpdateHi
     icon = UpdateHighlightIcon.FAVORITE,
 )
 
+<<<<<<< HEAD
+=======
+private fun release0132Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
+    supportAuthorHighlight(versionCode),
+    UpdateHighlight(
+        id = "pull_full_preview_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release666_hl_pull_full_preview_t, "头像与空间轮播图下拉展开全图"),
+        description = localizedString(R.string.release666_hl_pull_full_preview_d, "个人主页展开头像与 UP 主空间顶部轮播图支持继续下拉超过阈值后松手直接进入全图预览。"),
+        icon = UpdateHighlightIcon.CREATOR_PROFILE,
+    ),
+    UpdateHighlight(
+        id = "chapter_progress_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release666_hl_chapter_progress_t, "章节进度推进与横屏切集动画"),
+        description = localizedString(R.string.release666_hl_chapter_progress_d, "章节分段条恢复逐步推进的已播高亮与当前章节游标，横屏切换视频改用柔和交叉淡入过渡。"),
+        action = UpdateHighlightAction.OPEN_PLAYBACK_SETTINGS,
+        actionLabel = localizedString(R.string.release653_hl_player_action, "播放设置"),
+        icon = UpdateHighlightIcon.PLAY_CIRCLE,
+    ),
+    UpdateHighlight(
+        id = "brightness_sidebar_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release666_hl_brightness_sidebar_t, "修复系统亮度调节与平板侧栏"),
+        description = localizedString(R.string.release666_hl_brightness_sidebar_d, "适配高精度系统亮度刻度与自动亮度切换，修复平板右侧栏外边缘多出竖线及详情模糊滑动卡顿。"),
+        action = UpdateHighlightAction.OPEN_PLAYBACK_SETTINGS,
+        actionLabel = localizedString(R.string.release653_hl_player_action, "播放设置"),
+        icon = UpdateHighlightIcon.TUNE,
+    ),
+    UpdateHighlight(
+        id = "comment_network_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release666_hl_comment_network_t, "评论层级、网络与动效细节优化"),
+        description = localizedString(R.string.release666_hl_comment_network_d, "增强评论楼中楼预览层级背景区分，优化代理、DoH、CDN 预取竞速、封面预加载与卡片动效。"),
+        icon = UpdateHighlightIcon.AUTO_FIX_HIGH,
+    ),
+)
+
+private fun release0131Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
+    supportAuthorHighlight(versionCode),
+    UpdateHighlight(
+        id = "speed_gesture_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release665_hl_speed_gesture_t, "新增双指左右调速"),
+        description = localizedString(R.string.release665_hl_speed_gesture_d, "全屏未放大时支持双指左右滑动调速，与双指上下调速自动互斥，并纳入配置导入导出。"),
+        action = UpdateHighlightAction.OPEN_PLAYBACK_SETTINGS,
+        actionLabel = localizedString(R.string.release653_hl_player_action, "播放设置"),
+        icon = UpdateHighlightIcon.SPEED,
+    ),
+    UpdateHighlight(
+        id = "desktop_pointer_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release665_hl_desktop_pointer_t, "大屏键鼠与布局统一"),
+        description = localizedString(R.string.release665_hl_desktop_pointer_d, "全屏播放器支持滚轮调音量、水平或 Shift+滚轮快进快退与右键菜单，同时统一平板与大屏播放布局。"),
+        icon = UpdateHighlightIcon.PLAY_CIRCLE,
+    ),
+    UpdateHighlight(
+        id = "orientation_pip_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release665_hl_orientation_pip_t, "方向联动与画中画说明更清晰"),
+        description = localizedString(R.string.release665_hl_orientation_pip_d, "优化自动横竖屏、横屏分栏与躺卧防回正的联动提示并保留原偏好，明确系统画中画弹幕边界。"),
+        action = UpdateHighlightAction.OPEN_PLAYBACK_SETTINGS,
+        actionLabel = localizedString(R.string.release653_hl_player_action, "播放设置"),
+        icon = UpdateHighlightIcon.TUNE,
+    ),
+    UpdateHighlight(
+        id = "privacy_webdav_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release665_hl_privacy_webdav_t, "隐私验证与 WebDAV 校验加固"),
+        description = localizedString(R.string.release665_hl_privacy_webdav_d, "更改隐私验证设置前需先通过系统锁屏验证，WebDAV 备份增加服务器地址与凭据完整性检查。"),
+        action = UpdateHighlightAction.OPEN_SETTINGS,
+        icon = UpdateHighlightIcon.NETWORK_SHIELD,
+    ),
+    UpdateHighlight(
+        id = "visual_skeleton_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release665_hl_visual_skeleton_t, "全局骨架与模糊预算优化"),
+        description = localizedString(R.string.release665_hl_visual_skeleton_d, "骨架扫光改为缓存着色器绘制并补齐视口门控，高负载或温控降级时统一降档玻璃与模糊效果。"),
+        icon = UpdateHighlightIcon.AUTO_FIX_HIGH,
+    ),
+)
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 private fun release0130Highlights(versionCode: Int): List<UpdateHighlight> = listOfNotNull(
     supportAuthorHighlight(versionCode),
     if (versionCode >= 664) UpdateHighlight(

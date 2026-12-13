@@ -159,9 +159,13 @@ internal fun LargeScreenVideoLayout(
     } else Modifier
         val danmakuChrome = rememberTabletDanmakuChromeState(danmakuManager)
         val context = LocalContext.current
+<<<<<<< HEAD
         val secondaryDefaultTab by SettingsManager
             .getTabletSecondaryDefaultTab(context)
             .collectAsStateWithLifecycle(initialValue = TabletSecondaryDefaultTab.RELATED)
+=======
+        val (secondaryDefaultTab, secondaryDanmakuActionsEnabled) = rememberTabletPanePreferences()
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         // 竖屏舞台（Split）里简介在侧栏 tab 中，互动操作固定在画面右缘的竖向 dock；
         // 评论按钮把侧栏 pager 切到评论 tab，分享复用详情页的分享面板。
         var requestedSideTabName by rememberSaveable(bvid) { mutableStateOf<String?>(null) }
@@ -244,15 +248,24 @@ internal fun LargeScreenVideoLayout(
             theaterController?.toggle()
         }
         val effectiveBackAction: () -> Unit = if (isTheaterMode) {
+<<<<<<< HEAD
             {
                 theaterController?.toggle()
                 Unit
             }
+=======
+            { theaterController?.toggle() }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         } else {
             onBack
         }
         val applySideStatusBarPadding =
+<<<<<<< HEAD
             metrics.mode != LargeScreenVideoLayoutMode.AlmostSquare
+=======
+            metrics.mode != LargeScreenVideoLayoutMode.AlmostSquare &&
+                metrics.mode != LargeScreenVideoLayoutMode.Phone
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         val detailRelatedVisible = rememberDetailRelatedVisibility().isVisible()
         val showRelatedInIntro = resolveShowRelatedInIntro(metrics.mode) && detailRelatedVisible
         val includeRelatedTab = resolveIncludeRelatedTabInSecondary(metrics.mode) && detailRelatedVisible
@@ -369,6 +382,11 @@ internal fun LargeScreenVideoLayout(
                     skeleton = {
                         com.android.purebilibili.feature.video.ui.components.VideoDetailSecondaryPaneSkeleton(
                             showComments = !relatedTabFirst || !includeRelatedTab,
+<<<<<<< HEAD
+=======
+                            showDanmakuActions = secondaryDanmakuActionsEnabled,
+                            applyStatusBarPadding = applySideStatusBarPadding,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             modifier = Modifier.fillMaxSize(),
                             showIntro = includeIntro,
                         )
@@ -397,6 +415,10 @@ internal fun LargeScreenVideoLayout(
                             requestedTabName = requestedSideTabName,
                             onRequestedTabConsumed = { requestedSideTabName = null },
                             danmakuEnabled = danmakuChrome.enabled,
+<<<<<<< HEAD
+=======
+                            showDanmakuActions = secondaryDanmakuActionsEnabled,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             onDanmakuSendClick = playbackActions.showDanmakuSendDialog,
                             onDanmakuToggle = danmakuChrome.onToggle,
                             introContent = if (includeIntro) {
@@ -946,6 +968,10 @@ private fun LargeScreenPlayerHost(
                 actions = VideoPlayerSectionActions(
                     resolveNextWatch = playbackActions.resolveNextWatch,
                     playNextWatch = playbackActions.playNextWatch,
+<<<<<<< HEAD
+=======
+                    playbackEnds = playbackActions.playbackEnds,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                     onSavePostcardToNote = playbackActions.openVideoNoteWithPostcard,
                     onToggleFullscreen = onToggleFullscreen,
                     onQualityChange = playbackActions.changeQuality,

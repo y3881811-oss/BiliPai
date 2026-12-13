@@ -36,7 +36,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.People
+<<<<<<< HEAD
 import androidx.compose.material.icons.outlined.Sort
+=======
+import androidx.compose.material.icons.automirrored.outlined.Sort
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import com.android.purebilibili.core.ui.components.AppWindowAction
 import com.android.purebilibili.core.ui.components.AppWindowActionMenu
 import com.android.purebilibili.core.store.AccountSessionIdentity
@@ -344,12 +348,20 @@ class FollowingListViewModel : ViewModel() {
                 val keepVerifiedPages = cached != null &&
                     canReuseFollowingPages(cached.users, cached.total, firstPage, data.total)
                 if (!keepVerifiedPages) nextFollowingPage = 2
+<<<<<<< HEAD
                 val users = if (keepVerifiedPages && cached != null) {
+=======
+                val users = if (keepVerifiedPages) {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                     firstPage + cached.users.drop(firstPage.size)
                 } else {
                     firstPage
                 }
+<<<<<<< HEAD
                 val hasMore = if (keepVerifiedPages && cached != null) {
+=======
+                val hasMore = if (keepVerifiedPages) {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                     cached.hasMore || forceRefresh && isFollowingListIncomplete(users.size, data.total)
                 } else {
                     firstPage.isNotEmpty() && isFollowingListIncomplete(firstPage.size, data.total)
@@ -825,7 +837,11 @@ fun FollowingListScreen(
                             AppWindowActionMenu(groups = listOf(listOf(
                                 AppWindowAction(label = stringResource(R.string.w14_fans_list), icon = Icons.Outlined.People, onClick = { onFansClick(mid) }),
                                 AppWindowAction(
+<<<<<<< HEAD
                                     label = stringResource(R.string.w14_follow_group_order_title), icon = Icons.Outlined.Sort,
+=======
+                                    label = stringResource(R.string.w14_follow_group_order_title), icon = Icons.AutoMirrored.Outlined.Sort,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                                     enabled = !isBatchUnfollowing,
                                     onClick = { showGroupOrder = true },
                                 ),

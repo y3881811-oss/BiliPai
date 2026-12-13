@@ -32,11 +32,27 @@ internal fun BangumiPosterSkeletonItem(
     modifier: Modifier = Modifier,
     blockColor: (() -> Color)? = null,
 ) {
+<<<<<<< HEAD
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
     val color = blockColor ?: rememberContentSkeletonBlockColor(rememberContentSkeletonPulseState(animated = animationGate.active))
     Column(modifier = modifier.then(animationGate.modifier).fillMaxWidth()) {
+=======
+    val gateModifier: Modifier
+    val color: () -> Color
+    if (blockColor != null) {
+        gateModifier = Modifier
+        color = blockColor
+    } else {
+        val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
+            respectComponentMotion = false,
+        )
+        gateModifier = animationGate.modifier
+        color = rememberContentSkeletonBlockColor(rememberContentSkeletonPulseState(animated = animationGate.active))
+    }
+    Column(modifier = modifier.then(gateModifier).fillMaxWidth()) {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         ContentSkeletonBlock(
             color = color,
             shape = AppShapes.container(ContainerLevel.Chip),
@@ -67,17 +83,42 @@ internal fun BangumiPosterSkeletonRow(
     itemCount: Int = 4,
     blockColor: (() -> Color)? = null,
 ) {
+<<<<<<< HEAD
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
     val color = blockColor ?: rememberContentSkeletonBlockColor(rememberContentSkeletonPulseState(animated = itemCount > 0 && animationGate.active))
     LazyRow(
         modifier = modifier.then(animationGate.modifier).fillMaxWidth(),
+=======
+    val gateModifier: Modifier
+    val color: () -> Color
+    if (blockColor != null) {
+        gateModifier = Modifier
+        color = blockColor
+    } else {
+        val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
+            respectComponentMotion = false,
+        )
+        gateModifier = animationGate.modifier
+        color = rememberContentSkeletonBlockColor(rememberContentSkeletonPulseState(animated = itemCount > 0 && animationGate.active))
+    }
+    LazyRow(
+        modifier = modifier.then(gateModifier).fillMaxWidth(),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         contentPadding = PaddingValues(horizontal = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         userScrollEnabled = false,
     ) {
+<<<<<<< HEAD
         items(List(itemCount.coerceAtLeast(0)) { it }, key = { "bangumi_poster_row_skeleton_$it" }) {
+=======
+        items(
+            items = List(itemCount.coerceAtLeast(0)) { it },
+            key = { "bangumi_poster_row_skeleton_$it" },
+            contentType = { "bangumi_poster_row_skeleton" },
+        ) {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             BangumiPosterSkeletonItem(
                 modifier = Modifier.width(104.dp),
                 blockColor = color,
@@ -204,7 +245,15 @@ internal fun BangumiFollowManagerSkeleton(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
         userScrollEnabled = false,
     ) {
+<<<<<<< HEAD
         items(6, key = { "bangumi_follow_manager_skeleton_$it" }) {
+=======
+        items(
+            count = 6,
+            key = { "bangumi_follow_manager_skeleton_$it" },
+            contentType = { "bangumi_follow_manager_skeleton" },
+        ) {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

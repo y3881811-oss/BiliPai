@@ -32,6 +32,10 @@ import com.android.purebilibili.core.store.player.PlayerSettingsStore
 import com.android.purebilibili.core.util.AppWindowAdaptiveInfo
 import com.android.purebilibili.core.util.FormatUtils
 import com.android.purebilibili.core.util.HapticType
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import com.android.purebilibili.core.util.LocalTabletopVideoHostHeightDp
 import com.android.purebilibili.core.util.resolvePlayerTabletopLayoutPolicy
 import com.android.purebilibili.core.util.toUserFriendlyMessage
@@ -176,7 +180,11 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
         isQualitySwitching = uiState.isQualitySwitching,
     )
 
+<<<<<<< HEAD
     val tabletopOverlayHeightDp = if (runtime.tabletopPlayback) {
+=======
+    val tabletopPolicy = if (runtime.tabletopPlayback) {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         val hostWidthPx = runtime.measuredPlayerViewportSize.value.width.takeIf { it > 0 }
             ?: with(runtime.localDensity) { runtime.configuration.screenWidthDp.dp.roundToPx() }
         val hostHeightPx = runtime.measuredPlayerViewportSize.value.height.takeIf { it > 0 }
@@ -185,6 +193,7 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
             foldPosture = runtime.adaptiveInfo.posture,
             hingeOrientation = runtime.adaptiveInfo.foldingFeature.hingeOrientation,
             hingeTopPx = runtime.adaptiveInfo.foldingFeature.hingeBounds?.top?.minus(runtime.playerTopInWindowPx),
+<<<<<<< HEAD
             windowWidthPx = hostWidthPx,
             windowHeightPx = hostHeightPx,
             density = runtime.localDensity.density,
@@ -193,6 +202,20 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
 
     CompositionLocalProvider(
         LocalTabletopVideoHostHeightDp provides tabletopOverlayHeightDp,
+=======
+            hingeBottomPx = runtime.adaptiveInfo.foldingFeature.hingeBounds?.bottom?.minus(runtime.playerTopInWindowPx),
+            windowWidthPx = hostWidthPx,
+            windowHeightPx = hostHeightPx,
+            density = runtime.localDensity.density,
+        )
+    } else null
+    val tabletopOverlayHeightDp = tabletopPolicy?.videoHostHeightDp?.dp
+    val tabletopLowerControlTopDp = tabletopPolicy?.lowerControlTopDp?.dp
+
+    CompositionLocalProvider(
+        LocalTabletopVideoHostHeightDp provides tabletopOverlayHeightDp,
+        LocalTabletopLowerControlTopDp provides tabletopLowerControlTopDp,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     ) {
         VideoPlayerOverlayHost(
             panelViewport = runtime.panelViewport.takeIf { runtime.panelAvoidanceEnabled },

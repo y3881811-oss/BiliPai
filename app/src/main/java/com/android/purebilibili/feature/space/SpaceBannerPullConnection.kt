@@ -17,15 +17,39 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.sqrt
 
+<<<<<<< HEAD
+=======
+internal const val SPACE_BANNER_FULL_PREVIEW_PULL_FRACTION = 0.62f
+
+/** UP 主空间轮播头图下拉超过阈值后，松手直接展开为全图预览。 */
+internal fun shouldExpandSpaceBannerToFullPreview(
+    offsetPx: Float,
+    maxPullPx: Float,
+    thresholdFraction: Float = SPACE_BANNER_FULL_PREVIEW_PULL_FRACTION,
+): Boolean {
+    if (maxPullPx <= 0f || thresholdFraction <= 0f) return false
+    return offsetPx >= maxPullPx * thresholdFraction
+}
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 internal class SpaceBannerPullConnection(
     private val scope: CoroutineScope,
     private val maxPullPx: Float,
     private val density: Float,
+<<<<<<< HEAD
+=======
+    private val onThresholdReached: (() -> Unit)? = null,
+    private val onExpandToFullPreview: (() -> Unit)? = null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     private val canPull: () -> Boolean,
 ) : NestedScrollConnection {
     var offsetPx by mutableFloatStateOf(0f)
         private set
     private var settleJob: Job? = null
+<<<<<<< HEAD
+=======
+    private var thresholdNotified = false
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
     override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
         if (source != NestedScrollSource.UserInput || available.y >= 0f || offsetPx <= 0f) {
@@ -34,6 +58,12 @@ internal class SpaceBannerPullConnection(
         settleJob?.cancel()
         val step = resolveElasticPullStep(offsetPx, available.y, maxPullPx)
         offsetPx = step.offsetPx
+<<<<<<< HEAD
+=======
+        if (!shouldExpandSpaceBannerToFullPreview(offsetPx, maxPullPx)) {
+            thresholdNotified = false
+        }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         return Offset(0f, step.consumedDragPx)
     }
 
@@ -44,12 +74,35 @@ internal class SpaceBannerPullConnection(
         settleJob?.cancel()
         val step = resolveElasticPullStep(offsetPx, available.y, maxPullPx)
         offsetPx = step.offsetPx
+<<<<<<< HEAD
+=======
+        if (
+            onExpandToFullPreview != null &&
+            shouldExpandSpaceBannerToFullPreview(offsetPx, maxPullPx) &&
+            !thresholdNotified
+        ) {
+            thresholdNotified = true
+            onThresholdReached?.invoke()
+        }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         return Offset(0f, step.consumedDragPx)
     }
 
     override suspend fun onPreFling(available: Velocity): Velocity {
         if (offsetPx <= 0f) return Velocity.Zero
+<<<<<<< HEAD
         settle(available.y.coerceAtLeast(0f))
+=======
+        val shouldExpand = onExpandToFullPreview != null &&
+            shouldExpandSpaceBannerToFullPreview(offsetPx, maxPullPx)
+        thresholdNotified = false
+        if (shouldExpand) {
+            onExpandToFullPreview?.invoke()
+            settle(0f)
+        } else {
+            settle(available.y.coerceAtLeast(0f))
+        }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         // 已经拉伸时，只有向下的速度交给封面，向上甩动仍由列表处理。
         return Velocity(0f, available.y.coerceAtLeast(0f))
     }
@@ -85,6 +138,10 @@ internal class SpaceBannerPullConnection(
 
     fun cancel() {
         settleJob?.cancel()
+<<<<<<< HEAD
+=======
+        thresholdNotified = false
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         offsetPx = 0f
     }
 }

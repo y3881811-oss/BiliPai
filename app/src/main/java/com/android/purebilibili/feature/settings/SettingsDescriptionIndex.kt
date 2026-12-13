@@ -14,7 +14,11 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
     "animation.card_animation_enabled" to localizedString(R.string.animation_card_entrance_summary, "打开首页时卡片依次淡入"),
     "animation.card_transition_enabled" to localizedString(R.string.w16a_sdesc_card_trans, "优先使用系统金标，不可用时自动通过安卓共享元素连续展开与返回"),
     CARD_TRANSITION_METHOD_SETTING_ID to localizedString(R.string.w16a_sdesc_trans_method, "手动选择测试接口，查看当前可用接口和最近播放入口使用的接口"),
+<<<<<<< HEAD
     CARD_TRANSITION_MOTION_SETTING_ID to localizedString(R.string.animation_card_transition_motion_desc, "调节一镜到底展开与返回的预设、动画曲线、时长及返回速度"),
+=======
+    CARD_TRANSITION_MOTION_SETTING_ID to localizedString(R.string.animation_card_transition_motion_desc, "调节一镜到底展开与返回的预设、缓动或物理弹簧、时长及返回节奏"),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     CARD_REMOVAL_DISSOLVE_SETTING_ID to localizedString(R.string.w16a_sdesc_dissolve, "首页不感兴趣和稍后再看单条移除支持标准、快速和关闭三档消散效果"),
     "animation.full_screen_swipe_back_enabled" to localizedString(R.string.w16a_sdesc_fs_swipe, "列表和设置页可从屏幕中间右滑返回；使用屏幕边缘的系统返回手势"),
     "animation.global_drag_feedback_enabled" to localizedString(R.string.animation_drag_feedback_summary, "统一控制按钮与胶囊的拖动形变，关闭后保留按压反馈"),
@@ -168,7 +172,11 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
     "playback.next_watch_hint_enabled" to localizedString(R.string.w16a_sdesc_next_hint, "视频临近结束时选择关闭、右上角轻量提示或右下角倒计时卡片，关闭不影响自动续播"),
     "playback.completion_keepsake_prompt_enabled" to localizedString(R.string.w16a_sdesc_keepsake, "追番、合集或多 P 看完最后一集时弹出完结纪念与短评记录面板；关闭后不再弹出，个人回顾中已保存的完结纪念仍可查看与编辑"),
     "playback.pause_on_player_collapse_enabled" to localizedString(R.string.w16a_sdesc_pause_collapse, "浏览推荐并缩小画面时暂停，展开后恢复；关闭后缩小播放器时仍继续播放"),
+<<<<<<< HEAD
     "playback.pip_no_danmaku_enabled" to localizedString(R.string.w16a_sdesc_pip_dm, "需先开启后台播放；小窗和画中画中不显示弹幕；小窗和画中画中显示弹幕；选择小窗或画中画模式后生效"),
+=======
+    "playback.pip_no_danmaku_enabled" to localizedString(R.string.w16a_sdesc_pip_dm, "需先开启后台播放并选择支持系统画中画的模式；系统画中画中不显示弹幕，应用内小窗始终不显示弹幕"),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     "playback.playback_cdn_preference" to localizedString(R.string.w16a_sdesc_cdn_pref, "新视频优先使用此线路；不可用时换备用线路"),
     "playback.playback_completion_behavior" to localizedString(R.string.w16a_sdesc_comp_beh, "分 P 与视频合集分别处理；外部列表内先续播当前视频分 P，再按列表切视频。“自动”受下方两个连播开关控制"),
     "playback.player_control_visibility.compact_player_chrome" to localizedString(R.string.pb_compact_chrome_subtitle, "减少按钮间距和遮罩；分享移至“更多”"),
@@ -205,6 +213,11 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
     "playback.fullscreen_swipe_up_more_enabled" to localizedString(R.string.w16a_sdesc_fs_swipe_up, "横屏全屏底部向上滑动呼出横向推荐视频抽屉，无需退出全屏即可切播；关闭后不再触发"),
     "playback.pinch_zoom_snap_and_badge_enabled" to localizedString(R.string.w16a_sdesc_pinch_snap, "双指缩放接近铺满屏幕倍率时自动吸附并提示，还原按钮同步显示当前放大倍数；关闭后保持纯自由缩放"),
     "playback.two_finger_chapter_skip_enabled" to localizedString(R.string.w16a_sdesc_2f_chap, "在有章节标记的视频中，双指双击右侧跳到下一章、双指双击左侧回到上一章；关闭后不触发"),
+<<<<<<< HEAD
+=======
+    "playback.two_finger_vertical_speed_enabled" to localizedString(R.string.pb_two_finger_speed_subtitle, "全屏未放大时双指上下滑动调速，放大后双指拖动画面；开启后自动关闭双指左右调速"),
+    "playback.two_finger_horizontal_speed_enabled" to localizedString(R.string.pb_two_finger_horizontal_speed_subtitle, "全屏未放大时双指左右滑动调速，放大后双指拖动画面；开启后自动关闭双指上下调速"),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     "playback.portrait_swipe_down_minimize_enabled" to localizedString(R.string.w16a_sdesc_port_min, "竖屏非全屏时在播放器画面中部向下滑动收起播放页（遵循离开播放页方式设置）；开启全屏手势反向时自动让位"),
     "playback.show_video_detail_comment_count" to localizedString(R.string.w16a_sdesc_cmt_cnt, "在视频详情页“评论”标签旁显示视频评论总数；关闭后只显示“评论”"),
     "playback.slide_volume_brightness_enabled" to localizedString(R.string.w16a_sdesc_vol_bright, "左侧上下滑调亮度，右侧上下滑调音量；关闭后仅保留中部全屏手势和左右拖动进度"),

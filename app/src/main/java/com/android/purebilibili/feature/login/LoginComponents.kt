@@ -257,6 +257,7 @@ fun LoginBackground() {
                 )
         )
 
+<<<<<<< HEAD
         Box(
             modifier = Modifier
                 // lambda 版 offset 在放置阶段求值，drift 变化不再触发重组与重新测量
@@ -289,6 +290,43 @@ fun LoginBackground() {
                 .blur(72.dp)
                 .background(palette.accentGlow, CircleShape)
         )
+=======
+        val lowBlurBudgetForced = com.android.purebilibili.core.ui.performance.isLowBlurBudgetForced()
+        if (!lowBlurBudgetForced) {
+            Box(
+                modifier = Modifier
+                    // lambda 版 offset 在放置阶段求值，drift 变化不再触发重组与重新测量
+                    .offset { IntOffset(x = (-132 + drift.value).dp.roundToPx(), y = (-92).dp.roundToPx()) }
+                    .size(300.dp)
+                    .blur(100.dp)
+                    .background(palette.orbBlue, CircleShape)
+            )
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .offset(x = 102.dp, y = 124.dp)
+                    .size(320.dp)
+                    .blur(115.dp)
+                    .background(palette.orbPurple, CircleShape)
+            )
+            Box(
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .offset { IntOffset(x = (-76 - drift.value).dp.roundToPx(), y = 180.dp.roundToPx()) }
+                    .size(220.dp)
+                    .blur(95.dp)
+                    .background(palette.orbMint, CircleShape)
+            )
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .offset(x = 68.dp, y = (-34).dp)
+                    .size(180.dp)
+                    .blur(72.dp)
+                    .background(palette.accentGlow, CircleShape)
+            )
+        }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     }
 }
 

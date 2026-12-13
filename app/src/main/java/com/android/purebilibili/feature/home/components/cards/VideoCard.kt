@@ -1050,6 +1050,10 @@ internal fun ElegantVideoCard(
             .videoCardSourceAnchor(
                 video.bvid,
                 adaptiveHoverShape,
+<<<<<<< HEAD
+=======
+                sourceInstanceId = sharedSourceInstanceId,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 landingStyle = NavigationReturnLandingStyle.VIDEO_CARD,
                 sourceLayout = VideoCardSourceLayout.STACKED,
             )

@@ -1053,7 +1053,11 @@ fun SearchScreen(
     }
     var exitMotionKey by remember { mutableIntStateOf(0) }
     var exitMotionInProgress by remember { mutableStateOf(false) }
+<<<<<<< HEAD
     val exitContentAlpha by animateFloatAsState(
+=======
+    val exitContentAlphaState = animateFloatAsState(
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         // Keep the destination visibly populated until navigation hands off to Home. Fading to
         // zero here leaves only Search's opaque scaffold background for the remainder of the
         // search-field morph, which reads as a white flash.
@@ -1440,7 +1444,11 @@ fun SearchScreen(
                         .responsiveContentWidth(maxWidth = searchContentWidth)
                         .fillMaxSize()
                         .nestedScroll(searchHeaderScrollConnection)
+<<<<<<< HEAD
                         .graphicsLayer { alpha = exitContentAlpha },
+=======
+                        .graphicsLayer { alpha = exitContentAlphaState.value },
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                     containerColor = Color.Transparent,
                     contentWindowInsets = WindowInsets(0, 0, 0, 0),
                     topBar = {
@@ -1850,7 +1858,11 @@ fun SearchScreen(
                     modifier = Modifier
                         .then(searchChromeSource?.modifier ?: Modifier)
                         .globalWallpaperAwareBackground()
+<<<<<<< HEAD
                         .graphicsLayer { alpha = exitContentAlpha }
+=======
+                        .graphicsLayer { alpha = exitContentAlphaState.value }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                         .then(
                             if (searchHazeEnabled) Modifier.hazeSourceCompat(state = hazeState) else Modifier
                         )

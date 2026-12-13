@@ -14,7 +14,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+<<<<<<< HEAD
 import androidx.compose.runtime.saveable.rememberSaveable
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
@@ -47,7 +50,11 @@ internal fun SettingsItemAnchor(
     val density = LocalDensity.current
     var rowSize by remember { mutableStateOf(IntSize.Zero) }
     var highlighted by remember { mutableStateOf(false) }
+<<<<<<< HEAD
     var searchQuery by rememberSaveable(settingId) { mutableStateOf("") }
+=======
+    var searchQuery by remember(settingId) { mutableStateOf("") }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     LaunchedEffect(request?.token, settingId) {
         val current = request ?: return@LaunchedEffect
         if (current.settingId != settingId || !SettingsSearchFocusController.claim(current.token)) return@LaunchedEffect
@@ -72,9 +79,18 @@ internal fun SettingsItemAnchor(
                 bringIntoView.bringIntoView()
             }
             highlighted = true
+<<<<<<< HEAD
             view.announceForAccessibility(localizedString(R.string.w16a_a11y_located_fmt, "已定位到${settingsItemDirectory.firstOrNull { it.settingId == settingId }?.title.orEmpty()}", settingsItemDirectory.firstOrNull { it.settingId == settingId }?.title.orEmpty()))
             delay(SettingsSearchHighlightTiming.HOLD_MILLIS)
         } finally {
+=======
+            settingsItemById(settingId)?.title?.let { title ->
+                view.announceForAccessibility(localizedString(R.string.w16a_a11y_located_fmt, "已定位到$title", title))
+            }
+            delay(SettingsSearchHighlightTiming.HOLD_MILLIS)
+        } finally {
+            searchQuery = ""
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             highlighted = false
             SettingsSearchFocusController.clear(current.token)
         }

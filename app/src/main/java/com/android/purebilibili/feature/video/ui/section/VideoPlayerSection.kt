@@ -1,6 +1,12 @@
 // 文件路径: feature/video/VideoPlayerSection.kt
 package com.android.purebilibili.feature.video.ui.section
 
+<<<<<<< HEAD
+=======
+import kotlinx.coroutines.flow.SharedFlow
+import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
+import kotlinx.coroutines.flow.collect
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import com.android.purebilibili.feature.video.VideoDetailEntryCover
 import com.android.purebilibili.core.ui.transition.VideoSharedTransitionMotionSpec
 import com.android.purebilibili.core.ui.transition.VideoSharedTransitionVisualSpec
@@ -19,7 +25,10 @@ import com.android.purebilibili.core.store.PlayerInteractionSettings
 
 import com.android.purebilibili.core.ui.AppContentColors
 
+<<<<<<< HEAD
 import com.android.purebilibili.feature.video.playback.next.resolveSeasonWatchTarget
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import com.android.purebilibili.feature.video.ui.overlay.NextWatchOverlay
 
 import coil3.request.crossfade
@@ -401,7 +410,11 @@ private fun BoxScope.VideoSubtitleOverlayHost(
     val playerViewportSize = playerViewportSizeState.value
 
     val context = LocalContext.current
+<<<<<<< HEAD
     val subtitleOwner = uiState as VideoPlaybackUiState.Success
+=======
+    val subtitleOwner = uiState
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val subtitleSession = remember(subtitleOwner.info.bvid, subtitleOwner.info.cid) {
         com.android.purebilibili.feature.video.subtitle.PiliSubtitleSessions.get(
             subtitleOwner.info.bvid, subtitleOwner.info.cid
@@ -417,11 +430,18 @@ private fun BoxScope.VideoSubtitleOverlayHost(
     val density = LocalDensity.current
     val configuration = LocalConfiguration.current
     val settingsScope = rememberCoroutineScope()
+<<<<<<< HEAD
     val subtitlePollingIdentity = remember(uiState) {
         val success = uiState as? VideoPlaybackUiState.Success
         com.android.purebilibili.feature.video.subtitle.resolveSubtitlePositionPollingIdentity(
             bvid = success?.info?.bvid,
             cid = success?.info?.cid ?: 0L,
+=======
+    val subtitlePollingIdentity = remember(subtitleOwner.info.bvid, subtitleOwner.info.cid) {
+        com.android.purebilibili.feature.video.subtitle.resolveSubtitlePositionPollingIdentity(
+            bvid = subtitleOwner.info.bvid,
+            cid = subtitleOwner.info.cid,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         )
     }
     val subtitleTimeline = remember(
@@ -1099,7 +1119,10 @@ private fun VideoPlayerSectionContent(
     val seekForwardSeconds = playerInteractionSettings.seekForwardSeconds
     val seekBackwardSeconds = playerInteractionSettings.seekBackwardSeconds
     val autoEnterFullscreenEnabled = playerInteractionSettings.autoEnterFullscreenEnabled
+<<<<<<< HEAD
     val autoExitFullscreenEnabled = playerInteractionSettings.autoExitFullscreenEnabled
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val autoExitFullscreenMode = playerInteractionSettings.autoExitFullscreenMode
     val longPressSpeedSlideMode = playerInteractionSettings.longPressSpeedSlideMode
     val doubleTapJumpAheadEnabled = playerInteractionSettings.doubleTapJumpAheadEnabled
@@ -1118,11 +1141,15 @@ private fun VideoPlayerSectionContent(
     val currentDoubleTapJumpAheadEnabledState = rememberUpdatedState(doubleTapJumpAheadEnabled)
     val currentViewPointsState = rememberUpdatedState(viewPoints)
     val currentPbpRidgeSamplesState = rememberUpdatedState(pbpRidgeSamples)
+<<<<<<< HEAD
     val allowPlaybackStateAutoFullscreen = remember(configuration.screenWidthDp) {
         shouldAllowPlaybackStateAutoFullscreen(
             hasValidWindow = configuration.screenWidthDp > 0
         )
     }
+=======
+    val allowPlaybackStateAutoFullscreen = configuration.screenWidthDp > 0 && !isInPipMode && !isAudioOnly
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val playbackCompletionBehavior by remember(context) {
         com.android.purebilibili.core.store.SettingsManager.getPlaybackCompletionBehavior(context)
     }.collectAsStateWithLifecycle(
@@ -1231,10 +1258,16 @@ private fun VideoPlayerSectionContent(
         currentAudioQuality = currentAudioQuality,
         onPlaybackSpeedChange = onPlaybackSpeedChange,
         autoEnterFullscreenEnabled = autoEnterFullscreenEnabled,
+<<<<<<< HEAD
         autoExitFullscreenEnabled = autoExitFullscreenEnabled,
         autoExitFullscreenMode = autoExitFullscreenMode,
         allowPlaybackStateAutoFullscreen = allowPlaybackStateAutoFullscreen,
         playbackCompletionBehavior = playbackCompletionBehavior,
+=======
+        autoExitFullscreenMode = autoExitFullscreenMode,
+        allowPlaybackStateAutoFullscreen = allowPlaybackStateAutoFullscreen,
+        playbackEnds = actions.playbackEnds,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         onToggleFullscreen = onToggleFullscreen,
     )
     var isBuffering by playbackObservationState.isBufferingState
@@ -1739,6 +1772,25 @@ private fun VideoPlayerSectionContent(
         captureScreenshot = captureScreenshot,
         showPlayerFeedback = showPlayerFeedback,
     )
+<<<<<<< HEAD
+=======
+    val desktopPointerState = rememberVideoPlayerDesktopPointerState()
+    rootModifier = rootModifier.withVideoPlayerDesktopPointerInteractions(
+        pointerState = desktopPointerState,
+        playerState = playerState,
+        danmakuManager = danmakuManager,
+        audioManager = audioManager,
+        isFullscreen = isFullscreen,
+        isScreenLocked = isScreenLocked,
+        isInPipMode = isInPipMode,
+        controlsVisible = showControls,
+        hasActiveSidePanelOrComposer = danmakuComposerVisible ||
+            landscapeCommentPanelVisible ||
+            showEndDrawer ||
+            showFullscreenRelatedDrawer,
+        onShowControls = { showControls = true },
+    )
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val adaptiveInfo = com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo.current
     var playerTopInWindowPx by remember { mutableIntStateOf(0) }
     // Tabletop 的媒体层共用上屏视口；控制栏仍在整窗底部，玻璃、MD3、Miuix 使用同一边界。
@@ -2320,6 +2372,30 @@ private fun VideoPlayerSectionContent(
             )
         }
 
+<<<<<<< HEAD
+=======
+        VideoPlayerDesktopContextMenu(
+            pointerState = desktopPointerState,
+            context = context,
+            bvid = bvid,
+            videoTitle = (uiState as? VideoPlaybackUiState.Success)?.info?.title.orEmpty(),
+            playerState = playerState,
+            danmakuManager = danmakuManager,
+            settingsScope = settingsScope,
+            isPlaying = observedIsPlaying,
+            isFullscreen = isFullscreen,
+            isInPipMode = isInPipMode,
+            seekBackwardSeconds = seekBackwardSeconds,
+            seekForwardSeconds = seekForwardSeconds,
+            playerViewRef = playerViewRef,
+            videoSizeState = videoSizeState,
+            onToggleFullscreen = onToggleFullscreen,
+            onPipClick = actions.onPipClick,
+            captureScreenshot = captureScreenshot,
+            showPlayerFeedback = showPlayerFeedback,
+        )
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         // 拦截系统返回事件 (仅在全屏时拦截：锁屏时提示先解锁，未锁屏时退出全屏；非全屏交给系统预测性返回)
         VideoPlayerBackAndSnackbarChrome(
             isFullscreen = isFullscreen,
@@ -4045,20 +4121,47 @@ private fun rememberVideoPlayerCoverPresentation(
             targetMode = visualSpec.targetMode,
         )
     }
+<<<<<<< HEAD
     val suppressCoverFade = forceCoverDuringReturnAnimation ||
         visualSpec.suppressCoverFade ||
         holdEntryCoverUnderlay
+=======
+    val lastFullscreenPlaybackKey = remember(player) { mutableStateOf<Pair<String, Long>?>(null) }
+    val currentFullscreenPlaybackKey = bvid to requestCid
+    val isFullscreenSamePageSwitch = remember(player, bvid, requestCid, isFullscreen, isPortraitFullscreen) {
+        val previous = lastFullscreenPlaybackKey.value
+        val switched = isFullscreen && !isPortraitFullscreen &&
+            previous != null && previous != currentFullscreenPlaybackKey
+        if (isFullscreen && !isPortraitFullscreen) {
+            lastFullscreenPlaybackKey.value = currentFullscreenPlaybackKey
+        } else {
+            lastFullscreenPlaybackKey.value = null
+        }
+        switched
+    }
+    val suppressCoverFade = forceCoverDuringReturnAnimation ||
+        visualSpec.suppressCoverFade ||
+        (!isFullscreenSamePageSwitch && holdEntryCoverUnderlay)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val coverMotionSpec = remember(
         suppressCoverFade,
         holdEntryCoverUnderlay,
         surfaceCanCrossfade,
         surfaceRevealDurationMillis,
+<<<<<<< HEAD
+=======
+        isFullscreenSamePageSwitch,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     ) {
         resolveVideoPlayerCoverMotionSpec(
             forceCoverDuringReturnAnimation = suppressCoverFade,
             holdEntryCoverUnderlay = holdEntryCoverUnderlay,
             surfaceRevealDurationMillis = surfaceRevealDurationMillis,
             surfaceCanCrossfade = surfaceCanCrossfade,
+<<<<<<< HEAD
+=======
+            isFullscreenSwitch = isFullscreenSamePageSwitch,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         )
     }
     val coverOverlaySharedBoundsEnabled = shouldEnableCoverOverlaySharedBounds(
@@ -4075,7 +4178,11 @@ private fun rememberVideoPlayerCoverPresentation(
         entryCover?.painter != null || entryCover?.previewPainter != null ||
         entryPresentationSpec.showManualStartPlayButton
     val coverVisibility = remember(bvid, requestCid, player) {
+<<<<<<< HEAD
         MutableTransitionState(showCover && hasCoverContent)
+=======
+        MutableTransitionState(if (isFullscreenSamePageSwitch) false else (showCover && hasCoverContent))
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     }
     coverVisibility.targetState = showCover && hasCoverContent
     return VideoPlayerCoverPresentation(
@@ -4596,6 +4703,7 @@ private fun BoxScope.VideoPlayerStartupStatus(
     }
 }
 
+<<<<<<< HEAD
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
 private fun VideoPlayerAutoFullscreenEffect(
@@ -4699,13 +4807,69 @@ private fun VideoPlayerAutoFullscreenEffect(
                 ) {
                     hasAutoEnteredFullscreen = true
                     latestOnToggleFullscreen()
+=======
+/** 只用播放器事件触发进入。退出由本次播放结束的实际处理结果触发，避免监听顺序影响。 */
+@Composable
+internal fun <T> PlayerAutoFullscreenEffect(
+    player: Player,
+    identity: T?,
+    playbackEnds: SharedFlow<PlaybackEndResult<T>>,
+    enabled: Boolean,
+    isFullscreen: Boolean,
+    autoEnter: Boolean,
+    exitMode: com.android.purebilibili.core.store.AutoExitFullscreenMode,
+    entered: MutableState<Boolean>,
+    onToggleFullscreen: () -> Unit,
+) {
+    val latestEntered by rememberUpdatedState(entered)
+    val latestIdentity by rememberUpdatedState(identity)
+    val latestEnabled by rememberUpdatedState(enabled)
+    val latestFullscreen by rememberUpdatedState(isFullscreen)
+    val latestAutoEnter by rememberUpdatedState(autoEnter)
+    val latestExitMode by rememberUpdatedState(exitMode)
+    val latestToggle by rememberUpdatedState(onToggleFullscreen)
+    LaunchedEffect(player, playbackEnds) {
+        playbackEnds.collect { end ->
+            if (latestEnabled && end.identity == latestIdentity && shouldAutoExitFullscreenOnPlaybackEnded(
+                    mode = latestExitMode,
+                    isFullscreen = latestFullscreen,
+                    playbackState = Player.STATE_ENDED,
+                    willContinueToNextItem = end.continued,
+                )
+            ) {
+                latestEntered.value = true
+                latestToggle()
+            }
+        }
+    }
+    DisposableEffect(player, entered) {
+        val listener = object : Player.Listener {
+            override fun onEvents(player: Player, events: Player.Events) {
+                val changed = events.contains(Player.EVENT_PLAYBACK_STATE_CHANGED) ||
+                    events.contains(Player.EVENT_PLAY_WHEN_READY_CHANGED)
+                if (shouldEnterFullscreenOnPlaybackEvent(
+                        playbackChanged = changed,
+                        playbackState = player.playbackState,
+                        playWhenReady = player.playWhenReady,
+                        enabled = latestEnabled && latestAutoEnter,
+                        isFullscreen = latestFullscreen,
+                        alreadyEntered = entered.value,
+                    )
+                ) {
+                    entered.value = true
+                    latestToggle()
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 }
             }
         }
         player.addListener(listener)
+<<<<<<< HEAD
         onDispose {
             player.removeListener(listener)
         }
+=======
+        onDispose { player.removeListener(listener) }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     }
 }
 
@@ -4925,6 +5089,10 @@ private fun Modifier.withPlayerDragGestures(
         playerInteractionSettings.swipeSeekSeconds,
         gestureSensitivity,
         fullscreenGestureReverse,
+<<<<<<< HEAD
+=======
+        setSystemBrightnessEnabled,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         bottomGestureExclusionHeightDp,
         gestureSeekFallbackDurationMs,
         isPortraitFullscreen
@@ -5013,6 +5181,7 @@ private fun Modifier.withPlayerDragGestures(
                     val currentWindowBrightness = attributes?.screenBrightness ?: -1f
 
                     if (currentWindowBrightness < 0) {
+<<<<<<< HEAD
                         try {
                             val sysBrightness = Settings.System.getInt(
                                 context.contentResolver,
@@ -5022,6 +5191,10 @@ private fun Modifier.withPlayerDragGestures(
                         } catch (e: Exception) {
                             startBrightness = 0.5f
                         }
+=======
+                        startBrightness = com.android.purebilibili.core.util.SystemBrightnessController
+                            .readSystemBrightnessFraction(context)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                     } else {
                         startBrightness = currentWindowBrightness
                     }
@@ -5309,6 +5482,7 @@ private fun Modifier.withPlayerDragGestures(
                                     screenBrightness = newBrightness
                                 }
                                 if (setSystemBrightnessEnabled) {
+<<<<<<< HEAD
                                     runCatching {
                                         if (Settings.System.canWrite(context)) {
                                             val value = (newBrightness * 255f).roundToInt().coerceIn(1, 255)
@@ -5319,6 +5493,10 @@ private fun Modifier.withPlayerDragGestures(
                                             )
                                         }
                                     }
+=======
+                                    com.android.purebilibili.core.util.SystemBrightnessController
+                                        .writeSystemBrightnessFraction(context, newBrightness)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                                 }
                                 gesturePercent = newBrightness
                             }
@@ -6105,6 +6283,10 @@ private fun VideoPlayerForegroundLifecycleEffect(
                         }
                     }
                     if (shouldKickPlaybackAfterSurfaceRecovery(
+<<<<<<< HEAD
+=======
+                            suppressionReason = player.playbackSuppressionReason,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             playWhenReady = player.playWhenReady,
                             isPlaying = player.isPlaying,
                             playbackState = player.playbackState,
@@ -6921,10 +7103,16 @@ private fun rememberVideoPlayerPlaybackObservationState(
     currentAudioQuality: Int,
     onPlaybackSpeedChange: (Float) -> Boolean,
     autoEnterFullscreenEnabled: Boolean,
+<<<<<<< HEAD
     autoExitFullscreenEnabled: Boolean,
     autoExitFullscreenMode: com.android.purebilibili.core.store.AutoExitFullscreenMode,
     allowPlaybackStateAutoFullscreen: Boolean,
     playbackCompletionBehavior: com.android.purebilibili.core.store.PlaybackCompletionBehavior,
+=======
+    autoExitFullscreenMode: com.android.purebilibili.core.store.AutoExitFullscreenMode,
+    allowPlaybackStateAutoFullscreen: Boolean,
+    playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     onToggleFullscreen: () -> Unit,
 ): VideoPlayerPlaybackObservationState {
     val isBufferingState = remember { mutableStateOf(false) }
@@ -6972,6 +7160,7 @@ private fun rememberVideoPlayerPlaybackObservationState(
         onPlaybackSpeedChange = onPlaybackSpeedChange,
     )
     val latestOnToggleFullscreenState = rememberUpdatedState(onToggleFullscreen)
+<<<<<<< HEAD
     VideoPlayerAutoFullscreenEffect(
         player = player,
         bvid = bvid,
@@ -6982,6 +7171,18 @@ private fun rememberVideoPlayerPlaybackObservationState(
         autoExitFullscreenMode = autoExitFullscreenMode,
         allowPlaybackStateAutoFullscreen = allowPlaybackStateAutoFullscreen,
         playbackCompletionBehavior = playbackCompletionBehavior,
+=======
+    val info = (uiState as? VideoPlaybackUiState.Success)?.info
+    PlayerAutoFullscreenEffect(
+        player = player,
+        identity = remember(info?.bvid, info?.cid) { info?.let { it.bvid to it.cid } },
+        playbackEnds = playbackEnds,
+        enabled = allowPlaybackStateAutoFullscreen,
+        isFullscreen = isFullscreen,
+        autoEnter = autoEnterFullscreenEnabled,
+        exitMode = autoExitFullscreenMode,
+        entered = remember(bvid) { mutableStateOf(false) },
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         onToggleFullscreen = onToggleFullscreen,
     )
     return VideoPlayerPlaybackObservationState(

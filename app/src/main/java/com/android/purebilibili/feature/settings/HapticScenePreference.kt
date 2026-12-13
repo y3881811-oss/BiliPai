@@ -85,7 +85,11 @@ internal fun HapticScenePreference(enabled: Boolean) {
     val countLabel = "${AppHapticScene.entries.count(settings::isEnabled)}/${AppHapticScene.entries.size}"
     SettingsItemAnchor(HAPTIC_SCENES_SETTING_ID) {
         AppPreference(
+<<<<<<< HEAD
             icon = com.android.purebilibili.feature.settings.rememberSettingsSemanticIcon(com.android.purebilibili.feature.settings.SettingsIconRole.HAPTIC_FEEDBACK),
+=======
+            icon = com.android.purebilibili.feature.settings.rememberSettingsSemanticIcon(com.android.purebilibili.feature.settings.SettingsIconRole.HAPTIC_SCENE_MENUS),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             title = HAPTIC_SCENES_TITLE,
             subtitle = stringResource(R.string.w16b_hap_scenes_sub),
             value = countLabel.takeUnless { glassAvailable },
@@ -212,11 +216,20 @@ private data class HapticPreviewSample(
     val pattern: AppRichHapticPattern,
 )
 
+<<<<<<< HEAD
 private val HapticPreviewSamples = listOf(
     HapticPreviewSample(localizedString(R.string.w16b_hap_tick, "轻点刻度"), AppRichHapticPattern.NAVIGATION_TAP),
     HapticPreviewSample(localizedString(R.string.w16b_hap_detent, "确认卡扣"), AppRichHapticPattern.ACTION_CONFIRM),
     HapticPreviewSample(localizedString(R.string.w16b_hap_double_pulse, "倍速双脉冲"), AppRichHapticPattern.SPEED_LOCK),
 )
+=======
+private val HapticPreviewSamples: List<HapticPreviewSample>
+    get() = listOf(
+        HapticPreviewSample(localizedString(R.string.w16b_hap_tick, "轻点刻度"), AppRichHapticPattern.NAVIGATION_TAP),
+        HapticPreviewSample(localizedString(R.string.w16b_hap_detent, "确认卡扣"), AppRichHapticPattern.ACTION_CONFIRM),
+        HapticPreviewSample(localizedString(R.string.w16b_hap_double_pulse, "倍速双脉冲"), AppRichHapticPattern.SPEED_LOCK),
+    )
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

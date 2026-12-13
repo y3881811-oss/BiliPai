@@ -4,14 +4,30 @@ package com.android.purebilibili.feature.video
 import com.android.purebilibili.core.performance.PerformanceCapture
 import com.android.purebilibili.core.performance.bindPerformanceCapture
 import android.Manifest
+<<<<<<< HEAD
 import android.app.PictureInPictureParams
+=======
+import android.app.HandoffActivityData
+import android.app.HandoffActivityDataRequestInfo
+import android.app.HandoffActivityParams
+import android.app.PictureInPictureParams
+import android.content.ComponentName
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
+<<<<<<< HEAD
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
+=======
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.SystemClock
+import androidx.annotation.RequiresApi
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import com.android.purebilibili.core.util.Logger
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -37,6 +53,10 @@ import com.android.purebilibili.EXTRA_PENDING_NAVIGATION_ROUTE
 import com.android.purebilibili.MainActivity
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.store.ContentDisplayPreferences
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.theme.withDensityScale
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import com.android.purebilibili.core.ui.components.LocalContentImageDarkTheme
 import com.android.purebilibili.core.ui.components.LocalContentImageSettings
 import com.android.purebilibili.core.ui.AppThemeConfig
@@ -61,6 +81,12 @@ import com.android.purebilibili.core.util.shouldUsePhonePlayerOrientation
 import com.android.purebilibili.navigation.NavigationCardActivity
 import com.android.purebilibili.navigation.ScreenRoutes
 import com.android.purebilibili.feature.privacy.authenticatePrivacyAccess
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.video.handoff.PlaybackHandoffCodec
+import com.android.purebilibili.feature.video.handoff.PlaybackHandoffPayload
+import com.android.purebilibili.feature.video.handoff.PlaybackHandoffRegistry
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import com.android.purebilibili.feature.video.player.MiniPlayerManager
 import com.android.purebilibili.feature.video.player.buildPipPlaybackRemoteActions
 import com.android.purebilibili.feature.video.ui.overlay.LocalVideoWindowReturnCapture
@@ -146,10 +172,65 @@ open class VideoActivity : FragmentActivity() {
     internal fun onVideoChildLaunchRejected() {
         playbackWindowActive = true
     }
+<<<<<<< HEAD
     protected var isFullscreen by mutableStateOf(false)
     protected var isInPipMode by mutableStateOf(false)
     private var runtimeJankStats: JankStats? = null
     private val runtimeVisualGuardSession = Any()
+=======
+    protected var isInPipMode by mutableStateOf(false)
+    private var runtimeJankStats: JankStats? = null
+    private val runtimeVisualGuardSession = Any()
+    private var android17HandoffEnabled = false
+
+    private fun currentPlaybackHandoffPayload(): PlaybackHandoffPayload? {
+        if (!managesPlayback || !playbackWindowActive) return null
+        PlaybackHandoffRegistry.currentBangumiPayload()?.let { return it }
+        val mini = MiniPlayerManager.getInstance(this)
+        if (mini.isLiveMode || !mini.isActive) return null
+        val bvid = mini.currentBvid?.trim().orEmpty()
+        val cid = mini.currentCid
+        if (bvid.isBlank() || cid <= 0L) return null
+        val durationMs = mini.duration.coerceAtLeast(0L)
+        val positionMs = mini.player?.currentPosition
+            ?.coerceAtLeast(0L)
+            ?.let { pos -> if (durationMs > 0L) pos.coerceAtMost(durationMs) else pos }
+            ?: mini.currentPosition.coerceAtLeast(0L)
+        return PlaybackHandoffPayload.V1.Video(
+            bvid = bvid,
+            cid = cid,
+            resumePositionMs = positionMs,
+            startAudio = false,
+        )
+    }
+
+    private fun refreshAndroid17HandoffAvailability() {
+        if (Build.VERSION.SDK_INT < 37) return
+        val shouldEnable = currentPlaybackHandoffPayload() != null
+        if (android17HandoffEnabled == shouldEnable) return
+        val params = if (shouldEnable) {
+            HandoffActivityParams.Builder()
+                .setAllowHandoffWithoutPackageInstalled(true)
+                .build()
+        } else {
+            null
+        }
+        setHandoffEnabled(shouldEnable, params)
+        android17HandoffEnabled = shouldEnable
+    }
+
+    @RequiresApi(37)
+    override fun onHandoffActivityDataRequested(
+        handoffRequestInfo: HandoffActivityDataRequestInfo,
+    ): HandoffActivityData {
+        val payload = currentPlaybackHandoffPayload()
+        return if (payload != null) {
+            PlaybackHandoffCodec.toPlatformData(payload, ComponentName(this, MainActivity::class.java))
+        } else {
+            HandoffActivityData.createWebHandoff(Uri.parse("https://www.bilibili.com"))
+        }
+    }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     
 
     //  1. 权限回调
@@ -220,7 +301,10 @@ open class VideoActivity : FragmentActivity() {
         }
 
         bindPerformanceCapture(kind = "detail", initialRoute = request.toInitialRoute())
+<<<<<<< HEAD
         updateStateFromConfig(resources.configuration)
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
         setContent {
             val themeSettings by remember(this@VideoActivity) {
@@ -237,6 +321,31 @@ open class VideoActivity : FragmentActivity() {
                 scheduledDarkTheme = scheduledDarkTheme.takeIf { themeSettings.darkThemeSchedule.enabled },
             )
             val configuration = LocalConfiguration.current
+<<<<<<< HEAD
+=======
+            val systemDensity = androidx.compose.ui.platform.LocalDensity.current
+            val displayMetricsSnapshot = remember(
+                configuration.densityDpi,
+                configuration.smallestScreenWidthDp,
+                themeSettings.appFontSizePreset,
+                themeSettings.appUiScalePreset,
+                themeSettings.appDpiOverridePercent,
+            ) {
+                com.android.purebilibili.core.theme.buildDisplayMetricsSnapshot(
+                    systemDensityDpi = configuration.densityDpi,
+                    smallestScreenWidthDp = configuration.smallestScreenWidthDp,
+                    uiScalePreset = themeSettings.appUiScalePreset,
+                    fontSizePreset = themeSettings.appFontSizePreset,
+                    dpiOverridePercent = themeSettings.appDpiOverridePercent.takeIf { it > 0 },
+                )
+            }
+            val effectiveDensity = remember(systemDensity, displayMetricsSnapshot.effectiveDensityMultiplier) {
+                systemDensity.withDensityScale(displayMetricsSnapshot.effectiveDensityMultiplier)
+            }
+            val scrollFeedbackPreset by remember(this@VideoActivity) {
+                ContentDisplayPreferences.spring(this@VideoActivity)
+            }.collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.ScrollFeedbackPreset.STANDARD)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             val calculator = remember { WindowMetricsCalculator.getOrCreate() }
             val currentWindowMetrics = remember(
                 configuration.screenWidthDp,
@@ -255,6 +364,10 @@ open class VideoActivity : FragmentActivity() {
             val materialWindowAdaptiveInfo =
                 androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2()
             val windowSizeClass = calculateWindowSizeClass(
+<<<<<<< HEAD
+=======
+                densityMultiplier = displayMetricsSnapshot.effectiveDensityMultiplier,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 metrics = currentWindowMetrics,
                 maximumMetrics = maximumWindowMetrics,
                 adaptiveWindowSizeClass = materialWindowAdaptiveInfo.windowSizeClass,
@@ -372,6 +485,14 @@ open class VideoActivity : FragmentActivity() {
                     LocalVideoWindowReturnCapture provides returnCapture,
                     LocalContentImageDarkTheme provides themePreference.useDarkTheme,
                     LocalContentImageSettings provides contentImages,
+<<<<<<< HEAD
+=======
+                    com.android.purebilibili.core.ui.components.LocalScrollFeedbackPreset provides scrollFeedbackPreset,
+                    androidx.compose.ui.platform.LocalDensity provides effectiveDensity,
+                    com.android.purebilibili.core.theme.LocalDisplayMetricsSnapshot provides displayMetricsSnapshot,
+                    com.android.purebilibili.core.ui.components.LocalAppSingleChoicePresentation provides
+                        themeSettings.singleChoicePresentation,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                     com.android.purebilibili.core.ui.blur.LocalProgressiveBlurRenderer provides
                         com.android.purebilibili.core.ui.blur.rememberWindowProgressiveBlurRenderer(),
                     // 整卡留给窗口开合；播放器首帧只使用实测封面区域。
@@ -450,8 +571,23 @@ open class VideoActivity : FragmentActivity() {
                         }
                     },
                 ) {
+<<<<<<< HEAD
                 val isVideoActivityPip = isInPipMode ||
                     MiniPlayerManager.getInstance(this@VideoActivity).shouldKeepPlaybackForPipTransition()
+=======
+                val miniForHandoff = MiniPlayerManager.getInstance(this@VideoActivity)
+                LaunchedEffect(
+                    playbackWindowActive,
+                    miniForHandoff.isActive,
+                    miniForHandoff.currentBvid,
+                    miniForHandoff.currentCid,
+                    miniForHandoff.isLiveMode,
+                ) {
+                    refreshAndroid17HandoffAvailability()
+                }
+                val isVideoActivityPip = isInPipMode ||
+                    miniForHandoff.shouldKeepPlaybackForPipTransition()
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 com.android.purebilibili.core.ui.foldable.FoldableUnfoldEffectHost(
                     adaptiveInfo = appWindowAdaptiveInfo,
                     isPipMode = isVideoActivityPip,
@@ -514,6 +650,10 @@ open class VideoActivity : FragmentActivity() {
         super.onResume()
         com.android.purebilibili.core.input.gamepad.GamepadControlEngine.attachActivity(this)
         playbackWindowActive = true
+<<<<<<< HEAD
+=======
+        refreshAndroid17HandoffAvailability()
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         refreshOfficialReturn("on_resume")
         if (!managesPlayback) return
         resumedVideoWindow = java.lang.ref.WeakReference(this)
@@ -697,10 +837,18 @@ open class VideoActivity : FragmentActivity() {
         }
         runtimeJankStats?.isTrackingEnabled = false
         runtimeJankStats = null
+<<<<<<< HEAD
+=======
+        if (Build.VERSION.SDK_INT >= 37 && android17HandoffEnabled) {
+            setHandoffEnabled(false, null)
+            android17HandoffEnabled = false
+        }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         if (resumedVideoWindow?.get() === this) resumedVideoWindow = null
         super.onDestroy()
     }
 
+<<<<<<< HEAD
     // --- 配置与全屏逻辑保持不变 ---
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
@@ -746,12 +894,23 @@ open class VideoActivity : FragmentActivity() {
         }
     }
 
+=======
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        refreshOfficialReturn("configuration_changed")
+    }
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     private fun buildPipParams(): PictureInPictureParams {
         val mini = MiniPlayerManager.getInstance(this)
         return PictureInPictureParams.Builder()
             .setAspectRatio(resolveSafeAndroidPipRational(mini.videoWidth, mini.videoHeight))
             .setActions(buildPipPlaybackRemoteActions(this, mini.player))
             .apply {
+<<<<<<< HEAD
+=======
+                mini.resolvePipSourceBoundsPx()?.let(::setSourceRectHint)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     setAutoEnterEnabled(mini.shouldEnterPip() && mini.player?.isPlaying == true)
                     setSeamlessResizeEnabled(true)

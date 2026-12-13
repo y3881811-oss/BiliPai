@@ -426,6 +426,7 @@ fun LivePlayerControls(
                                             brightnessAccumulator = if (windowAttr >= 0) {
                                                 windowAttr
                                             } else {
+<<<<<<< HEAD
                                                 try {
                                                     val sysBrightness = android.provider.Settings.System.getInt(
                                                         context.contentResolver,
@@ -435,6 +436,10 @@ fun LivePlayerControls(
                                                 } catch (e: Exception) {
                                                     0.5f
                                                 }
+=======
+                                                com.android.purebilibili.core.util.SystemBrightnessController
+                                                    .readSystemBrightnessFraction(context)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                                             }
                                         }
                                         LiveGestureZone.Volume -> {

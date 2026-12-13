@@ -246,7 +246,11 @@ internal val LocalOnHomeFirstCardDrawn = androidx.compose.runtime.compositionLoc
 internal fun HomeScreen(
     viewModel: HomeViewModel = viewModel(),
     homeTopTabSettings: com.android.purebilibili.core.store.HomeTopTabSettings,
+<<<<<<< HEAD
     onVideoClick: (HomeVideoClickRequest) -> Unit,
+=======
+    onVideoClick: (HomeVideoClickRequest, onNavigationCommitted: (() -> Unit)?) -> Unit,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     onCompanionVideoClick: (HomeVideoClickRequest) -> Unit = {},
     availableFeedWidth: Dp? = null,
     companionPaneEnabled: Boolean = true,
@@ -275,7 +279,12 @@ internal fun HomeScreen(
                 isVerticalVideo = video.resolveIsVerticalForNavigation(),
                 source = HomeVideoClickSource.GRID,
                 sourceRoute = partitionVideoSourceRoute
+<<<<<<< HEAD
             )
+=======
+            ),
+            null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         )
     },
     //  新增：直播点击回调
@@ -2607,7 +2616,11 @@ private fun rememberHomeVideoClickHandlers(
             if (request.episodeId > 0L ||
                 (request.dynamicId.isNotBlank() && !request.bvid.startsWith("BV", ignoreCase = true))
             ) {
+<<<<<<< HEAD
                 feedNavigation.onVideoClick(request)
+=======
+                feedNavigation.onVideoClick(request, null)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 return@homeClick
             }
             if (companionPaneWindowEligible && !request.isVerticalVideo) {
@@ -2629,8 +2642,14 @@ private fun rememberHomeVideoClickHandlers(
                     regularGrid = gridState.regularLayout,
                 )
             }
+<<<<<<< HEAD
             returnState.beginVideoNavigation(anchor)
             feedNavigation.onVideoClick(request)
+=======
+            feedNavigation.onVideoClick(request) {
+                returnState.beginVideoNavigation(anchor)
+            }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         }
     }
     val onTodayWatchVideoClick: (VideoItem) -> Unit = remember(viewModel, wrappedOnVideoClick) {

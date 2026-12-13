@@ -274,6 +274,10 @@ internal fun PlayerAdjustmentPersistencePreference(modifier: Modifier = Modifier
 internal fun PlayerRotationSensitivityPreference(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+<<<<<<< HEAD
+=======
+    disabledSubtitle: String? = null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -286,7 +290,11 @@ internal fun PlayerRotationSensitivityPreference(
             subtitle = if (enabled) {
                 localizedString(R.string.w16a_cd_rot_sens_desc, "稳重需转得更正，灵敏更早响应，标准沿用默认判断")
             } else {
+<<<<<<< HEAD
                 localizedString(R.string.w16a_cd_rot_sens_disabled, "开启“自动横竖屏切换”后生效")
+=======
+                disabledSubtitle ?: localizedString(R.string.w16a_cd_rot_sens_disabled, "开启“自动横竖屏切换”后生效")
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             },
             selectedValue = sensitivity,
             enabled = enabled,

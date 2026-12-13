@@ -39,6 +39,10 @@ internal enum class HomeScrollDirection { FORWARD, BACKWARD, IDLE }
 internal data class HomeCoverPreloadWindow(
     val near: IntRange? = null,
     val far: IntRange? = null,
+<<<<<<< HEAD
+=======
+    val backward: Boolean = false,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 ) {
     /** 两个窗口都为空时，调用方可以直接跳过整条预取链路。 */
     val isEmpty: Boolean
@@ -211,7 +215,11 @@ internal fun resolveHomeCoverPreloadWindow(
         }
     }
 
+<<<<<<< HEAD
     return HomeCoverPreloadWindow(near = near, far = far)
+=======
+    return HomeCoverPreloadWindow(near = near, far = far, backward = !isForward)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 }
 
 /**

@@ -917,6 +917,7 @@ internal fun resolveSwipeToFullscreenHintFraction(
     return (effectiveDistance / thresholdPx).coerceIn(0f, 1f)
 }
 
+<<<<<<< HEAD
 internal fun shouldAllowPlaybackStateAutoFullscreen(
     hasValidWindow: Boolean,
 ): Boolean {
@@ -981,6 +982,17 @@ internal fun shouldToggleAutoFullscreenForPlaybackEvent(
         willContinueToNextItem = willContinueToNextItem,
     )
 }
+=======
+internal fun shouldEnterFullscreenOnPlaybackEvent(
+    playbackChanged: Boolean,
+    playbackState: Int,
+    playWhenReady: Boolean,
+    enabled: Boolean,
+    isFullscreen: Boolean,
+    alreadyEntered: Boolean,
+): Boolean = playbackChanged && enabled && !isFullscreen && !alreadyEntered &&
+    playbackState == Player.STATE_READY && playWhenReady
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
 /**
  * 播放结束是否应退出全屏。
@@ -1002,6 +1014,7 @@ internal fun shouldAutoExitFullscreenOnPlaybackEnded(
     }
 }
 
+<<<<<<< HEAD
 /**
  * 当前条目结束后是否还会自动切到下一段（分P / 合集 / 播放列表）。
  */
@@ -1019,6 +1032,8 @@ internal fun resolveWillContinuePlaybackAfterCurrentItem(
     return hasNextPage || hasUgcSeasonNext || hasPlaylistNext
 }
 
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 internal fun resolveGestureIndicatorLabel(mode: VideoGestureMode, context: android.content.Context? = null): String {
     return when (mode) {
         VideoGestureMode.Brightness -> context?.getString(com.android.purebilibili.R.string.w10v_brightness) ?: "亮度"
@@ -1528,7 +1543,19 @@ internal fun resolveVideoPlayerCoverMotionSpec(
     holdEntryCoverUnderlay: Boolean = false,
     surfaceRevealDurationMillis: Int = VIDEO_PLAYER_SURFACE_REVEAL_DURATION_MILLIS,
     surfaceCanCrossfade: Boolean = true,
+<<<<<<< HEAD
 ): VideoPlayerCoverMotionSpec {
+=======
+    isFullscreenSwitch: Boolean = false,
+): VideoPlayerCoverMotionSpec {
+    if (isFullscreenSwitch && !forceCoverDuringReturnAnimation) {
+        return VideoPlayerCoverMotionSpec(
+            shouldAnimateFade = true,
+            enterFadeDurationMillis = maxOf(VIDEO_PLAYER_COVER_FADE_ENTER_DURATION_MILLIS, 160),
+            exitFadeDurationMillis = maxOf(surfaceRevealDurationMillis.coerceAtLeast(0), 220),
+        )
+    }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     return VideoPlayerCoverMotionSpec(
         shouldAnimateFade = surfaceCanCrossfade &&
             !forceCoverDuringReturnAnimation && !holdEntryCoverUnderlay,
@@ -1702,9 +1729,16 @@ internal fun shouldKickPlaybackAfterSurfaceRecovery(
     playWhenReady: Boolean,
     isPlaying: Boolean,
     playbackState: Int,
+<<<<<<< HEAD
     hasPlaybackResumeIntent: Boolean = true
 ): Boolean {
     return hasPlaybackResumeIntent &&
+=======
+    hasPlaybackResumeIntent: Boolean = true,
+    suppressionReason: Int = Player.PLAYBACK_SUPPRESSION_REASON_NONE,
+): Boolean {
+    return suppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE && hasPlaybackResumeIntent &&
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         playWhenReady &&
         !isPlaying &&
         (playbackState == Player.STATE_READY || playbackState == Player.STATE_BUFFERING)

@@ -156,6 +156,7 @@ fun AnimationSettingsContent(
         mutableStateOf<SettingsShareImportSession?>(null)
     }
     var isLiquidGlassImporting by remember { mutableStateOf(false) }
+<<<<<<< HEAD
     val liquidGlassPreviewImagePicker = rememberLauncherForActivityResult(
         contract = PickGalleryVisualMedia(),
     ) { uri ->
@@ -166,6 +167,9 @@ fun AnimationSettingsContent(
             viewModel.setLiquidGlassPreviewImageUri(uri.toString())
         }
     }
+=======
+    val pickPreviewImage = rememberGlassPreviewImagePicker(viewModel)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val liquidGlassImportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
     ) { uri ->
@@ -249,7 +253,11 @@ fun AnimationSettingsContent(
             initialValue = com.android.purebilibili.core.ui.foldable.FoldableUnfoldFoldMode.AUTO
         )
     var showFoldableDiagnosticsSheet by remember { mutableStateOf(false) }
+<<<<<<< HEAD
     var showCardTransitionMotionDialog by remember { mutableStateOf(false) }
+=======
+    var showCardTransitionMotionDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val globalDragFeedbackEnabled by remember(context) { SettingsManager.getGlobalDragFeedbackEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = themeConfiguration.globalDragFeedbackEnabled)
     val externalDragShareEnabled by remember(context) { SettingsManager.getExternalDragShareEnabled(context) }
@@ -267,6 +275,12 @@ fun AnimationSettingsContent(
     val transitionWindowConfiguration = LocalConfiguration.current
     val transitionMethod = homeConfiguration.cardTransitionMethod
     val cardTransitionMotionConfig = homeConfiguration.cardTransitionMotionConfig
+<<<<<<< HEAD
+=======
+    val cardTransitionCustomDraft by remember(context) {
+        SettingsManager.getCardTransitionCustomDraft(context)
+    }.collectAsStateWithLifecycle(initialValue = null)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val videoTransitionCapability = remember(context, transitionWindowConfiguration, transitionMethod, state.cardTransitionEnabled) {
         SystemVideoCardTransition.deviceCapability(context.findHostActivity(), transitionMethod)
     }
@@ -419,6 +433,10 @@ fun AnimationSettingsContent(
                     AppPreferenceDivider()
                     com.android.purebilibili.feature.settings.LiquidGlassScenePreference(
                         enabled = state.androidNativeLiquidGlassEnabled && isLiquidGlassAvailable,
+<<<<<<< HEAD
+=======
+                        supported = isLiquidGlassAvailable,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                     )
                     AppPreferenceDivider()
                     SettingsItemAnchor("appearance.liquid_controls_use_theme_color") {
@@ -491,7 +509,12 @@ fun AnimationSettingsContent(
                     }
                 }
             }
+<<<<<<< HEAD
             item(key = ANIMATION_GLASS_PREVIEW, contentType = "settings_preference_group") {
+=======
+            if (isLiquidGlassAvailable) {
+                item(key = ANIMATION_GLASS_PREVIEW, contentType = "settings_preference_group") {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 val previewBottomBarItems = remember(
                     appNavigationSettings.orderedVisibleTabIds,
                     homeConfiguration.isBottomBarSearchEnabled,
@@ -517,11 +540,15 @@ fun AnimationSettingsContent(
                         bottomBarSearchEnabled = state.bottomBarSearchEnabled,
                         onProgressCommitted = viewModel::setLiquidGlassProgress,
                         onPresetCommitted = viewModel::applyLiquidGlassPreset,
+<<<<<<< HEAD
                         onPickPreviewImage = {
                             liquidGlassPreviewImagePicker.launch(
                                 PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
                             )
                         },
+=======
+                        onPickPreviewImage = pickPreviewImage,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                         onPreviewImageChanged = viewModel::setLiquidGlassPreviewImageUri,
                         advancedSettingSearchToken = focusRequest?.takeIf {
                             it.target == SettingsSearchTarget.ANIMATION && isLiquidGlassAdvancedSetting(it.settingId)
@@ -590,6 +617,10 @@ fun AnimationSettingsContent(
                     )
                 }
             }
+<<<<<<< HEAD
+=======
+            }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             if (!advancedOnly) {
                 item(key = ANIMATION_GLASS_HEADER, contentType = "settings_preference_group") {
                     val progressiveBlurRenderer = if (com.android.purebilibili.feature.home.components.isOfficialProgressiveBlurSupported()) {
@@ -798,6 +829,10 @@ fun AnimationSettingsContent(
                                     )
                                 },
                                 selectedValue = transitionMethod,
+<<<<<<< HEAD
+=======
+                                enabled = state.cardTransitionEnabled,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                                 onSelectionChange = { method ->
                                     scope.launch { SettingsManager.setCardTransitionMethod(context, method) }
                                 },
@@ -830,7 +865,11 @@ fun AnimationSettingsContent(
                                 options = CardRemovalDissolveMode.entries.map { mode ->
                                     AppSegmentOption(mode, stringResource(cardRemovalDissolveModeLabel(mode)))
                                 },
+<<<<<<< HEAD
                                 selectedValue = rememberSettingsHomeConfiguration().cardRemovalDissolveMode,
+=======
+                                selectedValue = homeConfiguration.cardRemovalDissolveMode,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                                 onSelectionChange = { mode ->
                                     scope.launch {
                                         SettingsManager.setCardRemovalDissolveMode(context, mode)
@@ -1457,6 +1496,7 @@ fun AnimationSettingsContent(
     if (showCardTransitionMotionDialog) {
         CardTransitionMotionDialog(
             initialConfig = cardTransitionMotionConfig,
+<<<<<<< HEAD
             usesSystemWindow = videoTransitionCapability.usesSystemWindow,
             onDismiss = { showCardTransitionMotionDialog = false },
             onConfirm = { updated ->
@@ -1464,7 +1504,38 @@ fun AnimationSettingsContent(
                 scope.launch {
                     SettingsManager.setCardTransitionMotionConfig(context, updated)
                 }
+=======
+            initialCustomConfig = cardTransitionCustomDraft,
+            usesSystemWindow = videoTransitionCapability.usesSystemWindow,
+            onDismiss = { showCardTransitionMotionDialog = false },
+            onConfirm = { updated ->
+                SettingsManager.setCardTransitionMotionConfig(context, updated)
+                showCardTransitionMotionDialog = false
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             },
         )
     }
 }
+<<<<<<< HEAD
+=======
+
+@Composable
+private fun rememberGlassPreviewImagePicker(viewModel: SettingsViewModel): () -> Unit {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val picker = rememberLauncherForActivityResult(PickGalleryVisualMedia()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                try {
+                    context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                } catch (_: SecurityException) {
+                    // 部分相册仅提供本次预览的临时读取授权。
+                }
+            }
+            viewModel.setLiquidGlassPreviewImageUri(uri.toString())
+        }
+    }
+    return { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+}
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b

@@ -31,6 +31,10 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.window.layout.WindowMetrics
+<<<<<<< HEAD
+=======
+import kotlin.math.abs
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import kotlin.math.min
 
 /**
@@ -441,6 +445,24 @@ private fun Context.hasPrecisePointer(): Boolean {
     }
 }
 
+<<<<<<< HEAD
+=======
+internal fun resolveScaledWindowSizeClasses(
+    densityMultiplier: Float,
+    metricsWidthDp: Float,
+    metricsHeightDp: Float,
+    adaptiveWindowSizeClass: androidx.window.core.layout.WindowSizeClass,
+): Pair<WindowWidthSizeClass, WindowHeightSizeClass> {
+    val safeMultiplier = densityMultiplier.takeIf { it.isFinite() && it > 0f } ?: 1f
+    if (abs(safeMultiplier - 1f) < 0.001f || metricsWidthDp <= 0f || metricsHeightDp <= 0f) {
+        return resolveWindowWidthSizeClass(adaptiveWindowSizeClass) to
+            resolveWindowHeightSizeClass(adaptiveWindowSizeClass)
+    }
+    return resolveWindowWidthSizeClass((metricsWidthDp / safeMultiplier).dp) to
+        resolveWindowHeightSizeClass((metricsHeightDp / safeMultiplier).dp)
+}
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 /**
  * 📏 计算当前窗口尺寸类型
  */
@@ -452,15 +474,30 @@ fun calculateWindowSizeClass(
     adaptiveWindowSizeClass: androidx.window.core.layout.WindowSizeClass,
 ): WindowSizeClass {
     val configuration = LocalConfiguration.current
+<<<<<<< HEAD
     val widthDp = (configuration.screenWidthDp / densityMultiplier).dp
     val heightDp = (configuration.screenHeightDp / densityMultiplier).dp
+=======
+    val safeMultiplier = densityMultiplier.takeIf { it.isFinite() && it > 0f } ?: 1f
+    val widthDp = (configuration.screenWidthDp / safeMultiplier).dp
+    val heightDp = (configuration.screenHeightDp / safeMultiplier).dp
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val currentDisplayMaximumMetrics = maximumMetrics ?: metrics
     val deviceWidthSizeClass = resolveStableDeviceWidthSizeClass(
         min(currentDisplayMaximumMetrics.widthDp, currentDisplayMaximumMetrics.heightDp).toInt()
     )
     
+<<<<<<< HEAD
     val widthSizeClass = resolveWindowWidthSizeClass(adaptiveWindowSizeClass)
     val heightSizeClass = resolveWindowHeightSizeClass(adaptiveWindowSizeClass)
+=======
+    val (widthSizeClass, heightSizeClass) = resolveScaledWindowSizeClasses(
+        densityMultiplier = safeMultiplier,
+        metricsWidthDp = metrics.widthDp,
+        metricsHeightDp = metrics.heightDp,
+        adaptiveWindowSizeClass = adaptiveWindowSizeClass,
+    )
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     
     return remember(widthDp, heightDp, widthSizeClass, heightSizeClass, deviceWidthSizeClass) {
         WindowSizeClass(

@@ -58,6 +58,10 @@ internal data class VideoCommentAppearance(
     val auxiliaryTint: Color,
     val placeholderColor: Color,
     val composerHintBackgroundColor: Color,
+<<<<<<< HEAD
+=======
+    val subReplyPreviewBackgroundColor: Color,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val toggleCheckedBackgroundColor: Color,
     val toggleCheckedContentColor: Color,
     val toggleUncheckedBackgroundColor: Color,
@@ -86,6 +90,10 @@ internal fun resolveVideoCommentAppearance(
         auxiliaryTint = primaryColor.copy(alpha = 0.72f),
         placeholderColor = surfaceVariantColor,
         composerHintBackgroundColor = surfaceVariantColor.copy(alpha = 0.40f),
+<<<<<<< HEAD
+=======
+        subReplyPreviewBackgroundColor = surfaceContainerHighColor.copy(alpha = 0.68f),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         toggleCheckedBackgroundColor = primaryColor,
         toggleCheckedContentColor = onPrimaryColor,
         toggleUncheckedBackgroundColor = surfaceVariantColor.copy(alpha = 0.50f),

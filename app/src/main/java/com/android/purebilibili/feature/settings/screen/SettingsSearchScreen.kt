@@ -22,6 +22,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.mutableStateOf
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import com.android.purebilibili.feature.settings.warmSettingsSearchCatalog
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -119,6 +126,7 @@ fun SettingsSearchScreen(
         val foldableUnfoldEffectSupported = com.android.purebilibili.core.ui.foldable.rememberFoldableUnfoldEffectSupported(
             adaptiveInfo = com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo.current,
         )
+<<<<<<< HEAD
         val context = LocalContext.current
         val localeSignature = LocalConfiguration.current.locales.toLanguageTags()
         val localizedAliasesBySettingId = remember(context, localeSignature) {
@@ -152,6 +160,9 @@ fun SettingsSearchScreen(
                 localizedAliasesBySettingId = localizedAliasesBySettingId,
             )
         }
+=======
+        val searchResults = rememberSettingsSearchResults(searchQuery, foldableUnfoldEffectSupported)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         AppLazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
@@ -163,7 +174,11 @@ fun SettingsSearchScreen(
         ) {
             when {
                 searchQuery.isBlank() -> {
+<<<<<<< HEAD
                     item(key = "hidden_gems") {
+=======
+                    item(key = "hidden_gems", contentType = "hidden_gems") {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                         EntranceGroup(startWhen = rootEntranceStartWhen) {
                             SettingsRootCategoryEntranceSection {
                                 com.android.purebilibili.feature.settings.SettingsHiddenGemsSpotlightCard(
@@ -175,7 +190,11 @@ fun SettingsSearchScreen(
                             }
                         }
                     }
+<<<<<<< HEAD
                     item(key = "quick_topics") {
+=======
+                    item(key = "quick_topics", contentType = "quick_topics") {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                         EntranceGroup(startWhen = rootEntranceStartWhen) {
                             SettingsRootCategoryEntranceSection {
                                 SettingsSearchQuickTopicsSection(
@@ -187,7 +206,11 @@ fun SettingsSearchScreen(
                             }
                         }
                     }
+<<<<<<< HEAD
                     item(key = "history") {
+=======
+                    item(key = "history", contentType = "history") {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                         EntranceGroup(startWhen = rootEntranceStartWhen) {
                             SettingsRootCategoryEntranceSection {
                                 SettingsSearchHistorySection(
@@ -203,7 +226,14 @@ fun SettingsSearchScreen(
                         }
                     }
                 }
+<<<<<<< HEAD
                 searchResults.isEmpty() -> item(key = "empty") {
+=======
+                searchResults == null -> item(key = "searching", contentType = "searching") {
+                    DelayedSearchProgress()
+                }
+                searchResults.isEmpty() -> item(key = "empty", contentType = "empty") {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                     SettingsSearchEmptyState(
                         onClearQuery = { searchInput.clearText() },
                         modifier = Modifier.fillMaxWidth(),
@@ -241,3 +271,63 @@ fun SettingsSearchScreen(
         }
     }
 }
+<<<<<<< HEAD
+=======
+
+@Composable
+private fun DelayedSearchProgress() {
+    val visible by androidx.compose.runtime.produceState(false) {
+        kotlinx.coroutines.delay(150)
+        value = true
+    }
+    if (visible) {
+        androidx.compose.foundation.layout.Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = androidx.compose.ui.Alignment.Center,
+        ) {
+            com.android.purebilibili.core.ui.components.AppCircularProgressIndicator()
+        }
+    }
+}
+
+@Composable
+private fun rememberSettingsSearchResults(query: String, foldable: Boolean): List<SettingsSearchResult>? {
+    val context = LocalContext.current
+    val locale = LocalConfiguration.current.locales.toLanguageTags()
+    val aliases = remember(context, locale, foldable) {
+        mutableStateOf<Map<String, List<String>>?>(null)
+    }
+    LaunchedEffect(aliases) {
+        aliases.value = withContext(Dispatchers.Default) {
+            val termsById = buildSettingsAliases(context)
+            warmSettingsSearchCatalog(foldable, termsById)
+            termsById
+        }
+    }
+    val terms = aliases.value ?: return null
+    if (query.isBlank()) return emptyList()
+    // 新查询开始时不保留上一条可点击的搜索结果。
+    val results = remember(query, aliases) { mutableStateOf<List<SettingsSearchResult>?>(null) }
+    LaunchedEffect(results) {
+        results.value = withContext(Dispatchers.Default) {
+            resolveSettingsSearchResults(query, Int.MAX_VALUE, foldable, terms)
+        }
+    }
+    return results.value
+}
+
+private fun buildSettingsAliases(context: android.content.Context): Map<String, List<String>> =
+    buildMap<String, List<String>> {
+        com.android.purebilibili.feature.settings.settingsSearchEntryIds.forEach { settingId ->
+            val terms = buildList {
+                com.android.purebilibili.feature.settings.settingsSearchResultTitleResource(settingId)
+                    ?.let { add(context.getString(it)) }
+                com.android.purebilibili.feature.settings.settingsSearchResultSummaryResource(settingId)
+                    ?.let { add(context.getString(it)) }
+                com.android.purebilibili.feature.settings.settingItemTitleOrNull(settingId, context)
+                    ?.let { add(it) }
+            }.distinct()
+            if (terms.isNotEmpty()) put(settingId, terms)
+        }
+    }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
