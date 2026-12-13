@@ -48,11 +48,10 @@ jobs:
             exit 0
           fi
 
-          # 兼容浅克隆：用 --allow-unrelated-histories 合并
           BRANCH="sync/upstream-$(date +%Y%m%d-%H%M)"
           git checkout -b "$BRANCH"
 
-          # 合并上游；有冲突就保留冲突状态提交，留给人工在 PR 中解决
+          # 合并上游；有冲突就提交冲突状态，留到 PR 中人工解决
           if ! git merge FETCH_HEAD --no-edit -m "chore: sync upstream (${UP_SHA:0:8})" --allow-unrelated-histories; then
             echo "merge 有冲突，将冲突状态提交到分支，PR 中人工解决"
             git add -A
@@ -61,18 +60,14 @@ jobs:
 
           git push origin "$BRANCH"
 
-          # 若已存在开放的 PR，不再重复开
+          BODY="自动检测到此 fork 落后于 jay3-yy/BiliPai。fork main: $BASE_SHA；上游 main: $UP_SHA。请 review 后合并，如有冲突请在 PR 分支解决。"
+
           EXISTING=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --head "$BRANCH" --json number --jq '.[0].number' 2>/dev/null || true)
           if [ -z "$EXISTING" ]; then
             gh pr create --repo "$GITHUB_REPOSITORY" \
               --base main --head "$BRANCH" \
               --title "chore: 同步上游更新 (${UP_SHA:0:8})" \
-              --body "自动检测到此 fork 落后于 jay3-yy/BiliPai。
-
-- fork main: $BASE_SHA
-- 上游 main: $UP_SHA
-
-请 review 后合并。如有冲突，请在本 PR 分支解决后再合并。" || echo "PR 创建失败（可能已存在），请检查"
+              --body "$BODY" || echo "PR 创建失败（可能已存在），请检查"
           else
             echo "已存在同步 PR #$EXISTING"
           fi
