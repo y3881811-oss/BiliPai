@@ -212,6 +212,10 @@ private suspend fun produceHomeCoverPreloadWindows(
     windowFlow: MutableStateFlow<HomeCoverPreloadWindow>,
 ) {
     var previousFirstVisibleIndex: Int? = null
+<<<<<<< HEAD
+=======
+    var lastDirection = HomeScrollDirection.IDLE
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     snapshotFlow {
         HomeCoverPreloadSample(
             scroll = gridState.scrollSample(),
@@ -226,13 +230,22 @@ private suspend fun produceHomeCoverPreloadWindows(
                 previousFirstVisibleIndex = previousFirstVisibleIndex,
                 currentFirstVisibleIndex = sample.scroll.firstVisibleIndex,
             )
+<<<<<<< HEAD
+=======
+            // 停止滑动本身也会发射样本。索引没变时沿用刚才的方向，避免回滚后又预取下方。
+            if (direction != HomeScrollDirection.IDLE) lastDirection = direction
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             previousFirstVisibleIndex = sample.scroll.firstVisibleIndex
             windowFlow.value = resolveHomeCoverPreloadWindow(
                 visibleVideoRange = sample.visibleVideoRange,
                 totalItemCount = totalItemCount,
                 columns = columns,
                 visibleRowCount = resolveHomeCoverVisibleRowCount(sample.scroll.visibleItemCount, columns),
+<<<<<<< HEAD
                 direction = direction,
+=======
+                direction = lastDirection,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 isScrolling = sample.isScrolling,
                 isDataSaverActive = isDataSaverActive,
                 isLowRamDevice = isLowRamDevice,

@@ -241,6 +241,11 @@ internal object VideoCardSourceInstances {
     fun isAttached(source: VideoCardSourceInstance): Boolean = source in sources
 }
 
+<<<<<<< HEAD
+=======
+internal data class VideoCardSharedIdentity(val bvid: String, val instanceId: Long)
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 /** 只登记卡片实例和实测位置；像素复用既有卡片录制层，不重复捕获。 */
 @Composable
 internal fun Modifier.videoCardSourceAnchor(
@@ -255,13 +260,25 @@ internal fun Modifier.videoCardSourceAnchor(
     landingStyle: NavigationReturnLandingStyle = NavigationReturnLandingStyle.CONTROL,
     // 卡片自身布局：系统接口落位按它取与引擎一致的压缩行程。
     sourceLayout: VideoCardSourceLayout? = null,
+<<<<<<< HEAD
+=======
+    sourceInstanceId: Long? = null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     onPositioned: ((LayoutCoordinates) -> Unit)? = null,
 ): Modifier {
     if (!enabled || bvid.isBlank()) return if (onPositioned == null) this else onPlaced(onPositioned)
     val view = LocalView.current
     val density = LocalDensity.current
     val direction = LocalLayoutDirection.current
+<<<<<<< HEAD
     val fallback = sharedSource ?: com.android.purebilibili.navigation3.rememberNavigationSharedContainerSource(bvid)
+=======
+    val fallback = sharedSource ?: com.android.purebilibili.navigation3.rememberNavigationSharedContainerSource(
+        if (sourceInstanceId == null) bvid else remember(bvid, sourceInstanceId) {
+            VideoCardSharedIdentity(bvid, sourceInstanceId)
+        },
+    )
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val source = remember(bvid, view, shape, density, direction, fallback, returnHandledByOwner) {
         VideoCardSourceInstance(bvid, view, shape, density, direction, fallback, returnHandledByOwner)
     }

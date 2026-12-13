@@ -186,10 +186,19 @@ internal fun shouldApplyPipParamsUpdate(
     modeChanged: Boolean,
     boundsChanged: Boolean,
     elapsedSinceLastUpdateMs: Long,
+<<<<<<< HEAD
     minUpdateIntervalMs: Long = 400L
 ): Boolean {
     if (!pipModeEnabled) return false
     if (modeChanged) return true
+=======
+    minUpdateIntervalMs: Long = 400L,
+    playbackStateChanged: Boolean = false,
+    initialBoundsAcquired: Boolean = false,
+): Boolean {
+    if (!pipModeEnabled) return false
+    if (modeChanged || playbackStateChanged || initialBoundsAcquired) return true
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     if (!boundsChanged) return false
     return elapsedSinceLastUpdateMs >= minUpdateIntervalMs
 }

@@ -41,7 +41,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.android.purebilibili.R
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.animation.entrance
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.adaptiveSquircleBackground
 import com.android.purebilibili.core.ui.AppSemanticAccentRole
@@ -265,6 +268,12 @@ internal fun SettingsRootCategoryListSection(
             com.android.purebilibili.core.store.SettingsManager.getAutoPlaySync(context)
         }
     )
+<<<<<<< HEAD
+=======
+    val completion by remember(context) {
+        com.android.purebilibili.core.store.SettingsManager.getPlaybackCompletionBehavior(context)
+    }.collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.PlaybackCompletionBehavior.STOP_AFTER_CURRENT)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val dynamicColorEnabled by remember(context) {
         com.android.purebilibili.core.store.SettingsManager.getDynamicColor(context)
     }.collectAsStateWithLifecycle(initialValue = true)
@@ -301,7 +310,12 @@ internal fun SettingsRootCategoryListSection(
                         sleepFadeEnabled = sleepFadeEnabled,
                         sleepFadeDurationSec = sleepFadeDurationSec,
                         loudnessEnabled = loudnessEnabled,
+<<<<<<< HEAD
                         autoPlayEnabled = autoPlayEnabled,
+=======
+                        autoPlayEnabled = autoPlayEnabled && completion ==
+                            com.android.purebilibili.core.store.PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                         fallbackSubtitle = defaultSubtitle,
                     )
                     else -> defaultSubtitle
@@ -1504,9 +1518,13 @@ internal fun SearchLandingPreferencesSection() {
 internal fun NetworkProxySection() {
     val context = LocalContext.current
     val siblingTints = rememberSettingsSiblingIconTints(2, paletteOffset = 2)
+<<<<<<< HEAD
     val proxySettings by NetworkProxyStore.settings.collectAsStateWithLifecycle(
         initialValue = remember(context) { NetworkProxyStore.getSync(context) }
     )
+=======
+    val proxySettings by NetworkProxyStore.settings.collectAsStateWithLifecycle()
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     var showProxyDialog by remember { mutableStateOf(false) }
 
     SettingsCardGroup {

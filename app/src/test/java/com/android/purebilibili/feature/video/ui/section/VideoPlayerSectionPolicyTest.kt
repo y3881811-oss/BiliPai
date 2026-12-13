@@ -114,6 +114,7 @@ class VideoPlayerSectionPolicyTest {
 
 
     @Test
+<<<<<<< HEAD
     fun autoFullscreen_snapshotDoesNotReenterAfterFullscreenPlayerIsRecreated() {
         assertFalse(
             shouldToggleAutoFullscreenForCurrentPlaybackSnapshot(
@@ -129,6 +130,8 @@ class VideoPlayerSectionPolicyTest {
     }
 
     @Test
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     fun coverCorner_sharedReturnKeepsFrozenSourceCardCorner() {
         assertEquals(
             18,
@@ -823,6 +826,17 @@ class VideoPlayerSectionPolicyTest {
 
     @Test
     fun foregroundSurfaceRecovery_kicksPlaybackOnlyWhenRenderChainLooksStuck() {
+<<<<<<< HEAD
+=======
+        assertFalse(
+            shouldKickPlaybackAfterSurfaceRecovery(
+                playWhenReady = true,
+                isPlaying = false,
+                playbackState = Player.STATE_READY,
+                suppressionReason = Player.PLAYBACK_SUPPRESSION_REASON_TRANSIENT_AUDIO_FOCUS_LOSS,
+            )
+        )
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         assertTrue(
             shouldKickPlaybackAfterSurfaceRecovery(
                 playWhenReady = true,
@@ -1207,6 +1221,7 @@ class VideoPlayerSectionPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun playbackReadyAutoFullscreen_enabledForPhonesInOrientationDrivenMode() {
         assertTrue(
             shouldAllowPlaybackStateAutoFullscreen(
@@ -1284,6 +1299,19 @@ class VideoPlayerSectionPolicyTest {
                 isFullscreen = false
             )
         )
+=======
+    fun autoFullscreenRequiresANewPlaybackEventAndOnlyEntersOnce() {
+        fun enter(changed: Boolean = true, state: Int = Player.STATE_READY, play: Boolean = true,
+                  enabled: Boolean = true, fullscreen: Boolean = false, entered: Boolean = false) =
+            shouldEnterFullscreenOnPlaybackEvent(changed, state, play, enabled, fullscreen, entered)
+        assertTrue(enter())
+        assertFalse(enter(changed = false))
+        assertFalse(enter(state = Player.STATE_BUFFERING))
+        assertFalse(enter(play = false))
+        assertFalse(enter(enabled = false))
+        assertFalse(enter(fullscreen = true))
+        assertFalse(enter(entered = true))
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     }
 
     @Test
@@ -1315,6 +1343,7 @@ class VideoPlayerSectionPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun willContinueAfterCurrentItem_detectsMultiPartAndSeason() {
         assertTrue(
             resolveWillContinuePlaybackAfterCurrentItem(
@@ -1378,6 +1407,8 @@ class VideoPlayerSectionPolicyTest {
     }
 
     @Test
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     fun autoplayChromeAutoHide_triggersOnceAfterFirstFrameWhilePlaying() {
         assertTrue(
             shouldAutoHidePlayerChromeOnPlaybackStart(
@@ -2284,4 +2315,21 @@ class VideoPlayerSectionPolicyTest {
             )
         )
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun resolveVideoPlayerCoverMotionSpec_enablesSmoothFadeForFullscreenSwitchEvenWithoutSurfaceCrossfade() {
+        val spec = resolveVideoPlayerCoverMotionSpec(
+            forceCoverDuringReturnAnimation = false,
+            holdEntryCoverUnderlay = true,
+            surfaceRevealDurationMillis = 140,
+            surfaceCanCrossfade = false,
+            isFullscreenSwitch = true,
+        )
+        assertTrue(spec.shouldAnimateFade)
+        assertTrue(spec.enterFadeDurationMillis >= 160)
+        assertTrue(spec.exitFadeDurationMillis >= 220)
+    }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 }

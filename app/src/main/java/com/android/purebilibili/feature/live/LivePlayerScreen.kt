@@ -12,6 +12,10 @@ import com.android.purebilibili.core.player.isInMultiWindowPlaybackMode
 import com.android.purebilibili.core.player.rememberIsInMultiWindowPlaybackMode
 import com.android.purebilibili.core.player.withAppVideoDecoderDiagnostics
 import com.android.purebilibili.core.player.withAppVideoDecoderPreference
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.video.state.applyAppPlaybackDefaults
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
 import com.android.purebilibili.core.ui.common.verticalPriorityHorizontalPagerSwipe
 import com.android.purebilibili.core.ui.components.appGlassMenuSource
@@ -168,6 +172,12 @@ import com.android.purebilibili.feature.video.ui.components.VideoAspectRatio
 import com.android.purebilibili.feature.video.player.PlayerKeyAction
 import com.android.purebilibili.feature.video.player.resolvePlayerKeyAction
 import com.android.purebilibili.feature.video.ui.components.createVideoPlayerView
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.video.ui.section.BasicDesktopPlayerContextMenu
+import com.android.purebilibili.feature.video.ui.section.rememberVideoPlayerDesktopPointerState
+import com.android.purebilibili.feature.video.ui.section.withBasicDesktopPlayerPointerInteractions
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import com.android.purebilibili.feature.video.ui.section.PlayerPageBackdropCapture
 import com.android.purebilibili.feature.video.ui.section.PlayerPageBackdropCaptureEffect
 import com.android.purebilibili.feature.video.ui.section.playerOutputViewport
@@ -388,8 +398,13 @@ private fun LiveRoomScreen(
     var liveVideoSize by remember(roomId, siteId) { mutableStateOf(androidx.media3.common.VideoSize.UNKNOWN) }
     var videoScale by rememberSaveable(roomId, siteId) { mutableFloatStateOf(1f) }
     var videoAspectRatio by remember { mutableStateOf(VideoAspectRatio.FIT) }
+<<<<<<< HEAD
     val savedBackgroundPlaybackEnabled by remember(context) { SettingsManager.getBackgroundPlaybackEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = remember(context) { SettingsManager.getBackgroundPlaybackEnabledSync(context) })
+=======
+    val savedBackgroundPlaybackEnabled by remember(context) { SettingsManager.effectiveBackgroundPlayback(context) }
+        .collectAsStateWithLifecycle(initialValue = remember(context) { !SettingsManager.getStopPlaybackOnExitSync(context) && SettingsManager.getBackgroundPlaybackEnabledSync(context) })
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val autoEnterFullscreenEnabled by remember(context) {
         SettingsManager.getAutoEnterFullscreen(context)
     }.collectAsStateWithLifecycle(initialValue = false)
@@ -777,6 +792,7 @@ private fun LiveRoomScreen(
     }
 
     val exoPlayer = remember(dataSourceFactory) {
+<<<<<<< HEAD
         // 与视频/番剧/小窗播放器一致：显式声明媒体用途并接管音频焦点，
         // 否则直播忽略用户的 audio_focus_enabled 开关，被其他音频短暂抢占后偶发丢声。
         val handleAudioFocus = SettingsManager.getAudioFocusEnabledSync(context)
@@ -784,11 +800,23 @@ private fun LiveRoomScreen(
             .setLoadControl(com.android.purebilibili.feature.video.state.createLiveLoadControl())
             .setRenderersFactory(
                 androidx.media3.exoplayer.DefaultRenderersFactory(context)
+=======
+        // 与视频/番剧/小窗播放器一致：统一使用应用音频渲染工厂、音频焦点、拔耳机暂停与唤醒锁策略，
+        // 避免熄屏后台听直播断流及缺失响度均衡 / FFmpeg 扩展音频解码。
+        val created = ExoPlayer.Builder(context)
+            .setLoadControl(com.android.purebilibili.feature.video.state.createLiveLoadControl())
+            .setRenderersFactory(
+                com.android.purebilibili.core.player.createAppAudioRenderersFactory(context)
+                    .setExtensionRendererMode(
+                        androidx.media3.exoplayer.DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON
+                    )
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                     .withAppVideoDecoderPreference(context)
             )
             .setMediaSourceFactory(DefaultMediaSourceFactory(dataSourceFactory))
             // Media3 1.11+ 默认开启动态调度；直播流对低延迟追帧更敏感，显式关闭以保留固定轮询追帧节奏。
             .experimentalSetDynamicSchedulingEnabled(false)
+<<<<<<< HEAD
             .setAudioAttributes(
                 AudioAttributes.Builder()
                     .setUsage(C.USAGE_MEDIA)
@@ -799,6 +827,19 @@ private fun LiveRoomScreen(
             .setHandleAudioBecomingNoisy(true)
             .build().withAppVideoDecoderDiagnostics(context).apply { playWhenReady = true }
     }
+=======
+            .applyAppPlaybackDefaults(
+                context = context,
+                applyFastSeek = false,
+            )
+            .build()
+            .withAppVideoDecoderDiagnostics(context)
+            .apply { playWhenReady = true }
+        com.android.purebilibili.core.lifecycle.AbandonableResource(created) {
+            if (!miniPlayerManager.isPlayerManaged(it)) it.release()
+        }
+    }.value
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val backgroundSession = com.android.purebilibili.feature.video.player.rememberPlayerBackgroundPlaybackSession(exoPlayer, "live:$bilibiliRoomId")
     val backgroundOverride by backgroundSession.selection.collectAsStateWithLifecycle()
     val backgroundPlaybackEnabled = backgroundOverride ?: savedBackgroundPlaybackEnabled
@@ -1239,10 +1280,29 @@ private fun LiveRoomScreen(
     }
 
     val playerContent = @Composable {
+<<<<<<< HEAD
+=======
+        val liveDesktopPointerState = rememberVideoPlayerDesktopPointerState()
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(roomColorTokens.baseBackgroundColor)
+<<<<<<< HEAD
+=======
+                .withBasicDesktopPlayerPointerInteractions(
+                    pointerState = liveDesktopPointerState,
+                    player = exoPlayer,
+                    isFullscreen = isFullscreen,
+                    isScreenLocked = isScreenLocked,
+                    isInPipMode = pipPresentation,
+                    controlsVisible = true,
+                    hasActiveOverlay = showDanmakuSettingsDialog || showStreamSourceSheet ||
+                        showVolumeDialog || showPlaybackPreferences || showPlayerInfoDialog ||
+                        showShutdownTimerDialog || showContributionRankSheet,
+                    allowSeek = false,
+                )
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 .then(
                     if (useTextureSurfaceForLivePlayer && sharedTransitionScope != null && animatedVisibilityScope != null) {
                         with(sharedTransitionScope) {
@@ -1499,7 +1559,15 @@ private fun LiveRoomScreen(
                     },
                     onSourceClick = { showStreamSourceSheet = true },
                     videoScale = videoScale,
+<<<<<<< HEAD
                     onScale = { zoom -> videoScale = (videoScale * zoom).coerceIn(0.5f, 3f) },
+=======
+                    onScale = { zoom ->
+                        val next = (videoScale * zoom).coerceIn(0.5f, 3f)
+                        val movingTowardOne = (videoScale > 1f && next <= videoScale) || (videoScale < 1f && next >= videoScale)
+                        videoScale = if (movingTowardOne && kotlin.math.abs(next - 1f) < 0.04f) 1f else next
+                    },
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                     onResetScale = { videoScale = 1f },
                     showPipButton = showLivePipButton,
                     canEnterPip = canEnterLivePip,
@@ -1552,6 +1620,28 @@ private fun LiveRoomScreen(
                 }
             }
 
+<<<<<<< HEAD
+=======
+            BasicDesktopPlayerContextMenu(
+                pointerState = liveDesktopPointerState,
+                isPlaying = exoPlayer.playWhenReady,
+                isFullscreen = isFullscreen,
+                danmakuEnabled = successState?.isDanmakuEnabled ?: true,
+                onTogglePlayPause = {
+                    if (exoPlayer.playWhenReady) exoPlayer.pause() else exoPlayer.play()
+                },
+                onToggleFullscreen = { toggleFullscreen() },
+                onToggleDanmaku = { toggleLiveDanmaku() },
+                onPipClick = if (canEnterLivePip && !pipPresentation) ({ enterLivePip() }) else null,
+                onScreenshotClick = { captureLiveScreenshot() },
+                copyLinkLabel = liveRoomTitle,
+                copyLinkUrlProvider = {
+                    if (bilibiliRoomId > 0L) "https://live.bilibili.com/$bilibiliRoomId" else null
+                },
+                onCopyLinkFeedback = showLiveFeedback,
+            )
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             if (successState?.isAudioOnly == true) {
                 Box(
                     modifier = Modifier
@@ -1749,7 +1839,11 @@ private fun LiveRoomScreen(
     val roomAppBar: @Composable () -> Unit = {
         val barStats by viewModel.liveRoomStats.collectAsStateWithLifecycle()
         val barClockActive = roomInfo.liveStartTime > 0L &&
+<<<<<<< HEAD
             liveHostLifecycleState.isAtLeast(Lifecycle.State.STARTED)
+=======
+            com.android.purebilibili.core.ui.rememberVisualWorkActive()
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         val barClock by produceState(
             System.currentTimeMillis(),
             roomInfo.roomId,
@@ -3110,6 +3204,10 @@ private fun LivePlaybackWindowLifecycleEffect(
                     if (shouldResumePlayback) {
                         exoPlayer.play()
                     } else if (shouldKickPlaybackAfterSurfaceRecovery(
+<<<<<<< HEAD
+=======
+                            suppressionReason = exoPlayer.playbackSuppressionReason,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             playWhenReady = exoPlayer.playWhenReady,
                             isPlaying = exoPlayer.isPlaying,
                             playbackState = exoPlayer.playbackState

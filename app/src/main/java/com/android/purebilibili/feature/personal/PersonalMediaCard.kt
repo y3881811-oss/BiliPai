@@ -246,6 +246,7 @@ internal fun PersonalMediaCardSkeleton(
     stacked: Boolean = false,
     horizontalCoverMaxWidthDp: Float? = null,
 ) {
+<<<<<<< HEAD
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
@@ -254,6 +255,24 @@ internal fun PersonalMediaCardSkeleton(
 
     AppSurface(
         modifier = modifier.then(animationGate.modifier)
+=======
+    val gateModifier: Modifier
+    val color: () -> Color
+    if (blockColor != null) {
+        gateModifier = Modifier
+        color = blockColor
+    } else {
+        val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
+            respectComponentMotion = false,
+        )
+        gateModifier = animationGate.modifier
+        color = rememberContentSkeletonBlockColor(rememberContentSkeletonPulseState(animated = animationGate.active))
+    }
+    val cardShape = AppShapes.container(ContainerLevel.Card)
+
+    AppSurface(
+        modifier = modifier.then(gateModifier)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             .fillMaxWidth(),
         shape = cardShape,
         color = AppSurfaceTokens.cardContainer(),

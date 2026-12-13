@@ -1297,7 +1297,11 @@
             android:name=".feature.video.VideoActivity"
             android:exported="true"
             android:resizeableActivity="true"
+<<<<<<< HEAD
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|uiMode|density|fontScale|layoutDirection"
+=======
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             android:supportsPictureInPicture="true"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.PureBiliBili.Main" />
@@ -1306,7 +1310,11 @@
             android:name=".navigation.NavigationCardActivity"
             android:exported="false"
             android:resizeableActivity="true"
+<<<<<<< HEAD
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|uiMode|density|fontScale|layoutDirection"
+=======
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             android:supportsPictureInPicture="true"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.PureBiliBili.Main" />

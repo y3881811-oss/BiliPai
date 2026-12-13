@@ -97,6 +97,11 @@ internal fun resolveVideoDetailShareActionText(
     }
 }
 
+<<<<<<< HEAD
+=======
+internal const val VIDEO_DETAIL_BASE_ACTION_COUNT = 7
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 internal fun resolveVideoDetailActionRowItemSpacing(actionCount: Int): Dp {
     return if (actionCount >= 6) 0.dp else 2.dp
 }
@@ -172,7 +177,11 @@ fun ActionButtonsRow(
     val shareIcon = rememberAppShareIcon()
     val watchLaterIcon = rememberAppWatchLaterIcon()
     val downloadIcon = rememberAppDownloadIcon()
+<<<<<<< HEAD
     val actionCount = 7 + if (showCommentAction) 1 else 0 // like/dislike/coin/fav/share/watchLater/cache[+comment]
+=======
+    val actionCount = VIDEO_DETAIL_BASE_ACTION_COUNT + if (showCommentAction) 1 else 0 // like/dislike/coin/fav/share/watchLater/cache[+comment]
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val itemSpacing = resolveVideoDetailActionRowItemSpacing(actionCount)
     val buttonHorizontalPadding = resolveVideoDetailActionButtonHorizontalPadding(actionCount)
 

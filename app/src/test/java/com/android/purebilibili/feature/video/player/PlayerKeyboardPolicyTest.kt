@@ -3,7 +3,13 @@ package com.android.purebilibili.feature.video.player
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.ui.input.key.KeyEvent
 import org.junit.Assert.assertEquals
+<<<<<<< HEAD
 import org.junit.Assert.assertNull
+=======
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import org.junit.Test
 
 class PlayerKeyboardPolicyTest {
@@ -285,4 +291,29 @@ class PlayerKeyboardPolicyTest {
             )
         )
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun twoPaneFallbackAllowsMediaShortcutsWhilePreservingListNavigationKeys() {
+        val space = createKeyEvent(AndroidKeyEvent.KEYCODE_SPACE)
+        val fullscreen = createKeyEvent(AndroidKeyEvent.KEYCODE_F)
+        val danmaku = createKeyEvent(AndroidKeyEvent.KEYCODE_D)
+        val mute = createKeyEvent(AndroidKeyEvent.KEYCODE_M)
+        val seekBackJ = createKeyEvent(AndroidKeyEvent.KEYCODE_J)
+        val arrowUp = createKeyEvent(AndroidKeyEvent.KEYCODE_DPAD_UP)
+        val arrowLeft = createKeyEvent(AndroidKeyEvent.KEYCODE_DPAD_LEFT)
+        val enter = createKeyEvent(AndroidKeyEvent.KEYCODE_ENTER)
+
+        assertTrue(isSafeTwoPaneFallbackPlayerKeyAction(space, PlayerKeyAction.PlayPause))
+        assertTrue(isSafeTwoPaneFallbackPlayerKeyAction(fullscreen, PlayerKeyAction.ToggleFullscreen))
+        assertTrue(isSafeTwoPaneFallbackPlayerKeyAction(danmaku, PlayerKeyAction.ToggleDanmaku))
+        assertTrue(isSafeTwoPaneFallbackPlayerKeyAction(mute, PlayerKeyAction.ToggleMute))
+        assertTrue(isSafeTwoPaneFallbackPlayerKeyAction(seekBackJ, PlayerKeyAction.SeekRelative(-10_000L)))
+
+        assertFalse(isSafeTwoPaneFallbackPlayerKeyAction(arrowUp, PlayerKeyAction.VolumeUp))
+        assertFalse(isSafeTwoPaneFallbackPlayerKeyAction(arrowLeft, PlayerKeyAction.SeekRelative(-5_000L)))
+        assertFalse(isSafeTwoPaneFallbackPlayerKeyAction(enter, PlayerKeyAction.ToggleFullscreen))
+    }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 }

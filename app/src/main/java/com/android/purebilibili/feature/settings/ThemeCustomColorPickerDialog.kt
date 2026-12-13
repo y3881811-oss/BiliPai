@@ -225,7 +225,11 @@ internal fun ThemeCustomColorPickerDialog(
                                 color = previewScheme.surface,
                                 shape = AppShapes.container(ContainerLevel.Field),
                             ) {
+<<<<<<< HEAD
                                 androidx.compose.material3.Text(localizedString(R.string.w16b_clr_sample_aa, "Aa 示例文字"), color = if (
+=======
+                                AppText(localizedString(R.string.w16b_clr_sample_aa, "Aa 示例文字"), color = if (
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                                     roleTarget == ThemeRoleColorTarget.LIGHT_SECONDARY_TEXT ||
                                     roleTarget == ThemeRoleColorTarget.DARK_SECONDARY_TEXT
                                 ) previewScheme.onSurfaceVariant else previewScheme.onSurface,

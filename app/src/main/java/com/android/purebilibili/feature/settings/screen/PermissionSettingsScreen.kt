@@ -49,7 +49,14 @@ import com.android.purebilibili.feature.settings.SettingsPageScrollHost
 import com.android.purebilibili.feature.cast.hasRawLocalNetworkAccess
 import com.android.purebilibili.feature.cast.localNetworkRuntimePermissions
 import androidx.lifecycle.Lifecycle
+<<<<<<< HEAD
 import androidx.lifecycle.LifecycleEventObserver
+=======
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.core.app.NotificationManagerCompat
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
 /**
  *  权限管理页面
@@ -120,7 +127,11 @@ fun PermissionSettingsContent(
                 iconResId = glyphs.selectResource(R.drawable.ph_bell_24, R.drawable.ms_notifications_24),
                 iconTint = rememberedSecondaryTextColor,
                 isNormal = false,
+<<<<<<< HEAD
                 alwaysGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+=======
+                customCheck = { NotificationManagerCompat.from(it).areNotificationsEnabled() }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             ),
             PermissionInfo(
                 nameResId = R.string.permission_background_service,
@@ -169,6 +180,7 @@ fun PermissionSettingsContent(
     // 检查权限状态
     var permissionStates by remember { mutableStateOf<Map<String, Boolean>>(emptyMap()) }
 
+<<<<<<< HEAD
     fun refreshPermissionStates() {
         permissionStates = permissions.associate { info ->
             info.permission to if (info.alwaysGranted) {
@@ -188,6 +200,19 @@ fun PermissionSettingsContent(
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
+=======
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(lifecycleOwner, permissions, context) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            permissionStates = withContext(Dispatchers.IO) {
+                permissions.filterNot { it.isNormal }.associate { info ->
+                    info.permission to (info.alwaysGranted || (info.customCheck?.invoke(context)
+                        ?: (ContextCompat.checkSelfPermission(context, info.permission) == PackageManager.PERMISSION_GRANTED)))
+                }
+            }
+        }
+    }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val scrollState = rememberScrollState()
     StatusBarScrollableContent(scrollState)
     Column(
@@ -214,8 +239,16 @@ fun PermissionSettingsContent(
                         if (index > 0) AppHorizontalDivider()
                         PermissionItem(
                             info = info,
+<<<<<<< HEAD
                             isGranted = permissionStates[info.permission] ?: false,
                             onOpenSettings = { openAppSettings(context) },
+=======
+                            isGranted = permissionStates[info.permission],
+                            onOpenSettings = {
+                                if (info.nameResId == R.string.permission_notifications) openSystemNotificationSettings(context)
+                                else openAppSettings(context)
+                            },
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                         )
                     }
                 }
@@ -268,7 +301,11 @@ private data class PermissionInfo(
 @Composable
 private fun PermissionItem(
     info: PermissionInfo,
+<<<<<<< HEAD
     isGranted: Boolean,
+=======
+    isGranted: Boolean?,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     onOpenSettings: (() -> Unit)?
 ) {
     val permissionIcon = rememberSettingsVector(info.iconResId)
@@ -329,14 +366,22 @@ private fun PermissionItem(
         }
 
         // 状态指示器
+<<<<<<< HEAD
         if (isGranted) {
+=======
+        if (isGranted == true) {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             AppIcon(
                 rememberSettingsVector(R.drawable.ph_check_circle_24, R.drawable.ms_check_circle_outline_24),
                 contentDescription = grantedLabel,
                 tint = grantedTint,
                 modifier = Modifier.size(22.dp)
             )
+<<<<<<< HEAD
         } else {
+=======
+        } else if (isGranted == false) {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             // 未授权时显示红色的 X
             AppIcon(
                 rememberSettingsVector(R.drawable.ph_x_circle_24, R.drawable.ms_cancel_24),
@@ -356,5 +401,25 @@ private fun openAppSettings(context: Context) {
         data = Uri.fromParts("package", context.packageName, null)
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
+<<<<<<< HEAD
     context.startActivity(intent)
+=======
+    try {
+        context.startActivity(intent)
+    } catch (_: android.content.ActivityNotFoundException) {
+        com.android.purebilibili.core.ui.AppStatusPillBus.showOrToast(context, context.getString(R.string.notify_open_settings_failed))
+    }
+}
+
+internal fun openSystemNotificationSettings(context: Context) {
+    try {
+        context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+            putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+        })
+    } catch (_: android.content.ActivityNotFoundException) {
+        openAppSettings(context)
+    } catch (_: SecurityException) {
+        openAppSettings(context)
+    }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 }

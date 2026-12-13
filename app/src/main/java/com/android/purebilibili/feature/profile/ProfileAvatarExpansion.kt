@@ -38,8 +38,26 @@ import kotlin.math.abs
 
 internal const val PROFILE_AVATAR_PULL_THRESHOLD = 0.33f
 private const val PROFILE_AVATAR_MAX_OVERPULL_FRACTION = 0.33f
+<<<<<<< HEAD
 internal val ProfileAvatarExpandEasing = AppMotionEasing.IosEaseInOut
 
+=======
+internal const val PROFILE_AVATAR_FULL_PREVIEW_OVERPULL_FRACTION = 0.55f
+internal val ProfileAvatarExpandEasing = AppMotionEasing.IosEaseInOut
+
+/** 头像已展开为顶部方图后继续下拉超过阈值，松手时展开为全图预览。 */
+internal fun shouldOpenProfileAvatarFullPreview(
+    isPulledDown: Boolean,
+    overPullPx: Float,
+    rangePx: Float,
+): Boolean {
+    if (!isPulledDown || rangePx <= 0f) return false
+    val maxOverPull = rangePx * PROFILE_AVATAR_MAX_OVERPULL_FRACTION
+    if (maxOverPull <= 0f) return false
+    return overPullPx >= maxOverPull * PROFILE_AVATAR_FULL_PREVIEW_OVERPULL_FRACTION
+}
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 internal fun profileAvatarExpandDuration(from: Float, to: Float, velocity: Float, density: Float): Int {
     val durationFactor = abs(velocity).coerceIn(1100f * density, 2000f * density) / (1100f * density)
     return (abs(to - from) * 250f / durationFactor).toInt().coerceAtLeast(1)
@@ -197,10 +215,18 @@ internal fun rememberProfileAvatarExpansionConnection(
     enabled: Boolean,
     rangeProvider: () -> Float,
     photoUrl: String,
+<<<<<<< HEAD
+=======
+    onExpandToFullPreview: (() -> Unit)? = null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 ): NestedScrollConnection {
     val scope = rememberCoroutineScope()
     val latestRange = rememberUpdatedState(rangeProvider)
     val latestPhotoUrl = rememberUpdatedState(photoUrl)
+<<<<<<< HEAD
+=======
+    val latestOnExpandToFullPreview = rememberUpdatedState(onExpandToFullPreview)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val density = LocalDensity.current.density
     val haptic = com.android.purebilibili.core.ui.rememberAppHapticFeedback(
         com.android.purebilibili.core.ui.AppHapticScene.NAVIGATION,
@@ -209,6 +235,11 @@ internal fun rememberProfileAvatarExpansionConnection(
         !com.android.purebilibili.core.ui.performance.isLowBlurBudgetForced()
     return remember(state, listState, enabled, density, motion, scope, haptic) {
         object : NestedScrollConnection {
+<<<<<<< HEAD
+=======
+            private var fullPreviewThresholdNotified = false
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             private fun settle(expanded: Boolean) {
                 haptic.performHapticFeedback(
                     if (expanded) androidx.compose.ui.hapticfeedback.HapticFeedbackType.GestureThresholdActivate
@@ -221,8 +252,17 @@ internal fun rememberProfileAvatarExpansionConnection(
 
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
                 if (!enabled || source != NestedScrollSource.UserInput || available.y >= 0f || state.offsetPx <= 0f) return Offset.Zero
+<<<<<<< HEAD
                 val consumed = state.dragBy(available.y, latestRange.value())
                 if (state.isPulledDown && state.fraction(latestRange.value()) < PROFILE_AVATAR_PULL_THRESHOLD) settle(false)
+=======
+                val range = latestRange.value()
+                val consumed = state.dragBy(available.y, range)
+                if (!shouldOpenProfileAvatarFullPreview(state.isPulledDown, state.overPullPx, range)) {
+                    fullPreviewThresholdNotified = false
+                }
+                if (state.isPulledDown && state.fraction(range) < PROFILE_AVATAR_PULL_THRESHOLD) settle(false)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 return Offset(0f, consumed)
             }
 
@@ -230,14 +270,43 @@ internal fun rememberProfileAvatarExpansionConnection(
                 if (!enabled || state.photoLoadStatus(latestPhotoUrl.value) != ProfileAvatarPhotoLoadStatus.Ready || source != NestedScrollSource.UserInput || available.y <= 0f ||
                     listState.firstVisibleItemIndex != 0 || listState.firstVisibleItemScrollOffset != 0 || latestRange.value() <= 0f
                 ) return Offset.Zero
+<<<<<<< HEAD
                 state.dragBy(available.y, latestRange.value())
                 if (!state.isPulledDown && state.fraction(latestRange.value()) >= PROFILE_AVATAR_PULL_THRESHOLD) settle(true)
+=======
+                val range = latestRange.value()
+                state.dragBy(available.y, range)
+                if (!state.isPulledDown && state.fraction(range) >= PROFILE_AVATAR_PULL_THRESHOLD) {
+                    settle(true)
+                } else if (
+                    latestOnExpandToFullPreview.value != null &&
+                    shouldOpenProfileAvatarFullPreview(state.isPulledDown, state.overPullPx, range)
+                ) {
+                    if (!fullPreviewThresholdNotified) {
+                        fullPreviewThresholdNotified = true
+                        haptic.performHapticFeedback(
+                            androidx.compose.ui.hapticfeedback.HapticFeedbackType.GestureThresholdActivate,
+                        )
+                    }
+                }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 return Offset(0f, available.y)
             }
 
             override suspend fun onPreFling(available: Velocity): Velocity {
                 if (!enabled || state.offsetPx <= 0f) return Velocity.Zero
+<<<<<<< HEAD
                 state.settle(state.isPulledDown, latestRange.value(), available.y, density, motion)
+=======
+                val range = latestRange.value()
+                val openFullPreview = latestOnExpandToFullPreview.value != null &&
+                    shouldOpenProfileAvatarFullPreview(state.isPulledDown, state.overPullPx, range)
+                fullPreviewThresholdNotified = false
+                if (openFullPreview) {
+                    latestOnExpandToFullPreview.value?.invoke()
+                }
+                state.settle(state.isPulledDown, range, available.y, density, motion)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 return Velocity(0f, available.y)
             }
         }

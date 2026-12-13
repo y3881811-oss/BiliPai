@@ -74,7 +74,10 @@ import androidx.compose.foundation.pager.rememberPagerState
 import com.android.purebilibili.core.ui.components.appVerticalScroll as verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.material.icons.Icons
+<<<<<<< HEAD
 import androidx.compose.material.icons.filled.ArrowBack
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PlayArrow
@@ -137,6 +140,12 @@ import com.android.purebilibili.core.ui.rememberAppPlayerChromeProfile
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.AppSurfaceTokens
 import com.android.purebilibili.core.ui.AppWindowSystemUiController
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.getWindowNavigationBarColor
+import com.android.purebilibili.core.ui.getWindowStatusBarColor
+import com.android.purebilibili.core.ui.rememberAppBackIcon
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import com.android.purebilibili.core.ui.setWindowNavigationBarColor
 import com.android.purebilibili.core.ui.setWindowStatusBarColor
 //  已改用 AppContentColors.accent()
@@ -355,7 +364,11 @@ internal fun CollapsedPlayerNavigationBar(
                             modifier = Modifier.size(AppChromeSizeTokens.MinimumTouchTarget),
                         ) {
                             AppIcon(
+<<<<<<< HEAD
                                 Icons.Filled.ArrowBack,
+=======
+                                rememberAppBackIcon(),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                                 contentDescription = "返回",
                                 tint = AppContentColors.primaryText(),
                             )
@@ -367,7 +380,11 @@ internal fun CollapsedPlayerNavigationBar(
                             modifier = Modifier.size(width = 42.dp, height = 34.dp).appElasticPress(),
                         ) {
                             AppIcon(
+<<<<<<< HEAD
                                 Icons.Filled.ArrowBack,
+=======
+                                rememberAppBackIcon(),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                                 contentDescription = "返回",
                                 tint = AppContentColors.primaryText(),
                             )
@@ -1519,8 +1536,13 @@ internal fun VideoDetailScreenStateHolder(
     var originalSystemBarsSnapshot by remember(window, insetsController) {
         mutableStateOf(
             resolveVideoDetailSystemBarsSnapshot(
+<<<<<<< HEAD
                 statusBarColor = window?.statusBarColor,
                 navigationBarColor = window?.navigationBarColor,
+=======
+                statusBarColor = window?.let(::getWindowStatusBarColor),
+                navigationBarColor = window?.let(::getWindowNavigationBarColor),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 lightStatusBars = insetsController?.isAppearanceLightStatusBars,
                 lightNavigationBars = insetsController?.isAppearanceLightNavigationBars,
                 systemBarsBehavior = insetsController?.systemBarsBehavior,
@@ -1547,8 +1569,13 @@ internal fun VideoDetailScreenStateHolder(
             ?.isVisible(visibilityType) ?: true
         if (!systemBarsVisible) return@SideEffect
         originalSystemBarsSnapshot = resolveVideoDetailSystemBarsSnapshot(
+<<<<<<< HEAD
             statusBarColor = hostWindow.statusBarColor,
             navigationBarColor = hostWindow.navigationBarColor,
+=======
+            statusBarColor = getWindowStatusBarColor(hostWindow),
+            navigationBarColor = getWindowNavigationBarColor(hostWindow),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             lightStatusBars = controller.isAppearanceLightStatusBars,
             lightNavigationBars = controller.isAppearanceLightNavigationBars,
             systemBarsBehavior = controller.systemBarsBehavior,
@@ -3058,7 +3085,23 @@ internal fun VideoDetailScreenStateHolder(
             moreMenuRequested = collapsedPlayerMoreRequested,
             moreMenuSource = collapsedPlayerMoreSource,
             onMoreMenuRequestConsumed = { collapsedPlayerMoreRequested = false },
+<<<<<<< HEAD
             modifier = layout.modifier.onPlaced { entryPlayerPlaced.value = true },
+=======
+            modifier = layout.modifier
+                .trackVideoDetailPipSourceBounds(
+                    videoPlayerBounds = playerHandlesAndQueue.videoPlayerBounds,
+                    freezeProvider = {
+                        isPipMode || shouldFreezeVideoDetailPlayerBounds(
+                            continuousPlayerMorphing = isContinuousPlayerMorphing,
+                            ownsCardTransition = transitionState.entryOwnsMiuixCardTransition,
+                            committedCardReturn = isCommittedCardReturn,
+                            exposure = videoCardDepthBackgroundState.exposureProvider(),
+                        )
+                    },
+                )
+                .onPlaced { entryPlayerPlaced.value = true },
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             animatedViewportWidth = layout.viewportWidth,
             viewportWidthProvider = layout.viewportWidthProvider,
             contentTopInset = layout.contentTopInset,
@@ -3199,8 +3242,14 @@ internal fun VideoDetailScreenStateHolder(
             foldPosture = appWindowAdaptiveInfo.posture,
             hingeOrientation = appWindowAdaptiveInfo.foldingFeature.hingeOrientation,
             hingeTopPx = appWindowAdaptiveInfo.foldingFeature.hingeBounds?.top,
+<<<<<<< HEAD
             windowWidthPx = with(fullscreenDensity) { configuration.screenWidthDp.dp.roundToPx() },
             windowHeightPx = with(fullscreenDensity) { configuration.screenHeightDp.dp.roundToPx() },
+=======
+            hingeBottomPx = appWindowAdaptiveInfo.foldingFeature.hingeBounds?.bottom,
+            windowWidthPx = with(fullscreenDensity) { effectiveLayoutWidthDp.dp.roundToPx() },
+            windowHeightPx = with(fullscreenDensity) { effectiveLayoutHeightDp.dp.roundToPx() },
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             density = fullscreenDensity.density,
         )
         // Tabletop 由播放器内部划分上屏媒体与下屏控制；其它物理遮挡铰链仍使用安全 pane。
@@ -3223,8 +3272,19 @@ internal fun VideoDetailScreenStateHolder(
                 collapseProgress = remember { mutableFloatStateOf(0f) },
             )
         } else null
+<<<<<<< HEAD
         val usesLargeScreenFullscreenHost =
             useTabletLayout && usesInWindowFullscreen && !isPipMode && !isPortraitFullscreen
+=======
+        val usesLargeScreenFullscreenHost = shouldEnableLargeScreenInWindowFullscreenHost(
+            useLargeScreenLayout = useTabletLayout,
+            isOrientationDrivenFullscreen = isOrientationDrivenFullscreen,
+            isTabletopPosture = tabletopPartition.isTabletop,
+            isInPipMode = isPipMode,
+            isPortraitFullscreen = isPortraitFullscreen,
+            isHingeSplitPane = fullscreenOccludingHingePresent,
+        )
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         val largeScreenInWindowFullscreenMotion = rememberLargeScreenInWindowFullscreenMotionState(
             enabled = usesLargeScreenFullscreenHost,
             isFullscreenMode = isFullscreenMode,
@@ -3309,7 +3369,11 @@ internal fun VideoDetailScreenStateHolder(
                         openCommentUrl = openCommentUrl,
                         isOnLeft = landscapeCommentPanelOnLeft,
                         closeProgress = landscapeCommentCloseProgress,
+<<<<<<< HEAD
                         screenWidthDp = configuration.screenWidthDp,
+=======
+                        screenWidthDp = effectiveLayoutWidthDp.toInt(),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                         onDismiss = {
                             commentActions.closeSubReply()
                             landscapeCommentPanelVisible = false
@@ -3851,6 +3915,12 @@ internal fun VideoDetailScreenStateHolder(
     VideoDetailPipPermissionDialog(playerHandlesAndQueue.showPipPermissionDialog)
     androidx.compose.runtime.CompositionLocalProvider(
         LocalPlaybackResumeFeedback provides playbackEventState,
+<<<<<<< HEAD
+=======
+        com.android.purebilibili.feature.video.ui.components.LocalDetailSweepAllowed provides
+            (isVisible && isScreenActive && isTransitionFinished && !isImmersivePlayback &&
+                !isReturnCoverOwnershipSessionActive && !keepLoadedContentForBackPreview),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         com.android.purebilibili.feature.video.ui.components.LocalVideoDetailLoadingTitle provides
             title.takeIf { currentBvid == bvid }.orEmpty(),
         com.android.purebilibili.feature.video.ui.components.LocalRelatedVideoCardLayout provides relatedVideoCardLayout,
@@ -5238,6 +5308,10 @@ private fun createVideoDetailPlaybackActions(
 ): VideoDetailPlaybackActions = VideoDetailPlaybackActions(
     resolveNextWatch = viewModel::resolveNextWatchSuggestion,
     playNextWatch = viewModel::playNextWatchSuggestion,
+<<<<<<< HEAD
+=======
+    playbackEnds = viewModel.playbackEnds,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     changeQuality = viewModel::changeQuality,
     reloadVideo = viewModel::reloadVideo,
     retryPlayback = viewModel::retry,

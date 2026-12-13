@@ -119,7 +119,11 @@ class PlaybackCoordinatorTest {
             repeatCurrent = { repeated = true },
             playNextInOrder = { _, _ -> false },
             playNextFromPlaylistLoop = { _, _ -> false },
+<<<<<<< HEAD
             autoContinue = { _, _ -> }
+=======
+            autoContinue = { _, _ -> false }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         )
 
         assertTrue(repeated)
@@ -135,14 +139,22 @@ class PlaybackCoordinatorTest {
             repeatCurrent = {},
             playNextInOrder = { _, _ -> false },
             playNextFromPlaylistLoop = { _, _ -> true },
+<<<<<<< HEAD
             autoContinue = { _, _ -> }
+=======
+            autoContinue = { _, _ -> false }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         )
 
         assertFalse(continued)
     }
 
     @Test
+<<<<<<< HEAD
     fun `executePlaybackEndAction should auto continue and return true`() {
+=======
+    fun `executePlaybackEndAction should auto continue and reflect real continuation result`() {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         val coordinator = PlaybackCoordinator(PlaybackSessionStore())
         var autoContinued = false
         var ignoredSavedProgress = false
@@ -157,6 +169,10 @@ class PlaybackCoordinatorTest {
                 autoContinued = true
                 ignoredSavedProgress = ignoreSavedProgress
                 startsPlayback = autoPlay
+<<<<<<< HEAD
+=======
+                true
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             }
         )
 
@@ -164,6 +180,18 @@ class PlaybackCoordinatorTest {
         assertTrue(ignoredSavedProgress)
         assertTrue(startsPlayback)
         assertTrue(continued)
+<<<<<<< HEAD
+=======
+
+        val endedAtTail = coordinator.executePlaybackEndAction(
+            action = PlaybackEndAction.AUTO_CONTINUE,
+            repeatCurrent = {},
+            playNextInOrder = { _, _ -> false },
+            playNextFromPlaylistLoop = { _, _ -> false },
+            autoContinue = { _, _ -> false }
+        )
+        assertFalse(endedAtTail)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     }
 
     @Test

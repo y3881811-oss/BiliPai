@@ -3274,6 +3274,10 @@ interface MessageApi {
 }
 
 object NetworkModule {
+<<<<<<< HEAD
+=======
+    @Volatile
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     var appContext: Context? = null
         private set
     private val appSessionCookieJar = AppSessionCookieJar()
@@ -3299,12 +3303,26 @@ object NetworkModule {
     fun init(context: Context, config: CoreNetworkConfig = CoreNetworkConfig()) {
         CoreNetworkRuntime.config = config
         appContext = context.applicationContext
+<<<<<<< HEAD
         com.android.purebilibili.core.store.NetworkProxyStore.init(context.applicationContext)
         com.android.purebilibili.core.store.AppDohStore.init(context.applicationContext)
         com.android.purebilibili.core.store.GithubMirrorStore.init(context.applicationContext)
         registerDnsInvalidationOnNetworkChange(context.applicationContext)
     }
 
+=======
+        dnsNetworkMonitorScope.launch { prewarmNetworkSettings(context.applicationContext) }
+        registerDnsInvalidationOnNetworkChange(context.applicationContext)
+    }
+
+    /** 在 IO 线程恢复实际使用的配置，避免在启动清单中重复维护偏好文件名。 */
+    fun prewarmNetworkSettings(context: Context) {
+        com.android.purebilibili.core.store.NetworkProxyStore.init(context)
+        com.android.purebilibili.core.store.AppDohStore.init(context)
+        com.android.purebilibili.core.store.GithubMirrorStore.init(context)
+    }
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     private fun registerDnsInvalidationOnNetworkChange(context: Context) {
         if (!dnsNetworkCallbackRegistered.compareAndSet(false, true)) return
         val appContext = context.applicationContext
@@ -3615,11 +3633,33 @@ object NetworkModule {
             .build()
     }
 
+<<<<<<< HEAD
     // HTTP 缓存目录必须落在应用私有 cacheDir；context 未就绪时不挂磁盘缓存，
     // 不能回退到 /tmp —— Android 上该路径不可写，okhttp3.Cache 重建目录会抛
     // "failed to create directory: /tmp/okhttp_cache" 并阻断清理缓存流程。
     private fun resolveHttpCacheDirectory(name: String): java.io.File? =
         appContext?.let { java.io.File(it.cacheDir, name) }
+=======
+    // HTTP 缓存目录必须落在应用私有 cacheDir，且仅由主进程独占；
+    // 轻量后台进程（:message / :playback / :web）跳过磁盘缓存，避免多进程并发写同一 OkHttp DiskLruCache 导致 journal 损坏。
+    // context 未就绪时不挂磁盘缓存，不能回退到 /tmp（Android 上不可写）。
+    private fun resolveHttpCacheDirectory(name: String): java.io.File? {
+        val context = appContext ?: return null
+        if (!isMainAppProcess(context)) return null
+        return java.io.File(context.cacheDir, name)
+    }
+
+    private fun isMainAppProcess(context: Context): Boolean {
+        val processName = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+            android.app.Application.getProcessName()
+        } else {
+            runCatching {
+                java.io.File("/proc/self/cmdline").readText().trim('\u0000', ' ', '\n', '\r')
+            }.getOrNull()
+        }
+        return processName.isNullOrBlank() || processName == context.packageName
+    }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
     private val sharedConnectionPool = okhttp3.ConnectionPool(
         maxIdleConnections = 10,

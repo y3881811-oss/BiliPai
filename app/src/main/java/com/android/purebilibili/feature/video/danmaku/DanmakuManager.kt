@@ -3208,6 +3208,7 @@ class DanmakuManager private constructor(
             textColor = color or 0xFF000000.toInt()
             this.isVipGradualColor = isVipGradualColor
             isSelf = true
+<<<<<<< HEAD
             
             // 尝试设置边框/背景
             try {
@@ -3239,6 +3240,9 @@ class DanmakuManager private constructor(
                 // 忽略
             }
             
+=======
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             // 设置弹幕类型 - 使用库的常量
             layerType = resolveDanmakuRenderLayerType(
                 type = mode,
@@ -3246,12 +3250,22 @@ class DanmakuManager private constructor(
             )
             textSizeScale = resolveBilibiliDanmakuFontScale(fontSize.toFloat())
         }
+<<<<<<< HEAD
         
         // 添加到缓存列表并排序
         // [核心修复] 必须按时间排序！渲染引擎依赖顺序数据，乱序会导致弹幕无法显示
         val visibleLocalDanmaku = applyDanmakuTypeFilters(listOf(danmakuData), emptyList()).first
         cachedDanmakuList = (cachedDanmakuList ?: emptyList()).plus(visibleLocalDanmaku).sortedBy { it.showAtTime }
         sourceDanmakuList = (sourceDanmakuList ?: emptyList()).plus(danmakuData).sortedBy { it.showAtTime }
+=======
+
+        // 添加到有序缓存列表（二分查找插入点，避免发送本地弹幕时在主线程重排全量弹幕表）
+        val visibleLocalDanmaku = applyDanmakuTypeFilters(listOf(danmakuData), emptyList()).first
+        if (visibleLocalDanmaku.isNotEmpty()) {
+            cachedDanmakuList = insertDanmakuSorted(cachedDanmakuList, visibleLocalDanmaku.first())
+        }
+        sourceDanmakuList = insertDanmakuSorted(sourceDanmakuList, danmakuData)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         Log.d(TAG, "📝 Added to cache and sorted, total: ${cachedDanmakuList?.size} danmakus")
         
         val ctrl = controller
@@ -3577,6 +3591,36 @@ fun rememberIsolatedDanmakuManager(sessionKey: Any): DanmakuManager {
     return rememberDanmakuManager(sessionKey)
 }
 
+<<<<<<< HEAD
+=======
+internal fun insertDanmakuSorted(
+    existing: List<DanmakuItem>?,
+    item: DanmakuItem,
+): List<DanmakuItem> {
+    if (existing.isNullOrEmpty()) return listOf(item)
+    val result = ArrayList<DanmakuItem>(existing.size + 1)
+    if (existing.last().showAtTime <= item.showAtTime) {
+        result.addAll(existing)
+        result.add(item)
+        return result
+    }
+    var low = 0
+    var high = existing.size
+    while (low < high) {
+        val mid = (low + high) ushr 1
+        if (existing[mid].showAtTime <= item.showAtTime) {
+            low = mid + 1
+        } else {
+            high = mid
+        }
+    }
+    result.addAll(existing.subList(0, low))
+    result.add(item)
+    result.addAll(existing.subList(low, existing.size))
+    return result
+}
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 internal fun resolveDanmakuRenderLayerType(
     type: Int,
     staticDanmakuToScroll: Boolean

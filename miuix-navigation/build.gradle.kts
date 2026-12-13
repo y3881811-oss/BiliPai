@@ -18,6 +18,15 @@ kotlin {
     compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21) }
 }
 
+<<<<<<< HEAD
+=======
+composeCompiler {
+    stabilityConfigurationFiles.add(
+        rootProject.layout.projectDirectory.file("compose_stability.conf")
+    )
+}
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 dependencies {
     api(platform(libs.androidx.compose.bom))
     api("androidx.compose.ui:ui")

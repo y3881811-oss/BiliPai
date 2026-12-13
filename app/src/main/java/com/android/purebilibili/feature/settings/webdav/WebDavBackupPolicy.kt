@@ -1,7 +1,12 @@
 package com.android.purebilibili.feature.settings.webdav
 
 import java.net.URLDecoder
+<<<<<<< HEAD
 import java.net.URI
+=======
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import okhttp3.HttpUrl.Companion.toHttpUrl
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import java.nio.charset.StandardCharsets
 import java.time.Instant
 import java.time.LocalDateTime
@@ -13,6 +18,10 @@ import java.util.Locale
 import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
 
+<<<<<<< HEAD
+=======
+private val SNAPSHOT_NAME = Regex("""bilipai-backup-[0-9]{8}-[0-9]{6}\.zip""")
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 private val RESPONSE_BLOCK_REGEX = Regex(
     pattern = "<[^>]*:?response[^>]*>(.*?)</[^>]*:?response>",
     options = setOf(RegexOption.DOT_MATCHES_ALL, RegexOption.IGNORE_CASE)
@@ -39,7 +48,10 @@ internal fun selectWebDavBackupsToPrune(
 
 data class WebDavBackupEntry(
     val fileName: String,
+<<<<<<< HEAD
     val href: String,
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val sizeBytes: Long,
     val lastModifiedEpochMs: Long
 )
@@ -108,7 +120,11 @@ internal fun normalizeWebDavRemoteDir(raw: String): String {
         .replace('\\', '/')
         .split('/')
         .map { it.trim() }
+<<<<<<< HEAD
         .filter { it.isNotEmpty() }
+=======
+        .filter { it.isNotEmpty() && it != "." && it != ".." }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
     if (parts.isEmpty()) return DEFAULT_WEBDAV_REMOTE_DIR
     return "/" + parts.joinToString("/")
@@ -127,7 +143,11 @@ internal fun parseWebDavBackupEntries(xml: String): List<WebDavBackupEntry> {
             val href = extractXmlTagValue(block, "href") ?: return@mapNotNull null
             val decodedHref = decodeXml(href)
             val fileName = extractFileNameFromHref(decodedHref) ?: return@mapNotNull null
+<<<<<<< HEAD
             if (!fileName.endsWith(".zip", ignoreCase = true)) return@mapNotNull null
+=======
+            if (!SNAPSHOT_NAME.matches(fileName)) return@mapNotNull null
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
             val size = extractXmlTagValue(block, "getcontentlength")
                 ?.trim()
@@ -140,11 +160,18 @@ internal fun parseWebDavBackupEntries(xml: String): List<WebDavBackupEntry> {
 
             WebDavBackupEntry(
                 fileName = fileName,
+<<<<<<< HEAD
                 href = decodedHref,
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 sizeBytes = size,
                 lastModifiedEpochMs = lastModifiedMs
             )
         }
+<<<<<<< HEAD
+=======
+        .distinctBy { it.fileName }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         .sortedWith(compareByDescending<WebDavBackupEntry> { it.lastModifiedEpochMs }
             .thenByDescending { it.fileName })
         .toList()
@@ -155,6 +182,7 @@ internal fun selectLatestWebDavBackup(entries: List<WebDavBackupEntry>): WebDavB
         .maxWithOrNull(compareBy<WebDavBackupEntry> { it.lastModifiedEpochMs }.thenBy { it.fileName })
 }
 
+<<<<<<< HEAD
 internal fun resolveWebDavDownloadUrl(baseUrl: String, hrefOrPath: String): String {
     val candidate = hrefOrPath.trim()
     if (candidate.startsWith("http://") || candidate.startsWith("https://")) {
@@ -168,6 +196,21 @@ internal fun resolveWebDavDownloadUrl(baseUrl: String, hrefOrPath: String): Stri
         return origin + candidate
     }
     return "$normalizedBase/$candidate"
+=======
+// 远端列表只提供快照文件名，读写均使用本次配置的同一目录。
+internal fun webDavSnapshotUrl(config: WebDavBackupConfig, fileName: String): String {
+    require(SNAPSHOT_NAME.matches(fileName))
+    val directory = normalizeWebDavRemoteDir(config.remoteDir).removePrefix("/")
+    return normalizeWebDavBaseUrl(config.baseUrl).toHttpUrl().newBuilder()
+        .addPathSegments(directory)
+        .addPathSegment(fileName)
+        .build().toString()
+}
+
+internal fun validWebDavBaseUrl(raw: String): Boolean {
+    val url = raw.trim().toHttpUrlOrNull() ?: return false
+    return url.username.isEmpty() && url.password.isEmpty() && url.query == null && url.fragment == null
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 }
 
 private fun extractXmlTagValue(block: String, localTagName: String): String? {
@@ -182,7 +225,11 @@ private fun extractXmlTagValue(block: String, localTagName: String): String? {
 private fun extractFileNameFromHref(href: String): String? {
     val normalized = href.trim()
     if (normalized.endsWith("/")) return null
+<<<<<<< HEAD
     val segment = normalized.substringAfterLast('/', missingDelimiterValue = "")
+=======
+    val segment = normalized.substringAfterLast('/')
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     if (segment.isBlank()) return null
     return runCatching {
         URLDecoder.decode(segment, StandardCharsets.UTF_8.name())

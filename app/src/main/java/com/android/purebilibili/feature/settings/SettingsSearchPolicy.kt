@@ -1154,6 +1154,19 @@ private fun settingsSearchCatalog(
     }
 }
 
+<<<<<<< HEAD
+=======
+internal class LocalizedSettingsCache<T : Any>(private val build: () -> T) {
+    @Volatile private var cached: Pair<String, T>? = null
+
+    operator fun invoke(): T {
+        val locale = settingsSearchLocaleTag()
+        return cached?.takeIf { it.first == locale }?.second
+            ?: build().also { cached = locale to it }
+    }
+}
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 private fun settingsSearchLocaleTag(): String =
     com.android.purebilibili.core.network.NetworkModule.appContext
         ?.resources?.configuration?.locales?.toLanguageTags().orEmpty()

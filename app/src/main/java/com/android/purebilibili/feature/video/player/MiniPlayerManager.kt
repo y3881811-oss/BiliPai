@@ -8,6 +8,10 @@ import androidx.datastore.preferences.core.edit
 import com.android.purebilibili.core.player.withAppVideoDecoderDiagnostics
 import com.android.purebilibili.core.player.withAppVideoDecoderPreference
 import com.android.purebilibili.core.player.withDynamicScheduling
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.video.state.applyAppPlaybackDefaults
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
 import coil3.request.allowHardware
 import coil3.request.transformations
@@ -118,19 +122,34 @@ internal fun shouldShowInAppMiniPlayerByPolicy(
     isNavigatingToVideo: Boolean,
     stopPlaybackOnExit: Boolean,
     forcedByUser: Boolean = false,
+<<<<<<< HEAD
 ): Boolean {
     if (stopPlaybackOnExit && !forcedByUser) return false
     // forcedByUser：用户点了播放器上的小窗按钮。那是显式意图，不该被
     // 「小窗播放模式 = 关闭」或「离开时停止」挡住，否则按钮点下去什么都不发生。
+=======
+    backgroundPlaybackEnabled: Boolean = true,
+): Boolean {
+    if ((stopPlaybackOnExit || !backgroundPlaybackEnabled) && !forcedByUser) return false
+    // forcedByUser：用户点了播放器上的小窗按钮。那是显式意图，不该被
+    // 「小窗播放模式 = 关闭」「关闭后台播放」或「离开时停止」挡住，否则按钮点下去什么都不发生。
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     return (mode.supportsInAppMiniPlayer || forcedByUser) && isActive && !isNavigatingToVideo
 }
 
 internal fun shouldEnterPipByPolicy(
     mode: SettingsManager.MiniPlayerMode,
     isActive: Boolean,
+<<<<<<< HEAD
     stopPlaybackOnExit: Boolean
 ): Boolean {
     if (stopPlaybackOnExit) return false
+=======
+    stopPlaybackOnExit: Boolean,
+    backgroundPlaybackEnabled: Boolean = true,
+): Boolean {
+    if (stopPlaybackOnExit || !backgroundPlaybackEnabled) return false
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     return mode.supportsSystemPip && isActive
 }
 
@@ -142,12 +161,23 @@ internal fun shouldContinueBackgroundAudioByPolicy(
     stopPlaybackOnExit: Boolean,
     shouldKeepPlaybackForPipTransition: Boolean = false,
     keepForAudioNowPlaying: Boolean = false,
+<<<<<<< HEAD
 ): Boolean {
     if (stopPlaybackOnExit) return false
     if (!isActive) return false
     if (isLeavingByNavigation && mode == SettingsManager.MiniPlayerMode.OFF) return false
     if (keepForAudioNowPlaying) return true
     if (!backgroundPlaybackEnabled) return false
+=======
+    sessionOverride: Boolean? = null,
+): Boolean {
+    // 临时开启仅允许当前内容切后台或锁屏播放，返回离开仍受全局停止设置约束。
+    if (stopPlaybackOnExit && (isLeavingByNavigation || sessionOverride != true)) return false
+    if (!isActive) return false
+    if (isLeavingByNavigation && mode == SettingsManager.MiniPlayerMode.OFF) return false
+    if (keepForAudioNowPlaying) return true
+    if (!(sessionOverride ?: backgroundPlaybackEnabled)) return false
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     if (isLeavingByNavigation) return false
     return when (mode) {
         SettingsManager.MiniPlayerMode.OFF -> true
@@ -394,7 +424,11 @@ internal fun shouldRefreshVideoFrameOnEnterForeground(
     return !retainedBackgroundAudio &&
         hadSavedTrackParams &&
         hasMediaItems &&
+<<<<<<< HEAD
         playbackState != Player.STATE_IDLE
+=======
+        playbackState != Player.STATE_IDLE && playbackState != Player.STATE_ENDED
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 }
 
 internal fun shouldKickPlaybackAfterForegroundTrackRestore(
@@ -404,7 +438,11 @@ internal fun shouldKickPlaybackAfterForegroundTrackRestore(
     hasForegroundResumeIntent: Boolean = false,
     isLeavingByNavigation: Boolean = false
 ): Boolean {
+<<<<<<< HEAD
     if (isLeavingByNavigation) return false
+=======
+    if (isLeavingByNavigation || playbackState == Player.STATE_ENDED) return false
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     return hadSavedTrackParams &&
         (playWhenReady || hasForegroundResumeIntent) &&
         playbackState != Player.STATE_IDLE
@@ -1099,7 +1137,16 @@ class MiniPlayerManager private constructor(private val context: Context) :
         if (remoteAudio.active || remoteTransferJob?.isActive == true) return
         val local = player ?: return
         val state = cachedUiState ?: return
+<<<<<<< HEAD
         if (!local.playWhenReady || !shouldContinueBackgroundAudio()) return
+=======
+        if (!local.playWhenReady || local.playbackSuppressionReason != Player.PLAYBACK_SUPPRESSION_REASON_NONE ||
+            !shouldContinueBackgroundAudio()
+        ) return
+        val transferBvid = currentBvid
+        val transferCid = currentCid
+        val transferItem = local.currentMediaItem ?: return
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         val rawQueue = PlaylistManager.playlist.value
         val rawIndex = rawQueue.indexOfFirst {
             it.bvid == currentBvid && currentCid > 0L && it.cid == currentCid
@@ -1149,6 +1196,12 @@ class MiniPlayerManager private constructor(private val context: Context) :
             try {
                 transferred = remoteAudio.transfer(request) {
                     if (player !== local || pageOwnership.isRetained(local) || !AudioNowPlayingSession.active.value ||
+<<<<<<< HEAD
+=======
+                        currentBvid != transferBvid || currentCid != transferCid ||
+                        local.currentMediaItem != transferItem || local.playbackState == Player.STATE_ENDED ||
+                        local.playbackSuppressionReason != Player.PLAYBACK_SUPPRESSION_REASON_NONE ||
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                         !local.playWhenReady || !shouldContinueBackgroundAudio() ||
                         sleepTimerFor(local) != request.sleepTimer ||
                         isLiveMode || isSystemPipActive || isMiniMode) null else {
@@ -1624,6 +1677,13 @@ class MiniPlayerManager private constructor(private val context: Context) :
             playbackState = currentPlayer.playbackState
         )
         val shouldKeepBackgroundAudio = shouldContinueBackgroundAudio()
+<<<<<<< HEAD
+=======
+        // 播放器创建后可能在菜单里开启后台播放，锁屏前同步本次会话的唤醒策略。
+        if (shouldKeepBackgroundAudio) {
+            currentPlayer.setWakeMode(resolvePlaybackWakeMode(getCurrentMode(), stopPlaybackOnExit = false))
+        }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         val shouldPauseOnBackground = shouldPauseBufferingOnEnterBackground(
             shouldPauseBuffering = shouldPauseBuffering,
             shouldContinueBackgroundAudio = shouldKeepBackgroundAudio
@@ -1868,20 +1928,34 @@ class MiniPlayerManager private constructor(private val context: Context) :
         if (shouldPrepareForegroundPlayback || shouldPrepareAfterIdleRelease) {
             currentPlayer.prepare()
         }
+<<<<<<< HEAD
         if (shouldKickPlaybackAfterForegroundTrackRestore(
+=======
+        if (currentPlayer.playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE &&
+            (shouldKickPlaybackAfterForegroundTrackRestore(
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 hadSavedTrackParams = restoredVideoTrackNow,
                 playWhenReady = currentPlayer.playWhenReady,
                 playbackState = currentPlayer.playbackState,
                 hasForegroundResumeIntent = foregroundResumeIntent,
                 isLeavingByNavigation = isLeavingByNavigation
             )
+<<<<<<< HEAD
             || shouldPrepareForegroundPlayback
+=======
+            || shouldPrepareForegroundPlayback)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         ) {
             currentPlayer.playWhenReady = true
             currentPlayer.play()
             foregroundResumeIntent = false
             Logger.d(TAG, "▶️ 前台模式：恢复视频轨道后主动唤醒渲染链路")
+<<<<<<< HEAD
         } else if (shouldResumePlaybackOnEnterForeground(
+=======
+        } else if (currentPlayer.playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE &&
+            shouldResumePlaybackOnEnterForeground(
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 playWhenReady = currentPlayer.playWhenReady,
                 isPlaying = currentPlayer.isPlaying,
                 playbackState = currentPlayer.playbackState
@@ -2017,6 +2091,12 @@ class MiniPlayerManager private constructor(private val context: Context) :
             backgroundLongIdleTeardownJob = null
             if (didApplyIdlePlaybackRelease) {
                 didApplyIdlePlaybackRelease = false
+<<<<<<< HEAD
+=======
+                currentPlayer.setWakeMode(
+                    resolvePlaybackWakeMode(getCurrentMode(), stopPlaybackOnExit = !shouldContinueBackgroundAudio())
+                )
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 if (currentPlayer.mediaItemCount > 0 && currentPlayer.playbackState == Player.STATE_IDLE) {
                     currentPlayer.prepare()
                 }
@@ -2076,6 +2156,33 @@ class MiniPlayerManager private constructor(private val context: Context) :
      * 供系统 PIP 的 sourceRectHint 做无缝过渡；无小窗时为 null。
      */
     var miniPlayerSourceBoundsPx by mutableStateOf<android.graphics.Rect?>(null)
+<<<<<<< HEAD
+=======
+
+    /** 详情页/全屏播放槽在窗口坐标系中的最新像素边界，供 onUserLeaveHint 兜底保留 sourceRectHint。 */
+    @Volatile
+    private var activeVideoSourceBoundsOwner: Any? = null
+
+    @Volatile
+    private var activeVideoSourceBoundsPx: android.graphics.Rect? = null
+
+    fun updateActiveVideoSourceBounds(owner: Any, bounds: android.graphics.Rect?) {
+        activeVideoSourceBoundsOwner = owner
+        activeVideoSourceBoundsPx = bounds?.takeUnless { it.isEmpty }?.let { android.graphics.Rect(it) }
+    }
+
+    fun clearActiveVideoSourceBounds(owner: Any) {
+        if (activeVideoSourceBoundsOwner === owner) {
+            activeVideoSourceBoundsOwner = null
+            activeVideoSourceBoundsPx = null
+        }
+    }
+
+    fun resolvePipSourceBoundsPx(): android.graphics.Rect? {
+        val candidate = if (isMiniMode) miniPlayerSourceBoundsPx else activeVideoSourceBoundsPx
+        return candidate?.takeUnless { it.isEmpty }?.let { android.graphics.Rect(it) }
+    }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     
     // 🚀 [新增] 导航抑制标志：在导航到视频页面期间不显示小窗
     var isNavigatingToVideo by mutableStateOf(false)
@@ -2767,17 +2874,39 @@ class MiniPlayerManager private constructor(private val context: Context) :
      * 判断是否应该显示应用内小窗（返回首页时）
      *  只有 IN_APP_ONLY 模式才显示应用内悬浮小窗
      */
+<<<<<<< HEAD
     fun shouldShowInAppMiniPlayer(): Boolean {
         val mode = getCurrentMode()
         val stopPlaybackOnExit = SettingsManager.getStopPlaybackOnExitSync(context)
+=======
+    private fun resolveEffectiveBackgroundPlaybackEnabled(): Boolean {
+        val backgroundKey = if (isLiveMode) "live:$currentRoomId" else currentBvid?.takeIf { it.isNotBlank() }?.let { "video:$it" }
+        return remoteBackgroundOverride?.takeIf {
+            remoteAudio.active && it.first == currentBvid
+        }?.second ?: PlayerBackgroundPlaybackSessions.effective(
+            player, backgroundKey, SettingsManager.getBackgroundPlaybackEnabledSync(context),
+        )
+    }
+
+    fun shouldShowInAppMiniPlayer(): Boolean {
+        val mode = getCurrentMode()
+        val stopPlaybackOnExit = SettingsManager.getStopPlaybackOnExitSync(context)
+        val backgroundPlaybackEnabled = resolveEffectiveBackgroundPlaybackEnabled()
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         val result = shouldShowInAppMiniPlayerByPolicy(
             mode = mode,
             isActive = isActive && !isPageOwnedSession,
             isNavigatingToVideo = isNavigatingToVideo,
             stopPlaybackOnExit = stopPlaybackOnExit,
             forcedByUser = forcedMiniMode,
+<<<<<<< HEAD
         )
         Logger.d(TAG, "📲 shouldShowInAppMiniPlayer: mode=$mode, isActive=$isActive, navigating=$isNavigatingToVideo, result=$result")
+=======
+            backgroundPlaybackEnabled = backgroundPlaybackEnabled,
+        )
+        Logger.d(TAG, "📲 shouldShowInAppMiniPlayer: mode=$mode, bgPlay=$backgroundPlaybackEnabled, isActive=$isActive, navigating=$isNavigatingToVideo, result=$result")
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         return result
     }
     
@@ -2787,12 +2916,23 @@ class MiniPlayerManager private constructor(private val context: Context) :
     fun shouldEnterPip(): Boolean {
         val mode = getCurrentMode()
         val stopPlaybackOnExit = SettingsManager.getStopPlaybackOnExitSync(context)
+<<<<<<< HEAD
         val result = shouldEnterPipByPolicy(
             mode = mode,
             isActive = isActive && !isPageOwnedSession,
             stopPlaybackOnExit = stopPlaybackOnExit
         )
         Logger.d(TAG, " shouldEnterPip: mode=$mode, isActive=$isActive, result=$result")
+=======
+        val backgroundPlaybackEnabled = resolveEffectiveBackgroundPlaybackEnabled()
+        val result = shouldEnterPipByPolicy(
+            mode = mode,
+            isActive = isActive && !isPageOwnedSession,
+            stopPlaybackOnExit = stopPlaybackOnExit,
+            backgroundPlaybackEnabled = backgroundPlaybackEnabled,
+        )
+        Logger.d(TAG, " shouldEnterPip: mode=$mode, bgPlay=$backgroundPlaybackEnabled, isActive=$isActive, result=$result")
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         return result
     }
     
@@ -2806,6 +2946,7 @@ class MiniPlayerManager private constructor(private val context: Context) :
     fun shouldContinueBackgroundAudio(): Boolean {
         val mode = getCurrentMode()
         val backgroundKey = if (isLiveMode) "live:$currentRoomId" else currentBvid?.takeIf { it.isNotBlank() }?.let { "video:$it" }
+<<<<<<< HEAD
         val backgroundPlaybackEnabled = remoteBackgroundOverride?.takeIf {
             remoteAudio.active && it.first == currentBvid
         }?.second ?: PlayerBackgroundPlaybackSessions.effective(
@@ -2814,6 +2955,15 @@ class MiniPlayerManager private constructor(private val context: Context) :
         val stopPlaybackOnExit = SettingsManager.getStopPlaybackOnExitSync(context)
         return shouldContinueBackgroundAudioByPolicy(
             backgroundPlaybackEnabled = backgroundPlaybackEnabled,
+=======
+        val sessionOverride = remoteBackgroundOverride?.takeIf {
+            remoteAudio.active && it.first == currentBvid
+        }?.second ?: PlayerBackgroundPlaybackSessions.selection(player, backgroundKey)
+        val stopPlaybackOnExit = SettingsManager.getStopPlaybackOnExitSync(context)
+        return shouldContinueBackgroundAudioByPolicy(
+            backgroundPlaybackEnabled = SettingsManager.getBackgroundPlaybackEnabledSync(context),
+            sessionOverride = sessionOverride,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             mode = mode,
             isActive = isActive,
             isLeavingByNavigation = isLeavingByNavigation,
@@ -3116,6 +3266,7 @@ class MiniPlayerManager private constructor(private val context: Context) :
             val dataSourceFactory: DataSource.Factory =
                 PlaybackMediaCache.buildCachedDataSourceFactory(context, upstreamFactory)
 
+<<<<<<< HEAD
             val audioAttributes = AudioAttributes.Builder()
                 .setUsage(C.USAGE_MEDIA)
                 .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE)
@@ -3132,11 +3283,20 @@ class MiniPlayerManager private constructor(private val context: Context) :
             }.setExtensionRendererMode(
                 androidx.media3.exoplayer.DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON
             ).withAppVideoDecoderPreference(context)
+=======
+            // 复用公共音频渲染工厂与播放默认策略，避免与主播放器配置分叉。
+            val renderersFactory = com.android.purebilibili.core.player.createAppAudioRenderersFactory(context)
+                .setExtensionRendererMode(
+                    androidx.media3.exoplayer.DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON
+                )
+                .withAppVideoDecoderPreference(context)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             _player = ExoPlayer.Builder(context)
                 .setLoadControl(com.android.purebilibili.feature.video.state.createVideoLoadControl(context))
                 .setRenderersFactory(renderersFactory)
                 .setMediaSourceFactory(DefaultMediaSourceFactory(dataSourceFactory))
                 .withDynamicScheduling()
+<<<<<<< HEAD
                 .setAudioAttributes(
                     audioAttributes,
                     resolveHandleAudioFocusByPolicy(audioFocusEnabled = audioFocusEnabled)
@@ -3148,6 +3308,9 @@ class MiniPlayerManager private constructor(private val context: Context) :
                         stopPlaybackOnExit = stopPlaybackOnExit
                     )
                 )
+=======
+                .applyAppPlaybackDefaults(context)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 .build().withAppVideoDecoderDiagnostics(context)
                 .apply {
                     addListener(playerListener)
@@ -4282,7 +4445,13 @@ class MiniPlayerManager private constructor(private val context: Context) :
                 }
             }
             if (reason == Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST ||
+<<<<<<< HEAD
                 reason == Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_BECOMING_NOISY
+=======
+                reason == Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_BECOMING_NOISY ||
+                reason == Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_FOCUS_LOSS ||
+                reason == Player.PLAY_WHEN_READY_CHANGE_REASON_REMOTE
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             ) {
                 onBackgroundPlayWhenReadyChanged(playWhenReady)
                 if (!playWhenReady) releasePausedDetachedDetailBuffers()
@@ -4406,11 +4575,31 @@ class MiniPlayerManager private constructor(private val context: Context) :
         pushNotification(title, artist, bitmap = null)
         notificationMetadataJob?.cancel()
         if (shouldReloadArtwork) {
+<<<<<<< HEAD
             notificationMetadataJob = scope.launch(Dispatchers.IO) {
                 val bitmap = loadBitmap(effectiveCoverUrl)
                 if (bitmap != null) {
                     launch(Dispatchers.Main) {
                         pushNotification(title, artist, bitmap)
+=======
+            val expectedPlayer = currentPlayer
+            val expectedTitle = title
+            val expectedArtist = artist
+            val expectedCoverUrl = effectiveCoverUrl
+            notificationMetadataJob = scope.launch(Dispatchers.IO) {
+                val bitmap = loadBitmap(expectedCoverUrl)
+                if (bitmap != null) {
+                    launch(Dispatchers.Main) {
+                        if (!isActive ||
+                            player !== expectedPlayer ||
+                            currentTitle != expectedTitle ||
+                            currentOwner != expectedArtist ||
+                            currentCover != expectedCoverUrl
+                        ) {
+                            return@launch
+                        }
+                        pushNotification(expectedTitle, expectedArtist, bitmap)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                     }
                 }
             }

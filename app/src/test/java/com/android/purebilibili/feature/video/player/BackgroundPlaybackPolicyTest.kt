@@ -14,6 +14,31 @@ import kotlin.test.assertTrue
 class BackgroundPlaybackPolicyTest {
 
     @Test
+<<<<<<< HEAD
+=======
+    fun sessionBackgroundOptInDoesNotOverrideBackNavigationOrPip() {
+        fun continueAudio(leaving: Boolean, pip: Boolean) = shouldContinueBackgroundAudioByPolicy(
+            backgroundPlaybackEnabled = false,
+            mode = SettingsManager.MiniPlayerMode.SYSTEM_PIP,
+            isActive = true,
+            isLeavingByNavigation = leaving,
+            stopPlaybackOnExit = true,
+            shouldKeepPlaybackForPipTransition = pip,
+            sessionOverride = true,
+        )
+        assertTrue(continueAudio(leaving = false, pip = false))
+        assertFalse(continueAudio(leaving = true, pip = false))
+        assertFalse(continueAudio(leaving = false, pip = true))
+    }
+
+    @Test
+    fun endedMediaIsNotRepositionedOrRestartedWhenRestoringVideoTracks() {
+        assertFalse(shouldRefreshVideoFrameOnEnterForeground(true, true, Player.STATE_ENDED))
+        assertFalse(shouldKickPlaybackAfterForegroundTrackRestore(true, true, Player.STATE_ENDED, true))
+    }
+
+    @Test
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     fun inAppMiniPlayerShownOnlyWhenEligible() {
         assertTrue(
             shouldShowInAppMiniPlayerByPolicy(

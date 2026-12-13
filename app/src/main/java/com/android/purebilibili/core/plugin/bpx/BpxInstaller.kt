@@ -57,6 +57,7 @@ object BpxInstaller {
         context: Context,
         preview: BpxPreviewPackage,
         settingValues: Map<String, String> = emptyMap(),
+<<<<<<< HEAD
     ): Result<InstalledBpxRecord> = runCatching {
         val appContext = context.applicationContext
         val root = File(appContext.filesDir, "bpx_extensions").also { it.mkdirs() }
@@ -100,6 +101,53 @@ object BpxInstaller {
         }
         refreshState(appContext)
         record
+=======
+    ): Result<InstalledBpxRecord> = withContext(Dispatchers.IO) {
+        runCatching {
+            val appContext = context.applicationContext
+            val root = File(appContext.filesDir, "bpx_extensions").also { it.mkdirs() }
+            val safeId = preview.manifest.id.safeFileSegment()
+            val ext = if (preview.format == "json") "bpx.json" else "bpx.js"
+            val sourceFile = File(root, "$safeId.$ext")
+            val existing = metaFile(root, safeId).takeIf { it.isFile }?.let {
+                runCatching { json.decodeFromString(InstalledBpxRecord.serializer(), it.readText()) }.getOrNull()
+            }
+            val mergedSettings = existing?.settingValues.orEmpty() + settingValues.filterValues { it.isNotBlank() }
+            sourceFile.writeText(preview.rawSource)
+
+            val record = InstalledBpxRecord(
+                manifest = preview.manifest,
+                format = preview.format,
+                sha256 = preview.sha256,
+                sourceFileName = sourceFile.name,
+                installedAtMs = System.currentTimeMillis(),
+                enabled = true,
+                trippedCount = 0,
+                settingValues = mergedSettings,
+            )
+            metaFile(root, safeId).writeText(json.encodeToString(record))
+
+            val slots = preview.manifest.mounts.map { it.slot }.toSet()
+            if ("theme.skin" in slots && preview.manifest.skin != null) {
+                installSkinFromBpx(appContext, preview.manifest)
+            }
+            if ("feed.pipe" in slots && preview.manifest.rules.isNotEmpty()) {
+                JsonPluginManager.initialize(appContext)
+                val rulePlugin = JsonRulePlugin(
+                    id = preview.manifest.id,
+                    name = preview.manifest.name,
+                    description = preview.manifest.description,
+                    version = preview.manifest.version,
+                    author = preview.manifest.author.name,
+                    type = "feed",
+                    rules = preview.manifest.rules,
+                )
+                JsonPluginManager.installOrReplacePlugin(rulePlugin)
+            }
+            refreshState(appContext)
+            record
+        }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     }
 
     suspend fun setEnabled(context: Context, extensionId: String, enabled: Boolean) = withContext(Dispatchers.IO) {
@@ -111,10 +159,25 @@ object BpxInstaller {
             .getOrNull() ?: return@withContext
         val updated = current.copy(enabled = enabled, trippedCount = if (enabled) 0 else current.trippedCount)
         mf.writeText(json.encodeToString(updated))
+<<<<<<< HEAD
         if ("feed.pipe" in current.manifest.mounts.map { it.slot } && current.manifest.rules.isNotEmpty()) {
             JsonPluginManager.initialize(appContext)
             JsonPluginManager.setEnabled(extensionId, enabled)
         }
+=======
+        val slots = current.manifest.mounts.map { it.slot }.toSet()
+        if ("feed.pipe" in slots && current.manifest.rules.isNotEmpty()) {
+            JsonPluginManager.initialize(appContext)
+            JsonPluginManager.setEnabled(extensionId, enabled)
+        }
+        if ("theme.skin" in slots && current.manifest.skin != null) {
+            if (enabled) {
+                installSkinFromBpx(appContext, current.manifest)
+            } else {
+                deactivateSkinForBpx(appContext, current.manifest.id)
+            }
+        }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         refreshState(appContext)
     }
 
@@ -164,10 +227,21 @@ object BpxInstaller {
         mf.delete()
         current?.let { File(root, it.sourceFileName).delete() }
         File(File(appContext.filesDir, "bpx_storage"), safeId).deleteRecursively()
+<<<<<<< HEAD
         if (current != null && "feed.pipe" in current.manifest.mounts.map { it.slot }) {
             JsonPluginManager.initialize(appContext)
             JsonPluginManager.removePlugin(extensionId)
         }
+=======
+        val slots = current?.manifest?.mounts?.map { it.slot }?.toSet().orEmpty()
+        if (current != null && "feed.pipe" in slots) {
+            JsonPluginManager.initialize(appContext)
+            JsonPluginManager.removePlugin(extensionId)
+        }
+        if (current != null && "theme.skin" in slots) {
+            uninstallSkinForBpx(appContext, current.manifest.id)
+        }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         refreshState(appContext)
     }
 
@@ -240,4 +314,35 @@ object BpxInstaller {
             )
         )
     }
+<<<<<<< HEAD
+=======
+
+    private fun deactivateSkinForBpx(context: Context, skinId: String) {
+        val currentSelection = UiSkinSettingsStore.readSelection(context)
+        if (currentSelection.selectedSkinId == skinId && currentSelection.enabled) {
+            UiSkinSettingsStore.setSelection(
+                context = context,
+                selection = currentSelection.copy(enabled = false),
+            )
+        }
+    }
+
+    private fun uninstallSkinForBpx(context: Context, skinId: String) {
+        val currentSelection = UiSkinSettingsStore.readSelection(context)
+        if (currentSelection.selectedSkinId == skinId) {
+            UiSkinSettingsStore.setSelection(
+                context = context,
+                selection = currentSelection.copy(
+                    enabled = false,
+                    selectedSkinId = null,
+                    selectedInstallId = null,
+                ),
+            )
+        }
+        val store = UiSkinInstallStore.createDefault(context)
+        store.listInstalledPackages()
+            .filter { it.skinId == skinId }
+            .forEach { pkg -> store.deleteInstalledPackage(pkg.installId) }
+    }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 }

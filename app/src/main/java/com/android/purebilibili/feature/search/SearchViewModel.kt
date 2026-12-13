@@ -363,6 +363,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
         suggestJob = viewModelScope.launch {
             delay(180) // 防抖 180ms
             if (!searchAutocompleteEnabled) return@launch
+<<<<<<< HEAD
             val result = SearchRepository.getSuggestRich(trimmed)
             result.onSuccess { suggestions ->
                 if (!searchAutocompleteEnabled || trimmed != _uiState.value.query.trim()) return@onSuccess
@@ -387,6 +388,28 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
     
+=======
+            publishSuggestions(trimmed, emptyList())
+            val remote = SearchRepository.getSuggestRich(trimmed).getOrNull() ?: return@launch
+            publishSuggestions(trimmed, remote.map { it.toSearchSuggestionUiModel() })
+        }
+    }
+
+    private fun publishSuggestions(keyword: String, remote: List<SearchSuggestionUiModel>) {
+        if (!searchAutocompleteEnabled) return
+        _uiState.update { state ->
+            if (state.query.trim() != keyword) state else state.copy(
+                suggestions = mergeLocalHistoryWithSuggestions(
+                    query = keyword,
+                    history = if (state.globalPrivacyMode) emptyList() else state.historyList,
+                    remote = remote,
+                    maxItems = 15,
+                )
+            )
+        }
+    }
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     //  切换搜索类型
     fun setSearchType(type: SearchType) {
         val snapshot = _uiState.value
@@ -558,6 +581,10 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
     fun search(keyword: String, updateDraft: Boolean = true, isOrgQuery: Boolean = false) {
         val normalizedKeyword = keyword.trim()
         if (normalizedKeyword.isBlank()) return
+<<<<<<< HEAD
+=======
+        suggestJob?.cancel()
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         com.android.purebilibili.core.performance.PerformanceCapture.recordDataEvent("search", "query_submitted")
 
         val context = getApplication<android.app.Application>()

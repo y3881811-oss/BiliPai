@@ -237,6 +237,10 @@ class SettingsShareViewModel(
         fallbackError: String,
         action: suspend () -> Unit
     ) {
+<<<<<<< HEAD
+=======
+        if (_uiState.value.isBusy) return
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         viewModelScope.launch {
             _uiState.update {
                 it.copy(

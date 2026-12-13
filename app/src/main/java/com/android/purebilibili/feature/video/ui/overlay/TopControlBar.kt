@@ -157,6 +157,10 @@ fun TopControlBar(
     extraActions: (@Composable () -> Unit)? = null,
     topShortcut: (@Composable () -> Unit)? = null,
     onTopShortcutCapacityChanged: ((Boolean) -> Unit)? = null,
+<<<<<<< HEAD
+=======
+    showUpperBar: Boolean = true,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 ) {
     val policy = resolveTopControlBarLayoutPolicy(
         isPortrait = isPortrait,
@@ -226,6 +230,11 @@ fun TopControlBar(
     } else null
 
     val tabletopUpperHeight = com.android.purebilibili.core.util.LocalTabletopVideoHostHeightDp.current
+<<<<<<< HEAD
+=======
+    val tabletopLowerTop = com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp.current
+        ?: tabletopUpperHeight
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val relocateSecondaryToTabletopLower = isFullscreen && !simplifiedPortrait && tabletopUpperHeight != null
     val showCommentBtn = onCommentClick != null &&
         showTopItem(com.android.purebilibili.core.store.FullscreenTopBarItem.COMMENT)
@@ -555,14 +564,31 @@ fun TopControlBar(
     PlayerControlTouchBounds(height = policy.buttonHeightDp.dp) {
         if (relocateSecondaryToTabletopLower && tabletopUpperHeight != null) {
             Box(modifier = modifier.fillMaxSize()) {
+<<<<<<< HEAD
                 topBarContent(Modifier.align(Alignment.TopCenter))
                 if (hasSecondaryActionRow) {
                     // 悬停全屏将次级互动快捷栏下沉到下半屏顶部，避免压住上半屏视频画面。
+=======
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = showUpperBar,
+                    enter = androidx.compose.animation.fadeIn(OverlayChromeFadeSpec),
+                    exit = androidx.compose.animation.fadeOut(OverlayChromeFadeSpec),
+                    modifier = Modifier.align(Alignment.TopCenter),
+                ) {
+                    topBarContent(Modifier)
+                }
+                if (hasSecondaryActionRow) {
+                    // 悬停全屏将次级互动快捷栏下沉到铰链下缘以下的常驻操控区，避免压住上半屏画面与物理铰链。
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                     Box(
                         modifier = Modifier
                             .align(Alignment.TopCenter)
                             .fillMaxWidth()
+<<<<<<< HEAD
                             .padding(top = tabletopUpperHeight + 12.dp)
+=======
+                            .padding(top = (tabletopLowerTop ?: tabletopUpperHeight) + 12.dp)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             .windowInsetsPadding(playerControlHorizontalInsets(isFullscreen, isPortrait)),
                         contentAlignment = Alignment.Center,
                     ) {

@@ -62,12 +62,22 @@ fun ContentSkeletonBlock(
     color: Color,
     modifier: Modifier = Modifier,
     shape: Shape = AppShapes.container(ContainerLevel.Tag),
+<<<<<<< HEAD
 ) {
     Box(
         modifier = modifier
             .clip(shape)
             .background(color),
     )
+=======
+    sweep: (() -> Color)? = null,
+) {
+    if (sweep == null) {
+        Box(modifier = modifier.clip(shape).background(color))
+    } else {
+        Box(modifier = modifier.skeletonBackground(sweep, shape))
+    }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 }
 
 @Composable
@@ -327,6 +337,7 @@ fun MediaListRowSkeleton(
     blockColor: Color? = null,
     blockColorProvider: (() -> Color)? = null,
 ) {
+<<<<<<< HEAD
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
@@ -338,6 +349,26 @@ fun MediaListRowSkeleton(
     Row(
         modifier = modifier
             .then(animationGate.modifier)
+=======
+    val gateModifier: Modifier
+    val color: () -> Color
+    if (blockColorProvider != null) {
+        gateModifier = Modifier
+        color = blockColorProvider
+    } else if (blockColor != null) {
+        gateModifier = Modifier
+        color = { blockColor }
+    } else {
+        val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
+            respectComponentMotion = false,
+        )
+        gateModifier = animationGate.modifier
+        color = rememberContentSkeletonBlockColor(rememberContentSkeletonPulseState(animated = animationGate.active))
+    }
+    Row(
+        modifier = modifier
+            .then(gateModifier)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             .fillMaxWidth()
             .padding(contentPadding),
         verticalAlignment = Alignment.CenterVertically,
@@ -383,6 +414,7 @@ fun UserListRowSkeleton(
     blockColor: Color? = null,
     blockColorProvider: (() -> Color)? = null,
 ) {
+<<<<<<< HEAD
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
@@ -394,6 +426,26 @@ fun UserListRowSkeleton(
     Row(
         modifier = modifier
             .then(animationGate.modifier)
+=======
+    val gateModifier: Modifier
+    val color: () -> Color
+    if (blockColorProvider != null) {
+        gateModifier = Modifier
+        color = blockColorProvider
+    } else if (blockColor != null) {
+        gateModifier = Modifier
+        color = { blockColor }
+    } else {
+        val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
+            respectComponentMotion = false,
+        )
+        gateModifier = animationGate.modifier
+        color = rememberContentSkeletonBlockColor(rememberContentSkeletonPulseState(animated = animationGate.active))
+    }
+    Row(
+        modifier = modifier
+            .then(gateModifier)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -464,6 +516,10 @@ fun CommentListItemSkeleton(
     modifier: Modifier = Modifier,
     blockColor: Color? = null,
     slotIndex: Int = 0,
+<<<<<<< HEAD
+=======
+    blockColorProvider: (() -> Color)? = null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 ) {
     val color = blockColor ?: rememberCommentSkeletonBlockColor()
     val bodyLineCount = resolveCommentSkeletonBodyLineCount(slotIndex)
@@ -480,6 +536,10 @@ fun CommentListItemSkeleton(
         Row(verticalAlignment = Alignment.Top) {
             ContentSkeletonBlock(
                 color = color,
+<<<<<<< HEAD
+=======
+                sweep = blockColorProvider,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 shape = CircleShape,
                 modifier = Modifier.size(COMMENT_SKELETON_AVATAR_SIZE_DP.dp),
             )
@@ -487,6 +547,10 @@ fun CommentListItemSkeleton(
             Column(modifier = Modifier.weight(1f)) {
                 ContentSkeletonBlock(
                     color = color,
+<<<<<<< HEAD
+=======
+                    sweep = blockColorProvider,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                     modifier = Modifier
                         .fillMaxWidth(0.34f)
                         .height(COMMENT_SKELETON_NAME_HEIGHT_DP.dp),
@@ -494,6 +558,10 @@ fun CommentListItemSkeleton(
                 Spacer(modifier = Modifier.height(COMMENT_SKELETON_NAME_GAP_DP.dp))
                 ContentSkeletonBlock(
                     color = color,
+<<<<<<< HEAD
+=======
+                    sweep = blockColorProvider,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                     modifier = Modifier
                         .fillMaxWidth(0.46f)
                         .height(COMMENT_SKELETON_META_HEIGHT_DP.dp),
@@ -504,6 +572,10 @@ fun CommentListItemSkeleton(
         repeat(bodyLineCount) { line ->
             ContentSkeletonBlock(
                 color = color,
+<<<<<<< HEAD
+=======
+                sweep = blockColorProvider,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 modifier = Modifier
                     .fillMaxWidth(if (line == bodyLineCount - 1) 0.72f else 0.96f)
                     .height(COMMENT_SKELETON_BODY_HEIGHT_DP.dp),
@@ -519,6 +591,10 @@ fun CommentListItemSkeleton(
         ) {
             ContentSkeletonBlock(
                 color = color,
+<<<<<<< HEAD
+=======
+                sweep = blockColorProvider,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 modifier = Modifier
                     .fillMaxWidth(0.42f)
                     .height(COMMENT_SKELETON_ACTION_BAR_HEIGHT_DP.dp),
@@ -624,12 +700,20 @@ fun ArticleDetailSkeleton(
         userScrollEnabled = false,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+<<<<<<< HEAD
         item {
+=======
+        item(key = "article_detail_skeleton_title", contentType = "article_detail_skeleton_title") {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             ContentSkeletonBlock(blockColor, Modifier.fillMaxWidth(0.92f).height(28.dp))
             Spacer(Modifier.height(10.dp))
             ContentSkeletonBlock(blockColor, Modifier.fillMaxWidth(0.68f).height(28.dp))
         }
+<<<<<<< HEAD
         item {
+=======
+        item(key = "article_detail_skeleton_author", contentType = "article_detail_skeleton_author") {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             Row(verticalAlignment = Alignment.CenterVertically) {
                 ContentSkeletonBlock(blockColor, Modifier.size(42.dp), CircleShape)
                 Spacer(Modifier.width(12.dp))
@@ -640,7 +724,15 @@ fun ArticleDetailSkeleton(
                 }
             }
         }
+<<<<<<< HEAD
         lazyListItems(List(7) { it }) { index ->
+=======
+        lazyListItems(
+            items = List(7) { it },
+            key = { "article_detail_skeleton_line_$it" },
+            contentType = { "article_detail_skeleton_line" },
+        ) { index ->
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             ContentSkeletonBlock(
                 blockColor,
                 Modifier
@@ -664,7 +756,11 @@ fun PosterDetailSkeleton(
         userScrollEnabled = false,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+<<<<<<< HEAD
         item {
+=======
+        item(key = "poster_detail_skeleton_header", contentType = "poster_detail_skeleton_header") {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             Row {
                 ContentSkeletonBlock(
                     blockColor,
@@ -680,9 +776,23 @@ fun PosterDetailSkeleton(
                 }
             }
         }
+<<<<<<< HEAD
         item { ContentSkeletonBlock(blockColor, Modifier.fillMaxWidth().height(44.dp)) }
         item { ContentSkeletonBlock(blockColor, Modifier.fillMaxWidth(0.34f).height(20.dp)) }
         lazyListItems(List(4) { it }) { index ->
+=======
+        item(key = "poster_detail_skeleton_action", contentType = "poster_detail_skeleton_action") {
+            ContentSkeletonBlock(blockColor, Modifier.fillMaxWidth().height(44.dp))
+        }
+        item(key = "poster_detail_skeleton_section", contentType = "poster_detail_skeleton_section") {
+            ContentSkeletonBlock(blockColor, Modifier.fillMaxWidth(0.34f).height(20.dp))
+        }
+        lazyListItems(
+            items = List(4) { it },
+            key = { "poster_detail_skeleton_line_$it" },
+            contentType = { "poster_detail_skeleton_line" },
+        ) { index ->
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             ContentSkeletonBlock(
                 blockColor,
                 Modifier.fillMaxWidth(if (index == 3) 0.66f else 1f).height(15.dp),
@@ -714,7 +824,15 @@ fun ContentCategoryGridSkeleton(
         horizontalArrangement = Arrangement.spacedBy(spacing),
         verticalArrangement = Arrangement.spacedBy(spacing),
     ) {
+<<<<<<< HEAD
         lazyGridItems(List(safeColumns * rows.coerceAtLeast(1)) { it }) {
+=======
+        lazyGridItems(
+            items = List(safeColumns * rows.coerceAtLeast(1)) { it },
+            key = { "content_category_grid_skeleton_$it" },
+            contentType = { "content_category_grid_skeleton" },
+        ) {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 ContentSkeletonBlock(
                     blockColor,
@@ -745,14 +863,26 @@ fun TrendingListSkeleton(
         contentPadding = contentPadding,
         userScrollEnabled = false,
     ) {
+<<<<<<< HEAD
         item {
+=======
+        item(key = "trending_list_skeleton_banner", contentType = "trending_list_skeleton_banner") {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             ContentSkeletonBlock(
                 blockColor,
                 Modifier.fillMaxWidth().height(240.dp),
                 AppShapes.container(ContainerLevel.Card),
             )
         }
+<<<<<<< HEAD
         lazyListItems(List(itemCount.coerceAtLeast(0)) { it }) { index ->
+=======
+        lazyListItems(
+            items = List(itemCount.coerceAtLeast(0)) { it },
+            key = { "trending_list_skeleton_row_$it" },
+            contentType = { "trending_list_skeleton_row" },
+        ) { index ->
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

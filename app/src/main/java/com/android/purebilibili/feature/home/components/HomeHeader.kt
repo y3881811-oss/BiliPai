@@ -2266,7 +2266,11 @@ internal fun HomeHeader(
         collapsedIntoStatusBar = integratedCollapsedTopBar
     )
     val searchToTabsSpacing = topSearchMetrics.tabsSpacing
+<<<<<<< HEAD
     val tabHorizontalPadding by animateDpAsState(
+=======
+    val tabHorizontalPaddingState = animateDpAsState(
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         targetValue = resolveHomeTopTabHorizontalPadding(
             isTabFloating = isTabFloating,
             chromePolicy = topChromePolicy,
@@ -2274,17 +2278,29 @@ internal fun HomeHeader(
         animationSpec = AppMotionTokens.standardSpec(),
         label = "tabHorizontalPadding"
     )
+<<<<<<< HEAD
     val tabVerticalPadding by animateDpAsState(
+=======
+    val tabVerticalPaddingState = animateDpAsState(
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         targetValue = resolveHomeTopTabVerticalPaddingDp(isTabFloating).dp,
         animationSpec = AppMotionTokens.standardSpec(),
         label = "tabVerticalPadding"
     )
+<<<<<<< HEAD
     val tabVerticalOffset by animateDpAsState(
+=======
+    val tabVerticalOffsetState = animateDpAsState(
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         targetValue = resolveHomeTopTabYOffsetDp(isTabFloating).dp,
         animationSpec = AppMotionTokens.standardSpec(),
         label = "tabVerticalOffset"
     )
+<<<<<<< HEAD
     val tabShadowElevation by animateDpAsState(
+=======
+    val tabShadowElevationState = animateDpAsState(
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         targetValue = if (useDetachedTopTabDock && usesNativeContainerTreatment) {
             // Native (MIUIX) detached capsule dock always lifts a hair so the long pill
             // reads as a floating segment over the feed below.
@@ -2513,7 +2529,11 @@ internal fun HomeHeader(
             panelVerticalInset = panelVerticalInset,
             topLayoutOrder = topLayoutOrder,
             embedTopTabsInUnifiedPanel = embedTopTabsInUnifiedPanel,
+<<<<<<< HEAD
             tabVerticalOffset = tabVerticalOffset,
+=======
+            tabVerticalOffsetState = tabVerticalOffsetState,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             progressiveBlurBottomExtension = progressiveBlurBottomExtension,
             nativeProgressiveLayout = nativeProgressiveLayout,
             nativeProgressiveProtection = nativeProgressiveProtection,
@@ -2547,7 +2567,11 @@ internal fun HomeHeader(
         HomeHeaderTopTabsSlot(
             maxDockWidth = maxDockWidth,
             interactionBudget = interactionBudget,
+<<<<<<< HEAD
             tabShadowElevation = tabShadowElevation,
+=======
+            tabShadowElevationState = tabShadowElevationState,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             uiSkinDecoration = uiSkinDecoration,
             topChromeLiquidGlassEnabled = topChromeLiquidGlassEnabled,
             currentTabHeight = currentTabHeight,
@@ -2558,9 +2582,15 @@ internal fun HomeHeader(
             useUnifiedTopPanel = useUnifiedTopPanel,
             embedTopTabsInUnifiedPanel = embedTopTabsInUnifiedPanel,
             topChromePolicy = topChromePolicy,
+<<<<<<< HEAD
             tabHorizontalPadding = tabHorizontalPadding,
             tabVerticalPadding = tabVerticalPadding,
             tabVerticalOffset = tabVerticalOffset,
+=======
+            tabHorizontalPaddingState = tabHorizontalPaddingState,
+            tabVerticalPaddingState = tabVerticalPaddingState,
+            tabVerticalOffsetState = tabVerticalOffsetState,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             topTabInnerOwnsFloatingDockShell = topTabInnerOwnsFloatingDockShell,
             isTabFloating = isTabFloating,
             tabShape = tabShape,
@@ -2900,7 +2930,11 @@ private fun HomeHeaderMaterialLayers(
     panelVerticalInset: Dp,
     topLayoutOrder: HomeTopLayoutOrder,
     embedTopTabsInUnifiedPanel: Boolean,
+<<<<<<< HEAD
     tabVerticalOffset: Dp,
+=======
+    tabVerticalOffsetState: State<Dp>,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     progressiveBlurBottomExtension: Dp,
     nativeProgressiveLayout: Boolean,
     nativeProgressiveProtection: Boolean,
@@ -2960,7 +2994,11 @@ private fun HomeHeaderMaterialLayers(
     val protectionTabTop = statusBarHeight + panelVerticalInset +
         (if (topLayoutOrder == HomeTopLayoutOrder.SEARCH_THEN_TABS) {
             currentSearchHeight + currentTabToSearchSpacing
+<<<<<<< HEAD
         } else 0.dp) + (if (embedTopTabsInUnifiedPanel) 0.dp else tabVerticalOffset)
+=======
+        } else 0.dp) + (if (embedTopTabsInUnifiedPanel) 0.dp else tabVerticalOffsetState.value)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val protectionTabBottom = protectionTabTop + currentTabHeight
     val protectionContentBottom = maxOf(
         pinnedChromeContentHeight + panelVerticalInset * 2,
@@ -3078,7 +3116,11 @@ private fun HomeHeaderMaterialLayers(
 private fun HomeHeaderTopTabsSlot(
     maxDockWidth: Dp,
     interactionBudget: HomeInteractionMotionBudget,
+<<<<<<< HEAD
     tabShadowElevation: Dp,
+=======
+    tabShadowElevationState: State<Dp>,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     uiSkinDecoration: HomeUiSkinDecoration?,
     topChromeLiquidGlassEnabled: Boolean,
     currentTabHeight: Dp,
@@ -3089,9 +3131,15 @@ private fun HomeHeaderTopTabsSlot(
     useUnifiedTopPanel: Boolean,
     embedTopTabsInUnifiedPanel: Boolean,
     topChromePolicy: AppTopChromePolicy,
+<<<<<<< HEAD
     tabHorizontalPadding: Dp,
     tabVerticalPadding: Dp,
     tabVerticalOffset: Dp,
+=======
+    tabHorizontalPaddingState: State<Dp>,
+    tabVerticalPaddingState: State<Dp>,
+    tabVerticalOffsetState: State<Dp>,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     topTabInnerOwnsFloatingDockShell: Boolean,
     isTabFloating: Boolean,
     tabShape: androidx.compose.ui.graphics.Shape,
@@ -3160,7 +3208,11 @@ private fun HomeHeaderTopTabsSlot(
 ) {
     val effectiveTabShadowElevation = if (interactionBudget == HomeInteractionMotionBudget.REDUCED) {
         AppSpacingTokens.None
+<<<<<<< HEAD
     } else tabShadowElevation
+=======
+    } else tabShadowElevationState.value
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val renderTabs: @Composable () -> Unit = {
         Box(modifier = Modifier.fillMaxWidth()) {
             uiSkinDecoration?.topTabBackgroundImagePath?.let { tabBackground ->
@@ -3184,14 +3236,24 @@ private fun HomeHeaderTopTabsSlot(
                 tabHorizontalPadding = if (embedTopTabsInUnifiedPanel) {
                     resolveNonNegativeHomeTopPadding(resolveHomeTopEmbeddedTabHorizontalPadding(topChromePolicy))
                 } else {
+<<<<<<< HEAD
                     resolveNonNegativeHomeTopPadding(tabHorizontalPadding)
+=======
+                    resolveNonNegativeHomeTopPadding(tabHorizontalPaddingState.value)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 },
                 tabVerticalPadding = if (embedTopTabsInUnifiedPanel || topTabInnerOwnsFloatingDockShell) {
                     AppSpacingTokens.None
                 } else {
+<<<<<<< HEAD
                     resolveNonNegativeHomeTopPadding(tabVerticalPadding)
                 },
                 tabVerticalOffset = if (embedTopTabsInUnifiedPanel) AppSpacingTokens.None else tabVerticalOffset,
+=======
+                    resolveNonNegativeHomeTopPadding(tabVerticalPaddingState.value)
+                },
+                tabVerticalOffset = if (embedTopTabsInUnifiedPanel) AppSpacingTokens.None else tabVerticalOffsetState.value,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 isTabFloating = if (usePlainIllustratedTopTabs || embedTopTabsInUnifiedPanel) false else isTabFloating,
                 effectiveTabShadowElevation = if (embedTopTabsInUnifiedPanel) AppSpacingTokens.None else effectiveTabShadowElevation,
                 tabShape = if (useUnifiedTopPanel) {

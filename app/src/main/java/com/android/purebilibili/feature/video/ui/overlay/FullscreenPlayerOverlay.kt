@@ -304,6 +304,7 @@ private fun FullscreenPlayerOverlayContent(
         ?.takeIf { it.frame.player === player }
     val waitingForLandscape = fullscreenExpansion != null &&
         configuration.orientation != Configuration.ORIENTATION_LANDSCAPE
+<<<<<<< HEAD
     val tabletopLayoutPolicy = com.android.purebilibili.core.util.resolvePlayerTabletopLayoutPolicy(
         foldPosture = appWindowAdaptiveInfo.posture,
         hingeOrientation = appWindowAdaptiveInfo.foldingFeature.hingeOrientation,
@@ -312,6 +313,9 @@ private fun FullscreenPlayerOverlayContent(
         windowHeightPx = (configuration.screenHeightDp * density.density).toInt(),
         density = density.density,
     )
+=======
+    val tabletopLayoutPolicy = fullscreenTabletopLayout(appWindowAdaptiveInfo, configuration, density.density)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val scope = rememberCoroutineScope()
     var playerViewRef by remember { mutableStateOf<PlayerView?>(null) }
     val latestPlayerView by rememberUpdatedState(playerViewRef)
@@ -398,9 +402,14 @@ private fun FullscreenPlayerOverlayContent(
     // 亮度状态
     var currentBrightness by remember {
         mutableFloatStateOf(
+<<<<<<< HEAD
             try {
                 Settings.System.getInt(context.contentResolver, Settings.System.SCREEN_BRIGHTNESS) / 255f
             } catch (e: Exception) { 0.5f }
+=======
+            com.android.purebilibili.core.util.SystemBrightnessController
+                .readSystemBrightnessFraction(context)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         )
     }
 
@@ -1072,6 +1081,13 @@ private fun FullscreenPlayerOverlayContent(
                                     params.screenBrightness = gestureValue
                                     window.attributes = params
                                 }
+<<<<<<< HEAD
+=======
+                                if (playerInteractionSettings.setSystemBrightnessEnabled) {
+                                    com.android.purebilibili.core.util.SystemBrightnessController
+                                        .writeSystemBrightnessFraction(context, gestureValue)
+                                }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             }
                             FullscreenGestureMode.Volume -> {
                                 gestureValue = (gestureValue - dragAmount.y / screenHeight).coerceIn(0f, 1f)
@@ -2012,3 +2028,20 @@ private val FULLSCREEN_CLOCK_FORMATTER: java.time.format.DateTimeFormatter =
 
 private fun formatCurrentClock(): String =
     java.time.LocalTime.now().format(FULLSCREEN_CLOCK_FORMATTER)
+<<<<<<< HEAD
+=======
+
+private fun fullscreenTabletopLayout(
+    appWindowAdaptiveInfo: com.android.purebilibili.core.util.AppWindowAdaptiveInfo,
+    configuration: Configuration,
+    density: Float,
+) = com.android.purebilibili.core.util.resolvePlayerTabletopLayoutPolicy(
+    foldPosture = appWindowAdaptiveInfo.posture,
+    hingeOrientation = appWindowAdaptiveInfo.foldingFeature.hingeOrientation,
+    hingeTopPx = appWindowAdaptiveInfo.foldingFeature.hingeBounds?.top,
+    hingeBottomPx = appWindowAdaptiveInfo.foldingFeature.hingeBounds?.bottom,
+    windowWidthPx = (configuration.screenWidthDp * density).toInt(),
+    windowHeightPx = (configuration.screenHeightDp * density).toInt(),
+    density = density,
+)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b

@@ -461,8 +461,15 @@ class CdnPlaybackDataSourceTest {
     fun `open ended head probe falls back to upstream on http 200`() {
         val portableUrl = "https://upos-sz-mirrorali.bilivideo.com/upgcxcode/1/2/norange.m4s?sig=a"
         val uri = Uri.parse(portableUrl)
+<<<<<<< HEAD
         val client = mockk<OkHttpClient>()
         every { client.newCall(any()) } answers {
+=======
+        val probes = AtomicInteger()
+        val client = mockk<OkHttpClient>()
+        every { client.newCall(any()) } answers {
+            probes.incrementAndGet()
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             val request = firstArg<Request>()
             FakeCall(request, { response(request, 200, "", ByteArray(0)) })
         }
@@ -482,7 +489,14 @@ class CdnPlaybackDataSourceTest {
             source.open(
                 DataSpec.Builder().setUri(uri).setPosition(200).setLength(C.LENGTH_UNSET.toLong()).build()
             )
+<<<<<<< HEAD
             assertContentEquals(bytes.copyOfRange(200, bytes.size), readAll(source))
+=======
+            val initialProbes = probes.get()
+            assertTrue(initialProbes > 0)
+            assertContentEquals(bytes.copyOfRange(200, bytes.size), readAll(source))
+            assertEquals(initialProbes, probes.get())
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             assertEquals(1, upstream.opens)
             assertEquals(200L, upstream.openPosition)
             assertEquals(8, CdnTransferRuntime.permits.availablePermits())

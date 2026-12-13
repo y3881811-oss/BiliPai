@@ -51,4 +51,29 @@ class VideoDetailPipParamsPolicyTest {
             )
         )
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun `updates immediately on playback state or initial source bounds acquisition`() {
+        assertTrue(
+            shouldApplyPipParamsUpdate(
+                pipModeEnabled = true,
+                modeChanged = false,
+                boundsChanged = false,
+                elapsedSinceLastUpdateMs = 10L,
+                playbackStateChanged = true,
+            )
+        )
+        assertTrue(
+            shouldApplyPipParamsUpdate(
+                pipModeEnabled = true,
+                modeChanged = false,
+                boundsChanged = true,
+                elapsedSinceLastUpdateMs = 10L,
+                initialBoundsAcquired = true,
+            )
+        )
+    }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 }

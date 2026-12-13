@@ -236,6 +236,7 @@ internal fun AudioNowPlayingBar(
             rememberNativeVideoCardLayer()
         } else null
         val sharedBarSource = if (nativeBarLayer != null && state.bvid.isNotBlank()) {
+<<<<<<< HEAD
             com.android.purebilibili.navigation3.rememberNavigationSharedContainerSource(state.bvid)
         } else null
         val snapshotScope = key(state.bvid, sourceRoute) { rememberCoroutineScope() }
@@ -243,6 +244,17 @@ internal fun AudioNowPlayingBar(
         var captureInProgress by remember(state.bvid, sourceRoute) { mutableStateOf(false) }
         var freezeSourceLayer by remember(state.bvid, sourceRoute) { mutableStateOf(false) }
         var pendingSourceFrame by remember(state.bvid, sourceRoute) {
+=======
+            com.android.purebilibili.navigation3.rememberNavigationSharedContainerSource(
+                com.android.purebilibili.navigation3.NowPlayingSharedIdentity(state.bvid, state.cid),
+            )
+        } else null
+        val snapshotScope = key(state.bvid, state.cid, sourceRoute) { rememberCoroutineScope() }
+        val latestLayoutStable by rememberUpdatedState(isLayoutStable)
+        var captureInProgress by remember(state.bvid, state.cid, sourceRoute) { mutableStateOf(false) }
+        var freezeSourceLayer by remember(state.bvid, state.cid, sourceRoute) { mutableStateOf(false) }
+        var pendingSourceFrame by remember(state.bvid, state.cid, sourceRoute) {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             mutableStateOf<CompletableDeferred<Unit>?>(null)
         }
         val barCoordsRef = remember { arrayOfNulls<LayoutCoordinates>(1) }
@@ -257,8 +269,13 @@ internal fun AudioNowPlayingBar(
         // 从窗口已绘制的像素截取横条，避免离屏重绘实时模糊/旋转图层。
         // 点按取消立即暂停；粒子首帧隐藏本体，消散完成后再关闭会话。
         val dismissAfterCancel by rememberUpdatedState(onDismiss)
+<<<<<<< HEAD
         var cancelDissolving by remember(state.bvid) { mutableStateOf(false) }
         var dissolveContentHidden by remember(state.bvid) { mutableStateOf(false) }
+=======
+        var cancelDissolving by remember(state.bvid, state.cid) { mutableStateOf(false) }
+        var dissolveContentHidden by remember(state.bvid, state.cid) { mutableStateOf(false) }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         var dissolveEffectView by remember { mutableStateOf<ThanosEffectView?>(null) }
 
         fun finishCancelDissolveCleanup() {
@@ -328,7 +345,11 @@ internal fun AudioNowPlayingBar(
             }
         }
 
+<<<<<<< HEAD
         LaunchedEffect(artworkGate.active, cancelDissolving, state.bvid) {
+=======
+        LaunchedEffect(artworkGate.active, cancelDissolving, state.bvid, state.cid) {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             // 关闭已开始而窗口不再呈现时，直接结束粒子和截图任务，不能在后台逐帧运行。
             if (!artworkGate.active && cancelDissolving) {
                 cancelCaptureJob[0]?.cancel()
@@ -336,7 +357,11 @@ internal fun AudioNowPlayingBar(
                 dismissAfterCancel()
             }
         }
+<<<<<<< HEAD
         DisposableEffect(state.bvid) {
+=======
+        DisposableEffect(state.bvid, state.cid) {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             onDispose {
                 cancelCaptureJob[0]?.cancel()
                 dissolveEffectView?.dispose()
@@ -406,6 +431,10 @@ internal fun AudioNowPlayingBar(
                 )
                 null
             }
+<<<<<<< HEAD
+=======
+            if (!CardPositionManager.isActiveVideoCardPixelOwner(sourceOwner)) return
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             if (sharedBarSource != null && capturedBitmap != null &&
                 capturedBitmap.width > 1 && capturedBitmap.height > 1
             ) {
@@ -415,9 +444,13 @@ internal fun AudioNowPlayingBar(
                 sharedBarSource.origin.capturedSourceLayerWidth = capturedBitmap.width.toFloat()
                 sharedBarSource.origin.capturedSourceLayerHeight = capturedBitmap.height.toFloat()
             }
+<<<<<<< HEAD
             if (CardPositionManager.isActiveVideoCardPixelOwner(sourceOwner)) {
                 onExpand(true)
             }
+=======
+            onExpand(true)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         }
         val handleExpand = nowPlayingBarExpand@{
             if (onCompactClick != null) {

@@ -13,6 +13,10 @@ import com.android.purebilibili.core.player.isInMultiWindowPlaybackMode
 import com.android.purebilibili.core.player.rememberVisiblePlaybackWorkActive
 import com.android.purebilibili.core.player.withAppVideoDecoderDiagnostics
 import com.android.purebilibili.core.player.withAppVideoDecoderPreference
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.video.state.applyAppPlaybackDefaults
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
 import com.android.purebilibili.feature.video.ui.gesture.detectPlayerTapGestures
 import com.android.purebilibili.feature.video.danmaku.resolvePortraitDanmakuUpperRegion
@@ -186,6 +190,12 @@ import com.android.purebilibili.core.store.PortraitDanmakuDisplayAreaMode
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.store.TokenManager
 import com.android.purebilibili.core.store.player.PlayerSettingsStore
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.util.AppImageLoadPriority
+import com.android.purebilibili.core.util.BackgroundLane
+import com.android.purebilibili.core.util.backgroundImagePreload
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import com.android.purebilibili.core.util.FormatUtils
 import com.android.purebilibili.data.repository.VideoRepository
 import com.android.purebilibili.data.model.response.Dash
@@ -1720,6 +1730,7 @@ fun PortraitVideoPager(
         }
     }
 
+<<<<<<< HEAD
     // 提前预热下一页封面到 Coil 缓存，降低上下切页时的黑屏闪动；严格受曝光门控约束。
     val portraitCoverPrefetchAllowed = com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed.current
     LaunchedEffect(pagerState, pageItems, isPortraitPlaybackAllowed, canPlayInVisibleWindow, portraitCoverPrefetchAllowed) {
@@ -1742,6 +1753,14 @@ fun PortraitVideoPager(
             )
         }
     }
+=======
+    PortraitNextCoverPrefetch(
+        pagerState = pagerState,
+        pageItems = pageItems,
+        allowed = isPortraitPlaybackAllowed && canPlayInVisibleWindow && !isLoading &&
+            renderedFirstFrameGeneration == activeLoadGeneration && playbackFailure == null,
+    )
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
     PortraitPagerPrefetchWindowEffect(
         context = context,
@@ -2332,8 +2351,11 @@ private fun rememberPortraitExoPlayer(
     context: android.content.Context,
     sharedPlayer: ExoPlayer?,
 ): ExoPlayer = sharedPlayer ?: remember(context) {
+<<<<<<< HEAD
     val audioFocusEnabled = SettingsManager.getAudioFocusEnabledSync(context)
     val seekFastEnabled = com.android.purebilibili.core.store.PlayerSettingsCache.isSeekFastEnabled(context)
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val createdPlayer = ExoPlayer.Builder(context)
         .setLoadControl(com.android.purebilibili.feature.video.state.createVideoLoadControl(context))
         .setRenderersFactory(
@@ -2343,6 +2365,7 @@ private fun rememberPortraitExoPlayer(
                 )
                 .withAppVideoDecoderPreference(context)
         )
+<<<<<<< HEAD
         .setSeekParameters(
             if (seekFastEnabled) {
                 androidx.media3.exoplayer.SeekParameters.CLOSEST_SYNC
@@ -2358,6 +2381,9 @@ private fun rememberPortraitExoPlayer(
             resolveHandleAudioFocusByPolicy(audioFocusEnabled = audioFocusEnabled),
         )
         .setHandleAudioBecomingNoisy(true)
+=======
+        .applyAppPlaybackDefaults(context)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         .experimentalSetDynamicSchedulingEnabled(true)
         .build().withAppVideoDecoderDiagnostics(context)
         .apply {
@@ -2567,6 +2593,42 @@ private fun PortraitPagerPlayerLifecycleEffects(
 }
 
 @Composable
+<<<<<<< HEAD
+=======
+private fun PortraitNextCoverPrefetch(
+    pagerState: androidx.compose.foundation.pager.PagerState,
+    pageItems: List<Any>,
+    allowed: Boolean,
+) {
+    val context = LocalContext.current
+    if (!allowed || !com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed.current ||
+        SettingsManager.isDataSaverActive(context)
+    ) return
+    LaunchedEffect(context, pagerState, pageItems) {
+        snapshotFlow {
+            when (val item = pageItems.getOrNull(pagerState.settledPage + 1)) {
+                is ViewInfo -> item.pic
+                is RelatedVideo -> item.pic
+                else -> ""
+            }
+        }.distinctUntilChanged().collectLatest { rawCover ->
+            val url = FormatUtils.fixImageUrl(rawCover)
+            if (url.isBlank()) return@collectLatest
+            AppImageLoadPriority.background(BackgroundLane.NEAR) {
+                coil3.SingletonImageLoader.get(context).execute(
+                    coil3.request.ImageRequest.Builder(context)
+                        .data(url)
+                        .size(720, 1280)
+                        .backgroundImagePreload()
+                        .build()
+                )
+            }
+        }
+    }
+}
+
+@Composable
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 private fun PortraitPagerPrefetchWindowEffect(
     context: android.content.Context,
     pagerState: androidx.compose.foundation.pager.PagerState,
@@ -3243,6 +3305,10 @@ private fun VideoPageItem(
                 rebindPlayerSurfaceIfNeeded(playerView = retryView, player = exoPlayer)
                 if (
                     shouldKickPlaybackAfterSurfaceRecovery(
+<<<<<<< HEAD
+=======
+                        suppressionReason = exoPlayer.playbackSuppressionReason,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                         playWhenReady = exoPlayer.playWhenReady,
                         isPlaying = exoPlayer.isPlaying,
                         playbackState = exoPlayer.playbackState
@@ -3786,6 +3852,7 @@ private fun VideoPageItem(
         }
         onDispose { engagementOwner.deactivate(engagementToken) }
     }
+<<<<<<< HEAD
     // UP 主弹幕徽章：详情就绪后绑定 owner.mid（seed 进场无 owner 时会在详情回填后重新绑定）
     LaunchedEffect(danmakuManager, authorMid) {
         danmakuManager.bindUpOwnerMid(authorMid)
@@ -3795,6 +3862,9 @@ private fun VideoPageItem(
             danmakuManager.updateMaskScaleMode(aspectRatio.toDanmakuMaskScaleMode())
         }
     }
+=======
+    BindPortraitDanmaku(danmakuManager, authorMid, aspectRatio, isCurrentPage)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val followStatusKnown = pageEngagementState.followStatusKnown
     val isFollowing = pageEngagementState.isFollowing
     val detailVideoList = remember(bvid, watchLaterVideos, recommendationVideos) {
@@ -5217,6 +5287,10 @@ private fun VideoPageItem(
                 showDetailSheet = false
             },
             info = portraitDetailInfo,
+<<<<<<< HEAD
+=======
+            tags = currentSuccess?.takeIf { it.info.bvid == portraitDetailInfo?.bvid }?.videoTags.orEmpty(),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             currentCid = currentPlayingCid.takeIf { isCurrentPage } ?: portraitDetailInfo?.cid ?: 0L,
             recommendationTitle = detailVideoList.title,
             recommendations = detailVideoList.videos,
@@ -5754,3 +5828,24 @@ internal fun shouldRebindSharedPlayerSurfaceOnAttach(
 ): Boolean {
     return isCurrentPage && isPlayerReadyForThisVideo && hasPlayerView
 }
+<<<<<<< HEAD
+=======
+
+@Composable
+private fun BindPortraitDanmaku(
+    danmakuManager: DanmakuManager,
+    authorMid: Long,
+    aspectRatio: VideoAspectRatio,
+    isCurrentPage: Boolean,
+) {
+    // UP 主弹幕徽章：详情就绪后绑定 owner.mid（seed 进场无 owner 时会在详情回填后重新绑定）
+    LaunchedEffect(danmakuManager, authorMid) {
+        danmakuManager.bindUpOwnerMid(authorMid)
+    }
+    LaunchedEffect(danmakuManager, aspectRatio, isCurrentPage) {
+        if (isCurrentPage) {
+            danmakuManager.updateMaskScaleMode(aspectRatio.toDanmakuMaskScaleMode())
+        }
+    }
+}
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b

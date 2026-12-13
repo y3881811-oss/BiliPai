@@ -1,5 +1,10 @@
 package com.android.purebilibili.feature.video.screen
 
+<<<<<<< HEAD
+=======
+import kotlinx.coroutines.flow.SharedFlow
+import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import com.android.purebilibili.feature.video.viewmodel.SponsorContributionEditorAction
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
@@ -13,6 +18,10 @@ import com.android.purebilibili.feature.video.viewmodel.CommentSortMode
 internal data class VideoDetailPlaybackActions(
     val resolveNextWatch: () -> com.android.purebilibili.feature.video.playback.next.NextWatchSuggestion? = { null },
     val playNextWatch: (com.android.purebilibili.feature.video.playback.next.NextWatchSuggestion) -> Boolean = { false },
+<<<<<<< HEAD
+=======
+    val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val changeQuality: (Int) -> Unit,
     val reloadVideo: () -> Unit,
     val switchCdn: () -> Unit,

@@ -187,6 +187,10 @@ internal fun VideoPlayerOutputRebindEffects(
         }
         val player = playerState.player
         if (shouldKickPlaybackAfterSurfaceRecovery(
+<<<<<<< HEAD
+=======
+                suppressionReason = player.playbackSuppressionReason,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 playWhenReady = player.playWhenReady,
                 isPlaying = player.isPlaying,
                 playbackState = player.playbackState,
@@ -252,6 +256,10 @@ internal fun VideoPlayerOutputRebindEffects(
         videoOutputRouter.rebindDirectSurfaceIfNeeded()
         if (
             shouldKickPlaybackAfterSurfaceRecovery(
+<<<<<<< HEAD
+=======
+                suppressionReason = player.playbackSuppressionReason,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 playWhenReady = player.playWhenReady,
                 isPlaying = player.isPlaying,
                 playbackState = player.playbackState,
@@ -346,6 +354,10 @@ internal fun VideoPlayerForegroundRecoveryEffects(
             videoOutputRouter.rebindDirectSurfaceIfNeeded()
         }
         if (shouldKickPlaybackAfterSurfaceRecovery(
+<<<<<<< HEAD
+=======
+                suppressionReason = player.playbackSuppressionReason,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 playWhenReady = player.playWhenReady,
                 isPlaying = player.isPlaying,
                 playbackState = player.playbackState,
@@ -395,6 +407,10 @@ internal fun VideoPlayerForegroundRecoveryEffects(
             }
         }
         if (shouldKickPlaybackAfterSurfaceRecovery(
+<<<<<<< HEAD
+=======
+                suppressionReason = player.playbackSuppressionReason,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 playWhenReady = player.playWhenReady,
                 isPlaying = player.isPlaying,
                 playbackState = player.playbackState,
@@ -439,6 +455,10 @@ internal fun VideoPlayerForegroundRecoveryEffects(
             videoOutputRouter.rebindDirectSurfaceIfNeeded()
         }
         if (shouldKickPlaybackAfterSurfaceRecovery(
+<<<<<<< HEAD
+=======
+                suppressionReason = player.playbackSuppressionReason,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 playWhenReady = player.playWhenReady,
                 isPlaying = player.isPlaying,
                 playbackState = player.playbackState,

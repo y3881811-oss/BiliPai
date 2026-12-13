@@ -127,16 +127,35 @@ internal fun HistoryPersonalCardSkeleton(
     blockColor: (() -> Color)? = null,
     stacked: Boolean = false,
 ) {
+<<<<<<< HEAD
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
     val color = blockColor ?: rememberContentSkeletonBlockColor(rememberContentSkeletonPulseState(animated = animationGate.active))
+=======
+    val gateModifier: Modifier
+    val color: () -> Color
+    if (blockColor != null) {
+        gateModifier = Modifier
+        color = blockColor
+    } else {
+        val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
+            respectComponentMotion = false,
+        )
+        gateModifier = animationGate.modifier
+        color = rememberContentSkeletonBlockColor(rememberContentSkeletonPulseState(animated = animationGate.active))
+    }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val blockShape = AppShapes.container(ContainerLevel.Card)
 
     HorizontalVideoCardFrame(
         stacked = stacked,
         fillInfoHeight = !stacked,
+<<<<<<< HEAD
         modifier = modifier.then(animationGate.modifier)
+=======
+        modifier = modifier.then(gateModifier)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             .fillMaxWidth(),
         coverContent = {
             ContentSkeletonBlock(

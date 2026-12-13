@@ -15,6 +15,15 @@ android {
     kotlin { jvmToolchain(21) }
 }
 
+<<<<<<< HEAD
+=======
+composeCompiler {
+    stabilityConfigurationFiles.add(
+        rootProject.layout.projectDirectory.file("compose_stability.conf")
+    )
+}
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 dependencies {
     api(platform(libs.androidx.compose.bom))
     implementation("androidx.compose.ui:ui")

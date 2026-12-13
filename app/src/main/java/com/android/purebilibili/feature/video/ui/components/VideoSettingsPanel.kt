@@ -454,6 +454,7 @@ internal fun VideoSettingsPanel(
         .getLongPressSpeedLockFeedbackEnabled(context)
         .collectAsStateWithLifecycle(initialValue = true
         )
+<<<<<<< HEAD
     val twoFingerVerticalSpeedEnabled by com.android.purebilibili.core.store.SettingsManager
         .getTwoFingerVerticalSpeedEnabled(context)
         .collectAsStateWithLifecycle(initialValue = false
@@ -462,6 +463,8 @@ internal fun VideoSettingsPanel(
         .getTwoFingerHorizontalSpeedEnabled(context)
         .collectAsStateWithLifecycle(initialValue = false
         )
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val defaultPlaybackSpeed by com.android.purebilibili.core.store.SettingsManager
         .getDefaultPlaybackSpeed(context)
         .collectAsStateWithLifecycle(initialValue = 1.0f
@@ -1568,6 +1571,7 @@ internal fun VideoSettingsPanel(
             }
 
             groups.item {
+<<<<<<< HEAD
                 Column(modifier = Modifier.fillMaxWidth()) {
                     VideoSettingsSwitchRow(
                         icon = flipVerticalIcon,
@@ -1595,6 +1599,9 @@ internal fun VideoSettingsPanel(
                         }
                     )
                 }
+=======
+                PlayerTwoFingerSpeedRows(context, scope, flipVerticalIcon, flipHorizontalIcon)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 SettingsDivider()
             }
 
@@ -1798,3 +1805,48 @@ private fun SeekSecondsOptions(
         }
     }
 }
+<<<<<<< HEAD
+=======
+
+@Composable
+private fun PlayerTwoFingerSpeedRows(
+    context: android.content.Context,
+    scope: kotlinx.coroutines.CoroutineScope,
+    flipVerticalIcon: ImageVector,
+    flipHorizontalIcon: ImageVector,
+) {
+    val twoFingerVerticalSpeedEnabled by com.android.purebilibili.core.store.SettingsManager
+        .getTwoFingerVerticalSpeedEnabled(context)
+        .collectAsStateWithLifecycle(initialValue = false)
+    val twoFingerHorizontalSpeedEnabled by com.android.purebilibili.core.store.SettingsManager
+        .getTwoFingerHorizontalSpeedEnabled(context)
+        .collectAsStateWithLifecycle(initialValue = false)
+    Column(modifier = Modifier.fillMaxWidth()) {
+        VideoSettingsSwitchRow(
+            icon = flipVerticalIcon,
+            title = stringResource(R.string.w9v_two_finger_v_speed_title),
+            subtitle = stringResource(R.string.w9v_two_finger_v_speed_sub),
+            checked = twoFingerVerticalSpeedEnabled,
+            onCheckedChange = { checked ->
+                scope.launch {
+                    com.android.purebilibili.core.store.SettingsManager
+                        .setTwoFingerVerticalSpeedEnabled(context, checked)
+                }
+            }
+        )
+
+        VideoSettingsSwitchRow(
+            icon = flipHorizontalIcon,
+            title = stringResource(R.string.w9v_two_finger_h_speed_title),
+            subtitle = stringResource(R.string.w9v_two_finger_h_speed_sub),
+            checked = twoFingerHorizontalSpeedEnabled,
+            onCheckedChange = { checked ->
+                scope.launch {
+                    com.android.purebilibili.core.store.SettingsManager
+                        .setTwoFingerHorizontalSpeedEnabled(context, checked)
+                }
+            }
+        )
+    }
+}
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b

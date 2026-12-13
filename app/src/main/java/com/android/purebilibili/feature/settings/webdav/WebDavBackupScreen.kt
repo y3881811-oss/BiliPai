@@ -4,6 +4,10 @@ import com.android.purebilibili.app.rememberStatusBarLazyListState
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+<<<<<<< HEAD
+=======
+import androidx.compose.foundation.lazy.items
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,7 +46,10 @@ import com.android.purebilibili.core.ui.components.AppPreference
 import com.android.purebilibili.core.ui.components.AppPreferenceDivider
 import com.android.purebilibili.core.ui.components.AppPreferenceGroup
 import com.android.purebilibili.core.ui.components.AppPreferenceSectionTitle
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.AppSwitch
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import com.android.purebilibili.core.ui.components.AppSwitchPreference
 import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.components.AppTextField
@@ -71,28 +78,47 @@ fun WebDavBackupScreen(
     onBack: () -> Unit,
     viewModel: WebDavBackupViewModel = viewModel(),
 ) {
+<<<<<<< HEAD
+=======
+    val context = androidx.compose.ui.platform.LocalContext.current
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val screenTitle = stringResource(R.string.webdav_backup_title)
     val backLabel = stringResource(R.string.common_back)
     val refreshLabel = stringResource(R.string.common_refresh)
     val saveLabel = stringResource(R.string.common_save)
     val cancelLabel = stringResource(R.string.common_cancel)
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+<<<<<<< HEAD
+=======
+    val ready = remember(uiState.config) {
+        uiState.config.isComplete()
+    }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     LaunchedEffect(Unit) {
         com.android.purebilibili.core.util.AnalyticsHelper.logScreenView("WebDavBackupScreen")
     }
 
     var showEditDialog by remember { mutableStateOf(false) }
     var showRetentionDialog by remember { mutableStateOf(false) }
+<<<<<<< HEAD
     var showRestoreLatestConfirm by remember { mutableStateOf(false) }
     var showQrTransferDialog by remember { mutableStateOf(false) }
     var selectedRemoteEntry by remember { mutableStateOf<WebDavBackupEntry?>(null) }
+=======
+    var showRestoreLatestConfirm by remember(uiState.config) { mutableStateOf(false) }
+    var showQrTransferDialog by remember { mutableStateOf(false) }
+    var selectedRemoteEntry by remember(uiState.config) { mutableStateOf<WebDavBackupEntry?>(null) }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     var editMode by remember { mutableStateOf(WebDavEditMode.SERVER) }
 
     var draftBaseUrl by remember { mutableStateOf("") }
     var draftUsername by remember { mutableStateOf("") }
     var draftPassword by remember { mutableStateOf("") }
     var draftRemoteDir by remember { mutableStateOf(DEFAULT_WEBDAV_REMOTE_DIR) }
+<<<<<<< HEAD
     var draftEnabled by remember { mutableStateOf(false) }
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
     val exportLocalLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/zip"),
@@ -117,11 +143,18 @@ fun WebDavBackupScreen(
             draftUsername = uiState.config.username
             draftPassword = uiState.config.password
             draftRemoteDir = uiState.config.remoteDir
+<<<<<<< HEAD
             draftEnabled = uiState.config.enabled
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         }
     }
 
     val bottomContentPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+<<<<<<< HEAD
+=======
+    var pendingDeleteRemoteEntry by remember(uiState.config) { mutableStateOf<WebDavBackupEntry?>(null) }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
     SettingsPageScaffold(
         title = screenTitle,
@@ -130,7 +163,14 @@ fun WebDavBackupScreen(
         bottomContentPadding = bottomContentPadding,
         scrollHost = SettingsPageScrollHost.External,
         actions = {
+<<<<<<< HEAD
             AppIconButton(onClick = { viewModel.refreshRemoteBackups() }) {
+=======
+            AppIconButton(
+                enabled = !uiState.isBusy,
+                onClick = { viewModel.refreshRemoteBackups() },
+            ) {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 AppIcon(
                     imageVector = rememberSettingsVector(R.drawable.ph_arrows_clockwise_24, R.drawable.ms_refresh_fill_24),
                     contentDescription = refreshLabel,
@@ -142,7 +182,11 @@ fun WebDavBackupScreen(
             LazyColumn(
                 state = rememberStatusBarLazyListState(),
                 modifier = Modifier.fillMaxSize(),
+<<<<<<< HEAD
                 contentPadding = settingsScrollContentPadding(extraBottom = 24.dp),
+=======
+                contentPadding = settingsScrollContentPadding(extraBottom = bottomContentPadding + 24.dp),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             ) {
                 item(key = "status", contentType = "status") {
                     AppPreferenceSectionTitle(stringResource(R.string.sm_live_info_state))
@@ -161,7 +205,11 @@ fun WebDavBackupScreen(
                             },
                             title = if (uiState.restoreRequiresRestart) stringResource(R.string.w16a_wd_restart_req) else stringResource(R.string.w16a_wd_status_lbl),
                             value = statusText,
+<<<<<<< HEAD
                             onClick = if (uiState.statusMessage != null) ({ viewModel.clearStatus() }) else null,
+=======
+                            onClick = if (!uiState.isBusy && uiState.statusMessage != null) ({ viewModel.clearStatus() }) else null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             iconTint = if (uiState.restoreRequiresRestart) AppContentColors.warning() else AppContentColors.accent(),
                             showChevron = false,
                         )
@@ -175,6 +223,10 @@ fun WebDavBackupScreen(
                             icon = rememberSettingsVector(R.drawable.ph_sliders_24, R.drawable.ms_tune_24),
                             title = AppBackupScope.SETTINGS.label,
                             subtitle = AppBackupScope.SETTINGS.description,
+<<<<<<< HEAD
+=======
+                            enabled = !uiState.isBusy && (uiState.selectedScopes.size > 1 || AppBackupScope.SETTINGS !in uiState.selectedScopes),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             checked = AppBackupScope.SETTINGS in uiState.selectedScopes,
                             onCheckedChange = { viewModel.toggleScope(AppBackupScope.SETTINGS) },
                             iconTint = AppContentColors.secondaryText(),
@@ -184,6 +236,10 @@ fun WebDavBackupScreen(
                             icon = rememberSettingsVector(R.drawable.ph_puzzle_piece_24, R.drawable.ms_extension_fill_24),
                             title = AppBackupScope.PLUGINS.label,
                             subtitle = AppBackupScope.PLUGINS.description,
+<<<<<<< HEAD
+=======
+                            enabled = !uiState.isBusy && (uiState.selectedScopes.size > 1 || AppBackupScope.PLUGINS !in uiState.selectedScopes),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             checked = AppBackupScope.PLUGINS in uiState.selectedScopes,
                             onCheckedChange = { viewModel.toggleScope(AppBackupScope.PLUGINS) },
                             iconTint = AppContentColors.secondaryText(),
@@ -193,6 +249,10 @@ fun WebDavBackupScreen(
                             icon = rememberSettingsVector(R.drawable.ph_bookmarks_24, R.drawable.ms_collections_bookmark_fill_24),
                             title = AppBackupScope.PERSONAL.label,
                             subtitle = AppBackupScope.PERSONAL.description,
+<<<<<<< HEAD
+=======
+                            enabled = !uiState.isBusy && (uiState.selectedScopes.size > 1 || AppBackupScope.PERSONAL !in uiState.selectedScopes),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             checked = AppBackupScope.PERSONAL in uiState.selectedScopes,
                             onCheckedChange = { viewModel.toggleScope(AppBackupScope.PERSONAL) },
                             iconTint = AppContentColors.secondaryText(),
@@ -207,9 +267,15 @@ fun WebDavBackupScreen(
                             icon = rememberSettingsVector(R.drawable.ph_file_arrow_up_24, R.drawable.ms_upload_file_fill_24),
                             title = stringResource(R.string.w16a_wd_export_local),
                             subtitle = stringResource(R.string.w16a_wd_export_local_sub),
+<<<<<<< HEAD
                             onClick = {
                                 exportLocalLauncher.launch(buildWebDavBackupFileName(System.currentTimeMillis()))
                             },
+=======
+                            onClick = if (!uiState.isBusy) ({
+                                exportLocalLauncher.launch(buildWebDavBackupFileName(System.currentTimeMillis()))
+                            }) else null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             iconTint = AppContentColors.secondaryText(),
                         )
                         AppPreferenceDivider(startIndent = 66.dp)
@@ -217,9 +283,15 @@ fun WebDavBackupScreen(
                             icon = rememberSettingsVector(R.drawable.ph_file_arrow_down_24, R.drawable.ms_file_download_24),
                             title = stringResource(R.string.w16a_wd_import_local),
                             subtitle = stringResource(R.string.w16a_wd_import_local_sub),
+<<<<<<< HEAD
                             onClick = {
                                 importLocalLauncher.launch(arrayOf("application/zip", "application/octet-stream"))
                             },
+=======
+                            onClick = if (!uiState.isBusy) ({
+                                importLocalLauncher.launch(arrayOf("application/zip", "application/octet-stream"))
+                            }) else null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             iconTint = AppContentColors.secondaryText(),
                         )
                         AppPreferenceDivider(startIndent = 66.dp)
@@ -227,7 +299,11 @@ fun WebDavBackupScreen(
                             icon = Icons.Outlined.QrCode2,
                             title = stringResource(R.string.w16a_wd_qr_sync),
                             subtitle = stringResource(R.string.w16a_wd_qr_sync_sub),
+<<<<<<< HEAD
                             onClick = { showQrTransferDialog = true },
+=======
+                            onClick = if (!uiState.isBusy) ({ showQrTransferDialog = true }) else null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             iconTint = AppContentColors.secondaryText(),
                         )
                     }
@@ -239,8 +315,14 @@ fun WebDavBackupScreen(
                         AppSwitchPreference(
                             icon = rememberSettingsVector(R.drawable.ph_cloud_24, R.drawable.ms_cloud_fill_24),
                             title = stringResource(R.string.w16a_wd_auto_bak),
+<<<<<<< HEAD
                             subtitle = stringResource(R.string.w16a_wd_auto_bak_sub),
                             checked = uiState.config.enabled,
+=======
+                            subtitle = stringResource(if (ready) R.string.w16a_wd_auto_bak_sub else R.string.webdav_setup_required),
+                            checked = uiState.config.enabled,
+                            enabled = !uiState.isBusy && (ready || uiState.config.enabled),
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             onCheckedChange = { viewModel.setEnabled(it) },
                             iconTint = AppContentColors.secondaryText(),
                         )
@@ -249,10 +331,17 @@ fun WebDavBackupScreen(
                             icon = rememberSettingsVector(R.drawable.ph_hard_drives_24, R.drawable.ms_storage_fill_24),
                             title = stringResource(R.string.w16a_wd_server),
                             value = uiState.config.baseUrl.ifBlank { stringResource(R.string.w8s_push_unconfigured) },
+<<<<<<< HEAD
                             onClick = {
                                 editMode = WebDavEditMode.SERVER
                                 showEditDialog = true
                             },
+=======
+                            onClick = if (!uiState.isBusy) ({
+                                editMode = WebDavEditMode.SERVER
+                                showEditDialog = true
+                            }) else null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             iconTint = AppContentColors.secondaryText(),
                         )
                         AppPreferenceDivider(startIndent = 66.dp)
@@ -260,10 +349,17 @@ fun WebDavBackupScreen(
                             icon = rememberSettingsVector(R.drawable.ph_user_24, R.drawable.ms_person_fill_24),
                             title = stringResource(R.string.vp_cmt_label_username),
                             value = uiState.config.username.ifBlank { stringResource(R.string.w8s_push_unconfigured) },
+<<<<<<< HEAD
                             onClick = {
                                 editMode = WebDavEditMode.ACCOUNT
                                 showEditDialog = true
                             },
+=======
+                            onClick = if (!uiState.isBusy) ({
+                                editMode = WebDavEditMode.ACCOUNT
+                                showEditDialog = true
+                            }) else null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             iconTint = AppContentColors.secondaryText(),
                         )
                         AppPreferenceDivider(startIndent = 66.dp)
@@ -271,10 +367,17 @@ fun WebDavBackupScreen(
                             icon = rememberSettingsVector(R.drawable.ph_folder_open_24, R.drawable.ms_drive_folder_upload_fill_24),
                             title = stringResource(R.string.w16a_wd_remote_dir),
                             value = uiState.config.remoteDir,
+<<<<<<< HEAD
                             onClick = {
                                 editMode = WebDavEditMode.REMOTE_DIR
                                 showEditDialog = true
                             },
+=======
+                            onClick = if (!uiState.isBusy) ({
+                                editMode = WebDavEditMode.REMOTE_DIR
+                                showEditDialog = true
+                            }) else null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             iconTint = AppContentColors.secondaryText(),
                         )
                         AppPreferenceDivider(startIndent = 66.dp)
@@ -286,7 +389,11 @@ fun WebDavBackupScreen(
                             } else {
                                 stringResource(R.string.w16a_wd_latest_n_fmt, uiState.config.maxRemoteBackups)
                             },
+<<<<<<< HEAD
                             onClick = { showRetentionDialog = true },
+=======
+                            onClick = if (!uiState.isBusy) ({ showRetentionDialog = true }) else null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             iconTint = AppContentColors.secondaryText(),
                         )
                     }
@@ -301,7 +408,11 @@ fun WebDavBackupScreen(
                             },
                             title = stringResource(R.string.w16a_wd_test_conn),
                             subtitle = stringResource(R.string.w16a_wd_test_conn_sub),
+<<<<<<< HEAD
                             onClick = { viewModel.testConnection() },
+=======
+                            onClick = if (!uiState.isBusy) ({ viewModel.testConnection() }) else null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             iconTint = AppContentColors.secondaryText(),
                         )
                         AppPreferenceDivider(startIndent = 66.dp)
@@ -309,7 +420,11 @@ fun WebDavBackupScreen(
                             icon = rememberSettingsVector(R.drawable.ph_archive_24, R.drawable.ms_backup_fill_24),
                             title = stringResource(R.string.w16a_wd_upload_now),
                             subtitle = stringResource(R.string.w16a_wd_upload_now_sub),
+<<<<<<< HEAD
                             onClick = { viewModel.backupNow() },
+=======
+                            onClick = if (!uiState.isBusy) ({ viewModel.backupNow() }) else null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             iconTint = AppContentColors.secondaryText(),
                         )
                         AppPreferenceDivider(startIndent = 66.dp)
@@ -319,7 +434,11 @@ fun WebDavBackupScreen(
                             },
                             title = stringResource(R.string.w16a_wd_restore_latest),
                             subtitle = stringResource(R.string.w16a_wd_restore_latest_sub),
+<<<<<<< HEAD
                             onClick = { showRestoreLatestConfirm = true },
+=======
+                            onClick = if (!uiState.isBusy) ({ showRestoreLatestConfirm = true }) else null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             iconTint = AppContentColors.secondaryText(),
                         )
                         AppPreferenceDivider(startIndent = 66.dp)
@@ -327,7 +446,11 @@ fun WebDavBackupScreen(
                             icon = rememberSettingsVector(R.drawable.ph_arrows_clockwise_24, R.drawable.ms_refresh_fill_24),
                             title = stringResource(R.string.w16a_wd_refresh_list),
                             subtitle = stringResource(R.string.w16a_wd_refresh_list_sub),
+<<<<<<< HEAD
                             onClick = { viewModel.refreshRemoteBackups() },
+=======
+                            onClick = if (!uiState.isBusy) ({ viewModel.refreshRemoteBackups() }) else null,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             iconTint = AppContentColors.secondaryText(),
                         )
                     }
@@ -335,12 +458,18 @@ fun WebDavBackupScreen(
 
                 item(key = "remote_list", contentType = "remote_list") {
                     AppPreferenceSectionTitle(stringResource(R.string.w16a_wd_snapshots_title))
+<<<<<<< HEAD
                     AppPreferenceGroup {
                         if (uiState.remoteBackups.isEmpty()) {
+=======
+                    if (uiState.remoteBackups.isEmpty()) {
+                        AppPreferenceGroup {
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             AppPreference(
                                 icon = rememberSettingsVector(R.drawable.ph_package_24, R.drawable.ms_inventory2_fill_24),
                                 title = stringResource(R.string.w16a_wd_no_snapshots),
                                 value = stringResource(R.string.w16a_wd_no_snapshots_hint),
+<<<<<<< HEAD
                                 onClick = null,
                                 iconTint = AppContentColors.secondaryText(),
                                 showChevron = false,
@@ -364,6 +493,31 @@ fun WebDavBackupScreen(
                         }
                     }
                 }
+=======
+                                showChevron = false,
+                            )
+                        }
+                    }
+                }
+                items(
+                    items = uiState.remoteBackups,
+                    key = { it.fileName },
+                    contentType = { "remote_snapshot" },
+                ) { entry ->
+                    AppPreferenceGroup {
+                        AppPreference(
+                            icon = rememberSettingsVector(R.drawable.ph_folders_24, R.drawable.ms_folder_copy_fill_24),
+                            title = entry.fileName,
+                            subtitle = stringResource(
+                                R.string.w16a_wd_snap_meta_fmt,
+                                formatBackupTimestamp(entry.lastModifiedEpochMs),
+                                formatBackupSize(entry.sizeBytes),
+                            ),
+                            onClick = if (!uiState.isBusy) ({ selectedRemoteEntry = entry }) else null,
+                        )
+                    }
+                }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             }
 
             if (uiState.isBusy) {
@@ -400,17 +554,47 @@ fun WebDavBackupScreen(
                         }
 
                         WebDavEditMode.ACCOUNT -> {
+<<<<<<< HEAD
+=======
+                            var passwordVisible by remember { mutableStateOf(false) }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             AppTextField(
                                 value = draftUsername,
                                 onValueChange = { draftUsername = it },
                                 label = localizedString(R.string.vp_cmt_label_username, "用户名"),
                                 singleLine = true,
                             )
+<<<<<<< HEAD
                             AppTextField(
                                 value = draftPassword,
                                 onValueChange = { draftPassword = it },
                                 label = localizedString(R.string.login_password_label, "密码"),
                                 singleLine = true,
+=======
+                            com.android.purebilibili.core.ui.components.AppOutlinedTextField(
+                                value = draftPassword,
+                                onValueChange = { draftPassword = it },
+                                label = { AppText(localizedString(R.string.login_password_label, "密码")) },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth(),
+                                visualTransformation = if (passwordVisible) {
+                                    androidx.compose.ui.text.input.VisualTransformation.None
+                                } else {
+                                    androidx.compose.ui.text.input.PasswordVisualTransformation()
+                                },
+                                trailingIcon = {
+                                    AppIconButton(onClick = { passwordVisible = !passwordVisible }) {
+                                        AppIcon(
+                                            imageVector = if (passwordVisible) {
+                                                rememberSettingsVector(R.drawable.ph_eye_slash_24, R.drawable.ms_visibility_off_24)
+                                            } else {
+                                                rememberSettingsVector(R.drawable.ph_eye_24, R.drawable.ms_visibility_24)
+                                            },
+                                            contentDescription = null,
+                                        )
+                                    }
+                                },
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                             )
                         }
 
@@ -422,6 +606,7 @@ fun WebDavBackupScreen(
                                 placeholder = "/BiliPai/backups",
                                 singleLine = true,
                             )
+<<<<<<< HEAD
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -432,6 +617,8 @@ fun WebDavBackupScreen(
                                     onCheckedChange = { draftEnabled = it },
                                 )
                             }
+=======
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                         }
                     }
                 }
@@ -439,10 +626,24 @@ fun WebDavBackupScreen(
             confirmButton = {
                 AppDialogAction(
                     onClick = {
+<<<<<<< HEAD
                         viewModel.saveConfig(
                             WebDavBackupConfig(
                                 enabled = draftEnabled,
                                 baseUrl = draftBaseUrl,
+=======
+                        val trimmedUrl = draftBaseUrl.trim()
+                        if (editMode == WebDavEditMode.SERVER && trimmedUrl.isNotBlank() && !validWebDavBaseUrl(trimmedUrl)) {
+                            com.android.purebilibili.core.ui.AppStatusPillBus.showOrToast(
+                                context, context.getString(R.string.webdav_invalid_server_url),
+                            )
+                            return@AppDialogAction
+                        }
+                        viewModel.saveConfig(
+                            WebDavBackupConfig(
+                                enabled = uiState.config.enabled,
+                                baseUrl = trimmedUrl,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                                 username = draftUsername,
                                 password = draftPassword,
                                 remoteDir = draftRemoteDir,
@@ -564,7 +765,11 @@ fun WebDavBackupScreen(
                     AppDialogAction(
                         onClick = {
                             selectedRemoteEntry = null
+<<<<<<< HEAD
                             viewModel.deleteRemoteBackup(entry)
+=======
+                            pendingDeleteRemoteEntry = entry
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                         },
                     ) {
                         AppText(stringResource(R.string.w11_delete), color = MaterialTheme.colorScheme.error)
@@ -577,6 +782,32 @@ fun WebDavBackupScreen(
         )
     }
 
+<<<<<<< HEAD
+=======
+    pendingDeleteRemoteEntry?.let { entry ->
+        AppAlertDialog(
+            onDismissRequest = { pendingDeleteRemoteEntry = null },
+            title = { AppText(stringResource(R.string.w11_delete), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.error) },
+            text = { AppText(entry.fileName) },
+            confirmButton = {
+                AppDialogAction(
+                    onClick = {
+                        pendingDeleteRemoteEntry = null
+                        viewModel.deleteRemoteBackup(entry)
+                    },
+                ) {
+                    AppText(stringResource(R.string.w11_delete), color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                AppDialogAction(onClick = { pendingDeleteRemoteEntry = null }) {
+                    AppText(cancelLabel)
+                }
+            },
+        )
+    }
+
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     uiState.pendingLocalRestore?.let { session ->
         val inspection = session.inspection
         val detectedLabels = inspection.detectedScopes.joinToString("、") { it.label }.ifBlank { localizedString(R.string.w12_unknown, "未知") }

@@ -1479,10 +1479,21 @@ private fun ProfileSpaceContent(
 ) {
     var showEditDialog by rememberSaveable(user.mid) { mutableStateOf(initialEditAccount) }
     var avatarPreview by remember(user.mid) { mutableStateOf<String?>(null) }
+<<<<<<< HEAD
     val avatarSourceRect = rememberImagePreviewSourceRect()
     val openAvatarPreview: () -> Unit = {
         if (user.face.isNotBlank()) {
             prepareImagePreviewSourceTransition(avatarSourceRect.value)
+=======
+    var avatarPreviewSourceRect by remember(user.mid) { mutableStateOf<Rect?>(null) }
+    val avatarPreviewSourceKey = "profile_avatar_${user.mid}"
+    val avatarSourceRect = rememberImagePreviewSourceRect()
+    val openAvatarPreview: () -> Unit = {
+        if (user.face.isNotBlank()) {
+            val snapshotRect = avatarSourceRect.value
+            avatarPreviewSourceRect = snapshotRect
+            prepareImagePreviewSourceTransition(snapshotRect, sourceKey = avatarPreviewSourceKey)
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             avatarPreview = user.face
         }
     }
@@ -1550,11 +1561,34 @@ private fun ProfileSpaceContent(
             }
         )
     }
+<<<<<<< HEAD
     avatarPreview?.let { image ->
         val density = LocalDensity.current
         val radius = avatarSourceRect.value?.let { with(density) { (minOf(it.width, it.height) / 2f).toDp().value } } ?: 0f
         ImagePreviewDialog(images = listOf(image), initialIndex = 0, sourceRect = avatarSourceRect.value,
             sourceCornerRadiusDp = radius, onDismiss = { avatarPreview = null })
+=======
+    var isExpandedAvatarVisible by remember(user.mid) { mutableStateOf(false) }
+    avatarPreview?.let { image ->
+        val density = LocalDensity.current
+        val snapshotRect = avatarPreviewSourceRect
+        val radius = if (isExpandedAvatarVisible) {
+            0f
+        } else {
+            snapshotRect?.let { with(density) { (minOf(it.width, it.height) / 2f).toDp().value } } ?: 0f
+        }
+        ImagePreviewDialog(
+            images = listOf(image),
+            initialIndex = 0,
+            sourceRect = snapshotRect,
+            sourceKey = avatarPreviewSourceKey,
+            sourceCornerRadiusDp = radius,
+            onDismiss = {
+                avatarPreview = null
+                avatarPreviewSourceRect = null
+            },
+        )
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     }
     accountAvatarCrop?.let { source ->
         com.android.purebilibili.feature.dynamic.components.DynamicImageCropDialog(
@@ -1787,7 +1821,16 @@ private fun ProfileSpaceContent(
         wallpaperBoundaryPx = profileStatsTopProvider.takeIf { globalWallpaperVisible },
     )
     val photoConnection = rememberProfileAvatarExpansionConnection(
+<<<<<<< HEAD
         photoState, mobileListState, photoExpansionEnabled, photoRangeProvider, user.face,
+=======
+        state = photoState,
+        listState = mobileListState,
+        enabled = photoExpansionEnabled,
+        rangeProvider = photoRangeProvider,
+        photoUrl = user.face,
+        onExpandToFullPreview = openAvatarPreview,
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     )
     val photoScope = rememberCoroutineScope()
     val photoMotion = com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current &&
@@ -1797,6 +1840,10 @@ private fun ProfileSpaceContent(
         photoScope.launch { photoState.settle(false, photoRangeProvider(), 0f, density.density, photoMotion) }
     }
     val photoVisible by remember(photoState) { derivedStateOf { photoState.offsetPx > 0f } }
+<<<<<<< HEAD
+=======
+    SideEffect { isExpandedAvatarVisible = photoVisible }
+>>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     androidx.activity.compose.BackHandler(enabled = photoVisible) { collapsePhoto() }
     val photoResetRequest = rememberUpdatedState(scrollToTopRequestId to space.selectedTab)
     LaunchedEffect(photoState) {
