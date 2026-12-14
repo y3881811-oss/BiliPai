@@ -5,6 +5,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+<<<<<<< HEAD
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.ui.AppSurfaceTokens
@@ -12,6 +13,20 @@ import com.android.purebilibili.core.ui.components.AppPreferenceGroupPresentatio
 import com.android.purebilibili.core.ui.components.LocalAppPreferenceGroupPresentation
 import com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor
 import com.android.purebilibili.core.ui.components.rememberAdaptiveListVisualCapabilities
+=======
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.unit.dp
+import com.android.purebilibili.core.ui.AppSurfaceTokens
+import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
+import com.android.purebilibili.core.ui.components.AppPreferenceGroupPresentation
+import com.android.purebilibili.core.ui.components.LocalAppPreferenceGroupPresentation
+import com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor
+import com.android.purebilibili.core.ui.components.adaptivePreferenceGroupCornerRadius
+import com.android.purebilibili.core.ui.transition.NavigationReturnLandingStyle
+import com.android.purebilibili.core.ui.transition.isVisibleReturnLanding
+import com.android.purebilibili.core.ui.transition.navigationReturnLanding
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 import com.android.purebilibili.navigation3.settingsSharedContainerBounds
 
@@ -33,18 +48,30 @@ internal fun SettingsNavigationContainerOrigin(
     }
     val isFlatGroup = flatGroup ||
         LocalAppPreferenceGroupPresentation.current == AppPreferenceGroupPresentation.FLAT
+<<<<<<< HEAD
     val color = if (isFlatGroup) {
         AppSurfaceTokens.groupedListContainer()
     } else {
         adaptivePreferenceGroupContainerColor()
+=======
+    val wallpaperVisible = LocalGlobalWallpaperBackdropVisible.current
+    val color = when {
+        !isFlatGroup -> adaptivePreferenceGroupContainerColor()
+        wallpaperVisible -> Color.Transparent
+        else -> AppSurfaceTokens.groupedListContainer()
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     }
     val origin = remember(target, sources, owner) {
         sources.sources[target]?.takeIf { it.owner == owner && it.coordinates?.isAttached != true }
             ?: SettingsSharedContainerOrigin(owner, color)
     }
     val ownedCoordinates = remember(origin) { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
+<<<<<<< HEAD
     val radius = if (isFlatGroup) 0.dp else
         rememberAdaptiveListVisualCapabilities().componentSpec.groupCornerRadiusDp.dp
+=======
+    val radius = if (isFlatGroup) 0.dp else adaptivePreferenceGroupCornerRadius()
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     SideEffect {
         origin.color = color
         origin.topRadius = if (first) radius else 0.dp
@@ -63,11 +90,24 @@ internal fun SettingsNavigationContainerOrigin(
     }
     content(
         Modifier
+<<<<<<< HEAD
+=======
+            .navigationReturnLanding(
+                landing = origin.returnLanding,
+                sharedBoundsReleased = origin.sharedBounds == null,
+                style = NavigationReturnLandingStyle.SETTINGS_ROW,
+                isSourceVisible = { origin.coordinates.isVisibleReturnLanding() },
+            )
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             .onGloballyPositioned {
                 ownedCoordinates[0] = it
                 origin.coordinates = it
                 if (origin.sharedBounds != null) {
+<<<<<<< HEAD
                     origin.available = sources.isAvailable(it)
+=======
+                    origin.available = sources.isAvailable(it, origin.depthZoomPivot)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 }
             }
             .then(settingsSharedContainerBounds(origin.sharedBounds)),

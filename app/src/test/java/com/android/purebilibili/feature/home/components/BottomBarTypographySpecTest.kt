@@ -58,6 +58,7 @@ class BottomBarTypographySpecTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun liquidGlassTextOnlyDocksShareTheLargerLabelSize() {
         val bottomBar = loadSource(
             "app/src/main/java/com/android/purebilibili/feature/home/components/BottomBar.kt"
@@ -85,6 +86,8 @@ class BottomBarTypographySpecTest {
     }
 
     @Test
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     fun dockAndTopTabTypography_followsActiveMiuixAndMd3ThemeScale() {
         val miuix = com.android.purebilibili.core.theme.BiliMiuixTypography
         val md3 = com.android.purebilibili.core.theme.Md3Typography

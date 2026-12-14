@@ -63,6 +63,7 @@ class ProgressiveTopChromePolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun homeDynamicAndCommonListReuseTheSharedProgressiveTopBlur() {
         val homeHeader = loadSource("feature/home/components/HomeHeader.kt")
         val dynamicTopBar = loadSource("feature/dynamic/components/DynamicTopBar.kt")
@@ -133,6 +134,8 @@ class ProgressiveTopChromePolicyTest {
     }
 
     @Test
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     fun includedTabRowDoesNotLeaveProgressiveBlurExtensionBelowDock() {
         assertFalse(
             shouldExtendProgressiveTopBlurBelowTabs(
@@ -157,6 +160,7 @@ class ProgressiveTopChromePolicyTest {
         assertTrue(source.contains("(active || headerBlurActive)"))
     }
 
+<<<<<<< HEAD
     @Test
     fun searchAndWatchLaterCaptureScrollableContentInsteadOfAnEmptyHeader() {
         val search = loadSource("feature/search/SearchScreen.kt")
@@ -176,6 +180,8 @@ class ProgressiveTopChromePolicyTest {
         assertTrue(topicFillIndex > topicBackdropIndex)
     }
 
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     private fun loadSource(relativePath: String): String {
         return listOf(
             File("app/src/main/java/com/android/purebilibili/$relativePath"),

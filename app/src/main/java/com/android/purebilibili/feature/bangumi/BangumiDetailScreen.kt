@@ -94,6 +94,10 @@ import com.android.purebilibili.navigation3.NavigationControlMotionGroup
 import com.android.purebilibili.navigation3.rememberSystemWindowControlNeighborModifier
 import com.android.purebilibili.navigation3.rememberSystemWindowNavigationControl
 import top.yukonga.miuix.kmp.basic.ButtonDefaults as MiuixButtonDefaults
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
 /**
  * 番剧详情页面
@@ -769,7 +773,11 @@ private fun TabletBangumiDetailContent(
                 }
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     onClick = {
                         val epNumber = jumpInputText.toIntOrNull()
                         if (epNumber == null || epNumber < 1 || epNumber > detail.episodes.orEmpty().size) {
@@ -785,7 +793,11 @@ private fun TabletBangumiDetailContent(
                 ) { AppText(stringResource(R.string.sm_bgm_jump)) }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { showJumpDialog = false }) { AppText(stringResource(R.string.common_cancel)) }
+=======
+                AppDialogAction(onClick = { showJumpDialog = false }) { AppText(stringResource(R.string.common_cancel)) }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             }
         )
     }
@@ -1723,12 +1735,20 @@ private fun BangumiFollowStatusDialog(
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             AppTextButton(onClick = { onSelect(BANGUMI_FOLLOW_STATUS_UNFOLLOW) }) {
+=======
+            AppDialogAction(onClick = { onSelect(BANGUMI_FOLLOW_STATUS_UNFOLLOW) }) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 AppText(stringResource(if (isCourse) R.string.sm_bgm_uncollect else R.string.sm_bgm_unfollow))
             }
         },
         dismissButton = {
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss) {
+=======
+            AppDialogAction(onClick = onDismiss) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 AppText(stringResource(R.string.common_close))
             }
         }

@@ -43,7 +43,10 @@ enum class SidebarPlacement(val value: String, val label: String) {
     }
 }
 internal val liquidIndicatorWobblePreferencesKey = booleanPreferencesKey("liquid_indicator_wobble_enabled")
+<<<<<<< HEAD
 internal val liquidIndicatorDynamicLengthPreferencesKey = booleanPreferencesKey("liquid_indicator_dynamic_length_enabled")
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 internal val miuixPredictiveBackMaxProgressPercentPreferencesKey =
     intPreferencesKey("miuix_predictive_back_max_progress_percent")
 
@@ -273,10 +276,13 @@ object NavigationSettingsStore {
         }
     }
 
+<<<<<<< HEAD
     suspend fun setLiquidIndicatorDynamicLengthEnabled(context: Context, enabled: Boolean) {
         context.settingsDataStore.edit { it[liquidIndicatorDynamicLengthPreferencesKey] = enabled }
     }
 
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     suspend fun setLiquidIndicatorWobbleEnabled(context: Context, enabled: Boolean) {
         context.settingsDataStore.edit { it[liquidIndicatorWobblePreferencesKey] = enabled }
     }

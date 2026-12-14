@@ -6,6 +6,11 @@ import com.android.purebilibili.core.ui.AppHapticScene
 import com.android.purebilibili.core.util.HapticType
 import com.android.purebilibili.core.util.rememberHapticFeedback
 import androidx.compose.animation.core.Animatable
+<<<<<<< HEAD
+=======
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -189,6 +194,14 @@ internal fun rememberSeekPreviewPendulumController(): SeekPreviewPendulumControl
 /**
  * Reusing existing VideoProgressBar
  */
+<<<<<<< HEAD
+=======
+internal fun resolveFineScrubFilmstripSinkDp(
+    baseHeightDp: Dp,
+    hiddenBottomControlsHeightDp: Dp,
+): Dp = (baseHeightDp + hiddenBottomControlsHeightDp - 4.dp).coerceAtLeast(0.dp)
+
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 @Composable
 fun VideoProgressBar(
     currentPosition: Long,
@@ -218,9 +231,18 @@ fun VideoProgressBar(
     verticalHeightScale: Float = 1f,
     horizontalSeekOnly: Boolean = false,
     chapterBar: (@Composable BoxScope.() -> Unit)? = null,
+<<<<<<< HEAD
 ) {
     var containerWidthPx by remember { mutableFloatStateOf(0f) }
     var dragTargetPositionMs by remember { mutableLongStateOf(displayPositionMs.coerceAtLeast(0L)) }
+=======
+    fineScrubBottomOffsetDp: Dp = 0.dp,
+    onFineScrubbingChanged: (Boolean) -> Unit = {},
+) {
+    var containerWidthPx by remember { mutableFloatStateOf(0f) }
+    var dragTargetPositionMs by remember { mutableLongStateOf(displayPositionMs.coerceAtLeast(0L)) }
+    var dragOriginPositionMs by remember { mutableLongStateOf(-1L) }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     var hoverPositionMs by remember { mutableLongStateOf(-1L) }
     var isFineScrubbingActive by remember { mutableStateOf(false) }
     var activeSnapLabel by remember { mutableStateOf<String?>(null) }
@@ -260,6 +282,10 @@ fun VideoProgressBar(
     LaunchedEffect(isSeekScrubbing, duration) {
         if (!isSeekScrubbing) {
             dragTargetPositionMs = (currentDisplayPositionProvider?.invoke() ?: displayPositionMs).coerceAtLeast(0L)
+<<<<<<< HEAD
+=======
+            dragOriginPositionMs = -1L
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             isFineScrubbingActive = false
             activeSnapLabel = null
             pendulumController.onDragEnd()
@@ -332,8 +358,48 @@ fun VideoProgressBar(
             previewImageHeightDp = previewImageHeightDp
         ).dp
     } else 0.dp
+<<<<<<< HEAD
     val previewAreaHeightDp = if (isSeekScrubbing && isFineScrubbingActive) {
         val minFilmstripHeight = if (videoshotData?.isValid == true) 96.dp else 72.dp
+=======
+    val fineScrubbingVisible = isSeekScrubbing && isFineScrubbingActive
+    val latestOnFineScrubbingChanged by rememberUpdatedState(onFineScrubbingChanged)
+    LaunchedEffect(fineScrubbingVisible) {
+        latestOnFineScrubbingChanged(fineScrubbingVisible)
+    }
+    DisposableEffect(Unit) {
+        onDispose { latestOnFineScrubbingChanged(false) }
+    }
+    val bottomTrackAlpha by animateFloatAsState(
+        targetValue = if (fineScrubbingVisible) 0f else 1f,
+        animationSpec = tween(durationMillis = if (reducedMotion) 0 else 130),
+        label = "fine_scrub_bottom_track_alpha",
+    )
+    val density = LocalDensity.current
+    val filmstripSinkPx = with(density) {
+        resolveFineScrubFilmstripSinkDp(
+            baseHeightDp = baseHeightDp,
+            hiddenBottomControlsHeightDp = fineScrubBottomOffsetDp,
+        ).toPx()
+    }
+    val filmstripTranslationY by animateFloatAsState(
+        targetValue = if (fineScrubbingVisible) filmstripSinkPx else 0f,
+        animationSpec = tween(durationMillis = if (reducedMotion) 0 else 150),
+        label = "fine_scrub_filmstrip_translation_y",
+    )
+    val containerWidthDp = if (containerWidthPx > 0f) {
+        with(density) { containerWidthPx.toDp().value }
+    } else {
+        LocalConfiguration.current.screenWidthDp.toFloat()
+    }
+    val previewAreaHeightDp = if (fineScrubbingVisible) {
+        val filmstripDims = resolveFilmstripDimensions(
+            containerWidthDp = containerWidthDp,
+            videoshotData = videoshotData,
+        )
+        val chapterExtraDp = if (viewPoints.isNotEmpty()) 18.dp else 0.dp
+        val minFilmstripHeight = chapterExtraDp + 28.dp + 7.dp + 3.dp + filmstripDims.stripHeightDp.dp + 4.dp
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         maxOf(basePreviewAreaHeightDp, minFilmstripHeight)
     } else basePreviewAreaHeightDp
     val thumbSizeDp = if (showSeekPreview) {
@@ -360,20 +426,46 @@ fun VideoProgressBar(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(previewAreaHeightDp)
+<<<<<<< HEAD
                     .padding(bottom = layoutPolicy.previewBottomPaddingDp.dp),
                 contentAlignment = if (isFineScrubbingActive) Alignment.BottomCenter else Alignment.BottomStart
+=======
+                    .graphicsLayer {
+                        if (fineScrubbingVisible) {
+                            translationY = filmstripTranslationY
+                        }
+                    }
+                    .padding(bottom = if (fineScrubbingVisible) 2.dp else layoutPolicy.previewBottomPaddingDp.dp),
+                contentAlignment = if (fineScrubbingVisible) Alignment.BottomCenter else Alignment.BottomStart
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             ) {
                 ProgressSeekPreview(
                     videoshotData = videoshotData,
                     positionProvider = previewPositionProvider,
                     currentPosition = currentPositionProvider?.invoke() ?: currentPosition,
+<<<<<<< HEAD
+=======
+                    bufferedPosition = bufferedPositionProvider?.invoke() ?: bufferedPosition,
+                    originPositionMs = dragOriginPositionMs,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     duration = duration,
                     thumbCenterXPx = containerWidthPx * resolveProgressFraction(
                         positionMs = previewPositionProvider(),
                         durationMs = duration
                     ),
                     containerWidthPx = containerWidthPx,
+<<<<<<< HEAD
                     fineScrubbingActive = isSeekScrubbing && isFineScrubbingActive,
+=======
+                    fineScrubbingActive = fineScrubbingVisible,
+                    primaryColor = primaryColor,
+                    bufferedTrackColor = bufferedTrackColor,
+                    inactiveTrackColor = inactiveTrackColor,
+                    viewPoints = viewPoints,
+                    sponsorMarkers = sponsorMarkers,
+                    abLoopPointAMs = abLoopPointAMs,
+                    abLoopPointBMs = abLoopPointBMs,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     tiltDegreesProvider = { pendulumController.tiltDegrees },
                     statusLabel = resolveProgressSeekPreviewStatusLabel(
                         isPointerHovering = isPointerHovering,
@@ -475,6 +567,10 @@ fun VideoProgressBar(
                                         )
                                         val nowMs = SystemClock.uptimeMillis()
                                         dragInProgress = true
+<<<<<<< HEAD
+=======
+                                        dragOriginPositionMs = originMs
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                         pendulumController.onDragStart(nowMs, offset)
                                         dragTargetPositionMs = startResult.targetPositionMs
                                         isFineScrubbingActive = false
@@ -511,6 +607,10 @@ fun VideoProgressBar(
                                     }
                                     val endDrag: () -> Unit = {
                                         dragInProgress = false
+<<<<<<< HEAD
+=======
+                                        dragOriginPositionMs = -1L
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                         isFineScrubbingActive = false
                                         activeSnapLabel = null
                                         pendulumController.onDragEnd()
@@ -524,6 +624,10 @@ fun VideoProgressBar(
                                     }
                                     val cancelDrag: () -> Unit = {
                                         dragInProgress = false
+<<<<<<< HEAD
+=======
+                                        dragOriginPositionMs = -1L
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                         isFineScrubbingActive = false
                                         activeSnapLabel = null
                                         pendulumController.onDragEnd()
@@ -562,6 +666,10 @@ fun VideoProgressBar(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .fillMaxWidth()
+<<<<<<< HEAD
+=======
+                    .graphicsLayer { alpha = bottomTrackAlpha }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             ) {
                 if (currentChapter != null) {
                     CompositionLocalProvider(
@@ -740,8 +848,21 @@ fun VideoProgressBar(
                     }
                 }
             }
+<<<<<<< HEAD
             // 子章节只接收点按，拖动仍由外层统一识别。
             chapterBar?.invoke(this)
+=======
+            // 子章节只接收点按，拖动仍由外层统一识别；进入精准时间轴后随底轨淡出避免双进度条视觉干扰。
+            if (chapterBar != null) {
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .graphicsLayer { alpha = bottomTrackAlpha },
+                ) {
+                    chapterBar.invoke(this)
+                }
+            }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         }
     }
 }
@@ -751,14 +872,30 @@ private fun ProgressSeekPreview(
     videoshotData: com.android.purebilibili.data.model.response.VideoshotData?,
     positionProvider: () -> Long,
     currentPosition: Long,
+<<<<<<< HEAD
+=======
+    bufferedPosition: Long = 0L,
+    originPositionMs: Long = -1L,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     duration: Long,
     thumbCenterXPx: Float,
     containerWidthPx: Float,
     fineScrubbingActive: Boolean = false,
+<<<<<<< HEAD
+=======
+    primaryColor: Color = Color(0xFFFB7299),
+    bufferedTrackColor: Color = Color.White.copy(alpha = 0.42f),
+    inactiveTrackColor: Color = Color.White.copy(alpha = 0.24f),
+    viewPoints: List<com.android.purebilibili.data.model.response.ViewPoint> = emptyList(),
+    sponsorMarkers: List<SponsorProgressMarker> = emptyList(),
+    abLoopPointAMs: Long? = null,
+    abLoopPointBMs: Long? = null,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     tiltDegreesProvider: () -> Float = { 0f },
     statusLabel: String? = null,
 ) {
     val target = positionProvider()
+<<<<<<< HEAD
     val pendulumModifier = Modifier.graphicsLayer {
         val tilt = tiltDegreesProvider()
         if (abs(tilt) > 0.01f) {
@@ -766,6 +903,8 @@ private fun ProgressSeekPreview(
             rotationZ = tilt
         }
     }
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     if (fineScrubbingActive) {
         SeekPreviewFilmstrip(
             videoshotData = videoshotData,
@@ -773,10 +912,33 @@ private fun ProgressSeekPreview(
             currentPositionMs = currentPosition,
             durationMs = duration,
             statusLabel = statusLabel,
+<<<<<<< HEAD
             modifier = pendulumModifier.testTag("player_seek_preview"),
         )
         return
     }
+=======
+            bufferedPositionMs = bufferedPosition,
+            originPositionMs = originPositionMs,
+            primaryColor = primaryColor,
+            bufferedTrackColor = bufferedTrackColor,
+            inactiveTrackColor = inactiveTrackColor,
+            viewPoints = viewPoints,
+            sponsorMarkers = sponsorMarkers,
+            abLoopPointAMs = abLoopPointAMs,
+            abLoopPointBMs = abLoopPointBMs,
+            modifier = Modifier.testTag("player_seek_preview"),
+        )
+        return
+    }
+    val pendulumModifier = Modifier.graphicsLayer {
+        val tilt = tiltDegreesProvider()
+        if (abs(tilt) > 0.01f) {
+            transformOrigin = TransformOrigin(0.5f, 1f)
+            rotationZ = tilt
+        }
+    }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     // 与竖屏 PortraitProgressBar 一致：预览跟随拖动 thumb；宽度未测量时回退居中。
     val placement = if (containerWidthPx > 0f) {
         SeekPreviewBubblePlacement.Anchored

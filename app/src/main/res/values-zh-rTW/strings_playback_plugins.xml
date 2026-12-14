@@ -9,9 +9,13 @@
     <string name="pb_title_long_press_speed_lock_feedback_enabled">倍速鎖定與解鎖氣泡</string>
     <string name="pb_title_two_finger_vertical_speed_enabled">雙指上下調速</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="pb_title_two_finger_horizontal_speed_enabled">雙指左右調速</string>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    <string name="pb_title_two_finger_horizontal_speed_enabled">雙指左右調速</string>
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     <string name="pb_title_long_press_speed_hint_hidden">隱藏長按倍速提示</string>
     <string name="pb_title_stop_playback_on_exit">離開播放頁後停止</string>
     <string name="pb_title_background_playback_enabled">背景播放</string>
@@ -91,6 +95,19 @@
     <string name="pb_title_image_preview3d_page_enabled">圖片立體翻頁</string>
     <string name="pb_title_double_tap_jump_ahead_enabled">快進高能空降建議</string>
     <string name="pb_title_two_finger_chapter_skip_enabled">雙指雙擊切換章節</string>
+<<<<<<< HEAD
+=======
+    <string name="pb_collapse_only_paused">僅暫停時</string>
+    <string name="pb_collapse_always">始終允許</string>
+    <string name="pb_collapse_portrait">直式、方形及 4:3</string>
+    <string name="pb_collapse_landscape">16:9 及更寬畫面</string>
+    <string name="pb_collapse_summary">較高畫面 %1$s · 寬螢幕 %2$s</string>
+    <string name="pb_collapse_pause_disabled">任一類畫面設為「始終允許」後即可使用</string>
+    <string name="pb_collapse_paused_hint">僅在影片暫停後，上滑簡介或留言才會收起畫面</string>
+    <string name="pb_collapse_wide_hint">播放寬螢幕影片時，上滑簡介或留言可直接收合畫面</string>
+    <string name="pb_collapse_both_hint">上滑簡介或留言時，較高畫面縮至 16:9，寬螢幕畫面直接收合。手動暫停後上滑可收合至播放列</string>
+    <string name="pb_collapse_hint">上滑簡介或留言時，較高畫面縮至 16:9。手動暫停後上滑可收合至播放列</string>
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     <string name="pb_title_portrait_player_collapse_mode">瀏覽時縮小影片</string>
     <string name="pb_title_video_detail_chrome_scroll_hide_enabled">瀏覽評論時收起排序列</string>
     <string name="pb_title_pause_on_player_collapse_enabled">縮小後自動暫停</string>
@@ -172,11 +189,16 @@
     <string name="pb_lock_feedback_on">鎖定或解除倍速鎖定時顯示底部提示氣泡</string>
     <string name="pb_lock_feedback_off">鎖定或解除倍速鎖定時靜默生效，不彈出提示氣泡</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_two_finger_speed_subtitle">全螢幕未放大時雙指上下滑動調速，放大後雙指拖動畫面</string>
 =======
     <string name="pb_two_finger_speed_subtitle">全螢幕未放大時雙指上下滑動調速，放大後雙指拖動畫面；開啟後自動關閉雙指左右調速</string>
     <string name="pb_two_finger_horizontal_speed_subtitle">全螢幕未放大時雙指左右滑動調速，放大後雙指拖動畫面；開啟後自動關閉雙指上下調速</string>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    <string name="pb_two_finger_speed_subtitle">全螢幕未放大時雙指上下滑動調速，放大後雙指拖動畫面；開啟後自動關閉雙指左右調速</string>
+    <string name="pb_two_finger_horizontal_speed_subtitle">全螢幕未放大時雙指左右滑動調速，放大後雙指拖動畫面；開啟後自動關閉雙指上下調速</string>
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     <string name="pb_hide_speed_hint_on">長按臨時加速仍會生效，但不再顯示倍速浮層</string>
     <string name="pb_hide_speed_hint_off">長按臨時加速時顯示目前倍速</string>
     <string name="pb_speed_hint_scale_title">倍速提示大小</string>
@@ -241,6 +263,7 @@
     <string name="pb_pip_perm_tap_to_open">點擊前往系統設定開啟</string>
     <string name="pb_require_bg_play">需先開啟背景播放</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_pip_no_danmaku_on">小窗與子母畫面中不顯示彈幕</string>
     <string name="pb_pip_no_danmaku_off">小窗與子母畫面中顯示彈幕</string>
     <string name="pb_pip_mode_required">選擇小窗或子母畫面模式後生效</string>
@@ -249,6 +272,11 @@
     <string name="pb_pip_no_danmaku_off">系統子母畫面中顯示彈幕（應用內小窗不顯示彈幕）</string>
     <string name="pb_pip_mode_required">選擇支援系統子母畫面的模式後生效（應用內小窗本身不顯示彈幕）</string>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    <string name="pb_pip_no_danmaku_on">系統子母畫面中不顯示彈幕（應用內小窗始終不顯示彈幕）</string>
+    <string name="pb_pip_no_danmaku_off">系統子母畫面中顯示彈幕（應用內小窗不顯示彈幕）</string>
+    <string name="pb_pip_mode_required">選擇支援系統子母畫面的模式後生效（應用內小窗本身不顯示彈幕）</string>
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     <string name="pb_audio_auto_pip_on">回到桌面或使用離開手勢時，自動進入子母畫面</string>
     <string name="pb_audio_auto_pip_off">關閉後僅保留聽影片頁內的子母畫面按鈕</string>
     <string name="pb_audio_auto_pip_requires_pip">僅支援系統子母畫面的模式下生效</string>
@@ -372,7 +400,11 @@
     <string name="pb_two_finger_chapter_off">關閉後雙指雙擊不再切換章節</string>
     <string name="pb_scroll_hide_chrome_on">收起最熱／最新排序與搜尋入口，回到清單頂部恢復；最熱評論標題始終隨下滑收起</string>
     <string name="pb_scroll_hide_chrome_off">排序與搜尋入口始終顯示；最熱評論標題仍隨下滑收起、回頂出現</string>
+<<<<<<< HEAD
     <string name="pb_pause_collapse_on">瀏覽推薦並縮小畫面時暫停，展開後恢復</string>
+=======
+    <string name="pb_pause_collapse_on">縮小到位後自動暫停，完全展開後繼續播放。手動暫停的影片不會自動播放</string>
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     <string name="pb_pause_collapse_off">關閉後縮小播放器時仍繼續播放</string>
     <string name="pb_portrait_swipe_fs_on">開啟後在直向螢幕下向上滑動可快速進入全螢幕</string>
     <string name="pb_portrait_swipe_fs_off">關閉後直向螢幕上滑不再觸發進入全螢幕</string>
@@ -401,10 +433,13 @@
     <string name="pb_auto_rotate_playback">跟隨裝置方向旋轉播放頁，並保留平板/展開態折疊螢幕分欄佈局</string>
     <string name="pb_auto_rotate_fullscreen">跟隨裝置方向自動進入/退出全螢幕，不受系統旋轉鎖影響</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_horz_adapt_on">橫向螢幕時在手機、平板與折疊螢幕啟用雙欄詳情佈局，不再強制鎖定直向</string>
     <string name="pb_horz_adapt_off">開啟後手機橫向螢幕也可使用雙欄詳情頁（預設僅平板與折疊螢幕開啟）</string>
     <string name="pb_landscape_hold_subtitle">躺臥場景：自動進入橫向螢幕後不再因傾斜回正退出全螢幕，需手動退出</string>
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     <string name="pb_auto_rotate_paused_lock_landscape">目前全域方向為鎖定橫向螢幕，自動橫直向暫不生效；已保留原偏好</string>
     <string name="pb_auto_rotate_paused_follow_system">目前全域方向為跟隨系統，應用內感測器旋轉暫不生效；已保留原偏好</string>
     <string name="pb_horz_adapt_on">橫向螢幕時在手機、平板與折疊螢幕啟用雙欄詳情佈局，不再強制鎖定直向</string>
@@ -416,7 +451,10 @@
     <string name="pb_rot_sens_paused_lock_landscape">目前全域方向為鎖定橫向螢幕，旋轉靈敏度暫不生效；已保留原偏好</string>
     <string name="pb_rot_sens_paused_follow_system">目前全域方向為跟隨系統，旋轉靈敏度暫不生效；已保留原偏好</string>
     <string name="pb_rot_sens_non_phone_orientation">僅在手機隨方向自動進出全螢幕時生效。目前視窗或全螢幕模式不支援，已保留原偏好</string>
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     <string name="pb_landscape_back_subtitle">橫向全螢幕時首次返回開啟評論，再次返回上一級並保持橫向</string>
     <string name="pb_show_cast_subtitle">同時控制半螢幕、橫向全螢幕與直向全螢幕的投屏入口</string>
     <string name="pb_show_follow_subtitle">關閉後保留 UP 主頭像、名稱與主頁入口</string>
@@ -498,21 +536,28 @@
     <string name="pb_lyrics_cur_immersive">目前句大字逐詞高亮上浮</string>
     <string name="pb_lyrics_cur_arc">3D 弧面縱深 · 逐詞高亮</string>
     <string name="pb_lyrics_next">下一句歌詞即將唱起</string>
+<<<<<<< HEAD
     <string name="pb_collapse_preview_title">效果示意：%1$s</string>
     <string name="pb_collapse_preview_off">瀏覽簡介或評論時保持播放器大小</string>
     <string name="pb_collapse_preview_intro">看直向影片滑評論或簡介時，上方畫面自動縮小讓出閱讀空間</string>
     <string name="pb_collapse_preview_comment">看橫向影片滑評論區時，上方畫面自動縮小，看評論更舒展</string>
     <string name="pb_collapse_preview_both">橫向與直向影片在瀏覽下方內容時，均會自動縮小上方畫面</string>
     <string name="pb_collapse_preview_paused">播放中保持大螢幕不縮小；僅暫停後再上滑時自動收起畫面</string>
+=======
+    <string name="pb_collapse_preview_off">瀏覽簡介或評論時保持播放器大小</string>
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     <string name="pb_opt_quality_dolby_vision">杜比視界</string>
     <string name="pb_opt_audio_follow_last">跟隨上次</string>
     <string name="pb_opt_audio_hires">Hi-Res 無損</string>
     <string name="pb_opt_audio_dolby">杜比全景聲</string>
     <string name="pb_opt_collapse_off">關閉</string>
+<<<<<<< HEAD
     <string name="pb_opt_collapse_portrait">直向</string>
     <string name="pb_opt_collapse_landscape">橫向</string>
     <string name="pb_opt_collapse_both">全部</string>
     <string name="pb_opt_collapse_paused">暫停時</string>
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     <string name="pb_opt_fs_auto">自動</string>
     <string name="pb_opt_fs_none">不改</string>
     <string name="pb_opt_fs_vertical">直向</string>
@@ -606,11 +651,14 @@
     <string name="pb_enum_arc_tilt_vivid">立體</string>
     <string name="pb_enum_arc_curve_left">向左</string>
     <string name="pb_enum_arc_curve_right">向右</string>
+<<<<<<< HEAD
     <string name="pb_enum_collapse_desc_off">關閉播放時滾動縮小；暫停後仍可上滑簡介或評論收起畫面</string>
     <string name="pb_enum_collapse_desc_intro">直向影片評論區或簡介上滑時縮小播放器</string>
     <string name="pb_enum_collapse_desc_comment">僅橫向影片詳情頁滾動時縮小播放器</string>
     <string name="pb_enum_collapse_desc_both">橫向與直向影片均可隨瀏覽縮小</string>
     <string name="pb_enum_collapse_desc_paused">影片暫停後，上滑評論隱藏影片，上滑簡介縮小播放器</string>
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     <string name="pb_enum_bottom_prog_show_desc">控制項隱藏時始終顯示底部細進度條</string>
     <string name="pb_enum_bottom_prog_hide_desc">不顯示底部細進度條</string>
     <string name="pb_enum_bottom_prog_fs_show_desc">僅橫向全螢幕且控制項隱藏時顯示</string>
@@ -639,9 +687,12 @@
     <string name="plug_err_preview_failed">預覽失敗</string>
     <string name="plug_beta_banner_title">外掛與擴展系統處於 Beta 測試階段</string>
     <string name="plug_beta_banner_desc">目前 .bpx 擴展、裝扮部件與第三方沙盒介面仍在持續演進。所有外部擴展均運行於無登入憑證的隔離沙盒，連續逾時或異常達 3 次將自動熔斷停用。</string>
+<<<<<<< HEAD
     <string name="plug_starter_pack_title">新手推薦組合</string>
     <string name="plug_starter_pack_desc">一鍵開啟空降助手、廣告淨化與彈幕增強，自動跳過片頭業配片段並優化觀感；隨時可在下方單獨開關。</string>
     <string name="plug_starter_pack_btn">一鍵開啟推薦外掛（%1$d 項）</string>
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     <string name="plug_section_common">常用外掛</string>
     <string name="plug_section_bpx_workshop">擴展工坊 (.bpx Beta)</string>
     <string name="plug_bpx_syncing">正在同步訂閱源目錄…</string>

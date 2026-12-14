@@ -50,10 +50,14 @@ internal class CdnDashSegmentPrefetcher(
             currentCoroutineContext().ensureActive()
             // Live transfer samples rank nodes; do not download probe bytes for every segment.
 <<<<<<< HEAD
+<<<<<<< HEAD
             val winner = CdnTransferRuntime.rank(request.candidates).firstOrNull() ?: return@forEach
 =======
             val winner = CdnTransferRuntime.rankForDispatch(request.candidates).firstOrNull() ?: return@forEach
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            val winner = CdnTransferRuntime.rankForDispatch(request.candidates).firstOrNull() ?: return@forEach
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             val (upstreamFactory, cancelUpstream) = PlaybackMediaCache.buildCancelableOkHttpDataSourceFactory(
                 callFactory = client,
                 defaultRequestProperties = PLAYBACK_HEADERS,
@@ -84,10 +88,14 @@ internal class CdnDashSegmentPrefetcher(
 
     private suspend fun loadIndex(candidates: List<String>, range: CdnByteRange): CdnDashIndex? {
 <<<<<<< HEAD
+<<<<<<< HEAD
         candidates.forEach { url ->
 =======
         CdnTransferRuntime.rankForDispatch(candidates).forEach { url ->
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        CdnTransferRuntime.rankForDispatch(candidates).forEach { url ->
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             val bytes = readRange(url, range) ?: return@forEach
             parseCdnSidx(bytes, range.start)?.let { return it }
         }

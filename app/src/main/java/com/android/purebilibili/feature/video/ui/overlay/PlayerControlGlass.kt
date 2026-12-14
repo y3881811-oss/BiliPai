@@ -139,20 +139,43 @@ internal fun PlayerControlGlassDock(
                     onDrag = { change, _ -> change.consume() },
                 )
             } else Modifier),
+<<<<<<< HEAD
         // 内容层接收与原控件相同的最小尺寸，固定圆形按钮中的对齐与触控范围保持一致。
         propagateMinConstraints = glass && providedBackdrop != null,
     ) {
         if (glass) {
+=======
+        // 内容层接收与原控件相同的最小尺寸，固定圆形按钮中的对齐与触控范围保持一致；
+        // 不随 providedBackdrop 预热态切换，避免首帧尺寸跳变。
+        propagateMinConstraints = glass,
+    ) {
+        if (glass) {
+            val containerColor = resolveBiliPaiBottomBarContainerColor(
+                darkTheme = true,
+                liquidGlassTuning = shellTuning,
+            )
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             // 外壳单独录制，正文与子控件只消费录制结果，避免背景源包含自身。
             Box(
                 Modifier.matchParentSize()
                     .then(shellSource?.modifier ?: Modifier)
                     .then(if (providedBackdrop == null) {
+<<<<<<< HEAD
                         Modifier.background(Color.Black.copy(alpha = maxOf(0.32f, minimumReadabilityScrimAlpha)), shape)
                     } else Modifier.biliPaiFloatingDockShell(
                         backdrop = providedBackdrop,
                         shape = shape,
                         containerColor = resolveBiliPaiBottomBarContainerColor(darkTheme = true, liquidGlassTuning = shellTuning),
+=======
+                        Modifier.background(
+                            containerColor.copy(alpha = maxOf(containerColor.alpha, minimumReadabilityScrimAlpha, 0.36f)),
+                            shape,
+                        )
+                    } else Modifier.biliPaiFloatingDockShell(
+                        backdrop = providedBackdrop,
+                        shape = shape,
+                        containerColor = containerColor,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         pressProgress = 0f,
                         lensIntensity = 1f,
                         liquidGlassTuning = shellTuning,
@@ -178,7 +201,12 @@ internal fun PlayerControlGlassDock(
                 ) { content() }
             }
         }
+<<<<<<< HEAD
         if (glass && providedBackdrop != null) {
+=======
+        // 保持 glass 子树结构稳定，不因 providedBackdrop 预热完成而重建 dockContent。
+        if (glass) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             Box(Modifier.graphicsLayer(elastic.layerBlock), content = dockContent)
         } else dockContent()
     }

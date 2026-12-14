@@ -290,7 +290,11 @@ private fun TipSection(items: List<TipEntry>) {
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .clip(AppShapes.container(ContainerLevel.Field))
+<<<<<<< HEAD
             .background(AppSurfaceTokens.cardContainer())
+=======
+            .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     ) {
         items.forEachIndexed { index, tip ->
             TipItem(

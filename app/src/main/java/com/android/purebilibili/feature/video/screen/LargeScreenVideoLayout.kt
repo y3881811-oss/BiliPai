@@ -41,6 +41,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
@@ -86,6 +90,10 @@ import com.android.purebilibili.R
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 internal fun LargeScreenVideoLayout(
+<<<<<<< HEAD
+=======
+    scroll: TabletDetailScroll,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     windowWidthDp: Float,
     windowHeightDp: Float,
     playerState: VideoPlayerState,
@@ -135,7 +143,11 @@ internal fun LargeScreenVideoLayout(
     onPlayModeClick: () -> Unit = {},
     forceCoverOnlyOnReturn: Boolean = false,
     predictiveBackCancelRecoveryGeneration: Int = 0,
+<<<<<<< HEAD
     liveSurfaceCardTransitionEnabled: Boolean = true,
+=======
+    liveSurfaceCardTransitionEnabled: Boolean = false,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     isPlayerSurfaceReady: Boolean = true,
     primaryContentReady: Boolean = true,
     commentsContentReady: Boolean = true,
@@ -160,12 +172,16 @@ internal fun LargeScreenVideoLayout(
         val danmakuChrome = rememberTabletDanmakuChromeState(danmakuManager)
         val context = LocalContext.current
 <<<<<<< HEAD
+<<<<<<< HEAD
         val secondaryDefaultTab by SettingsManager
             .getTabletSecondaryDefaultTab(context)
             .collectAsStateWithLifecycle(initialValue = TabletSecondaryDefaultTab.RELATED)
 =======
         val (secondaryDefaultTab, secondaryDanmakuActionsEnabled) = rememberTabletPanePreferences()
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        val (secondaryDefaultTab, secondaryDanmakuActionsEnabled) = rememberTabletPanePreferences()
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         // 竖屏舞台（Split）里简介在侧栏 tab 中，互动操作固定在画面右缘的竖向 dock；
         // 评论按钮把侧栏 pager 切到评论 tab，分享复用详情页的分享面板。
         var requestedSideTabName by rememberSaveable(bvid) { mutableStateOf<String?>(null) }
@@ -180,7 +196,11 @@ internal fun LargeScreenVideoLayout(
         // 舞台 dock 的播放页 backdrop 出口：VideoPlayerSection 采样门控变化时写回，
         // dock 玻璃路径据此采样真实折射并随控制条显隐。
         val stageBackdropOutlet = remember { PlayerPageBackdropOutlet() }
+<<<<<<< HEAD
         val liquidGlassEnabled = LocalAppThemeConfig.current.liquidGlassEnabled
+=======
+        val playerGlassEnabled = LocalAppThemeConfig.current.playerGlassEnabled
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         CompositionLocalProvider(LocalStagePageBackdropOutlet provides stageBackdropOutlet) {
         val commentWidthPreset by rememberTabletCommentPanelWidthPreset(context)
         val metrics = remember(windowWidthDp, windowHeightDp, isVerticalVideo, commentWidthPreset) {
@@ -249,6 +269,7 @@ internal fun LargeScreenVideoLayout(
         }
         val effectiveBackAction: () -> Unit = if (isTheaterMode) {
 <<<<<<< HEAD
+<<<<<<< HEAD
             {
                 theaterController?.toggle()
                 Unit
@@ -256,16 +277,24 @@ internal fun LargeScreenVideoLayout(
 =======
             { theaterController?.toggle() }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            { theaterController?.toggle() }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         } else {
             onBack
         }
         val applySideStatusBarPadding =
+<<<<<<< HEAD
 <<<<<<< HEAD
             metrics.mode != LargeScreenVideoLayoutMode.AlmostSquare
 =======
             metrics.mode != LargeScreenVideoLayoutMode.AlmostSquare &&
                 metrics.mode != LargeScreenVideoLayoutMode.Phone
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            metrics.mode != LargeScreenVideoLayoutMode.AlmostSquare &&
+                metrics.mode != LargeScreenVideoLayoutMode.Phone
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         val detailRelatedVisible = rememberDetailRelatedVisibility().isVisible()
         val showRelatedInIntro = resolveShowRelatedInIntro(metrics.mode) && detailRelatedVisible
         val includeRelatedTab = resolveIncludeRelatedTabInSecondary(metrics.mode) && detailRelatedVisible
@@ -371,7 +400,11 @@ internal fun LargeScreenVideoLayout(
                 }
             }
         }
+<<<<<<< HEAD
         val side: @Composable (Boolean) -> Unit = { includeIntro ->
+=======
+        val side: @Composable (Boolean, StackedPlayer?) -> Unit = { includeIntro, stacked ->
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             Box(Modifier.fillMaxSize().videoDetailTransitionChrome(transitionChromeAlphaProvider)) {
                 VideoDetailSkeletonHandoff(
                     identity = bvid,
@@ -383,10 +416,15 @@ internal fun LargeScreenVideoLayout(
                         com.android.purebilibili.feature.video.ui.components.VideoDetailSecondaryPaneSkeleton(
                             showComments = !relatedTabFirst || !includeRelatedTab,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             showDanmakuActions = secondaryDanmakuActionsEnabled,
                             applyStatusBarPadding = applySideStatusBarPadding,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                            showDanmakuActions = secondaryDanmakuActionsEnabled,
+                            applyStatusBarPadding = applySideStatusBarPadding,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             modifier = Modifier.fillMaxSize(),
                             showIntro = includeIntro,
                         )
@@ -394,6 +432,11 @@ internal fun LargeScreenVideoLayout(
                 ) {
                     if (success != null) {
                         TabletSecondaryContent(
+<<<<<<< HEAD
+=======
+                            sharedComments = scroll.comments,
+                            playerScroll = stacked?.connection,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             success = success,
                             commentStateHandle = commentStateHandle,
                             subReplyStateHandle = subReplyStateHandle,
@@ -416,9 +459,13 @@ internal fun LargeScreenVideoLayout(
                             onRequestedTabConsumed = { requestedSideTabName = null },
                             danmakuEnabled = danmakuChrome.enabled,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             showDanmakuActions = secondaryDanmakuActionsEnabled,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                            showDanmakuActions = secondaryDanmakuActionsEnabled,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             onDanmakuSendClick = playbackActions.showDanmakuSendDialog,
                             onDanmakuToggle = danmakuChrome.onToggle,
                             introContent = if (includeIntro) {
@@ -523,7 +570,11 @@ internal fun LargeScreenVideoLayout(
                             .fillMaxHeight()
                             .videoDetailTransitionSurface(sidePaneSurfaceColor, transitionChromeAlphaProvider),
                     ) {
+<<<<<<< HEAD
                         side(false)
+=======
+                        side(false, null)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     }
                 }
             }
@@ -565,7 +616,11 @@ internal fun LargeScreenVideoLayout(
                             .fillMaxHeight()
                             .videoDetailTransitionSurface(sidePaneSurfaceColor, transitionChromeAlphaProvider),
                     ) {
+<<<<<<< HEAD
                         side(false)
+=======
+                        side(false, null)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     }
                 }
             }
@@ -593,7 +648,11 @@ internal fun LargeScreenVideoLayout(
                             ) {
                                 // Row 嵌套作用域内必须显式限定顶层重载，避免误解析到 RowScope 扩展版本。
                                 androidx.compose.animation.AnimatedVisibility(
+<<<<<<< HEAD
                                     visible = !liquidGlassEnabled || stageBackdropOutlet.visible,
+=======
+                                    visible = !playerGlassEnabled || stageBackdropOutlet.visible,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                     enter = fadeIn(animationSpec = tween(PLAYER_GLASS_VISIBILITY_DURATION_MS)),
                                     exit = fadeOut(animationSpec = tween(PLAYER_GLASS_VISIBILITY_DURATION_MS)),
                                     modifier = Modifier
@@ -601,7 +660,11 @@ internal fun LargeScreenVideoLayout(
                                         .videoDetailTransitionChrome(transitionChromeAlphaProvider),
                                 ) {
                                     PlayerControlsBackdropHost(
+<<<<<<< HEAD
                                         enabled = true,
+=======
+                                        enabled = playerGlassEnabled,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                         modifier = Modifier.padding(end = 8.dp),
                                     ) {
                                         PortraitEngagementRail(
@@ -670,11 +733,16 @@ internal fun LargeScreenVideoLayout(
                             )
                             .videoDetailTransitionSurface(sidePaneSurfaceColor, transitionChromeAlphaProvider),
                     ) {
+<<<<<<< HEAD
                         side(true)
+=======
+                        side(true, null)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     }
                 }
             }
             LargeScreenVideoLayoutMode.AlmostSquare -> {
+<<<<<<< HEAD
                 Column(modifier = Modifier.fillMaxSize()) {
                     player(
                         Modifier
@@ -682,6 +750,19 @@ internal fun LargeScreenVideoLayout(
                             .height(metrics.playerHeightDp.dp)
                             .zIndex(1f)
                             .then(playerBackdropModifier),
+=======
+                val stacked = rememberStackedPlayer(
+                    scroll, metrics, windowWidthDp, windowHeightDp, playerState.player,
+                    usesTallPlayerCollapseRule(
+                        isVerticalVideo,
+                        resolvePhoneInlineVideoAspectRatio(success?.info, scroll.bvid, scroll.cid),
+                    ),
+                )
+                Column(modifier = Modifier.fillMaxSize()) {
+                    StackedPlayerViewport(
+                        stacked, scroll, playerState.player, effectiveBackAction, onHomeClick,
+                        playerBackdropModifier, player,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     )
                     AppHorizontalDivider(
                         modifier = Modifier
@@ -713,7 +794,11 @@ internal fun LargeScreenVideoLayout(
                                     liquidGlassEnabled = foldableLiquidGlass,
                                 ),
                         ) {
+<<<<<<< HEAD
                             intro(Modifier.fillMaxSize())
+=======
+                            intro(Modifier.fillMaxSize().nestedScroll(stacked.connection))
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         }
                         AppVerticalDivider(
                             modifier = Modifier.fillMaxHeight()
@@ -736,7 +821,11 @@ internal fun LargeScreenVideoLayout(
                                 )
                                 .videoDetailTransitionSurface(sidePaneSurfaceColor, transitionChromeAlphaProvider),
                         ) {
+<<<<<<< HEAD
                             side(false)
+=======
+                            side(false, stacked)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         }
                     }
                 }
@@ -791,7 +880,11 @@ internal fun LargeScreenVideoLayout(
                             )
                             .videoDetailTransitionSurface(sidePaneSurfaceColor, transitionChromeAlphaProvider),
                     ) {
+<<<<<<< HEAD
                         side(!metrics.introBelowPlayer)
+=======
+                        side(!metrics.introBelowPlayer, null)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     }
                 }
             }
@@ -811,7 +904,11 @@ internal fun LargeScreenVideoLayout(
                             .weight(1f)
                             .videoDetailTransitionSurface(sidePaneSurfaceColor, transitionChromeAlphaProvider),
                     ) {
+<<<<<<< HEAD
                         side(true)
+=======
+                        side(true, null)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     }
                 }
             }
@@ -969,9 +1066,13 @@ private fun LargeScreenPlayerHost(
                     resolveNextWatch = playbackActions.resolveNextWatch,
                     playNextWatch = playbackActions.playNextWatch,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     playbackEnds = playbackActions.playbackEnds,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    playbackEnds = playbackActions.playbackEnds,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     onSavePostcardToNote = playbackActions.openVideoNoteWithPostcard,
                     onToggleFullscreen = onToggleFullscreen,
                     onQualityChange = playbackActions.changeQuality,

@@ -255,11 +255,19 @@ fun LivePlayerControls(
     // [新增] 点赞连击
     gesturePolicy: LivePlayerGesturePolicy = LivePlayerGesturePolicy.Shared,
     fullscreenGestureReverse: Boolean = false,
+<<<<<<< HEAD
+=======
+    slideVolumeBrightnessEnabled: Boolean = true,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     captureDanmakuTap: (androidx.compose.ui.geometry.Offset) -> com.android.purebilibili.danmaku.engine.DanmakuClickCapture? = { null },
     onDanmakuInteractionEnabledChange: (Boolean) -> Unit = {},
     // 玻璃调用方显式开启，横竖屏共用材质；原生路径沿用既有尺寸和背景。
     glassEnabled: Boolean = false,
     onBackdropRequiredChange: (Boolean) -> Unit = {},
+<<<<<<< HEAD
+=======
+    gestureGlassVisible: MutableState<Boolean>? = null,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     // 手势按请求意图判定方向，旋转尚未完成时重复上滑不会反向取消全屏。
     fullscreenRequested: Boolean = isFullscreen,
 ) {
@@ -323,6 +331,10 @@ fun LivePlayerControls(
     val latestToggleFullscreen by rememberUpdatedState(onToggleFullscreen)
     val latestFullscreen by rememberUpdatedState(fullscreenRequested)
     val latestFullscreenGestureReverse by rememberUpdatedState(fullscreenGestureReverse)
+<<<<<<< HEAD
+=======
+    val latestSlideVolumeBrightnessEnabled by rememberUpdatedState(slideVolumeBrightnessEnabled)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val latestOnScale by rememberUpdatedState(onScale)
     // 锁定/解锁、双击播放与手势切全屏的状态切换反馈；按钮点击由 LivePlayerIconButton 统一触发。
     val stateHaptic = rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.PLAYER_GESTURES)
@@ -350,6 +362,7 @@ fun LivePlayerControls(
                     Modifier
                         .pointerInput(Unit) {
                             awaitEachGesture {
+<<<<<<< HEAD
                                 awaitFirstDown(requireUnconsumed = false)
                                 do {
                                     val event = awaitPointerEvent()
@@ -358,12 +371,49 @@ fun LivePlayerControls(
                                         event.changes.forEach { it.consume() }
                                     }
                                 } while (event.changes.any { it.pressed })
+=======
+                                awaitFirstDown(
+                                    requireUnconsumed = false,
+                                    pass = androidx.compose.ui.input.pointer.PointerEventPass.Initial,
+                                )
+                                var observedMultiTouch = false
+                                var multiTouchEnded = false
+                                while (true) {
+                                    val event = awaitPointerEvent(
+                                        androidx.compose.ui.input.pointer.PointerEventPass.Initial
+                                    )
+                                    val pressedCount = event.changes.count { it.pressed }
+                                    if (pressedCount >= 2 || observedMultiTouch) {
+                                        event.changes.forEach { it.consume() }
+                                    }
+                                    if (pressedCount == 0) break
+                                    if (pressedCount < 2) {
+                                        multiTouchEnded = observedMultiTouch
+                                        continue
+                                    }
+                                    if (multiTouchEnded) continue
+                                    if (!observedMultiTouch) {
+                                        observedMultiTouch = true
+                                        isGestureVisible = false
+                                        gestureZone = LiveGestureZone.None
+                                        continue
+                                    }
+                                    val zoom = event.calculateZoom()
+                                    if (zoom != 1f) {
+                                        latestOnScale(zoom)
+                                    }
+                                }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             }
                         }
                         .pointerInput(gesturePolicy.doubleTapPlayback) {
                             detectPlayerTapGestures(
                                 detectDoubleTap = gesturePolicy.doubleTapPlayback,
+<<<<<<< HEAD
                                 doubleTapSlopPx = 100.dp.toPx(),
+=======
+                                doubleTapSlopPx = android.view.ViewConfiguration.get(context).scaledDoubleTapSlop.toFloat(),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                 captureSingleTap = { latestCaptureDanmakuTap(it + controlsWindowOffset) },
                                 onTap = { isControlsVisible = !isControlsVisible },
                                 onDoubleTap = { if (gesturePolicy.doubleTapPlayback) {
@@ -374,8 +424,15 @@ fun LivePlayerControls(
                         }
                         .pointerInput(gesturePolicy.centerDragFullscreen) {
                             // 使用 Float 累积变化量，解决"不跟手"问题
+<<<<<<< HEAD
                             var volumeAccumulator = 0f
                             var brightnessAccumulator = 0f
+=======
+                            var volumeFraction = 0f
+                            var lastAppliedVolumeStep = -1
+                            var brightnessAccumulator = 0f
+                            var lastAppliedBrightness = -1f
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             var centerDragAccumulator = 0f
                             var centerDragResolved = false
 
@@ -410,11 +467,21 @@ fun LivePlayerControls(
                                 },
                                 onDragStart = { offset ->
                                     val containerWidth = size.width.toFloat()
+<<<<<<< HEAD
                                     // 三分区：左 1/3 亮度、右 1/3 音量、中间 1/3 上下滑切换全屏
                                     gestureZone = when {
                                         offset.x < containerWidth / 3f -> LiveGestureZone.Brightness
                                         offset.x > 2f * containerWidth / 3f -> LiveGestureZone.Volume
                                         gesturePolicy.centerDragFullscreen -> LiveGestureZone.FullscreenToggle
+=======
+                                    val allowLevelGestures = latestSlideVolumeBrightnessEnabled
+                                    // 三分区：左 1/3 亮度、右 1/3 音量、中间 1/3 上下滑切换全屏
+                                    gestureZone = when {
+                                        offset.x < containerWidth / 3f && allowLevelGestures -> LiveGestureZone.Brightness
+                                        offset.x > 2f * containerWidth / 3f && allowLevelGestures -> LiveGestureZone.Volume
+                                        offset.x in (containerWidth / 3f)..(2f * containerWidth / 3f) &&
+                                            gesturePolicy.centerDragFullscreen -> LiveGestureZone.FullscreenToggle
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                         else -> LiveGestureZone.None
                                     }
                                     centerDragAccumulator = 0f
@@ -424,6 +491,7 @@ fun LivePlayerControls(
                                             // 左侧：亮度
                                             val windowAttr = activity?.window?.attributes?.screenBrightness ?: -1f
                                             brightnessAccumulator = if (windowAttr >= 0) {
+<<<<<<< HEAD
                                                 windowAttr
                                             } else {
 <<<<<<< HEAD
@@ -441,12 +509,33 @@ fun LivePlayerControls(
                                                     .readSystemBrightnessFraction(context)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                                             }
+=======
+                                                windowAttr.coerceIn(0f, 1f)
+                                            } else {
+                                                com.android.purebilibili.core.util.SystemBrightnessController
+                                                    .readSystemBrightnessFraction(context)
+                                            }
+                                            lastAppliedBrightness = brightnessAccumulator
+                                            gestureKind = GestureLevelKind.Brightness
+                                            gesturePercent = brightnessAccumulator
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                         }
                                         LiveGestureZone.Volume -> {
                                             // 右侧：音量
                                             val currentVol = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
                                             maxVolume = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+<<<<<<< HEAD
                                             volumeAccumulator = currentVol.toFloat()
+=======
+                                            volumeFraction = if (maxVolume > 0) {
+                                                (currentVol.toFloat() / maxVolume.toFloat()).coerceIn(0f, 1f)
+                                            } else {
+                                                0f
+                                            }
+                                            lastAppliedVolumeStep = currentVol
+                                            gestureKind = GestureLevelKind.Volume
+                                            gesturePercent = volumeFraction
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                         }
                                         else -> {}
                                     }
@@ -462,6 +551,7 @@ fun LivePlayerControls(
                                     gestureZone = LiveGestureZone.None
                                 },
                                 onVerticalDrag = { _, dragAmount ->
+<<<<<<< HEAD
                                     // 灵敏度基于屏幕高度: 拖动全屏高度 = 100% 调整
                                     val sensitivity = size.height.toFloat().coerceAtLeast(1f)
                                     val delta = -dragAmount / sensitivity
@@ -476,11 +566,39 @@ fun LivePlayerControls(
                                             val lp = activity?.window?.attributes
                                             lp?.screenBrightness = targetBrightness
                                             activity?.window?.attributes = lp
+=======
+                                    val sensitivity = com.android.purebilibili.feature.video.ui.section
+                                        .resolveVerticalLevelGestureHeightPx(
+                                            containerHeightPx = size.height.toFloat(),
+                                            minBaselinePx = 220.dp.toPx(),
+                                        )
+
+                                    when (gestureZone) {
+                                        LiveGestureZone.Brightness -> {
+                                            // 调节亮度（保持 0..1 连续丝滑并即时响应反向拖动）
+                                            val targetBrightness = com.android.purebilibili.feature.video.ui.section
+                                                .resolveIncrementalLevelGestureValue(
+                                                    currentFraction = brightnessAccumulator,
+                                                    dragDeltaY = dragAmount,
+                                                    gestureHeightPx = sensitivity,
+                                                    gestureSensitivity = 1.5f,
+                                                )
+                                            brightnessAccumulator = targetBrightness
+                                            if (com.android.purebilibili.feature.video.ui.section
+                                                    .shouldApplyGestureBrightnessUpdate(targetBrightness, lastAppliedBrightness)
+                                            ) {
+                                                val lp = activity?.window?.attributes
+                                                lp?.screenBrightness = targetBrightness
+                                                activity?.window?.attributes = lp
+                                                lastAppliedBrightness = targetBrightness
+                                            }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
                                             gestureKind = GestureLevelKind.Brightness
                                             gesturePercent = targetBrightness
                                         }
                                         LiveGestureZone.Volume -> {
+<<<<<<< HEAD
                                             // 调节音量 (maxVolume 比如 15)
                                             if (maxVolume > 0) {
                                                 // 音量需要映射到 0~maxVolume
@@ -502,6 +620,31 @@ fun LivePlayerControls(
                                                 }
                                                 gestureKind = GestureLevelKind.Volume
                                                 gesturePercent = volumePercent
+=======
+                                            // 调节音量（连续滑动标尺，仅在离散步进变化时写入 AudioManager）
+                                            if (maxVolume > 0) {
+                                                val targetFraction = com.android.purebilibili.feature.video.ui.section
+                                                    .resolveIncrementalLevelGestureValue(
+                                                        currentFraction = volumeFraction,
+                                                        dragDeltaY = dragAmount,
+                                                        gestureHeightPx = sensitivity,
+                                                        gestureSensitivity = 1.2f,
+                                                    )
+                                                volumeFraction = targetFraction
+
+                                                val newVolInt = com.android.purebilibili.feature.video.ui.section
+                                                    .resolveVolumeStreamStepFromContinuousFraction(
+                                                        volumeFraction = targetFraction,
+                                                        maxVolumeStep = maxVolume,
+                                                    )
+                                                if (newVolInt != lastAppliedVolumeStep) {
+                                                    audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, newVolInt, 0)
+                                                    lastAppliedVolumeStep = newVolInt
+                                                }
+
+                                                gestureKind = GestureLevelKind.Volume
+                                                gesturePercent = targetFraction
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                             }
                                         }
                                         LiveGestureZone.FullscreenToggle -> {
@@ -542,11 +685,18 @@ fun LivePlayerControls(
             glassBackdrop = com.android.purebilibili.feature.video.ui.overlay.LocalPlayerPageBackdrop.current
                 .takeIf { glass },
             glassEnabled = glass,
+<<<<<<< HEAD
+=======
+            gestureGlassVisible = gestureGlassVisible,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             // 44dp 提示与顶部 34dp 玻璃按钮共用中心线（顶部间距 13dp）。
             glassTopInset = if (isFullscreen) 8.dp else 16.dp,
             glassApplyTopSystemInsets = applyTopSystemBarPadding,
             glassTopSystemInsets = WindowInsets.statusBars,
+<<<<<<< HEAD
             glassContentColorOverride = Color.White,
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         )
 
         // 横竖屏共用按钮顺序；短窗口仅把放不下的文字工具收进同一菜单。

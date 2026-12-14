@@ -40,6 +40,19 @@ internal fun resolvePlaybackServiceFallbackIconRes(iconKey: String): Int {
     return resolveNotificationSmallIconRes(iconKey)
 }
 
+<<<<<<< HEAD
+=======
+internal fun shouldRestorePlaybackService(
+    requested: Boolean,
+    active: Boolean,
+    remote: Boolean,
+    playWhenReady: Boolean,
+    playbackState: Int,
+): Boolean = requested && active && !remote && playWhenReady &&
+    (playbackState == androidx.media3.common.Player.STATE_READY ||
+        playbackState == androidx.media3.common.Player.STATE_BUFFERING)
+
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 /** 媒体服务负责会话通知的状态、动作和前台生命周期，启动阶段保留准备通知。 */
 class PlaybackService : MediaSessionService() {
 
@@ -50,10 +63,18 @@ class PlaybackService : MediaSessionService() {
         const val ACTION_STOP_FOREGROUND = "com.android.purebilibili.action.STOP_FOREGROUND"
         const val ACTION_MEDIA_CONTROL = "com.android.purebilibili.action.MEDIA_CONTROL"
         const val NOTIFICATION_ID = 1002 // 必须与 MiniPlayerManager 中的 ID 一致
+<<<<<<< HEAD
         @Volatile private var isForegroundStarted = false
         @Volatile private var latestHandledStartId = 0
     }
 
+=======
+    }
+
+    private var isForegroundStarted = false
+    private var latestHandledStartId = 0
+
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     private var notificationOwner: MiniPlayerManager? = null
     private val refreshNotification: () -> Unit = {
         bindCurrentSession()
@@ -130,6 +151,13 @@ class PlaybackService : MediaSessionService() {
                 }
             }
             ACTION_STOP_FOREGROUND -> {
+<<<<<<< HEAD
+=======
+                // 暂停或播完时排队的停止命令可能晚于恢复播放或切集。
+                if (MiniPlayerManager.getInstanceOrNull()?.playbackServiceRequested == true) {
+                    return START_NOT_STICKY
+                }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 Logger.d(TAG, "Stopping foreground service")
                 isForegroundStarted = false
                 stopForeground(STOP_FOREGROUND_REMOVE)
@@ -146,17 +174,33 @@ class PlaybackService : MediaSessionService() {
 
     override fun onTaskRemoved(rootIntent: Intent?) {
         // 切后台继续播放；只有从最近任务移除时才关闭当前播放会话。
+<<<<<<< HEAD
         MiniPlayerManager.getInstanceOrNull()?.dismissForTaskRemoval()
         isForegroundStarted = false
+=======
+        isForegroundStarted = false
+        MiniPlayerManager.getInstanceOrNull()?.dismissForTaskRemoval()
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
 
     override fun onDestroy() {
+<<<<<<< HEAD
+=======
+        // 通知服务可能晚于页面恢复播放才销毁，只有任务移除才应清空播放会话。
+        val owner = notificationOwner?.takeIf {
+            isForegroundStarted && it.onNotificationRefreshRequested === refreshNotification
+        }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         bindNotificationOwner(null)
         super.onDestroy()
         isForegroundStarted = false
         latestHandledStartId = 0
+<<<<<<< HEAD
+=======
+        owner?.onPlaybackServiceDestroyed()
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         Logger.d(TAG, "onDestroy")
     }
 

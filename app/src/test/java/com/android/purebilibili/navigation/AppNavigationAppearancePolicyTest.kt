@@ -83,10 +83,17 @@ class AppNavigationAppearancePolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun defaultSettings_keepFloatingBottomBar() {
         val appearance = resolveAppNavigationAppearance(HomeSettings())
 
         assertTrue(appearance.bottomBarFloating)
+=======
+    fun defaultSettings_keepDockedBottomBar() {
+        val appearance = resolveAppNavigationAppearance(HomeSettings())
+
+        assertFalse(appearance.bottomBarFloating)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         assertFalse(appearance.bottomBarBlurEnabled)
         kotlin.test.assertEquals(0, appearance.bottomBarLabelMode)
     }
@@ -128,10 +135,17 @@ class AppNavigationAppearancePolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun shellDefaults_keepFloatingBottomBar() {
         val appearance = resolveAppNavigationAppearance(HomeSettings())
 
         assertTrue(appearance.bottomBarFloating)
+=======
+    fun shellDefaults_keepDockedBottomBar() {
+        val appearance = resolveAppNavigationAppearance(HomeSettings())
+
+        assertFalse(appearance.bottomBarFloating)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         assertFalse(appearance.bottomBarBlurEnabled)
         kotlin.test.assertEquals(0, appearance.bottomBarLabelMode)
     }

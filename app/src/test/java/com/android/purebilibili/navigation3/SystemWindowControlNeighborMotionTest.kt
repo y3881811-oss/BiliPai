@@ -1,9 +1,18 @@
 package com.android.purebilibili.navigation3
 
+<<<<<<< HEAD
+=======
+import androidx.compose.animation.core.TargetBasedAnimation
+import androidx.compose.animation.core.VectorConverter
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+<<<<<<< HEAD
+=======
+import org.junit.Assert.assertTrue
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import org.junit.Test
 
 class SystemWindowControlNeighborMotionTest {
@@ -78,4 +87,32 @@ class SystemWindowControlNeighborMotionTest {
         val source = Rect(100f, 100f, 140f, 140f)
         assertNull(resolveSystemWindowNeighborDirection(source, Rect(150f, 135f, 190f, 175f), 24f))
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun sharedNeighborPressurePeaksAtMidpointAndClearsSmoothlyAtBothEndpoints() {
+        assertEquals(0f, navigationSharedNeighborPressure(0f), 0.0001f)
+        assertEquals(0f, navigationSharedNeighborPressure(1f), 0.0001f)
+        assertEquals(0f, navigationSharedNeighborPressure(Float.NaN), 0.0001f)
+        assertEquals(1f, navigationSharedNeighborPressure(0.5f), 0.0001f)
+        assertEquals(navigationSharedNeighborPressure(0.2f), navigationSharedNeighborPressure(0.8f), 0.0001f)
+        assertTrue(navigationSharedNeighborPressure(0.025f) < 0.01f)
+    }
+
+    @Test
+    fun neighborReleaseSpringSettlesWithoutRebound() {
+        val animation = TargetBasedAnimation(
+            animationSpec = controlNeighborPressureSpring(loading = false),
+            typeConverter = Float.VectorConverter,
+            initialValue = 1f,
+            targetValue = 0f,
+            initialVelocity = 0f,
+        )
+        val durationMs = (animation.durationNanos / 1_000_000L).toInt()
+        val samples = (0..durationMs).map { animation.getValueFromNanos(it * 1_000_000L) }
+        assertTrue(samples.min() >= -0.001f)
+        assertEquals(0f, samples.last(), 0.01f)
+    }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 }

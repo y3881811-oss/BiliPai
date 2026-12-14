@@ -5,6 +5,24 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class SearchEmptyStatePolicyTest {
+<<<<<<< HEAD
+=======
+    @Test
+    fun externalSearchRequiresEmptyVideoResultsAndEncodesTheWholeQuery() {
+        val reason = SearchEmptyStateReason.NO_RESULTS
+        assertEquals(null, externalVideoSearchUrl(SearchEmptyStateReason.FILTERED_OUT, SearchType.ALL, "词"))
+        assertEquals(null, externalVideoSearchUrl(reason, SearchType.UP, "词"))
+        assertEquals(null, externalVideoSearchUrl(reason, SearchType.VIDEO, " "))
+        val url = requireNotNull(externalVideoSearchUrl(reason, SearchType.VIDEO, "猫 &狗+#"))
+        val uri = java.net.URI(url)
+        assertEquals("www.bing.com", uri.host)
+        assertEquals(null, uri.fragment)
+        assertEquals(1, uri.rawQuery.split('&').size)
+        assertEquals("site:www.bilibili.com/video/ 猫 &狗+#",
+            java.net.URLDecoder.decode(uri.rawQuery.removePrefix("q="), "UTF-8"))
+    }
+
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
     @Test
     fun `resolveSearchEmptyStateReason returns no results when server list is empty`() {

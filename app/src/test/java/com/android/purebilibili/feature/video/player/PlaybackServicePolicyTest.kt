@@ -60,4 +60,23 @@ class PlaybackServicePolicyTest {
             resolvePlaybackServiceFallbackIconRes("unknown")
         )
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun `service loss restores only ongoing local playback with a pending request`() {
+        fun restore(requested: Boolean = true, active: Boolean = true, remote: Boolean = false,
+                    playing: Boolean = true, state: Int = androidx.media3.common.Player.STATE_READY) =
+            shouldRestorePlaybackService(requested, active, remote, playing, state)
+
+        assertTrue(restore())
+        assertTrue(restore(state = androidx.media3.common.Player.STATE_BUFFERING))
+        assertFalse(restore(requested = false))
+        assertFalse(restore(active = false))
+        assertFalse(restore(remote = true))
+        assertFalse(restore(playing = false))
+        assertFalse(restore(state = androidx.media3.common.Player.STATE_ENDED))
+        assertFalse(restore(state = androidx.media3.common.Player.STATE_IDLE))
+    }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 }

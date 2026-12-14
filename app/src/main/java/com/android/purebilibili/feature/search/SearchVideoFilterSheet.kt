@@ -81,6 +81,10 @@ import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 import java.util.concurrent.TimeUnit
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
 /**
  * BiliPai-style video filter chrome:
@@ -539,7 +543,11 @@ private fun SearchDatePickerDialog(
                 }
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     onClick = {
                         val selectedMillis = Calendar.getInstance(utcZone).apply {
                             clear()
@@ -552,7 +560,11 @@ private fun SearchDatePickerDialog(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = onDismiss) {
+=======
+                AppDialogAction(onClick = onDismiss) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     AppText(stringResource(R.string.w8h_cancel))
                 }
             },

@@ -6,6 +6,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.util.CardPositionManager
+import kotlinx.coroutines.withTimeoutOrNull
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import kotlinx.coroutines.yield
 
 /** Transient input state; the clicked navigation source is retained separately by identity. */
@@ -17,9 +22,22 @@ internal class VideoCardSourceInteraction {
 
     fun press() { pressed = true }
     fun release() { pressed = false }
+<<<<<<< HEAD
     fun requestClick() { clickPending = true }
     fun cancel() {
         pressed = false
+=======
+    private var pendingClickNs: Long? = null
+    fun clickTimeNs(): Long = pendingClickNs ?: System.nanoTime()
+
+    fun requestClick() {
+        if (!clickPending) pendingClickNs = System.nanoTime()
+        clickPending = true
+    }
+    fun cancel() {
+        pressed = false
+        pendingClickNs = null
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         clickPending = false
     }
 }
@@ -40,6 +58,7 @@ internal fun VideoCardPreparedClickEffect(
         }
         if (allowed) {
             if (capture == null) return@LaunchedEffect
+<<<<<<< HEAD
             capture.awaitSourceRecorded()
             // Completion can be signalled inside draw; return to the UI queue before navigation.
             yield()
@@ -47,6 +66,21 @@ internal fun VideoCardPreparedClickEffect(
         // No suspension between this check, freezing the source and starting navigation.
         if (interaction.clickPending) {
             currentOnClick()
+=======
+            if (!capture.sourceRecorded) {
+                withTimeoutOrNull(64L) {
+                    capture.awaitSourceRecorded()
+                }
+                // 录制可能在 draw 内唤醒协程，先回到 UI 队列。按下时已录好的图层无需再排队。
+                yield()
+            }
+        }
+        // No suspension between this check, freezing the source and starting navigation.
+        if (interaction.clickPending) {
+            // 网格卡在录制完成后才登记来源，等待期间已登记的新点击优先。
+            val latest = CardPositionManager.lastClickedVideoPixelOwner
+            if (latest == null || latest.clickNs <= interaction.clickTimeNs()) currentOnClick()
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             interaction.cancel()
         }
     }

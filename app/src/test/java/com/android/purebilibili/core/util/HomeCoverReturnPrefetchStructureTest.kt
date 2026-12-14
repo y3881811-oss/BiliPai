@@ -1,5 +1,6 @@
 package com.android.purebilibili.core.util
 
+<<<<<<< HEAD
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertFalse
@@ -23,4 +24,43 @@ class HomeCoverReturnPrefetchStructureTest {
         File("app/src/main/java/com/android/purebilibili/navigation/AppNavigation.kt"),
         File("src/main/java/com/android/purebilibili/navigation/AppNavigation.kt")
     ).first { it.exists() }.readText()
+=======
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class HomeCoverReturnPrefetchStructureTest {
+    @Test
+    fun gestureAndCommitShareOneBatchAndCancellationAllowsTheNextReturn() = runTest {
+        val work = HomeCoverReturnPrefetch()
+        val events = mutableListOf<String>()
+        work.start(this) {
+            events += "preview"
+            try {
+                awaitCancellation()
+            } finally {
+                events += "cancel"
+            }
+        }
+        runCurrent()
+        work.start(this) { events += "duplicate" }
+        runCurrent()
+        assertEquals(listOf("preview"), events)
+        work.cancel()
+        runCurrent()
+        work.start(this) { events += "next preview" }
+        runCurrent()
+        work.start(this) { events += "commit" }
+        runCurrent()
+        assertEquals(listOf("preview", "cancel", "next preview"), events)
+        work.cancel()
+        work.start(this) { events += "back button" }
+        runCurrent()
+        assertEquals("back button", events.last())
+    }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 }

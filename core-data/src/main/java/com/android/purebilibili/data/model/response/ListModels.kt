@@ -198,6 +198,10 @@ data class VideoItem(
     val title: String = "",
     val searchHighlightedTitle: String = "",
     val pic: String = "",
+<<<<<<< HEAD
+=======
+    val pic43: String = "",
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val owner: Owner = Owner(),
     val stat: Stat = Stat(),
     val tid: Int = 0,
@@ -389,6 +393,10 @@ data class RecommendItem(
     val goto: String? = null,
     val uri: String? = null,
     val pic: String? = null,
+<<<<<<< HEAD
+=======
+    @SerialName("pic_4_3") val pic43: String? = null,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val title: String? = null,
     val duration: Int? = null,
     val pubdate: Long? = null,
@@ -467,6 +475,10 @@ data class RecommendItem(
             cid = if (type == "av") cid ?: 0L else 0L,
             title = title ?: "",
             pic = pic ?: "",
+<<<<<<< HEAD
+=======
+            pic43 = pic43.orEmpty(),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             owner = Owner(mid = owner?.mid ?: 0, name = owner?.name ?: "", face = owner?.face ?: ""),
             stat = Stat(
                 view = requestStatConvert(stat?.view),
@@ -532,6 +544,10 @@ data class PopularItem(
     val tid: Int = 0,
     val tname: String = "",
     val pic: String = "",
+<<<<<<< HEAD
+=======
+    @SerialName("cover43") val cover43: String = "",
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val title: String = "",
     val duration: Int = 0,
     val pubdate: Long = 0,
@@ -563,6 +579,10 @@ data class PopularItem(
             cid = cid,
             title = title,
             pic = pic,
+<<<<<<< HEAD
+=======
+            pic43 = cover43,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             owner = owner,
             stat = Stat(
                 view = stat.view,
@@ -699,6 +719,10 @@ data class DynamicRegionItem(
     val tid: Int = 0,
     val tname: String = "",
     val pic: String = "",
+<<<<<<< HEAD
+=======
+    @SerialName("cover43") val cover43: String = "",
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val title: String = "",
     val duration: Int = 0,
     val pubdate: Long = 0,
@@ -729,6 +753,10 @@ data class DynamicRegionItem(
             cid = cid,
             title = title,
             pic = pic,
+<<<<<<< HEAD
+=======
+            pic43 = cover43,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             owner = owner,
             stat = Stat(
                 view = stat.view,

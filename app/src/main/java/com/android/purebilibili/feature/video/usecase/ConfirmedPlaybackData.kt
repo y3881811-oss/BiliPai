@@ -1,5 +1,10 @@
 package com.android.purebilibili.feature.video.usecase
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.R
+import com.android.purebilibili.core.network.NetworkModule
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import com.android.purebilibili.data.model.response.PlayUrlData
 import com.android.purebilibili.data.model.response.PlayerInfoData
 import com.android.purebilibili.data.model.response.ViewInfo
@@ -18,6 +23,14 @@ internal data class ConfirmedPlaybackData(
     val info: ViewInfo,
     val playData: PlayUrlData,
     val history: PlayerInfoData?,
+<<<<<<< HEAD
+=======
+    val selection: PlaybackSelectionResult,
+)
+
+internal class NoPlayableStreamException : Exception(
+    NetworkModule.appContext?.getString(R.string.w10b_play_url_empty) ?: "播放地址为空",
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 )
 
 /** 详情已确认当前分 P；观看进度与该分 P 的取流并行，起播前仍等待进度确认。 */
@@ -25,8 +38,14 @@ internal suspend fun loadConfirmedPlaybackData(
     info: ViewInfo,
     loadPlayData: suspend () -> PlayUrlData?,
     loadHistory: suspend (ViewInfo) -> PlayerInfoData?,
+<<<<<<< HEAD
     onStage: (PlaybackDataLoadStage) -> Unit = {},
     onPlaybackDataReady: suspend (Long, PlayUrlData) -> Unit = { _, _ -> },
+=======
+    selectPlayback: suspend (PlayUrlData) -> PlaybackSelectionResult?,
+    onStage: (PlaybackDataLoadStage) -> Unit = {},
+    onPlaybackSelectionReady: suspend (Long, PlaybackSelectionResult) -> Unit = { _, _ -> },
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 ): Result<ConfirmedPlaybackData> = coroutineScope {
     val historyDeferred = async {
         onStage(PlaybackDataLoadStage.HISTORY_REQUEST_STARTED)
@@ -37,11 +56,26 @@ internal suspend fun loadConfirmedPlaybackData(
     val playData = loadPlayData()
     if (playData == null) {
         historyDeferred.cancel()
+<<<<<<< HEAD
         Result.failure(Exception(com.android.purebilibili.core.network.NetworkModule.appContext?.getString(com.android.purebilibili.R.string.w10b_play_url_unavailable) ?: "无法获取播放地址"))
     } else {
         onStage(PlaybackDataLoadStage.PLAY_URL_READY)
         // 分 P 已由详情确认；媒体可暂停准备，正式起播仍等待独立观看记录账号的进度。
         onPlaybackDataReady(info.cid, playData)
         Result.success(ConfirmedPlaybackData(info, playData, historyDeferred.await()))
+=======
+        Result.failure(Exception(NetworkModule.appContext?.getString(R.string.w10b_play_url_unavailable) ?: "无法获取播放地址"))
+    } else {
+        onStage(PlaybackDataLoadStage.PLAY_URL_READY)
+        // 同一分 P 只选一次轨道。预缓冲可以立刻使用，正式播放仍等待观看历史账号的进度。
+        val selection = selectPlayback(playData)
+        if (selection == null) {
+            historyDeferred.cancel()
+            Result.failure(NoPlayableStreamException())
+        } else {
+            onPlaybackSelectionReady(info.cid, selection)
+            Result.success(ConfirmedPlaybackData(info, playData, historyDeferred.await(), selection))
+        }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     }
 }

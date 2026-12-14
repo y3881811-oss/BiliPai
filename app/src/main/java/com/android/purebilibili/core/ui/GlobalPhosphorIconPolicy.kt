@@ -72,7 +72,11 @@ internal fun resolveGlobalPhosphorDrawableRes(
     "MicOff" -> R.drawable.ph_microphone_slash_24
     "MusicNote" -> R.drawable.ph_music_note_24
     "LibraryMusic" -> if (filled) R.drawable.ph_music_notes_fill_24 else R.drawable.ph_music_notes_24
+<<<<<<< HEAD
     "PlaylistPlay", "QueueMusic" -> R.drawable.ph_playlist_24
+=======
+    "QueueMusic" -> R.drawable.ph_playlist_24
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     "Cast" -> R.drawable.ph_screencast_24
     "LiveTv", "Tv" -> if (filled) R.drawable.ph_broadcast_fill_24 else R.drawable.ph_broadcast_24
     "PictureInPicture", "PictureInPictureAlt" -> R.drawable.ph_picture_in_picture_24

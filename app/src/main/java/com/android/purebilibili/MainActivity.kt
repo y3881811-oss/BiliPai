@@ -126,6 +126,12 @@ import com.android.purebilibili.core.util.BilibiliNavigationTarget
 import com.android.purebilibili.core.util.BilibiliNavigationTargetParser
 import com.android.purebilibili.core.util.WindowWidthSizeClass
 import com.android.purebilibili.core.util.Logger
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.home.components.cards.LocalVideoStatTextMeasurer
+import com.android.purebilibili.feature.plugin.LocalSponsorFeedBadgeGate
+import com.android.purebilibili.feature.plugin.rememberSponsorFeedBadgeGate
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import com.android.purebilibili.feature.plugin.EyeProtectionOverlay
 import com.android.purebilibili.feature.plugin.PluginEffectHintHost
 import com.android.purebilibili.app.StartupRecovery
@@ -1707,6 +1713,11 @@ class MainActivity : AppCompatActivity() {
                         com.android.purebilibili.core.ui.components.LocalContentImageSettings provides contentImages,
                         com.android.purebilibili.core.ui.components.LocalScrollFeedbackPreset provides scrollFeedbackPreset,
                         LocalDensity provides effectiveDensity,
+<<<<<<< HEAD
+=======
+                        LocalSponsorFeedBadgeGate provides rememberSponsorFeedBadgeGate(),
+                        LocalVideoStatTextMeasurer provides androidx.compose.ui.text.rememberTextMeasurer(),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         com.android.purebilibili.feature.video.viewmodel.LocalReplyPreviewReactions provides replyPreviewReactions,
                         com.android.purebilibili.feature.video.viewmodel.LocalReplyTranslation provides replyTranslations,
                         LocalWindowSizeClass provides windowSizeClass,
@@ -3059,12 +3070,16 @@ class MainActivity : AppCompatActivity() {
                 )
                 .apply {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     if (miniPlayerManager.isMiniMode) {
                         miniPlayerManager.miniPlayerSourceBoundsPx?.let { setSourceRectHint(it) }
                     }
 =======
                     miniPlayerManager.resolvePipSourceBoundsPx()?.let(::setSourceRectHint)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    miniPlayerManager.resolvePipSourceBoundsPx()?.let(::setSourceRectHint)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                         setAutoEnterEnabled(
                             (!isInAudioModeRoute || audioModeAutoPipEnabled) && miniPlayerManager.player?.isPlaying == true

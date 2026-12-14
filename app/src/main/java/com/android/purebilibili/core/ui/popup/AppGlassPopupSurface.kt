@@ -1,6 +1,9 @@
 package com.android.purebilibili.core.ui.popup
 
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.effect.BackdropRenderEffectCache
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -13,8 +16,11 @@ import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.blur.BackdropEffectScope
 import top.yukonga.miuix.kmp.blur.runtimeShaderEffect
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
 internal fun popupUnionBounds(a: Rect, b: Rect): Rect = Rect(
     min(a.left, b.left), min(a.top, b.top), max(a.right, b.right), max(a.bottom, b.bottom),
@@ -167,6 +173,7 @@ internal class PopupSurfaceOutlineCache {
         }
     }
 }
+<<<<<<< HEAD
 
 /** 同一弹窗的降采样档独立缓存，避免混合采样时反复替换效果。 */
 internal class PopupSurfaceLensCache {
@@ -256,3 +263,5 @@ half4 main(float2 coord) {
     return content.eval(coord + shift * grad);
 }
 """
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94

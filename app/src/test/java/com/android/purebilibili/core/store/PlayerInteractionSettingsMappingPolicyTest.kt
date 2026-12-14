@@ -17,6 +17,28 @@ import kotlin.test.assertTrue
 class PlayerInteractionSettingsMappingPolicyTest {
 
     @Test
+<<<<<<< HEAD
+=======
+    fun collapseRuleEditsPreserveTheOtherDirectionAndRoundTrip() {
+        for (portrait in PlayerCollapseRule.entries) {
+            for (landscape in PlayerCollapseRule.entries) {
+                val mode = PortraitPlayerCollapseMode.OFF
+                    .withRule(true, portrait)
+                    .withRule(false, landscape)
+                val reversed = PortraitPlayerCollapseMode.BOTH
+                    .withRule(false, landscape)
+                    .withRule(true, portrait)
+                assertEquals(mode, reversed)
+                val restored = SettingsManager.resolvePortraitPlayerCollapseModePreference(mode.value, null)
+                assertEquals(portrait, restored.portrait)
+                assertEquals(landscape, restored.landscape)
+                assertEquals(PlayerCollapseRule.ALWAYS in listOf(portrait, landscape), restored.allowsAutoPause)
+            }
+        }
+    }
+
+    @Test
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     fun populatedPreferences_mapAndNormalizeInteractionSettings() {
         val prefs = mutablePreferencesOf(
             floatPreferencesKey("gesture_sensitivity") to 2.8f,

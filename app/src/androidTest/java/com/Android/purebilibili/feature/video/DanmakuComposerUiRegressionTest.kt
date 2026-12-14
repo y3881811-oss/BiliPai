@@ -242,10 +242,14 @@ class DanmakuComposerUiRegressionTest {
                 MaterialTheme { MiuixTheme {
                     Box(Modifier.fillMaxSize().background(Color.Black)) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                         com.android.purebilibili.feature.video.ui.components.glass.LandscapeDanmakuComposer(
 =======
                         com.android.purebilibili.feature.video.ui.components.LandscapeDanmakuComposer(
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        com.android.purebilibili.feature.video.ui.components.LandscapeDanmakuComposer(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             visible = true,
                             onDismiss = {},
                             onSend = { _, _, _, _, _ -> },

@@ -80,6 +80,10 @@ import com.android.purebilibili.core.ui.blur.BlurStyles
 import com.android.purebilibili.core.ui.blur.currentUnifiedBlurIntensity
 import com.android.purebilibili.feature.dynamic.isDynamicUpPanelItemSelected
 import com.android.purebilibili.feature.dynamic.isDynamicUpPanelShortcut
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.dynamic.resolveDynamicUpPanelMenu
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import com.android.purebilibili.feature.dynamic.resolveDynamicSidebarWidth
 import com.android.purebilibili.core.ui.blur.rememberRecoverableHazeState
 import com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource
@@ -350,7 +354,10 @@ fun DynamicSidebar(
                             selectedUserId = selectedUserId,
                             isSelected = selectedUserId == null,
                             showLabel = isExpanded,
+<<<<<<< HEAD
                             allowManageMenu = false,
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             onClick = { onUserClick(allUser.uid) },
                             onLiveClick = onLiveClick,
                             onTogglePin = { onTogglePin(allUser.uid) },
@@ -439,7 +446,10 @@ fun DynamicSidebar(
                         enabled = shouldAnimate,
                         itemModifier = Modifier.animateItem(),
                         content = {
+<<<<<<< HEAD
                             val isShortcut = isDynamicUpPanelShortcut(user.uid, selfUid)
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             SidebarUserItem(
                                 user = user,
                                 selfUid = selfUid,
@@ -447,7 +457,10 @@ fun DynamicSidebar(
                                 isSelected = isDynamicUpPanelItemSelected(selectedUserId, user.uid),
                                 showLabel = isExpanded,
                                 showUnreadBadge = user.uid in uplistUpdateMids,
+<<<<<<< HEAD
                                 allowManageMenu = !isShortcut,
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                 onClick = appActionWithFeedback { onUserClick(user.uid) },
                                 onLiveClick = onLiveClick,
                                 onTogglePin = { onTogglePin(user.uid) },
@@ -665,7 +678,10 @@ fun SidebarUserItem(
     showLabel: Boolean,
     selectedUserId: Long? = null,
     showUnreadBadge: Boolean = false,
+<<<<<<< HEAD
     allowManageMenu: Boolean = true,
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     onClick: () -> Unit,
     onLiveClick: (Long, String, String) -> Unit,
     onTogglePin: () -> Unit,
@@ -675,6 +691,10 @@ fun SidebarUserItem(
     val glassMenuAvailable = com.android.purebilibili.core.ui.components.appGlassMenuAvailable()
     val displayName = if (user.isHidden) stringResource(R.string.w11_user_hidden_suffix_fmt, user.name) else user.name
     val isAllShortcut = isDynamicUpPanelAllShortcut(user.uid)
+<<<<<<< HEAD
+=======
+    val menu = resolveDynamicUpPanelMenu(user.uid, selfUid)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val navigationColors = com.android.purebilibili.core.ui.AppInteractionColors.nativeNavigation()
     val accentColor = navigationColors?.selectedContent
         ?: AppContentColors.selectionAccent(LocalAppThemeConfig.current.liquidGlassEnabled)
@@ -690,7 +710,11 @@ fun SidebarUserItem(
         label = "sidebarUserFocusAlpha",
     )
 
+<<<<<<< HEAD
     DynamicUserMenuAnchor(user, enabled = allowManageMenu, onOpen = { showMenu = true }) { avatarModifier, menuSource ->
+=======
+    DynamicUserMenuAnchor(user, enabled = menu.canHide, onOpen = { showMenu = true }) { avatarModifier, menuSource ->
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
@@ -705,7 +729,11 @@ fun SidebarUserItem(
                             onClick = onClick
                         )
                     },
+<<<<<<< HEAD
                     onLongClick = if (glassMenuAvailable) null else ({ if (allowManageMenu) showMenu = true })
+=======
+                    onLongClick = if (glassMenuAvailable || !menu.canHide) null else ({ showMenu = true })
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 )
                 .padding(vertical = AppSpacingTokens.Small) // 内部间距
                 .graphicsLayer { alpha = animatedAlpha }
@@ -769,7 +797,11 @@ fun SidebarUserItem(
                 }
                 if (showUnreadBadge) {
                     DynamicUpUpdateRedDot(
+<<<<<<< HEAD
                         modifier = Modifier.align(Alignment.BottomStart)
+=======
+                        modifier = Modifier.align(Alignment.TopEnd)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     )
                 }
             }
@@ -782,6 +814,7 @@ fun SidebarUserItem(
             modifier = if (com.android.purebilibili.core.ui.components.appGlassMenuAvailable()) Modifier
                 else Modifier.background(MaterialTheme.colorScheme.surfaceContainer) // 自适应菜单背景
         ) {
+<<<<<<< HEAD
             AppDropdownMenuItem(
                 text = { AppText(stringResource(if (user.isPinned) R.string.w11_unpin else R.string.w11_pin), color = AppContentColors.primaryText()) },
                 onClick = {
@@ -789,6 +822,17 @@ fun SidebarUserItem(
                     onTogglePin()
                 }
             )
+=======
+            if (menu.canPin) {
+                AppDropdownMenuItem(
+                    text = { AppText(stringResource(if (user.isPinned) R.string.w11_unpin else R.string.w11_pin), color = AppContentColors.primaryText()) },
+                    onClick = {
+                        showMenu = false
+                        onTogglePin()
+                    }
+                )
+            }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             AppDropdownMenuItem(
                 text = { AppText(stringResource(if (user.isHidden) R.string.w11_unhide else R.string.w11_hide), color = AppContentColors.primaryText()) },
                 onClick = {

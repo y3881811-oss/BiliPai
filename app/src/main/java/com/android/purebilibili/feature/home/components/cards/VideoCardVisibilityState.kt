@@ -1,6 +1,13 @@
 package com.android.purebilibili.feature.home.components.cards
 
 import androidx.compose.runtime.Composable
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.rememberUpdatedState
+import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -10,10 +17,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onVisibilityChanged
 
 /** One observer on the card root; home and card consumers share the actual window visibility. */
+<<<<<<< HEAD
 internal class VideoCardVisibilityState {
     var visible by mutableStateOf(false)
         private set
 
+=======
+internal class VideoCardVisibilityState(pageAllowed: State<Boolean>? = null) {
+    var visible by mutableStateOf(false)
+        private set
+
+    val imageWorkAllowed = pageAllowed?.let { page -> derivedStateOf { page.value && visible } }
+
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val observerModifier = Modifier.onVisibilityChanged(
         minFractionVisible = 0.01f,
         minDurationMs = 0L,
@@ -25,3 +41,14 @@ internal val LocalHomeCardVisibility = compositionLocalOf<VideoCardVisibilitySta
 @Composable
 internal fun rememberVideoCardVisibility(bvid: String, cid: Long): VideoCardVisibilityState =
     LocalHomeCardVisibility.current ?: remember(bvid, cid) { VideoCardVisibilityState() }
+<<<<<<< HEAD
+=======
+
+/** 首页共享同一份权限，独立卡片仍遵循所在页面和自身的曝光状态。 */
+@Composable
+internal fun rememberCardImageWorkAllowed(visibility: VideoCardVisibilityState): State<Boolean> {
+    visibility.imageWorkAllowed?.let { return it }
+    val page = rememberUpdatedState(LocalPageImageLoadingAllowed.current)
+    return remember(visibility, page) { derivedStateOf { page.value && visibility.visible } }
+}
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94

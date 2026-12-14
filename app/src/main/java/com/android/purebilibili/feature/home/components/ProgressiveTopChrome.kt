@@ -144,9 +144,13 @@ internal fun Modifier.biliPaiProgressiveTopBlur(
     blurRadiusDp: Float = BILIPAI_PROGRESSIVE_TOP_BLUR_RADIUS_DP,
     gradient: ProgressiveBlur = BILIPAI_PROGRESSIVE_TOP_BLUR_DEFAULT_GRADIENT,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     progressiveCompositeEnabled: Boolean = true,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    progressiveCompositeEnabled: Boolean = true,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 ): Modifier {
     val blurColors = remember(surfaceColor) {
         if (surfaceColor.alpha > 0.001f) {
@@ -163,9 +167,13 @@ internal fun Modifier.biliPaiProgressiveTopBlur(
         gradient = gradient,
         colors = blurColors,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         progressiveCompositeEnabled = progressiveCompositeEnabled,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        progressiveCompositeEnabled = progressiveCompositeEnabled,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     )
 }
 
@@ -180,6 +188,18 @@ internal fun currentTopChromeWallpaperPalette(surfaceColor: Color): com.android.
     return com.android.purebilibili.feature.home.components.cards.LocalWallpaperPalette.current
 }
 
+<<<<<<< HEAD
+=======
+internal const val NON_GLASS_PROGRESSIVE_TOP_SCRIM_ALPHA = 0.78f
+
+/** 关闭液态玻璃且启用顶部渐进模糊时，在顶部叠加柔和背景遮罩，保证状态栏与顶栏文字清晰可读。 */
+internal fun shouldApplyNonGlassProgressiveTopScrim(
+    liquidGlassActive: Boolean,
+    progressiveBlurActive: Boolean,
+    headerBlurActive: Boolean,
+): Boolean = !liquidGlassActive && progressiveBlurActive && !headerBlurActive
+
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 /**
  * Draws the shared gradient beyond the chrome without enlarging its layout or touch region.
  *
@@ -207,20 +227,53 @@ internal fun BiliPaiImmersiveTopBar(
     val active = shouldUseBiliPaiProgressiveTopBlur(enabled, backdrop != null) &&
         !isLowBlurBudgetForced()
     val solidFadeActive = (fadeEnabled ?: themeConfig.progressiveTopFadeEnabled) && !headerBlurActive
+<<<<<<< HEAD
     val wallpaperPalette = currentTopChromeWallpaperPalette(surfaceColor)
     val readability = wallpaperPalette?.readability
     // 渐隐取色属于顶部特效，玻璃和原生路径共用；特效关闭后的背景不参与。
     val fadeColor = resolveTopChromeFadeColor(
+=======
+    val effectiveLiquidGlass = liquidGlassActive || themeConfig.liquidGlassEnabled
+    val nonGlassProgressiveScrim = shouldApplyNonGlassProgressiveTopScrim(
+        liquidGlassActive = effectiveLiquidGlass,
+        progressiveBlurActive = active,
+        headerBlurActive = headerBlurActive,
+    )
+    val wallpaperPalette = currentTopChromeWallpaperPalette(surfaceColor)
+    val readability = wallpaperPalette?.readability
+    // 渐隐取色属于顶部特效，玻璃和原生路径共用；特效关闭后的背景不参与。
+    val baseFadeColor = resolveTopChromeFadeColor(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         surfaceColor = surfaceColor,
         foregroundColor = MaterialTheme.colorScheme.onSurface,
         blurred = active,
         backgroundColor = wallpaperPalette?.topColor,
         readabilityBand = readability?.top,
     )
+<<<<<<< HEAD
     // Local protection is part of the enabled progressive material. With both effects off,
     // preserve the user's plain chrome choice; Haze continues to own its existing scrim.
     val drawProtectionFade = solidFadeActive || (active && !headerBlurActive && readability != null)
     val protectedFraction = if (readability != null) 0.65f else 0f
+=======
+    val fadeColor = if (nonGlassProgressiveScrim && surfaceColor.alpha > 0f) {
+        baseFadeColor.copy(
+            alpha = maxOf(baseFadeColor.alpha, NON_GLASS_PROGRESSIVE_TOP_SCRIM_ALPHA * surfaceColor.alpha),
+        )
+    } else {
+        baseFadeColor
+    }
+    // Local protection is part of the enabled progressive material. With both effects off,
+    // preserve the user's plain chrome choice; Haze continues to own its existing scrim.
+    val drawProtectionFade = solidFadeActive ||
+        nonGlassProgressiveScrim ||
+        (active && !headerBlurActive && readability != null)
+    val protectedFraction = when {
+        readability != null -> 0.65f
+        nonGlassProgressiveScrim -> 0.28f
+        else -> 0f
+    }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val fadeBrush = if (drawProtectionFade) {
         remember(fadeColor, protectedFraction) {
             androidx.compose.ui.graphics.Brush.verticalGradient(

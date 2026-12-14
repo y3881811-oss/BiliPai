@@ -103,3 +103,22 @@ private fun reduceVideoDetailScrollOffset(
         consumedDeltaPx = consumedDelta
     )
 }
+<<<<<<< HEAD
+=======
+
+/** Only settle partial travel. A fling at either endpoint belongs to the list. */
+internal fun playerCollapseSettleTarget(
+    offsetPx: Float,
+    rangePx: Float,
+    velocityPxPerSecond: Float,
+    flingThresholdPxPerSecond: Float,
+): Float? {
+    if (rangePx <= 0f || offsetPx >= 0f || offsetPx <= -rangePx) return null
+    return when {
+        velocityPxPerSecond <= -flingThresholdPxPerSecond -> -rangePx
+        velocityPxPerSecond >= flingThresholdPxPerSecond -> 0f
+        offsetPx <= -rangePx / 2f -> -rangePx
+        else -> 0f
+    }
+}
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94

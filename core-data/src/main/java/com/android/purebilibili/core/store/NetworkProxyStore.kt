@@ -35,9 +35,13 @@ object NetworkProxyStore {
     fun revision(): Long = proxyRevision.get()
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Synchronized
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    @Synchronized
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     fun init(context: Context) {
         if (initialized) return
         val loaded = load(context.applicationContext)
@@ -47,14 +51,20 @@ object NetworkProxyStore {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun getSync(): AppHttpProxySettings = cached
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     /** 网络工作线程首个请求可能早于后台预热，必须先恢复配置再选路。UI 订阅 settings。 */
     fun getSync(): AppHttpProxySettings {
         if (!initialized) com.android.purebilibili.core.network.NetworkModule.appContext?.let(::init)
         return cached
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
     fun getSync(context: Context): AppHttpProxySettings {
         if (!initialized) {
@@ -64,9 +74,13 @@ object NetworkProxyStore {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Synchronized
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    @Synchronized
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     fun save(context: Context, settings: AppHttpProxySettings) {
         val appContext = context.applicationContext
         val normalized = settings.copy(
@@ -86,9 +100,13 @@ object NetworkProxyStore {
         cached = normalized
         mutableSettings.value = normalized
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         initialized = true
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        initialized = true
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         proxyRevision.incrementAndGet()
         com.android.purebilibili.core.network.NetworkModule.onProxySettingsChanged()
     }

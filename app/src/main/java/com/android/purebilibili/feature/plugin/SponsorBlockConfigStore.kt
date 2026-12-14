@@ -3,6 +3,10 @@ package com.android.purebilibili.feature.plugin
 import android.content.Context
 import com.android.purebilibili.core.plugin.BuiltinPluginIds
 import com.android.purebilibili.core.plugin.PluginStore
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.data.repository.SponsorBlockRepository
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -22,7 +26,13 @@ internal fun sponsorBlockPlaybackConfigFlow(context: Context): Flow<SponsorBlock
             if (!enabled) null else {
                 val config = raw?.let { SponsorBlockConfigJson.decodeFromString<SponsorBlockConfig>(it) }
                     ?: SponsorBlockConfig.default()
+<<<<<<< HEAD
                 config.normalized(generateUserId = false)
+=======
+                config.normalized(generateUserId = false).also {
+                    SponsorBlockRepository.syncFallbackServers(it.fallbackServerBaseUrls)
+                }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             }
         }.distinctUntilChanged()
 
@@ -44,6 +54,10 @@ internal suspend fun loadSponsorBlockConfig(
             SponsorBlockConfigJson.encodeToString(normalized),
         )
     }
+<<<<<<< HEAD
+=======
+    SponsorBlockRepository.syncFallbackServers(normalized.fallbackServerBaseUrls)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     normalized
 }
 
@@ -55,11 +69,21 @@ internal data class SponsorBlockFeedBadgeConfig(
 
 internal fun sponsorBlockFeedBadgeConfigFlow(context: Context): Flow<SponsorBlockFeedBadgeConfig> =
     PluginStore.getConfigJsonFlow(context, BuiltinPluginIds.SPONSOR_BLOCK).map { raw ->
+<<<<<<< HEAD
         val config = raw?.let { SponsorBlockConfigJson.decodeFromString<SponsorBlockConfig>(it) }
             ?: SponsorBlockConfig()
         SponsorBlockFeedBadgeConfig(
             enabled = config.feedBadgeEnabled,
             dataSourceMode = config.dataSourceMode,
             serverBaseUrl = resolveSponsorBlockServerUrl(config.serverBaseUrl),
+=======
+        val config = (raw?.let { SponsorBlockConfigJson.decodeFromString<SponsorBlockConfig>(it) }
+            ?: SponsorBlockConfig()).normalized(generateUserId = false)
+        SponsorBlockRepository.syncFallbackServers(config.fallbackServerBaseUrls)
+        SponsorBlockFeedBadgeConfig(
+            enabled = config.feedBadgeEnabled,
+            dataSourceMode = config.dataSourceMode,
+            serverBaseUrl = config.serverBaseUrl,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         )
     }.distinctUntilChanged()

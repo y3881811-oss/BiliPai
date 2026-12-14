@@ -124,7 +124,10 @@ internal fun resolveLargeScreenFullscreenExitChromeAlpha(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 internal fun shouldEnableLargeScreenInWindowFullscreenHost(
     useLargeScreenLayout: Boolean,
     isOrientationDrivenFullscreen: Boolean,
@@ -139,7 +142,10 @@ internal fun shouldEnableLargeScreenInWindowFullscreenHost(
     !isPortraitFullscreen &&
     !isHingeSplitPane
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 internal fun shouldAnimateLargeScreenInWindowFullscreen(
     enabled: Boolean,
     previousFullscreen: Boolean?,

@@ -54,7 +54,10 @@ class SettingsItemSearchPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     fun searchLocatesStyleChaptersAndFocusViewingInTheirSections() {
         val style = resolveSettingsSearchResults("界面风格").first()
         assertEquals("appearance.ui_style", style.settingId)
@@ -68,7 +71,10 @@ class SettingsItemSearchPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     fun directoryIdsAreUniqueAndHaveConcreteDestinations() {
         assertEquals(playbackSettingDirectory.size, playbackSettingDirectory.map { it.settingId }.toSet().size)
         playbackSettingDirectory.forEach { item ->

@@ -58,6 +58,10 @@ import com.android.purebilibili.feature.video.ui.section.VideoNotePreviewPane
 import com.android.purebilibili.feature.video.ui.section.documentToHtml
 import com.android.purebilibili.feature.video.ui.section.htmlToDocument
 import com.mohamedrejeb.richeditor.model.rememberRichTextState
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
 /**
  * 文章（RSS）笔记编辑器：复用视频笔记编辑器的构件（工具栏/编辑区/HTML 往返/实时预览），
@@ -279,7 +283,11 @@ internal fun ArticleNoteEditorSheet(
             title = { AppText(stringResource(R.string.w8h_note_delete_title)) },
             text = { AppText(stringResource(R.string.w8h_note_delete_body)) },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = {
+=======
+                AppDialogAction(onClick = {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     confirmDelete = false
                     onDelete()
                 }) {
@@ -287,7 +295,11 @@ internal fun ArticleNoteEditorSheet(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { confirmDelete = false }) {
+=======
+                AppDialogAction(onClick = { confirmDelete = false }) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     AppText(stringResource(R.string.w8h_cancel))
                 }
             }

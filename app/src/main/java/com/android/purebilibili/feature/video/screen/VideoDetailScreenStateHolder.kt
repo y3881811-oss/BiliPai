@@ -75,12 +75,19 @@ import com.android.purebilibili.core.ui.components.appVerticalScroll as vertical
 import androidx.compose.material3.*
 import androidx.compose.material.icons.Icons
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material.icons.filled.ArrowBack
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PlayArrow
+=======
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.ui.res.stringResource
+import com.android.purebilibili.core.ui.components.AppMorphingPlayPauseIcon
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -141,11 +148,17 @@ import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.AppSurfaceTokens
 import com.android.purebilibili.core.ui.AppWindowSystemUiController
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.getWindowNavigationBarColor
 import com.android.purebilibili.core.ui.getWindowStatusBarColor
 import com.android.purebilibili.core.ui.rememberAppBackIcon
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.core.ui.getWindowNavigationBarColor
+import com.android.purebilibili.core.ui.getWindowStatusBarColor
+import com.android.purebilibili.core.ui.rememberAppBackIcon
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import com.android.purebilibili.core.ui.setWindowNavigationBarColor
 import com.android.purebilibili.core.ui.setWindowStatusBarColor
 //  已改用 AppContentColors.accent()
@@ -299,6 +312,7 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 import com.android.purebilibili.core.ui.AppStatusPillBus
 
+<<<<<<< HEAD
 /**
  * 评论区「一键回顶」恢复播放器事件:评论区 host 与竖屏播放器处于不同
  * 代码块/作用域,通过共享事件桥接,播放器侧观察到后恢复全尺寸。
@@ -306,21 +320,32 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 private val commentBackToTopRestoreFlow =
     kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 private const val CONTINUOUS_PLAYER_MORPH_DURATION_MILLIS = 240
 
 
 @Composable
 internal fun CollapsedPlayerNavigationBar(
     collapseProgress: State<Float>,
+<<<<<<< HEAD
     topInset: Dp,
     onBack: () -> Unit,
     onHomeClick: () -> Unit,
     onPlayClick: () -> Unit,
+=======
+    player: Player,
+    collapse: InlinePortraitPlayerCollapseState,
+    topInset: Dp,
+    onBack: () -> Unit,
+    onHomeClick: () -> Unit,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     onMoreClick: () -> Unit,
     moreMenuSource: AppGlassMenuSource,
     modifier: Modifier = Modifier,
 ) {
     val useMiuixNonGlassChrome = isMiuixNonGlassEnabled()
+<<<<<<< HEAD
     val toolbarInteractive by remember(collapseProgress) {
         derivedStateOf { canInteractWithCollapsedPlayerPlayToolbar(collapseProgress.value) }
     }
@@ -330,6 +355,21 @@ internal fun CollapsedPlayerNavigationBar(
             drawRect(
                 color = Color.Black,
                 alpha = resolveCollapsedPlayerMediaScrimAlpha(collapseProgress.value),
+=======
+    val action = rememberCollapsedPlayerAction(player)
+    val playing = action == CollapsedPlayerAction.Pause
+    val playLabel = stringResource(action.label)
+    val clickLabel = if (playing) stringResource(R.string.w10b_pause) else playLabel
+    val toolbarInteractive by remember(collapseProgress) {
+        derivedStateOf { canInteractWithCollapsedPlayerPlayToolbar(collapseProgress.value) }
+    }
+    val toolbarSurface = MaterialTheme.colorScheme.surface.copy(alpha = 1f)
+    Box(
+        modifier = modifier.drawBehind {
+            drawRect(
+                color = if (toolbarInteractive) toolbarSurface else Color.Black,
+                alpha = if (toolbarInteractive) 1f else resolveCollapsedPlayerMediaScrimAlpha(collapseProgress.value),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             )
         },
     ) {
@@ -351,7 +391,15 @@ internal fun CollapsedPlayerNavigationBar(
                     .fillMaxWidth()
                     .height(56.dp)
                     .background(toolbarSurface)
+<<<<<<< HEAD
                     .clickable(enabled = toolbarInteractive, onClick = onPlayClick),
+=======
+                    .clickable(
+                        enabled = toolbarInteractive,
+                        onClickLabel = clickLabel,
+                        role = androidx.compose.ui.semantics.Role.Button,
+                    ) { performCollapsedPlayerAction(player, collapse) },
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             ) {
                 Row(
                     modifier = Modifier.align(Alignment.CenterStart),
@@ -365,10 +413,14 @@ internal fun CollapsedPlayerNavigationBar(
                         ) {
                             AppIcon(
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 Icons.Filled.ArrowBack,
 =======
                                 rememberAppBackIcon(),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                rememberAppBackIcon(),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                 contentDescription = "返回",
                                 tint = AppContentColors.primaryText(),
                             )
@@ -381,10 +433,14 @@ internal fun CollapsedPlayerNavigationBar(
                         ) {
                             AppIcon(
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 Icons.Filled.ArrowBack,
 =======
                                 rememberAppBackIcon(),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                rememberAppBackIcon(),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                 contentDescription = "返回",
                                 tint = AppContentColors.primaryText(),
                             )
@@ -417,6 +473,7 @@ internal fun CollapsedPlayerNavigationBar(
                     }
                 }
                 Row(
+<<<<<<< HEAD
                     modifier = Modifier.align(Alignment.Center),
                     horizontalArrangement = Arrangement.spacedBy(2.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -427,6 +484,25 @@ internal fun CollapsedPlayerNavigationBar(
                         tint = AppContentColors.accent(),
                     )
                     AppText("立即播放", color = AppContentColors.accent())
+=======
+                    modifier = Modifier.align(Alignment.Center)
+                        .padding(horizontal = if (useMiuixNonGlassChrome) AppChromeSizeTokens.MinimumTouchTarget * 2 else 84.dp),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    AppMorphingPlayPauseIcon(
+                        isPlaying = playing,
+                        contentDescription = null,
+                        tint = AppContentColors.accent(),
+                        modifier = Modifier.size(22.dp),
+                    )
+                    AppText(
+                        playLabel,
+                        color = AppContentColors.accent(),
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    )
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 }
                 if (useMiuixNonGlassChrome) {
                     AppIconButton(
@@ -560,7 +636,11 @@ internal fun VideoDetailScreenStateHolder(
         com.android.purebilibili.core.store.SettingsManager.getHomeUpBadgesVisible(context)
     }.collectAsStateWithLifecycle(initialValue = true
         )
+<<<<<<< HEAD
     // 卡片开合需要可合成的实时 SDR 画面；HDR 仍由播放器选择 SurfaceView。
+=======
+    // 默认由封面承接卡片开合，只有实时画面转场才需要可合成的 SDR 视频。
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val isPlayerSurfaceReady = true
     val liveSurfaceTransitionPreference by remember(context) {
         com.android.purebilibili.core.store.SettingsManager.getLiveSurfaceCardTransitionEnabled(context)
@@ -571,6 +651,7 @@ internal fun VideoDetailScreenStateHolder(
     )
     val sharedContainerActive =
         com.android.purebilibili.navigation3.LocalNavigationSharedContainerSources.current != null
+<<<<<<< HEAD
     val liveSurfaceCardTransitionEnabled = transitionEnabled ||
         (sharedContainerActive && liveSurfaceTransitionPreference)
     val useTextureSurfaceForNavigation = remember(
@@ -583,6 +664,13 @@ internal fun VideoDetailScreenStateHolder(
             liveSurfaceCardTransitionEnabled = liveSurfaceCardTransitionEnabled,
         )
     }
+=======
+    val liveSurfaceCardTransitionEnabled = resolveNavigationLiveSurfaceTextureEnabled(
+        cardTransitionEnabled = transitionEnabled,
+        sharedContainerActive = sharedContainerActive,
+        liveSurfaceCardTransitionEnabled = liveSurfaceTransitionPreference,
+    )
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val videoTransitionAdaptiveInfo = LocalVideoTransitionAdaptiveInfo.current
     var hasEnteredFoldedPosture by remember(bvid) {
         mutableStateOf(!shouldUseVideoDetailSharedElementMorph(videoTransitionAdaptiveInfo.foldPosture))
@@ -856,6 +944,11 @@ internal fun VideoDetailScreenStateHolder(
         currentBvidCid = currentBvidCid
     )
     SideEffect { onPlaybackIdentityChanged(currentBvid, playbackTargetCid) }
+<<<<<<< HEAD
+=======
+    val collapseState = rememberInlinePortraitPlayerCollapseState(currentBvid)
+    androidx.compose.runtime.SideEffect { collapseState.bindMedia(playbackTargetCid) }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val introListState = rememberSaveable(currentBvid, saver = LazyListState.Saver) {
         LazyListState()
     }
@@ -1537,12 +1630,17 @@ internal fun VideoDetailScreenStateHolder(
         mutableStateOf(
             resolveVideoDetailSystemBarsSnapshot(
 <<<<<<< HEAD
+<<<<<<< HEAD
                 statusBarColor = window?.statusBarColor,
                 navigationBarColor = window?.navigationBarColor,
 =======
                 statusBarColor = window?.let(::getWindowStatusBarColor),
                 navigationBarColor = window?.let(::getWindowNavigationBarColor),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                statusBarColor = window?.let(::getWindowStatusBarColor),
+                navigationBarColor = window?.let(::getWindowNavigationBarColor),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 lightStatusBars = insetsController?.isAppearanceLightStatusBars,
                 lightNavigationBars = insetsController?.isAppearanceLightNavigationBars,
                 systemBarsBehavior = insetsController?.systemBarsBehavior,
@@ -1570,12 +1668,17 @@ internal fun VideoDetailScreenStateHolder(
         if (!systemBarsVisible) return@SideEffect
         originalSystemBarsSnapshot = resolveVideoDetailSystemBarsSnapshot(
 <<<<<<< HEAD
+<<<<<<< HEAD
             statusBarColor = hostWindow.statusBarColor,
             navigationBarColor = hostWindow.navigationBarColor,
 =======
             statusBarColor = getWindowStatusBarColor(hostWindow),
             navigationBarColor = getWindowNavigationBarColor(hostWindow),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            statusBarColor = getWindowStatusBarColor(hostWindow),
+            navigationBarColor = getWindowNavigationBarColor(hostWindow),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             lightStatusBars = controller.isAppearanceLightStatusBars,
             lightNavigationBars = controller.isAppearanceLightNavigationBars,
             systemBarsBehavior = controller.systemBarsBehavior,
@@ -2074,6 +2177,7 @@ internal fun VideoDetailScreenStateHolder(
         window = window,
         player = playerState.player,
     )
+<<<<<<< HEAD
     val isVideoPlaying by produceState(
         initialValue = playerState.player.isPlaying,
         key1 = playerState.player
@@ -2098,6 +2202,10 @@ internal fun VideoDetailScreenStateHolder(
             player.removeListener(listener)
         }
     }
+=======
+    val playbackFlags = rememberDetailPlaybackFlags(playerState.player)
+    val isVideoPlaying = playbackFlags.playing
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     LaunchedEffect(currentBvid, isVideoPlaying) {
         if (isVideoPlaying) {
             hasStartedCurrentVideoPlayback = true
@@ -2108,14 +2216,26 @@ internal fun VideoDetailScreenStateHolder(
         lifecycle = lifecycleOwner.lifecycle,
     )
     // 玻璃与原生共用：进度确认前的暂停预备帧不能揭开封面或作为返回画面。
+<<<<<<< HEAD
     val hasRenderedFirstFrameForReturn = playerHasRenderedFirstFrame &&
         uiState is VideoPlaybackUiState.Success
+=======
+    val hasRenderedFirstFrameForReturn = uiState is VideoPlaybackUiState.Success &&
+        playerHasRenderedFirstFrame
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val entryFirstFrameReveal = rememberVideoDetailFirstFrameReveal(
         bvid = bvid,
         cid = cid,
         hasRenderedFirstFrame = hasRenderedFirstFrameForReturn,
+<<<<<<< HEAD
         enabled = hasResidentReturnCover &&
             (transitionEnabled || (deferVideoDetailEntryContent && autoPlayOnOpenEnabled)),
+=======
+        entryCover = detailEntryCover?.takeIf { it.bvid == currentBvid },
+        playerMediaReady = playerEntryMediaReady,
+        enabled = hasResidentReturnCover && autoPlayOnOpenEnabled &&
+            (transitionEnabled || deferVideoDetailEntryContent),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     )
     // 全量 Success 但无首帧 / 强制封面 UI 时禁止 LIVE，避免黑壳缩回。
     val hasRenderableLiveFrameForReturn = shouldTreatLiveSurfaceRenderableForReturnMorph(
@@ -2302,6 +2422,7 @@ internal fun VideoDetailScreenStateHolder(
         viewModel = viewModel,
         player = playerState.player,
     )
+<<<<<<< HEAD
     val isPlaybackPaused by produceState(
         initialValue = resolveIsPlaybackPausedForCollapse(
             playWhenReady = playerState.player.playWhenReady,
@@ -2339,6 +2460,9 @@ internal fun VideoDetailScreenStateHolder(
             player.removeListener(listener)
         }
     }
+=======
+    val isPlaybackPaused = playbackFlags.pausedForCollapse
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val subtitleOverrideState = rememberVideoDetailSubtitleOverrideState(
         context = context,
         lifecycleOwner = lifecycleOwner,
@@ -2412,8 +2536,12 @@ internal fun VideoDetailScreenStateHolder(
     val continuousFullscreenTransitionEnabled = transitionEnabled &&
         isOrientationDrivenFullscreen &&
         orientationPolicyDevice &&
+<<<<<<< HEAD
         !isActivityInMultiWindowMode &&
         !isVerticalVideo
+=======
+        !isActivityInMultiWindowMode
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val continuousPlayerPhaseState = rememberSaveable(currentBvid) {
         mutableStateOf(
             if (isFullscreenMode) {
@@ -3034,6 +3162,7 @@ internal fun VideoDetailScreenStateHolder(
                 (portraitSyncSnapshotCid > 0L && portraitSyncSnapshotCid != (uiSuccessState?.info?.cid ?: 0L))
             )
         )
+<<<<<<< HEAD
     val showDanmakuDialogHandle = viewModel.showDanmakuDialog.collectAsStateWithLifecycle()
     val isSendingDanmakuHandle = viewModel.isSendingDanmaku.collectAsStateWithLifecycle()
     val composerDraftsHandle = viewModel.composerDrafts.collectAsStateWithLifecycle()
@@ -3047,6 +3176,10 @@ internal fun VideoDetailScreenStateHolder(
     val rememberedDanmakuSendFontSize by remember(context) {
         com.android.purebilibili.core.store.SettingsManager.getDanmakuSendFontSize(context)
     }.collectAsStateWithLifecycle(initialValue = 25)
+=======
+    val inputState = rememberDetailInputState(context, viewModel, uiStateHandle)
+    val danmakuSendPreferenceScope = rememberCoroutineScope()
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val continuousPlayerUnitState = remember { mutableFloatStateOf(1f) }
     // Entry lifetime, not BVID lifetime: once attached, never defer the player again.
     val continuousPlayerHostMounted = remember { mutableStateOf(false) }
@@ -3078,16 +3211,26 @@ internal fun VideoDetailScreenStateHolder(
             val showSponsorSkipButton by detailSettingsState.showSponsorSkipButtonHandle
             val sponsorContributionState by detailSettingsState.sponsorContributionStateHandle
             val sleepTimerMinutes by playerHandlesAndQueue.sleepTimerMinutesHandle
+<<<<<<< HEAD
             val showDanmakuDialog by showDanmakuDialogHandle
             val isSendingDanmaku by isSendingDanmakuHandle
             val composerDrafts by composerDraftsHandle
+=======
+            val showDanmakuDialog by inputState.showDanmaku
+            val isSendingDanmaku by inputState.sendingDanmaku
+            val composerDrafts by inputState.drafts
+            val sendPreferences by inputState.preferences
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             PortraitInlineVideoPlayerHost(
             moreMenuRequested = collapsedPlayerMoreRequested,
             moreMenuSource = collapsedPlayerMoreSource,
             onMoreMenuRequestConsumed = { collapsedPlayerMoreRequested = false },
 <<<<<<< HEAD
+<<<<<<< HEAD
             modifier = layout.modifier.onPlaced { entryPlayerPlaced.value = true },
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             modifier = layout.modifier
                 .trackVideoDetailPipSourceBounds(
                     videoPlayerBounds = playerHandlesAndQueue.videoPlayerBounds,
@@ -3101,7 +3244,10 @@ internal fun VideoDetailScreenStateHolder(
                     },
                 )
                 .onPlaced { entryPlayerPlaced.value = true },
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             animatedViewportWidth = layout.viewportWidth,
             viewportWidthProvider = layout.viewportWidthProvider,
             contentTopInset = layout.contentTopInset,
@@ -3155,7 +3301,11 @@ internal fun VideoDetailScreenStateHolder(
                 ),
             preserveCurrentFrameOnFullscreenChange = preserveCurrentFrameOnFullscreenChange,
             liveBackPreview = bindLivePlayerForBackPreview,
+<<<<<<< HEAD
             useTextureSurfaceForNavigation = useTextureSurfaceForNavigation,
+=======
+            useTextureSurfaceForNavigation = liveSurfaceCardTransitionEnabled,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             isPlayerSurfaceReady = isPlayerSurfaceReady,
             predictiveBackCancelRecoveryGeneration = predictiveBackCancelRecoveryGeneration,
             allowLivePlayerSharedElement = allowLivePlayerSharedElement,
@@ -3177,9 +3327,15 @@ internal fun VideoDetailScreenStateHolder(
                 danmakuComposerInitialText = composerDrafts.danmaku.text,
                 danmakuComposerInitialAttentionCommand =
                     composerDrafts.danmaku.attentionCommand,
+<<<<<<< HEAD
                 danmakuComposerInitialColor = rememberedDanmakuSendColor,
                 danmakuComposerInitialMode = rememberedDanmakuSendMode,
                 danmakuComposerInitialFontSize = rememberedDanmakuSendFontSize,
+=======
+                danmakuComposerInitialColor = sendPreferences.color,
+                danmakuComposerInitialMode = sendPreferences.mode,
+                danmakuComposerInitialFontSize = sendPreferences.fontSize,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 onDanmakuComposerDraftChange = viewModel::updateDanmakuDraft,
                 onDanmakuComposerSelectionChange = { color, mode, fontSize ->
                     danmakuSendPreferenceScope.launch {
@@ -3243,6 +3399,7 @@ internal fun VideoDetailScreenStateHolder(
             hingeOrientation = appWindowAdaptiveInfo.foldingFeature.hingeOrientation,
             hingeTopPx = appWindowAdaptiveInfo.foldingFeature.hingeBounds?.top,
 <<<<<<< HEAD
+<<<<<<< HEAD
             windowWidthPx = with(fullscreenDensity) { configuration.screenWidthDp.dp.roundToPx() },
             windowHeightPx = with(fullscreenDensity) { configuration.screenHeightDp.dp.roundToPx() },
 =======
@@ -3250,6 +3407,11 @@ internal fun VideoDetailScreenStateHolder(
             windowWidthPx = with(fullscreenDensity) { effectiveLayoutWidthDp.dp.roundToPx() },
             windowHeightPx = with(fullscreenDensity) { effectiveLayoutHeightDp.dp.roundToPx() },
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            hingeBottomPx = appWindowAdaptiveInfo.foldingFeature.hingeBounds?.bottom,
+            windowWidthPx = with(fullscreenDensity) { effectiveLayoutWidthDp.dp.roundToPx() },
+            windowHeightPx = with(fullscreenDensity) { effectiveLayoutHeightDp.dp.roundToPx() },
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             density = fullscreenDensity.density,
         )
         // Tabletop 由播放器内部划分上屏媒体与下屏控制；其它物理遮挡铰链仍使用安全 pane。
@@ -3273,9 +3435,12 @@ internal fun VideoDetailScreenStateHolder(
             )
         } else null
 <<<<<<< HEAD
+<<<<<<< HEAD
         val usesLargeScreenFullscreenHost =
             useTabletLayout && usesInWindowFullscreen && !isPipMode && !isPortraitFullscreen
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         val usesLargeScreenFullscreenHost = shouldEnableLargeScreenInWindowFullscreenHost(
             useLargeScreenLayout = useTabletLayout,
             isOrientationDrivenFullscreen = isOrientationDrivenFullscreen,
@@ -3284,7 +3449,10 @@ internal fun VideoDetailScreenStateHolder(
             isPortraitFullscreen = isPortraitFullscreen,
             isHingeSplitPane = fullscreenOccludingHingePresent,
         )
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         val largeScreenInWindowFullscreenMotion = rememberLargeScreenInWindowFullscreenMotionState(
             enabled = usesLargeScreenFullscreenHost,
             isFullscreenMode = isFullscreenMode,
@@ -3370,10 +3538,14 @@ internal fun VideoDetailScreenStateHolder(
                         isOnLeft = landscapeCommentPanelOnLeft,
                         closeProgress = landscapeCommentCloseProgress,
 <<<<<<< HEAD
+<<<<<<< HEAD
                         screenWidthDp = configuration.screenWidthDp,
 =======
                         screenWidthDp = effectiveLayoutWidthDp.toInt(),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        screenWidthDp = effectiveLayoutWidthDp.toInt(),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         onDismiss = {
                             commentActions.closeSubReply()
                             landscapeCommentPanelVisible = false
@@ -3425,6 +3597,10 @@ internal fun VideoDetailScreenStateHolder(
                         entryOwnsMiuixCardTransition = transitionState.entryOwnsMiuixCardTransition,
                         isCommittedCardReturn = isCommittedCardReturn,
                         residentCoverSource = residentCoverSource,
+<<<<<<< HEAD
+=======
+                        isInitialEntryVideo = currentBvid == bvid,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         uiStateHandle = uiStateHandle,
                         autoPlayOnOpen = autoPlayOnOpenEnabledState,
                         playerEntryMediaReady = playerEntryMediaReady,
@@ -3434,6 +3610,15 @@ internal fun VideoDetailScreenStateHolder(
                     //  📐 [大屏适配] 根据设备类型选择布局
                     if (useTabletLayout) {
                         VideoDetailTabletLayoutHost(
+<<<<<<< HEAD
+=======
+                            scroll = TabletDetailScroll(
+                                currentBvid, playbackTargetCid, collapseState, commentListState,
+                                isPlaybackPaused, isFullscreenMode || isPortraitFullscreen || isPipMode,
+                                collapsedPlayerMoreSource,
+                                onMore = { collapsedPlayerMoreRequested = true },
+                            ),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             shouldAvoidHinge = appWindowAdaptiveInfo.shouldAvoidHinge,
                             playerState = playerState,
                             uiState = uiState,
@@ -3523,6 +3708,10 @@ internal fun VideoDetailScreenStateHolder(
                     } else {
                         VideoDetailPhoneInlineLayout(
                             params = VideoDetailPhoneInlineLayoutParams(
+<<<<<<< HEAD
+=======
+                                collapseState = collapseState,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                 context = context,
                                 configuration = configuration,
                                 viewModel = viewModel,
@@ -3548,7 +3737,10 @@ internal fun VideoDetailScreenStateHolder(
                                 isVerticalVideo = isVerticalVideo,
                                 useOfficialInlinePortraitDetailExperience = useOfficialInlinePortraitDetailExperience,
                                 suppressPhoneDetailBodyForDirectPortrait = suppressPhoneDetailBodyForDirectPortrait,
+<<<<<<< HEAD
                                 commentBackToTopRestoreFlow = commentBackToTopRestoreFlow,
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                 isFullscreenMode = isFullscreenMode,
                                 isLandscape = isLandscape,
                                 isPortraitFullscreen = isPortraitFullscreen,
@@ -3676,7 +3868,11 @@ internal fun VideoDetailScreenStateHolder(
             playbackViewModel = viewModel,
             engagementViewModel = engagementViewModel,
             sharedPlayer = if (useSharedPortraitPlayer) playerState.player else null,
+<<<<<<< HEAD
             useTextureSurfaceForNavigation = useTextureSurfaceForNavigation,
+=======
+            useTextureSurfaceForNavigation = liveSurfaceCardTransitionEnabled,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             isPlayerSurfaceReady = isPlayerSurfaceReady,
             onExitFullscreen = {
                 hasAutoEnteredPortraitFromRoute = true
@@ -3811,6 +4007,10 @@ internal fun VideoDetailScreenStateHolder(
         )
 
         val inputOverlayLayoutInfo = VideoDetailInputOverlayAdapter(
+<<<<<<< HEAD
+=======
+            inputState = inputState,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             context = context,
             configuration = configuration,
             viewModel = viewModel,
@@ -3869,7 +4069,11 @@ internal fun VideoDetailScreenStateHolder(
             },
             onBackToTop = {
                 // 评论区下滑缩小播放器后,一键回顶同时恢复播放器全尺寸。
+<<<<<<< HEAD
                 commentBackToTopRestoreFlow.tryEmit(Unit)
+=======
+                collapseState.restoreFromUser()
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             },
             onCoveredBlurProgressChange = { progress ->
                 subReplyCoveredBlurProgress = progress
@@ -3916,11 +4120,17 @@ internal fun VideoDetailScreenStateHolder(
     androidx.compose.runtime.CompositionLocalProvider(
         LocalPlaybackResumeFeedback provides playbackEventState,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         com.android.purebilibili.feature.video.ui.components.LocalDetailSweepAllowed provides
             (isVisible && isScreenActive && isTransitionFinished && !isImmersivePlayback &&
                 !isReturnCoverOwnershipSessionActive && !keepLoadedContentForBackPreview),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        com.android.purebilibili.feature.video.ui.components.LocalDetailSweepAllowed provides
+            (isVisible && isScreenActive && isTransitionFinished && !isImmersivePlayback &&
+                !isReturnCoverOwnershipSessionActive && !keepLoadedContentForBackPreview),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         com.android.purebilibili.feature.video.ui.components.LocalVideoDetailLoadingTitle provides
             title.takeIf { currentBvid == bvid }.orEmpty(),
         com.android.purebilibili.feature.video.ui.components.LocalRelatedVideoCardLayout provides relatedVideoCardLayout,
@@ -4994,7 +5204,10 @@ private fun changeVideoDetailFullscreen(
     }
     val currentPositionMs = player.currentPosition.coerceAtLeast(0L)
     val shouldPreserveCurrentFrame = activity != null &&
+<<<<<<< HEAD
         (!isVerticalVideo || isFullscreenMode) &&
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         shouldPreserveFullscreenPlaybackPosition(
             playbackState = player.playbackState,
             playWhenReady = player.playWhenReady,
@@ -5309,9 +5522,13 @@ private fun createVideoDetailPlaybackActions(
     resolveNextWatch = viewModel::resolveNextWatchSuggestion,
     playNextWatch = viewModel::playNextWatchSuggestion,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     playbackEnds = viewModel.playbackEnds,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    playbackEnds = viewModel.playbackEnds,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     changeQuality = viewModel::changeQuality,
     reloadVideo = viewModel::reloadVideo,
     retryPlayback = viewModel::retry,
@@ -5705,3 +5922,37 @@ private fun rememberVideoDetailPlayerHandlesAndQueueState(
         externalPlaylistQueueTitle = externalPlaylistQueueTitle,
     )
 }
+<<<<<<< HEAD
+=======
+
+private class DetailPlaybackFlags(player: Player) {
+    var playing by mutableStateOf(player.isPlaying)
+        private set
+    var pausedForCollapse by mutableStateOf(resolveIsPlaybackPausedForCollapse(player.playWhenReady, player.playbackState))
+        private set
+
+    fun sync(player: Player) {
+        playing = player.isPlaying
+        pausedForCollapse = resolveIsPlaybackPausedForCollapse(player.playWhenReady, player.playbackState)
+    }
+}
+
+@Composable
+private fun rememberDetailPlaybackFlags(player: Player): DetailPlaybackFlags {
+    val flags = remember(player) { DetailPlaybackFlags(player) }
+    DisposableEffect(player) {
+        val listener = object : Player.Listener {
+            override fun onEvents(player: Player, events: Player.Events) {
+                if (events.contains(Player.EVENT_IS_PLAYING_CHANGED) ||
+                    events.contains(Player.EVENT_PLAY_WHEN_READY_CHANGED) ||
+                    events.contains(Player.EVENT_PLAYBACK_STATE_CHANGED)
+                ) flags.sync(player)
+            }
+        }
+        player.addListener(listener)
+        flags.sync(player)
+        onDispose { player.removeListener(listener) }
+    }
+    return flags
+}
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94

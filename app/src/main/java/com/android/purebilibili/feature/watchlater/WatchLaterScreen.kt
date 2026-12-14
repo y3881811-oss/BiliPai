@@ -79,8 +79,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
+<<<<<<< HEAD
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -166,7 +169,11 @@ import com.android.purebilibili.feature.home.components.BiliPaiImmersiveTopBar
 import com.android.purebilibili.feature.home.components.shouldUseBiliPaiProgressiveTopBlur
 import com.android.purebilibili.feature.plugin.rememberSponsorFeedBadgeLabel
 import com.android.purebilibili.core.util.CardPositionManager
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.transition.videoCardSourceBoundsInRoot
+=======
+import com.android.purebilibili.feature.personal.PersonalCardBoundsHolder
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -189,6 +196,10 @@ import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.util.localizedString
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
 // 辅助函数：格式化时长
 private fun formatDuration(seconds: Int): String {
@@ -661,7 +672,11 @@ class WatchLaterViewModel(application: Application) : AndroidViewModel(applicati
         }
         val identity = accountRequests.identity
         accountRequests.launch {
+<<<<<<< HEAD
             val result = com.android.purebilibili.data.repository.ActionRepository.toggleWatchLater(
+=======
+            val result = com.android.purebilibili.data.repository.ActionRepository.updateOfficialWatchLater(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 aid = item.id,
                 add = true,
             )
@@ -1463,7 +1478,11 @@ fun WatchLaterScreen(
                 AppTopBar(
                     title = if (isBatchMode) stringResource(R.string.w13_wl_selected_fmt, selectedBvids.size) else stringResource(R.string.w13_wl_title),
                     navigationIcon = {
+<<<<<<< HEAD
                         AppIconButton(
+=======
+                        com.android.purebilibili.core.ui.transition.AppTopBarBackCapsule(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             onClick = {
                                 if (isBatchMode) {
                                     isBatchMode = false
@@ -1471,6 +1490,7 @@ fun WatchLaterScreen(
                                 } else {
                                     onBack()
                                 }
+<<<<<<< HEAD
                             }
                         ) {
                             AppIcon(
@@ -1478,6 +1498,14 @@ fun WatchLaterScreen(
                                 contentDescription = stringResource(if (isBatchMode) R.string.w13_wl_exit_batch else R.string.w13_back),
                             )
                         }
+=======
+                            },
+                            contentDescription = stringResource(if (isBatchMode) R.string.w13_wl_exit_batch else R.string.w13_back),
+                            allowAutoLabel = !isBatchMode,
+                            icon = if (isBatchMode) Icons.Rounded.Close else rememberAppBackIcon(),
+                            isCloseIcon = isBatchMode,
+                        )
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     },
                     actions = {
                         if (state.items.isNotEmpty() && !isBatchMode) {
@@ -1975,7 +2003,11 @@ fun WatchLaterScreen(
             title = { AppText(stringResource(R.string.w13_wl_batch_delete)) },
             text = { AppText(stringResource(R.string.w13_wl_batch_delete_confirm_fmt, selectedBvids.size)) },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     onClick = {
                         val aidList = state.items
                             .filter { it.bvid in selectedBvids }
@@ -1990,7 +2022,11 @@ fun WatchLaterScreen(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { showBatchDeleteConfirm = false }) {
+=======
+                AppDialogAction(onClick = { showBatchDeleteConfirm = false }) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     AppText(stringResource(R.string.w13_cancel))
                 }
             }
@@ -2019,7 +2055,11 @@ fun WatchLaterScreen(
                 }
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     enabled = selectedTransferFolderId != null && !state.isTransferLoading,
                     onClick = {
                         val aids = state.items
@@ -2037,7 +2077,11 @@ fun WatchLaterScreen(
                 ) { AppText(stringResource(R.string.w13_confirm)) }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { pendingTransferCopy = null }) { AppText(stringResource(R.string.w13_cancel)) }
+=======
+                AppDialogAction(onClick = { pendingTransferCopy = null }) { AppText(stringResource(R.string.w13_cancel)) }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             },
         )
     }
@@ -2062,7 +2106,11 @@ fun WatchLaterScreen(
             },
             text = { AppText(resolveWatchLaterManagementConfirmText(action, affectedCount)) },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     onClick = {
                         viewModel.runManagementAction(action)
                         pendingManagementAction = null
@@ -2072,7 +2120,11 @@ fun WatchLaterScreen(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { pendingManagementAction = null }) {
+=======
+                AppDialogAction(onClick = { pendingManagementAction = null }) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     AppText(stringResource(R.string.w13_cancel))
                 }
             }
@@ -2149,8 +2201,12 @@ private fun WatchLaterVideoCard(
     val screenHeightPx = remember(configuration.screenHeightDp, density) {
         with(density) { configuration.screenHeightDp.dp.toPx() }
     }
+<<<<<<< HEAD
     val cardBoundsRef = remember { object { var value: androidx.compose.ui.geometry.Rect? = null } }
     val coverBoundsRef = remember { object { var value: androidx.compose.ui.geometry.Rect? = null } }
+=======
+    val sourceBounds = remember(item.bvid) { PersonalCardBoundsHolder() }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val nativeCardSnapshot = rememberNativeVideoCardSnapshotController(item.bvid)
     val sourceRoute = LocalVideoCardSharedElementSourceRoute.current
     val sharedTransitionSpeedSettings = LocalVideoSharedTransitionSpeedSettings.current
@@ -2195,11 +2251,19 @@ private fun WatchLaterVideoCard(
             // 防抖窗口内的点击注定被导航层拒绝；不得覆写在飞转场的全局记录与冻结像素。
             return@watchLaterCardClick
         }
+<<<<<<< HEAD
         val bounds = cardBoundsRef.value ?: run {
             onClick()
             return@watchLaterCardClick
         }
         val sourceCoverBounds = coverBoundsRef.value
+=======
+        val bounds = sourceBounds.cardBounds ?: run {
+            onClick()
+            return@watchLaterCardClick
+        }
+        val sourceCoverBounds = sourceBounds.coverBounds
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         CardPositionManager.recordVideoCardPosition(
             bvid = item.bvid,
             sourceRoute = sourceRoute,
@@ -2225,6 +2289,10 @@ private fun WatchLaterVideoCard(
                 coverPresentation = VideoCardSourceCoverPresentation(
                     showStatsOnCover = statPlacement == PersonalCardPlaybackStatPlacement.COVER,
                     usePersonalCoverMetadata = true,
+<<<<<<< HEAD
+=======
+                    keepStatsAtBottom = stacked,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     showDurationOnCover = true,
                     showHistoryProgressBar = progressState.showProgressBar,
                     historyProgressFraction = progressState.progressFraction,
@@ -2247,6 +2315,7 @@ private fun WatchLaterVideoCard(
             !com.android.purebilibili.core.ui.LocalFullVideoCardContentVisible.current,
         horizontalCoverMaxWidthDp = com.android.purebilibili.feature.home.components.cards.WIDE_LIST_COVER_MAX_WIDTH_DP,
         enabled = enabled,
+<<<<<<< HEAD
         coverModifier = Modifier.onGloballyPositioned { coordinates ->
             coverBoundsRef.value = coordinates.videoCardSourceBoundsInRoot()
         },
@@ -2256,6 +2325,18 @@ private fun WatchLaterVideoCard(
             .onGloballyPositioned { coordinates ->
                 cardBoundsRef.value = coordinates.videoCardSourceBoundsInRoot()
             },
+=======
+        coverModifier = sourceBounds.coverModifier,
+        selected = isSelected,
+        modifier = modifier
+            .videoCardSourceAnchor(
+                item.bvid,
+                cardShellShape,
+                landingStyle = com.android.purebilibili.core.ui.transition.NavigationReturnLandingStyle.VIDEO_CARD,
+                sourceLayout = if (stacked) VideoCardSourceLayout.STACKED else VideoCardSourceLayout.SIDE_BY_SIDE,
+            )
+            .then(sourceBounds.cardModifier),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         nativeSnapshotModifier = nativeCardSnapshot.modifier,
         coverOverlayModifier = nativeCardSnapshot.coverOverlayModifier,
         headlineContent = {
@@ -2339,7 +2420,13 @@ private fun WatchLaterVideoCard(
                 dimInDarkTheme = true,
                 model = stationaryCoverRequest,
                 contentDescription = item.title,
+<<<<<<< HEAD
                 contentScale = ContentScale.Crop,
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(
+                    com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+                ),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 modifier = Modifier.fillMaxSize(),
             )
         },
@@ -2352,6 +2439,10 @@ private fun WatchLaterVideoCard(
                 playText = playText.takeIf { statPlacement == PersonalCardPlaybackStatPlacement.COVER }.orEmpty(),
                 danmakuText = danmakuText.takeIf { statPlacement == PersonalCardPlaybackStatPlacement.COVER }.orEmpty(),
                 textStyle = coverStatStyle,
+<<<<<<< HEAD
+=======
+                keepStatsAtBottom = stacked,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()

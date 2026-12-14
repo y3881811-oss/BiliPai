@@ -513,10 +513,14 @@ internal fun resolveIsPlayerCollapsed(
     collapseTolerancePx: Float = 10f
 ): Boolean {
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (!swipeHidePlayerEnabled) return false
 =======
     if (!swipeHidePlayerEnabled || videoHeightPx <= collapseTolerancePx) return false
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    if (!swipeHidePlayerEnabled || videoHeightPx <= collapseTolerancePx) return false
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     return playerHeightOffsetPx <= (-videoHeightPx + collapseTolerancePx)
 }
 
@@ -609,12 +613,22 @@ internal fun resolvePhoneFullscreenEnterOrientation(
     isVerticalVideo: Boolean,
     preferPortraitForFlatFoldable: Boolean = false
 ): Int? {
+<<<<<<< HEAD
+=======
+    @Suppress("UNUSED_PARAMETER")
+    val ignoredVerticalVideo = isVerticalVideo
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     return when (fullscreenMode) {
         com.android.purebilibili.core.store.FullscreenMode.NONE -> null
         com.android.purebilibili.core.store.FullscreenMode.VERTICAL -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         com.android.purebilibili.core.store.FullscreenMode.HORIZONTAL -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         com.android.purebilibili.core.store.FullscreenMode.AUTO -> {
+<<<<<<< HEAD
             if (isVerticalVideo || preferPortraitForFlatFoldable) ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+=======
+            // 竖屏视频已有独立的「竖屏」按钮和上滑手势进入竖屏全屏，点击全屏按钮直接进入横屏全屏。
+            if (preferPortraitForFlatFoldable) ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             else ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         }
     }

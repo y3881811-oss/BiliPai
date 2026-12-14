@@ -25,6 +25,10 @@ import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.components.AppTextButton
 import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
 /**
  *  权限请求 Composable - 带说明对话框
@@ -82,7 +86,11 @@ fun rememberPermissionState(
             title = { AppText(rationaleTitle) },
             text = { AppText(rationaleMessage) },
             confirmButton = {
+<<<<<<< HEAD
                 AppButton(
+=======
+                AppDialogAction(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     onClick = {
                         showRationale = false
                         permissionLauncher.launch(permission)
@@ -92,7 +100,11 @@ fun rememberPermissionState(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { showRationale = false }) {
+=======
+                AppDialogAction(onClick = { showRationale = false }) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     AppText(localizedString(R.string.w11_cancel, "取消"))
                 }
             }
@@ -113,7 +125,11 @@ fun rememberPermissionState(
             title = { AppText(localizedString(R.string.w17_perm_denied_title, "权限已关闭")) },
             text = { AppText(localizedString(R.string.w17_perm_denied_msg, "您已拒绝该权限。如需使用此功能，请在系统设置中手动开启权限。")) },
             confirmButton = {
+<<<<<<< HEAD
                 AppButton(
+=======
+                AppDialogAction(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     onClick = {
                         showSettingsDialog = false
                         openAppSettings(context)
@@ -123,7 +139,11 @@ fun rememberPermissionState(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { showSettingsDialog = false }) {
+=======
+                AppDialogAction(onClick = { showSettingsDialog = false }) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     AppText(localizedString(R.string.w11_cancel, "取消"))
                 }
             }

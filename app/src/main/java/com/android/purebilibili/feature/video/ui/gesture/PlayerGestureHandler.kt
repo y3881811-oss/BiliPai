@@ -7,10 +7,18 @@ import android.media.AudioManager
 import android.provider.Settings
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+<<<<<<< HEAD
+=======
+import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.awaitVerticalTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.drag
+<<<<<<< HEAD
+=======
+import androidx.compose.foundation.gestures.horizontalDrag
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import androidx.compose.foundation.gestures.verticalDrag
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.*
@@ -78,6 +86,7 @@ class PlayerGestureState(
     var seekPreviewPosition by mutableLongStateOf(0L)
     var currentBrightness by mutableFloatStateOf(
 <<<<<<< HEAD
+<<<<<<< HEAD
         try {
             Settings.System.getInt(context.contentResolver, Settings.System.SCREEN_BRIGHTNESS) / 255f
         } catch (e: Exception) { 0.5f }
@@ -85,6 +94,10 @@ class PlayerGestureState(
         com.android.purebilibili.core.util.SystemBrightnessController
             .readSystemBrightnessFraction(context)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        com.android.purebilibili.core.util.SystemBrightnessController
+            .readSystemBrightnessFraction(context)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     )
     
     /**
@@ -457,6 +470,50 @@ internal suspend fun PointerInputScope.detectEdgeSafeDragGestures(
 }
 
 /**
+<<<<<<< HEAD
+=======
+ * Horizontal-only variant of [detectEdgeSafeDragGestures] that gates on the initial down position
+ * without interfering with vertical scroll/pager containers (such as PortraitVideoPager).
+ */
+internal suspend fun PointerInputScope.detectEdgeSafeHorizontalDragGestures(
+    shouldIgnoreStart: (Offset) -> Boolean = { false },
+    onDragStart: (Offset) -> Unit = {},
+    onDragEnd: () -> Unit = {},
+    onDragCancel: () -> Unit = {},
+    onHorizontalDrag: (change: PointerInputChange, dragAmount: Float) -> Unit,
+) {
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false)
+        if (shouldIgnoreStart(down.position)) {
+            return@awaitEachGesture
+        }
+        var drag: PointerInputChange?
+        var overSlop = 0f
+        do {
+            drag = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
+                change.consume()
+                overSlop = over
+            }
+        } while (drag != null && !drag.isConsumed)
+        if (drag != null) {
+            onDragStart(down.position)
+            onHorizontalDrag(drag, overSlop)
+            if (
+                horizontalDrag(drag.id) {
+                    onHorizontalDrag(it, it.positionChange().x)
+                    it.consume()
+                }
+            ) {
+                onDragEnd()
+            } else {
+                onDragCancel()
+            }
+        }
+    }
+}
+
+/**
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
  * Vertical-only variant of [detectEdgeSafeDragGestures] that gates on the initial down position.
  */
 internal suspend fun PointerInputScope.detectEdgeSafeVerticalDragGestures(

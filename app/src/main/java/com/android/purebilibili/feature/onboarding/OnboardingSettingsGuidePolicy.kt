@@ -3,6 +3,10 @@ package com.android.purebilibili.feature.onboarding
 import android.content.Context
 import com.android.purebilibili.core.store.BottomBarSearchAutoExpandMode
 import com.android.purebilibili.core.store.HomeTopLayoutOrder
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.store.DEFAULT_CARD_TRANSITION_ENABLED
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.store.SkeletonSettingsStore
 import com.android.purebilibili.core.store.applyOnboardingRecommendedUiStyle
@@ -19,7 +23,11 @@ enum class OnboardingSettingsProfile(
     ),
     PERFORMANCE(
         title = localizedString(R.string.w15_ob_preset_smooth, "流畅优先"),
+<<<<<<< HEAD
         subtitle = localizedString(R.string.w15_ob_preset_smooth_sub, "原生材质与底栏，关闭卡片展开与加载占位动效")
+=======
+        subtitle = localizedString(R.string.w15_ob_preset_smooth_sub, "原生材质与底栏，开启一镜到底，关闭加载占位动效")
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     ),
     DATA_SAVER(
         title = localizedString(R.string.w15_ob_preset_saver, "省流量"),
@@ -58,7 +66,11 @@ fun resolveOnboardingSettingsGuidePreset(
         localizedString(R.string.w15_ob_s_md3, "默认使用 MD3 / Material 3"),
         localizedString(R.string.w15_ob_s_native, "使用原生材质和底栏，液态玻璃按需开启"),
         localizedString(R.string.w15_ob_s_tabs, "首页顶部标签纯文字显示 5 个"),
+<<<<<<< HEAD
         localizedString(R.string.w15_ob_s_nomotion, "关闭卡片展开、直播实时画面过渡和加载占位动效")
+=======
+        localizedString(R.string.w15_ob_s_nomotion, "开启一镜到底，关闭直播实时画面过渡和加载占位动效")
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     )
     return when (profile) {
         OnboardingSettingsProfile.RECOMMENDED -> OnboardingSettingsGuidePreset(
@@ -73,7 +85,11 @@ fun resolveOnboardingSettingsGuidePreset(
             homeTopLayoutOrder = HomeTopLayoutOrder.SEARCH_THEN_TABS,
             dataSaverMode = SettingsManager.DataSaverMode.MOBILE_ONLY,
             lowQualityHomeCoverInDataSaver = false,
+<<<<<<< HEAD
             cardTransitionEnabled = false,
+=======
+            cardTransitionEnabled = DEFAULT_CARD_TRANSITION_ENABLED,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             summaryLines = sharedSummary
         )
 
@@ -89,7 +105,11 @@ fun resolveOnboardingSettingsGuidePreset(
             homeTopLayoutOrder = HomeTopLayoutOrder.SEARCH_THEN_TABS,
             dataSaverMode = SettingsManager.DataSaverMode.MOBILE_ONLY,
             lowQualityHomeCoverInDataSaver = false,
+<<<<<<< HEAD
             cardTransitionEnabled = false,
+=======
+            cardTransitionEnabled = DEFAULT_CARD_TRANSITION_ENABLED,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             summaryLines = sharedSummary
         )
 
@@ -105,7 +125,11 @@ fun resolveOnboardingSettingsGuidePreset(
             homeTopLayoutOrder = HomeTopLayoutOrder.SEARCH_THEN_TABS,
             dataSaverMode = SettingsManager.DataSaverMode.MOBILE_ONLY,
             lowQualityHomeCoverInDataSaver = true,
+<<<<<<< HEAD
             cardTransitionEnabled = false,
+=======
+            cardTransitionEnabled = DEFAULT_CARD_TRANSITION_ENABLED,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             summaryLines = sharedSummary + localizedString(R.string.w15_ob_s_lowres, "省流量时首页封面使用低清晰度")
         )
     }

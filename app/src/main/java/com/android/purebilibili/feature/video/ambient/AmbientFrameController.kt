@@ -14,6 +14,10 @@ import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.runtime.getValue
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.mutableIntStateOf
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
@@ -100,6 +104,10 @@ internal class AmbientPresentation {
     var inlineBoundsInWindow by mutableStateOf<androidx.compose.ui.geometry.Rect?>(null)
     var visibilityGate: () -> Boolean by mutableStateOf({ true })
     var videoBoundsInWindow: () -> androidx.compose.ui.geometry.Rect? by mutableStateOf({ null })
+<<<<<<< HEAD
+=======
+    var videoBoundsRevision by mutableIntStateOf(0)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     var opacity by mutableStateOf(0.30f)
     var aspectRatio by mutableStateOf(16f / 9f)
     var failureFadeAt by mutableStateOf<Long?>(null)

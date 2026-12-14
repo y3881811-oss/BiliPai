@@ -60,7 +60,13 @@ object WatchLaterRepository {
                         val response = api.getWatchLaterList()
                         if (response.code != 0) throw ContentRequestException(response.code, response.message)
                         check(effectiveSession == currentWatchLaterSession()) { "Account changed" }
+<<<<<<< HEAD
                         response.data?.list.orEmpty()
+=======
+                        val data = response.data
+                        check(data != null && (data.list != null || data.count == 0)) { "无法读取稍后再看列表" }
+                        data.list.orEmpty()
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     }
                 }
                 if (effectiveSession == currentWatchLaterSession()) result
@@ -72,19 +78,37 @@ object WatchLaterRepository {
             }
         }
 
+<<<<<<< HEAD
     suspend fun add(aid: Long): Result<Boolean> = dataRequest {
+=======
+    suspend fun add(aid: Long, session: Any = currentWatchLaterSession()): Result<Boolean> = dataRequest {
+        check(session == currentWatchLaterSession()) { "账号已切换，请重试" }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         val response = api.addToWatchLater(aid, requireCsrf())
         if (response.code != 0) throw ContentRequestException(response.code, when (response.code) {
             90001 -> coreDataLocalizedString(R.string.cd_wl_full, "稍后再看列表已满"); 90003 -> coreDataLocalizedString(R.string.cd_video_deleted, "视频已被删除"); else -> response.message
         })
+<<<<<<< HEAD
         invalidateWatchLaterListCache()
         true
     }
     suspend fun remove(aid: Long): Result<Boolean> = dataRequest {
+=======
+        check(session == currentWatchLaterSession()) { "账号已切换，请重试" }
+        invalidateWatchLaterListCache()
+        true
+    }
+    suspend fun remove(aid: Long, session: Any = currentWatchLaterSession()): Result<Boolean> = dataRequest {
+        check(session == currentWatchLaterSession()) { "账号已切换，请重试" }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         val response = api.deleteFromWatchLater(aid = aid, csrf = requireCsrf())
         if (response.code != 0) throw ContentRequestException(response.code, when (response.code) {
             90001 -> coreDataLocalizedString(R.string.cd_wl_full, "稍后再看列表已满"); 90003 -> coreDataLocalizedString(R.string.cd_video_deleted, "视频已被删除"); else -> response.message
         })
+<<<<<<< HEAD
+=======
+        check(session == currentWatchLaterSession()) { "账号已切换，请重试" }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         invalidateWatchLaterListCache()
         true
     }

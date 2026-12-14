@@ -204,6 +204,10 @@ import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.ContainerLevel
 import com.android.purebilibili.feature.video.ui.components.localizedDisplayName
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
 internal fun shouldShowEpisodeEntryFromVideoData(
     relatedVideosCount: Int,
@@ -1036,6 +1040,7 @@ private fun VideoPlayerOverlayContent(
     var lastTapTime by remember { mutableLongStateOf(0L) }
     var showLikeAnimation by remember { mutableStateOf(false) }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val overlayVisualPolicy = remember(
         configuration.screenWidthDp,
         playerControlVisibility.compactPlayerChrome
@@ -1043,6 +1048,8 @@ private fun VideoPlayerOverlayContent(
         resolveVideoPlayerOverlayVisualPolicy(
             widthDp = configuration.screenWidthDp,
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val windowSizeClass = com.android.purebilibili.core.util.LocalWindowSizeClass.current
     val effectiveOverlayWidthDp = windowSizeClass.widthDp.value.toInt().takeIf { it > 0 }
         ?: configuration.screenWidthDp
@@ -1052,16 +1059,23 @@ private fun VideoPlayerOverlayContent(
     ) {
         resolveVideoPlayerOverlayVisualPolicy(
             widthDp = effectiveOverlayWidthDp,
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             compact = playerControlVisibility.compactPlayerChrome
         ).copy(lockButtonSizeDp = PlayerChromeLayout.CircularButtonSizeDp, lockIconSizeDp = 20)
     }
     val landscapeCommentReservedWidth = if (landscapeCommentPanelVisible && !state.landscapeCommentViewportAlreadyReserved) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         resolveLandscapeEndDrawerLayoutPolicy(configuration.screenWidthDp).drawerWidthDp.dp
 =======
         resolveLandscapeEndDrawerLayoutPolicy(effectiveOverlayWidthDp).drawerWidthDp.dp
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        resolveLandscapeEndDrawerLayoutPolicy(effectiveOverlayWidthDp).drawerWidthDp.dp
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     } else {
         0.dp
     }
@@ -1418,14 +1432,20 @@ private fun VideoPlayerOverlayContent(
             )
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         val tabletopUpperHeight = com.android.purebilibili.core.util.LocalTabletopVideoHostHeightDp.current
         val tabletopLowerTop = com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp.current
             ?: tabletopUpperHeight
         val tabletopDeckActive = isFullscreen && !simplifiedPortraitChrome && tabletopUpperHeight != null
         val showUpperPlayerChrome = isVisible && !isScreenLocked && !danmakuComposerVisible
         val showLowerPlayerChrome = (isVisible || tabletopDeckActive) && !isScreenLocked && !danmakuComposerVisible
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         // --- 1. 顶部渐变遮罩 ---
         AnimatedVisibility(
             visible = isVisible,
@@ -1465,10 +1485,14 @@ private fun VideoPlayerOverlayContent(
         // --- 2. 底部渐变遮罩 ---
         AnimatedVisibility(
 <<<<<<< HEAD
+<<<<<<< HEAD
             visible = isVisible,
 =======
             visible = isVisible && !tabletopDeckActive,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            visible = isVisible && !tabletopDeckActive,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             enter = fadeIn(OverlayChromeFadeSpec),
             exit = fadeOut(OverlayChromeFadeSpec),
             modifier = Modifier
@@ -1495,10 +1519,14 @@ private fun VideoPlayerOverlayContent(
         if (!danmakuComposerVisible &&
             shouldShowPersistentBottomProgressBar(
 <<<<<<< HEAD
+<<<<<<< HEAD
                 controlsVisible = isVisible,
 =======
                 controlsVisible = isVisible || showLowerPlayerChrome,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                controlsVisible = isVisible || showLowerPlayerChrome,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 isFullscreen = isFullscreen,
                 behavior = bottomProgressBehavior
             )
@@ -1523,10 +1551,14 @@ private fun VideoPlayerOverlayContent(
                 isFullscreen = isFullscreen,
                 viewportIsLandscape = viewportIsLandscape,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 controlsVisible = isVisible,
 =======
                 controlsVisible = isVisible || showLowerPlayerChrome,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                controlsVisible = isVisible || showLowerPlayerChrome,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 isScreenLocked = isScreenLocked,
                 danmakuComposerVisible = danmakuComposerVisible,
                 showViewPointMarkers = showViewPointMarkers,
@@ -1553,6 +1585,7 @@ private fun VideoPlayerOverlayContent(
         }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         // --- 3. 控制栏内容 (锁定时隐藏) ---
         val showPlayerChrome = isVisible && !isScreenLocked && !danmakuComposerVisible
         AnimatedVisibility(
@@ -1562,6 +1595,11 @@ private fun VideoPlayerOverlayContent(
         AnimatedVisibility(
             visible = showLowerPlayerChrome,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        // --- 3. 控制栏内容 (锁定时隐藏；Tabletop 下半屏操控台常驻、上半屏标题栏随 isVisible 自动隐藏) ---
+        AnimatedVisibility(
+            visible = showLowerPlayerChrome,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             enter = fadeIn(OverlayChromeFadeSpec),
             exit = fadeOut(OverlayChromeFadeSpec),
             //  [修复] 确保 AnimatedVisibility 填充整个父容器
@@ -1580,9 +1618,13 @@ private fun VideoPlayerOverlayContent(
                 ) {
                 TopControlBar(
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     showUpperBar = showUpperPlayerChrome,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    showUpperBar = showUpperPlayerChrome,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     extraActions = topBarExtraActions,
                     topShortcut = shortcutContent,
                     onTopShortcutCapacityChanged = if (customizeFullscreenMoreMenu) ({ topShortcutFits = it }) else null,
@@ -1880,6 +1922,7 @@ private fun VideoPlayerOverlayContent(
         }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         val tabletopUpperHeight = com.android.purebilibili.core.util.LocalTabletopVideoHostHeightDp.current
         // 悬停态将左右锁屏与截图键下沉到下半屏触控区，避开水平折痕并与居中播放键同轴。
         val sideButtonsHostModifier = if (tabletopUpperHeight != null) {
@@ -1889,6 +1932,11 @@ private fun VideoPlayerOverlayContent(
         val sideButtonsHostModifier = if (tabletopLowerTop != null) {
             Modifier.fillMaxSize().padding(top = tabletopLowerTop, bottom = 72.dp)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        // 悬停态将左右锁屏与截图键下沉到铰链下缘以下的下半屏触控区，避开物理铰链并与居中播放键同轴。
+        val sideButtonsHostModifier = if (tabletopLowerTop != null) {
+            Modifier.fillMaxSize().padding(top = tabletopLowerTop, bottom = 72.dp)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         } else {
             Modifier.fillMaxSize()
         }
@@ -1947,20 +1995,29 @@ private fun VideoPlayerOverlayContent(
             hideCenterPlayback = hideCenterPlayback,
             portraitFullscreenChrome = portraitFullscreenChrome,
 <<<<<<< HEAD
+<<<<<<< HEAD
             showPlayerChrome = showPlayerChrome,
 =======
             showPlayerChrome = showLowerPlayerChrome,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            showPlayerChrome = showLowerPlayerChrome,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             endDrawerVisible = endDrawerVisible,
             landscapeCommentPanelVisible = landscapeCommentPanelVisible,
             effectiveIsPlaying = effectiveIsPlaying,
             onPlayPause = { togglePlayPause() },
             tabletopUpperHeight = tabletopUpperHeight,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             tabletopLowerTop = tabletopLowerTop,
             tabletopDeckActive = tabletopDeckActive,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            tabletopLowerTop = tabletopLowerTop,
+            tabletopDeckActive = tabletopDeckActive,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             statusBarBackdropHeight = statusBarBackdropHeight,
             centerLoadingVisualState = centerLoadingVisualState,
             progressProvider = progressProvider,
@@ -2363,10 +2420,15 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
     onPlayPause: () -> Unit,
     tabletopUpperHeight: Dp?,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     tabletopLowerTop: Dp? = tabletopUpperHeight,
     tabletopDeckActive: Boolean = false,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    tabletopLowerTop: Dp? = tabletopUpperHeight,
+    tabletopDeckActive: Boolean = false,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     statusBarBackdropHeight: Dp,
     centerLoadingVisualState: CenterLoadingVisualState,
     progressProvider: () -> PlayerProgress,
@@ -2375,15 +2437,23 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
         if (isFullscreen && (showFullscreenLockButton || isScreenLocked) && (!simplifiedPortraitChrome || isScreenLocked)) {
             AnimatedVisibility(
 <<<<<<< HEAD
+<<<<<<< HEAD
                 visible = isVisible && !danmakuComposerVisible,
 =======
                 visible = (isVisible || tabletopDeckActive) && !danmakuComposerVisible,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                visible = (isVisible || tabletopDeckActive) && !danmakuComposerVisible,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 enter = fadeIn(OverlayControlFadeSpec),
                 exit = fadeOut(OverlayControlFadeSpec),
                 modifier = Modifier
                     .align(Alignment.CenterStart)
+<<<<<<< HEAD
                     .windowInsetsPadding(playerControlHorizontalInsets(isFullscreen, !viewportIsLandscape).only(WindowInsetsSides.Start))
+=======
+                    .playerLockSafeArea(playerControlHorizontalInsets(isFullscreen, !viewportIsLandscape))
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     .padding(start = 4.dp),
             ) {
                 FullscreenLockButton(
@@ -2398,10 +2468,14 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
         if (isFullscreen && showFullscreenScreenshotButton && !simplifiedPortraitChrome) {
             AnimatedVisibility(
 <<<<<<< HEAD
+<<<<<<< HEAD
                 visible = isVisible && !danmakuComposerVisible,
 =======
                 visible = (isVisible || tabletopDeckActive) && !isScreenLocked && !danmakuComposerVisible,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                visible = (isVisible || tabletopDeckActive) && !isScreenLocked && !danmakuComposerVisible,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 enter = fadeIn(OverlayControlFadeSpec),
                 exit = fadeOut(OverlayControlFadeSpec),
                 modifier = Modifier
@@ -2520,12 +2594,17 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
         onPlayPause = onPlayPause,
         diameter = if (isFullscreen) 72.dp else 56.dp,
 <<<<<<< HEAD
+<<<<<<< HEAD
         modifier = if (tabletopUpperHeight != null) {
             Modifier.padding(top = tabletopUpperHeight, bottom = 72.dp)
 =======
         modifier = if (tabletopLowerTop != null) {
             Modifier.padding(top = tabletopLowerTop, bottom = 72.dp)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        modifier = if (tabletopLowerTop != null) {
+            Modifier.padding(top = tabletopLowerTop, bottom = 72.dp)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         } else {
             Modifier
         },
@@ -3229,7 +3308,11 @@ private fun OverlaySecondarySheetsHost(
             title = { AppText(stringResource(R.string.vp_ov_enable_sponsor_title)) },
             text = { AppText(stringResource(R.string.vp_ov_enable_sponsor_msg)) },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     enabled = !enablingSponsorPlugin,
                     onClick = {
                         onEnablingSponsorPluginChange(true)
@@ -3253,7 +3336,11 @@ private fun OverlaySecondarySheetsHost(
                 ) { AppText(stringResource(if (enablingSponsorPlugin) R.string.vp_ov_enabling else R.string.vp_ov_enable)) }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(enabled = !enablingSponsorPlugin, onClick = onDismissEnableSponsorPlugin) {
+=======
+                AppDialogAction(enabled = !enablingSponsorPlugin, onClick = onDismissEnableSponsorPlugin) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     AppText(stringResource(R.string.pb_pip_perm_later))
                 }
             },
@@ -3639,17 +3726,23 @@ fun LandscapeEndDrawer(
         val context = LocalContext.current
         val configuration = LocalConfiguration.current
 <<<<<<< HEAD
+<<<<<<< HEAD
         val widthSizeClass = remember(configuration.screenWidthDp) {
             com.android.purebilibili.core.util.resolveWindowWidthSizeClass(
                 configuration.screenWidthDp.dp
             )
         }
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         val drawerWindowSizeClass = com.android.purebilibili.core.util.LocalWindowSizeClass.current
         val drawerEffectiveWidthDp = drawerWindowSizeClass.widthDp.value.toInt().takeIf { it > 0 }
             ?: configuration.screenWidthDp
         val widthSizeClass = drawerWindowSizeClass.widthSizeClass
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         val foldPosture = com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo.current.posture
         val deviceUiProfile = remember(widthSizeClass, foldPosture) {
             resolveDeviceUiProfile(
@@ -3665,6 +3758,7 @@ fun LandscapeEndDrawer(
             animationEnabled = cardAnimationEnabled
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
         val layoutPolicy = remember(configuration.screenWidthDp) {
             resolveLandscapeEndDrawerLayoutPolicy(
                 widthDp = configuration.screenWidthDp
@@ -3673,6 +3767,11 @@ fun LandscapeEndDrawer(
             resolveLandscapeEndDrawerLayoutPolicy(
                 widthDp = drawerEffectiveWidthDp
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        val layoutPolicy = remember(drawerEffectiveWidthDp) {
+            resolveLandscapeEndDrawerLayoutPolicy(
+                widthDp = drawerEffectiveWidthDp
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             )
         }
         val useDarkDrawerOverlay = MaterialTheme.colorScheme.surface.luminance() < 0.5f
@@ -4192,16 +4291,27 @@ private fun LandscapeVideoItem(
             .padding(4.dp)
     ) {
         // 封面
+<<<<<<< HEAD
         Box(
             modifier = Modifier
                 .aspectRatio(16f / 9f)
+=======
+        val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+        Box(
+            modifier = Modifier
+                .aspectRatio(coverAspectRatio)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 .fillMaxHeight()
                 .clip(AppShapes.container(ContainerLevel.Tag))
         ) {
              PageAwareAsyncImage(
                 model = video.pic,
                 contentDescription = null,
+<<<<<<< HEAD
                 contentScale = ContentScale.Crop,
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 modifier = Modifier.fillMaxSize()
             )
             com.android.purebilibili.feature.home.components.cards.VideoCardCoverDurationText(
@@ -4258,9 +4368,16 @@ private fun LandscapeEpisodeItem(
         // 1. 封面 (如果有 arc 信息)
         if (episode.arc != null && requireNotNull(episode.arc).pic.isNotEmpty()) {
             val checkedEpisodeArc = requireNotNull(episode.arc)
+<<<<<<< HEAD
             Box(
                 modifier = Modifier
                     .aspectRatio(16f / 9f)
+=======
+            val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+            Box(
+                modifier = Modifier
+                    .aspectRatio(coverAspectRatio)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     .fillMaxHeight()
                     .clip(AppShapes.container(ContainerLevel.Tag))
                     .background(MaterialTheme.colorScheme.surfaceContainerHighest)
@@ -4268,7 +4385,11 @@ private fun LandscapeEpisodeItem(
                 PageAwareAsyncImage(
                     model = checkedEpisodeArc.pic,
                     contentDescription = null,
+<<<<<<< HEAD
                     contentScale = ContentScale.Crop,
+=======
+                    contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     modifier = Modifier.fillMaxSize()
                 )
                 com.android.purebilibili.feature.video.ui.components.CollectionAccessBadge(

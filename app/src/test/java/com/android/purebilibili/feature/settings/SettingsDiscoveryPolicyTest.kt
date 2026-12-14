@@ -2,9 +2,13 @@ package com.android.purebilibili.feature.settings
 
 import android.os.Build
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.core.store.PlaybackCompletionBehavior
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -99,18 +103,24 @@ class SettingsDiscoveryPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun `collectCustomizedAppearanceAndPlaybackSettings only returns non-default items`() {
         assertTrue(
 =======
     fun appearanceSummaryUsesLightweightDefaultsAndReportsScheduleAndRetoning() {
         fun summary(glass: Boolean, schedule: Boolean, source: Md3ColorSource) =
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    fun appearanceSummaryUsesLightweightDefaultsAndReportsScheduleAndRetoning() {
+        fun summary(glass: Boolean, schedule: Boolean, source: Md3ColorSource) =
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             collectCustomizedAppearanceSettings(
                 uiStyleLabel = "Material 3",
                 isDefaultUiStyle = true,
                 themeModeLabel = "跟随系统",
                 isFollowSystemTheme = true,
                 amoledDarkEnabled = false,
+<<<<<<< HEAD
 <<<<<<< HEAD
                 liquidGlassEnabled = true,
                 dynamicColorEnabled = true,
@@ -141,6 +151,8 @@ class SettingsDiscoveryPolicyTest {
         assertEquals(4, playbackDiff.size)
         assertTrue(playbackDiff.any { it.title == "定时渐弱淡出时长" && it.currentValue == "25 秒" })
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 liquidGlassEnabled = glass,
                 colorSource = source,
                 focusViewingHideStatsEnabled = false,
@@ -174,6 +186,9 @@ class SettingsDiscoveryPolicyTest {
         assertEquals(7, changes.size)
         assertTrue(changes.any { it.title == "视频播完后" && it.defaultValue == "播完暂停" })
         assertTrue(changes.any { it.title == "渐弱淡出时长" && it.currentValue == "25 秒" })
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     }
 }

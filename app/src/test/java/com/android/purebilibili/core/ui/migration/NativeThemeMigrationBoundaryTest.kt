@@ -282,6 +282,7 @@ class NativeThemeMigrationBoundaryTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun liquidGlassExceptionSetCannotExpandOrChangeIdentity() {
         val featureFiles = kotlinFiles("app/src/main/java/com/android/purebilibili/feature")
         val exceptionPaths = featureFiles
@@ -294,6 +295,8 @@ class NativeThemeMigrationBoundaryTest {
     }
 
     @Test
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     fun sharedMiuixNavigationExceptionSetCannotExpandOrChangeIdentity() {
         val sourceFiles = kotlinFiles("app/src/main/java") + kotlinFiles("design-system/src/main/java")
         val navigationFiles = sourceFiles

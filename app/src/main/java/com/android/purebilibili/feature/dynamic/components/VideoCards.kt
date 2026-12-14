@@ -42,6 +42,10 @@ import com.android.purebilibili.core.ui.components.AppText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.saveable.rememberSaveable
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -123,6 +127,12 @@ fun VideoCardLarge(
     val cardBoundsRef = remember { object { var value: LayoutCoordinates? = null } }
     val coverBoundsRef = remember { object { var value: LayoutCoordinates? = null } }
     val infoBoundsRef = remember { object { var value: LayoutCoordinates? = null } }
+<<<<<<< HEAD
+=======
+    val sharedSourceInstanceId = rememberSaveable(sourceIdentity) {
+        CardPositionManager.newVideoCardSourceInstanceId()
+    }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val nativeCardSnapshot = rememberNativeVideoCardSnapshotController(sourceIdentity)
     val stationaryCoverRequest = remember(context, coverUrl) {
         ImageRequest.Builder(context)
@@ -181,6 +191,10 @@ fun VideoCardLarge(
                 coverUrl = coverUrl,
                 coverCacheKey = coverUrl,
             ).withMeasuredCoverDecodeSize(sourceCoverBounds),
+<<<<<<< HEAD
+=======
+            sourceInstanceId = sharedSourceInstanceId,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         )
         nativeCardSnapshot.captureThen(onClick)
     }
@@ -239,7 +253,17 @@ fun VideoCardLarge(
 
     Column(
         modifier = modifier
+<<<<<<< HEAD
             .videoCardSourceAnchor(sourceIdentity, coverShape, landingStyle = NavigationReturnLandingStyle.VIDEO_CARD)
+=======
+            .videoCardSourceAnchor(
+                bvid = sourceIdentity,
+                shape = coverShape,
+                landingStyle = NavigationReturnLandingStyle.VIDEO_CARD,
+                sourceLayout = VideoCardSourceLayout.STACKED,
+                sourceInstanceId = sharedSourceInstanceId,
+            )
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             .then(nativeCardSnapshot.modifier)
             .onGloballyPositioned { coordinates ->
                 cardBoundsRef.value = coordinates
@@ -293,10 +317,18 @@ private fun VideoCardLargeCover(
     overlayModifier: Modifier = Modifier,
     modifier: Modifier = Modifier
 ) {
+<<<<<<< HEAD
     Box(
         modifier = modifier
             .fillMaxWidth()
             .aspectRatio(16f / 10f)
+=======
+    val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .aspectRatio(coverAspectRatio)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             .clip(coverShape)
             .background(MaterialTheme.colorScheme.surfaceVariant)
     ) {
@@ -308,7 +340,11 @@ private fun VideoCardLargeCover(
                 model = coverRequest,
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize(),
+<<<<<<< HEAD
                 contentScale = ContentScale.Crop
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             )
         }
 

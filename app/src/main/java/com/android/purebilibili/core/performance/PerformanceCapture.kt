@@ -90,7 +90,18 @@ internal object PerformanceCapture {
         "player_view_create", "player_release", "playback_exit_cleanup",
     )
     private data class NavigationWork(val token: PerformanceWorkToken, val durationNs: Long)
+<<<<<<< HEAD
     private data class DataEvent(val timeNs: Long, val screen: String, val action: String, val windowId: Int, val page: String)
+=======
+    private data class DataEvent(
+        val timeNs: Long,
+        val screen: String,
+        val action: String,
+        val windowId: Int,
+        val page: String,
+        val videoClickNs: Long?,
+    )
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
     fun recordScreenCommit(owner: Any, screen: String, navigationReady: Boolean) {
         if (!status.value.recording) return
@@ -101,13 +112,23 @@ internal object PerformanceCapture {
     }
 
     /** 数据工作入口事件，不等同于 HTTP 请求；不保存查询词、账号或媒体身份。 */
+<<<<<<< HEAD
     fun recordDataEvent(screen: String, action: String) {
+=======
+    fun recordDataEvent(screen: String, action: String, videoClickNs: Long? = null) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         if (!status.value.recording) return
         synchronized(this) {
             val current = session?.takeIf { status.value.recording } ?: return
             val window = registeredWindows.values.filter { it.resumed }.maxByOrNull { it.lastResumeOrder } ?: return
+<<<<<<< HEAD
             if (current.dataEvents.size == 100) current.dataEvents.removeFirst()
             current.dataEvents.addLast(DataEvent(System.nanoTime(), screen, action, window.id, window.page))
+=======
+            if (videoClickNs != null && videoClickNs < current.startedNanoTime) return
+            if (current.dataEvents.size == 100) current.dataEvents.removeFirst()
+            current.dataEvents.addLast(DataEvent(System.nanoTime(), screen, action, window.id, window.page, videoClickNs))
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         }
     }
 
@@ -700,6 +721,15 @@ internal object PerformanceCapture {
                     JSONObject().put("offsetMs", (event.timeNs - startedNanoTime) / 1_000_000.0)
                         .put("sourceScreen", event.screen).put("action", event.action)
                         .put("windowIdAtEvent", event.windowId).put("pageAtEvent", event.page)
+<<<<<<< HEAD
+=======
+                        .apply {
+                            event.videoClickNs?.let { click ->
+                                put("clickOffsetNs", click - startedNanoTime)
+                                put("sinceClickMs", (event.timeNs - click) / 1_000_000.0)
+                            }
+                        }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 }))
                 .put("latest100NavigationWork", JSONArray(navigationWork.map { work ->
                     JSONObject().put("stage", work.token.stage).put("windowIdAtStart", work.token.windowId)

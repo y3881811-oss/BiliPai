@@ -2,11 +2,19 @@
 package com.android.purebilibili.feature.video.ui.section
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.flow.SharedFlow
 import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
 import kotlinx.coroutines.flow.collect
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.feature.video.screen.LocalInlinePlayerCovered
+
+import kotlinx.coroutines.flow.SharedFlow
+import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
+import kotlinx.coroutines.flow.collect
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import com.android.purebilibili.feature.video.VideoDetailEntryCover
 import com.android.purebilibili.core.ui.transition.VideoSharedTransitionMotionSpec
 import com.android.purebilibili.core.ui.transition.VideoSharedTransitionVisualSpec
@@ -26,9 +34,12 @@ import com.android.purebilibili.core.store.PlayerInteractionSettings
 import com.android.purebilibili.core.ui.AppContentColors
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.video.playback.next.resolveSeasonWatchTarget
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import com.android.purebilibili.feature.video.ui.overlay.NextWatchOverlay
 
 import coil3.request.crossfade
@@ -101,6 +112,10 @@ import com.android.purebilibili.feature.video.ui.gesture.resolveTwoFingerGesture
 import com.android.purebilibili.feature.video.ui.gesture.resolveTwoFingerSpeedGestureMode
 import com.android.purebilibili.feature.video.playback.policy.resolveDisplayedQualityId
 import com.android.purebilibili.core.ui.motion.AppMotionEasing
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import com.android.purebilibili.core.ui.motion.continuityTween
 import com.android.purebilibili.core.ui.motion.emphasizedEnterTween
 import com.android.purebilibili.core.ui.motion.emphasizedExitTween
@@ -411,10 +426,14 @@ private fun BoxScope.VideoSubtitleOverlayHost(
 
     val context = LocalContext.current
 <<<<<<< HEAD
+<<<<<<< HEAD
     val subtitleOwner = uiState as VideoPlaybackUiState.Success
 =======
     val subtitleOwner = uiState
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val subtitleOwner = uiState
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val subtitleSession = remember(subtitleOwner.info.bvid, subtitleOwner.info.cid) {
         com.android.purebilibili.feature.video.subtitle.PiliSubtitleSessions.get(
             subtitleOwner.info.bvid, subtitleOwner.info.cid
@@ -431,17 +450,23 @@ private fun BoxScope.VideoSubtitleOverlayHost(
     val configuration = LocalConfiguration.current
     val settingsScope = rememberCoroutineScope()
 <<<<<<< HEAD
+<<<<<<< HEAD
     val subtitlePollingIdentity = remember(uiState) {
         val success = uiState as? VideoPlaybackUiState.Success
         com.android.purebilibili.feature.video.subtitle.resolveSubtitlePositionPollingIdentity(
             bvid = success?.info?.bvid,
             cid = success?.info?.cid ?: 0L,
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val subtitlePollingIdentity = remember(subtitleOwner.info.bvid, subtitleOwner.info.cid) {
         com.android.purebilibili.feature.video.subtitle.resolveSubtitlePositionPollingIdentity(
             bvid = subtitleOwner.info.bvid,
             cid = subtitleOwner.info.cid,
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         )
     }
     val subtitleTimeline = remember(
@@ -916,7 +941,11 @@ private fun VideoPlayerSectionContent(
     val playerState = state.playerState
     var playerInViewport by remember { mutableStateOf(false) }
     val playerVisualWorkActive = com.android.purebilibili.core.ui.rememberVisualWorkActive() &&
+<<<<<<< HEAD
         playerInViewport
+=======
+        playerInViewport && !LocalInlinePlayerCovered.current
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val uiState = state.uiState
     val isFullscreen = state.isFullscreen
     val isInPipMode = state.isInPipMode
@@ -1120,9 +1149,12 @@ private fun VideoPlayerSectionContent(
     val seekBackwardSeconds = playerInteractionSettings.seekBackwardSeconds
     val autoEnterFullscreenEnabled = playerInteractionSettings.autoEnterFullscreenEnabled
 <<<<<<< HEAD
+<<<<<<< HEAD
     val autoExitFullscreenEnabled = playerInteractionSettings.autoExitFullscreenEnabled
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val autoExitFullscreenMode = playerInteractionSettings.autoExitFullscreenMode
     val longPressSpeedSlideMode = playerInteractionSettings.longPressSpeedSlideMode
     val doubleTapJumpAheadEnabled = playerInteractionSettings.doubleTapJumpAheadEnabled
@@ -1142,6 +1174,7 @@ private fun VideoPlayerSectionContent(
     val currentViewPointsState = rememberUpdatedState(viewPoints)
     val currentPbpRidgeSamplesState = rememberUpdatedState(pbpRidgeSamples)
 <<<<<<< HEAD
+<<<<<<< HEAD
     val allowPlaybackStateAutoFullscreen = remember(configuration.screenWidthDp) {
         shouldAllowPlaybackStateAutoFullscreen(
             hasValidWindow = configuration.screenWidthDp > 0
@@ -1150,6 +1183,9 @@ private fun VideoPlayerSectionContent(
 =======
     val allowPlaybackStateAutoFullscreen = configuration.screenWidthDp > 0 && !isInPipMode && !isAudioOnly
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val allowPlaybackStateAutoFullscreen = configuration.screenWidthDp > 0 && !isInPipMode && !isAudioOnly
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val playbackCompletionBehavior by remember(context) {
         com.android.purebilibili.core.store.SettingsManager.getPlaybackCompletionBehavior(context)
     }.collectAsStateWithLifecycle(
@@ -1259,6 +1295,7 @@ private fun VideoPlayerSectionContent(
         onPlaybackSpeedChange = onPlaybackSpeedChange,
         autoEnterFullscreenEnabled = autoEnterFullscreenEnabled,
 <<<<<<< HEAD
+<<<<<<< HEAD
         autoExitFullscreenEnabled = autoExitFullscreenEnabled,
         autoExitFullscreenMode = autoExitFullscreenMode,
         allowPlaybackStateAutoFullscreen = allowPlaybackStateAutoFullscreen,
@@ -1268,6 +1305,11 @@ private fun VideoPlayerSectionContent(
         allowPlaybackStateAutoFullscreen = allowPlaybackStateAutoFullscreen,
         playbackEnds = actions.playbackEnds,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        autoExitFullscreenMode = autoExitFullscreenMode,
+        allowPlaybackStateAutoFullscreen = allowPlaybackStateAutoFullscreen,
+        playbackEnds = actions.playbackEnds,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         onToggleFullscreen = onToggleFullscreen,
     )
     var isBuffering by playbackObservationState.isBufferingState
@@ -1285,6 +1327,10 @@ private fun VideoPlayerSectionContent(
     val keepVideoPlaybackAwakeState = playbackObservationState.keepVideoPlaybackAwakeState
     var keepVideoPlaybackAwake by keepVideoPlaybackAwakeState
     val latestOnToggleFullscreenState = playbackObservationState.latestOnToggleFullscreenState
+<<<<<<< HEAD
+=======
+    val latestOnPortraitFullscreenState = rememberUpdatedState(actions.onPortraitFullscreen)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
     // 📱 [优化] 复用 VideoPlayerState 中的视频尺寸状态，避免重复监听
     val videoSizeState by playerState.videoSize.collectAsStateWithLifecycle()
@@ -1773,7 +1819,10 @@ private fun VideoPlayerSectionContent(
         showPlayerFeedback = showPlayerFeedback,
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val desktopPointerState = rememberVideoPlayerDesktopPointerState()
     rootModifier = rootModifier.withVideoPlayerDesktopPointerInteractions(
         pointerState = desktopPointerState,
@@ -1790,7 +1839,10 @@ private fun VideoPlayerSectionContent(
             showFullscreenRelatedDrawer,
         onShowControls = { showControls = true },
     )
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val adaptiveInfo = com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo.current
     var playerTopInWindowPx by remember { mutableIntStateOf(0) }
     // Tabletop 的媒体层共用上屏视口；控制栏仍在整窗底部，玻璃、MD3、Miuix 使用同一边界。
@@ -1845,12 +1897,15 @@ private fun VideoPlayerSectionContent(
         pip = isInPipMode,
         detailInline = !isFullscreen && !isPortraitFullscreen,
     )
+<<<<<<< HEAD
     // Keep TextureView after leaving fullscreen to avoid a second surface recreation.
     // HDR always overrides this retained SDR choice.
     var hasUsedPageGlassTexture by remember(bvid) { mutableStateOf(false) }
     LaunchedEffect(pageGlassSupported) {
         if (pageGlassSupported) hasUsedPageGlassTexture = true
     }
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val pageBackdropCapture = remember { PlayerPageBackdropCapture() }
     val transitionAdaptiveInfo = LocalVideoTransitionAdaptiveInfo.current
     val sharedElementResult = rememberVideoPlayerRootSharedElementResult(
@@ -1979,6 +2034,10 @@ private fun VideoPlayerSectionContent(
                 lockLongPressSpeed = ::lockLongPressSpeed,
                 commitExplicitSeek = { pos, exact -> commitExplicitSeek(pos, seekExactly = exact) },
                 latestOnToggleFullscreenState = latestOnToggleFullscreenState,
+<<<<<<< HEAD
+=======
+                latestOnPortraitFullscreenState = latestOnPortraitFullscreenState,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 latestOnBackState = latestOnBackState,
             )
     ) {
@@ -2036,7 +2095,10 @@ private fun VideoPlayerSectionContent(
             isGestureVisibleProvider = { isGestureVisible },
             gestureModeProvider = { gestureMode },
             playerViewProvider = { playerViewRef },
+<<<<<<< HEAD
             hasUsedPageGlassTexture = hasUsedPageGlassTexture,
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             effectiveFlippedHorizontal = effectiveFlippedHorizontal,
             effectiveFlippedVertical = effectiveFlippedVertical,
             liveBackPreview = liveBackPreview,
@@ -2373,7 +2435,10 @@ private fun VideoPlayerSectionContent(
         }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         VideoPlayerDesktopContextMenu(
             pointerState = desktopPointerState,
             context = context,
@@ -2395,7 +2460,10 @@ private fun VideoPlayerSectionContent(
             showPlayerFeedback = showPlayerFeedback,
         )
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         // 拦截系统返回事件 (仅在全屏时拦截：锁屏时提示先解锁，未锁屏时退出全屏；非全屏交给系统预测性返回)
         VideoPlayerBackAndSnackbarChrome(
             isFullscreen = isFullscreen,
@@ -2595,6 +2663,10 @@ private fun Modifier.withVideoPlayerSectionGestures(
     lockLongPressSpeed: () -> Unit,
     commitExplicitSeek: (Long, Boolean) -> Unit,
     latestOnToggleFullscreenState: State<() -> Unit>,
+<<<<<<< HEAD
+=======
+    latestOnPortraitFullscreenState: State<() -> Unit>,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     latestOnBackState: State<() -> Unit>,
 ): Modifier = this
     .videoPlayerMultiTouchGestures(
@@ -2659,6 +2731,10 @@ private fun Modifier.withVideoPlayerSectionGestures(
         isFullscreen = isFullscreen,
         isVerticalVideo = isVerticalVideo,
         isPortraitFullscreen = isPortraitFullscreen,
+<<<<<<< HEAD
+=======
+        isPortraitOrientation = LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         playerInteractionSettingsState = playerInteractionSettingsState,
         uiLayoutPolicy = uiLayoutPolicy,
         bottomGestureExclusionHeightDp = bottomGestureExclusionHeightDp,
@@ -2677,6 +2753,10 @@ private fun Modifier.withVideoPlayerSectionGestures(
         finishLongPressSpeedGesture = finishLongPressSpeedGesture,
         lockLongPressSpeed = lockLongPressSpeed,
         latestOnToggleFullscreenState = latestOnToggleFullscreenState,
+<<<<<<< HEAD
+=======
+        latestOnPortraitFullscreenState = latestOnPortraitFullscreenState,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         latestOnBackState = latestOnBackState,
     )
     .withPlayerLongPressSpeedGesture(
@@ -2812,9 +2892,22 @@ private fun BoxScope.VideoPlayerOutputAndCoverStage(
     val isPortraitFullscreen = state.isPortraitFullscreen
     val isInPipMode = state.isInPipMode
     val videoOutputRouter = anime4kRuntime.videoOutputRouter
+<<<<<<< HEAD
     val landscapeFullscreenViewport = rememberLandscapeFullscreenViewport(
         enabled = isFullscreen && !isPortraitFullscreen && !isInPipMode,
     )
+=======
+    val viewportPlacement = rememberPlayerViewportPlacement(
+        isFullscreen = isFullscreen,
+        isVerticalVideo = state.isVerticalVideo,
+        enabled = !isPortraitFullscreen && !isInPipMode,
+    )
+    if (state.isVerticalVideo && shouldBindDirectPlayerView && !anime4kRuntime.shouldUsePipeline &&
+        !isInPipMode && !isPortraitFullscreen && !state.isAudioOnly
+    ) {
+        PausedVideoSurfaceSizeEffect(playerState.player, playerViewState.value, currentPlaybackIdentity)
+    }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     VideoPlayerOutputRebindEffects(
         bvid = bvid,
         uiState = uiState,
@@ -2827,7 +2920,11 @@ private fun BoxScope.VideoPlayerOutputAndCoverStage(
         isFullscreen = isFullscreen,
         isInPipMode = isInPipMode,
         isPortraitFullscreen = isPortraitFullscreen,
+<<<<<<< HEAD
         landscapeFullscreenViewport = landscapeFullscreenViewport,
+=======
+        viewportPlacement = viewportPlacement,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     )
     VideoPlayerForegroundRecoveryEffects(
         bvid = bvid,
@@ -2906,7 +3003,11 @@ private fun BoxScope.VideoPlayerOutputAndCoverStage(
             playerSurfaceAlpha = revealState.playerSurfaceAlpha,
             playerViewState = playerViewState,
             measuredPlayerViewportSize = measuredPlayerViewportSize,
+<<<<<<< HEAD
             landscapeFullscreenViewport = landscapeFullscreenViewport,
+=======
+            viewportPlacement = viewportPlacement,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             keepVideoPlaybackAwakeState = keepVideoPlaybackAwakeState,
             anime4kFrameVisible = anime4kFrameVisible,
             keepCoverForManualStart = manualStartState.keepCoverForManualStart,
@@ -3461,7 +3562,10 @@ private fun rememberVideoPlayerRevealAndSurfaceState(
     isGestureVisibleProvider: () -> Boolean,
     gestureModeProvider: () -> VideoGestureMode,
     playerViewProvider: () -> PlayerView?,
+<<<<<<< HEAD
     hasUsedPageGlassTexture: Boolean,
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     effectiveFlippedHorizontal: Boolean,
     effectiveFlippedVertical: Boolean,
     liveBackPreview: Boolean,
@@ -3539,7 +3643,13 @@ private fun rememberVideoPlayerRevealAndSurfaceState(
     val playerSurfaceAlpha = key(currentPlaybackIdentity, player) {
         animateFloatAsState(
             targetValue = surfaceRevealSpec.alpha,
+<<<<<<< HEAD
             animationSpec = tween(revealMotionSpec.surfaceRevealDurationMillis),
+=======
+            animationSpec = if (LocalComponentMotionEnabled.current) {
+                tween(revealMotionSpec.surfaceRevealDurationMillis)
+            } else snap(),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             label = "playerSurfaceAlpha",
         )
     }
@@ -3549,8 +3659,11 @@ private fun rememberVideoPlayerRevealAndSurfaceState(
         colorTransfer = videoInputFormat?.colorInfo?.colorTransfer ?: 0,
     )
     val useTextureSurface = shouldUsePlayerPageTexture(
+<<<<<<< HEAD
         glassSupported = pageGlassSupported,
         retainedGlassTexture = hasUsedPageGlassTexture,
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         hdr = requiresHdrSurface,
         // 平板分栏和同窗全屏共用同一纹理输出，避免独立 SurfaceView 留在旧分栏位置。
         inWindowFullscreenHost = !shouldUseAnime4kPipeline &&
@@ -3665,7 +3778,15 @@ private fun BoxScope.VideoPlayerCoverAndRevealHost(
     val openingCoverPainter = rememberVideoDetailOpeningCoverImage(bvid)?.painter
     val entryCover = com.android.purebilibili.feature.video.LocalVideoDetailEntryCover.current
         ?.takeIf { it.bvid == bvid }
+<<<<<<< HEAD
     ReportVideoDetailEntryFrame(entryCover, hasCurrentOutputFrame && hasSurfaceRevealSettled)
+=======
+    ReportVideoDetailEntryFrame(
+        entryCover,
+        uiState is VideoPlaybackUiState.Success && hasCurrentOutputFrame && hasSurfaceRevealSettled &&
+            isPlayerSurfaceReady && !forceCoverDuringReturnAnimation && !keepCoverForManualStart,
+    )
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
     val canRevealFirstFrame = isPlayerSurfaceReady && shouldCommitSmoothCoverReveal(
         isPlaybackConfirmed = uiState is VideoPlaybackUiState.Success,
@@ -4122,10 +4243,13 @@ private fun rememberVideoPlayerCoverPresentation(
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val suppressCoverFade = forceCoverDuringReturnAnimation ||
         visualSpec.suppressCoverFade ||
         holdEntryCoverUnderlay
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val lastFullscreenPlaybackKey = remember(player) { mutableStateOf<Pair<String, Long>?>(null) }
     val currentFullscreenPlaybackKey = bvid to requestCid
     val isFullscreenSamePageSwitch = remember(player, bvid, requestCid, isFullscreen, isPortraitFullscreen) {
@@ -4139,19 +4263,29 @@ private fun rememberVideoPlayerCoverPresentation(
         }
         switched
     }
+<<<<<<< HEAD
     val suppressCoverFade = forceCoverDuringReturnAnimation ||
         visualSpec.suppressCoverFade ||
         (!isFullscreenSamePageSwitch && holdEntryCoverUnderlay)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val suppressCoverFade = !LocalComponentMotionEnabled.current || forceCoverDuringReturnAnimation ||
+        visualSpec.suppressCoverFade ||
+        (!isFullscreenSamePageSwitch && holdEntryCoverUnderlay)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val coverMotionSpec = remember(
         suppressCoverFade,
         holdEntryCoverUnderlay,
         surfaceCanCrossfade,
         surfaceRevealDurationMillis,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         isFullscreenSamePageSwitch,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        isFullscreenSamePageSwitch,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     ) {
         resolveVideoPlayerCoverMotionSpec(
             forceCoverDuringReturnAnimation = suppressCoverFade,
@@ -4159,9 +4293,13 @@ private fun rememberVideoPlayerCoverPresentation(
             surfaceRevealDurationMillis = surfaceRevealDurationMillis,
             surfaceCanCrossfade = surfaceCanCrossfade,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             isFullscreenSwitch = isFullscreenSamePageSwitch,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            isFullscreenSwitch = isFullscreenSamePageSwitch,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         )
     }
     val coverOverlaySharedBoundsEnabled = shouldEnableCoverOverlaySharedBounds(
@@ -4175,6 +4313,7 @@ private fun rememberVideoPlayerCoverPresentation(
         sourceRouteForSharedElement
     )
     val hasCoverContent = currentCoverUrl.isNotEmpty() || openingCoverPainter != null ||
+<<<<<<< HEAD
         entryCover?.painter != null || entryCover?.previewPainter != null ||
         entryPresentationSpec.showManualStartPlayButton
     val coverVisibility = remember(bvid, requestCid, player) {
@@ -4183,6 +4322,12 @@ private fun rememberVideoPlayerCoverPresentation(
 =======
         MutableTransitionState(if (isFullscreenSamePageSwitch) false else (showCover && hasCoverContent))
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        entryCover?.painter != null ||
+        entryPresentationSpec.showManualStartPlayButton
+    val coverVisibility = remember(bvid, requestCid, player) {
+        MutableTransitionState(if (isFullscreenSamePageSwitch) false else (showCover && hasCoverContent))
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     }
     coverVisibility.targetState = showCover && hasCoverContent
     return VideoPlayerCoverPresentation(
@@ -4554,8 +4699,14 @@ private fun VideoPlayerDanmakuOverlay(
     val bvid = state.bvid
     val playerState = state.playerState
     // 不能复用 playerVisualWorkActive：它含窗口焦点，小窗/分屏失焦会让弹幕整层消失。
+<<<<<<< HEAD
     val danmakuRenderWorkActive = rememberDanmakuRenderWorkActive(state.isInPipMode) && playerInViewport
     val shouldShowDanmakuLayer = state.danmakuHostActive && !state.suppressTransientOverlaysForTransition &&
+=======
+    val covered = LocalInlinePlayerCovered.current
+    val danmakuRenderWorkActive = rememberDanmakuRenderWorkActive(state.isInPipMode) && playerInViewport && !covered
+    val shouldShowDanmakuLayer = !covered && state.danmakuHostActive && !state.suppressTransientOverlaysForTransition &&
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         !forceCoverDuringReturnAnimation && shouldShowDanmakuLayers(
             isInPipMode = state.isInPipMode,
             danmakuEnabled = danmakuEnabled,
@@ -4704,6 +4855,7 @@ private fun BoxScope.VideoPlayerStartupStatus(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
 private fun VideoPlayerAutoFullscreenEffect(
@@ -4808,6 +4960,8 @@ private fun VideoPlayerAutoFullscreenEffect(
                     hasAutoEnteredFullscreen = true
                     latestOnToggleFullscreen()
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 /** 只用播放器事件触发进入。退出由本次播放结束的实际处理结果触发，避免监听顺序影响。 */
 @Composable
 internal fun <T> PlayerAutoFullscreenEffect(
@@ -4858,11 +5012,15 @@ internal fun <T> PlayerAutoFullscreenEffect(
                 ) {
                     entered.value = true
                     latestToggle()
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 }
             }
         }
         player.addListener(listener)
+<<<<<<< HEAD
 <<<<<<< HEAD
         onDispose {
             player.removeListener(listener)
@@ -4870,6 +5028,9 @@ internal fun <T> PlayerAutoFullscreenEffect(
 =======
         onDispose { player.removeListener(listener) }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        onDispose { player.removeListener(listener) }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     }
 }
 
@@ -4995,7 +5156,13 @@ private class VideoPlayerDragGestureState {
     val lastSeekHapticTargetMs = mutableLongStateOf(0L)
     val startPosition = mutableLongStateOf(0L)
     val startVolumeStep = mutableIntStateOf(0)
+<<<<<<< HEAD
     val startBrightness = mutableFloatStateOf(0f)
+=======
+    val lastAppliedVolumeStep = mutableIntStateOf(-1)
+    val startBrightness = mutableFloatStateOf(0f)
+    val lastAppliedBrightness = mutableFloatStateOf(-1f)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val totalDragDistanceX = mutableFloatStateOf(0f)
     val totalDragDistanceY = mutableFloatStateOf(0f)
     val swipeToFullscreenHintFraction = mutableFloatStateOf(0f)
@@ -5024,6 +5191,10 @@ private fun Modifier.withPlayerDragGestures(
     isFullscreen: Boolean,
     isVerticalVideo: Boolean,
     isPortraitFullscreen: Boolean,
+<<<<<<< HEAD
+=======
+    isPortraitOrientation: Boolean,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     playerInteractionSettingsState: State<PlayerInteractionSettings>,
     uiLayoutPolicy: VideoPlayerUiLayoutPolicy,
     bottomGestureExclusionHeightDp: Int,
@@ -5042,6 +5213,10 @@ private fun Modifier.withPlayerDragGestures(
     finishLongPressSpeedGesture: () -> Unit,
     lockLongPressSpeed: () -> Unit,
     latestOnToggleFullscreenState: State<() -> Unit>,
+<<<<<<< HEAD
+=======
+    latestOnPortraitFullscreenState: State<() -> Unit>,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     latestOnBackState: State<() -> Unit>,
 ): Modifier {
     val isScreenLocked by isScreenLockedState
@@ -5053,7 +5228,13 @@ private fun Modifier.withPlayerDragGestures(
     var lastSeekHapticTargetMs by dragGestureState.lastSeekHapticTargetMs
     var startPosition by dragGestureState.startPosition
     var startVolumeStep by dragGestureState.startVolumeStep
+<<<<<<< HEAD
     var startBrightness by dragGestureState.startBrightness
+=======
+    var lastAppliedVolumeStep by dragGestureState.lastAppliedVolumeStep
+    var startBrightness by dragGestureState.startBrightness
+    var lastAppliedBrightness by dragGestureState.lastAppliedBrightness
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     var totalDragDistanceX by dragGestureState.totalDragDistanceX
     var totalDragDistanceY by dragGestureState.totalDragDistanceY
     var swipeToFullscreenHintFraction by dragGestureState.swipeToFullscreenHintFraction
@@ -5065,6 +5246,10 @@ private fun Modifier.withPlayerDragGestures(
     val currentPortraitSwipeDownMinimizeEnabled by currentPortraitSwipeDownMinimizeEnabledState
     val latestOnBack by latestOnBackState
     val latestOnToggleFullscreen by latestOnToggleFullscreenState
+<<<<<<< HEAD
+=======
+    val latestOnPortraitFullscreen by latestOnPortraitFullscreenState
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val showControls by showControlsState
     val playerInteractionSettings by playerInteractionSettingsState
     val portraitSwipeToFullscreenEnabled = playerInteractionSettings.portraitSwipeToFullscreenEnabled
@@ -5081,7 +5266,13 @@ private fun Modifier.withPlayerDragGestures(
         isInPipMode,
         isScreenLocked,
         isFullscreen,
+<<<<<<< HEAD
         isVerticalVideo,
+=======
+        isPortraitFullscreen,
+        isVerticalVideo,
+        isPortraitOrientation,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         portraitSwipeToFullscreenEnabled,
         centerSwipeToFullscreenEnabled,
         slideVolumeBrightnessEnabled,
@@ -5090,9 +5281,13 @@ private fun Modifier.withPlayerDragGestures(
         gestureSensitivity,
         fullscreenGestureReverse,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         setSystemBrightnessEnabled,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        setSystemBrightnessEnabled,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         bottomGestureExclusionHeightDp,
         gestureSeekFallbackDurationMs,
         isPortraitFullscreen
@@ -5182,6 +5377,7 @@ private fun Modifier.withPlayerDragGestures(
 
                     if (currentWindowBrightness < 0) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                         try {
                             val sysBrightness = Settings.System.getInt(
                                 context.contentResolver,
@@ -5195,6 +5391,10 @@ private fun Modifier.withPlayerDragGestures(
                         startBrightness = com.android.purebilibili.core.util.SystemBrightnessController
                             .readSystemBrightnessFraction(context)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        startBrightness = com.android.purebilibili.core.util.SystemBrightnessController
+                            .readSystemBrightnessFraction(context)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     } else {
                         startBrightness = currentWindowBrightness
                     }
@@ -5249,7 +5449,22 @@ private fun Modifier.withPlayerDragGestures(
                                 thresholdPx = swipeThreshold
                             )
                         ) {
+<<<<<<< HEAD
                             latestOnToggleFullscreen()
+=======
+                            if (
+                                shouldEnterPortraitFullscreenBySwipe(
+                                    isFullscreen = isFullscreen,
+                                    isPortraitFullscreen = isPortraitFullscreen,
+                                    isVerticalVideo = isVerticalVideo,
+                                    isPortraitOrientation = isPortraitOrientation,
+                                )
+                            ) {
+                                latestOnPortraitFullscreen()
+                            } else {
+                                latestOnToggleFullscreen()
+                            }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             // 震动反馈 (可选)
                             haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                             com.android.purebilibili.core.util.Logger.d("VideoPlayerSection") {
@@ -5275,6 +5490,10 @@ private fun Modifier.withPlayerDragGestures(
                         }
                     }
                     isGestureVisible = false
+<<<<<<< HEAD
+=======
+                    swipeToFullscreenHintFraction = 0f
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     gestureMode = VideoGestureMode.None
                     dragStartX = -1f
                 },
@@ -5282,6 +5501,10 @@ private fun Modifier.withPlayerDragGestures(
                     if (isLongPressing) {
                         finishLongPressSpeedGesture()
                         isGestureVisible = false
+<<<<<<< HEAD
+=======
+                        swipeToFullscreenHintFraction = 0f
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         gestureMode = VideoGestureMode.None
                         dragStartX = -1f
                         sharedSeekSession = resetPlaybackSeekSessionForActivePlayback(
@@ -5291,6 +5514,10 @@ private fun Modifier.withPlayerDragGestures(
                         return@detectEdgeSafeDragGestures
                     }
                     isGestureVisible = false
+<<<<<<< HEAD
+=======
+                    swipeToFullscreenHintFraction = 0f
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     if (gestureMode == VideoGestureMode.Seek) {
                         sharedSeekSession = cancelPlaybackSeekInteraction(sharedSeekSession)
                     }
@@ -5378,6 +5605,7 @@ private fun Modifier.withPlayerDragGestures(
                                 portraitSwipeToFullscreenEnabled = portraitSwipeToFullscreenEnabled,
                                 centerSwipeToFullscreenEnabled = centerSwipeToFullscreenEnabled ||
                                     (currentPortraitSwipeDownMinimizeEnabled && !isFullscreen && !isSwipeUp && !fullscreenGestureReverse),
+<<<<<<< HEAD
                                 slideVolumeBrightnessEnabled = slideVolumeBrightnessEnabled
                             )
 
@@ -5386,14 +5614,38 @@ private fun Modifier.withPlayerDragGestures(
                             when (gestureMode) {
                                 VideoGestureMode.Brightness -> {
                                     gesturePercent = startBrightness.coerceIn(0f, 1f)
+=======
+                                slideVolumeBrightnessEnabled = slideVolumeBrightnessEnabled,
+                                reverseGesture = fullscreenGestureReverse,
+                            )
+
+                            // Seed level UI with the starting value as soon as the mode locks in,
+                            // and return on the lock-in frame so the ruler glides from the exact
+                            // starting level without a retroactive post-slop jump.
+                            when (gestureMode) {
+                                VideoGestureMode.Brightness -> {
+                                    val initialBrightness = startBrightness.coerceIn(0f, 1f)
+                                    gesturePercent = initialBrightness
+                                    lastAppliedBrightness = initialBrightness
+                                    return@detectEdgeSafeDragGestures
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                 }
                                 VideoGestureMode.Volume -> {
                                     val maxVolumeStep = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
                                     gesturePercent = if (maxVolumeStep > 0) {
+<<<<<<< HEAD
                                         startVolumeStep.toFloat() / maxVolumeStep.toFloat()
                                     } else {
                                         0f
                                     }
+=======
+                                        (startVolumeStep.toFloat() / maxVolumeStep.toFloat()).coerceIn(0f, 1f)
+                                    } else {
+                                        0f
+                                    }
+                                    lastAppliedVolumeStep = startVolumeStep
+                                    return@detectEdgeSafeDragGestures
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                 }
                                 else -> Unit
                             }
@@ -5415,13 +5667,35 @@ private fun Modifier.withPlayerDragGestures(
 
                     when (gestureMode) {
                         VideoGestureMode.SwipeToFullscreen -> {
+<<<<<<< HEAD
                             // 累积 Y 轴距离已在上方处理；这里驱动跟随提示进度。
                             swipeToFullscreenHintFraction = resolveSwipeToFullscreenHintFraction(
+=======
+                            // 累积 Y 轴距离已在上方处理；正值驱动全屏提示，负值驱动竖屏下滑最小化提示。
+                            val fullscreenFraction = resolveSwipeToFullscreenHintFraction(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                 isFullscreen = isFullscreen,
                                 reverseGesture = fullscreenGestureReverse,
                                 totalDragDistanceY = totalDragDistanceY,
                                 thresholdPx = SwipeToFullscreenDragThresholdDp.toPx()
                             )
+<<<<<<< HEAD
+=======
+                            val minimizeFraction = resolvePortraitSwipeDownMinimizeHintFraction(
+                                enabled = currentPortraitSwipeDownMinimizeEnabled,
+                                isFullscreen = isFullscreen,
+                                isPortraitFullscreen = isPortraitFullscreen,
+                                isInPipMode = isInPipMode,
+                                reverseGesture = fullscreenGestureReverse,
+                                totalDragDistanceY = totalDragDistanceY,
+                                thresholdPx = PORTRAIT_SWIPE_DOWN_MINIMIZE_THRESHOLD_DP.dp.toPx()
+                            )
+                            swipeToFullscreenHintFraction = if (fullscreenFraction > 0f) {
+                                fullscreenFraction
+                            } else {
+                                -minimizeFraction
+                            }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         }
                         VideoGestureMode.Seek -> {
                             if (!sharedSeekSession.isSliderMoving) {
@@ -5470,6 +5744,7 @@ private fun Modifier.withPlayerDragGestures(
                             }
                         }
                         VideoGestureMode.Brightness -> {
+<<<<<<< HEAD
                             // 距离已在上方累积，使用负值因为上滑是负 Y
                             val screenHeight = context.resources.displayMetrics.heightPixels
                             //  应用灵敏度
@@ -5478,10 +5753,26 @@ private fun Modifier.withPlayerDragGestures(
 
                             //  优化：仅在变化超过阈值时更新（减少 WindowManager 调用）
                             if (kotlin.math.abs(newBrightness - gesturePercent) > 0.02f) {
+=======
+                            // 使用播放器容器高度（保底 220dp）替代整屏高度，确保竖屏小窗、分屏与横屏手感一致。
+                            val gestureHeightPx = resolveVerticalLevelGestureHeightPx(
+                                containerHeightPx = size.height.toFloat(),
+                                minBaselinePx = 220.dp.toPx(),
+                            )
+                            val newBrightness = resolveIncrementalLevelGestureValue(
+                                currentFraction = gesturePercent,
+                                dragDeltaY = dragAmount.y,
+                                gestureHeightPx = gestureHeightPx,
+                                gestureSensitivity = gestureSensitivity,
+                            )
+                            gesturePercent = newBrightness
+                            if (shouldApplyGestureBrightnessUpdate(newBrightness, lastAppliedBrightness)) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                 getActivity()?.window?.attributes = getActivity()?.window?.attributes?.apply {
                                     screenBrightness = newBrightness
                                 }
                                 if (setSystemBrightnessEnabled) {
+<<<<<<< HEAD
 <<<<<<< HEAD
                                     runCatching {
                                         if (Settings.System.canWrite(context)) {
@@ -5499,10 +5790,17 @@ private fun Modifier.withPlayerDragGestures(
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                                 }
                                 gesturePercent = newBrightness
+=======
+                                    com.android.purebilibili.core.util.SystemBrightnessController
+                                        .writeSystemBrightnessFraction(context, newBrightness)
+                                }
+                                lastAppliedBrightness = newBrightness
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             }
                         }
                         VideoGestureMode.Volume -> {
                             val maxVolumeStep = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+<<<<<<< HEAD
                             val newVolumeStep = resolveSystemStreamVolumeFromGesture(
                                 startVolumeStep = startVolumeStep,
                                 maxVolumeStep = maxVolumeStep,
@@ -5519,6 +5817,30 @@ private fun Modifier.withPlayerDragGestures(
                                 newVolumeStep.toFloat() / maxVolumeStep.toFloat()
                             } else {
                                 0f
+=======
+                            val gestureHeightPx = resolveVerticalLevelGestureHeightPx(
+                                containerHeightPx = size.height.toFloat(),
+                                minBaselinePx = 220.dp.toPx(),
+                            )
+                            val newVolumeFraction = resolveIncrementalLevelGestureValue(
+                                currentFraction = gesturePercent,
+                                dragDeltaY = dragAmount.y,
+                                gestureHeightPx = gestureHeightPx,
+                                gestureSensitivity = gestureSensitivity,
+                            )
+                            gesturePercent = newVolumeFraction
+                            val newVolumeStep = resolveVolumeStreamStepFromContinuousFraction(
+                                volumeFraction = newVolumeFraction,
+                                maxVolumeStep = maxVolumeStep,
+                            )
+                            if (newVolumeStep != lastAppliedVolumeStep) {
+                                audioManager.setStreamVolume(
+                                    AudioManager.STREAM_MUSIC,
+                                    newVolumeStep,
+                                    0
+                                )
+                                lastAppliedVolumeStep = newVolumeStep
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             }
                         }
                         else -> {}
@@ -6284,9 +6606,13 @@ private fun VideoPlayerForegroundLifecycleEffect(
                     }
                     if (shouldKickPlaybackAfterSurfaceRecovery(
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             suppressionReason = player.playbackSuppressionReason,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                            suppressionReason = player.playbackSuppressionReason,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             playWhenReady = player.playWhenReady,
                             isPlaying = player.isPlaying,
                             playbackState = player.playbackState,
@@ -6552,6 +6878,10 @@ private fun BoxScope.VideoPlayerGestureLevelFeedback(
         mode = gestureMode,
         percent = gesturePercent(),
         glassBackdrop = pageBackdropCapture.readyBackdrop,
+<<<<<<< HEAD
+=======
+        gestureGlassVisible = pageBackdropCapture.gestureGlassVisible,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         glassEnabled = pageGlassSupported,
     )
 }
@@ -6562,16 +6892,30 @@ private fun BoxScope.VideoPlayerSwipeToFullscreenFeedback(
     swipeToFullscreenHintFraction: () -> Float,
     isFullscreen: Boolean,
 ) {
+<<<<<<< HEAD
     // 上滑/下滑进入全屏的拖动跟随反馈；手势结束(mode 复位)即隐藏。
     val swipeFraction = if (gestureMode == VideoGestureMode.SwipeToFullscreen) {
+=======
+    // 上滑/下滑进入全屏及竖屏下滑最小化的拖动跟随反馈；手势结束(mode 复位)即隐藏。
+    val rawFraction = if (gestureMode == VideoGestureMode.SwipeToFullscreen) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         swipeToFullscreenHintFraction()
     } else {
         0f
     }
+<<<<<<< HEAD
+=======
+    val isMinimize = rawFraction < -0.01f
+    val swipeFraction = kotlin.math.abs(rawFraction)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     SwipeToFullscreenHint(
         visible = swipeFraction > 0.01f,
         progressProvider = { swipeFraction },
         isFullscreen = isFullscreen,
+<<<<<<< HEAD
+=======
+        isMinimize = isMinimize,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     )
 }
 
@@ -6831,6 +7175,7 @@ private fun VideoPlayerCoverLayer(
                             .build()
                     }
                 } else null
+<<<<<<< HEAD
                 val coverDecoded = remember(coverRequest) { mutableStateOf(false) }
                 val coverUnderlay = entryCover?.painter ?: entryCover?.previewPainter ?: openingCoverPainter
                 var openingCoverNeedsBlend by remember(coverRequest) { mutableStateOf(false) }
@@ -6839,26 +7184,51 @@ private fun VideoPlayerCoverLayer(
                         !com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current
                     animateFloatAsState(
                         targetValue = if (coverDecoded.value) 1f else 0f,
+=======
+                val coverLoad = remember(bvid, coverRequest) { mutableStateOf(OpeningCoverLoad.Loading) }
+                val coverUnderlay = entryCover?.painter ?: openingCoverPainter
+                var openingCoverNeedsBlend by remember(bvid, coverRequest) { mutableStateOf(false) }
+                val openingCoverAlpha = if (coverRequest != null && coverUnderlay != null) {
+                    val reduceMotion = rememberSystemReduceMotion() ||
+                        !LocalComponentMotionEnabled.current
+                    animateFloatAsState(
+                        targetValue = if (coverLoad.value == OpeningCoverLoad.Decoded) 1f else 0f,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         animationSpec = if (openingCoverNeedsBlend && !reduceMotion) {
                             continuityTween(coverMotionSpec.enterFadeDurationMillis)
                         } else snap(),
                         label = "openingCoverImageBlend",
                     )
                 } else null
+<<<<<<< HEAD
                 // 两种起播方式都保留已显示的封面，直到新图片接管其像素。
                 if (coverUnderlay != null) {
+=======
+                // 淡入期间底图始终不透明。新图完全接管后移除底图，无需常驻透明图层。
+                val showUnderlay by remember(coverLoad, openingCoverAlpha) {
+                    derivedStateOf {
+                        coverLoad.value.keepPreview(openingCoverAlpha?.value ?: 1f)
+                    }
+                }
+                if (coverUnderlay != null && showUnderlay) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     androidx.compose.foundation.Image(
                         painter = coverUnderlay,
                         contentDescription = null,
                         contentScale = if (coverUnderlay === openingCoverPainter) ContentScale.Crop else coverContentScale,
                         colorFilter = if (coverUnderlay === openingCoverPainter) null else rememberContentImageDimFilter(),
                         alignment = Alignment.Center,
+<<<<<<< HEAD
                         modifier = Modifier.matchParentSize().graphicsLayer {
                             alpha = if (openingCoverAlpha == null || !coverDecoded.value ||
                                 openingCoverAlpha.value < 1f
                             ) 1f else 0f
                         }.reportVideoDetailEntryCoverDraw(entryCover) {
                             openingCoverAlpha == null || !coverDecoded.value || openingCoverAlpha.value < 1f
+=======
+                        modifier = Modifier.matchParentSize().reportVideoDetailEntryCoverDraw(entryCover) {
+                            showUnderlay
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         },
                     )
                 }
@@ -6871,7 +7241,11 @@ private fun VideoPlayerCoverLayer(
                         onSuccess = { success ->
                             openingCoverNeedsBlend = !useStationaryListCover ||
                                 success.result.dataSource != coil3.decode.DataSource.MEMORY_CACHE
+<<<<<<< HEAD
                             coverDecoded.value = true
+=======
+                            coverLoad.value = OpeningCoverLoad.Decoded
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             if (statusBarBackdrop != null) {
                                 val bitmap = (success.result.image as? BitmapImage)?.bitmap
                                 if (bitmap != null && success.result.request.data == currentCoverUrl) {
@@ -6879,17 +7253,42 @@ private fun VideoPlayerCoverLayer(
                                 }
                             }
                         },
+<<<<<<< HEAD
+=======
+                        onError = {
+                            // 失败不能撤掉已有预览。没有预览时由实际绘制的手动播放按钮接手。
+                            openingCoverNeedsBlend = false
+                            coverLoad.value = OpeningCoverLoad.Failed
+                        },
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         modifier = Modifier.fillMaxSize().then(
                             if (openingCoverAlpha != null) Modifier.graphicsLayer { alpha = openingCoverAlpha.value }
                             else Modifier,
                         ).reportVideoDetailEntryCoverDraw(entryCover) {
+<<<<<<< HEAD
                             coverDecoded.value && (openingCoverAlpha?.value ?: 1f) >= 1f
+=======
+                            coverLoad.value == OpeningCoverLoad.Decoded && (openingCoverAlpha?.value ?: 1f) >= 1f
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         },
                     )
                 }
 
                 if (entryPresentationSpec.showManualStartPlayButton && manualStartAvailable) {
+<<<<<<< HEAD
                     ManualStartCoverPlayButton(onPlay = playFromManualStartCover)
+=======
+                    val useButtonFallback = coverLoad.value.usePlayButtonAsFallback(
+                        hasRequest = coverRequest != null,
+                        hasPreview = coverUnderlay != null,
+                    )
+                    val manualStartFallbackModifier = if (useButtonFallback) {
+                        Modifier.reportVideoDetailEntryCoverDraw(entryCover) { true }
+                    } else Modifier
+                    Box(modifier = manualStartFallbackModifier.matchParentSize()) {
+                        ManualStartCoverPlayButton(onPlay = playFromManualStartCover)
+                    }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 }
             }
         }
@@ -7104,6 +7503,7 @@ private fun rememberVideoPlayerPlaybackObservationState(
     onPlaybackSpeedChange: (Float) -> Boolean,
     autoEnterFullscreenEnabled: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
     autoExitFullscreenEnabled: Boolean,
     autoExitFullscreenMode: com.android.purebilibili.core.store.AutoExitFullscreenMode,
     allowPlaybackStateAutoFullscreen: Boolean,
@@ -7113,6 +7513,11 @@ private fun rememberVideoPlayerPlaybackObservationState(
     allowPlaybackStateAutoFullscreen: Boolean,
     playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    autoExitFullscreenMode: com.android.purebilibili.core.store.AutoExitFullscreenMode,
+    allowPlaybackStateAutoFullscreen: Boolean,
+    playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     onToggleFullscreen: () -> Unit,
 ): VideoPlayerPlaybackObservationState {
     val isBufferingState = remember { mutableStateOf(false) }
@@ -7161,6 +7566,7 @@ private fun rememberVideoPlayerPlaybackObservationState(
     )
     val latestOnToggleFullscreenState = rememberUpdatedState(onToggleFullscreen)
 <<<<<<< HEAD
+<<<<<<< HEAD
     VideoPlayerAutoFullscreenEffect(
         player = player,
         bvid = bvid,
@@ -7172,6 +7578,8 @@ private fun rememberVideoPlayerPlaybackObservationState(
         allowPlaybackStateAutoFullscreen = allowPlaybackStateAutoFullscreen,
         playbackCompletionBehavior = playbackCompletionBehavior,
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val info = (uiState as? VideoPlaybackUiState.Success)?.info
     PlayerAutoFullscreenEffect(
         player = player,
@@ -7182,7 +7590,10 @@ private fun rememberVideoPlayerPlaybackObservationState(
         autoEnter = autoEnterFullscreenEnabled,
         exitMode = autoExitFullscreenMode,
         entered = remember(bvid) { mutableStateOf(false) },
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         onToggleFullscreen = onToggleFullscreen,
     )
     return VideoPlayerPlaybackObservationState(

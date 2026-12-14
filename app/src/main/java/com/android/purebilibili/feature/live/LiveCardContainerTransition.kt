@@ -1,5 +1,11 @@
 package com.android.purebilibili.feature.live
 
+<<<<<<< HEAD
+=======
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -7,6 +13,10 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.rememberCoroutineScope
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -14,12 +24,23 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.graphics.GraphicsContext
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.graphics.layer.GraphicsLayer
+<<<<<<< HEAD
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
+=======
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalGraphicsContext
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import androidx.compose.ui.unit.Dp
 import com.android.purebilibili.core.ui.LocalVideoDetailNavigationTransitionScope
 import com.android.purebilibili.core.ui.transition.videoCardSourceAnchor
@@ -28,7 +49,14 @@ import com.android.purebilibili.feature.settings.SettingsContainerAnchor
 import com.android.purebilibili.feature.settings.SettingsContainerCompanion
 import com.android.purebilibili.feature.settings.SettingsContainerSources
 import com.android.purebilibili.navigation3.BiliPaiNavKey
+<<<<<<< HEAD
 import kotlinx.coroutines.flow.first
+=======
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
 // 复用导航容器的坐标、快照及失效校验；目录独立于设置动效开关。
 internal val LocalLiveCardContainerSources = staticCompositionLocalOf<SettingsContainerSources?> { null }
@@ -110,6 +138,7 @@ internal fun rememberLiveCardContainerTransition(
         val disabledSystemSource = com.android.purebilibili.navigation3.rememberSystemWindowCardSource(disabledTarget)
             ?: return LiveCardContainerTransition(Modifier, onClick)
         val disabledRadiusPx = with(LocalDensity.current) { cornerRadius.toPx() }
+<<<<<<< HEAD
         val disabledLayer = rememberGraphicsLayer()
         DisposableEffect(disabledLayer) {
             onDispose {
@@ -119,6 +148,30 @@ internal fun rememberLiveCardContainerTransition(
             }
         }
         // 容器形变关闭时仍登记系统窗口来源，系统一镜到底不受直播容器开关影响。
+=======
+        val captureNativeLayer =
+            com.android.purebilibili.core.ui.transition.LocalSystemVideoCardCaptureEnabled.current
+        val disabledGraphicsContext = LocalGraphicsContext.current
+        val disabledLayerState = remember(disabledSystemSource, disabledGraphicsContext) {
+            mutableStateOf<GraphicsLayer?>(null)
+        }
+        var disabledRecording by remember(disabledSystemSource) { mutableStateOf(false) }
+        val disabledCaptureScope = rememberCoroutineScope()
+        fun releaseDisabledLayerIfIdle() {
+            val current = disabledLayerState.value ?: return
+            if (com.android.purebilibili.core.util.CardPositionManager.isNativeVideoCardLayerCurrentOwner(current)) {
+                return
+            }
+            clearLiveTransitionLayer(current)
+            if (!current.isReleased) disabledGraphicsContext.releaseGraphicsLayer(current)
+            disabledLayerState.value = null
+            disabledRecording = false
+        }
+        DisposableEffect(disabledSystemSource, disabledGraphicsContext) {
+            onDispose { releaseDisabledLayerIfIdle() }
+        }
+        // 容器形变关闭时仍登记来源；仅在按压预热或系统窗口捕获期间按需分配并录制图层。
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         return LiveCardContainerTransition(
             modifier = Modifier
                 .onGloballyPositioned { disabledSystemSource.coordinates = it }
@@ -126,12 +179,54 @@ internal fun rememberLiveCardContainerTransition(
                     disabledSystemSource.identity,
                     androidx.compose.foundation.shape.RoundedCornerShape(cornerRadius),
                 )
+<<<<<<< HEAD
                 .drawWithContent {
                     disabledLayer.record { this@drawWithContent.drawContent() }
                     drawLayer(disabledLayer)
                 },
             onClick = {
                 disabledSystemSource.record(disabledRadiusPx, disabledLayer)
+=======
+                .then(
+                    if (captureNativeLayer) {
+                        Modifier
+                            .pointerInput(disabledSystemSource, disabledGraphicsContext) {
+                                awaitEachGesture {
+                                    awaitFirstDown(requireUnconsumed = false)
+                                    if (disabledLayerState.value?.takeUnless { it.isReleased } == null) {
+                                        disabledLayerState.value = disabledGraphicsContext.createGraphicsLayer()
+                                    }
+                                    disabledRecording = true
+                                    val up = waitForUpOrCancellation()
+                                    if (up == null) {
+                                        releaseDisabledLayerIfIdle()
+                                    } else {
+                                        disabledCaptureScope.launch {
+                                            delay(180L)
+                                            releaseDisabledLayerIfIdle()
+                                        }
+                                    }
+                                }
+                            }
+                            .drawWithContent {
+                                val layer = disabledLayerState.value?.takeUnless { it.isReleased }
+                                if (layer != null && disabledRecording) {
+                                    layer.record { this@drawWithContent.drawContent() }
+                                    drawLayer(layer)
+                                } else {
+                                    drawContent()
+                                }
+                            }
+                    } else {
+                        Modifier
+                    }
+                ),
+            onClick = {
+                disabledSystemSource.record(
+                    disabledRadiusPx,
+                    disabledLayerState.value?.takeUnless { it.isReleased },
+                )
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 onClick()
             },
         )
@@ -144,6 +239,7 @@ internal fun rememberLiveCardContainerTransition(
     val navigationScope by rememberUpdatedState(LocalVideoDetailNavigationTransitionScope.current)
     val nameCapture = if (includeAvatarCompanions) rememberLiveAvatarCompanionCapture() else null
     val badgeCapture = if (includeAvatarCompanions) rememberLiveAvatarCompanionCapture() else null
+<<<<<<< HEAD
     LaunchedEffect(selected, anchor) {
         if (!selected) return@LaunchedEffect
         // 先等真实离场，避免点击后的首帧仍处于深度 0 时提前解除选中。
@@ -168,6 +264,61 @@ internal fun rememberLiveCardContainerTransition(
             if (!retainedByContainer && !retainedByCardManager) {
                 clearLiveTransitionLayer(layer)
             }
+=======
+    val graphicsContext = LocalGraphicsContext.current
+    val layerState = remember(anchor, graphicsContext) { mutableStateOf<GraphicsLayer?>(null) }
+    var recording by remember(anchor) { mutableStateOf(false) }
+    val captureScope = rememberCoroutineScope()
+    val radiusPx = with(LocalDensity.current) { cornerRadius.toPx() }
+    fun releaseLiveLayerIfIdle() {
+        val current = layerState.value ?: return
+        val retainedByContainer = sources.sources[target]?.let { it.anchor === anchor && it.layer === current } == true
+        val retainedByCardManager =
+            com.android.purebilibili.core.util.CardPositionManager.isNativeVideoCardLayerCurrentOwner(current)
+        if (selected || retainedByContainer || retainedByCardManager) return
+        clearLiveTransitionLayer(current)
+        if (!current.isReleased) graphicsContext.releaseGraphicsLayer(current)
+        layerState.value = null
+        anchor.recorded = false
+        recording = false
+    }
+    LaunchedEffect(selected, anchor) {
+        if (!selected) return@LaunchedEffect
+        // 先等真实离场，避免点击后的首帧仍处于深度 0 时提前解除选中；
+        // 若点击走系统窗口或被防抖/鉴权拦截而未推入栈内路由，超时后自动复位避免卡死隐藏。
+        val departed = withTimeoutOrNull(600L) {
+            snapshotFlow { navigationScope?.relativeDepth ?: 0f }.first { it > 0f }
+        }
+        if (departed != null) {
+            snapshotFlow { navigationScope?.let { it.relativeDepth <= 0f && !it.isRunning } ?: true }.first { it }
+        }
+        selected = false
+        recording = false
+        releaseLiveLayerIfIdle()
+    }
+    SideEffect {
+        val current = layerState.value?.takeUnless { it.isReleased }
+        sources.sources[target]?.takeIf { it.anchor === anchor }?.let { source ->
+            if (current != null) source.layer = current
+            source.color = color
+        }
+    }
+    DisposableEffect(anchor, graphicsContext) {
+        onDispose {
+            anchor.detach()
+            val current = layerState.value
+            if (current != null) {
+                val retainedByContainer = sources.sources[target]?.let { it.anchor === anchor && it.layer === current } == true
+                val retainedByCardManager =
+                    com.android.purebilibili.core.util.CardPositionManager.isNativeVideoCardLayerCurrentOwner(current)
+                if (!retainedByContainer && !retainedByCardManager) {
+                    clearLiveTransitionLayer(current)
+                    if (!current.isReleased) graphicsContext.releaseGraphicsLayer(current)
+                }
+                layerState.value = null
+            }
+            recording = false
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         }
     }
     return LiveCardContainerTransition(
@@ -181,6 +332,7 @@ internal fun rememberLiveCardContainerTransition(
                     Modifier.videoCardSourceAnchor(
                         systemWindowSource.identity,
                         androidx.compose.foundation.shape.RoundedCornerShape(cornerRadius),
+<<<<<<< HEAD
                     )
                 } else Modifier
             )
@@ -208,6 +360,68 @@ internal fun rememberLiveCardContainerTransition(
                 target, owner, anchor, layer, color, radiusPx, radiusPx,
                 avatarSource = avatarSource,
             )
+=======
+                        recordSharedSourceLayer = false,
+                    )
+                } else Modifier
+            )
+            .pointerInput(anchor, graphicsContext) {
+                awaitEachGesture {
+                    awaitFirstDown(requireUnconsumed = false)
+                    if (layerState.value?.takeUnless { it.isReleased } == null) {
+                        layerState.value = graphicsContext.createGraphicsLayer()
+                        anchor.recorded = false
+                    }
+                    recording = true
+                    val up = waitForUpOrCancellation()
+                    if (up == null) {
+                        recording = false
+                        releaseLiveLayerIfIdle()
+                    } else {
+                        captureScope.launch {
+                            delay(180L)
+                            recording = false
+                            releaseLiveLayerIfIdle()
+                        }
+                    }
+                }
+            }
+            .drawWithContent {
+                val currentLayer = layerState.value?.takeUnless { it.isReleased }
+                val activeSource = sources.sources[target]?.takeIf { it.anchor === anchor }
+                val inFlightReturn = activeSource?.returnInFlight?.invoke() == true
+                // 头像飞行期间复用点击时的图层，并隐藏原位头像，避免两份头像同时出现。
+                // 封面卡片继续使用原来的绘制策略；静止列表中不分配也不录制离屏图层。
+                val hideAvatar = includeAvatarCompanions && selected &&
+                    navigationScope?.let { it.relativeDepth > 0f || it.isRunning } == true
+                val shouldRecord = currentLayer != null && (recording || selected || activeSource != null)
+                if (!shouldRecord) {
+                    if (!hideAvatar && !inFlightReturn) {
+                        drawContent()
+                    }
+                    return@drawWithContent
+                }
+                if (!hideAvatar || !anchor.recorded) {
+                    currentLayer.record { this@drawWithContent.drawContent() }
+                    anchor.recorded = true
+                }
+                if (!hideAvatar && !inFlightReturn) {
+                    drawLayer(currentLayer)
+                }
+            },
+        onClick = {
+            val currentLayer = layerState.value?.takeUnless { it.isReleased }
+            // 系统一镜到底来源先于容器捕获登记；未登记成功时保持纯容器路径。
+            systemWindowSource?.record(radiusPx, currentLayer)
+            // 捕获失败时清除旧落点；未录制或已卸载的来源保持普通导航。
+            sources.sources.remove(target)
+            if (currentLayer != null && anchor.recorded) {
+                sources.capture(
+                    target, owner, anchor, currentLayer, color, radiusPx, radiusPx,
+                    avatarSource = avatarSource,
+                )
+            }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             selected = sources.sources[target]?.anchor === anchor
             sources.sources[target]?.takeIf { selected }?.companions = listOfNotNull(
                 nameCapture?.snapshot(sources.hostOrigin),

@@ -47,6 +47,10 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import com.android.purebilibili.navigation3.BiliPaiNavKey
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.navigation3.resolveDynamicCollectionTarget
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import com.android.purebilibili.navigation3.rememberSystemWindowNavigationControl
 import androidx.compose.foundation.shape.RoundedCornerShape
 //  Material Icons
@@ -147,6 +151,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogActionTone
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
 internal fun shareDynamicLink(context: android.content.Context, item: DynamicItem) {
     val dynamicUrl = "https://t.bilibili.com/${item.id_str}"
@@ -457,8 +465,13 @@ fun DynamicCardV2(
                         pendingDeleteAction = null
                         onDeleteClick?.invoke(action)
                     }
+<<<<<<< HEAD
                 ) {
                     AppText(action.confirmText, color = AppContentColors.error())
+=======
+                , tone = AppDialogActionTone.DESTRUCTIVE) {
+                    AppText(action.confirmText)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 }
             },
             dismissButton = {
@@ -480,7 +493,11 @@ fun DynamicCardV2(
                         pendingBlockAuthor = null
                         onManageAction(action)
                     },
+<<<<<<< HEAD
                 ) { AppText(stringResource(R.string.w11_block), color = AppContentColors.error()) }
+=======
+                 tone = AppDialogActionTone.DESTRUCTIVE) { AppText(stringResource(R.string.w11_block)) }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             },
             dismissButton = {
                 AppDialogAction(onClick = { pendingBlockAuthor = null }) { AppText(stringResource(R.string.w11_cancel)) }
@@ -763,6 +780,10 @@ fun DynamicCardV2(
             val playableBvid = resolveArchivePlayableBvid(archive)
             VideoCardLarge(
                 archive = archive,
+<<<<<<< HEAD
+=======
+                sourceIdentity = playableBvid ?: archive.bvid,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 publishTs = author?.pub_ts ?: 0L,
                 cornerBadgeText = resolveDynamicArchiveBadgeLabel(archive),
                 onClick = {
@@ -1118,9 +1139,21 @@ private fun DynamicCardHeader(
             }
         }
 
+<<<<<<< HEAD
         val authorControl = authorClickMid?.let {
             rememberSystemWindowNavigationControl(
                 BiliPaiNavKey.Space(it),
+=======
+        val authorTarget = when {
+            authorClickMid != null -> BiliPaiNavKey.Space(authorClickMid)
+            ugcSeason != null && ugcSeason.id > 0L && onCollectionClick != null ->
+                resolveDynamicCollectionTarget(ugcSeason.id, ugcSeason.mid, ugcSeason.title, ugcSeason.jump_url)
+            else -> null
+        }
+        val authorControl = authorTarget?.let {
+            rememberSystemWindowNavigationControl(
+                it,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 AppShapes.container(ContainerLevel.Card),
                 onAuthorHeaderClick,
             )
@@ -2402,6 +2435,10 @@ private fun DynamicCardAttachedMedia(
         if (seasonArchive != null) {
             VideoCardLarge(
                 archive = seasonArchive,
+<<<<<<< HEAD
+=======
+                sourceIdentity = playableBvid ?: seasonArchive.bvid,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 publishTs = author?.pub_ts ?: 0L,
                 onClick = {
                     playableBvid?.let(onVideoClick)
@@ -2503,7 +2540,16 @@ private fun DynamicCardAttachedMedia(
     }
 
     content?.major?.medialist?.takeIf { it.title.isNotBlank() }?.let { mediaList ->
+<<<<<<< HEAD
         DynamicNativeLinkCard(
+=======
+        val mediaId = mediaList.id.toLongOrNull() ?: 0L
+        val ownerMid = item.modules.module_author?.mid ?: 0L
+        DynamicNativeLinkCard(
+            transitionTarget = if (onCollectionClick != null) {
+                resolveDynamicCollectionTarget(mediaId, ownerMid, mediaList.title, mediaList.jump_url)
+            } else null,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             title = mediaList.title,
             subtitle = mediaList.sub_title.ifBlank { stringResource(R.string.w11_favorites_folder) },
             cover = mediaList.cover,
@@ -2512,8 +2558,13 @@ private fun DynamicCardAttachedMedia(
             enabled = mediaList.id.toLongOrNull() != null || mediaList.jump_url.isNotBlank(),
             onClick = {
                 onCollectionClick?.invoke(
+<<<<<<< HEAD
                     mediaList.id.toLongOrNull() ?: 0L,
                     item.modules.module_author?.mid ?: 0L,
+=======
+                    mediaId,
+                    ownerMid,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     mediaList.title,
                     mediaList.jump_url,
                 )
@@ -2714,12 +2765,24 @@ internal fun DynamicNativeLinkCard(
     enabled: Boolean,
     actionEnabled: Boolean = true,
     onActionClick: (() -> Unit)? = null,
+<<<<<<< HEAD
     onClick: () -> Unit,
 ) {
     AppContentCard(
         modifier = Modifier
             .fillMaxWidth()
             .appActionClickable(enabled = enabled, onClick = onClick),
+=======
+    transitionTarget: BiliPaiNavKey? = null,
+    onClick: () -> Unit,
+) {
+    val control = rememberSystemWindowNavigationControl(transitionTarget, AppShapes.container(ContainerLevel.Card), onClick)
+    AppContentCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(control.modifier)
+            .appActionClickable(enabled = enabled, onClick = control.onClick),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         contentPadding = PaddingValues(horizontal = AppSpacingTokens.ExtraSmall)
     ) {
         AppListItem(

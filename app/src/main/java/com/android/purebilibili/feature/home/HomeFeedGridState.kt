@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.Density
 import com.android.purebilibili.core.util.animateScrollToTop
 import com.android.purebilibili.core.ui.rememberHomeStaggeredGridState
 
+<<<<<<< HEAD
 /**
  * 一次滚动采样：只有索引，不含任何像素偏移。
  *
@@ -26,6 +27,8 @@ internal data class HomeFeedScrollSample(
     val visibleItemCount: Int,
 )
 
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 /** Each layout retains its own saved viewport; an index is never transferred between layouts. */
 internal class HomeFeedGridState(
     val regular: LazyGridState,
@@ -44,6 +47,34 @@ internal class HomeFeedGridState(
         get() = if (regularLayout) regular.layoutInfo.visibleItemsInfo.maxOfOrNull { it.index } ?: -1
             else waterfall.layoutInfo.visibleItemsInfo.maxOfOrNull { it.index } ?: -1
 
+<<<<<<< HEAD
+=======
+    private var videoIndex: ((String) -> Int?)? = null
+
+    var activeColumns: Int = 0
+        private set
+
+    fun bindVideoIndex(columns: Int, lookup: (String) -> Int?): () -> Unit {
+        activeColumns = columns
+        videoIndex = lookup
+        return {
+            if (videoIndex === lookup) {
+                videoIndex = null
+                activeColumns = 0
+            }
+        }
+    }
+
+    fun indexOfVideo(key: String): Int? = videoIndex?.invoke(key)
+
+    fun firstVisibleVideoKey(): String? {
+        val index = firstVisibleItemIndex
+        val key = if (regularLayout) regular.layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }?.key
+            else waterfall.layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }?.key
+        return (key as? String)?.takeIf { it.startsWith("home_video_") }
+    }
+
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     /** The leading item's actual position, including when it is visible in the padding. */
     fun remainingScrollToTopPx(): Int? {
         val top = if (regularLayout) {
@@ -66,6 +97,7 @@ internal class HomeFeedGridState(
         waterfall.layoutInfo.visibleItemsInfo.any { predicate(it.key) }
     }
 
+<<<<<<< HEAD
     /**
      * 采样当前视口的行级窗口，供预取泵在 `snapshotFlow` 里以**内容相等**去重。
      *
@@ -88,6 +120,8 @@ internal class HomeFeedGridState(
         )
     }
 
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val viewportWidthPx: Int
         get() = if (regularLayout) regular.layoutInfo.viewportSize.width else waterfall.layoutInfo.viewportSize.width
 

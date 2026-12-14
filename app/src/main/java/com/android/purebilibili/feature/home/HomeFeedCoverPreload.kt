@@ -16,17 +16,29 @@ import coil3.ImageLoader
 import coil3.imageLoader
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.components.LocalPageImageMemory
+import com.android.purebilibili.core.ui.components.PageImageMemory
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import com.android.purebilibili.core.util.BackgroundLane
 import com.android.purebilibili.core.util.backgroundImagePreload
 import com.android.purebilibili.core.util.homeCoverDecodePolicy
 import com.android.purebilibili.data.model.response.VideoItem
 import com.android.purebilibili.feature.home.components.cards.warmHomeCardCoverTint
 import kotlinx.coroutines.CoroutineScope
+<<<<<<< HEAD
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.distinctUntilChanged
+=======
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.collectLatest
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import kotlinx.coroutines.launch
 
 /** Headers have no video range; aligned rows and waterfall cards share this mapping. */
@@ -58,6 +70,7 @@ internal fun resolveHomeCoverVisibleRowCount(visibleItemCount: Int, columns: Int
     return (visibleItemCount + safeColumns - 1) / safeColumns
 }
 
+<<<<<<< HEAD
 /**
  * 一次采样：滚动窗口 + 可见视频区间 + 是否在滚动。
  *
@@ -103,6 +116,15 @@ private data class HomeCoverPreloadSample(
  * @param imageLoader 测试注入用。
  * @param warmCoverTint 当前卡片的信息区使用封面配色时，近场预取完成后预热代表色。
  */
+=======
+@Immutable
+internal data class HomeCoverScrollMotion(
+    val scrolling: Boolean,
+    val direction: HomeScrollDirection,
+)
+
+/** 列表或尺寸变化会替换请求；滚动只更新窗口，不中断已开始的图片解码。 */
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 @Composable
 internal fun HomeFeedCoverPreload(
     videos: List<VideoItem>,
@@ -121,17 +143,28 @@ internal fun HomeFeedCoverPreload(
 ) {
     val context = LocalContext.current
     val loader = imageLoader ?: context.imageLoader
+<<<<<<< HEAD
     // ledger 放在效果之外：省流开关、旋转、数据刷新都会重建效果，但"已经预取过"是跨效果的既成事实。
     val ledger = remember { HomeCoverPrefetchLedger() }
     // 配色来源切换时只取消取色子任务，图片预取继续消费当前窗口。
     val tintScope = if (warmCoverTint && allowed && !isDataSaverActive && aheadCount > 0) {
         key(videos, requestSpec, loader) { rememberCoroutineScope() }
+=======
+    val memory = LocalPageImageMemory.current
+    val enabled = allowed && !memory.released && !isDataSaverActive && aheadCount > 0
+    val generation = memory.generation
+    val ledger = remember(loader, memory, generation) { HomeCoverPrefetchLedger() }
+    // 配色来源切换时只取消取色子任务，图片预取继续消费当前窗口。
+    val tintScope = if (warmCoverTint && enabled) {
+        key(videos, requestSpec, ledger) { rememberCoroutineScope() }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     } else null
     val latestTintScope by rememberUpdatedState(tintScope)
 
     LaunchedEffect(
         context,
         loader,
+<<<<<<< HEAD
         videos,
         requestSpec,
         allowed,
@@ -143,6 +176,20 @@ internal fun HomeFeedCoverPreload(
     ) {
         // 兜底判断：调用方的 allowed 已含省流条件，这里再判一次，避免上游漏传时省流形同虚设。
         if (!allowed || isDataSaverActive || aheadCount <= 0) return@LaunchedEffect
+=======
+        ledger,
+        gridState,
+        visibleVideoRange,
+        isScrolling,
+        videos,
+        requestSpec,
+        enabled,
+        columns,
+        isLowRamDevice,
+        isMeteredNetwork,
+    ) {
+        if (!enabled) return@LaunchedEffect
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
         val maxItems = resolveCoverPreloadItemBudget(requestSpec.widthPx, requestSpec.heightPx)
         // maxItems 为 0（尺寸还没测量完）时不提前退出：窗口函数会返回空窗口，等尺寸就绪后
@@ -150,6 +197,7 @@ internal fun HomeFeedCoverPreload(
         val windowFlow = MutableStateFlow(HomeCoverPreloadWindow())
         val inFlight = mutableSetOf<String>()
 
+<<<<<<< HEAD
         coroutineScope {
             launch {
                 produceHomeCoverPreloadWindows(
@@ -159,6 +207,25 @@ internal fun HomeFeedCoverPreload(
                     totalItemCount = videos.size,
                     columns = columns,
                     isDataSaverActive = isDataSaverActive,
+=======
+        memory.runPreload(generation) {
+            launch {
+                produceHomeCoverPreloadWindows(
+                    motion = {
+                        HomeCoverScrollMotion(
+                            scrolling = isScrolling?.value == true || gridState.isScrollInProgress,
+                            direction = when {
+                                gridState.lastScrolledBackward -> HomeScrollDirection.BACKWARD
+                                gridState.lastScrolledForward -> HomeScrollDirection.FORWARD
+                                else -> HomeScrollDirection.IDLE
+                            },
+                        )
+                    },
+                    visibleVideoRange = visibleVideoRange,
+                    visibleItemCount = { gridState.visibleItemKeys().size },
+                    totalItemCount = videos.size,
+                    columns = columns,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     isLowRamDevice = isLowRamDevice,
                     isMeteredNetwork = isMeteredNetwork,
                     maxItems = maxItems,
@@ -184,6 +251,11 @@ internal fun HomeFeedCoverPreload(
                         context = context,
                         loader = loader,
                         tintScope = { latestTintScope },
+<<<<<<< HEAD
+=======
+                        memory = memory,
+                        generation = generation,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     )
                 }
             }
@@ -191,6 +263,7 @@ internal fun HomeFeedCoverPreload(
     }
 }
 
+<<<<<<< HEAD
 /**
  * 生产者：把"现在看到哪几行"折成窗口，写进 [windowFlow]。
  *
@@ -206,11 +279,21 @@ private suspend fun produceHomeCoverPreloadWindows(
     totalItemCount: Int,
     columns: Int,
     isDataSaverActive: Boolean,
+=======
+/** 反向、起滚和停滚立即更新；同方向跨行仍限频。只取消旧的采样等待，加载由独立协程持有。 */
+internal suspend fun produceHomeCoverPreloadWindows(
+    motion: () -> HomeCoverScrollMotion,
+    visibleVideoRange: State<IntRange?>,
+    visibleItemCount: () -> Int,
+    totalItemCount: Int,
+    columns: Int,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     isLowRamDevice: Boolean,
     isMeteredNetwork: Boolean,
     maxItems: Int,
     windowFlow: MutableStateFlow<HomeCoverPreloadWindow>,
 ) {
+<<<<<<< HEAD
     var previousFirstVisibleIndex: Int? = null
 <<<<<<< HEAD
 =======
@@ -248,12 +331,30 @@ private suspend fun produceHomeCoverPreloadWindows(
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                 isScrolling = sample.isScrolling,
                 isDataSaverActive = isDataSaverActive,
+=======
+    snapshotFlow(motion).collectLatest { movement ->
+        snapshotFlow { visibleVideoRange.value }.collect { visible ->
+            windowFlow.value = resolveHomeCoverPreloadWindow(
+                visibleVideoRange = visible,
+                totalItemCount = totalItemCount,
+                columns = columns,
+                visibleRowCount = resolveHomeCoverVisibleRowCount(visibleItemCount(), columns),
+                direction = movement.direction,
+                isScrolling = movement.scrolling,
+                isDataSaverActive = false,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 isLowRamDevice = isLowRamDevice,
                 isMeteredNetwork = isMeteredNetwork,
                 maxItems = maxItems,
             )
+<<<<<<< HEAD
             if (sample.isScrolling) delay(HOME_COVER_PRELOAD_SCROLL_THROTTLE_MS)
         }
+=======
+            if (movement.scrolling) delay(HOME_COVER_PRELOAD_SCROLL_THROTTLE_MS)
+        }
+    }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 }
 
 /** 调度器已复核窗口与许可；同键去重在开始加载时占位，避免远场等待阻塞近场。 */
@@ -268,6 +369,11 @@ private suspend fun preloadHomeCover(
     context: Context,
     loader: ImageLoader,
     tintScope: () -> CoroutineScope?,
+<<<<<<< HEAD
+=======
+    memory: PageImageMemory,
+    generation: Long,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 ) {
     val video = videos[index]
     val source = resolveHomeCoverImageSource(video, false, requestSpec)
@@ -286,7 +392,13 @@ private suspend fun preloadHomeCover(
             // 取色挂在页面效果作用域，不阻塞下一张封面；过期窗口不再追加预热。
             if (lane == BackgroundLane.NEAR && isCurrent()) {
                 tintScope()?.launch {
+<<<<<<< HEAD
                     warmHomeCardCoverTint(context, source.cacheKey, source.url)
+=======
+                    memory.runPreload(generation) {
+                        warmHomeCardCoverTint(context, source.cacheKey, source.url, isCurrent = isCurrent)
+                    }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 }
             }
         }

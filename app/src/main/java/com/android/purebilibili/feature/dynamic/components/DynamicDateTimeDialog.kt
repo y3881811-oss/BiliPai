@@ -37,6 +37,10 @@ import java.util.Calendar
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 import androidx.compose.ui.platform.LocalContext
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -97,7 +101,11 @@ internal fun DynamicDateTimeDialog(
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             AppTextButton(enabled = !hourScrolling && !minuteScrolling, onClick = {
+=======
+            AppDialogAction(enabled = !hourScrolling && !minuteScrolling, onClick = {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 val y = year.toIntOrNull()
                 val m = month.toIntOrNull()
                 val d = day.toIntOrNull()
@@ -111,6 +119,10 @@ internal fun DynamicDateTimeDialog(
                 if (selected == null) error = context.getString(R.string.w11_enter_valid_date) else onConfirm(selected)
             }) { AppText(stringResource(R.string.w11_confirm)) }
         },
+<<<<<<< HEAD
         dismissButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w11_cancel)) } },
+=======
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w11_cancel)) } },
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     )
 }

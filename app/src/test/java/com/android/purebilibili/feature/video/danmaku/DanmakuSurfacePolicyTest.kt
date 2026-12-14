@@ -2,6 +2,11 @@ package com.android.purebilibili.feature.video.danmaku
 
 import android.os.Build
 import com.android.purebilibili.core.ui.adaptive.DeviceThermalTier
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.danmaku.engine.DanmakuRefreshPreference
+import com.android.purebilibili.danmaku.engine.DanmakuRenderLoad
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -15,7 +20,10 @@ class DanmakuSurfacePolicyTest {
             shouldUseIndependentDanmakuSurface(
                 useTextureVideoSurface = false,
                 anime4kActive = false,
+<<<<<<< HEAD
                 capturePlayerPage = false,
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.R,
                 preferCompatibleTextureSurface = false,
@@ -24,12 +32,19 @@ class DanmakuSurfacePolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun `disables independent SurfaceView when incompatible with TextureView, Anime4K, backdrop capture, PiP, or older SDK`() {
+=======
+    fun `disables independent SurfaceView when incompatible with TextureView, Anime4K, PiP, or older SDK`() {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         assertFalse(
             shouldUseIndependentDanmakuSurface(
                 useTextureVideoSurface = true,
                 anime4kActive = false,
+<<<<<<< HEAD
                 capturePlayerPage = false,
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
                 preferCompatibleTextureSurface = false,
@@ -39,7 +54,10 @@ class DanmakuSurfacePolicyTest {
             shouldUseIndependentDanmakuSurface(
                 useTextureVideoSurface = false,
                 anime4kActive = true,
+<<<<<<< HEAD
                 capturePlayerPage = false,
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
                 preferCompatibleTextureSurface = false,
@@ -49,6 +67,7 @@ class DanmakuSurfacePolicyTest {
             shouldUseIndependentDanmakuSurface(
                 useTextureVideoSurface = false,
                 anime4kActive = false,
+<<<<<<< HEAD
                 capturePlayerPage = true,
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
@@ -60,6 +79,8 @@ class DanmakuSurfacePolicyTest {
                 useTextureVideoSurface = false,
                 anime4kActive = false,
                 capturePlayerPage = false,
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 isInPipMode = true,
                 sdkInt = Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
                 preferCompatibleTextureSurface = false,
@@ -69,7 +90,10 @@ class DanmakuSurfacePolicyTest {
             shouldUseIndependentDanmakuSurface(
                 useTextureVideoSurface = false,
                 anime4kActive = false,
+<<<<<<< HEAD
                 capturePlayerPage = false,
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.Q,
                 preferCompatibleTextureSurface = false,
@@ -79,7 +103,10 @@ class DanmakuSurfacePolicyTest {
             shouldUseIndependentDanmakuSurface(
                 useTextureVideoSurface = false,
                 anime4kActive = false,
+<<<<<<< HEAD
                 capturePlayerPage = false,
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.TIRAMISU,
                 preferCompatibleTextureSurface = true,
@@ -93,7 +120,10 @@ class DanmakuSurfacePolicyTest {
             shouldUseIndependentDanmakuSurface(
                 useTextureVideoSurface = false,
                 anime4kActive = false,
+<<<<<<< HEAD
                 capturePlayerPage = false,
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
                 preferCompatibleTextureSurface = false,
@@ -136,7 +166,11 @@ class DanmakuSurfacePolicyTest {
                 isPlaying = true,
                 thermalTier = DeviceThermalTier.NORMAL,
                 pinnedDisplayRefreshRateHz = 120f,
+<<<<<<< HEAD
                 preference = com.android.purebilibili.danmaku.engine.DanmakuRefreshPreference.POWER_SAVING,
+=======
+                preference = DanmakuRefreshPreference.POWER_SAVING,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             ),
         )
         assertEquals(
@@ -147,7 +181,11 @@ class DanmakuSurfacePolicyTest {
                 isPlaying = true,
                 thermalTier = DeviceThermalTier.NORMAL,
                 pinnedDisplayRefreshRateHz = 120f,
+<<<<<<< HEAD
                 preference = com.android.purebilibili.danmaku.engine.DanmakuRefreshPreference.SMOOTH,
+=======
+                preference = DanmakuRefreshPreference.SMOOTH,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             ),
         )
         assertEquals(
@@ -214,4 +252,60 @@ class DanmakuSurfacePolicyTest {
             ),
         )
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun `auto preserves even video pacing and smooth ignores jank but respects thermal caps`() {
+        fun target(
+            fps: Float,
+            speed: Float = 1f,
+            preference: DanmakuRefreshPreference = DanmakuRefreshPreference.AUTO,
+            jank: Boolean = false,
+            thermal: DeviceThermalTier = DeviceThermalTier.NORMAL,
+            peak: Float = 120f,
+        ) = resolveDanmakuTargetFrameRateHz(
+            videoFrameRateHz = fps,
+            playbackSpeed = speed,
+            isPlaying = true,
+            thermalTier = thermal,
+            pinnedDisplayRefreshRateHz = peak,
+            preference = preference,
+            sustainedJank = jank,
+            renderLoad = DanmakuRenderLoad.SPARSE,
+            supports90Hz = true,
+        )
+
+        assertEquals(90f, target(29.97f))
+        assertEquals(90f, target(30f))
+        assertEquals(120f, target(24f))
+        assertEquals(120f, target(30f, speed = 2f))
+        assertEquals(120f, target(0f))
+        assertEquals(60f, target(30f, jank = true))
+        assertEquals(120f, target(30f, preference = DanmakuRefreshPreference.SMOOTH, jank = true))
+        assertEquals(30f, target(30f, preference = DanmakuRefreshPreference.SMOOTH, thermal = DeviceThermalTier.CRITICAL))
+        assertEquals(48f, target(60f, thermal = DeviceThermalTier.ELEVATED, peak = 48f))
+    }
+
+    @Test
+    fun `idle auto releases the vote even without a 90 Hz mode and explicit choices remain intact`() {
+        fun rate(load: DanmakuRenderLoad, preference: DanmakuRefreshPreference) =
+            resolveDanmakuTargetFrameRateHz(
+                videoFrameRateHz = 30f,
+                playbackSpeed = 1f,
+                isPlaying = true,
+                thermalTier = DeviceThermalTier.NORMAL,
+                pinnedDisplayRefreshRateHz = 120f,
+                preference = preference,
+                renderLoad = load,
+                supports90Hz = false,
+            )
+
+        assertEquals(0f, rate(DanmakuRenderLoad.IDLE, DanmakuRefreshPreference.AUTO))
+        assertEquals(120f, rate(DanmakuRenderLoad.ACTIVE, DanmakuRefreshPreference.AUTO))
+        assertEquals(120f, rate(DanmakuRenderLoad.SPARSE, DanmakuRefreshPreference.AUTO))
+        assertEquals(60f, rate(DanmakuRenderLoad.IDLE, DanmakuRefreshPreference.POWER_SAVING))
+        assertEquals(120f, rate(DanmakuRenderLoad.IDLE, DanmakuRefreshPreference.SMOOTH))
+    }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 }

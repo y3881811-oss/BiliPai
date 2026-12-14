@@ -782,11 +782,20 @@ internal fun LiveListScreen(
         lightAlpha = 0.47f,
         darkAlpha = 0.56f,
     )
+<<<<<<< HEAD
     val pageBackground = if (wallpaperVisible) {
         Modifier
             .sharedGlobalWallpaperBackground(Color.Transparent)
             .background(wallpaperScrim)
     } else Modifier.background(palette.backgroundBrush())
+=======
+    // 全局壁纸根层已统一负责亮度压暗；直播页不再二次叠盖全屏暗罩，避免与首页其他标签产生亮度断层。
+    val pageBackground = when {
+        wallpaperVisible && embeddedInHome -> Modifier
+        wallpaperVisible -> Modifier.sharedGlobalWallpaperBackground(Color.Transparent)
+        else -> Modifier.background(palette.backgroundBrush())
+    }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     if (embeddedInHome) {
         // 首页负责顶栏，直播内容与独立入口共用同一张壁纸。
         Box(Modifier.fillMaxSize().then(pageBackground)) {
@@ -1361,7 +1370,13 @@ private fun LiveAreaHomeChipRow(
                 // 标签集合异步更新时仍平滑调整槽宽，关闭玻璃后沿用原生标签布局。
                 liquidGlassAdaptIndicatorToLabel = true,
                 liquidGlassAnimateLabelWidthChanges = true,
+<<<<<<< HEAD
                 modifier = Modifier.weight(1f),
+=======
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 8.dp),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             )
         } else {
             LazyRow(

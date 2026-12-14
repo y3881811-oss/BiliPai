@@ -6,7 +6,10 @@ import com.android.purebilibili.core.ui.components.rememberContentImageDimFilter
 import com.android.purebilibili.navigation.tabSelectedPage
 import com.android.purebilibili.navigation.tabIndicatorPosition
 import com.android.purebilibili.core.ui.AppContentColors
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.animation.LocalLiquidIndicatorDynamicLengthEnabled
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -144,6 +147,7 @@ fun LiveAreaDetailScreen(
                 }
                 if (hasTabs) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+<<<<<<< HEAD
                         CompositionLocalProvider(LocalLiquidIndicatorDynamicLengthEnabled provides false) {
                             AppThemeAdaptiveTabRow(
                                 // Glass indicator fills the measured slot; native geometry keeps its defaults.
@@ -167,6 +171,29 @@ fun LiveAreaDetailScreen(
                                 modifier = Modifier.weight(1f),
                             )
                         }
+=======
+                        AppThemeAdaptiveTabRow(
+                            // Glass indicator fills the measured slot; native geometry keeps its defaults.
+                            liquidGlassAdaptIndicatorToLabel = !com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled,
+                            role = AppTabRowRole.SECONDARY,
+                            options = tabs.mapIndexed { index, tab -> AppSegmentOption(index, tab.title) },
+                            selectedValue = pager.tabSelectedPage,
+                            scrollable = true,
+                            centerContent = false,
+                            onSelectionChange = { target ->
+                                scope.launch {
+                                    if (target == pager.settledPage && !pager.isScrollInProgress) {
+                                        scrollAreaToTop(tabs[target].id)
+                                    } else {
+                                        animatePagerSelection(pager, target)
+                                    }
+                                }
+                            },
+                            indicatorPositionProvider = { pager.tabIndicatorPosition },
+                            isScrollInProgressProvider = { pager.isScrollInProgress },
+                            modifier = Modifier.weight(1f),
+                        )
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         AppIconButton(onClick = { showFirstFrame = !showFirstFrame }) {
                             AppIcon(
                                 if (showFirstFrame) LiveFirstFrameIcon else Icons.Outlined.Image,

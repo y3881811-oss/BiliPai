@@ -54,7 +54,11 @@ class HomeFeedCardStylePolicyTest {
         assertEquals(6, layout.itemSpacingDp)
         assertEquals(6, layout.verticalItemSpacingDp)
         assertEquals(8, layout.storyCardHorizontalPaddingDp)
+<<<<<<< HEAD
         assertEquals(true, layout.compactMetadata)
+=======
+        assertEquals(false, layout.compactMetadata)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         assertEquals("16:10", HomeFeedCardStyle.BILIPAI.label)
         assertTrue(HomeFeedCardStyle.BILIPAI.subtitle.contains("封面"))
         assertEquals(2, HomeFeedCardStyle.BILIPAI.value)
@@ -103,6 +107,42 @@ class HomeFeedCardStylePolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun defaultStyle_alignsWithSixteenByTenAndLeadsDisplayOrder() {
+        assertEquals(HomeFeedCardStyle.BILIPAI, HomeFeedCardStyle.DEFAULT)
+        assertEquals(16f / 10f, resolveHomeFeedCoverAspectRatio(HomeFeedCardStyle.DEFAULT), 0.0001f)
+        assertEquals(HomeFeedCardStyle.BILIPAI, HomeFeedCardStyle.fromValue(99))
+        assertEquals(
+            listOf(HomeFeedCardStyle.BILIPAI, HomeFeedCardStyle.CURRENT, HomeFeedCardStyle.OFFICIAL),
+            HomeFeedCardStyle.displayOrder,
+        )
+    }
+
+    @Test
+    fun officialFourByThree_prefersPic43AndFallsBackToStandardPic() {
+        val with43 = com.android.purebilibili.data.model.response.VideoItem(
+            bvid = "BV1test43",
+            pic = "https://i0.hdslb.com/bfs/archive/wide.jpg",
+            pic43 = "https://i0.hdslb.com/bfs/aistory/official_43.jpg",
+        )
+        val without43 = com.android.purebilibili.data.model.response.VideoItem(
+            bvid = "BV1testWide",
+            pic = "https://i0.hdslb.com/bfs/archive/wide_only.jpg",
+            pic43 = "",
+        )
+        val spec43 = resolveHomeCoverRequestSpec(180f, 2f, false, HOME_FEED_OFFICIAL_COVER_ASPECT_RATIO)
+        val spec1610 = resolveHomeCoverRequestSpec(180f, 2f, false, HOME_FEED_BILIPAI_COVER_ASPECT_RATIO)
+
+        assertTrue(spec43.preferOfficial43Cover)
+        assertFalse(spec1610.preferOfficial43Cover)
+        assertTrue(resolveHomeCoverImageSource(with43, false, spec43).url.contains("official_43.jpg"))
+        assertTrue(resolveHomeCoverImageSource(with43, false, spec1610).url.contains("wide.jpg"))
+        assertTrue(resolveHomeCoverImageSource(without43, false, spec43).url.contains("wide_only.jpg"))
+    }
+
+    @Test
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     fun singleColumnUsesHorizontalCardsUntilLargeCoverIsSelected() {
         assertTrue(useHorizontalSingleColumnCard(1, SingleColumnCardStyle.HORIZONTAL))
         assertFalse(useHorizontalSingleColumnCard(1, SingleColumnCardStyle.LARGE_COVER))

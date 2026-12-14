@@ -52,6 +52,12 @@ class VideoDetailWholeCardReturnTest {
                 sourceBounds = Rect(0f, 0f, 640f, 320f),
             ),
         )
+<<<<<<< HEAD
+=======
+        assertTrue(isWholeCardReturnSnapshotGeometryCompatible(400, 320, Rect(0f, 0f, 400f, 321f)))
+        assertFalse(isWholeCardReturnSnapshotGeometryCompatible(400, 320, Rect(0f, 0f, 400f, 322f)))
+        assertFalse(isWholeCardReturnSnapshotGeometryCompatible(400, 320, Rect(0f, 0f, 400f, 318f)))
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         assertFalse(isWholeCardReturnSnapshotGeometryCompatible(400, 320, null))
     }
 }

@@ -67,9 +67,13 @@ internal suspend fun prefetchEntryPlaybackHead(
     context: Context,
     targets: List<EntryPlaybackHeadTarget>,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     entryHead: Boolean,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    entryHead: Boolean,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 ) {
     if (targets.isEmpty()) return
     val headers = mapOf(
@@ -93,9 +97,13 @@ internal suspend fun prefetchEntryPlaybackHead(
                         length = target.lengthBytes,
                         onCancelUpstream = cancelUpstream,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         entryHead = entryHead,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        entryHead = entryHead,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     )
                 } catch (cancelled: CancellationException) {
                     throw cancelled

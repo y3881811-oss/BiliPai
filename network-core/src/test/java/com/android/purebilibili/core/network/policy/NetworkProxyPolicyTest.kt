@@ -25,7 +25,10 @@ class NetworkProxyPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     fun `invalid configured proxy preserves system API route and direct media`() {
         val invalid = globalSettings.copy(portText = "0", proxyMediaEnabled = true)
         val host = "www.aicu.cc"
@@ -36,7 +39,10 @@ class NetworkProxyPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     fun `global mode routes every host through the proxy`() {
         val proxies = selectAppHttpProxies(globalSettings, emptyList(), host = "api.bilibili.com")
         assertEquals(listOf(proxy), proxies)
@@ -88,12 +94,18 @@ class NetworkProxyPolicyTest {
     @Test
     fun `domain rules tolerate protocol path port and wildcard noise`() {
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertTrue(matchesProxyDomain(listOf("https://www.aicu.cc/feed"), "aicu.cc"))
 =======
         val rule = listOf("https://www.aicu.cc/feed")
         assertTrue(matchesProxyDomain(rule, "www.aicu.cc"))
         assertFalse(matchesProxyDomain(rule, "aicu.cc"))
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        val rule = listOf("https://www.aicu.cc/feed")
+        assertTrue(matchesProxyDomain(rule, "www.aicu.cc"))
+        assertFalse(matchesProxyDomain(rule, "aicu.cc"))
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         assertTrue(matchesProxyDomain(listOf("http://aicu.cc:8080"), "aicu.cc"))
         assertTrue(matchesProxyDomain(listOf("*.aicu.cc"), "www.aicu.cc"))
         assertTrue(matchesProxyDomain(listOf(" aicu.cc "), "aicu.cc"))

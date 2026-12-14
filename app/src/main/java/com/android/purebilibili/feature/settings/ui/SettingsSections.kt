@@ -42,9 +42,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.android.purebilibili.R
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.animation.entrance
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.adaptiveSquircleBackground
 import com.android.purebilibili.core.ui.AppSemanticAccentRole
@@ -95,6 +98,10 @@ import com.android.purebilibili.core.ui.common.rememberClipboardCopyHandler
 import com.android.purebilibili.core.ui.components.AppPreferenceDivider as SettingsDivider
 import com.android.purebilibili.core.ui.components.AppSliderDialogPreference as SettingSliderItem
 import com.android.purebilibili.core.ui.components.AppPreferenceGroupPresentation
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.components.LocalAppPreferenceGroupPresentation
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import com.android.purebilibili.core.util.localizedString
 
 
@@ -114,11 +121,15 @@ internal fun SettingsCardGroup(
     content: @Composable ColumnScope.() -> Unit
 ) {
     SettingsGroup(
+<<<<<<< HEAD
         presentation = if (LocalAppUiStyle.current == AppUiStyle.MIUIX) {
             AppPreferenceGroupPresentation.CARD
         } else {
             AppPreferenceGroupPresentation.FLAT
         },
+=======
+        presentation = LocalAppPreferenceGroupPresentation.current,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     ) {
         content()
     }
@@ -269,11 +280,17 @@ internal fun SettingsRootCategoryListSection(
         }
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val completion by remember(context) {
         com.android.purebilibili.core.store.SettingsManager.getPlaybackCompletionBehavior(context)
     }.collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.PlaybackCompletionBehavior.STOP_AFTER_CURRENT)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val completion by remember(context) {
+        com.android.purebilibili.core.store.SettingsManager.getPlaybackCompletionBehavior(context)
+    }.collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.PlaybackCompletionBehavior.STOP_AFTER_CURRENT)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val dynamicColorEnabled by remember(context) {
         com.android.purebilibili.core.store.SettingsManager.getDynamicColor(context)
     }.collectAsStateWithLifecycle(initialValue = true)
@@ -311,11 +328,16 @@ internal fun SettingsRootCategoryListSection(
                         sleepFadeDurationSec = sleepFadeDurationSec,
                         loudnessEnabled = loudnessEnabled,
 <<<<<<< HEAD
+<<<<<<< HEAD
                         autoPlayEnabled = autoPlayEnabled,
 =======
                         autoPlayEnabled = autoPlayEnabled && completion ==
                             com.android.purebilibili.core.store.PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        autoPlayEnabled = autoPlayEnabled && completion ==
+                            com.android.purebilibili.core.store.PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         fallbackSubtitle = defaultSubtitle,
                     )
                     else -> defaultSubtitle
@@ -367,7 +389,11 @@ private fun SettingsCategoryContainerOrigin(
         onClick = onClick,
         first = first,
         last = false,
+<<<<<<< HEAD
         flatGroup = LocalAppUiStyle.current != AppUiStyle.MIUIX,
+=======
+        flatGroup = LocalAppPreferenceGroupPresentation.current == AppPreferenceGroupPresentation.FLAT,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         content = content,
     )
 }
@@ -1519,12 +1545,16 @@ internal fun NetworkProxySection() {
     val context = LocalContext.current
     val siblingTints = rememberSettingsSiblingIconTints(2, paletteOffset = 2)
 <<<<<<< HEAD
+<<<<<<< HEAD
     val proxySettings by NetworkProxyStore.settings.collectAsStateWithLifecycle(
         initialValue = remember(context) { NetworkProxyStore.getSync(context) }
     )
 =======
     val proxySettings by NetworkProxyStore.settings.collectAsStateWithLifecycle()
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val proxySettings by NetworkProxyStore.settings.collectAsStateWithLifecycle()
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     var showProxyDialog by remember { mutableStateOf(false) }
 
     SettingsCardGroup {
@@ -2225,6 +2255,7 @@ private fun NetworkProxyEditDialog(
         },
         confirmButton = {
             AppDialogAction(
+<<<<<<< HEAD
                 onClick = {
                     if (canSave) {
                         onConfirm(draft)
@@ -2239,6 +2270,12 @@ private fun NetworkProxyEditDialog(
                         AppContentColors.primaryText().copy(alpha = 0.38f)
                     },
                 )
+=======
+                enabled = canSave,
+                onClick = { onConfirm(draft) },
+            ) {
+                AppText(stringResource(R.string.common_save))
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             }
         },
         dismissButton = {

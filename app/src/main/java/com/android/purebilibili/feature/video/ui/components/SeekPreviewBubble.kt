@@ -733,6 +733,7 @@ internal fun SeekPreviewBubbleSimple(
         }
     }
 }
+<<<<<<< HEAD
 
 /**
  * 精准时间轴横向缩略图胶片带（Fine Scrubbing）：
@@ -875,3 +876,5 @@ internal fun SeekPreviewFilmstrip(
         }
     }
 }
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94

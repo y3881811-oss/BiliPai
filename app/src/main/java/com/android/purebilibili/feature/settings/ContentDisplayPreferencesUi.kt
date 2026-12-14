@@ -64,7 +64,11 @@ internal object ContentDisplaySetting {
     }
     fun dimLabel(value: Int) = if (value == 0) localizedString(R.string.w15_off, "关闭") else localizedString(R.string.w16a_cd_dim_fmt, "减亮 $value%", value)
     fun danmakuRefreshLabel(mode: Int): String = when (ContentDisplayPreferences.normalizeDanmakuRefreshMode(mode)) {
+<<<<<<< HEAD
         ContentDisplayPreferences.DANMAKU_REFRESH_POWER_SAVING -> localizedString(R.string.w16a_cd_danmaku_refresh_power, "省电 · 60Hz")
+=======
+        ContentDisplayPreferences.DANMAKU_REFRESH_POWER_SAVING -> localizedString(R.string.w16a_cd_danmaku_refresh_power, "省电 · 60 FPS")
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         ContentDisplayPreferences.DANMAKU_REFRESH_SMOOTH -> localizedString(R.string.w16a_cd_danmaku_refresh_smooth, "流畅 · 最高刷新率")
         else -> localizedString(R.string.w16a_cd_danmaku_refresh_auto, "自动")
     }
@@ -222,7 +226,11 @@ internal fun PlayerDanmakuRefreshPreference(modifier: Modifier = Modifier) {
             icon = rememberSettingsSemanticIcon(SettingsIconRole.SCREEN_REFRESH_RATE),
             subtitle = localizedString(
                 R.string.w16a_cd_danmaku_refresh_desc,
+<<<<<<< HEAD
                 "弹幕滚动时的屏幕刷新率。自动和流畅使用当前分辨率的最高刷新率，省电固定 60Hz",
+=======
+                "自动根据弹幕密度和设备负载调整，省电将弹幕限制在每秒 60 帧以内，流畅优先使用最高刷新率。实际表现受屏幕设置和温控影响。",
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             ),
             selectedValue = selected,
             options = listOf(
@@ -275,9 +283,13 @@ internal fun PlayerRotationSensitivityPreference(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     disabledSubtitle: String? = null,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    disabledSubtitle: String? = null,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -291,10 +303,14 @@ internal fun PlayerRotationSensitivityPreference(
                 localizedString(R.string.w16a_cd_rot_sens_desc, "稳重需转得更正，灵敏更早响应，标准沿用默认判断")
             } else {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 localizedString(R.string.w16a_cd_rot_sens_disabled, "开启“自动横竖屏切换”后生效")
 =======
                 disabledSubtitle ?: localizedString(R.string.w16a_cd_rot_sens_disabled, "开启“自动横竖屏切换”后生效")
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                disabledSubtitle ?: localizedString(R.string.w16a_cd_rot_sens_disabled, "开启“自动横竖屏切换”后生效")
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             },
             selectedValue = sensitivity,
             enabled = enabled,

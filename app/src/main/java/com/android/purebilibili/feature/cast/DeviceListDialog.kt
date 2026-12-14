@@ -285,6 +285,7 @@ fun DeviceListDialog(
                 }
             }
         },
+<<<<<<< HEAD
         confirmButton = {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -302,6 +303,20 @@ fun DeviceListDialog(
                 AppTextButton(onClick = onDismissRequest) {
                     AppText(stringResource(R.string.w15_cancel))
                 }
+=======
+        dismissButton = {
+            com.android.purebilibili.core.ui.AppDialogAction(
+                onClick = {
+                    com.android.purebilibili.core.util.LogCollector.exportAndShare(context)
+                }
+            ) {
+                AppText(stringResource(R.string.w15_export_logs))
+            }
+        },
+        confirmButton = {
+            com.android.purebilibili.core.ui.AppDialogAction(onClick = onDismissRequest) {
+                AppText(stringResource(R.string.w15_cancel))
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             }
         }
     )

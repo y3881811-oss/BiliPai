@@ -377,6 +377,7 @@ enum class PlaybackCompletionBehavior(val value: Int, private val defaultLabel: 
     }
 }
 
+<<<<<<< HEAD
 enum class PortraitPlayerCollapseMode(val value: Int, private val defaultLabel: String, private val defaultDescription: String) {
     OFF(0, "关闭", "浏览简介或评论时保持播放器大小"),
     INTRO_ONLY(1, "竖屏", "竖屏视频评论区或简介上滑时缩小播放器"),
@@ -418,6 +419,54 @@ enum class PortraitPlayerCollapseMode(val value: Int, private val defaultLabel: 
     val enablesComment: Boolean
         get() = this != OFF
 
+=======
+enum class PlayerCollapseRule(val labelRes: Int, private val fallback: String) {
+    OFF(R.string.pb_opt_collapse_off, "关闭"),
+    PAUSED(R.string.pb_collapse_only_paused, "仅暂停时"),
+    ALWAYS(R.string.pb_collapse_always, "始终允许");
+
+    val label: String get() = localizedString(labelRes, fallback)
+}
+
+// 0..4 沿用已有偏好和分享配置的编码，两个方向始终作为一个值读写。
+enum class PortraitPlayerCollapseMode(
+    val value: Int,
+    val portrait: PlayerCollapseRule,
+    val landscape: PlayerCollapseRule,
+) {
+    OFF(0, PlayerCollapseRule.OFF, PlayerCollapseRule.OFF),
+    INTRO_ONLY(1, PlayerCollapseRule.ALWAYS, PlayerCollapseRule.OFF),
+    COMMENT_ONLY(2, PlayerCollapseRule.OFF, PlayerCollapseRule.ALWAYS),
+    BOTH(3, PlayerCollapseRule.ALWAYS, PlayerCollapseRule.ALWAYS),
+    PAUSED_ONLY(4, PlayerCollapseRule.PAUSED, PlayerCollapseRule.PAUSED),
+    PORTRAIT_PAUSED(5, PlayerCollapseRule.PAUSED, PlayerCollapseRule.OFF),
+    LANDSCAPE_PAUSED(6, PlayerCollapseRule.OFF, PlayerCollapseRule.PAUSED),
+    PORTRAIT_ALWAYS_LANDSCAPE_PAUSED(7, PlayerCollapseRule.ALWAYS, PlayerCollapseRule.PAUSED),
+    PORTRAIT_PAUSED_LANDSCAPE_ALWAYS(8, PlayerCollapseRule.PAUSED, PlayerCollapseRule.ALWAYS);
+
+    val label: String
+        get() = localizedString(
+            R.string.pb_collapse_summary, "较高画面 ${portrait.label} · 宽屏 ${landscape.label}",
+            portrait.label, landscape.label,
+        )
+
+    val allowsAutoPause: Boolean
+        get() = portrait == PlayerCollapseRule.ALWAYS || landscape == PlayerCollapseRule.ALWAYS
+
+    fun allowsCollapse(isVerticalVideo: Boolean, isPlaybackPaused: Boolean): Boolean =
+        when (if (isVerticalVideo) portrait else landscape) {
+            PlayerCollapseRule.OFF -> false
+            PlayerCollapseRule.PAUSED -> isPlaybackPaused
+            PlayerCollapseRule.ALWAYS -> true
+        }
+
+    fun withRule(isVerticalVideo: Boolean, rule: PlayerCollapseRule): PortraitPlayerCollapseMode {
+        val vertical = if (isVerticalVideo) rule else portrait
+        val horizontal = if (isVerticalVideo) landscape else rule
+        return entries.single { it.portrait == vertical && it.landscape == horizontal }
+    }
+
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     companion object {
         fun fromValue(value: Int): PortraitPlayerCollapseMode {
             return entries.find { it.value == value } ?: OFF
@@ -685,10 +734,17 @@ enum class HomeFeedCardWidthPreset(
 }
 
 /**
+<<<<<<< HEAD
  * 视频卡封面框三档：
  * - [CURRENT] 16:9：完整容纳封面
  * - [OFFICIAL] 4:3：较高的框，等比铺满
  * - [BILIPAI] 16:10：介于两者之间，居中铺满
+=======
+ * 全局视频卡片封面框三档：
+ * - [BILIPAI] 16:10（默认）：介于 16:9 与 4:3 之间，居中铺满
+ * - [CURRENT] 16:9：完整容纳封面
+ * - [OFFICIAL] 4:3：较高的框，等比铺满
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
  */
 enum class HomeFeedCardStyle(val value: Int, private val defaultLabel: String, private val defaultSubtitle: String) {
     CURRENT(0, "16:9", "等比完整显示，比例不同时留边"),
@@ -704,8 +760,17 @@ enum class HomeFeedCardStyle(val value: Int, private val defaultLabel: String, p
         }?.let { localizedString(it, defaultSubtitle) } ?: defaultSubtitle
 
     companion object {
+<<<<<<< HEAD
         fun fromValue(value: Int): HomeFeedCardStyle =
             entries.find { it.value == value } ?: CURRENT
+=======
+        val DEFAULT: HomeFeedCardStyle = BILIPAI
+
+        val displayOrder: List<HomeFeedCardStyle> = listOf(BILIPAI, CURRENT, OFFICIAL)
+
+        fun fromValue(value: Int): HomeFeedCardStyle =
+            entries.find { it.value == value } ?: DEFAULT
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     }
 }
 
@@ -856,7 +921,12 @@ enum class CardRemovalDissolveMode {
     OFF,
 }
 
+<<<<<<< HEAD
 // 设置流加载前使用相同的轻量视觉默认值，避免首帧短暂启用模糊或卡片展开。
+=======
+internal const val DEFAULT_CARD_TRANSITION_ENABLED = true
+
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 enum class CardTransitionMethod(val storageValue: String) {
     AUTO("auto"),
     OFFICIAL("official"),
@@ -867,8 +937,15 @@ enum class CardTransitionMethod(val storageValue: String) {
     STANDARD("standard");
 
     companion object {
+<<<<<<< HEAD
         fun fromStorageValue(value: String?): CardTransitionMethod =
             entries.firstOrNull { it.storageValue == value } ?: AUTO
+=======
+        val Default = ANDROID_SHARED
+
+        fun fromStorageValue(value: String?): CardTransitionMethod =
+            entries.firstOrNull { it.storageValue == value } ?: Default
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     }
 }
 
@@ -878,10 +955,15 @@ enum class CardTransitionMotionPreset(val storageValue: String) {
     SNAPPY("snappy"),
     FLUID("fluid"),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     LIVELY("lively"),
     MINIMAL("minimal"),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    LIVELY("lively"),
+    MINIMAL("minimal"),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     CUSTOM("custom");
 
     companion object {
@@ -923,7 +1005,10 @@ enum class CardTransitionBlurRhythm(
 
 @androidx.compose.runtime.Immutable
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 data class CardBezier(val x1: Float, val y1: Float, val x2: Float, val y2: Float) {
     fun points() = floatArrayOf(x1, y1, x2, y2)
     fun css() = "cubic-bezier($x1, $y1, $x2, $y2)"
@@ -943,7 +1028,10 @@ data class CardBezier(val x1: Float, val y1: Float, val x2: Float, val y2: Float
 }
 
 @androidx.compose.runtime.Immutable
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 data class CardTransitionMotionConfig(
     val preset: CardTransitionMotionPreset = CardTransitionMotionPreset.STANDARD,
     val curve: CardTransitionCurve = CardTransitionCurve.STANDARD,
@@ -956,10 +1044,13 @@ data class CardTransitionMotionConfig(
     val blurRhythm: CardTransitionBlurRhythm = CardTransitionBlurRhythm.FOLLOW_PRESET,
     val largeScreenDurationScalingEnabled: Boolean = true,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ) {
     val isDefaultStandard: Boolean
         get() = curve == CardTransitionCurve.STANDARD &&
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val returnBezier: CardBezier? = null,
     val springEnabled: Boolean = false,
     val springDamping: Float = 1f,
@@ -967,7 +1058,10 @@ data class CardTransitionMotionConfig(
 ) {
     val isDefaultStandard: Boolean
         get() = !springEnabled && returnBezier == null && curve == CardTransitionCurve.STANDARD &&
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             durationMillis == DEFAULT_DURATION_MILLIS &&
             kotlin.math.abs(returnDurationRatio - DEFAULT_RETURN_RATIO) < 0.005f &&
             blurRhythm == CardTransitionBlurRhythm.FOLLOW_PRESET &&
@@ -992,10 +1086,13 @@ data class CardTransitionMotionConfig(
             bezierX2 = safeX2,
             bezierY2 = safeY2,
 <<<<<<< HEAD
+<<<<<<< HEAD
         )
     }
 
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             returnBezier = returnBezier?.takeIf {
                 it.x1 in 0f..1f && it.y1 in 0f..1f &&
                     it.x2 in 0f..1f && it.y2 in 0f..1f
@@ -1014,7 +1111,10 @@ data class CardTransitionMotionConfig(
         CardTransitionCurve.CUSTOM_BEZIER -> CardBezier(bezierX1, bezierY1, bezierX2, bezierY2)
     }
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     fun effectiveControlPoints(): FloatArray = when (curve) {
         CardTransitionCurve.STANDARD -> floatArrayOf(0.24f, 0.60f, 0.32f, 1.00f)
         CardTransitionCurve.ELEGANT -> floatArrayOf(0.22f, 0.14f, 0.18f, 1.00f)
@@ -1080,7 +1180,10 @@ data class CardTransitionMotionConfig(
                 bezierY2 = 1.00f,
             )
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             CardTransitionMotionPreset.LIVELY -> Standard.copy(
                 preset = preset, durationMillis = 380, returnDurationRatio = 310f / 380f,
                 springEnabled = true, springDamping = 0.88f, springStiffness = 420f,
@@ -1090,7 +1193,10 @@ data class CardTransitionMotionConfig(
                 curve = CardTransitionCurve.CUSTOM_BEZIER,
                 bezierX1 = 0.26f, bezierY1 = 0.44f, bezierX2 = 0.45f, bezierY2 = 1f,
             )
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             CardTransitionMotionPreset.CUSTOM -> Standard.copy(preset = CardTransitionMotionPreset.CUSTOM)
         }
     }
@@ -1175,12 +1281,18 @@ object CardTransitionPresetCodec {
             put("bezierX2", safe.bezierX2.toDouble())
             put("bezierY2", safe.bezierY2.toDouble())
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             safe.returnBezier?.let { put("returnBezier", it.css()) }
             put("springEnabled", safe.springEnabled)
             put("springDamping", safe.springDamping.toDouble())
             put("springStiffness", safe.springStiffness.toDouble())
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             put("blurRhythm", safe.blurRhythm.storageValue)
             put("largeScreenDurationScalingEnabled", safe.largeScreenDurationScalingEnabled)
         }
@@ -1200,12 +1312,18 @@ object CardTransitionPresetCodec {
             bezierX2 = obj.optDouble("bezierX2", defaults.bezierX2.toDouble()).toFloat(),
             bezierY2 = obj.optDouble("bezierY2", defaults.bezierY2.toDouble()).toFloat(),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             returnBezier = CardBezier.parse(obj.optString("returnBezier", "")),
             springEnabled = obj.optBoolean("springEnabled", false),
             springDamping = obj.optDouble("springDamping", 1.0).toFloat(),
             springStiffness = obj.optDouble("springStiffness", 360.0).toFloat(),
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             blurRhythm = CardTransitionBlurRhythm.fromStorageValue(obj.optString("blurRhythm", defaults.blurRhythm.storageValue)),
             largeScreenDurationScalingEnabled = obj.optBoolean("largeScreenDurationScalingEnabled", true),
         ).normalized()
@@ -1265,7 +1383,11 @@ data class HomeSettings(
     val gridColumnsSharedAcrossPages: Boolean = true,
     val pinchToChangeGridColumnsEnabled: Boolean = true, // [新增] 双指缩放切换网格列数
     val homeFeedCardWidthPreset: HomeFeedCardWidthPreset = HomeFeedCardWidthPreset.AUTO,
+<<<<<<< HEAD
     val homeFeedCardStyle: HomeFeedCardStyle = HomeFeedCardStyle.CURRENT,
+=======
+    val homeFeedCardStyle: HomeFeedCardStyle = HomeFeedCardStyle.DEFAULT,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val singleColumnCardStyle: SingleColumnCardStyle = SingleColumnCardStyle.HORIZONTAL,
     val homeHeroCarouselEnabled: Boolean = false,
     val homeHeroCarouselAutoplayEnabled: Boolean = false,
@@ -1277,8 +1399,13 @@ data class HomeSettings(
     val refreshLocatorPositionY: Float = 1f,
     val homeRefreshUndoVisible: Boolean = true, // 刷新后的撤销按钮默认开启，防止手滑丢失想看的视频
     val cardAnimationEnabled: Boolean = false,    //  卡片进场动画（默认关闭）
+<<<<<<< HEAD
     val cardTransitionEnabled: Boolean = false,   // 卡片展开过渡按需开启
     val cardTransitionMethod: CardTransitionMethod = CardTransitionMethod.AUTO,
+=======
+    val cardTransitionEnabled: Boolean = DEFAULT_CARD_TRANSITION_ENABLED,
+    val cardTransitionMethod: CardTransitionMethod = CardTransitionMethod.Default,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val cardTransitionMotionConfig: CardTransitionMotionConfig = CardTransitionMotionConfig.Standard,
     val cardRemovalDissolveMode: CardRemovalDissolveMode = CardRemovalDissolveMode.STANDARD,
     // [Retired] 旧的首页 feed「智能流畅优先」，固定关闭。
@@ -1477,16 +1604,33 @@ enum class HomeWallpaperEffectMode(val value: Int, private val defaultLabel: Str
 
 enum class HomeWallpaperEffectScope(val value: Int, private val defaultLabel: String) {
     HOME_ONLY(0, "仅首页"),
+<<<<<<< HEAD
     GLOBAL(1, "全局页面");
     val label: String
         get() = when (this) {
             HOME_ONLY -> R.string.appearance_wallpaper_scope_home
+=======
+    BROWSING(2, "浏览页面"),
+    GLOBAL(1, "全局页面");
+
+    val usesRootWallpaper: Boolean
+        get() = this != HOME_ONLY
+
+    val label: String
+        get() = when (this) {
+            HOME_ONLY -> R.string.appearance_wallpaper_scope_home
+            BROWSING -> R.string.appearance_wallpaper_scope_browsing
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             GLOBAL -> R.string.appearance_wallpaper_scope_global
             else -> null
         }?.let { localizedString(it, defaultLabel) } ?: defaultLabel
 
     companion object {
+<<<<<<< HEAD
         val DEFAULT = GLOBAL
+=======
+        val DEFAULT = BROWSING
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
         fun fromValue(value: Int): HomeWallpaperEffectScope =
             entries.find { it.value == value } ?: DEFAULT
@@ -1824,7 +1968,10 @@ data class AppNavigationSettings(
     val miuixPredictiveBackMaxProgressPercent: Int = 100,
     val settingsContainerMorphEnabled: Boolean = true,
     val liquidIndicatorWobbleEnabled: Boolean = true,
+<<<<<<< HEAD
     val liquidIndicatorDynamicLengthEnabled: Boolean = true,
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     // 编辑器保留原始配置，不能用运行时过滤后的可见项或生效策略反写用户选择。
     val bottomBarOrder: List<String> = listOf("HOME", "DYNAMIC", "HISTORY", "LISTEN_VIDEO", "PROFILE"),
     val bottomBarVisibleTabs: Set<String> = setOf("HOME", "DYNAMIC", "HISTORY", "LISTEN_VIDEO", "PROFILE"),

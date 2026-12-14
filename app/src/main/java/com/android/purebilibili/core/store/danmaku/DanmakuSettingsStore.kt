@@ -1047,6 +1047,24 @@ object DanmakuSettingsStore {
         }
     }
 
+<<<<<<< HEAD
+=======
+    internal data class SendPreferences(
+        val color: Int = 16_777_215,
+        val mode: Int = 1,
+        val fontSize: Int = 25,
+    )
+
+    internal fun sendPreferences(context: Context): Flow<SendPreferences> =
+        context.settingsDataStore.data.map { preferences ->
+            SendPreferences(
+                color = preferences[KEY_DANMAKU_SEND_COLOR] ?: 16_777_215,
+                mode = preferences[KEY_DANMAKU_SEND_MODE] ?: 1,
+                fontSize = preferences[KEY_DANMAKU_SEND_FONT_SIZE] ?: 25,
+            )
+        }.distinctUntilChanged()
+
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     fun getDanmakuSendColor(context: Context): Flow<Int> = context.settingsDataStore.data
         .map { preferences -> preferences[KEY_DANMAKU_SEND_COLOR] ?: 16777215 }.distinctUntilChanged()
 

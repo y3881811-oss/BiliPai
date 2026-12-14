@@ -41,6 +41,10 @@ import top.yukonga.miuix.kmp.nav.transition.NavRole
 import top.yukonga.miuix.kmp.nav.transition.NavSettle
 import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
 import top.yukonga.miuix.kmp.nav.transition.NavTransition
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.navigation3.landingVelocity
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import top.yukonga.miuix.kmp.nav.transition.NavTransitionScope
 import top.yukonga.miuix.kmp.nav.transition.NavSettlePhase
 
@@ -634,6 +638,11 @@ internal class MiuixVideoCardTransitionProgress(
 
     fun depthOrNull(): Float? = topScope?.let { spatialFrame(it).size }
 
+<<<<<<< HEAD
+=======
+    fun landingVelocity(): Float = topScope?.landingVelocity() ?: 0f
+
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     fun releaseVelocity(): Float = topScope?.settle?.releaseVelocity ?: 0f
 
     fun settleStateOrNull(): VideoCardTransitionSettleState? = settleState
@@ -698,12 +707,18 @@ internal fun resolveVideoHeroNavMotion(
         dampingRatio = dampingRatio, stiffness = stiffness, visibilityThreshold = .001f,
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
     val programmaticSpec = if (spec.usesExplicitCurveTween) {
 =======
     val programmaticSpec = if (
         if (returning) spec.usesExplicitReturnCurveTween else spec.usesExplicitEnterCurveTween
     ) {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val programmaticSpec = if (
+        if (returning) spec.usesExplicitReturnCurveTween else spec.usesExplicitEnterCurveTween
+    ) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         NavSettleSpec.Tween(
             durationMillis = if (returning) spec.returnDurationMillis else spec.enterDurationMillis,
             easing = if (returning) spec.returnSpatialSpec else spec.enterSpatialSpec,

@@ -495,6 +495,10 @@ class VideoPlaybackUseCaseQualitySwitchTest {
             result?.availableAudioQualities?.map { it.preferenceId }
         )
         assertEquals(hiResAudio, result?.cachedDash?.flac?.audio)
+<<<<<<< HEAD
+=======
+        assertEquals(setOf(30280, AUDIO_QUALITY_HI_RES), result?.cachedDashAudios?.map { it.id }?.toSet())
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     }
 
     @Test
@@ -539,6 +543,10 @@ class VideoPlaybackUseCaseQualitySwitchTest {
         )
 
         assertEquals(standardAudio.getValidUrl(), result?.audioUrl)
+<<<<<<< HEAD
+=======
+        assertEquals(listOf(standardAudio), result?.cachedDashAudios)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         assertEquals(listOf(30280), result?.adaptiveDashSource?.audioTracks?.map { it.id })
         assertEquals(30280, result?.selectedAudioQuality)
         assertEquals(AudioFallbackReason.REQUESTED_UNAVAILABLE, result?.audioFallbackReason)

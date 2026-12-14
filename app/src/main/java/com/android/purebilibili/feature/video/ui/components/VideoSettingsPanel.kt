@@ -455,6 +455,7 @@ internal fun VideoSettingsPanel(
         .collectAsStateWithLifecycle(initialValue = true
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
     val twoFingerVerticalSpeedEnabled by com.android.purebilibili.core.store.SettingsManager
         .getTwoFingerVerticalSpeedEnabled(context)
         .collectAsStateWithLifecycle(initialValue = false
@@ -465,6 +466,8 @@ internal fun VideoSettingsPanel(
         )
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val defaultPlaybackSpeed by com.android.purebilibili.core.store.SettingsManager
         .getDefaultPlaybackSpeed(context)
         .collectAsStateWithLifecycle(initialValue = 1.0f
@@ -1572,6 +1575,7 @@ internal fun VideoSettingsPanel(
 
             groups.item {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 Column(modifier = Modifier.fillMaxWidth()) {
                     VideoSettingsSwitchRow(
                         icon = flipVerticalIcon,
@@ -1602,6 +1606,9 @@ internal fun VideoSettingsPanel(
 =======
                 PlayerTwoFingerSpeedRows(context, scope, flipVerticalIcon, flipHorizontalIcon)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                PlayerTwoFingerSpeedRows(context, scope, flipVerticalIcon, flipHorizontalIcon)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 SettingsDivider()
             }
 
@@ -1806,7 +1813,10 @@ private fun SeekSecondsOptions(
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
 @Composable
 private fun PlayerTwoFingerSpeedRows(
@@ -1849,4 +1859,7 @@ private fun PlayerTwoFingerSpeedRows(
         )
     }
 }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94

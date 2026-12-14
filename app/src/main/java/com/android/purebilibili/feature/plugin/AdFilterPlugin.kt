@@ -68,6 +68,10 @@ import com.android.purebilibili.core.ui.ContainerLevel
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.util.localizedString
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
 private const val TAG = "AdFilterPlugin"
 private const val AD_FILTER_CUSTOM_LIST_PREVIEW_LIMIT = 3
@@ -620,7 +624,11 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
                     )
                 },
                 confirmButton = {
+<<<<<<< HEAD
                     AppTextButton(
+=======
+                    AppDialogAction(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         onClick = {
                             if (inputText.isNotBlank()) {
                                 blockedUpNames = blockedUpNames + inputText.trim()
@@ -640,7 +648,11 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
                     ) { AppText(stringResource(R.string.w15_add)) }
                 },
                 dismissButton = {
+<<<<<<< HEAD
                     AppTextButton(onClick = { showAddUpDialog = false; inputText = "" }) { AppText(stringResource(R.string.w15_cancel)) }
+=======
+                    AppDialogAction(onClick = { showAddUpDialog = false; inputText = "" }) { AppText(stringResource(R.string.w15_cancel)) }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 }
             )
         }
@@ -665,7 +677,11 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
                     )
                 },
                 confirmButton = {
+<<<<<<< HEAD
                     AppTextButton(
+=======
+                    AppDialogAction(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         onClick = {
                             if (inputText.isNotBlank()) {
                                 val keyword = inputText.trim()
@@ -679,7 +695,11 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
                     ) { AppText(stringResource(R.string.w15_add)) }
                 },
                 dismissButton = {
+<<<<<<< HEAD
                     AppTextButton(onClick = ::dismissKeywordDialog) { AppText(stringResource(R.string.w15_cancel)) }
+=======
+                    AppDialogAction(onClick = ::dismissKeywordDialog) { AppText(stringResource(R.string.w15_cancel)) }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 }
             )
         }
@@ -1067,7 +1087,11 @@ private fun AdFilterRecordDetailDialog(
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss) {
+=======
+            AppDialogAction(onClick = onDismiss) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 AppText(stringResource(R.string.w15_got_it))
             }
         }

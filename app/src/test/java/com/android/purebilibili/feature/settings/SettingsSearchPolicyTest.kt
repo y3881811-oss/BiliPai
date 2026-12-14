@@ -107,10 +107,17 @@ class SettingsSearchPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun queryByGlassKeyword_hitsAppearanceEntry() {
         val results = resolveSettingsSearchResults("玻璃")
 
         assertTrue(results.any { it.target == SettingsSearchTarget.APPEARANCE })
+=======
+    fun queryByGlassKeyword_hitsAnimationOrAppearanceEntry() {
+        val results = resolveSettingsSearchResults("玻璃")
+
+        assertTrue(results.any { it.target == SettingsSearchTarget.ANIMATION || it.target == SettingsSearchTarget.APPEARANCE })
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     }
 
     @Test

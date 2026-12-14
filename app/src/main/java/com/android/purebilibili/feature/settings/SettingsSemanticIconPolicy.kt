@@ -169,9 +169,13 @@ internal enum class SettingsIconRole(
     NAVIGATION_DOCK_PLACEMENT(R.drawable.ic_settings_navigation_dock_placement_24),
     LIST_SCOPED_SEARCH(R.drawable.ms_find_in_page_24, R.drawable.ph_list_magnifying_glass_24),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     FOREGROUND_NOTIFICATION(R.drawable.ms_dialogs_24, R.drawable.ph_app_window_24),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    FOREGROUND_NOTIFICATION(R.drawable.ms_dialogs_24, R.drawable.ph_app_window_24),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     NOTIFICATION_DELIVERY_MODE(R.drawable.ms_notification_settings_24, R.drawable.ph_bell_simple_ringing_24),
     HOME_UP_AVATAR(R.drawable.ms_account_circle_24, R.drawable.ph_user_circle_24),
     FULL_VIDEO_CARD_CONTENT(R.drawable.ms_notes_24, R.drawable.ph_article_24),
@@ -341,10 +345,15 @@ internal enum class SettingsIconRole(
     PROGRESS_RELATIVE_DRAG(R.drawable.ic_settings_progress_relative_drag_24),
     LONG_PRESS_SPEED_SLIDE(R.drawable.ms_swap_horiz_24, R.drawable.ph_sliders_24),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     TWO_FINGER_VERTICAL_SPEED(R.drawable.ms_swap_vert_24, R.drawable.ph_arrows_vertical_24),
     TWO_FINGER_HORIZONTAL_SPEED(R.drawable.ms_compare_arrows_24, R.drawable.ph_arrows_left_right_24),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    TWO_FINGER_VERTICAL_SPEED(R.drawable.ms_swap_vert_24, R.drawable.ph_arrows_vertical_24),
+    TWO_FINGER_HORIZONTAL_SPEED(R.drawable.ms_compare_arrows_24, R.drawable.ph_arrows_left_right_24),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     DOUBLE_TAP_JUMP_AHEAD(R.drawable.ms_skip_next_24, R.drawable.ph_skip_forward_24),
     FULLSCREEN_SWIPE_UP_MORE(R.drawable.ms_video_library_24, R.drawable.ph_file_video_24),
     PINCH_ZOOM_SNAP_BADGE(R.drawable.ms_zoom_out_map_24, R.drawable.ph_arrows_out_24),

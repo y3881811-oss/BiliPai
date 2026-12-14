@@ -10,9 +10,13 @@ import com.android.purebilibili.feature.video.ui.overlay.PlayerSponsorSegmentsPa
 import com.android.purebilibili.core.player.withAppVideoDecoderDiagnostics
 import com.android.purebilibili.core.player.withAppVideoDecoderPreference
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.state.applyAppPlaybackDefaults
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.feature.video.state.applyAppPlaybackDefaults
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import com.android.purebilibili.feature.video.state.withLocalFileLoadControl
 
 import com.android.purebilibili.feature.video.player.basicPlayerKeyboardShortcuts
@@ -46,6 +50,10 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.video.ui.overlay.playerLockSafeArea
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import com.android.purebilibili.core.ui.components.AppLazyColumn as LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -127,9 +135,14 @@ import com.android.purebilibili.feature.video.ui.components.rememberCompatibleVi
 import com.android.purebilibili.feature.video.ui.components.resolveVideoViewportLayout
 import com.android.purebilibili.feature.video.ui.components.schedulePlayerViewViewportRefresh
 import com.android.purebilibili.feature.video.ui.components.toVideoAspectRatio
+<<<<<<< HEAD
 import com.android.purebilibili.feature.video.ui.gesture.GestureLevelOverlayContent
 import com.android.purebilibili.feature.video.ui.gesture.SwipeToFullscreenHint
 import com.android.purebilibili.feature.video.ui.gesture.rememberGestureLevelOverlayStyle
+=======
+import com.android.purebilibili.feature.video.ui.gesture.GestureLevelOverlayHost
+import com.android.purebilibili.feature.video.ui.gesture.SwipeToFullscreenHint
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import com.android.purebilibili.core.util.AppFoldPosture
 import com.android.purebilibili.core.util.tabletopUpperViewportLayout
 import com.android.purebilibili.feature.video.ui.gesture.detectEdgeSafeDragGestures
@@ -146,9 +159,12 @@ import com.android.purebilibili.feature.video.ui.overlay.VideoProgressScrubbingC
 import com.android.purebilibili.feature.video.ui.overlay.resolveDoubleTapJumpAheadCandidate
 import com.android.purebilibili.feature.video.ui.overlay.resolveVideoProgressBarLayoutPolicy
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.video.ui.overlay.glass.VideoProgressBar as GlassVideoProgressBar
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 import com.android.purebilibili.feature.video.ui.overlay.resolveFullscreenLockButtonVisualState
 import com.android.purebilibili.feature.video.ui.overlay.nextFullscreenSeekFeedbackEvent
 import com.android.purebilibili.feature.video.ui.overlay.resolveFullscreenDoubleTapAction
@@ -242,6 +258,11 @@ import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.util.localizedString
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+import com.android.purebilibili.core.ui.AppDialogActionTone
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
 // Persists playback progress independently of the composable lifecycle.
 private val playbackPersistenceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -259,10 +280,14 @@ fun OfflineVideoPlayerScreen(
 ) {
     val context = LocalContext.current
 <<<<<<< HEAD
+<<<<<<< HEAD
     val activity = context as? Activity
 =======
     val activity = androidx.activity.compose.LocalActivity.current
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val activity = androidx.activity.compose.LocalActivity.current
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val displayContext = LocalAppWindowAdaptiveInfo.current.displayContext
     val appWindowAdaptiveInfo = LocalAppWindowAdaptiveInfo.current
     val audioManager = remember { context.getSystemService(Context.AUDIO_SERVICE) as AudioManager }
@@ -272,8 +297,11 @@ fun OfflineVideoPlayerScreen(
     val backIcon = rememberAppBackIcon()
     val commentIcon = rememberAppCommentIcon()
     val playIcon = rememberAppPlayIcon()
+<<<<<<< HEAD
     val gestureLevelOverlayStyle =
         rememberGestureLevelOverlayStyle(playerChromeProfile.tabPresentation)
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
     val tasks by DownloadManager.tasks.collectAsStateWithLifecycle()
     var currentTaskId by remember(taskId) { mutableStateOf(taskId) }
@@ -509,6 +537,7 @@ fun OfflineVideoPlayerScreen(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     // 创建播放器
     val player = remember(context, taskId) {
         ExoPlayer.Builder(context)
@@ -517,6 +546,11 @@ fun OfflineVideoPlayerScreen(
     val player = remember(context, taskId) {
         val created = ExoPlayer.Builder(context)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    // 创建播放器（与视频/番剧统一音频焦点、拔耳机暂停、快速 Seek 与组合中止释放兜底）
+    val player = remember(context, taskId) {
+        val created = ExoPlayer.Builder(context)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             .withLocalFileLoadControl()
             .setRenderersFactory(
                 com.android.purebilibili.core.player.createAppAudioRenderersFactory(context)
@@ -525,12 +559,15 @@ fun OfflineVideoPlayerScreen(
             )
             .experimentalSetDynamicSchedulingEnabled(true)
 <<<<<<< HEAD
+<<<<<<< HEAD
             .setWakeMode(
                 if (SettingsManager.getStopPlaybackOnExitSync(context)) C.WAKE_MODE_NONE else C.WAKE_MODE_LOCAL,
             )
             .build().withAppVideoDecoderDiagnostics(context)
     }
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             .applyAppPlaybackDefaults(
                 context = context,
                 wakeMode = if (SettingsManager.getStopPlaybackOnExitSync(context)) C.WAKE_MODE_NONE else C.WAKE_MODE_LOCAL,
@@ -539,7 +576,10 @@ fun OfflineVideoPlayerScreen(
             .withAppVideoDecoderDiagnostics(context)
         com.android.purebilibili.core.lifecycle.AbandonableResource(created) { it.release() }
     }.value
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val sponsorConfig by remember(context) { sponsorBlockPlaybackConfigFlow(context) }
         .collectAsStateWithLifecycle(initialValue = null)
     val sponsorLibraryRevision by LocalSponsorStore.revision.collectAsStateWithLifecycle()
@@ -636,11 +676,14 @@ fun OfflineVideoPlayerScreen(
         isAudioOnly = task.isAudioOnly
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
     val showDanmakuLayer = shouldShowOfflineDanmakuLayer(
         localSegmentCount = localDanmakuSource.totalFileCount,
         isAudioOnly = task.isAudioOnly,
         danmakuEnabled = danmakuEnabled
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val isOfflineInPipMode by rememberOfflinePipMode(activity)
     com.android.purebilibili.feature.video.player.PlayerBackgroundPlaybackLifecycleEffect(
         player, "offline:$currentTaskId", isOfflineInPipMode,
@@ -653,7 +696,10 @@ fun OfflineVideoPlayerScreen(
         danmakuEnabled = danmakuEnabled,
         inPip = isOfflineInPipMode,
         hideInPip = playerInteractionSettings.pipNoDanmakuEnabled,
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     )
     val localSubtitleSource = key(task.id) {
         produceState(LocalSubtitleSource(), task.localSubtitleManifestPath) {
@@ -1088,10 +1134,14 @@ fun OfflineVideoPlayerScreen(
                 ) return@launch
                 val canContinue = nextEpisode != null && player.playWhenReady
 <<<<<<< HEAD
+<<<<<<< HEAD
                 if (shouldAutoExitFullscreenOnPlaybackEnded(
 =======
                 if (!isOfflineInPipMode && shouldAutoExitFullscreenOnPlaybackEnded(
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                if (!isOfflineInPipMode && shouldAutoExitFullscreenOnPlaybackEnded(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         mode = playerInteractionSettings.autoExitFullscreenMode,
                         isFullscreen = isFullscreen,
                         playbackState = Player.STATE_ENDED,
@@ -1109,11 +1159,14 @@ fun OfflineVideoPlayerScreen(
     })
     val onPlaybackStarted: () -> Unit by rememberUpdatedState(newValue = {
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (!task.isAudioOnly && fullscreenForNextEpisode == null && !hasAutoEnteredFullscreen &&
             playerInteractionSettings.autoEnterFullscreenEnabled
         ) {
             hasAutoEnteredFullscreen = true
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         if (!task.isAudioOnly && !isOfflineInPipMode && !isFullscreen &&
             fullscreenForNextEpisode == null && !hasAutoEnteredFullscreen &&
             playerInteractionSettings.autoEnterFullscreenEnabled
@@ -1121,7 +1174,10 @@ fun OfflineVideoPlayerScreen(
             hasAutoEnteredFullscreen = true
             manualFullscreenRequested = true
             manualPortraitHoldActive = false
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             isFullscreen = true
         }
     })
@@ -1191,10 +1247,14 @@ fun OfflineVideoPlayerScreen(
         manualPortraitHoldActive = manualPortraitHoldActive,
         isInMultiWindowMode = isOfflineActivityInMultiWindowMode,
 <<<<<<< HEAD
+<<<<<<< HEAD
         isInPictureInPictureMode = false,
 =======
         isInPictureInPictureMode = isOfflineInPipMode,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        isInPictureInPictureMode = isOfflineInPipMode,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         landscapeHoldEnabled = landscapeHoldEnabled,
         rotationSensitivity = rotationSensitivity,
         onReleaseManualPortraitHold = { manualPortraitHoldActive = false },
@@ -1205,6 +1265,7 @@ fun OfflineVideoPlayerScreen(
         },
         onSensorExitToPortrait = { isFullscreen = false },
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
     val hideGlobalStatusBarOnDispose = com.android.purebilibili.core.ui.LocalHideGlobalStatusBar.current
     val latestAppOrientationPolicy by rememberUpdatedState(appOrientationPolicy)
@@ -1226,6 +1287,9 @@ fun OfflineVideoPlayerScreen(
 =======
     RestoreOfflineWindowOnDispose(activity, appOrientationPolicy)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    RestoreOfflineWindowOnDispose(activity, appOrientationPolicy)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
     DisposableEffect(player) {
         miniPlayerManager.retainPlayerForPage(player)
@@ -1363,6 +1427,11 @@ fun OfflineVideoPlayerScreen(
                     gestureMode = VideoGestureMode.None
                     if (playbackFailure != null || isScreenLocked) return@pointerInput
                     var dragStartX = 0f
+<<<<<<< HEAD
+=======
+                    var lastAppliedBrightness = -1f
+                    var lastAppliedVolumeStep = -1
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     val fullscreenSwipeThresholdPx = SwipeToFullscreenDragThresholdDp.toPx()
                     fullscreenSwipeProgress = 0f
                     detectEdgeSafeDragGestures(
@@ -1406,6 +1475,7 @@ fun OfflineVideoPlayerScreen(
 
                             if (currentWindowBrightness < 0) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 try {
                                     val sysBrightness = Settings.System.getInt(
                                         context.contentResolver,
@@ -1419,13 +1489,29 @@ fun OfflineVideoPlayerScreen(
                                 startBrightness = com.android.purebilibili.core.util.SystemBrightnessController
                                     .readSystemBrightnessFraction(context)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                startBrightness = com.android.purebilibili.core.util.SystemBrightnessController
+                                    .readSystemBrightnessFraction(context)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             } else {
                                 startBrightness = currentWindowBrightness
                             }
                         },
                         onDragEnd = {
                             when (gestureMode) {
+<<<<<<< HEAD
                                 VideoGestureMode.Seek -> seekToPosition(seekTargetTime)
+=======
+                                VideoGestureMode.Seek -> {
+                                    if (com.android.purebilibili.feature.video.ui.section.shouldCommitGestureSeek(
+                                            currentPositionMs = startPosition,
+                                            targetPositionMs = seekTargetTime,
+                                        )
+                                    ) {
+                                        seekToPosition(seekTargetTime)
+                                    }
+                                }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                 VideoGestureMode.SwipeToFullscreen -> {
                                     if (shouldTriggerFullscreenBySwipe(
                                             isFullscreen = isFullscreen,
@@ -1450,23 +1536,47 @@ fun OfflineVideoPlayerScreen(
                         },
                         onDrag = { _, dragAmount ->
                             if (isGestureVisible) {
+<<<<<<< HEAD
                                 // 确定手势类型
                                 if (gestureMode == VideoGestureMode.None) {
                                     if (abs(dragAmount.x) > abs(dragAmount.y)) {
+=======
+                                // 累积拖动距离后再判向，避免单帧噪声导致斜划误判
+                                if (gestureMode == VideoGestureMode.None) {
+                                    totalDragDistanceX += dragAmount.x
+                                    totalDragDistanceY -= dragAmount.y
+                                    val minDragThreshold = 20.dp.toPx()
+                                    if (kotlin.math.hypot(totalDragDistanceX, totalDragDistanceY) < minDragThreshold) {
+                                        return@detectEdgeSafeDragGestures
+                                    }
+                                    if (com.android.purebilibili.feature.video.ui.section.shouldEngageHorizontalPlayerSeek(
+                                            totalDragDistanceX = totalDragDistanceX,
+                                            totalDragDistanceY = -totalDragDistanceY,
+                                        )
+                                    ) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                         gestureMode = VideoGestureMode.Seek
                                     } else {
                                         gestureMode = resolveVerticalGestureMode(
                                             isFullscreen = isFullscreen,
+<<<<<<< HEAD
                                             isSwipeUp = dragAmount.y < 0,
+=======
+                                            isSwipeUp = totalDragDistanceY > 0f,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                             startX = dragStartX,
                                             leftZoneEnd = size.width * 0.3f,
                                             rightZoneStart = size.width * 0.7f,
                                             portraitSwipeToFullscreenEnabled = !task.isAudioOnly &&
+<<<<<<< HEAD
                                                 !playerInteractionSettings.fullscreenGestureReverse &&
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                                 playerInteractionSettings.portraitSwipeToFullscreenEnabled,
                                             centerSwipeToFullscreenEnabled = !task.isAudioOnly &&
                                                 playerInteractionSettings.centerSwipeToFullscreenEnabled,
                                             slideVolumeBrightnessEnabled = playerInteractionSettings.slideVolumeBrightnessEnabled,
+<<<<<<< HEAD
                                         )
                                         when (gestureMode) {
                                             VideoGestureMode.None -> isGestureVisible = false
@@ -1480,6 +1590,42 @@ fun OfflineVideoPlayerScreen(
                                 when (gestureMode) {
                                     VideoGestureMode.Seek -> {
                                         totalDragDistanceX += dragAmount.x
+=======
+                                            reverseGesture = playerInteractionSettings.fullscreenGestureReverse,
+                                        )
+                                        when (gestureMode) {
+                                            VideoGestureMode.None -> isGestureVisible = false
+                                            VideoGestureMode.Brightness -> {
+                                                val initialBrightness = startBrightness.coerceIn(0f, 1f)
+                                                gesturePercent = initialBrightness
+                                                lastAppliedBrightness = initialBrightness
+                                                return@detectEdgeSafeDragGestures
+                                            }
+                                            VideoGestureMode.Volume -> {
+                                                gesturePercent = if (maxVolume > 0) {
+                                                    (startVolume.toFloat() / maxVolume.toFloat()).coerceIn(0f, 1f)
+                                                } else {
+                                                    0f
+                                                }
+                                                lastAppliedVolumeStep = startVolume
+                                                return@detectEdgeSafeDragGestures
+                                            }
+                                            else -> Unit
+                                        }
+                                    }
+                                } else {
+                                    totalDragDistanceX += dragAmount.x
+                                    totalDragDistanceY -= dragAmount.y
+                                }
+
+                                val gestureHeightPx = com.android.purebilibili.feature.video.ui.section
+                                    .resolveVerticalLevelGestureHeightPx(
+                                        containerHeightPx = size.height.toFloat(),
+                                        minBaselinePx = 220.dp.toPx(),
+                                    )
+                                when (gestureMode) {
+                                    VideoGestureMode.Seek -> {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                         val duration = player.duration.coerceAtLeast(0L)
                                         val seekDelta = resolveHorizontalSeekDeltaMs(
                                             totalDragDistanceX = totalDragDistanceX,
@@ -1494,6 +1640,7 @@ fun OfflineVideoPlayerScreen(
                                         }
                                     }
                                     VideoGestureMode.Brightness -> {
+<<<<<<< HEAD
                                         totalDragDistanceY -= dragAmount.y
                                         val deltaPercent = totalDragDistanceY / size.height *
                                             playerInteractionSettings.gestureSensitivity
@@ -1533,6 +1680,49 @@ fun OfflineVideoPlayerScreen(
                                     }
                                     VideoGestureMode.SwipeToFullscreen -> {
                                         totalDragDistanceY -= dragAmount.y
+=======
+                                        val newBrightness = com.android.purebilibili.feature.video.ui.section
+                                            .resolveIncrementalLevelGestureValue(
+                                                currentFraction = gesturePercent,
+                                                dragDeltaY = dragAmount.y,
+                                                gestureHeightPx = gestureHeightPx,
+                                                gestureSensitivity = playerInteractionSettings.gestureSensitivity,
+                                            )
+                                        gesturePercent = newBrightness
+                                        if (com.android.purebilibili.feature.video.ui.section
+                                                .shouldApplyGestureBrightnessUpdate(newBrightness, lastAppliedBrightness)
+                                        ) {
+                                            getActivity()?.window?.attributes = getActivity()?.window?.attributes?.apply {
+                                                screenBrightness = newBrightness
+                                            }
+                                            if (playerInteractionSettings.setSystemBrightnessEnabled) {
+                                                com.android.purebilibili.core.util.SystemBrightnessController
+                                                    .writeSystemBrightnessFraction(context, newBrightness)
+                                            }
+                                            lastAppliedBrightness = newBrightness
+                                        }
+                                    }
+                                    VideoGestureMode.Volume -> {
+                                        val newVolPercent = com.android.purebilibili.feature.video.ui.section
+                                            .resolveIncrementalLevelGestureValue(
+                                                currentFraction = gesturePercent,
+                                                dragDeltaY = dragAmount.y,
+                                                gestureHeightPx = gestureHeightPx,
+                                                gestureSensitivity = playerInteractionSettings.gestureSensitivity,
+                                            )
+                                        gesturePercent = newVolPercent
+                                        val targetVol = com.android.purebilibili.feature.video.ui.section
+                                            .resolveVolumeStreamStepFromContinuousFraction(
+                                                volumeFraction = newVolPercent,
+                                                maxVolumeStep = maxVolume,
+                                            )
+                                        if (targetVol != lastAppliedVolumeStep) {
+                                            audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, targetVol, 0)
+                                            lastAppliedVolumeStep = targetVol
+                                        }
+                                    }
+                                    VideoGestureMode.SwipeToFullscreen -> {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                         fullscreenSwipeProgress = resolveSwipeToFullscreenHintFraction(
                                             isFullscreen = isFullscreen,
                                             reverseGesture = playerInteractionSettings.fullscreenGestureReverse,
@@ -1740,10 +1930,14 @@ fun OfflineVideoPlayerScreen(
                         player = player,
                         isFullscreen = isFullscreen,
 <<<<<<< HEAD
+<<<<<<< HEAD
                         isInPipMode = false,
 =======
                         isInPipMode = isOfflineInPipMode,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        isInPipMode = isOfflineInPipMode,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         isScreenLocked = isScreenLocked,
                         twoFingerSpeedMode = twoFingerSpeedMode,
                         playbackSpeedOptions = playbackSpeedOptions,
@@ -1853,6 +2047,7 @@ fun OfflineVideoPlayerScreen(
                 val useIndependentDanmakuSurface = shouldUseIndependentDanmakuSurface(
                     useTextureVideoSurface = useTextureSurface,
                     anime4kActive = false,
+<<<<<<< HEAD
                     capturePlayerPage = false,
 <<<<<<< HEAD
                     isInPipMode = false,
@@ -1862,6 +2057,13 @@ fun OfflineVideoPlayerScreen(
                 )
                 val danmakuOverlayVisible = showDanmakuLayer && sharedDanmakuVisible
                 val danmakuTargetFrameRateHz = rememberPlayerDanmakuTargetFrameRateHz(
+=======
+                    isInPipMode = isOfflineInPipMode,
+                )
+                val danmakuOverlayVisible = showDanmakuLayer && sharedDanmakuVisible
+                val danmakuTargetFrameRateHz = rememberPlayerDanmakuTargetFrameRateHz(
+                    danmakuRenderLoad = danmakuManager.danmakuRenderLoad,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     player = player,
                     isPlaying = isPlaying && danmakuOverlayVisible && !task.isAudioOnly,
                     videoSurfaceView = playerView?.videoSurfaceView,
@@ -1937,6 +2139,7 @@ fun OfflineVideoPlayerScreen(
             }
 
             // 3. 手势指示器（亮度/音量/进度）
+<<<<<<< HEAD
             if (isGestureVisible) {
                 if (gestureMode == VideoGestureMode.Seek) {
                     Box(
@@ -1999,6 +2202,45 @@ fun OfflineVideoPlayerScreen(
                     }
                 }
             }
+=======
+            if (isGestureVisible && gestureMode == VideoGestureMode.Seek) {
+                Box(
+                    modifier = Modifier.align(Alignment.Center),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        val durationSeconds = (player.duration / 1000).coerceAtLeast(1)
+                        val targetSeconds = (seekTargetTime / 1000).toInt()
+                        AppText(
+                            text = "${FormatUtils.formatDuration(targetSeconds)} / ${FormatUtils.formatDuration(durationSeconds.toInt())}",
+                            color = Color.White,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                        val deltaSeconds = (seekTargetTime - startPosition) / 1000
+                        val sign = if (deltaSeconds > 0) "+" else ""
+                        if (deltaSeconds != 0L) {
+                            AppText(
+                                text = "($sign${deltaSeconds}s)",
+                                color = com.android.purebilibili.core.ui.MediaContrastPalette.Foreground,
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                    }
+                }
+            }
+            val offlinePlayerGlassEnabled = LocalAppThemeConfig.current.playerGlassEnabled
+            GestureLevelOverlayHost(
+                visible = isGestureVisible &&
+                    (gestureMode == VideoGestureMode.Brightness || gestureMode == VideoGestureMode.Volume),
+                mode = gestureMode,
+                percent = gesturePercent,
+                compact = !isFullscreen,
+                glassBackdrop = com.android.purebilibili.feature.video.ui.overlay.LocalPlayerPageBackdrop.current
+                    .takeIf { offlinePlayerGlassEnabled },
+                glassEnabled = offlinePlayerGlassEnabled,
+            )
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
             PlayerSeekFeedback(
                 visible = seekFeedbackVisible,
@@ -2013,10 +2255,14 @@ fun OfflineVideoPlayerScreen(
                 enabled = doubleTapJumpAheadEnabled && playbackFailure == null,
                 isFullscreen = isFullscreen,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 isInPipMode = false,
 =======
                 isInPipMode = isOfflineInPipMode,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                isInPipMode = isOfflineInPipMode,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 isScreenLocked = isScreenLocked,
                 onJumpAhead = ::seekToPosition,
                 onClearCandidate = { jumpAheadCandidate = null },
@@ -2199,14 +2445,19 @@ fun OfflineVideoPlayerScreen(
             val offlineDensity = LocalDensity.current
             val offlineConfig = LocalConfiguration.current
 <<<<<<< HEAD
+<<<<<<< HEAD
             val offlineTabletopUpperHeightDp = if (appWindowAdaptiveInfo.posture == AppFoldPosture.Tabletop) {
 =======
             val offlineTabletopPolicy = if (appWindowAdaptiveInfo.posture == AppFoldPosture.Tabletop) {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            val offlineTabletopPolicy = if (appWindowAdaptiveInfo.posture == AppFoldPosture.Tabletop) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 com.android.purebilibili.core.util.resolvePlayerTabletopLayoutPolicy(
                     foldPosture = appWindowAdaptiveInfo.posture,
                     hingeOrientation = appWindowAdaptiveInfo.foldingFeature.hingeOrientation,
                     hingeTopPx = appWindowAdaptiveInfo.foldingFeature.hingeBounds?.top,
+<<<<<<< HEAD
 <<<<<<< HEAD
                     windowWidthPx = with(offlineDensity) { offlineConfig.screenWidthDp.dp.roundToPx() },
                     windowHeightPx = with(offlineDensity) { offlineConfig.screenHeightDp.dp.roundToPx() },
@@ -2217,6 +2468,8 @@ fun OfflineVideoPlayerScreen(
                 modifier = if (offlineTabletopUpperHeightDp != null) {
                     Modifier.fillMaxSize().padding(top = offlineTabletopUpperHeightDp, bottom = 72.dp)
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     hingeBottomPx = appWindowAdaptiveInfo.foldingFeature.hingeBounds?.bottom,
                     windowWidthPx = with(offlineDensity) { offlineConfig.screenWidthDp.dp.roundToPx() },
                     windowHeightPx = with(offlineDensity) { offlineConfig.screenHeightDp.dp.roundToPx() },
@@ -2227,22 +2480,33 @@ fun OfflineVideoPlayerScreen(
             Box(
                 modifier = if (offlineTabletopLowerTopDp != null) {
                     Modifier.fillMaxSize().padding(top = offlineTabletopLowerTopDp, bottom = 72.dp)
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 } else {
                     Modifier.fillMaxSize()
                 },
             ) {
                 AnimatedVisibility(
 <<<<<<< HEAD
+<<<<<<< HEAD
                     visible = isFullscreen && showControls && playbackFailure == null &&
 =======
                     visible = isFullscreen && (showControls || offlineTabletopLowerTopDp != null) && playbackFailure == null &&
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    visible = isFullscreen && (showControls || offlineTabletopLowerTopDp != null) && playbackFailure == null &&
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         (playerOverlaySettings.showFullscreenLockButton || isScreenLocked),
                     enter = fadeIn(),
                     exit = fadeOut(),
                     modifier = Modifier.align(Alignment.CenterStart)
+<<<<<<< HEAD
                         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Start))
+=======
+                        .playerLockSafeArea(WindowInsets.safeDrawing)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         .padding(start = 4.dp),
                 ) {
                     PlayerControlsBackdropHost(enabled = LocalAppThemeConfig.current.playerGlassEnabled) {
@@ -2925,17 +3189,30 @@ private fun OfflineEpisodePickerSheet(
             title = { AppText(stringResource(R.string.w13_offline_delete_title)) },
             text = { AppText(stringResource(R.string.w13_offline_delete_confirm_fmt, target.episodeLabel ?: target.title)) },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     onClick = {
                         pendingDeleteEpisode = null
                         onDeleteEpisode?.invoke(target)
                     },
+<<<<<<< HEAD
                 ) {
                     AppText(stringResource(R.string.w13_delete), color = AppContentColors.error())
                 }
             },
             dismissButton = {
                 AppTextButton(onClick = { pendingDeleteEpisode = null }) {
+=======
+                 tone = AppDialogActionTone.DESTRUCTIVE) {
+                    AppText(stringResource(R.string.w13_delete))
+                }
+            },
+            dismissButton = {
+                AppDialogAction(onClick = { pendingDeleteEpisode = null }) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     AppText(stringResource(R.string.w13_cancel))
                 }
             },
@@ -3180,6 +3457,7 @@ private fun OfflineProgressBar(
         LocalPlayerControlGlassEnabled provides playerGlassEnabled,
     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (playerGlassEnabled) {
             GlassVideoProgressBar(
                 currentPosition = progress.current,
@@ -3211,6 +3489,8 @@ private fun OfflineProgressBar(
                 onSeekDragCancel = { isScrubbing = false },
             )
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         VideoProgressBar(
             currentPosition = progress.current,
             displayPositionMs = progress.current,
@@ -3264,7 +3544,10 @@ private fun RestoreOfflineWindowOnDispose(
                     hideGlobalStatusBar = hideGlobalStatusBarOnDispose,
                 )
             }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         }
     }
 }

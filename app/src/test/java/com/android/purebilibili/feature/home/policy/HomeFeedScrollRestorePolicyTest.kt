@@ -9,6 +9,25 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class HomeFeedScrollRestorePolicyTest {
+<<<<<<< HEAD
+=======
+    @Test
+    fun returnTracksMovedVideoWithoutReusingPixelsAcrossLayoutChanges() {
+        val anchor = captureHomeFeedScrollAnchor(
+            HomeCategory.RECOMMEND, PopularSubCategory.COMPREHENSIVE,
+            firstVisibleItemIndex = 8, firstVisibleItemScrollOffset = 47, headerOffsetPx = -12f,
+            firstVisibleVideoKey = "home_video_BV1_0", viewportWidthPx = 1080, columns = 2,
+        )
+        val moved = requireNotNull(anchor.resolveReturnTarget(11, true, 1080, 2))
+        assertEquals(11, moved.firstVisibleItemIndex)
+        assertEquals(47, moved.firstVisibleItemScrollOffset)
+        assertEquals(0, anchor.resolveReturnTarget(11, false, 1080, 2)?.firstVisibleItemScrollOffset)
+        assertEquals(0, anchor.resolveReturnTarget(11, true, 540, 2)?.firstVisibleItemScrollOffset)
+        assertEquals(0, anchor.resolveReturnTarget(11, true, 1080, 3)?.firstVisibleItemScrollOffset)
+        assertEquals(null, anchor.resolveReturnTarget(null, true, 1080, 2))
+    }
+
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
     @Test
     fun changingLayoutKeepsItsOwnViewportInsteadOfApplyingTheOtherLayoutsIndex() {

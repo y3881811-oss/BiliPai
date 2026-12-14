@@ -222,12 +222,21 @@ private fun RuleEditor(
     ) }
     var action by remember { mutableStateOf(rule.action) }
 
+<<<<<<< HEAD
+=======
+    val wallpaperVisible = com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible.current
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     AppSurface(
         modifier = Modifier
             .fillMaxWidth()
             .clip(AppShapes.container(ContainerLevel.Card)),
+<<<<<<< HEAD
         color = AppSurfaceTokens.cardContainer(),
         tonalElevation = 2.dp
+=======
+        color = com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor(),
+        tonalElevation = if (wallpaperVisible) 0.dp else 2.dp
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     ) {
         Column(
             modifier = Modifier.padding(16.dp),

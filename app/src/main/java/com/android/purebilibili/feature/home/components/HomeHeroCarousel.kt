@@ -430,6 +430,10 @@ private fun HomeHeroCarouselCard(
         }
         cardCoordsRef.value?.takeIf { it.isAttached }?.videoCardSourceBoundsInRoot()?.let { bounds ->
             CardPositionManager.recordVideoCardPosition(
+<<<<<<< HEAD
+=======
+                clickNs = sourceInteraction.clickTimeNs(),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 bvid = video.bvid,
                 sourceRoute = sourceRoute,
                 bounds = bounds,

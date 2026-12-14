@@ -420,6 +420,7 @@ fun DynamicScreen(
         handledScrollAccountGeneration = accountIdentity.generation
     }
     val selfFace = selfUser?.takeIf { it.uid == selfUid }?.face.orEmpty()
+<<<<<<< HEAD
     val displayUsers = remember(followedUsers, selfUid, selfFace) {
         resolveDynamicUpPanelUsers(
             users = followedUsers,
@@ -430,6 +431,20 @@ fun DynamicScreen(
     val isSidebarExpanded by viewModel.isSidebarExpanded.collectAsStateWithLifecycle()
     val showHiddenUsers by viewModel.showHiddenUsers.collectAsStateWithLifecycle()
     val hiddenUserIds by viewModel.hiddenUserIds.collectAsStateWithLifecycle()
+=======
+    val showHiddenUsers by viewModel.showHiddenUsers.collectAsStateWithLifecycle()
+    val hiddenUserIds by viewModel.hiddenUserIds.collectAsStateWithLifecycle()
+    val displayUsers = remember(followedUsers, selfUid, selfFace, hiddenUserIds, showHiddenUsers) {
+        resolveDynamicUpPanelUsers(
+            users = followedUsers,
+            selfUid = selfUid,
+            selfFace = selfFace,
+            hiddenUserIds = hiddenUserIds,
+            showHidden = showHiddenUsers,
+        )
+    }
+    val isSidebarExpanded by viewModel.isSidebarExpanded.collectAsStateWithLifecycle()
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val selectedTab by viewModel.selectedTab.collectAsStateWithLifecycle()
     val selectedUserName = remember(displayUsers, selectedUserId) {
         displayUsers.firstOrNull { it.uid == selectedUserId }?.name.orEmpty()
@@ -2323,7 +2338,11 @@ private fun HorizontalUserList(
                 },
             ) { user ->
                 val isSelected = isDynamicUpPanelItemSelected(selectedUserId, user.uid)
+<<<<<<< HEAD
                 val isShortcut = isDynamicUpPanelShortcut(user.uid, selfUid)
+=======
+                val menu = resolveDynamicUpPanelMenu(user.uid, selfUid)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 var showMenu by remember { mutableStateOf(false) }
                 val glassMenuAvailable = com.android.purebilibili.core.ui.components.appGlassMenuAvailable()
                 val displayName = if (user.isHidden) {
@@ -2343,13 +2362,21 @@ private fun HorizontalUserList(
                     label = "horizontalUserFocusAlpha",
                 )
 
+<<<<<<< HEAD
                 DynamicUserMenuAnchor(user, enabled = !isShortcut, onOpen = { showMenu = true }) { avatarModifier, menuSource ->
+=======
+                DynamicUserMenuAnchor(user, enabled = menu.canHide, onOpen = { showMenu = true }) { avatarModifier, menuSource ->
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier
                             .appCombinedClickable(
                                 onClick = appActionWithFeedback { onUserClick(user.uid) },
+<<<<<<< HEAD
                                 onLongClick = if (glassMenuAvailable) null else ({ if (!isShortcut) showMenu = true })
+=======
+                                onLongClick = if (glassMenuAvailable || !menu.canHide) null else ({ showMenu = true })
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             )
                             .padding(AppSpacingTokens.ExtraSmall)
                             .graphicsLayer { alpha = animatedAlpha }
@@ -2392,7 +2419,11 @@ private fun HorizontalUserList(
                                                 AppContentColors.accent(),
                                                 CircleShape
                                             )
+<<<<<<< HEAD
                                             // 直播态保留主题色圆环，未读更新统一由左下角小红点提示。
+=======
+                                            // 直播态保留主题色圆环，未读更新统一由右上角小红点提示。
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                             user.isLive -> Modifier.border(
                                                 2.dp,
                                                 AppContentColors.accent(),
@@ -2422,10 +2453,17 @@ private fun HorizontalUserList(
                                     )
                                 }
                             }
+<<<<<<< HEAD
                             // UP 未读更新提示：有新动态时在头像左下角显示带描边小红点
                             if (hasUpdate) {
                                 com.android.purebilibili.feature.dynamic.components.DynamicUpUpdateRedDot(
                                     modifier = Modifier.align(Alignment.BottomStart)
+=======
+                            // UP 未读更新提示：有新动态时在头像右上角显示带描边小红点
+                            if (hasUpdate) {
+                                com.android.purebilibili.feature.dynamic.components.DynamicUpUpdateRedDot(
+                                    modifier = Modifier.align(Alignment.TopEnd)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                 )
                             }
                         }
@@ -2436,6 +2474,7 @@ private fun HorizontalUserList(
                         onDismissRequest = { showMenu = false },
                         glassSource = menuSource,
                     ) {
+<<<<<<< HEAD
                         AppDropdownMenuItem(
                             text = { AppText(stringResource(if (user.isPinned) R.string.sm_dyn_unpin else R.string.sm_dyn_pin)) },
                             onClick = {
@@ -2443,6 +2482,17 @@ private fun HorizontalUserList(
                                 onTogglePin(user.uid)
                             }
                         )
+=======
+                        if (menu.canPin) {
+                            AppDropdownMenuItem(
+                                text = { AppText(stringResource(if (user.isPinned) R.string.sm_dyn_unpin else R.string.sm_dyn_pin)) },
+                                onClick = {
+                                    showMenu = false
+                                    onTogglePin(user.uid)
+                                }
+                            )
+                        }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         AppDropdownMenuItem(
                             text = { AppText(stringResource(if (user.isHidden) R.string.sm_dyn_unhide else R.string.sm_dyn_hide)) },
                             onClick = {

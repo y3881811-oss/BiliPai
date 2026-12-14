@@ -97,8 +97,15 @@ class AppThemeEndpointPolicyTest {
                     endpoint.material.secondaryContainer,
                 ) >= ACCESSIBLE_TEXT_MIN_CONTRAST
             )
+<<<<<<< HEAD
             assertEquals(endpoint.material, glass.material)
             assertEquals(endpoint.miuix, glass.miuix)
+=======
+            assertEquals(endpoint.material.primary, glass.material.primary)
+            assertEquals(endpoint.material.onPrimary, glass.material.onPrimary)
+            assertEquals(endpoint.material.primaryContainer, glass.material.primaryContainer)
+            assertEquals(endpoint.material.secondaryContainer, glass.material.secondaryContainer)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             assertEquals(endpoint.liquidAccent, glass.liquidAccent)
         }
     }

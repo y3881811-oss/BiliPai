@@ -120,7 +120,11 @@ internal fun BangumiCommentPanel(
     }
     val hideSortDock by remember(context) {
         SettingsManager.getVideoDetailChromeScrollHideEnabled(context)
+<<<<<<< HEAD
     }.collectAsStateWithLifecycle(initialValue = false)
+=======
+    }.collectAsStateWithLifecycle(initialValue = true)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val headerCollapsePx = remember(listState) { mutableFloatStateOf(0f) }
     val headerScroll = rememberVideoCommentHeaderScrollConnection(
         listState = listState,

@@ -6,6 +6,20 @@ import kotlin.test.assertNull
 
 class VideoLoadTimelineTest {
     @Test
+<<<<<<< HEAD
+=======
+    fun switchingMediaDoesNotReuseThePreviousClickClock() {
+        val timeline = VideoLoadTimeline { 100L }
+        timeline.start(1L, clickNs = 42L)
+        assertEquals(42L, timeline.clickFor(1L))
+        timeline.start(2L)
+        assertNull(timeline.clickFor(2L))
+        assertNull(timeline.clickFor(1L))
+        assertNull(timeline.mark(VideoLoadStage.DETAILS_READY, 1L))
+    }
+
+    @Test
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     fun recommendationRequestAndResultStagesAreOnlyRecordedOnce() {
         var nowMs = 0L
         val timeline = VideoLoadTimeline { nowMs }

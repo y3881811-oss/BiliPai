@@ -197,19 +197,28 @@ internal fun Activity.applyPlayerRequestedOrientation(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 全屏播放器 tabletop 分区：上屏容纳画面与弹幕，下屏容纳控制条。 */
 =======
 /** 全屏播放器 tabletop 分区：上屏容纳画面与弹幕，下屏从铰链下缘起容纳控制条。 */
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+/** 全屏播放器 tabletop 分区：上屏容纳画面与弹幕，下屏从铰链下缘起容纳控制条。 */
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 internal data class PlayerTabletopLayoutPolicy(
     val isTabletop: Boolean,
     /** 铰链上缘以上分区的 dp 高度；null 表示不分区（沿用整窗布局）。 */
     val videoHostHeightDp: Int?,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     /** 铰链下缘以下控制区的起始 dp 偏移；物理铰链时大于 videoHostHeightDp，软折痕时与之相等。 */
     val lowerControlTopDp: Int? = videoHostHeightDp,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    /** 铰链下缘以下控制区的起始 dp 偏移；物理铰链时大于 videoHostHeightDp，软折痕时与之相等。 */
+    val lowerControlTopDp: Int? = videoHostHeightDp,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 )
 
 internal const val PLAYER_TABLETOP_MIN_VIDEO_HOST_DP = 200
@@ -223,9 +232,13 @@ internal fun resolvePlayerTabletopLayoutPolicy(
     windowHeightPx: Int,
     density: Float,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     hingeBottomPx: Int? = hingeTopPx,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    hingeBottomPx: Int? = hingeTopPx,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 ): PlayerTabletopLayoutPolicy {
     val postureUsable = foldPosture == AppFoldPosture.Tabletop &&
         hingeOrientation == AppHingeOrientation.Horizontal &&
@@ -233,11 +246,14 @@ internal fun resolvePlayerTabletopLayoutPolicy(
         windowWidthPx > 0 && windowHeightPx > 0 && density > 0f
     if (!postureUsable) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         return PlayerTabletopLayoutPolicy(isTabletop = false, videoHostHeightDp = null)
     }
     // FoldingFeature.bounds 位于窗口坐标系（px），铰链上缘即上屏高度上限。
     val hingeTopDp = (hingeTopPx / density).toInt()
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         return PlayerTabletopLayoutPolicy(
             isTabletop = false,
             videoHostHeightDp = null,
@@ -247,16 +263,22 @@ internal fun resolvePlayerTabletopLayoutPolicy(
     // FoldingFeature.bounds 位于窗口坐标系（px），铰链上缘即上屏高度上限，下缘即下屏控制区起点。
     val hingeTopDp = (hingeTopPx / density).toInt()
     val rawHingeBottomDp = ((hingeBottomPx ?: hingeTopPx) / density).toInt().coerceAtLeast(hingeTopDp)
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val windowHeightDp = (windowHeightPx / density).toInt()
     val videoHostHeightDp = hingeTopDp
         .coerceAtMost(windowHeightDp - PLAYER_TABLETOP_MIN_BOTTOM_PANE_DP)
         .takeIf { it >= PLAYER_TABLETOP_MIN_VIDEO_HOST_DP }
 <<<<<<< HEAD
+<<<<<<< HEAD
     return PlayerTabletopLayoutPolicy(
         isTabletop = videoHostHeightDp != null,
         videoHostHeightDp = videoHostHeightDp,
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val lowerControlTopDp = videoHostHeightDp?.let { upperDp ->
         rawHingeBottomDp
             .coerceAtLeast(upperDp)
@@ -266,7 +288,10 @@ internal fun resolvePlayerTabletopLayoutPolicy(
         isTabletop = videoHostHeightDp != null,
         videoHostHeightDp = videoHostHeightDp,
         lowerControlTopDp = lowerControlTopDp,
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     )
 }
 
@@ -274,11 +299,17 @@ internal fun resolvePlayerTabletopLayoutPolicy(
 internal val LocalTabletopVideoHostHeightDp = compositionLocalOf<Dp?> { null }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 /** 全屏悬停态（Tabletop）下屏控制区起点（铰链下缘）；null 表示非悬停态。 */
 internal val LocalTabletopLowerControlTopDp = compositionLocalOf<Dp?> { null }
 
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+/** 全屏悬停态（Tabletop）下屏控制区起点（铰链下缘）；null 表示非悬停态。 */
+internal val LocalTabletopLowerControlTopDp = compositionLocalOf<Dp?> { null }
+
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 /**
  * 将媒体或上屏浮层约束到铰链上方的上半屏区域，同时保持外层占位高度不变，
  * 供各播放器统一复用，避免画面、弹幕与手势/加载指示器横跨水平折痕。

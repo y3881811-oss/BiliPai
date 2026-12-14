@@ -94,6 +94,11 @@ import com.android.purebilibili.navigation3.LocalNavigationControlMotionGroup
 import com.android.purebilibili.navigation3.rememberNavigationControlMotionGroup
 import com.android.purebilibili.navigation3.rememberSystemWindowNavigationControl
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+import com.android.purebilibili.core.ui.AppDialogActionTone
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
 /**
  *  离线缓存列表页面
@@ -376,6 +381,7 @@ fun DownloadListScreen(
                 AppTopBar(
                     title = if (selectionMode) stringResource(R.string.sm_dl_selected_count, selectedCompletedIds.size) else stringResource(R.string.sm_dl_title),
                     navigationIcon = {
+<<<<<<< HEAD
                         AppIconButton(onClick = {
                             if (selectionMode) {
                                 if (!deletingBatch) exitSelection()
@@ -386,6 +392,19 @@ fun DownloadListScreen(
                                 contentDescription = stringResource(if (selectionMode) R.string.sm_dl_exit_selection else R.string.common_back),
                             )
                         }
+=======
+                        com.android.purebilibili.core.ui.transition.AppTopBarBackCapsule(
+                            onClick = {
+                                if (selectionMode) {
+                                    if (!deletingBatch) exitSelection()
+                                } else onBack()
+                            },
+                            contentDescription = stringResource(if (selectionMode) R.string.sm_dl_exit_selection else R.string.common_back),
+                            allowAutoLabel = !selectionMode,
+                            icon = if (selectionMode) Icons.Outlined.Close else rememberAppBackIcon(),
+                            isCloseIcon = selectionMode,
+                        )
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     },
                     actions = {
                         val hasActive = allTaskList.any(::shouldPauseAllInclude)
@@ -1309,8 +1328,13 @@ fun DownloadListScreen(
                 AppText(stringResource(R.string.sm_dl_batch_delete_msg, pendingBatchDeleteIds.size))
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(enabled = !deletingBatch, onClick = {
                     if (deletingBatch || pendingBatchDeleteIds.isEmpty()) return@AppTextButton
+=======
+                AppDialogAction(enabled = !deletingBatch, onClick = {
+                    if (deletingBatch || pendingBatchDeleteIds.isEmpty()) return@AppDialogAction
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     val idsToDelete = pendingBatchDeleteIds.toSet()
                     pendingBatchDeleteIds = emptySet()
                     deletingBatch = true
@@ -1342,12 +1366,21 @@ fun DownloadListScreen(
                             }
                         }
                     }
+<<<<<<< HEAD
                 }) {
                     AppText(stringResource(R.string.common_delete), color = AppContentColors.error())
                 }
             },
             dismissButton = {
                 AppTextButton(onClick = { pendingBatchDeleteIds = emptySet() }) { AppText(stringResource(R.string.common_cancel)) }
+=======
+                }, tone = AppDialogActionTone.DESTRUCTIVE) {
+                    AppText(stringResource(R.string.common_delete))
+                }
+            },
+            dismissButton = {
+                AppDialogAction(onClick = { pendingBatchDeleteIds = emptySet() }) { AppText(stringResource(R.string.common_cancel)) }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             },
         )
     }
@@ -1433,7 +1466,11 @@ fun DownloadListScreen(
                 )
             },
             confirmButton = {
+<<<<<<< HEAD
                 TextButton(
+=======
+                AppDialogAction(
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     onClick = {
                         val ids = groupToDelete.tasks.map { it.id }
                         pendingDeleteGroup = null
@@ -1459,12 +1496,21 @@ fun DownloadListScreen(
                         }
                     },
                     modifier = Modifier.appElasticPress(),
+<<<<<<< HEAD
                 ) {
                     AppText(stringResource(R.string.common_delete), color = AppContentColors.error())
                 }
             },
             dismissButton = {
                     TextButton(onClick = { pendingDeleteGroup = null }, modifier = Modifier.appElasticPress()) {
+=======
+                 tone = AppDialogActionTone.DESTRUCTIVE) {
+                    AppText(stringResource(R.string.common_delete))
+                }
+            },
+            dismissButton = {
+                    AppDialogAction(onClick = { pendingDeleteGroup = null }, modifier = Modifier.appElasticPress()) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     AppText(stringResource(R.string.common_cancel))
                 }
             },
@@ -1505,7 +1551,11 @@ fun DownloadListScreen(
                 AppText(stringResource(R.string.sm_dl_clear_failed_msg, failedCount))
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = {
+=======
+                AppDialogAction(onClick = {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     pendingClearFailedConfirm = false
                     actionScope.launch {
                         val removed = DownloadManager.removeFailedTasks()
@@ -1513,12 +1563,21 @@ fun DownloadListScreen(
                             AppStatusPillBus.showOrToast(context, context.getString(R.string.sm_dl_cleared_failed_toast, removed))
                         }
                     }
+<<<<<<< HEAD
                 }) {
                     AppText(stringResource(R.string.sm_dl_clear_btn), color = AppContentColors.error())
                 }
             },
             dismissButton = {
                 AppTextButton(onClick = { pendingClearFailedConfirm = false }) {
+=======
+                }, tone = AppDialogActionTone.DESTRUCTIVE) {
+                    AppText(stringResource(R.string.sm_dl_clear_btn))
+                }
+            },
+            dismissButton = {
+                AppDialogAction(onClick = { pendingClearFailedConfirm = false }) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     AppText(stringResource(R.string.common_cancel))
                 }
             },
@@ -1617,7 +1676,11 @@ fun DownloadListScreen(
                 null
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { inspectingDetailTask = null }) {
+=======
+                AppDialogAction(onClick = { inspectingDetailTask = null }) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     AppText(stringResource(R.string.common_close))
                 }
             },
@@ -1643,7 +1706,11 @@ fun DownloadListScreen(
                 }
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = {
+=======
+                AppDialogAction(onClick = {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     inspectingFailureTask = null
                     actionScope.launch {
                         DownloadManager.startDownload(failedTask.id)
@@ -1653,7 +1720,11 @@ fun DownloadListScreen(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { inspectingFailureTask = null }) {
+=======
+                AppDialogAction(onClick = { inspectingFailureTask = null }) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     AppText(stringResource(R.string.common_close))
                 }
             },
@@ -1672,9 +1743,15 @@ fun DownloadListScreen(
                 )
             },
             confirmButton = {
+<<<<<<< HEAD
                 TextButton(
                     onClick = {
                         if (deletingTaskId != null) return@TextButton
+=======
+                AppDialogAction(
+                    onClick = {
+                        if (deletingTaskId != null) return@AppDialogAction
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         val isSingleCardEntry = displayEntries.any {
                             it is DownloadListEntry.Single && it.task.id == taskToDelete.id
                         }
@@ -1699,12 +1776,21 @@ fun DownloadListScreen(
                             }
                         }
                     }, modifier = Modifier.appElasticPress()
+<<<<<<< HEAD
                 ) {
                     AppText(stringResource(R.string.common_delete), color = AppContentColors.error())
                 }
             },
             dismissButton = {
                 TextButton(onClick = { pendingDeleteTask = null }, modifier = Modifier.appElasticPress()) {
+=======
+                , tone = AppDialogActionTone.DESTRUCTIVE) {
+                    AppText(stringResource(R.string.common_delete))
+                }
+            },
+            dismissButton = {
+                AppDialogAction(onClick = { pendingDeleteTask = null }, modifier = Modifier.appElasticPress()) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     AppText(stringResource(R.string.common_cancel))
                 }
             }

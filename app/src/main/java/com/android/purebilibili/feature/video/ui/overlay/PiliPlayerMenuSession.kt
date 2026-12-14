@@ -196,6 +196,7 @@ fun rememberPiliPlayerMenuSession(
         }.collectAsStateWithLifecycle(initialValue = 0).value
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val savedBackgroundEnabled by remember(context) { SettingsManager.getBackgroundPlaybackEnabled(context) }
         .collectAsStateWithLifecycle(
             initialValue = remember(context) { SettingsManager.getBackgroundPlaybackEnabledSync(context) }
@@ -204,6 +205,11 @@ fun rememberPiliPlayerMenuSession(
         .collectAsStateWithLifecycle(
             initialValue = remember(context) { !SettingsManager.getStopPlaybackOnExitSync(context) && SettingsManager.getBackgroundPlaybackEnabledSync(context) }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val savedBackgroundEnabled by remember(context) { SettingsManager.effectiveBackgroundPlayback(context) }
+        .collectAsStateWithLifecycle(
+            initialValue = remember(context) { !SettingsManager.getStopPlaybackOnExitSync(context) && SettingsManager.getBackgroundPlaybackEnabledSync(context) }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         )
     val backgroundManager = remember(context) { com.android.purebilibili.feature.video.player.MiniPlayerManager.getInstance(context) }
     val backgroundKey = if (player != null && backgroundManager.isPlayerManaged(player) && backgroundManager.isLiveMode) {

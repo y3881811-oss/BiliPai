@@ -18,11 +18,14 @@ class HomeFeedNavigationCallbacksUiTest {
         lateinit var current: HomeFeedNavigationCallbacks
         var received: HomeVideoClickRequest? = null
 <<<<<<< HEAD
+<<<<<<< HEAD
         rule.setContent {
             val revision = generation.intValue
             val callbacks = rememberHomeFeedNavigationCallbacks(
                 onVideoClick = { received = it; calls.add("video:$revision") },
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         var commitVideoNavigation: (() -> Unit)? = null
         rule.setContent {
             val revision = generation.intValue
@@ -32,7 +35,10 @@ class HomeFeedNavigationCallbacksUiTest {
                     commitVideoNavigation = onNavigationCommitted
                     calls.add("video:$revision")
                 },
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 onUpClick = { calls.add("up:$revision:$it") },
                 onLiveClick = { room, title, up -> calls.add("live:$revision:$room:$title:$up") },
             )
@@ -52,19 +58,28 @@ class HomeFeedNavigationCallbacksUiTest {
                 sourceRoute = "home?category=RECOMMEND",
             )
 <<<<<<< HEAD
+<<<<<<< HEAD
             original.onVideoClick(request)
 =======
             original.onVideoClick(request) { calls.add("committed") }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            original.onVideoClick(request) { calls.add("committed") }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             original.onUpClick(123L)
             original.onLiveClick(789L, "标题", "UP")
             assertSame(request, received)
             assertEquals(listOf("video:2", "up:2:123", "live:2:789:标题:UP"), calls)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             checkNotNull(commitVideoNavigation).invoke()
             assertEquals("committed", calls.last())
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            checkNotNull(commitVideoNavigation).invoke()
+            assertEquals("committed", calls.last())
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         }
     }
 }

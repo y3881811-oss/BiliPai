@@ -157,6 +157,7 @@ fun AnimationSettingsContent(
     }
     var isLiquidGlassImporting by remember { mutableStateOf(false) }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val liquidGlassPreviewImagePicker = rememberLauncherForActivityResult(
         contract = PickGalleryVisualMedia(),
     ) { uri ->
@@ -170,6 +171,9 @@ fun AnimationSettingsContent(
 =======
     val pickPreviewImage = rememberGlassPreviewImagePicker(viewModel)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val pickPreviewImage = rememberGlassPreviewImagePicker(viewModel)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val liquidGlassImportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
     ) { uri ->
@@ -254,10 +258,14 @@ fun AnimationSettingsContent(
         )
     var showFoldableDiagnosticsSheet by remember { mutableStateOf(false) }
 <<<<<<< HEAD
+<<<<<<< HEAD
     var showCardTransitionMotionDialog by remember { mutableStateOf(false) }
 =======
     var showCardTransitionMotionDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    var showCardTransitionMotionDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val globalDragFeedbackEnabled by remember(context) { SettingsManager.getGlobalDragFeedbackEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = themeConfiguration.globalDragFeedbackEnabled)
     val externalDragShareEnabled by remember(context) { SettingsManager.getExternalDragShareEnabled(context) }
@@ -276,11 +284,17 @@ fun AnimationSettingsContent(
     val transitionMethod = homeConfiguration.cardTransitionMethod
     val cardTransitionMotionConfig = homeConfiguration.cardTransitionMotionConfig
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val cardTransitionCustomDraft by remember(context) {
         SettingsManager.getCardTransitionCustomDraft(context)
     }.collectAsStateWithLifecycle(initialValue = null)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val cardTransitionCustomDraft by remember(context) {
+        SettingsManager.getCardTransitionCustomDraft(context)
+    }.collectAsStateWithLifecycle(initialValue = null)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val videoTransitionCapability = remember(context, transitionWindowConfiguration, transitionMethod, state.cardTransitionEnabled) {
         SystemVideoCardTransition.deviceCapability(context.findHostActivity(), transitionMethod)
     }
@@ -336,7 +350,15 @@ fun AnimationSettingsContent(
         AppSegmentOption(false, stringResource(R.string.animation_settings_container_default)),
     )
     val predictiveBackStyleOptions = listOf(
+<<<<<<< HEAD
             AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.NONE, stringResource(R.string.animation_back_style_none)),
+=======
+            AppSegmentOption(
+                value = BiliPaiPredictiveBackAnimationStyle.NONE,
+                label = stringResource(R.string.animation_back_style_none),
+                description = stringResource(R.string.animation_back_style_none_summary),
+            ),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.AOSP, "AOSP"),
             AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.MIUIX, "Miuix"),
             AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.SCALE, stringResource(R.string.animation_back_style_scale)),
@@ -354,7 +376,15 @@ fun AnimationSettingsContent(
             AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.IOS, stringResource(R.string.animation_page_ios)),
             AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.SIZE, stringResource(R.string.animation_page_size)),
             AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.SHARED_AXIS, stringResource(R.string.animation_page_shared_axis)),
+<<<<<<< HEAD
             AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.NO_TRANSITION, stringResource(R.string.animation_page_instant)),
+=======
+            AppSegmentOption(
+                value = BiliPaiPredictiveBackAnimationStyle.NO_TRANSITION,
+                label = stringResource(R.string.animation_page_instant),
+                description = stringResource(R.string.animation_page_instant_summary),
+            ),
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     )
     val predictiveBackExitDirection = remember(appNavigationSettings.predictiveBackExitDirection) {
         BiliPaiPredictiveBackExitDirection.fromStorageValue(
@@ -434,9 +464,13 @@ fun AnimationSettingsContent(
                     com.android.purebilibili.feature.settings.LiquidGlassScenePreference(
                         enabled = state.androidNativeLiquidGlassEnabled && isLiquidGlassAvailable,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         supported = isLiquidGlassAvailable,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        supported = isLiquidGlassAvailable,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     )
                     AppPreferenceDivider()
                     SettingsItemAnchor("appearance.liquid_controls_use_theme_color") {
@@ -480,6 +514,7 @@ fun AnimationSettingsContent(
                         )
                     }
                     AppPreferenceDivider()
+<<<<<<< HEAD
                     SettingsItemAnchor("animation.app_navigation_settings.liquid_indicator_dynamic_length_enabled") {
                         AppSwitchPreference(
                             icon = rememberSettingsSemanticIcon(SettingsIconRole.LIQUID_INDICATOR_DYNAMIC_LENGTH),
@@ -494,6 +529,8 @@ fun AnimationSettingsContent(
                         )
                     }
                     AppPreferenceDivider()
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                     SettingsItemAnchor("animation.app_navigation_settings.liquid_indicator_wobble_enabled") {
                         AppSwitchPreference(
                             icon = rememberSettingsSemanticIcon(SettingsIconRole.LIQUID_INDICATOR_WOBBLE),
@@ -510,11 +547,16 @@ fun AnimationSettingsContent(
                 }
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
             item(key = ANIMATION_GLASS_PREVIEW, contentType = "settings_preference_group") {
 =======
             if (isLiquidGlassAvailable) {
                 item(key = ANIMATION_GLASS_PREVIEW, contentType = "settings_preference_group") {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            if (isLiquidGlassAvailable) {
+                item(key = ANIMATION_GLASS_PREVIEW, contentType = "settings_preference_group") {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 val previewBottomBarItems = remember(
                     appNavigationSettings.orderedVisibleTabIds,
                     homeConfiguration.isBottomBarSearchEnabled,
@@ -541,6 +583,7 @@ fun AnimationSettingsContent(
                         onProgressCommitted = viewModel::setLiquidGlassProgress,
                         onPresetCommitted = viewModel::applyLiquidGlassPreset,
 <<<<<<< HEAD
+<<<<<<< HEAD
                         onPickPreviewImage = {
                             liquidGlassPreviewImagePicker.launch(
                                 PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
@@ -549,6 +592,9 @@ fun AnimationSettingsContent(
 =======
                         onPickPreviewImage = pickPreviewImage,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        onPickPreviewImage = pickPreviewImage,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                         onPreviewImageChanged = viewModel::setLiquidGlassPreviewImageUri,
                         advancedSettingSearchToken = focusRequest?.takeIf {
                             it.target == SettingsSearchTarget.ANIMATION && isLiquidGlassAdvancedSetting(it.settingId)
@@ -618,9 +664,13 @@ fun AnimationSettingsContent(
                 }
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            }
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             if (!advancedOnly) {
                 item(key = ANIMATION_GLASS_HEADER, contentType = "settings_preference_group") {
                     val progressiveBlurRenderer = if (com.android.purebilibili.feature.home.components.isOfficialProgressiveBlurSupported()) {
@@ -830,9 +880,13 @@ fun AnimationSettingsContent(
                                 },
                                 selectedValue = transitionMethod,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 enabled = state.cardTransitionEnabled,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                enabled = state.cardTransitionEnabled,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                 onSelectionChange = { method ->
                                     scope.launch { SettingsManager.setCardTransitionMethod(context, method) }
                                 },
@@ -866,10 +920,14 @@ fun AnimationSettingsContent(
                                     AppSegmentOption(mode, stringResource(cardRemovalDissolveModeLabel(mode)))
                                 },
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 selectedValue = rememberSettingsHomeConfiguration().cardRemovalDissolveMode,
 =======
                                 selectedValue = homeConfiguration.cardRemovalDissolveMode,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                selectedValue = homeConfiguration.cardRemovalDissolveMode,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                 onSelectionChange = { mode ->
                                     scope.launch {
                                         SettingsManager.setCardRemovalDissolveMode(context, mode)
@@ -950,7 +1008,13 @@ fun AnimationSettingsContent(
                                 )
                             }
                         }
+<<<<<<< HEAD
                         if (predictiveBackStyle != BiliPaiPredictiveBackAnimationStyle.NONE) {
+=======
+                        if (predictiveBackStyle != BiliPaiPredictiveBackAnimationStyle.NONE &&
+                            predictiveBackStyle != BiliPaiPredictiveBackAnimationStyle.NO_TRANSITION
+                        ) {
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                             AppPreferenceDivider()
                             SettingsItemAnchor("animation.app_navigation_settings.miuix_transition_blur_enabled") {
                                 AppSwitchPreference(
@@ -1497,6 +1561,7 @@ fun AnimationSettingsContent(
         CardTransitionMotionDialog(
             initialConfig = cardTransitionMotionConfig,
 <<<<<<< HEAD
+<<<<<<< HEAD
             usesSystemWindow = videoTransitionCapability.usesSystemWindow,
             onDismiss = { showCardTransitionMotionDialog = false },
             onConfirm = { updated ->
@@ -1505,19 +1570,27 @@ fun AnimationSettingsContent(
                     SettingsManager.setCardTransitionMotionConfig(context, updated)
                 }
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             initialCustomConfig = cardTransitionCustomDraft,
             usesSystemWindow = videoTransitionCapability.usesSystemWindow,
             onDismiss = { showCardTransitionMotionDialog = false },
             onConfirm = { updated ->
                 SettingsManager.setCardTransitionMotionConfig(context, updated)
                 showCardTransitionMotionDialog = false
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             },
         )
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 
 @Composable
 private fun rememberGlassPreviewImagePicker(viewModel: SettingsViewModel): () -> Unit {
@@ -1538,4 +1611,7 @@ private fun rememberGlassPreviewImagePicker(viewModel: SettingsViewModel): () ->
     }
     return { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
 }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94

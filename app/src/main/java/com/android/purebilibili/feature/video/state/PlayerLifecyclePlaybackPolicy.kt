@@ -43,8 +43,11 @@ internal fun shouldClearResumeIntentForPlayWhenReadyChange(
     reason: Int
 ): Boolean {
 <<<<<<< HEAD
+<<<<<<< HEAD
     return !playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     // 缓冲中拔耳机、失去焦点或收到外部暂停后，旧播放意图不再有效。
     return !playWhenReady && when (reason) {
         Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST,
@@ -54,7 +57,10 @@ internal fun shouldClearResumeIntentForPlayWhenReadyChange(
         Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM -> true
         else -> false
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
 }
 
 internal fun shouldAutoResumeAfterBufferingRecovery(
@@ -62,15 +68,21 @@ internal fun shouldAutoResumeAfterBufferingRecovery(
     isPlaying: Boolean,
     playWhenReady: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
     playbackState: Int
 ): Boolean {
     return hasPendingResumeIntent &&
 =======
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     playbackState: Int,
     suppressionReason: Int = Player.PLAYBACK_SUPPRESSION_REASON_NONE,
 ): Boolean {
     return suppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE && hasPendingResumeIntent &&
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
         !isPlaying &&
         playbackState == Player.STATE_READY
 }

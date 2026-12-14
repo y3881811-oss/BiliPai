@@ -97,7 +97,11 @@ internal class VideoPlayerOutputStageParams(
     val playerSurfaceAlpha: State<Float>,
     val playerViewState: MutableState<PlayerView?>,
     val measuredPlayerViewportSize: MutableState<IntSize>,
+<<<<<<< HEAD
     val landscapeFullscreenViewport: MutableState<IntSize>?,
+=======
+    val viewportPlacement: PlayerViewportPlacement,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     val keepVideoPlaybackAwakeState: State<Boolean>,
     val anime4kFrameVisible: Boolean,
     val keepCoverForManualStart: Boolean,
@@ -185,6 +189,10 @@ internal fun VideoPlayerOutputStage(
         diagnosticLogging = playerDiagnosticLoggingEnabled,
         statusBarCollapseProgress = params.statusBarBackdrop?.collapseProgress,
         statusBarFrame = params.statusBarBackdrop?.ambientFrame,
+<<<<<<< HEAD
+=======
+        glassFrame = params.pageBackdropCapture.surfaceFrame,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
     )
 
     // isPortraitFullscreen 不作为 key：退出竖屏全屏保留 PlayerView 实例，由上方
@@ -216,6 +224,10 @@ internal fun VideoPlayerOutputStage(
                 .background(Color.Black),
             contentAlignment = Alignment.Center,
         ) {
+<<<<<<< HEAD
+=======
+            PlayerSurfaceGlassLayer(params.pageBackdropCapture)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
             val viewportLayout = remember(
                 containerViewportSize,
                 viewportAspectRatio,
@@ -261,7 +273,11 @@ internal fun VideoPlayerOutputStage(
                 videoWidth = playerVideoSize.width,
                 videoHeight = playerVideoSize.height,
                 measuredPlayerViewportSize = params.measuredPlayerViewportSize,
+<<<<<<< HEAD
                 landscapeFullscreenViewport = params.landscapeFullscreenViewport,
+=======
+                viewportPlacement = params.viewportPlacement,
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                 isTransitionActive = isTransitionActiveState.value,
             )
 
@@ -299,6 +315,7 @@ internal fun VideoPlayerOutputStage(
                     sizeModifier
                         .onSizeChanged { params.measuredPlayerViewportSize.value = it }
                         .then(
+<<<<<<< HEAD
                             if (returnFrameCapture != null || params.landscapeFullscreenViewport != null) {
                                 Modifier.onGloballyPositioned { coordinates ->
                                     if (returnFrameCapture != null) miniMotionCoordinates[0] = coordinates
@@ -306,6 +323,12 @@ internal fun VideoPlayerOutputStage(
                                     if (size.width > 0 && size.height > 0) {
                                         params.landscapeFullscreenViewport?.value = size
                                     }
+=======
+                            if (returnFrameCapture != null || params.viewportPlacement.source == PlayerViewportSource.Placed) {
+                                Modifier.onGloballyPositioned { coordinates ->
+                                    if (returnFrameCapture != null) miniMotionCoordinates[0] = coordinates
+                                    params.viewportPlacement.onPlaced(coordinates.size)
+>>>>>>> 5accaa04c995f4793b83f28375225fc3a7d4dc94
                                 }
                             } else Modifier,
                         )
