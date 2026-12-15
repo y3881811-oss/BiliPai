@@ -30,8 +30,13 @@ class BundledDefaultSettingsProfileTest {
     @Test
     fun firstInstallUsesLightweightEffectsAndDisablesPlaybackPrompts() {
         val profile = readProfile()
+<<<<<<< HEAD
         listOf(
             "card_transition_enabled",
+=======
+        assertEquals(JsonPrimitive(true), profile.sections.appearance["card_transition_enabled"])
+        listOf(
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             "live_surface_card_transition_enabled",
             "skeleton_breathing_enabled",
             "android_native_liquid_glass_enabled",

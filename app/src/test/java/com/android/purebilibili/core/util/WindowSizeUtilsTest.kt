@@ -60,7 +60,10 @@ class WindowSizeUtilsTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     fun `scaled window size class matches effective Compose canvas under UI scale`() {
         val rawExpanded = androidx.window.core.layout.WindowSizeClass(900, 620)
         assertEquals(
@@ -95,7 +98,10 @@ class WindowSizeUtilsTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     fun `window size class separates current window from device shape`() {
         val windowSizeClass = WindowSizeClass(
             widthSizeClass = WindowWidthSizeClass.Compact,

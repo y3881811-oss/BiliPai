@@ -1,12 +1,18 @@
 package com.android.purebilibili.feature.download
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.network.buildAppDns
 =======
 import com.android.purebilibili.core.network.NetworkModule
 import com.android.purebilibili.core.network.buildAppDns
 import com.android.purebilibili.core.store.NetworkProxyStore
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.core.network.NetworkModule
+import com.android.purebilibili.core.network.buildAppDns
+import com.android.purebilibili.core.store.NetworkProxyStore
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import com.android.purebilibili.core.store.AccountSessionIdentity
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.store.TokenManager
@@ -93,11 +99,16 @@ object DownloadManager {
         OkHttpClient.Builder()
             .dns(buildAppDns())
 <<<<<<< HEAD
+<<<<<<< HEAD
             .protocols(com.android.purebilibili.core.network.NetworkModule.resolveSharedNetworkProtocols())
 =======
             .proxySelector(NetworkModule.buildAppProxySelector())
             .protocols(NetworkModule.resolveSharedNetworkProtocols())
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            .proxySelector(NetworkModule.buildAppProxySelector())
+            .protocols(NetworkModule.resolveSharedNetworkProtocols())
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             .followRedirects(true)
             .addNetworkInterceptor { chain ->
                 val request = chain.request()
@@ -106,10 +117,13 @@ object DownloadManager {
             }
             .build()
 <<<<<<< HEAD
+<<<<<<< HEAD
             .also { com.android.purebilibili.core.network.NetworkModule.registerIdleConnectionPool(it.connectionPool) }
     }
     private val assetDownloader by lazy { ResumableAssetDownloader(client) }
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             .also { NetworkModule.registerIdleConnectionPool(it.connectionPool) }
     }
 
@@ -126,7 +140,10 @@ object DownloadManager {
     private val assetDownloader = ResumableAssetDownloader(
         okhttp3.Call.Factory { request -> downloadMediaClient().newCall(request) }
     )
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     
     private val initializationMutex = Mutex()
     private val initializationReady = CompletableDeferred<Unit>()
@@ -1412,6 +1429,7 @@ object DownloadManager {
             .build()
         
 <<<<<<< HEAD
+<<<<<<< HEAD
         val response = client.newCall(request).execute()
         if (!response.isSuccessful) {
             throw Exception("HTTP ${response.code}")
@@ -1426,6 +1444,11 @@ object DownloadManager {
             if (!response.isSuccessful) throw java.io.IOException("HTTP ${response.code}")
             FileOutputStream(file).use { output -> response.body.byteStream().copyTo(output) }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        client.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) throw java.io.IOException("HTTP ${response.code}")
+            FileOutputStream(file).use { output -> response.body.byteStream().copyTo(output) }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         }
     }
     

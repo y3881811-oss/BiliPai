@@ -116,6 +116,10 @@ import com.android.purebilibili.feature.home.components.cards.ElegantVideoCard
 import com.android.purebilibili.feature.home.components.cards.LocalHomeScrollTickProvider
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCardVisibility
 import com.android.purebilibili.feature.home.components.cards.VideoCardVisibilityState
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.home.components.cards.rememberCardImageWorkAllowed
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCardScrolling
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCardDynamicTintEnabled
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCardAuxiliaryWorkAllowed
@@ -460,6 +464,7 @@ internal fun HomeCategoryPageContent(
     val oldContentVideoIndex = oldContentAnchorIndex ?: oldContentStartIndex
     val oldContentDividerIndex = oldContentAnchorIndex?.takeIf { it > 0 }
         ?: oldContentStartIndex?.takeIf { it > 0 && it < visibleGridVideos.size }
+<<<<<<< HEAD
     val oldContentGridItemIndex = remember(
         category,
         visibleGridVideos,
@@ -472,6 +477,17 @@ internal fun HomeCategoryPageContent(
         categoryState.refreshError,
         contentPadding,
         cardLayout.verticalItemSpacingDp,
+=======
+    val gridHeaderItemCount =
+        (if (gridState.regularLayout && contentPadding.calculateTopPadding() > cardLayout.verticalItemSpacingDp.dp) 1 else 0) +
+        (if (categoryState.refreshError != null) 1 else 0) +
+        (if (category == HomeCategory.RECOMMEND && showGuestLoginBanner) 1 else 0) +
+        (if (category == HomeCategory.RECOMMEND && showHeroCarousel) 1 else 0) +
+        (if (category == HomeCategory.RECOMMEND && todayWatchEnabled) 1 else 0) +
+        (if (category == HomeCategory.POPULAR && popularSubCategory == PopularSubCategory.WEEKLY) 1 else 0)
+    val oldContentGridItemIndex = remember(
+        category, visibleGridVideos, oldContentVideoIndex, oldContentDividerIndex, gridHeaderItemCount,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     ) {
         if (category != HomeCategory.RECOMMEND) {
             null
@@ -481,10 +497,14 @@ internal fun HomeCategoryPageContent(
                     anchorVideoIndex = videoIndex,
                     itemCount = visibleGridVideos.size,
                     dividerIndex = oldContentDividerIndex,
+<<<<<<< HEAD
                     headerItemCount = (if (showHeroCarousel) 1 else 0) +
                         (if (todayWatchEnabled) 1 else 0) +
                         (if (categoryState.refreshError != null) 1 else 0) +
                         (if (contentPadding.calculateTopPadding() > cardLayout.verticalItemSpacingDp.dp) 1 else 0),
+=======
+                    headerItemCount = gridHeaderItemCount,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 )
             }
         }
@@ -504,6 +524,7 @@ internal fun HomeCategoryPageContent(
         } else oldContentStartIndex?.takeIf { it > 0 && it < visibleGridVideos.size }
     }
     val memoryRecoveryDensity = LocalDensity.current
+<<<<<<< HEAD
     val memoryHeaderItemCount =
         (if (gridState.regularLayout && contentPadding.calculateTopPadding() > cardLayout.verticalItemSpacingDp.dp) 1 else 0) +
         (if (categoryState.refreshError != null) 1 else 0) +
@@ -511,6 +532,9 @@ internal fun HomeCategoryPageContent(
         (if (category == HomeCategory.RECOMMEND && todayWatchEnabled) 1 else 0) +
         (if (category == HomeCategory.POPULAR && popularSubCategory == PopularSubCategory.WEEKLY) 1 else 0)
     LaunchedEffect(memoryRecovery?.id, videoGridKeys, memoryHeaderItemCount, gridState, pageOnScreen) {
+=======
+    LaunchedEffect(memoryRecovery?.id, videoGridKeys, gridHeaderItemCount, gridState, pageOnScreen) {
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         val saved = memoryRecovery ?: return@LaunchedEffect
         if (!pageOnScreen || saved.category != category.name ||
             (category == HomeCategory.POPULAR && saved.popularSubCategory != popularSubCategory.name)
@@ -518,7 +542,11 @@ internal fun HomeCategoryPageContent(
         val anchor = saved.anchor
         var located = false
         if (anchor != null) {
+<<<<<<< HEAD
             val target = resolveHomeMemoryAnchorIndex(anchor, videoGridKeys, memoryHeaderItemCount, alignedDividerIndex)
+=======
+            val target = resolveHomeMemoryAnchorIndex(anchor, videoGridKeys, gridHeaderItemCount, alignedDividerIndex)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             if (target != null) {
                 snapshotFlow { gridState.totalItemsCount }.first { it > target }
                 val offset = resolveHomeMemoryScrollOffsetPx(
@@ -534,6 +562,19 @@ internal fun HomeCategoryPageContent(
     val videoRangesByLazyKey = remember(videoGridKeys) {
         resolveHomeFeedVideoRangesByLazyKey(videoGridKeys)
     }
+<<<<<<< HEAD
+=======
+    DisposableEffect(gridState, videoRangesByLazyKey, gridHeaderItemCount, alignedDividerIndex, gridColumns) {
+        val unbind = gridState.bindVideoIndex(gridColumns) { key ->
+            videoRangesByLazyKey[key]?.let { range ->
+                resolveHomeOldContentGridItemIndex(
+                    range.first, videoRangesByLazyKey.size, alignedDividerIndex, gridHeaderItemCount,
+                )
+            }
+        }
+        onDispose { unbind() }
+    }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val visibleVideoRange = remember(visibleLazyItemKeys, videoRangesByLazyKey) {
         derivedStateOf { resolveHomeVisibleVideoRange(visibleLazyItemKeys.value, videoRangesByLazyKey) }
     }
@@ -565,6 +606,7 @@ internal fun HomeCategoryPageContent(
         }.first { it != null }
         firstVisible?.let { prewarmStartupVideo(it) }
     }
+<<<<<<< HEAD
     val coverLoadRange = remember(
         visibleVideoRange, visibleGridVideos.size,
     ) {
@@ -575,6 +617,8 @@ internal fun HomeCategoryPageContent(
             )
         }
     }
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val coverLoadingActive = (pageOnScreen && coverRequestsAllowed) || visibleDuringNavigation
     val pageImageWorkAllowed = LocalPageImageLoadingAllowed.current && isActive
     val visualWorkActive = rememberVisualWorkActive()
@@ -719,7 +763,10 @@ internal fun HomeCategoryPageContent(
             returnSourceKey = returnSourceKey,
             returningFromDetail = returningFromDetail,
             quickReturningFromDetail = quickReturningFromDetail,
+<<<<<<< HEAD
             coverLoadRange = coverLoadRange,
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             coverLoadingActive = coverLoadingActive,
             auxiliaryWorkAllowed = auxiliaryWorkAllowed,
             downloadSelection = downloadSelection,
@@ -955,9 +1002,12 @@ internal fun HomeCategoryPageContent(
 
             if (visibleGridVideos.isNotEmpty()) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val videoGridKeys = resolveHomeCategoryVideoGridKeys(visibleGridVideos)
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 val dividerIndex = alignedDividerIndex
                 fun addCards(startIndex: Int, endExclusive: Int) {
                     items(
@@ -1062,6 +1112,35 @@ internal fun HomeCategoryPageContent(
 }
 
 @Composable
+<<<<<<< HEAD
+=======
+internal fun ProvideHomeCardWork(
+    lazyItemKey: String,
+    coverLoadingActive: Boolean,
+    visibleLazyItemKeys: State<Set<Any>>,
+    auxiliaryWorkAllowed: State<Boolean>,
+    content: @Composable () -> Unit,
+) {
+    val page = rememberUpdatedState(LocalPageImageLoadingAllowed.current && coverLoadingActive)
+    val visibility = remember(lazyItemKey, page) { VideoCardVisibilityState(page) }
+    val imageAllowed = rememberCardImageWorkAllowed(visibility)
+    val coverInLoadWindow by remember(visibleLazyItemKeys, lazyItemKey) {
+        homeCoverInViewport(visibleLazyItemKeys, lazyItemKey)
+    }
+    val auxiliaryAllowed = remember(imageAllowed, auxiliaryWorkAllowed) {
+        derivedStateOf { imageAllowed.value && auxiliaryWorkAllowed.value }
+    }
+    CompositionLocalProvider(
+        LocalHomeCardVisibility provides visibility,
+        LocalPageImageLoadingAllowed provides imageAllowed.value,
+        LocalHomeCardCoverLoadingAllowed provides (page.value && coverInLoadWindow),
+        LocalHomeCardAuxiliaryWorkAllowed provides auxiliaryAllowed,
+        content = content,
+    )
+}
+
+@Composable
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 private fun HomeCategoryVideoCardSlot(
     index: Int,
     video: VideoItem,
@@ -1072,7 +1151,10 @@ private fun HomeCategoryVideoCardSlot(
     returnSourceKey: () -> String?,
     returningFromDetail: State<Boolean>,
     quickReturningFromDetail: State<Boolean>,
+<<<<<<< HEAD
     coverLoadRange: State<IntRange?>,
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     coverLoadingActive: Boolean,
     auxiliaryWorkAllowed: State<Boolean>,
     downloadSelection: HomeDownloadSelection?,
@@ -1102,6 +1184,7 @@ private fun HomeCategoryVideoCardSlot(
     val returnFlags by rememberHomeCardReturnFlags(
         video.bvid, sourceRoute, returnSourceKey, returningFromDetail, quickReturningFromDetail,
     )
+<<<<<<< HEAD
     val cardVisibility = remember(lazyItemKey) { VideoCardVisibilityState() }
     val cardVisible = cardVisibility.visible
     val coverInLoadWindow by remember(coverLoadRange, index) {
@@ -1109,6 +1192,8 @@ private fun HomeCategoryVideoCardSlot(
     }
     val cardImageWorkAllowed = LocalPageImageLoadingAllowed.current && coverLoadingActive && cardVisible
     val cardCoverWorkAllowed = LocalPageImageLoadingAllowed.current && coverLoadingActive && coverInLoadWindow
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val isNativeNonVideoCard = video.contentType == "bangumi" || video.contentType == "picture" ||
         (video.dynamicId.isNotBlank() && !video.bvid.startsWith("BV", ignoreCase = true))
     val selecting = downloadSelection?.active == true
@@ -1135,6 +1220,7 @@ private fun HomeCategoryVideoCardSlot(
                 } else Modifier
             )
     ) {
+<<<<<<< HEAD
         val latestCardImageWorkAllowed = rememberUpdatedState(cardImageWorkAllowed)
         val cardAuxiliaryWorkAllowed = remember(auxiliaryWorkAllowed) {
             derivedStateOf { latestCardImageWorkAllowed.value && auxiliaryWorkAllowed.value }
@@ -1144,6 +1230,13 @@ private fun HomeCategoryVideoCardSlot(
             LocalPageImageLoadingAllowed provides cardImageWorkAllowed,
             LocalHomeCardCoverLoadingAllowed provides cardCoverWorkAllowed,
             LocalHomeCardAuxiliaryWorkAllowed provides cardAuxiliaryWorkAllowed,
+=======
+        ProvideHomeCardWork(
+            lazyItemKey = lazyItemKey,
+            coverLoadingActive = coverLoadingActive,
+            visibleLazyItemKeys = visibleLazyItemKeys,
+            auxiliaryWorkAllowed = auxiliaryWorkAllowed,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         ) {
             val selectToggleLabel = stringResource(if (selectedForDownload) R.string.w8h_deselect_download else R.string.w8h_select_download)
             Box(

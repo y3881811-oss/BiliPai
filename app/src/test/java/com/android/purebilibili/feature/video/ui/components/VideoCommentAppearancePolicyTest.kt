@@ -46,9 +46,13 @@ class VideoCommentAppearancePolicyTest {
         assertEquals(Color(0xFFFFFFFF), appearance.panelColor)
         assertEquals(Color(0xFFF1F2F4).copy(alpha = 0.40f), appearance.composerHintBackgroundColor)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         assertEquals(Color(0xFFE8EAF0).copy(alpha = 0.68f), appearance.subReplyPreviewBackgroundColor)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        assertEquals(Color(0xFFE8EAF0).copy(alpha = 0.68f), appearance.subReplyPreviewBackgroundColor)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         assertEquals(Color(0xFFD9DCE3), appearance.dividerColor)
         assertEquals(Color(0xFF1B1C1F), appearance.primaryTextColor)
         assertEquals(Color(0xFF6A6F76), appearance.secondaryTextColor)

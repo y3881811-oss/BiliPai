@@ -23,3 +23,14 @@ fun rememberVisualWorkActive(): Boolean {
         focused = LocalWindowInfo.current.isWindowFocused,
     )
 }
+<<<<<<< HEAD
+=======
+
+/** 仅供导航已提交、可见的落位交接使用。手势收尾期间来源页仍为 STARTED。 */
+@Composable
+fun rememberNavigationLandingAllowed(): Boolean {
+    val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    return lifecycle.isAtLeast(Lifecycle.State.STARTED) && LocalWindowInfo.current.isWindowFocused &&
+        LocalComponentMotionEnabled.current && !LocalSystemReduceMotion.current
+}
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c

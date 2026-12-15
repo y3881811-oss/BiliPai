@@ -25,8 +25,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.transition.videoCardSourceBoundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -178,12 +181,19 @@ internal fun FavoritePersonalCard(
     PersonalMediaCardFrame(
         stacked = stacked,
         horizontalCoverMaxWidthDp = com.android.purebilibili.feature.home.components.cards.WIDE_LIST_COVER_MAX_WIDTH_DP,
+<<<<<<< HEAD
         coverModifier = Modifier.onGloballyPositioned {
             transition.bounds.coverBounds = it.videoCardSourceBoundsInRoot()
         },
         modifier = modifier
             .then(transition.shellModifier)
             .onGloballyPositioned { transition.bounds.cardBounds = it.videoCardSourceBoundsInRoot() },
+=======
+        coverModifier = transition.bounds.coverModifier,
+        modifier = modifier
+            .then(transition.shellModifier)
+            .then(transition.bounds.cardModifier),
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         nativeSnapshotModifier = transition.nativeCardSnapshot.modifier,
         coverOverlayModifier = transition.nativeCardSnapshot.coverOverlayModifier,
         headlineContent = {
@@ -232,7 +242,13 @@ internal fun FavoritePersonalCard(
                 dimInDarkTheme = true,
                 model = stationaryCoverRequest,
                 contentDescription = item.title,
+<<<<<<< HEAD
                 contentScale = ContentScale.Crop,
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(
+                    com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+                ),
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 modifier = Modifier.fillMaxSize(),
             )
         },
@@ -245,6 +261,10 @@ internal fun FavoritePersonalCard(
                 playText = playText.takeIf { statPlacement == PersonalCardPlaybackStatPlacement.COVER }.orEmpty(),
                 danmakuText = danmakuText.takeIf { statPlacement == PersonalCardPlaybackStatPlacement.COVER }.orEmpty(),
                 textStyle = coverStatStyle,
+<<<<<<< HEAD
+=======
+                stackStatsAboveDuration = stacked,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()

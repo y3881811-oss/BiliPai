@@ -17,6 +17,10 @@ import kotlinx.coroutines.launch
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -89,6 +93,10 @@ internal fun LiveFeedbackDialog(
                 if (submitting) AppText(stringResource(R.string.w12_submitting), color = AppContentColors.secondaryText())
             }
         },
+<<<<<<< HEAD
         confirmButton = { AppTextButton(enabled = !submitting, onClick = onDismiss) { AppText(stringResource(R.string.w12_cancel)) } },
+=======
+        confirmButton = { AppDialogAction(enabled = !submitting, onClick = onDismiss) { AppText(stringResource(R.string.w12_cancel)) } },
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     )
 }

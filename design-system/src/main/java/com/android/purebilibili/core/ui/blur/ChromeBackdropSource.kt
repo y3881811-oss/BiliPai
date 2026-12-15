@@ -26,7 +26,10 @@ import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
 private val EmptyBackdropLayerSize = IntSize(1, 1)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 /**
  * 跨模块实时低模糊预算守卫通道：由 `:app` 根部跟随 `LocalRuntimeVisualGuard` 注入，
  * 供 `:design-system` 共享模糊/玻璃组件在高掉帧或温控降级时统一降档。
@@ -36,7 +39,10 @@ val LocalAppLowBlurBudgetForced = androidx.compose.runtime.staticCompositionLoca
     mutableStateOf(false)
 }
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 /** A source and its recording modifier; attach [modifier] to exactly one content container. */
 @Stable
 class ChromeBackdropSource internal constructor(

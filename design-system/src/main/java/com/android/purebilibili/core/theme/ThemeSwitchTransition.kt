@@ -297,9 +297,15 @@ fun ThemeSwitchSnapshotHost(
 
             val bitmap = snapshotBitmap
             if (bitmap != null) {
+<<<<<<< HEAD
                 val progress = revealProgress.value
                 val style = activeStyle
                 Canvas(modifier = Modifier.fillMaxSize()) {
+=======
+                val style = activeStyle
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    val progress = revealProgress.value
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                     val dstSize = IntSize(
                         size.width.roundToInt().coerceAtLeast(1),
                         size.height.roundToInt().coerceAtLeast(1),

@@ -33,10 +33,13 @@ class TabletVideoLayoutPolicyTest {
             ),
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(1, resolveTabletCinemaDefaultTab(TabletSecondaryDefaultTab.RELATED))
         assertEquals(0, resolveTabletCinemaDefaultTab(TabletSecondaryDefaultTab.COMMENTS))
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         assertEquals(
             1,
             resolveTabletCommentTabIndex(
@@ -128,7 +131,10 @@ class TabletVideoLayoutPolicyTest {
         assertTrue(playerHeightDp <= 390f * 0.68f + 0.5f)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
     @Test
     fun secondaryCommentTabHonorsCommentCountSettingAndSeparatesMeasurementWidth() {
@@ -181,5 +187,8 @@ class TabletVideoLayoutPolicyTest {
         assertEquals(listOf("相关推荐", "评论", "播放列表"), hidden.displayLabels)
         assertEquals(listOf("相关推荐", "评论", "播放列表"), hidden.measurementLabels)
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 }

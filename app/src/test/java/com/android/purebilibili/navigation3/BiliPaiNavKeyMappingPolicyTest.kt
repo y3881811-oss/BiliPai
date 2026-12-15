@@ -9,6 +9,18 @@ import kotlin.test.assertTrue
 
 class BiliPaiNavKeyMappingPolicyTest {
     @Test
+<<<<<<< HEAD
+=======
+    fun dynamicFolderAndWebLinkKeepDistinctNavigationTargets() {
+        val url = "https://www.bilibili.com/medialist/detail/ml123"
+        val folder = resolveDynamicCollectionTarget(123L, 45L, "收藏", url)
+        assertEquals(BiliPaiNavKey.SeasonSeriesDetail("favorite", 123L, 45L, "收藏"), folder)
+        assertEquals(BiliPaiNavKey.Web(url, "收藏"), resolveDynamicCollectionTarget(0L, 45L, "收藏", url))
+        assertEquals(null, resolveDynamicCollectionTarget(0L, 45L, "", ""))
+    }
+
+    @Test
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     fun pluginCenterSubpagesRestoreTheirOwnDestinationAndContainerSource() {
         val owner = BiliPaiNavKey.PluginsSettings()
         val targets = listOf(

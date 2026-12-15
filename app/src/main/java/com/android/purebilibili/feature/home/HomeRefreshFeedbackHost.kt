@@ -20,6 +20,11 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.yield
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+import com.android.purebilibili.core.ui.AppDialogActionTone
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
 /** 提示事件及计时在独立组合范围内处理，不让提示变化重组首页分页与导航。 */
 @Composable
@@ -165,17 +170,28 @@ internal fun HomeRefreshFeedbackHost(
                 )
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                     onClick = {
                         coroutineScope.launch {
                             SettingsManager.setEasterEggEnabled(context, false)
                         }
                         showEasterEggDialog = false
                     }
+<<<<<<< HEAD
                 ) { AppText(stringResource(R.string.w8h_close_easter_egg), color = AppContentColors.error()) }
             },
             dismissButton = {
                 AppTextButton(
+=======
+                , tone = AppDialogActionTone.DESTRUCTIVE) { AppText(stringResource(R.string.w8h_close_easter_egg)) }
+            },
+            dismissButton = {
+                AppDialogAction(
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                     onClick = { showEasterEggDialog = false }
                 ) { AppText(stringResource(R.string.w8h_keep_easter_egg)) }
             },

@@ -249,6 +249,10 @@ class LivePlayerViewModel : ViewModel() {
 
     private val _shieldInfo = MutableStateFlow<LiveShieldInfo?>(null)
     val shieldInfo = _shieldInfo.asStateFlow()
+<<<<<<< HEAD
+=======
+    private var blockImageOnlyDanmaku = false
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     private var danmakuFilter = LiveDanmakuFilterPolicy()
     private val shieldInfoMutex = Mutex()
     private var shieldRoomGeneration = 0L
@@ -299,7 +303,11 @@ class LivePlayerViewModel : ViewModel() {
                 if (account == shieldAccount) return@collectLatest
                 shieldAccount = account
                 _shieldInfo.value = null
+<<<<<<< HEAD
                 danmakuFilter = LiveDanmakuFilterPolicy()
+=======
+                danmakuFilter = LiveDanmakuFilterPolicy(blockImageOnlyDanmaku = blockImageOnlyDanmaku)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 if (currentRoomId > 0L) refreshLiveShieldInfo(currentRoomId)
             }
         }
@@ -787,6 +795,19 @@ class LivePlayerViewModel : ViewModel() {
         setDanmakuEnabled(!currentState.isDanmakuEnabled)
     }
 
+<<<<<<< HEAD
+=======
+    fun setBlockImageOnlyDanmaku(enabled: Boolean) {
+        blockImageOnlyDanmaku = enabled
+        danmakuFilter = when (val info = _shieldInfo.value) {
+            null -> LiveDanmakuFilterPolicy(blockImageOnlyDanmaku = enabled)
+            else -> LiveDanmakuFilterPolicy(info, enabled)
+        }
+        val removed = recentChatMessages.removeAll { danmakuFilter.blocks(it.item) }
+        if (removed || chatHistoryPublishJob != null) publishChatHistory()
+    }
+
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     fun setDanmakuEnabled(enabled: Boolean) {
         _uiState.update { state ->
             val currentState = state as? LivePlayerState.Success ?: return@update state
@@ -1535,7 +1556,11 @@ class LivePlayerViewModel : ViewModel() {
     private fun applyLiveShieldInfo(info: LiveShieldInfo, account: AccountSessionIdentity) {
         shieldAccount = account
         _shieldInfo.value = info
+<<<<<<< HEAD
         danmakuFilter = LiveDanmakuFilterPolicy(info)
+=======
+        danmakuFilter = LiveDanmakuFilterPolicy(info, blockImageOnlyDanmaku)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         val removed = recentChatMessages.removeAll { danmakuFilter.blocks(it.item) }
         if (removed || chatHistoryPublishJob != null) publishChatHistory()
     }

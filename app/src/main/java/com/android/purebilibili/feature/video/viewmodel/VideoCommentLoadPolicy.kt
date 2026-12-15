@@ -80,6 +80,12 @@ internal const val VIDEO_COMMENT_CACHE_MAX_REPLIES = 80
 internal class VideoCommentCache(private val maxEntries: Int = 12) {
 
     private val entries = LinkedHashMap<String, VideoCommentCacheSnapshot>()
+<<<<<<< HEAD
+=======
+    @Volatile
+    internal var generation = 0L
+        private set
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
     @Synchronized
     internal fun get(key: String): VideoCommentCacheSnapshot? {
@@ -90,6 +96,7 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
     }
 
     @Synchronized
+<<<<<<< HEAD
     internal fun put(key: String, snapshot: VideoCommentCacheSnapshot) {
         if (key.isBlank() || snapshot.replies.isEmpty()) return
         val bounded = if (snapshot.replies.size > VIDEO_COMMENT_CACHE_MAX_REPLIES) {
@@ -102,6 +109,17 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
         }
         entries.remove(key)
         entries[key] = bounded
+=======
+    internal fun put(
+        key: String,
+        snapshot: VideoCommentCacheSnapshot,
+        expectedGeneration: Long = generation,
+    ) {
+        if (expectedGeneration != generation || key.isBlank() || snapshot.replies.isEmpty()) return
+        entries.remove(key)
+        if (snapshot.replies.size > VIDEO_COMMENT_CACHE_MAX_REPLIES) return
+        entries[key] = snapshot
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         while (entries.size > maxEntries) {
             val oldestKey = entries.keys.firstOrNull() ?: break
             entries.remove(oldestKey)
@@ -113,6 +131,10 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
 
     @Synchronized
     internal fun clear() {
+<<<<<<< HEAD
+=======
+        generation++
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         entries.clear()
     }
 }

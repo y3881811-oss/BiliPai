@@ -60,6 +60,10 @@ class DanmakuController(private var mDanmakuView: View): ConfigChangeListener, I
 
     @Volatile
     private var mIsPlaying = false
+<<<<<<< HEAD
+=======
+    internal val densityTracker = DanmakuDensity()
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     private val renderClock = RenderClock()
     internal val renderTimeMs: Long get() = renderClock.timeMs
     @Volatile
@@ -111,6 +115,10 @@ class DanmakuController(private var mDanmakuView: View): ConfigChangeListener, I
         synchronized(renderLock) {
             mIsPlaying = false
             renderClock.reset()
+<<<<<<< HEAD
+=======
+            densityTracker.reset()
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             mDataManager.onStop()
             mRenderEngine.clear(LAYER_TYPE_UNDEFINE)
             mRenderEngine.trimCachePool()
@@ -169,6 +177,10 @@ class DanmakuController(private var mDanmakuView: View): ConfigChangeListener, I
      */
     fun setData(dataList: List<DanmakuData>, current: Long = 0) {
         val shouldInvalidate = synchronized(renderLock) {
+<<<<<<< HEAD
+=======
+            densityTracker.reset()
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             mDataManager.setData(dataList)
             if (current > 0) {
                 mDataManager.onPlay(current)
@@ -190,6 +202,10 @@ class DanmakuController(private var mDanmakuView: View): ConfigChangeListener, I
 
     fun seekTimeline(playTime: Long) {
         synchronized(renderLock) {
+<<<<<<< HEAD
+=======
+            densityTracker.reset()
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             mDataManager.seekTo(playTime)
         }
         mDanmakuView.postInvalidateCompat()
@@ -394,6 +410,14 @@ class DanmakuController(private var mDanmakuView: View): ConfigChangeListener, I
                         }
                     }
                 }
+<<<<<<< HEAD
+=======
+                densityTracker.update(
+                    typesettingCount,
+                    renderTimeMs,
+                    if (scheduleImmediateNextFrame) 0L else scheduleDelayedNextFrameMs,
+                )
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 if (profileEnabled) {
                     mProfiler.profilerDrawTimeCost(canvas, t0, t1, t2, t3, t4)
                 }

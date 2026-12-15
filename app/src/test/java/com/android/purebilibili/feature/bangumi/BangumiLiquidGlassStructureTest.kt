@@ -54,8 +54,11 @@ class BangumiLiquidGlassStructureTest {
         assertTrue(tabRowSource.contains("BottomBarLiquidSegmentedControl("))
         assertTrue(tabRowSource.contains("AppChromeSizeTokens.BottomBarMatchedSegmentedControlHeightDp"))
         assertTrue(tabRowSource.contains("AppNativeTabRow("))
+<<<<<<< HEAD
         assertTrue(tabRowSource.contains("Modifier.horizontalScroll(scrollState)"))
         assertTrue(tabRowSource.contains("itemWidth = minTabWidth"))
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         assertTrue(tabRowSource.contains("dragSelectionEnabled = resolvedDragSelectionEnabled"))
         assertTrue(floatingDockSource.contains("resolveSharedBottomBarCapsuleShape()"))
         assertTrue(!floatingDockSource.contains("remember { CircleShape }"))

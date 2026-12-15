@@ -9,6 +9,10 @@ import coil3.asImage
 import coil3.decode.DataSource
 import coil3.intercept.Interceptor
 import coil3.memory.MemoryCache
+<<<<<<< HEAD
+=======
+import coil3.request.CachePolicy
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import coil3.request.ImageResult
 import coil3.request.SuccessResult
 import com.android.purebilibili.core.util.HomeCoverReturnPrefetchEntry
@@ -40,12 +44,20 @@ class HomeCoverDecodeCacheTest {
                 // No fetcher supports this URI: a miss must fail instead of using the network.
                 HomeCoverReturnPrefetchEntry("BV_$index", "memory-only://$index", key, 640, 400)
             }
+<<<<<<< HEAD
             prefetchHomeCoverImages(context, entries, loader)
+=======
+            prefetchHomeCoverImages(context, entries, loader, cacheOnly = true)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
             assertEquals(2, results.size)
             val byKey = results.map { it as SuccessResult }.associateBy { it.memoryCacheKey?.key }
             images.forEachIndexed { index, image ->
                 val result = byKey.getValue("return-cover-$index")
+<<<<<<< HEAD
+=======
+                assertEquals(CachePolicy.DISABLED, result.request.networkCachePolicy)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 assertEquals(DataSource.MEMORY_CACHE, result.dataSource)
                 assertSame(image, result.image)
             }

@@ -43,6 +43,11 @@ class GlobalPhosphorIconPolicyTest {
         assertEquals(R.drawable.ph_magnifying_glass_24, resolver("Search", false))
         assertEquals(R.drawable.ph_gear_24, resolver("Settings", false))
         assertEquals(R.drawable.ph_check_24, resolver("Check", false))
+<<<<<<< HEAD
+=======
+        assertEquals(R.drawable.ph_skip_back_24, resolver("SkipPrevious", true))
+        assertEquals(R.drawable.ph_skip_forward_24, resolver("SkipNext", true))
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     }
 
     @Test

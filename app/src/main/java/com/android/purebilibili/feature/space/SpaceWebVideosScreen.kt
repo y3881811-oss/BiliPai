@@ -162,7 +162,11 @@ internal fun SpaceWebVideosScreen(
                 )
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { viewModel.jump(checkNotNull(page)); showJump = false }, enabled = valid) { AppText(stringResource(R.string.w14_jump)) }
+=======
+                AppDialogAction(onClick = { viewModel.jump(checkNotNull(page)); showJump = false }, enabled = valid) { AppText(stringResource(R.string.w14_jump)) }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             },
             dismissButton = { AppDialogAction(onClick = { showJump = false }) { AppText(stringResource(R.string.w14_cancel)) } },
         )

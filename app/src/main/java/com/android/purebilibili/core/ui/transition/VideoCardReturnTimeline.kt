@@ -730,7 +730,11 @@ internal fun shouldUseVideoCardLiveReturnMorph(
     hasRenderableLiveFrame: Boolean = true,
     /**
      * 「实时画面转场」用户开关：关则强制封面 morph；开才允许播放器视频帧跟壳缩回。
+<<<<<<< HEAD
      * 默认 true 与设置项默认一致。
+=======
+     * 默认由常驻封面承接返回动画。
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
      */
     liveSurfaceCardTransitionEnabled: Boolean = false,
     sourceLayout: VideoCardSourceLayout? = null,

@@ -48,6 +48,7 @@ class SettingsPageBlurPreferenceStructureTest {
         assertTrue(settings.contains("AppTopBarStyle.LARGE"))
     }
 
+<<<<<<< HEAD
     @Test
     fun miuixSettingsPageUsesUpstreamSurfaceIndependentlyFromGlassChrome() {
         val scaffold = locate(
@@ -59,6 +60,8 @@ class SettingsPageBlurPreferenceStructureTest {
         assertTrue(scaffold.contains("Color.Transparent"))
     }
 
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     private fun locate(path: String): File {
         return listOf(File(path), File("app/$path"))
             .firstOrNull { it.exists() }

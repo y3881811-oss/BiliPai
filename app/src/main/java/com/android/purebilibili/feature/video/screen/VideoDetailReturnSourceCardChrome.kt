@@ -112,7 +112,16 @@ internal fun resolveVideoDetailNativeInfoCrop(
     layerSize: IntSize,
     recordedInfoBounds: Rect?,
 ): Rect {
+<<<<<<< HEAD
     if (recordedInfoBounds != null) return recordedInfoBounds
+=======
+    if (recordedInfoBounds != null && recordedInfoBounds.width > 1f && recordedInfoBounds.height > 1f) {
+        return recordedInfoBounds
+    }
+    if (sourceCardSize.width <= 1f || sourceCardSize.height <= 1f || layerSize.width <= 1 || layerSize.height <= 1) {
+        return Rect.Zero
+    }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val scaleX = layerSize.width / sourceCardSize.width
     val scaleY = layerSize.height / sourceCardSize.height
     return Rect(
@@ -488,7 +497,13 @@ internal fun BoxScope.VideoDetailReturnSourceCardChrome(
                     preserveNativeViewport = preserveNativeViewport,
                 )
             }.drawWithContent {
+<<<<<<< HEAD
                 if (CardPositionManager.nativeVideoCardLayerFor(sourceChromeSnapshot) !== nativeCardLayer) {
+=======
+                if (CardPositionManager.nativeVideoCardLayerFor(sourceChromeSnapshot) !== nativeCardLayer ||
+                    crop.width <= 1f || crop.height <= 1f
+                ) {
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                     return@drawWithContent
                 }
                 clipRect(left = horizontalInfoClipLeftPx().coerceAtMost(size.width)) {
@@ -847,6 +862,10 @@ private fun BoxScope.LandingCoverChrome(
 
     if (presentation.usePersonalCoverMetadata) {
         PersonalVideoCardCoverMetadata(
+<<<<<<< HEAD
+=======
+            keepStatsAtBottom = presentation.keepStatsAtBottom,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             playText = model.viewText.takeIf { presentation.showStatsOnCover }.orEmpty(),
             danmakuText = model.danmakuText.takeIf { presentation.showStatsOnCover }.orEmpty(),
             textStyle = feedContentTypography().coverBadge.merge(overlayStyle),

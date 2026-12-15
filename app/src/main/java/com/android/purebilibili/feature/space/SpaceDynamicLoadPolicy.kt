@@ -406,6 +406,11 @@ internal fun resolveSpaceDynamicCardItem(item: SpaceDynamicItem): DynamicItem {
                                     ),
                                     badge = archive.badge,
                                     isChargingArc = archive.isChargingArc,
+<<<<<<< HEAD
+=======
+                                    isUpowerExclusive = archive.isUpowerExclusive,
+                                    isUpowerExclusiveWithQa = archive.isUpowerExclusiveWithQa,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                                     elecArcType = archive.elecArcType,
                                     isUgcpay = archive.isUgcpay,
                                     ugcPay = archive.ugcPay,

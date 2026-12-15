@@ -35,6 +35,10 @@ internal object ContentDisplayPreferences {
     val previewQualityKey = intPreferencesKey("content_preview_image_quality")
     val darkDimKey = intPreferencesKey("content_dark_image_dim_percent")
     val previewRotateButtonVisibleKey = booleanPreferencesKey("content_preview_rotate_button_visible")
+<<<<<<< HEAD
+=======
+    val profileSpacePullExpandFullImageKey = booleanPreferencesKey("profile_space_pull_expand_full_image")
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val springKey = intPreferencesKey("scroll_feedback_preset")
     val rememberPlayerAdjustmentsKey = booleanPreferencesKey("remember_player_adjustments")
     val rotationSensitivityKey = intPreferencesKey("player_rotation_sensitivity")
@@ -80,6 +84,17 @@ internal object ContentDisplayPreferences {
         context.settingsDataStore.edit { it[previewRotateButtonVisibleKey] = visible }
     }
 
+<<<<<<< HEAD
+=======
+    fun profileSpacePullExpandFullImage(context: Context) = context.settingsDataStore.data
+        .map { prefs -> prefs[profileSpacePullExpandFullImageKey] ?: true }
+        .distinctUntilChanged()
+
+    suspend fun setProfileSpacePullExpandFullImage(context: Context, enabled: Boolean) {
+        context.settingsDataStore.edit { it[profileSpacePullExpandFullImageKey] = enabled }
+    }
+
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     fun spring(context: Context) = context.settingsDataStore.data
         .map { ScrollFeedbackPreset.fromValue(it[springKey] ?: 0) }.distinctUntilChanged()
 

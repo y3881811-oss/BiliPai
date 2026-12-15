@@ -1086,6 +1086,7 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     // [新增] 搜索壁纸
     private val _searchWallpapers = MutableStateFlow<List<com.android.purebilibili.data.model.response.SplashItem>>(emptyList())
     val searchWallpapers = _searchWallpapers.asStateFlow()
@@ -1139,6 +1140,8 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
 
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     // [New] 壁纸保存状态
     private val _wallpaperSaveState = MutableStateFlow<WallpaperSaveState>(WallpaperSaveState.Idle)
     val wallpaperSaveState = _wallpaperSaveState.asStateFlow()

@@ -15,6 +15,10 @@ class SettingsItemSearchPolicyTest {
             "页面切换动画" to "animation.page_transition_style",
             "返回预览幅度" to "animation.back_preview_progress",
             "缩放退出方向" to "animation.back_exit_direction",
+<<<<<<< HEAD
+=======
+            "跟手旋转" to "animation.video_free_drag_return_enabled",
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             "磨砂强度" to "animation.blur_intensity",
         )
         entries.forEach { (query, settingId) ->
@@ -54,7 +58,10 @@ class SettingsItemSearchPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     fun searchLocatesStyleChaptersAndFocusViewingInTheirSections() {
         val style = resolveSettingsSearchResults("界面风格").first()
         assertEquals("appearance.ui_style", style.settingId)
@@ -68,7 +75,10 @@ class SettingsItemSearchPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     fun directoryIdsAreUniqueAndHaveConcreteDestinations() {
         assertEquals(playbackSettingDirectory.size, playbackSettingDirectory.map { it.settingId }.toSet().size)
         playbackSettingDirectory.forEach { item ->

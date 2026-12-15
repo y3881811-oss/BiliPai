@@ -91,6 +91,7 @@ internal fun splitAdaptiveCdnPieces(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 根据当前网络中位首包耗时自适应调整降级测速超时，避免海外跨洋链路误判超时。 */
 internal fun resolveFallbackProbeTimeoutMs(medianFirstByteMs: Long): Long =
     if (medianFirstByteMs <= 0L) 2_000L
@@ -98,6 +99,8 @@ internal fun resolveFallbackProbeTimeoutMs(medianFirstByteMs: Long): Long =
 
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 internal fun shouldHedgePiece(
     elapsedMs: Long,
     sinceLastProgressMs: Long,

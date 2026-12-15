@@ -297,7 +297,11 @@ internal fun applyPlayerViewResizeMode(
         )
         syncTextureViewViewportIfNeeded(playerView)
         val surfaceView = playerView.videoSurfaceView as? android.view.SurfaceView
+<<<<<<< HEAD
         if (surfaceView != null) {
+=======
+        if (surfaceView != null && !surfaceView.hasPausedSurfaceSize()) {
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             val frame = surfaceView.holder.surfaceFrame
             if (frame.width() > 0 && frame.height() > 0 &&
                 (frame.width() != surfaceView.width || frame.height() != surfaceView.height)
@@ -322,6 +326,12 @@ private fun forcePlayerViewportLayout(view: android.view.View) {
     }
 }
 
+<<<<<<< HEAD
+=======
+internal fun android.view.SurfaceView.hasPausedSurfaceSize(): Boolean =
+    getTag(com.android.purebilibili.R.id.video_player_paused_surface_size) == true
+
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 internal fun shouldRefreshMeasuredPlayerViewport(
     expectedWidth: Int,
     expectedHeight: Int,
@@ -487,7 +497,12 @@ private class PlayerViewportRefreshController(
 
     private fun needsViewportSyncRetry(expectedWidth: Int, expectedHeight: Int): Boolean {
         val surfaceView = playerView.videoSurfaceView as? android.view.SurfaceView
+<<<<<<< HEAD
         val surfaceFrame = surfaceView?.holder?.surfaceFrame
+=======
+        // 暂停时只校验视口，固定的缓冲区尺寸与显示尺寸不同是预期行为。
+        val surfaceFrame = surfaceView?.takeUnless { it.hasPausedSurfaceSize() }?.holder?.surfaceFrame
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         return shouldRetrySurfaceViewportSync(
             expectedWidth = expectedWidth,
             expectedHeight = expectedHeight,

@@ -56,4 +56,24 @@ class AppBulletinControllerTest {
         assertEquals(1, actionCount)
         assertEquals(0, dismissCount)
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun compactBulletinKeepsCustomDurationForTapToDismiss() {
+        val controller = AppBulletinController()
+
+        val id = controller.show(
+            message = "点赞成功",
+            durationMs = 1_200L,
+            compact = true,
+        )
+
+        assertEquals(1_200L, controller.current?.durationMs)
+        assertEquals(true, controller.current?.compact)
+
+        controller.dismiss(id)
+        assertNull(controller.current)
+    }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 }

@@ -69,6 +69,10 @@ import com.android.purebilibili.core.ui.rememberAppFolderIcon
 import com.android.purebilibili.core.util.FormatUtils
 import com.android.purebilibili.core.util.responsiveContentWidth
 import com.android.purebilibili.data.model.response.FavFolder
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.navigation3.rememberSystemWindowNavigationControl
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 
@@ -198,13 +202,29 @@ private fun FavoriteFolderCard(
         label = "favoriteFolderSelectionCheck",
     )
 
+<<<<<<< HEAD
+=======
+    val shape = AppShapes.container(ContainerLevel.Card)
+    val control = rememberSystemWindowNavigationControl(
+        target = if (transitionEnabled && !selectionMode) favoriteFolderDetailKey(folder) else null,
+        shape = shape,
+        onClick = onClick,
+    )
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     androidx.compose.foundation.layout.Row(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 96.dp)
+<<<<<<< HEAD
             .clip(AppShapes.container(ContainerLevel.Card))
             .semantics { if (selectionMode) this.selected = selected }
             .appCombinedClickable(onClick = appActionWithFeedback(onClick), onLongClick = onLongClick)
+=======
+            .then(control.modifier)
+            .clip(shape)
+            .semantics { if (selectionMode) this.selected = selected }
+            .appCombinedClickable(onClick = appActionWithFeedback(control.onClick), onLongClick = onLongClick)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             .padding(vertical = AppSpacingTokens.ExtraSmall),
         horizontalArrangement = Arrangement.Start,
     ) {
@@ -237,10 +257,18 @@ private fun FavoriteFolderCard(
                 )
             }
         }
+<<<<<<< HEAD
         Box(
             modifier = Modifier
                 .width(150.dp)
                 .aspectRatio(16f / 10f)
+=======
+        val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+        Box(
+            modifier = Modifier
+                .width(150.dp)
+                .aspectRatio(coverAspectRatio)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 .clip(AppShapes.mediaCover())
                 .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center,
@@ -250,7 +278,11 @@ private fun FavoriteFolderCard(
                     dimInDarkTheme = true,
                     model = FormatUtils.fixImageUrl(coverUrl),
                     contentDescription = folder.title,
+<<<<<<< HEAD
                     contentScale = ContentScale.Crop,
+=======
+                    contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                     modifier = Modifier.fillMaxSize(),
                 )
             } else {

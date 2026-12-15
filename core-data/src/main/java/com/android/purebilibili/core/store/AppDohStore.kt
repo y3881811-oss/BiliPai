@@ -28,9 +28,13 @@ object AppDohStore {
     val settings: StateFlow<AppDohSettings> = mutableSettings.asStateFlow()
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Synchronized
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    @Synchronized
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     fun init(context: Context) {
         if (initialized) return
         val loaded = load(context.applicationContext)
@@ -40,14 +44,20 @@ object AppDohStore {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun getSync(): AppDohSettings = cached
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     /** 网络工作线程首个请求可能早于后台预热，必须先恢复配置再选路。UI 订阅 settings。 */
     fun getSync(): AppDohSettings {
         if (!initialized) com.android.purebilibili.core.network.NetworkModule.appContext?.let(::init)
         return cached
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
     fun getSync(context: Context): AppDohSettings {
         if (!initialized) init(context)
@@ -55,9 +65,13 @@ object AppDohStore {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Synchronized
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    @Synchronized
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     fun save(context: Context, settings: AppDohSettings) {
         val normalized = settings.copy(customEndpoint = settings.customEndpoint.trim())
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -68,9 +82,13 @@ object AppDohStore {
         cached = normalized
         mutableSettings.value = normalized
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         initialized = true
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        initialized = true
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         // 切换 DoH 配置后立即失效旧 DNS 缓存，使新解析器即时生效。
         clearAppDnsCache()
     }

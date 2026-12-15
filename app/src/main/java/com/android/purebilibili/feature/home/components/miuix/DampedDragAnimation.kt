@@ -38,6 +38,33 @@ internal fun normalizeFloatingDockDragVelocity(
     valueRange: ClosedRange<Float>,
 ): Float = slotVelocity / (valueRange.endInclusive - valueRange.start).coerceAtLeast(1f)
 
+<<<<<<< HEAD
+=======
+internal enum class DockDragStartDecision {
+    WAIT,
+    START,
+    CANCEL,
+}
+
+internal fun resolveDockDragStartDecision(
+    totalDelta: Offset,
+    touchSlop: Float,
+    verticalAxisOnly: Boolean,
+): DockDragStartDecision {
+    val safeSlop = touchSlop.coerceAtLeast(0f)
+    val primaryDistance = if (verticalAxisOnly) abs(totalDelta.y) else abs(totalDelta.x)
+    val crossDistance = if (verticalAxisOnly) abs(totalDelta.x) else abs(totalDelta.y)
+    if (maxOf(primaryDistance, crossDistance) <= safeSlop) {
+        return DockDragStartDecision.WAIT
+    }
+    return if (crossDistance > primaryDistance) {
+        DockDragStartDecision.CANCEL
+    } else {
+        DockDragStartDecision.START
+    }
+}
+
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 /**
  * Floating dock damped-drag kernel: spring-followed value, press/scale springs, velocity
  * deformation sampling, and [modifier] driven by [inspectDragGestures] + [canDrag].
@@ -150,6 +177,7 @@ class DampedDragAnimation(
                 },
             ) { change, dragAmount ->
                 if (!gestureAccepted || !isDragging) return@inspectDragGestures
+<<<<<<< HEAD
                 // Require movement past system touchSlop before consuming pointer deltas so slight
                 // finger jitter during a tap (especially on tablets) does not cancel sibling clickable.
                 if (!dragStarted) {
@@ -167,6 +195,32 @@ class DampedDragAnimation(
                     change.consume()
                     onDrag(size, totalDelta)
                     return@inspectDragGestures
+=======
+                // Require primary-axis movement past system touchSlop before consuming pointer
+                // deltas so slight tap jitter or perpendicular scroll does not cancel sibling clickable.
+                if (!dragStarted) {
+                    val totalDelta = change.position - downPosition
+                    when (
+                        resolveDockDragStartDecision(
+                            totalDelta = totalDelta,
+                            touchSlop = viewConfiguration.touchSlop,
+                            verticalAxisOnly = verticalAxisOnly,
+                        )
+                    ) {
+                        DockDragStartDecision.WAIT -> return@inspectDragGestures
+                        DockDragStartDecision.CANCEL -> {
+                            finishDrag(cancelled = true)
+                            gestureAccepted = false
+                            return@inspectDragGestures
+                        }
+                        DockDragStartDecision.START -> {
+                            dragStarted = true
+                            change.consume()
+                            onDrag(size, totalDelta)
+                            return@inspectDragGestures
+                        }
+                    }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 }
                 // Once the indicator owns this pointer, keep following it even if the moving
                 // hit box translates out from under the finger. Dropping deltas here is what

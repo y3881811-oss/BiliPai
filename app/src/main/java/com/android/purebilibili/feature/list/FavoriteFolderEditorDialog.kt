@@ -73,6 +73,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
 private const val MAX_DECODE_DIMENSION_PX = 2560
 
@@ -190,7 +194,11 @@ internal fun FavoriteFolderEditorDialog(
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             AppTextButton(
+=======
+            AppDialogAction(
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 enabled = !isSaving && title.isNotBlank(),
                 onClick = {
                     if (!isSaving && title.isNotBlank()) {
@@ -203,7 +211,11 @@ internal fun FavoriteFolderEditorDialog(
             }
         },
         dismissButton = {
+<<<<<<< HEAD
             AppTextButton(enabled = !isSaving, onClick = onDismiss) {
+=======
+            AppDialogAction(enabled = !isSaving, onClick = onDismiss) {
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 AppText(stringResource(R.string.w13_cancel))
             }
         },
@@ -369,11 +381,19 @@ private fun FavoriteCoverCropDialog(
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             AppTextButton(
                 enabled = !isCropping && decodedBitmap != null && viewportSize.width > 0 && viewportSize.height > 0,
                 onClick = {
                     val bmp = decodedBitmap ?: return@AppTextButton
                     if (isCropping) return@AppTextButton
+=======
+            AppDialogAction(
+                enabled = !isCropping && decodedBitmap != null && viewportSize.width > 0 && viewportSize.height > 0,
+                onClick = {
+                    val bmp = decodedBitmap ?: return@AppDialogAction
+                    if (isCropping) return@AppDialogAction
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                     isCropping = true
                     scope.launch {
                         try {
@@ -402,7 +422,11 @@ private fun FavoriteCoverCropDialog(
             }
         },
         dismissButton = {
+<<<<<<< HEAD
             AppTextButton(enabled = !isCropping, onClick = onDismiss) {
+=======
+            AppDialogAction(enabled = !isCropping, onClick = onDismiss) {
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 AppText(stringResource(R.string.common_cancel))
             }
         },

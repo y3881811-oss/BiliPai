@@ -2,6 +2,10 @@ package com.android.purebilibili.feature.video.screen
 
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.store.SettingsManager
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import com.android.purebilibili.core.store.TabletCommentPanelWidthPreset
 import com.android.purebilibili.core.store.TabletSecondaryDefaultTab
 import com.android.purebilibili.data.model.response.Dimension
@@ -13,6 +17,51 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class LargeScreenVideoLayoutPolicyTest {
+<<<<<<< HEAD
+=======
+    @Test
+    fun unfoldedWindowCanFreeReadingSpaceWithoutGrowingAShortPlayer() {
+        val stacked = resolveLargeScreenVideoMetrics(800f, 900f, isVerticalVideo = false)
+        assertEquals(LargeScreenVideoLayoutMode.AlmostSquare, stacked.mode)
+        assertEquals(225f, resolveStackedCompactHeightDp(stacked.playerHeightDp, 900f))
+        assertEquals(150f, resolveStackedCompactHeightDp(150f, 900f))
+        val split = resolveLargeScreenVideoMetrics(800f, 900f, isVerticalVideo = true, enableVerticalExpand = true)
+        assertEquals(LargeScreenVideoLayoutMode.Split, split.mode)
+    }
+
+
+    @Test
+    fun defaultScrollKeepsTallVideoVisibleUntilManualPause() {
+        val mode = SettingsManager.resolvePortraitPlayerCollapseModePreference(null, null)
+        val compact = resolvePortraitInlinePlayerLayoutSpec(360f, 800f, isCollapsed = true)
+        for (dimension in listOf(Dimension(1080, 1920), Dimension(1080, 1440), Dimension(1080, 1080), Dimension(1440, 1080))) {
+            val info = ViewInfo(bvid = "a", cid = 1, dimension = dimension)
+            val aspect = resolvePhoneInlineVideoAspectRatio(info, "a", 1)
+            val tall = usesTallPlayerCollapseRule(dimension.isVertical, aspect)
+            assertTrue(mode.allowsCollapse(tall, isPlaybackPaused = false))
+            val expanded = if (dimension.isVertical) {
+                resolvePortraitInlinePlayerLayoutSpec(360f, 800f, isCollapsed = false).heightDp
+            } else resolvePhoneInlineVideoViewportHeightDp(360f, 800f, false, aspect)
+            val playing = resolvePlayingCollapseHeightDp(tall, expanded, compact.heightDp)
+            assertEquals(202.5f, playing, 0.01f)
+            assertTrue(playing < expanded)
+            val paused = shouldHidePausedInlinePlayerForComments(mode, 0, true, isVerticalVideo = tall)
+            assertEquals(56f, resolveInlinePlayerCollapsedViewportHeightDp(playing, paused, true))
+        }
+    }
+
+    @Test
+    fun widePlaybackCanCollapseByDefaultAndShortWindowsNeverGrowOnScroll() {
+        val mode = SettingsManager.resolvePortraitPlayerCollapseModePreference(null, null)
+        for (aspect in listOf(16f / 9f, 21f / 9f)) {
+            val tall = usesTallPlayerCollapseRule(false, aspect)
+            assertFalse(tall)
+            assertTrue(mode.allowsCollapse(tall, isPlaybackPaused = false))
+            assertTrue(mode.allowsCollapse(tall, isPlaybackPaused = true))
+        }
+        assertEquals(160f, resolvePlayingCollapseHeightDp(true, 160f, 202.5f))
+    }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
     @Test
     fun phoneInlineHeightFitsCurrentPageWithoutCroppingFourByThreeVideo() {
@@ -497,7 +546,10 @@ class LargeScreenVideoLayoutPolicyTest {
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
     @Test
     fun inWindowFullscreenHostEnablesOnTabletAndSkipsOrientationDrivenOrTabletop() {
@@ -627,5 +679,8 @@ class LargeScreenVideoLayoutPolicyTest {
         assertFalse(shortFreeform.introBelowPlayer)
         assertTrue(shortFreeform.sidePaneWidthDp >= LARGE_SCREEN_VIDEO_MIN_SIDE_PANE_DP)
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 }

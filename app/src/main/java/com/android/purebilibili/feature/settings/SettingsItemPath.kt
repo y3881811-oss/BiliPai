@@ -43,9 +43,13 @@ internal fun settingItemPath(item: PlaybackSettingItem): String {
         "navigation_tablet" -> localizedString(R.string.nav_section_tablet, "平板导航")
         com.android.purebilibili.core.performance.PERFORMANCE_CAPTURE_SECTION -> com.android.purebilibili.core.performance.PERFORMANCE_CAPTURE_SECTION_TITLE
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         "custom_push_options" -> settingsDestinationCopy(SettingsSearchTarget.CUSTOM_PUSH).title
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        "custom_push_options" -> settingsDestinationCopy(SettingsSearchTarget.CUSTOM_PUSH).title
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         "diagnostics_options" -> localizedString(R.string.settings_group_app_logs, "应用日志")
         "help_options" -> if (item.settingId == "help.easter_egg_enabled") localizedString(R.string.about_group_usage_feedback, "使用与反馈") else localizedString(R.string.plug_bpx_update, "更新")
         else -> null

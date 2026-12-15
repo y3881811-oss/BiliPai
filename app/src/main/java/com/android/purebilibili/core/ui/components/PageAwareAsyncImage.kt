@@ -36,6 +36,10 @@ import com.android.purebilibili.core.store.DataSaverState
 import com.android.purebilibili.core.util.withBiliImageQuality
 import com.android.purebilibili.feature.home.LocalHomeCardCoverLoadingAllowed
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCardScrolling
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.home.components.cards.LocalHomeCardTransitionRunning
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
 /** 页面覆盖、滚动及返回时频繁切换，只使实际读取加载许可的组件失效。 */
 internal val LocalPageImageLoadingAllowed = compositionLocalOf { true }
@@ -109,6 +113,10 @@ private fun PageAwareAsyncImageContent(
     // 关闭 Coil 淡入，避免缓存回放重播；其他列表继续使用各自的淡入配置。
     val homeFeedImage = LocalHomeCardCoverLoadingAllowed.current != null
     val homeCardScrolling = if (homeFeedImage) LocalHomeCardScrolling.current else null
+<<<<<<< HEAD
+=======
+    val homeTransition = if (homeFeedImage) LocalHomeCardTransitionRunning.current else null
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val request = remember(model, dataSaver, imageSettings.listQuality, homeFeedImage, context) {
         val source = model as? ImageRequest
             ?: if (model != null) ImageRequest.Builder(context).data(model).build() else null
@@ -141,11 +149,19 @@ private fun PageAwareAsyncImageContent(
             LocalWindowInfo.current.isWindowFocused &&
             com.android.purebilibili.core.ui.rememberVisualWorkActive() &&
             LocalLifecycleOwner.current.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+<<<<<<< HEAD
             homeCardScrolling?.value != true
         LaunchedEffect(reveal, revealAllowed) {
             reveal.finish(revealAllowed)
         }
         Modifier.graphicsLayer { this.alpha = reveal.alpha }
+=======
+            homeCardScrolling?.value != true && homeTransition?.value != true
+        LaunchedEffect(reveal, revealAllowed) {
+            reveal.finish(revealAllowed)
+        }
+        if (revealAllowed) Modifier.graphicsLayer { this.alpha = reveal.alpha } else Modifier
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     } else Modifier
     val retainedImage = slot.retained
     // A cached placeholder can already be visible before onSuccess, or this slot
@@ -153,9 +169,15 @@ private fun PageAwareAsyncImageContent(
     // identity; pausing must not discard a decoded cover or start another request.
     val cachedImage = remember(
         imageKey, request?.memoryCacheKey, request?.memoryCacheKeyExtras, request?.memoryCachePolicy,
+<<<<<<< HEAD
         resolvedImageLoader, loadingAllowed, slot,
     ) {
         if (!loadingAllowed && request?.memoryCachePolicy?.readEnabled == true) {
+=======
+        resolvedImageLoader, loadingAllowed, slot, retainedImage,
+    ) {
+        if (!loadingAllowed && retainedImage == null && request?.memoryCachePolicy?.readEnabled == true) {
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             val lookupKey = resolvedMemoryCacheKey[0]
                 ?: request.memoryCacheKey?.let { MemoryCache.Key(it, request.memoryCacheKeyExtras) }
             lookupKey?.let { key ->
@@ -212,9 +234,18 @@ private fun PageAwareAsyncImageContent(
                         val resource = state.result.image as ReleasablePageImage
                         resolvedMemoryCacheKey[0] = state.result.memoryCacheKey
                         resource.image?.let { image ->
+<<<<<<< HEAD
                             val allowRevealAtSuccess = loadingAllowed &&
                                 Snapshot.withoutReadObservation { homeCardScrolling?.value != true }
                             reveal?.onSuccess(state.result.dataSource, allowRevealAtSuccess)
+=======
+                            reveal?.onSuccess(
+                                state.result.dataSource,
+                                motionAllowed = loadingAllowed && Snapshot.withoutReadObservation {
+                                    homeCardScrolling?.value != true && homeTransition?.value != true
+                                },
+                            )
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                             slot.retain(resource)
                             onSuccess?.invoke(state.copy(result = state.result.copy(image = image)))
                         }

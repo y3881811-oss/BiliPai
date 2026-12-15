@@ -1,5 +1,9 @@
 package com.android.purebilibili.feature.home
 
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.mutableStateOf
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import com.android.purebilibili.data.model.response.VideoItem
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -7,6 +11,7 @@ import kotlin.test.assertNull
 
 class HomeCoverLoadRangeTest {
     @Test
+<<<<<<< HEAD
     fun composedNeighboursDoNotStartOrdinaryCoverRequests() {
         assertEquals(8..13, resolveHomeCoverLoadRange(8, 13, 100))
         assertEquals(8..15, resolveHomeCoverLoadRange(8, 15, 100))
@@ -19,6 +24,20 @@ class HomeCoverLoadRangeTest {
         assertNull(resolveHomeCoverLoadRange(null, null, 100))
         assertNull(resolveHomeCoverLoadRange(0, 0, 0))
         assertNull(resolveHomeCoverLoadRange(10, 8, 100))
+=======
+    fun onlyVisibleKeysLoadWhenWaterfallHasGapsOrTheFeedIsReordered() {
+        val keys = resolveHomeCategoryVideoGridKeys(listOf("A", "B", "A", "C").map { VideoItem(bvid = "BV$it") })
+        val visible = mutableStateOf<Set<Any>>(emptySet())
+        val allowed = keys.map { homeCoverInViewport(visible, it) }
+
+        for (mask in 0 until (1 shl keys.size)) {
+            val indices = keys.indices.filter { mask and (1 shl it) != 0 }
+            visible.value = indices.map { keys[it] }.reversed().toSet() + "home_hero_carousel"
+            assertEquals(indices, keys.indices.filter { allowed[it].value }, "visible mask=$mask")
+        }
+        visible.value = setOf("home_hero_carousel")
+        assertEquals(emptyList(), keys.indices.filter { allowed[it].value })
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     }
 
     @Test

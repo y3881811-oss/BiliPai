@@ -66,7 +66,10 @@ internal fun buildStoredAppFontFileName(displayName: String?): String {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 internal fun buildVersionedStoredAppFontFileName(
     displayName: String?,
     versionToken: Long = System.currentTimeMillis(),
@@ -74,7 +77,10 @@ internal fun buildVersionedStoredAppFontFileName(
     return "${APP_FONT_FILE_PREFIX}_${versionToken}.${resolveAppFontExtension(displayName)}"
 }
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 fun resolveStoredAppFontFile(context: Context, fileName: String): File? {
     val normalizedName = fileName.substringAfterLast('/').trim()
     if (normalizedName.isBlank()) return null
@@ -130,6 +136,7 @@ fun importAppFontFromUri(
     return runCatching {
         val displayName = sanitizeAppFontDisplayName(queryDisplayName(context, uri))
 <<<<<<< HEAD
+<<<<<<< HEAD
         val storedFileName = buildStoredAppFontFileName(displayName)
         val fontDir = File(context.filesDir, APP_FONT_DIR_NAME).apply { mkdirs() }
         val targetFile = File(fontDir, storedFileName)
@@ -148,6 +155,8 @@ fun importAppFontFromUri(
             coversCjk = coversCjk,
         )
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         val storedFileName = buildVersionedStoredAppFontFileName(displayName)
         val fontDir = File(context.filesDir, APP_FONT_DIR_NAME).apply { mkdirs() }
         val targetFile = File(fontDir, storedFileName)
@@ -177,7 +186,10 @@ fun importAppFontFromUri(
             targetFile.delete()
             throw t
         }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     }
 }
 

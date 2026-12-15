@@ -19,6 +19,10 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
+<<<<<<< HEAD
+=======
+import androidx.compose.foundation.gestures.detectTapGestures
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -105,6 +109,10 @@ data class AppBulletinSpec(
     val onDismiss: (() -> Unit)? = null,
     val durationMs: Long = 3_000L,
     val showUndoProgress: Boolean = false,
+<<<<<<< HEAD
+=======
+    val compact: Boolean = false,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 )
 
 /**
@@ -128,6 +136,10 @@ class AppBulletinController {
         onDismiss: (() -> Unit)? = null,
         durationMs: Long = 3_000L,
         showUndoProgress: Boolean = false,
+<<<<<<< HEAD
+=======
+        compact: Boolean = false,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     ): Long {
         val previous = current
         val id = nextId++
@@ -142,6 +154,10 @@ class AppBulletinController {
             onDismiss = onDismiss,
             durationMs = durationMs,
             showUndoProgress = showUndoProgress,
+<<<<<<< HEAD
+=======
+            compact = compact,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         )
         previous?.onDismiss?.invoke()
         return id
@@ -176,6 +192,10 @@ fun AppBulletinController?.showOrToast(
     actionLabel: String? = null,
     onAction: (() -> Unit)? = null,
     durationMs: Long = 3_000L,
+<<<<<<< HEAD
+=======
+    compact: Boolean = false,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 ) {
     if (this != null) {
         show(
@@ -184,6 +204,10 @@ fun AppBulletinController?.showOrToast(
             actionLabel = actionLabel,
             onAction = onAction,
             durationMs = durationMs,
+<<<<<<< HEAD
+=======
+            compact = compact,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         )
     } else {
         com.android.purebilibili.core.ui.AppStatusPillBus.showOrToast(context, message)
@@ -279,6 +303,19 @@ private fun AppFloatingBulletinCard(
     val dismissThresholdY = with(density) { 36.dp.toPx() }
     val dragX = remember(spec.id) { Animatable(0f) }
     val dragY = remember(spec.id) { Animatable(0f) }
+<<<<<<< HEAD
+=======
+    val compactModifier = if (spec.compact) {
+        Modifier
+            .widthIn(min = 0.dp, max = 220.dp)
+            .pointerInput(spec.id) {
+                detectTapGestures { onDismiss() }
+            }
+    } else {
+        Modifier
+            .widthIn(min = 180.dp, max = 460.dp)
+    }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val progressActive = spec.showUndoProgress &&
@@ -313,7 +350,11 @@ private fun AppFloatingBulletinCard(
         Color(0xFFFDFDFF).copy(alpha = 0.76f)
     }
     val containerModifier = Modifier
+<<<<<<< HEAD
         .widthIn(min = 180.dp, max = 460.dp)
+=======
+        .then(compactModifier)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         .graphicsLayer {
             val offsetX = dragX.value
             val offsetY = dragY.value
@@ -451,11 +492,16 @@ private fun AppFloatingBulletinCard(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (glassEnabled && backdrop != null) {
 =======
     val lowBlurBudgetForced = com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
     if (glassEnabled && backdrop != null && !lowBlurBudgetForced) {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val lowBlurBudgetForced = com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
+    if (glassEnabled && backdrop != null && !lowBlurBudgetForced) {
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         val blurPx = with(density) { 12.dp.toPx() }
         Box(
             modifier = containerModifier

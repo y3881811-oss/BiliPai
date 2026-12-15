@@ -11,6 +11,57 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class UpdateHighlightPolicyTest {
+<<<<<<< HEAD
+=======
+    @Test
+    fun upgradeFrom675ShowsSupportFirstAndSevenFeatureHighlightsFor0138() {
+        val upgraded = prepareUpdateHighlights(
+            history = UpdateHighlightHistory(lastVersionCode = 675, pendingIds = setOf("support_author_polish_675")),
+            currentVersionCode = 676,
+            isExistingInstall = true,
+        )
+        val entries = latestReleaseHighlights(676)
+        assertEquals(8, entries.size)
+        assertEquals(entries.size, entries.map { it.id }.distinct().size)
+        assertTrue(entries.all { it.introducedVersionCode == 676 })
+        assertEquals(UpdateHighlightAction.OPEN_DONATE, entries.first().action)
+        assertTrue(entries.drop(1).none { it.action == UpdateHighlightAction.OPEN_DONATE })
+        assertEquals(entries, resolveAutomaticReleaseHighlights(676, upgraded.pendingIds, AppThemeSettings()))
+    }
+
+    @Test
+    fun upgradeFrom674ShowsSupportFirstAndSevenFeatureHighlightsFor0137() {
+        val upgraded = prepareUpdateHighlights(
+            history = UpdateHighlightHistory(lastVersionCode = 674, pendingIds = setOf("support_author_polish_672")),
+            currentVersionCode = 675,
+            isExistingInstall = true,
+        )
+        val entries = latestReleaseHighlights(675)
+        assertEquals(8, entries.size)
+        assertEquals(entries.size, entries.map { it.id }.distinct().size)
+        assertTrue(entries.all { it.introducedVersionCode == 675 })
+        assertEquals(UpdateHighlightAction.OPEN_DONATE, entries.first().action)
+        assertTrue(entries.drop(1).none { it.action == UpdateHighlightAction.OPEN_DONATE })
+        assertEquals(entries, resolveAutomaticReleaseHighlights(675, upgraded.pendingIds, AppThemeSettings()))
+    }
+
+    @Test
+    fun upgradeFrom671ShowsSupportFirstAndSevenFeatureHighlights() {
+        val upgraded = prepareUpdateHighlights(
+            history = UpdateHighlightHistory(lastVersionCode = 671, pendingIds = setOf("support_author_polish_669")),
+            currentVersionCode = 672,
+            isExistingInstall = true,
+        )
+        val entries = latestReleaseHighlights(672)
+        assertEquals(8, entries.size)
+        assertEquals(entries.size, entries.map { it.id }.distinct().size)
+        assertTrue(entries.all { it.introducedVersionCode == 672 })
+        assertEquals(UpdateHighlightAction.OPEN_DONATE, entries.first().action)
+        assertTrue(entries.drop(1).none { it.action == UpdateHighlightAction.OPEN_DONATE })
+        assertEquals(entries, resolveAutomaticReleaseHighlights(672, upgraded.pendingIds, AppThemeSettings()))
+    }
+
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     private val feature = updateHighlightCatalog.first { it.id == "cmf_spec_2026" }
 
     @Test
@@ -275,10 +326,14 @@ class UpdateHighlightPolicyTest {
     @Test
     fun recentBuildsShowSupportFirstEvenAfterPreviousHighlightsWereRead() {
 <<<<<<< HEAD
+<<<<<<< HEAD
         for (versionCode in listOf(661, 662, 663, 664)) {
 =======
         for (versionCode in listOf(661, 662, 663, 664, 665)) {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        for (versionCode in listOf(661, 662, 663, 664, 665, 669)) {
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             val highlights = latestReleaseHighlights(versionCode)
             assertEquals(UpdateHighlightAction.OPEN_DONATE, highlights.first().action)
             assertTrue(highlights.all { it.introducedVersionCode == versionCode })

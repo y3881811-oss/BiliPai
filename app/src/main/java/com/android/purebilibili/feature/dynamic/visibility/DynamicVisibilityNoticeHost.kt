@@ -19,6 +19,10 @@ import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.components.AppTextButton
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
 /** 发布入口共用结果提示，账号变化时丢弃旧结果，后台不弹出。 */
 @Composable
@@ -42,7 +46,11 @@ internal fun DynamicVisibilityNoticeHost() {
                 }
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { DynamicVisibilityFeedback.dismiss(notice) }) { AppText(stringResource(R.string.w11_got_it)) }
+=======
+                AppDialogAction(onClick = { DynamicVisibilityFeedback.dismiss(notice) }) { AppText(stringResource(R.string.w11_got_it)) }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             },
             dismissButton = if (notice.status == DynamicVisibilityStatus.UNAVAILABLE) {
                 {

@@ -37,10 +37,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.People
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material.icons.outlined.Sort
 =======
 import androidx.compose.material.icons.automirrored.outlined.Sort
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import androidx.compose.material.icons.automirrored.outlined.Sort
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import com.android.purebilibili.core.ui.components.AppWindowAction
 import com.android.purebilibili.core.ui.components.AppWindowActionMenu
 import com.android.purebilibili.core.store.AccountSessionIdentity
@@ -117,6 +121,10 @@ import kotlinx.collections.immutable.toPersistentSet
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.util.localizedString
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
 // UI 状态
 @Immutable
@@ -349,19 +357,27 @@ class FollowingListViewModel : ViewModel() {
                     canReuseFollowingPages(cached.users, cached.total, firstPage, data.total)
                 if (!keepVerifiedPages) nextFollowingPage = 2
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val users = if (keepVerifiedPages && cached != null) {
 =======
                 val users = if (keepVerifiedPages) {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                val users = if (keepVerifiedPages) {
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                     firstPage + cached.users.drop(firstPage.size)
                 } else {
                     firstPage
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val hasMore = if (keepVerifiedPages && cached != null) {
 =======
                 val hasMore = if (keepVerifiedPages) {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                val hasMore = if (keepVerifiedPages) {
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                     cached.hasMore || forceRefresh && isFollowingListIncomplete(users.size, data.total)
                 } else {
                     firstPage.isNotEmpty() && isFollowingListIncomplete(firstPage.size, data.total)
@@ -838,10 +854,14 @@ fun FollowingListScreen(
                                 AppWindowAction(label = stringResource(R.string.w14_fans_list), icon = Icons.Outlined.People, onClick = { onFansClick(mid) }),
                                 AppWindowAction(
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     label = stringResource(R.string.w14_follow_group_order_title), icon = Icons.Outlined.Sort,
 =======
                                     label = stringResource(R.string.w14_follow_group_order_title), icon = Icons.AutoMirrored.Outlined.Sort,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                    label = stringResource(R.string.w14_follow_group_order_title), icon = Icons.AutoMirrored.Outlined.Sort,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                                     enabled = !isBatchUnfollowing,
                                     onClick = { showGroupOrder = true },
                                 ),
@@ -1178,7 +1198,11 @@ fun FollowingListScreen(
                                 title = { AppText(stringResource(R.string.w14_batch_unfollow_title)) },
                                 text = { AppText(stringResource(R.string.w14_batch_unfollow_confirm_fmt, selectedCount)) },
                                 confirmButton = {
+<<<<<<< HEAD
                                     AppButton(
+=======
+                                    AppDialogAction(
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                                         onClick = {
                                             val targets = selectedMids.toList()
                                             scope.launch {
@@ -1202,7 +1226,11 @@ fun FollowingListScreen(
                                     }
                                 },
                                 dismissButton = {
+<<<<<<< HEAD
                                     AppTextButton(
+=======
+                                    AppDialogAction(
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                                         onClick = { showBatchUnfollowConfirm = false },
                                         enabled = !isBatchUnfollowing
                                     ) {
@@ -1292,7 +1320,11 @@ fun FollowingListScreen(
                                     }
                                 },
                                 confirmButton = {
+<<<<<<< HEAD
                                     AppButton(
+=======
+                                    AppDialogAction(
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                                         onClick = {
                                             groupDialogSaving = true
                                             scope.launch {
@@ -1329,7 +1361,11 @@ fun FollowingListScreen(
                                     }
                                 },
                                 dismissButton = {
+<<<<<<< HEAD
                                     AppTextButton(
+=======
+                                    AppDialogAction(
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                                         onClick = { showBatchGroupDialog = false },
                                         enabled = !groupDialogSaving
                                     ) {

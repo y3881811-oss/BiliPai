@@ -15,7 +15,10 @@ import com.android.purebilibili.core.ui.components.AppText
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.collectAsState
 
+<<<<<<< HEAD
 import android.animation.TimeInterpolator
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import android.animation.ValueAnimator
 import android.app.PictureInPictureParams
 import android.app.SearchManager
@@ -27,26 +30,37 @@ import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.graphics.Bitmap
+<<<<<<< HEAD
 import android.graphics.Outline
 import android.graphics.RenderEffect
 import android.graphics.Shader
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.util.Rational
+<<<<<<< HEAD
 import android.view.Gravity
 import android.view.Menu
 import android.view.View
 import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
 import android.widget.ImageView
+=======
+import android.view.Menu
+import android.widget.FrameLayout
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.OptIn
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+<<<<<<< HEAD
 import androidx.appcompat.content.res.AppCompatResources
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import com.android.purebilibili.core.performance.bindPerformanceCapture
 import com.android.purebilibili.core.performance.PerformanceCapture
 import com.android.purebilibili.core.util.applyPlayerRequestedOrientation
@@ -76,9 +90,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+<<<<<<< HEAD
 import androidx.core.animation.doOnEnd
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.doOnPreDraw
+=======
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.ui.BiasAlignment
@@ -114,7 +132,10 @@ import com.android.purebilibili.core.coroutines.AppScope
 import com.android.purebilibili.core.theme.LocalDisplayMetricsSnapshot
 import com.android.purebilibili.core.theme.PureBiliBiliTheme
 import com.android.purebilibili.core.ui.blur.rememberRecoverableHazeState
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.motion.AppMotionEasing
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import com.android.purebilibili.core.ui.motion.emphasizedEnterTween
 import com.android.purebilibili.core.ui.performance.AppRuntimeVisualGuardTracker
 import com.android.purebilibili.core.ui.performance.applyPreferredDisplayMode
@@ -126,6 +147,12 @@ import com.android.purebilibili.core.util.BilibiliNavigationTarget
 import com.android.purebilibili.core.util.BilibiliNavigationTargetParser
 import com.android.purebilibili.core.util.WindowWidthSizeClass
 import com.android.purebilibili.core.util.Logger
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.home.components.cards.LocalVideoStatTextMeasurer
+import com.android.purebilibili.feature.plugin.LocalSponsorFeedBadgeGate
+import com.android.purebilibili.feature.plugin.rememberSponsorFeedBadgeGate
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import com.android.purebilibili.feature.plugin.EyeProtectionOverlay
 import com.android.purebilibili.feature.plugin.PluginEffectHintHost
 import com.android.purebilibili.app.StartupRecovery
@@ -236,9 +263,12 @@ import java.net.URI
 import java.net.URLEncoder
 import java.net.URLDecoder
 import java.nio.charset.StandardCharsets
+<<<<<<< HEAD
 import kotlin.math.max
 import kotlin.math.pow
 import kotlin.math.roundToInt
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.ContainerLevel
@@ -604,6 +634,7 @@ internal fun shouldClearPendingCrashLogAfterAction(
     action: CrashLogPromptAction
 ): Boolean = action != CrashLogPromptAction.IGNORE
 
+<<<<<<< HEAD
 internal fun shouldUseRealtimeSplashBlur(
     sdkInt: Int,
     manufacturer: String = ""
@@ -616,6 +647,8 @@ internal fun shouldUseRealtimeSplashBlur(
     return sdkInt >= Build.VERSION_CODES.S && sdkInt < 36
 }
 
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 internal fun resolveSplashIconResIdForComponentClassName(className: String?): Int {
     val simpleName = className?.substringAfterLast('.')
     val themePrefix = when {
@@ -771,11 +804,14 @@ internal fun shouldEnableSplashFlyoutAnimation(
     return agreementAccepted
 }
 
+<<<<<<< HEAD
 internal fun shouldApplySplashRealtimeBlur(
     useRealtimeBlur: Boolean,
     progress: Float
 ): Boolean = useRealtimeBlur && splashExitBlurProgress(progress) > 0f
 
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 internal fun isExplicitNavigationEntry(
     action: String?,
     hasViewData: Boolean,
@@ -788,11 +824,14 @@ internal fun isExplicitNavigationEntry(
 
 internal fun shouldRunColdStartSplash(savedInstanceStatePresent: Boolean): Boolean = !savedInstanceStatePresent
 
+<<<<<<< HEAD
 internal fun splashExitDurationMs(): Long = 300L
 internal fun splashExitTranslateYDp(): Float = 220f
 internal fun splashExitScaleEnd(): Float = 1.12f
 internal fun splashExitBlurRadiusEnd(): Float = 24f
 internal fun splashExitWaitTimeoutMs(): Long = splashExitDurationMs() + 500L
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 internal fun customSplashFadeDurationMs(): Int = 250
 
 internal fun customSplashShouldRender(
@@ -800,6 +839,7 @@ internal fun customSplashShouldRender(
     overlayAlpha: Float
 ): Boolean = showSplash || overlayAlpha > 0.01f
 
+<<<<<<< HEAD
 internal fun splashExitTravelDistancePx(
     iconCenterYPx: Float,
     targetSizePx: Int,
@@ -954,6 +994,8 @@ internal fun resolveSplashFlyoutTargetType(
     }
 }
 
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 internal fun shouldLogWarmResume(
     hasCompletedInitialResume: Boolean,
     isChangingConfigurations: Boolean
@@ -1228,6 +1270,7 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
+<<<<<<< HEAD
         if (splashFlyoutEnabled) {
             Logger.d(TAG, "🚀 Splash flyout exit listener registered")
             splashScreen.setOnExitAnimationListener { splashScreenViewProvider ->
@@ -1409,6 +1452,17 @@ class MainActivity : AppCompatActivity() {
                 provider.remove()
                 systemSplashExited = true
             }
+=======
+        splashScreen.setOnExitAnimationListener { provider ->
+            splashExitCallbackTriggered = true
+            exitSplash(
+                provider = provider,
+                animate = splashFlyoutEnabled && !isFinishing && !isDestroyed,
+                iconResId = splashFlyoutIconResId,
+                onBackgroundFade = { splashWallpaperExitStarted = true },
+                onRemoved = { systemSplashExited = true },
+            )
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         }
 
         //  [新增] 处理 deep link 或分享意图
@@ -1707,6 +1761,11 @@ class MainActivity : AppCompatActivity() {
                         com.android.purebilibili.core.ui.components.LocalContentImageSettings provides contentImages,
                         com.android.purebilibili.core.ui.components.LocalScrollFeedbackPreset provides scrollFeedbackPreset,
                         LocalDensity provides effectiveDensity,
+<<<<<<< HEAD
+=======
+                        LocalSponsorFeedBadgeGate provides rememberSponsorFeedBadgeGate(),
+                        LocalVideoStatTextMeasurer provides androidx.compose.ui.text.rememberTextMeasurer(),
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                         com.android.purebilibili.feature.video.viewmodel.LocalReplyPreviewReactions provides replyPreviewReactions,
                         com.android.purebilibili.feature.video.viewmodel.LocalReplyTranslation provides replyTranslations,
                         LocalWindowSizeClass provides windowSizeClass,
@@ -3059,12 +3118,16 @@ class MainActivity : AppCompatActivity() {
                 )
                 .apply {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     if (miniPlayerManager.isMiniMode) {
                         miniPlayerManager.miniPlayerSourceBoundsPx?.let { setSourceRectHint(it) }
                     }
 =======
                     miniPlayerManager.resolvePipSourceBoundsPx()?.let(::setSourceRectHint)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    miniPlayerManager.resolvePipSourceBoundsPx()?.let(::setSourceRectHint)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                         setAutoEnterEnabled(
                             (!isInAudioModeRoute || audioModeAutoPipEnabled) && miniPlayerManager.player?.isPlaying == true

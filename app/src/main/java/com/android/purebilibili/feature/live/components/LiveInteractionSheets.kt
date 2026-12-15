@@ -85,6 +85,10 @@ import com.android.purebilibili.feature.live.resolveLiveSheetVisualSpec
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import kotlin.math.roundToInt
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
 @Composable
 fun LiveReportDialog(
@@ -116,7 +120,11 @@ fun LiveReportDialog(
         },
         confirmButton = {},
         dismissButton = {
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss) {
+=======
+            AppDialogAction(onClick = onDismiss) {
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 AppText(stringResource(R.string.w12_cancel))
             }
         }
@@ -235,7 +243,11 @@ private fun LiveEmoticonGridCell(
         onDismissRequest = { showPreview = false },
         title = { AppText(item.description.ifBlank { item.emoji }) },
         text = { PageAwareAsyncImage(model = item.url, contentDescription = item.displayText, modifier = Modifier.fillMaxWidth().height(160.dp), contentScale = ContentScale.Fit) },
+<<<<<<< HEAD
         confirmButton = { AppTextButton(onClick = { showPreview = false }) { AppText(stringResource(R.string.w12_close)) } },
+=======
+        confirmButton = { AppDialogAction(onClick = { showPreview = false }) { AppText(stringResource(R.string.w12_close)) } },
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     )
 }
 
@@ -250,6 +262,11 @@ internal fun LiveDmBlockSheet(
     onUnblockUser: (LiveShieldUser) -> Unit,
     onSetRule: (LiveShieldRule, Int) -> Unit,
     onSetGlobalEnabled: (Boolean) -> Unit,
+<<<<<<< HEAD
+=======
+    blockImageOnlyDanmaku: Boolean,
+    onBlockImageOnlyDanmakuChange: (Boolean) -> Unit,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     onDismiss: () -> Unit,
 ) {
     var showAdd by remember { mutableStateOf(false) }
@@ -281,7 +298,18 @@ internal fun LiveDmBlockSheet(
                     val rules: @Composable () -> Unit = {
                         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(12.dp)) {
                             if (!isLoggedIn) AppText(stringResource(R.string.w12_live_login_sync_block), color = AppContentColors.secondaryText())
+<<<<<<< HEAD
                             LiveRuleSection(shieldInfo, isLoggedIn && !isUpdatingRules, onSetRule, onSetGlobalEnabled)
+=======
+                            LiveRuleSection(
+                                shieldInfo,
+                                isLoggedIn && !isUpdatingRules,
+                                onSetRule,
+                                onSetGlobalEnabled,
+                                blockImageOnlyDanmaku,
+                                onBlockImageOnlyDanmakuChange,
+                            )
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                         }
                     }
                     val lists: @Composable () -> Unit = {
@@ -333,7 +361,11 @@ internal fun LiveDmBlockSheet(
             )
         },
         confirmButton = {
+<<<<<<< HEAD
             AppTextButton(
+=======
+            AppDialogAction(
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 enabled = if (pager.currentPage == 0) value.trim().isNotBlank() else (value.toLongOrNull() ?: 0L) > 0L,
                 onClick = {
                     if (pager.currentPage == 0) onAddKeyword(value.trim()) else value.toLongOrNull()?.let(onAddUser)
@@ -341,21 +373,33 @@ internal fun LiveDmBlockSheet(
                 },
             ) { AppText(stringResource(R.string.w12_confirm)) }
         },
+<<<<<<< HEAD
         dismissButton = { AppTextButton(onClick = { showAdd = false }) { AppText(stringResource(R.string.w12_cancel)) } },
+=======
+        dismissButton = { AppDialogAction(onClick = { showAdd = false }) { AppText(stringResource(R.string.w12_cancel)) } },
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     )
     if (pendingKeyword != null || pendingUser != null) AppAlertDialog(
         onDismissRequest = { pendingKeyword = null; pendingUser = null },
         title = { AppText(stringResource(R.string.w12_live_confirm_delete_rule)) },
         text = { AppText(pendingKeyword ?: pendingUser?.uname.orEmpty()) },
         confirmButton = {
+<<<<<<< HEAD
             AppTextButton(onClick = {
+=======
+            AppDialogAction(onClick = {
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 pendingKeyword?.let(onDeleteKeyword)
                 pendingUser?.let(onUnblockUser)
                 pendingKeyword = null
                 pendingUser = null
             }) { AppText(stringResource(R.string.w12_delete)) }
         },
+<<<<<<< HEAD
         dismissButton = { AppTextButton(onClick = { pendingKeyword = null; pendingUser = null }) { AppText(stringResource(R.string.w12_cancel)) } },
+=======
+        dismissButton = { AppDialogAction(onClick = { pendingKeyword = null; pendingUser = null }) { AppText(stringResource(R.string.w12_cancel)) } },
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     )
 }
 
@@ -366,6 +410,11 @@ private fun LiveRuleSection(
     enabled: Boolean,
     onSetRule: (LiveShieldRule, Int) -> Unit,
     onSetGlobalEnabled: (Boolean) -> Unit,
+<<<<<<< HEAD
+=======
+    blockImageOnlyDanmaku: Boolean,
+    onBlockImageOnlyDanmakuChange: (Boolean) -> Unit,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 ) {
     val savedLevel = shieldInfo?.level ?: 0
     var level by remember(savedLevel) { androidx.compose.runtime.mutableFloatStateOf(savedLevel.toFloat()) }
@@ -396,6 +445,19 @@ private fun LiveRuleSection(
             },
             modifier = Modifier.fillMaxWidth(),
         )
+<<<<<<< HEAD
+=======
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            AppText(
+                stringResource(R.string.w12_live_block_image_only_danmaku),
+                modifier = Modifier.weight(1f),
+            )
+            com.android.purebilibili.core.ui.components.AppSwitch(
+                checked = blockImageOnlyDanmaku,
+                onCheckedChange = onBlockImageOnlyDanmakuChange,
+            )
+        }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         FlowRow(horizontalArrangement = Arrangement.spacedBy(AppSpacingTokens.Small)) {
             AppFilterChip(
                 selected = (shieldInfo?.rank ?: 0) > 0,

@@ -28,6 +28,10 @@ internal fun mapHomeFollowDynamicItemsToVideos(
             dynamicId = item.id_str.trim(),
             aid = resolvedAid,
             title = archive.title,
+<<<<<<< HEAD
+=======
+            isChargingArc = archive.isChargingExclusive,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             pic = archive.cover,
             duration = parseDurationText(archive.duration_text),
             owner = com.android.purebilibili.data.model.response.Owner(
@@ -99,11 +103,39 @@ internal fun mergeHomeFollowFeed(
             val currentIds = currentVideos.mapTo(HashSet()) { it.id }
             eligibleVideos.any { it.bvid in currentBvids || it.id in currentIds }
         })
+<<<<<<< HEAD
     val merged = when {
         forceReplace -> eligibleVideos
         isLoadMore -> appendDistinctByKey(currentVideos, eligibleVideos, HomeFeedMergePolicy::keyOf)
         canPrepend -> prependDistinctByKey(currentVideos, eligibleVideos, HomeFeedMergePolicy::keyOf)
+=======
+    val retained = if (!forceReplace && (isLoadMore || canPrepend)) {
+        syncFollowChargeBadges(currentVideos, eligibleVideos)
+    } else currentVideos
+    val merged = when {
+        forceReplace -> eligibleVideos
+        isLoadMore -> appendDistinctByKey(retained, eligibleVideos, HomeFeedMergePolicy::keyOf)
+        canPrepend -> prependDistinctByKey(retained, eligibleVideos, HomeFeedMergePolicy::keyOf)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         else -> eligibleVideos
     }.toImmutableList()
     return HomeFollowFeedMerge(merged, (merged.size - currentVideos.size).coerceAtLeast(0), canPrepend)
 }
+<<<<<<< HEAD
+=======
+
+// 增量合并保留旧卡片的位置和本地状态，只同步同一动态、同一稿件的充电标记。
+private fun syncFollowChargeBadges(current: List<VideoItem>, incoming: List<VideoItem>): List<VideoItem> {
+    if (current.isEmpty() || incoming.isEmpty()) return current
+    val latest = incoming.associateBy(HomeFeedMergePolicy::keyOf)
+    var updated: MutableList<VideoItem>? = null
+    current.forEachIndexed { index, video ->
+        val fresh = latest[HomeFeedMergePolicy.keyOf(video)] ?: return@forEachIndexed
+        if (fresh.bvid == video.bvid && fresh.isChargingArc != video.isChargingArc) {
+            val result = updated ?: current.toMutableList().also { updated = it }
+            result[index] = video.copy(isChargingArc = fresh.isChargingArc)
+        }
+    }
+    return updated ?: current
+}
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c

@@ -142,6 +142,10 @@ internal fun rememberVideoDetailTabletPlayerContent(
     entryOwnsMiuixCardTransition: Boolean,
     isCommittedCardReturn: Boolean,
     residentCoverSource: VideoDetailResidentCoverSource?,
+<<<<<<< HEAD
+=======
+    isInitialEntryVideo: Boolean = true,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     uiStateHandle: State<VideoPlaybackUiState>,
     autoPlayOnOpen: State<Boolean>,
     playerEntryMediaReady: () -> Boolean,
@@ -155,7 +159,11 @@ internal fun rememberVideoDetailTabletPlayerContent(
         continuousPlayerContent, continuousPlayerUnitState,
         largeScreenGeometry, largeScreenTransition, videoCardDepthBackgroundState,
         returnMediaGeometry, largeScreenInWindowFullscreenMotion, fullscreenMotion,
+<<<<<<< HEAD
         entryOwnsMiuixCardTransition, isCommittedCardReturn, residentCoverSource,
+=======
+        entryOwnsMiuixCardTransition, isCommittedCardReturn, residentCoverSource, isInitialEntryVideo,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         uiState is VideoPlaybackUiState.Loading, playbackFailed, autoPlayOnOpen, playerEntryMediaReady,
         entryFirstFrameReveal, tabletStatusBarBackdrop,
     ) {
@@ -174,12 +182,23 @@ internal fun rememberVideoDetailTabletPlayerContent(
                 isCommittedReturn = isCommittedCardReturn,
                 coverSource = residentCoverSource,
                 entryCoverAlphaProvider = {
+<<<<<<< HEAD
                     resolveVideoDetailEntryCoverAlpha(
                         autoPlay = autoPlayOnOpen.value,
                         playerMediaReady = playerEntryMediaReady(),
                         playbackFailed = playbackFailed,
                         firstFrameReveal = entryFirstFrameReveal.value,
                     )
+=======
+                    if (isInitialEntryVideo) {
+                        resolveVideoDetailEntryCoverAlpha(
+                            autoPlay = autoPlayOnOpen.value,
+                            playerMediaReady = playerEntryMediaReady(),
+                            playbackFailed = playbackFailed,
+                            firstFrameReveal = entryFirstFrameReveal.value,
+                        )
+                    } else 0f
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 },
                 detailContentLoading = uiState is VideoPlaybackUiState.Loading,
                 modifier = playerModifier.largeScreenFullscreenExitLayer(

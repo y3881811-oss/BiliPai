@@ -52,3 +52,14 @@ internal fun resolveSearchEmptyStateCopy(
         subtitle = localizedString(R.string.w14_srch_empty_sub, "试试其他关键词或调整筛选条件")
     )
 }
+<<<<<<< HEAD
+=======
+
+internal fun externalVideoSearchUrl(reason: SearchEmptyStateReason, type: SearchType, query: String): String? {
+    if (reason != SearchEmptyStateReason.NO_RESULTS || query.isBlank() ||
+        (type != SearchType.ALL && type != SearchType.VIDEO)
+    ) return null
+    val encoded = java.net.URLEncoder.encode("site:www.bilibili.com/video/ ${query.trim()}", "UTF-8")
+    return "https://www.bing.com/search?q=$encoded"
+}
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c

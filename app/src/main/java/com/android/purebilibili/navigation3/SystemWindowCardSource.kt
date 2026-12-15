@@ -179,7 +179,11 @@ internal fun SystemWindowCardSource?.anchorModifier(
         .videoCardSourceAnchor(
             identity, shape,
             onPositioned = { coordinates = it; neighbor.coordinates = it },
+<<<<<<< HEAD
             returnHandledByOwner = returnHandledByOwner || grouped != null,
+=======
+            returnHandledByOwner = returnHandledByOwner,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         )
         .onGloballyPositioned {
             neighbor.updateViewport(it)

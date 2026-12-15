@@ -33,12 +33,15 @@ internal fun BangumiPosterSkeletonItem(
     blockColor: (() -> Color)? = null,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
     val color = blockColor ?: rememberContentSkeletonBlockColor(rememberContentSkeletonPulseState(animated = animationGate.active))
     Column(modifier = modifier.then(animationGate.modifier).fillMaxWidth()) {
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val gateModifier: Modifier
     val color: () -> Color
     if (blockColor != null) {
@@ -52,7 +55,10 @@ internal fun BangumiPosterSkeletonItem(
         color = rememberContentSkeletonBlockColor(rememberContentSkeletonPulseState(animated = animationGate.active))
     }
     Column(modifier = modifier.then(gateModifier).fillMaxWidth()) {
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         ContentSkeletonBlock(
             color = color,
             shape = AppShapes.container(ContainerLevel.Chip),
@@ -84,6 +90,7 @@ internal fun BangumiPosterSkeletonRow(
     blockColor: (() -> Color)? = null,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
@@ -91,6 +98,8 @@ internal fun BangumiPosterSkeletonRow(
     LazyRow(
         modifier = modifier.then(animationGate.modifier).fillMaxWidth(),
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val gateModifier: Modifier
     val color: () -> Color
     if (blockColor != null) {
@@ -105,20 +114,29 @@ internal fun BangumiPosterSkeletonRow(
     }
     LazyRow(
         modifier = modifier.then(gateModifier).fillMaxWidth(),
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         contentPadding = PaddingValues(horizontal = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         userScrollEnabled = false,
     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         items(List(itemCount.coerceAtLeast(0)) { it }, key = { "bangumi_poster_row_skeleton_$it" }) {
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         items(
             items = List(itemCount.coerceAtLeast(0)) { it },
             key = { "bangumi_poster_row_skeleton_$it" },
             contentType = { "bangumi_poster_row_skeleton" },
         ) {
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             BangumiPosterSkeletonItem(
                 modifier = Modifier.width(104.dp),
                 blockColor = color,
@@ -246,14 +264,20 @@ internal fun BangumiFollowManagerSkeleton(modifier: Modifier = Modifier) {
         userScrollEnabled = false,
     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         items(6, key = { "bangumi_follow_manager_skeleton_$it" }) {
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         items(
             count = 6,
             key = { "bangumi_follow_manager_skeleton_$it" },
             contentType = { "bangumi_follow_manager_skeleton" },
         ) {
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

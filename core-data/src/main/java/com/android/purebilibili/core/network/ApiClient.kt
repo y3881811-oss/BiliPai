@@ -997,9 +997,15 @@ interface BilibiliApi {
     @GET("x/player/wbi/playurl")
     suspend fun getPlayUrlHtml5(@QueryMap params: Map<String, String>): PlayUrlResponse
     
+<<<<<<< HEAD
     //  [新增] 上报播放心跳（记录播放历史）
     @retrofit2.http.FormUrlEncoded
     @POST("x/click-interface/web/heartbeat")
+=======
+    //  官方客户端心跳
+    @retrofit2.http.FormUrlEncoded
+    @POST("x/report/heartbeat/mobile")
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     suspend fun reportHeartbeat(
         @retrofit2.http.FieldMap fields: Map<String, String>
     ): BaseResponse
@@ -1745,6 +1751,7 @@ interface SearchApi {
     ): com.android.purebilibili.data.model.response.SearchRecommendResponse
 
     //  综合搜索 (不支持排序)
+<<<<<<< HEAD
     @Headers(
         "Origin: https://search.bilibili.com",
         "Referer: https://search.bilibili.com/"
@@ -1820,6 +1827,83 @@ interface SearchApi {
     )
     @GET("x/web-interface/wbi/search/type")
     suspend fun searchPhoto(@QueryMap params: Map<String, String>): com.android.purebilibili.data.model.response.SearchPhotoResponse
+=======
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/all/v2")
+    suspend fun searchAll(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.SearchAllResponse
+    
+    //  [修复] 分类搜索 - 支持排序和时长筛选
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun search(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): SearchTypeResponse
+    
+    //  [新增] UP主搜索 - 专用解析
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun searchUp(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.SearchUpResponse
+    
+    //  [新增] 番剧搜索 - search_type=media_bangumi
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun searchBangumi(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.BangumiSearchResponse
+
+    //  [新增] 影视搜索 - search_type=media_ft
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun searchMediaFt(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.BangumiSearchResponse
+    
+    //  [新增] 直播搜索 - search_type=live_room
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun searchLive(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.LiveRoomSearchResponse
+
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun searchLiveUser(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.SearchLiveUserResponse
+
+    //  [新增] 专栏搜索 - search_type=article
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun searchArticle(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.SearchArticleResponse
+
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun searchTopic(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.SearchTopicResponse
+
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun searchPhoto(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.SearchPhotoResponse
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     
     //  搜索建议/联想
     @GET("https://s.search.bilibili.com/main/suggest")
@@ -3275,9 +3359,13 @@ interface MessageApi {
 
 object NetworkModule {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Volatile
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    @Volatile
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     var appContext: Context? = null
         private set
     private val appSessionCookieJar = AppSessionCookieJar()
@@ -3304,6 +3392,7 @@ object NetworkModule {
         CoreNetworkRuntime.config = config
         appContext = context.applicationContext
 <<<<<<< HEAD
+<<<<<<< HEAD
         com.android.purebilibili.core.store.NetworkProxyStore.init(context.applicationContext)
         com.android.purebilibili.core.store.AppDohStore.init(context.applicationContext)
         com.android.purebilibili.core.store.GithubMirrorStore.init(context.applicationContext)
@@ -3311,6 +3400,8 @@ object NetworkModule {
     }
 
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         dnsNetworkMonitorScope.launch { prewarmNetworkSettings(context.applicationContext) }
         registerDnsInvalidationOnNetworkChange(context.applicationContext)
     }
@@ -3322,7 +3413,10 @@ object NetworkModule {
         com.android.purebilibili.core.store.GithubMirrorStore.init(context)
     }
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     private fun registerDnsInvalidationOnNetworkChange(context: Context) {
         if (!dnsNetworkCallbackRegistered.compareAndSet(false, true)) return
         val appContext = context.applicationContext
@@ -3634,12 +3728,15 @@ object NetworkModule {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     // HTTP 缓存目录必须落在应用私有 cacheDir；context 未就绪时不挂磁盘缓存，
     // 不能回退到 /tmp —— Android 上该路径不可写，okhttp3.Cache 重建目录会抛
     // "failed to create directory: /tmp/okhttp_cache" 并阻断清理缓存流程。
     private fun resolveHttpCacheDirectory(name: String): java.io.File? =
         appContext?.let { java.io.File(it.cacheDir, name) }
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     // HTTP 缓存目录必须落在应用私有 cacheDir，且仅由主进程独占；
     // 轻量后台进程（:message / :playback / :web）跳过磁盘缓存，避免多进程并发写同一 OkHttp DiskLruCache 导致 journal 损坏。
     // context 未就绪时不挂磁盘缓存，不能回退到 /tmp（Android 上不可写）。
@@ -3659,7 +3756,10 @@ object NetworkModule {
         }
         return processName.isNullOrBlank() || processName == context.packageName
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
     private val sharedConnectionPool = okhttp3.ConnectionPool(
         maxIdleConnections = 10,

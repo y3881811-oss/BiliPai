@@ -18,6 +18,10 @@ import com.android.purebilibili.feature.video.share.VideoSharePayload
 import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.blur.Backdrop
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
 /** 预览、分享和封面保存的动作留在独立宿主，导航只通过视频点击回调上交。 */
 @Composable
@@ -131,7 +135,11 @@ internal fun HomeVideoPreviewHost(
             title = { AppText(stringResource(R.string.w8h_block_up_title)) },
             text = { AppText(stringResource(R.string.w8h_block_up_confirm, video.owner.name)) },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                     onClick = {
                         pendingBlockVideo = null
                         viewModel.blockCreator(video)
@@ -141,7 +149,11 @@ internal fun HomeVideoPreviewHost(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { pendingBlockVideo = null }) {
+=======
+                AppDialogAction(onClick = { pendingBlockVideo = null }) {
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                     AppText(stringResource(R.string.w8h_cancel))
                 }
             }

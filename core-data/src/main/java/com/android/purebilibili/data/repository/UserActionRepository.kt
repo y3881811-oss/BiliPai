@@ -103,11 +103,25 @@ object UserActionRepository {
         }
     }
 
+<<<<<<< HEAD
     suspend fun favorite(aid: Long, add: Set<Long>, remove: Set<Long>): Result<Boolean> = dataRequest {
+=======
+    suspend fun favorite(
+        aid: Long,
+        add: Set<Long>,
+        remove: Set<Long>,
+        identity: com.android.purebilibili.core.store.AccountSessionIdentity = TokenManager.accountIdentity.value,
+    ): Result<Boolean> = dataRequest {
+        check(identity == TokenManager.accountIdentity.value) { "账号已切换，请重试" }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         check(add.intersect(remove).isEmpty()) { coreDataLocalizedString(R.string.cd_fav_conflict, "收藏夹操作冲突") }
         val response = NetworkModule.api.dealFavorite(rid = aid, addIds = add.sorted().joinToString(","),
             delIds = remove.sorted().joinToString(","), csrf = csrf())
         if (response.code != 0) throw ContentRequestException(response.code, response.message)
+<<<<<<< HEAD
+=======
+        check(identity == TokenManager.accountIdentity.value) { "账号已切换，请重试" }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         invalidateFolders(aid)
         true
     }

@@ -9,6 +9,40 @@ import androidx.compose.runtime.setValue
 
 internal enum class CompanionPaneMode { Split, Feed, Video }
 
+<<<<<<< HEAD
+=======
+internal const val COMPANION_COLLAPSE_VIDEO_THRESHOLD = 0.15f
+internal const val COMPANION_COLLAPSE_FEED_THRESHOLD = 0.85f
+internal const val COMPANION_FLING_VELOCITY_THRESHOLD_DP_PER_SEC = 900f
+
+internal enum class CompanionPaneDragZone { CollapseToVideo, Split, CollapseToFeed }
+
+internal fun resolveCompanionPaneDragZone(fraction: Float): CompanionPaneDragZone = when {
+    fraction <= COMPANION_COLLAPSE_VIDEO_THRESHOLD -> CompanionPaneDragZone.CollapseToVideo
+    fraction >= COMPANION_COLLAPSE_FEED_THRESHOLD -> CompanionPaneDragZone.CollapseToFeed
+    else -> CompanionPaneDragZone.Split
+}
+
+internal fun resolveCompanionPaneDragReleaseMode(
+    dragFraction: Float,
+    velocityDpPerSec: Float,
+    startingMode: CompanionPaneMode,
+): CompanionPaneMode {
+    val zone = resolveCompanionPaneDragZone(dragFraction)
+    if (zone == CompanionPaneDragZone.CollapseToVideo) return CompanionPaneMode.Video
+    if (zone == CompanionPaneDragZone.CollapseToFeed) return CompanionPaneMode.Feed
+    return when {
+        velocityDpPerSec <= -COMPANION_FLING_VELOCITY_THRESHOLD_DP_PER_SEC -> {
+            if (startingMode == CompanionPaneMode.Feed) CompanionPaneMode.Split else CompanionPaneMode.Video
+        }
+        velocityDpPerSec >= COMPANION_FLING_VELOCITY_THRESHOLD_DP_PER_SEC -> {
+            if (startingMode == CompanionPaneMode.Video) CompanionPaneMode.Split else CompanionPaneMode.Feed
+        }
+        else -> CompanionPaneMode.Split
+    }
+}
+
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 /** 拖动值只供测量读取，松手后才提交列表列数和详情分档使用的宽度。 */
 @Stable
 internal class CompanionPaneState(
@@ -44,6 +78,7 @@ internal class CompanionPaneState(
         dragFraction = (dragFraction + fraction).coerceIn(0f, 1f)
     }
 
+<<<<<<< HEAD
     fun endDrag(widthDp: Float) {
         if (!isDragging) return
         when {
@@ -51,6 +86,33 @@ internal class CompanionPaneState(
             dragFraction >= 0.85f -> mode = CompanionPaneMode.Feed
             else -> {
                 splitFraction = constrainSplit(dragFraction, widthDp)
+=======
+    fun dragPreviewZone(): CompanionPaneDragZone? =
+        if (isDragging) resolveCompanionPaneDragZone(dragFraction) else null
+
+    fun projectedSplitFraction(widthDp: Float): Float =
+        constrainSplit(dragFraction, widthDp)
+
+    fun endDrag(widthDp: Float, velocityDpPerSec: Float = 0f) {
+        if (!isDragging) return
+        val targetMode = resolveCompanionPaneDragReleaseMode(
+            dragFraction = dragFraction,
+            velocityDpPerSec = velocityDpPerSec,
+            startingMode = mode,
+        )
+        when (targetMode) {
+            CompanionPaneMode.Video -> mode = CompanionPaneMode.Video
+            CompanionPaneMode.Feed -> mode = CompanionPaneMode.Feed
+            CompanionPaneMode.Split -> {
+                val targetFraction = if (mode != CompanionPaneMode.Split &&
+                    kotlin.math.abs(velocityDpPerSec) >= COMPANION_FLING_VELOCITY_THRESHOLD_DP_PER_SEC
+                ) {
+                    splitFraction
+                } else {
+                    dragFraction
+                }
+                splitFraction = constrainSplit(targetFraction, widthDp)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 splitCommitRevision++
                 mode = CompanionPaneMode.Split
             }

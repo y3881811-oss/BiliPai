@@ -3,15 +3,23 @@ package com.android.purebilibili.feature.settings
 
 import android.app.Application
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.content.Context
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import android.content.Context
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.android.purebilibili.core.store.DEFAULT_APP_ICON_KEY
 import com.android.purebilibili.core.store.AppIconAppearance
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.store.DEFAULT_CARD_TRANSITION_ENABLED
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.store.PlaybackPreferencesSettings
 import com.android.purebilibili.core.store.BottomBarSearchAutoExpandMode
@@ -100,20 +108,30 @@ data class SettingsUiState(
     val isBottomBarFloating: Boolean = true,
     val bottomBarLabelMode: Int = 1,  // 0=图标+文字, 1=仅图标, 2=仅文字
 <<<<<<< HEAD
+<<<<<<< HEAD
     val headerBlurEnabled: Boolean = true,
     val progressiveTopBlurEnabled: Boolean = true,
     val progressiveTopFadeEnabled: Boolean = true,
     val bottomBarBlurEnabled: Boolean = true,
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val headerBlurEnabled: Boolean = false,
     val progressiveTopBlurEnabled: Boolean = false,
     val progressiveTopFadeEnabled: Boolean = true,
     val bottomBarBlurEnabled: Boolean = false,
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val blurIntensity: BlurIntensity = BlurIntensity.THIN,  //  模糊强度
     val displayMode: Int = 0,
     val cardAnimationEnabled: Boolean = false,     //  卡片进场动画（默认关闭）
     val cardTransitionEnabled: Boolean = false,    //  卡片过渡动画（默认关闭）
+=======
+    val blurIntensity: BlurIntensity = BlurIntensity.THIN,  //  模糊强度
+    val displayMode: Int = 0,
+    val cardAnimationEnabled: Boolean = false,     //  卡片进场动画（默认关闭）
+    val cardTransitionEnabled: Boolean = DEFAULT_CARD_TRANSITION_ENABLED,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val smartVisualGuardEnabled: Boolean = false, // [Retired] 智能流畅优先已下线
     val cacheSize: String = localizedString(R.string.w16a_calculating_dots, "计算中…"),
     val cacheBreakdown: CacheUtils.CacheBreakdown? = null,  //  详细缓存统计
@@ -141,10 +159,14 @@ data class SettingsUiState(
     val bottomBarSearchLayoutMode: BottomBarSearchLayoutMode =
         BottomBarSearchLayoutMode.FULL_DOCK,
 <<<<<<< HEAD
+<<<<<<< HEAD
     val androidNativeLiquidGlassEnabled: Boolean = true,
 =======
     val androidNativeLiquidGlassEnabled: Boolean = false,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val androidNativeLiquidGlassEnabled: Boolean = false,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val liquidGlassStyle: com.android.purebilibili.core.store.LiquidGlassStyle = com.android.purebilibili.core.store.LiquidGlassStyle.CLASSIC, // [New]
     val liquidGlassMode: LiquidGlassMode = LiquidGlassMode.BALANCED,
     val liquidGlassStrength: Float = 0.52f,
@@ -210,10 +232,14 @@ data class ExtraSettings(
     val bottomBarSearchLayoutMode: BottomBarSearchLayoutMode =
         BottomBarSearchLayoutMode.FULL_DOCK,
 <<<<<<< HEAD
+<<<<<<< HEAD
     val androidNativeLiquidGlassEnabled: Boolean = true,
 =======
     val androidNativeLiquidGlassEnabled: Boolean = false,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val androidNativeLiquidGlassEnabled: Boolean = false,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val liquidGlassStyle: com.android.purebilibili.core.store.LiquidGlassStyle, // [New]
     val liquidGlassMode: LiquidGlassMode, // [New]
     val liquidGlassStrength: Float, // [New]
@@ -869,7 +895,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     private var recipeJob: Job? = null
 
     // 配方包含多项写入。滚出列表不应中断保存，连续点按也不应交叉写入。
@@ -878,7 +907,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         recipeJob = viewModelScope.launch { apply(context) }
     }
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     fun setThemePresentation(selection: AppUiStyle, liquidGlassEnabled: Boolean) {
         viewModelScope.launch {
             SettingsManager.setThemePresentation(context, selection, liquidGlassEnabled)
@@ -898,10 +930,14 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     fun setThemeMode(mode: AppThemeMode) { 
         viewModelScope.launch { 
 <<<<<<< HEAD
+<<<<<<< HEAD
             SettingsManager.setThemeMode(context, mode)
 =======
             SettingsManager.setThemeMode(context, mode, disableSchedule = true)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            SettingsManager.setThemeMode(context, mode, disableSchedule = true)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             com.android.purebilibili.core.util.AnalyticsHelper.logSettingChange("theme_mode", mode.name.lowercase())
         } 
     }

@@ -19,7 +19,13 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.layer.GraphicsLayer
+<<<<<<< HEAD
 import androidx.compose.ui.platform.LocalDensity
+=======
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntSize
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import com.android.purebilibili.core.ui.motion.AppMotionEasing
 import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
 import com.android.purebilibili.core.ui.LocalSystemReduceMotion
@@ -46,7 +52,11 @@ internal fun videoCardLandingReleaseSpec(releaseDp: Float): KeyframesSpec<Float>
  */
 @Composable
 internal fun Modifier.videoCardLandingFeedback(
+<<<<<<< HEAD
     layer: GraphicsLayer,
+=======
+    layer: GraphicsLayer?,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     bvid: String,
     sourceRoute: String?,
     enabled: Boolean,
@@ -65,18 +75,35 @@ internal fun Modifier.videoCardLandingFeedback(
     }
     if (!ownsSource.value) return this
     val density = LocalDensity.current.density
+<<<<<<< HEAD
     // Animate physical edge travel, not a fixed percentage: wide cards must not visibly
     // shrink more than feed tiles. Read animated values only in the graphics layer.
     val edgeCompression = remember(layer, bvid, sourceRoute, density) { Animatable(0f, 0.015f) }
     val edgeRelease = remember(layer, bvid, sourceRoute, density) { Animatable(0f, 0.005f) }
     // 同一事件只启动一次：morph 末段在 Returning 下已提前起弹簧，exposure 转 Idle
     // 的那一帧不得把压缩重置归零，否则峰位被推回落位之后，空档又回来了。
+=======
+    val latestLayer = rememberUpdatedState(layer)
+    val measuredSize = remember(bvid, sourceRoute) { arrayOf(IntSize.Zero) }
+    // Animate physical edge travel, not a fixed percentage: wide cards must not visibly
+    // shrink more than feed tiles. Read animated values only in the graphics layer.
+    // Do not key on `layer`: returning to Idle releases the native layer after 2 frames,
+    // which must not cancel or reset the 300ms landing rebound.
+    val edgeCompression = remember(bvid, sourceRoute, density) { Animatable(0f, 0.015f) }
+    val edgeRelease = remember(bvid, sourceRoute, density) { Animatable(0f, 0.005f) }
+    // 同一事件只启动一次：morph 末段在 Returning 下已进入释放，exposure 转 Idle
+    // 的那一帧不得重置首帧压缩，否则落位后又会追加一次向内挤压。
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     var handledEvent by remember { mutableStateOf<VideoCardLandingEvent?>(null) }
     // 动画放在收集器外启动：collectLatest 对每条新发射都会取消上一段处理，
     // Returning→Idle 的同事件发射会打断提前起跑的压缩弹簧。
     val feedbackScope = rememberCoroutineScope()
     var feedbackAnimationJob by remember { mutableStateOf<Job?>(null) }
+<<<<<<< HEAD
     LaunchedEffect(layer, bvid, sourceRoute, density, motionEnabled, landingFeedback) {
+=======
+    LaunchedEffect(bvid, sourceRoute, density, motionEnabled, landingFeedback) {
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         feedbackAnimationJob?.cancel()
         feedbackAnimationJob = null
         edgeCompression.snapTo(0f)
@@ -109,20 +136,41 @@ internal fun Modifier.videoCardLandingFeedback(
                 }
                 return@collectLatest
             }
+<<<<<<< HEAD
             // Returning 期间事件已在 morph 末段发布：压缩弹簧提前起跑，峰位正好压住
             // 落位尾巴；飞行壳未卸层时列表卡被盖住，图形层仍按 Idle 门控渲染 1x。
+=======
+            // Returning 期间事件已在 morph 末段发布：列表卡先以压缩状态接手，
+            // 飞行壳卸层时直接向外释放；图形层仍按 Idle 门控，避免影响冻结来源像素。
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             if (readyFrame.first != VideoCardTransitionExposure.Idle &&
                 readyFrame.first != VideoCardTransitionExposure.Returning
             ) {
                 return@collectLatest
             }
             var compressionDp = 0f
+<<<<<<< HEAD
             // A recreated card may receive the event before its native layer's first draw.
             // Wait for geometry without consuming the event or subscribing composition to size.
             for (attempt in 0..2) {
                 compressionDp = resolveVideoCardLandingEdgeCompressionDp(
                     widthPx = layer.size.width.toFloat(),
                     heightPx = layer.size.height.toFloat(),
+=======
+            var cardWidthPx = 0f
+            var cardHeightPx = 0f
+            // A recreated card may receive the event before its native layer's first draw.
+            // Wait for geometry without consuming the event or subscribing composition to size.
+            for (attempt in 0..2) {
+                val size = measuredSize[0].takeIf { it.width > 0 && it.height > 0 }
+                    ?: latestLayer.value?.size
+                    ?: IntSize.Zero
+                cardWidthPx = size.width.toFloat()
+                cardHeightPx = size.height.toFloat()
+                compressionDp = resolveVideoCardLandingEdgeCompressionDp(
+                    widthPx = cardWidthPx,
+                    heightPx = cardHeightPx,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                     density = density,
                     sourceLayout = event.sourceLayout,
                 )
@@ -133,6 +181,7 @@ internal fun Modifier.videoCardLandingFeedback(
                 handledEvent = event
                 val motion = resolveVideoCardLandingMotion(event.sourceLayout)
                 val releaseDp = resolveVideoCardLandingReleaseDp(
+<<<<<<< HEAD
                     widthPx = layer.size.width.toFloat(),
                     heightPx = layer.size.height.toFloat(),
                     density = density,
@@ -142,6 +191,22 @@ internal fun Modifier.videoCardLandingFeedback(
                 // outward response cannot survive its owning return or restart independently.
                 feedbackAnimationJob = feedbackScope.launch {
                     edgeCompression.snapTo(0f)
+=======
+                    widthPx = cardWidthPx,
+                    heightPx = cardHeightPx,
+                    density = density,
+                    sourceLayout = event.sourceLayout,
+                )
+                val handoffTravelDp = resolveVideoCardLandingHandoffTravelDp(
+                    edgeCompressionDp = compressionDp,
+                    releaseVelocity = event.releaseVelocity,
+                )
+                // Start together on the frame clock. A newer event cancels this job, so the
+                // outward response cannot survive its owning return or restart independently.
+                feedbackAnimationJob?.cancel()
+                feedbackAnimationJob = feedbackScope.launch {
+                    edgeCompression.snapTo(handoffTravelDp)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                     edgeRelease.snapTo(0f)
                     coroutineScope {
                         launch {
@@ -152,8 +217,12 @@ internal fun Modifier.videoCardLandingFeedback(
                                     stiffness = motion.stiffness,
                                     visibilityThreshold = 0.015f,
                                 ),
+<<<<<<< HEAD
                                 initialVelocity = resolveVideoCardLandingImpulseVelocity(compressionDp, event.sourceLayout) *
                                     resolveVideoCardLandingImpulseScale(event.releaseVelocity),
+=======
+                                initialVelocity = 0f,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                             )
                         }
                         launch {
@@ -167,7 +236,11 @@ internal fun Modifier.videoCardLandingFeedback(
             }
         }
     }
+<<<<<<< HEAD
     return graphicsLayer {
+=======
+    return onSizeChanged { measuredSize[0] = it }.graphicsLayer {
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         // Deferred read: no frame-rate recomposition, layout resizing, or anchor movement.
         val state = background.value
         val value = if (motionEnabled && state.motionTierProvider() == MotionTier.Normal &&
@@ -180,6 +253,10 @@ internal fun Modifier.videoCardLandingFeedback(
             // is authored by edgeRelease instead of amplifying late oscillations.
             edgeCompressionDp = edgeCompression.value.coerceAtLeast(0f) - edgeRelease.value,
             sourceLayout = landingFeedback.event?.sourceLayout ?: VideoCardSourceLayout.COVER_ONLY,
+<<<<<<< HEAD
+=======
+            maxCompressionScale = VIDEO_CARD_LANDING_HANDOFF_MAX_SCALE,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         ) else 1f
         scaleX = value
         scaleY = value

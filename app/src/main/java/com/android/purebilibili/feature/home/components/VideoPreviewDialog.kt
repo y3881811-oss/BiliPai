@@ -353,10 +353,18 @@ fun VideoPreviewDialog(
                 ) {
                     Column(Modifier.verticalScroll(rememberScrollState())) {
                             // 1. Media Area (Cover or Player)
+<<<<<<< HEAD
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .aspectRatio(1.6f)
+=======
+                            val previewCoverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .aspectRatio(previewCoverAspectRatio)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                                     .background(MediaContrastPalette.Scrim)
                                     .clickable { // Toggle Play/Pause
                                         haptic(HapticType.MEDIUM)
@@ -372,7 +380,11 @@ fun VideoPreviewDialog(
                                         .build(),
                                     contentDescription = null,
                                     modifier = Modifier.fillMaxSize(),
+<<<<<<< HEAD
                                     contentScale = ContentScale.Crop
+=======
+                                    contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(previewCoverAspectRatio)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                                 )
                                 com.android.purebilibili.core.ui.components.VideoStatusBadges(
                                     labels = video.statusLabels,

@@ -33,6 +33,10 @@ import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.components.AppTextButton
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
 @Composable
 internal fun OfficialQrAuthorizationContent(
@@ -156,6 +160,10 @@ internal fun OfficialQrAuthorizationDialog(onDismiss: () -> Unit) {
         text = {
             OfficialQrAuthorizationContent(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()))
         },
+<<<<<<< HEAD
         confirmButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w14_close)) } },
+=======
+        confirmButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w14_close)) } },
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     )
 }

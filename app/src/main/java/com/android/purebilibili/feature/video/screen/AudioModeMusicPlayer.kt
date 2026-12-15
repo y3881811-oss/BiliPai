@@ -262,7 +262,13 @@ internal fun buildAudioModeDisplayQueue(
                 stableId = "video:${item.bvid}:${item.cid}:$occurrence",
                 title = item.title,
                 artist = item.owner,
+<<<<<<< HEAD
                 coverUrl = FormatUtils.fixImageUrl(item.cover),
+=======
+                coverUrl = FormatUtils.fixImageUrl(
+                    if (item.bvid == info.bvid) item.cover.ifBlank { info.pic } else item.cover
+                ),
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 badgeText = matchedPageNumber?.let { "P$it" },
             )
             entries += AudioModeDisplayQueueEntry(

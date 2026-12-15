@@ -50,10 +50,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -116,9 +121,13 @@ fun FrostedSideBar(
     onToggleSidebar: (() -> Unit)? = null,
     onAccountSwitchClick: (() -> Unit)? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isRightSidebar: Boolean = false,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    isRightSidebar: Boolean = false,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 ) {
     val foldPosture = LocalAppWindowAdaptiveInfo.current.posture
     if (foldPosture == AppFoldPosture.Tabletop) {
@@ -143,9 +152,13 @@ fun FrostedSideBar(
                 onToggleSidebar = onToggleSidebar,
                 onAccountSwitchClick = onAccountSwitchClick,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 isRightSidebar = isRightSidebar,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                isRightSidebar = isRightSidebar,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             )
         } else if (
             com.android.purebilibili.core.theme.LocalAppUiStyle.current == com.android.purebilibili.core.theme.AppUiStyle.MATERIAL3 &&
@@ -183,9 +196,13 @@ fun FrostedSideBar(
                 onToggleSidebar = onToggleSidebar,
                 onAccountSwitchClick = onAccountSwitchClick,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 isRightSidebar = isRightSidebar,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                isRightSidebar = isRightSidebar,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             )
         }
     }
@@ -208,9 +225,13 @@ private fun MiuixSideBar(
     onToggleSidebar: (() -> Unit)?,
     onAccountSwitchClick: (() -> Unit)?,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isRightSidebar: Boolean,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    isRightSidebar: Boolean,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 ) {
     val haptic = rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.NAVIGATION)
     val expandable = shouldUseExpandableMiuixSideBar(
@@ -242,6 +263,7 @@ private fun MiuixSideBar(
     var lastDynamicClickMs by remember { mutableLongStateOf(0L) }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     AppPlatformNavigationRail(
         expanded = expandable,
         initiallyExpanded = sidebarExpanded,
@@ -259,6 +281,8 @@ private fun MiuixSideBar(
         showDivider = true,
     ) {
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     // MiuixNavigationRail 的 showDivider 固定画在右边缘；侧栏靠右时关闭原生分割线，
     // 改为在贴近内容区的左边缘绘制分割线，避免在屏幕最右边缘出现多出的竖线。
     Row(modifier = Modifier.fillMaxHeight()) {
@@ -283,7 +307,10 @@ private fun MiuixSideBar(
             color = railColor,
             showDivider = !isRightSidebar,
         ) {
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         visibleItems.forEachIndexed { itemIndex, item ->
             val isSelected = item == currentItem
             val itemLabel = resolveBottomNavItemLabel(item, itemLabels)
@@ -375,9 +402,13 @@ private fun MiuixSideBar(
             )
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     }
 }
 
@@ -466,9 +497,13 @@ private fun FrostedSideBarContent(
     onToggleSidebar: (() -> Unit)?,
     onAccountSwitchClick: (() -> Unit)?,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isRightSidebar: Boolean,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    isRightSidebar: Boolean,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 ) {
     val haptic = rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.NAVIGATION)
     var lastHomeClickMs by remember { mutableLongStateOf(0L) }
@@ -506,14 +541,20 @@ private fun FrostedSideBarContent(
     )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val contentFacingDividerColor = if (hazeState != null) {
         AppContentColors.primaryText().copy(alpha = 0.1f)
     } else {
         MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
     }
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     AppSurface(
         modifier = modifier
             .width(sideBarWidth)
@@ -524,6 +565,7 @@ private fun FrostedSideBarContent(
                 } else {
                     Modifier.background(chromeBackground)
                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
             ),
         shape = androidx.compose.ui.graphics.RectangleShape,
@@ -545,6 +587,8 @@ private fun FrostedSideBarContent(
             )
         }
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             )
             .drawBehind {
                 val strokeWidth = (AppSpacingTokens.Micro / 4).toPx()
@@ -559,7 +603,10 @@ private fun FrostedSideBarContent(
         shape = androidx.compose.ui.graphics.RectangleShape,
         color = sideBarContainerColor,
         border = null,
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     ) {
         Column(
             modifier = Modifier

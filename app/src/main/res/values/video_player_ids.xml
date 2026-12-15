@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <item name="video_player_viewport_refresh_controller" type="id" />
+<<<<<<< HEAD
+=======
+    <item name="video_player_paused_surface_size" type="id" />
+    <item name="video_player_surface_output_generation" type="id" />
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 </resources>

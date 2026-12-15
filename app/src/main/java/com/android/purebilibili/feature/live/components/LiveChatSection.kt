@@ -21,6 +21,10 @@ import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+<<<<<<< HEAD
+=======
+import androidx.compose.foundation.combinedClickable
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import androidx.compose.foundation.layout.*
 import com.android.purebilibili.core.ui.components.AppLazyColumn as LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -71,6 +75,11 @@ import androidx.compose.material.icons.filled.Send
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+<<<<<<< HEAD
+=======
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.AppSpacingTokens
@@ -85,7 +94,10 @@ import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.util.localizedString
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
 
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 /**
  * 直播聊天区域组件
  * 包含：
@@ -674,9 +686,24 @@ internal fun LiveLikeButton(
     var handledPress by remember { mutableStateOf(false) }
     val palette = rememberLiveChromePalette()
     val visualSpec = remember { resolveLiveChatInputVisualSpec() }
+<<<<<<< HEAD
 
     DisposableEffect(Unit) {
         onDispose { flushJob?.cancel() }
+=======
+    val autoRepeatJob = remember { mutableStateOf<Job?>(null) }
+
+    fun stopAutoRepeat() {
+        autoRepeatJob.value?.cancel()
+        autoRepeatJob.value = null
+    }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            autoRepeatJob.value?.cancel()
+            flushJob?.cancel()
+        }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     }
 
     LaunchedEffect(pressSource) {
@@ -687,9 +714,24 @@ internal fun LiveLikeButton(
                     handledPress = true
                     flushJob?.cancel()
                     likeCount += 1
+<<<<<<< HEAD
                 }
                 is androidx.compose.foundation.interaction.PressInteraction.Release,
                 is androidx.compose.foundation.interaction.PressInteraction.Cancel -> {
+=======
+                    stopAutoRepeat()
+                    autoRepeatJob.value = scope.launch {
+                        delay(650)
+                        while (currentCoroutineContext().isActive) {
+                            likeCount += 1
+                            delay(80)
+                        }
+                    }
+                }
+                is androidx.compose.foundation.interaction.PressInteraction.Release,
+                is androidx.compose.foundation.interaction.PressInteraction.Cancel -> {
+                    stopAutoRepeat()
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                     if (!latestCanLike) return@collect
                     flushJob = scope.launch {
                         delay(800)
@@ -721,7 +763,33 @@ internal fun LiveLikeButton(
                 handledPress = false
             },
             interactionSource = pressSource,
+<<<<<<< HEAD
             modifier = Modifier.size(34.dp),
+=======
+            modifier = Modifier
+                .size(34.dp)
+                .combinedClickable(
+                    interactionSource = pressSource,
+                    indication = null,
+                    onClick = {
+                        if (!canLike) {
+                            onUnavailable()
+                            return@combinedClickable
+                        }
+                        if (!handledPress) {
+                            likeCount += 1
+                            flushJob?.cancel()
+                            flushJob = scope.launch {
+                                delay(800)
+                                val count = likeCount
+                                likeCount = 0
+                                if (count > 0) latestOnLike(count)
+                            }
+                        }
+                        handledPress = false
+                    },
+                ),
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         ) {
             AppIcon(
                 imageVector = Icons.Outlined.ThumbUpOffAlt,

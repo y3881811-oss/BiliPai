@@ -405,6 +405,7 @@ class CdnMirrorPoolPolicyTest {
     @Test
     fun `buildCdnSpeedApplyComparison identifies fastest node and speedup ratio without mutating preference`() {
         val results = listOf(
+<<<<<<< HEAD
             CdnSpeedResult(PlaybackCdnPreference.ALI_OV, bytesPerSecond = 20_000_000L, responseMs = 95L),
             CdnSpeedResult(PlaybackCdnPreference.COS_OV, bytesPerSecond = 8_000_000L, responseMs = 180L),
             CdnSpeedResult(PlaybackCdnPreference.AKAMAI, bytesPerSecond = null, responseMs = null),
@@ -412,12 +413,25 @@ class CdnMirrorPoolPolicyTest {
         val comparison = buildCdnSpeedApplyComparison(results, currentPreference = PlaybackCdnPreference.COS_OV)
         assertNotNull(comparison)
         assertEquals(PlaybackCdnPreference.ALI_OV, comparison.bestPreference)
+=======
+            CdnSpeedResult(PlaybackCdnPreference.ALIOV, bytesPerSecond = 20_000_000L, responseMs = 95L),
+            CdnSpeedResult(PlaybackCdnPreference.COSOV, bytesPerSecond = 8_000_000L, responseMs = 180L),
+            CdnSpeedResult(PlaybackCdnPreference.AKAMAI, bytesPerSecond = null, responseMs = null),
+        )
+        val comparison = buildCdnSpeedApplyComparison(results, currentPreference = PlaybackCdnPreference.COSOV)
+        assertNotNull(comparison)
+        assertEquals(PlaybackCdnPreference.ALIOV, comparison.bestPreference)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         assertEquals(20_000_000L, comparison.bestBytesPerSecond)
         assertEquals(95L, comparison.bestResponseMs)
         assertEquals(2.5, comparison.speedupRatio)
 
         // 当用户已选中最快节点时，speedupRatio 为 null
+<<<<<<< HEAD
         val alreadyBest = buildCdnSpeedApplyComparison(results, currentPreference = PlaybackCdnPreference.ALI_OV)
+=======
+        val alreadyBest = buildCdnSpeedApplyComparison(results, currentPreference = PlaybackCdnPreference.ALIOV)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         assertNotNull(alreadyBest)
         assertNull(alreadyBest.speedupRatio)
     }

@@ -129,10 +129,14 @@
     <string name="w16b_recipe_pb_title">Quick Playback Presets</string>
     <string name="w16b_recipe_reset_pb">Reset Playback Defaults</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w16b_recipe_reset_pb_sub">Restore default Ambilight and gesture settings</string>
 =======
     <string name="w16b_recipe_reset_pb_sub">Review and reset playback recipe settings</string>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    <string name="w16b_recipe_reset_pb_sub">Review and reset playback recipe settings</string>
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     <string name="w16b_recipe_reset_pb_msg">Restored default playback preset settings</string>
     <string name="w16b_recipe_custom_pb">Customized Playback Settings</string>
     <string name="w16b_modified_cnt_fmt">%1$d modified</string>
@@ -405,6 +409,13 @@
     <string name="w16b_storage_usage">Storage Usage</string>
     <string name="w16b_cache_measuring">Measuring cache usage…</string>
     <string name="w16b_cache_disk_mem_fmt">Reclaimable %1$s · RAM ~%2$s</string>
+<<<<<<< HEAD
+=======
+    <string name="w16b_cache_disk_only_fmt">Reclaimable disk %1$s</string>
+    <string name="w16b_cache_mem_only_fmt">Memory ~%1$s</string>
+    <string name="w16b_cache_expand_desc">Show details</string>
+    <string name="w16b_cache_collapse_desc">Hide details</string>
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     <string name="w16b_dev_storage_measuring">Calculating device storage…</string>
     <string name="w16b_dev_and_cache_fmt">%1$s; App Cache %2$s</string>
     <string name="w16b_rebuildable">Rebuildable</string>

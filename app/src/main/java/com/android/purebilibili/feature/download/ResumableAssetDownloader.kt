@@ -15,10 +15,14 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 <<<<<<< HEAD
+<<<<<<< HEAD
 import okhttp3.OkHttpClient
 =======
 import okhttp3.Call
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import okhttp3.Call
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import java.io.File
 import java.io.FileOutputStream
 import java.io.EOFException
@@ -47,10 +51,14 @@ internal class DownloadRangeMismatchException(message: String) : IOException(mes
 
 internal class ResumableAssetDownloader(
 <<<<<<< HEAD
+<<<<<<< HEAD
     private val client: OkHttpClient
 =======
     private val client: Call.Factory
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    private val client: Call.Factory
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 ) {
     suspend fun download(
         request: HttpDownloadAssetRequest,

@@ -60,15 +60,26 @@ internal fun ProvideRuntimeVisualGuard(
 
     val decision = AppRuntimeVisualGuardTracker.decision.collectAsStateWithLifecycle()
 <<<<<<< HEAD
+<<<<<<< HEAD
     CompositionLocalProvider(LocalRuntimeVisualGuard provides decision, content = content)
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val lowBlurForcedState = androidx.compose.runtime.remember(decision) {
         androidx.compose.runtime.derivedStateOf { decision.value.forceLowBlurBudget }
     }
     CompositionLocalProvider(
         LocalRuntimeVisualGuard provides decision,
         com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced provides lowBlurForcedState,
+<<<<<<< HEAD
         content = content,
     )
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    ) {
+        com.android.purebilibili.core.ui.liquidglass.policy.ProvideGlassQualityTier(
+            content = content,
+        )
+    }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 }

@@ -4,6 +4,7 @@ import com.android.purebilibili.data.model.response.SessionItem
 import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
 
+<<<<<<< HEAD
 data class UserBasicInfo(val mid: Long, val name: String, val face: String)
 
 internal object InboxUserInfoResolver {
@@ -16,6 +17,37 @@ internal object InboxUserInfoResolver {
                 session.talker_id,
                 session.account_info?.name.orEmpty(),
                 session.account_info?.avatarUrl.orEmpty(),
+=======
+data class UserBasicInfo(
+    val mid: Long,
+    val name: String,
+    val face: String,
+    val hasSpaceProfile: Boolean? = null,
+)
+
+internal fun canOpenChatPeerSpace(
+    sessionType: Int,
+    talkerId: Long,
+    hasSpaceProfile: Boolean?,
+): Boolean = sessionType == 1 && talkerId > 0L && hasSpaceProfile != false
+
+internal object InboxUserInfoResolver {
+
+    fun sessionUserInfo(session: SessionItem, profileMid: Long? = null): UserBasicInfo? {
+        if (session.session_type != 1 || session.talker_id <= 0L) return null
+        val spaceAvailability = when {
+            profileMid == null -> null
+            profileMid <= 0L -> false
+            else -> null
+        }
+        return mergeFetchedUserInfo(
+            existing = null,
+            fetched = UserBasicInfo(
+                mid = session.talker_id,
+                name = session.account_info?.name.orEmpty(),
+                face = session.account_info?.avatarUrl.orEmpty(),
+                hasSpaceProfile = spaceAvailability,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             ),
         )
     }
@@ -70,15 +102,26 @@ internal object InboxUserInfoResolver {
 
         val mergedName = fetched.name.cleanValue().ifEmpty { existing?.name.cleanValue() }
         val mergedFace = normalizeAvatarUrl(fetched.face).ifEmpty { normalizeAvatarUrl(existing?.face) }
+<<<<<<< HEAD
 
         if (mergedName.isEmpty() && mergedFace.isEmpty()) {
+=======
+        val mergedHasSpaceProfile = fetched.hasSpaceProfile ?: existing?.hasSpaceProfile
+
+        if (mergedName.isEmpty() && mergedFace.isEmpty() && mergedHasSpaceProfile == null) {
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             return existing
         }
 
         return UserBasicInfo(
             mid = mergedMid,
             name = mergedName,
+<<<<<<< HEAD
             face = mergedFace
+=======
+            face = mergedFace,
+            hasSpaceProfile = mergedHasSpaceProfile,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         )
     }
 

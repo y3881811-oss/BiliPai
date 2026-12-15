@@ -293,8 +293,13 @@ fun ForwardedContent(
             val playableBvid = resolveArchivePlayableBvid(archive)
             VideoCardLarge(
                 archive = archive,
+<<<<<<< HEAD
                 publishTs = author?.pub_ts ?: 0L,
                 cornerBadgeText = resolveDynamicArchiveBadgeLabel(archive),
+=======
+                sourceIdentity = playableBvid ?: archive.bvid,
+                publishTs = author?.pub_ts ?: 0L,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 onClick = { playableBvid?.let(onVideoClick) }
             )
             Spacer(modifier = Modifier.height(AppSpacingTokens.Small))
@@ -359,6 +364,10 @@ fun ForwardedContent(
             if (seasonArchive != null) {
                 VideoCardLarge(
                     archive = seasonArchive,
+<<<<<<< HEAD
+=======
+                    sourceIdentity = playableBvid ?: seasonArchive.bvid,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                     publishTs = author?.pub_ts ?: 0L,
                     isCollection = true,
                     collectionTitle = season.title,

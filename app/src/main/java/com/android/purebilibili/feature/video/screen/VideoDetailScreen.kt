@@ -62,7 +62,11 @@ internal fun VideoDetailScreen(
     onSearchKeywordClick: (String) -> Unit = {},
     onOpenBilibiliLink: ((String) -> Unit)? = null,
     onRedirectToBangumi: ((String) -> Unit)? = onOpenBilibiliLink,
+<<<<<<< HEAD
     onVideoClick: (String, android.os.Bundle?) -> Unit,
+=======
+    onVideoClick: (bvid: String, options: android.os.Bundle?, onCommitted: () -> Unit) -> Unit,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     onReplaceVideoDetail: (String, Long, String, Long) -> Boolean = { _, _, _, _ -> false },
     onUpClick: (Long) -> Unit = {},
     onUpClickWithVideo: ((Long, String) -> Unit)? = null,
@@ -75,6 +79,7 @@ internal fun VideoDetailScreen(
     onPlaybackIdentityChanged: (String, Long) -> Unit = { _, _ -> },
     onBgmClick: (BgmInfo) -> Unit = {},
     preparedPlayer: PendingResource<ExoPlayer>? = null,
+<<<<<<< HEAD
 ) {
     val context = LocalContext.current
     val miniPlayerMode by remember(context) {
@@ -92,6 +97,11 @@ internal fun VideoDetailScreen(
             systemPipSupported = systemPipSupported,
         )
     }
+=======
+    sourceClickNs: Long? = null,
+) {
+    val context = LocalContext.current
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val reuseAtEntry = remember(context, bvid, cid) {
         val manager = miniPlayerManager ?: MiniPlayerManager.getInstance(context)
         shouldReuseMiniPlayerAtEntry(
@@ -118,7 +128,14 @@ internal fun VideoDetailScreen(
             horizontalAdaptationEnabled = horizontalAdaptationEnabled.value,
             appOrientationPolicy = appOrientationPolicy,
         )
+<<<<<<< HEAD
     val entryCover = rememberVideoDetailEntryCover(bvid)
+=======
+    val openingSeed = com.android.purebilibili.feature.video.LocalVideoDetailOpeningSeed.current
+    val entryCover = rememberVideoDetailEntryCover(
+        bvid, sourceClickNs ?: openingSeed?.takeIf { it.bvid == bvid }?.clickNs,
+    )
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     if (!reuseAtEntry && pending == null) {
         VideoDetailOpeningPreview(
             entryCover = entryCover,
@@ -138,6 +155,24 @@ internal fun VideoDetailScreen(
         return
     }
 
+<<<<<<< HEAD
+=======
+    val miniPlayerMode by remember(context) {
+        SettingsManager.getMiniPlayerMode(context)
+    }.collectAsStateWithLifecycle(
+        initialValue = remember(context) { SettingsManager.getMiniPlayerModeSync(context) }
+    )
+    val systemPipSupported = remember(context) {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            context.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
+    }
+    val pipEntryAction = remember(miniPlayerMode, systemPipSupported) {
+        resolvePlayerPipEntryAction(
+            mode = miniPlayerMode,
+            systemPipSupported = systemPipSupported,
+        )
+    }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val viewModel: VideoPlaybackViewModel = viewModel()
     val takePreparedPlayer = remember(pending) { pending?.let { it::take } }
     val visualWorkAllowed = LocalVisualWorkAllowed.current && isVisible && !keepLoadedContentForBackPreview

@@ -1,6 +1,7 @@
 package com.android.purebilibili.core.util
 
 import android.content.Context
+<<<<<<< HEAD
 import coil3.SingletonImageLoader
 import coil3.ImageLoader
 import coil3.request.ImageRequest
@@ -9,6 +10,18 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
+=======
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
+import coil3.request.CachePolicy
+import coil3.request.ImageRequest
+import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
 /**
  * 首页封面「返回预热」注册表。
@@ -37,6 +50,26 @@ internal fun HomeCoverReturnPrefetchEntry.estimatedDecodeBytes(): Long? {
     return if (pixels > Long.MAX_VALUE / 4L) null else pixels * 4L
 }
 
+<<<<<<< HEAD
+=======
+/** 每个导航宿主独立记录当前可见的卡片实例，同一封面可以出现在多个位置。 */
+internal class HomeCoverViewport {
+    private val visible = LinkedHashMap<Any, HomeCoverReturnPrefetchEntry>()
+
+    fun register(entry: HomeCoverReturnPrefetchEntry): Any {
+        val owner = Any()
+        visible[owner] = entry
+        return owner
+    }
+
+    fun unregister(owner: Any) {
+        visible.remove(owner)
+    }
+
+    fun snapshot(): List<HomeCoverReturnPrefetchEntry> = visible.values.toList().asReversed()
+}
+
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 internal object HomeCoverReturnPrefetchRegistry {
 
     private const val MAX_REGISTERED_ENTRIES = 64
@@ -78,6 +111,10 @@ internal fun resolveHomeCoverReturnPrefetchCandidates(
     sourceBvid: String?,
     maxCount: Int = 24,
     maxDecodeBytes: Long = HOME_COVER_RETURN_PREFETCH_MAX_BYTES,
+<<<<<<< HEAD
+=======
+    clickedCover: HomeCoverReturnPrefetchEntry? = null,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 ): List<HomeCoverReturnPrefetchEntry> {
     if (maxCount <= 0 || maxDecodeBytes <= 0L) return emptyList()
     val normalizedSourceBvid = sourceBvid?.trim()?.takeIf { it.isNotEmpty() }
@@ -90,7 +127,14 @@ internal fun resolveHomeCoverReturnPrefetchCandidates(
         result[entry.cacheKey] = entry
         remainingBytes -= bytes
     }
+<<<<<<< HEAD
     val sourceEntry = visibleEntries.firstOrNull {
+=======
+    if (clickedCover != null && clickedCover.bvid == normalizedSourceBvid) {
+        addWithinBudget(clickedCover)
+    }
+    val sourceEntry = if (result.isNotEmpty()) null else visibleEntries.firstOrNull {
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         it.bvid == normalizedSourceBvid && it.url.isNotBlank() && it.cacheKey.isNotBlank() &&
             it.estimatedDecodeBytes()?.let { bytes -> bytes <= maxDecodeBytes } == true
     }
@@ -113,6 +157,10 @@ internal suspend fun prefetchHomeCoverImages(
     context: Context,
     entries: List<HomeCoverReturnPrefetchEntry>,
     imageLoader: ImageLoader? = null,
+<<<<<<< HEAD
+=======
+    cacheOnly: Boolean = false,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 ) {
     if (entries.isEmpty()) return
     val loader = imageLoader ?: SingletonImageLoader.get(context)
@@ -126,6 +174,13 @@ internal suspend fun prefetchHomeCoverImages(
                 .homeCoverDecodePolicy()
                 .memoryCacheKey(entry.cacheKey)
                 .diskCacheKey(entry.cacheKey)
+<<<<<<< HEAD
+=======
+                .apply {
+                    // 预测手势可能撤销，缺失的封面由实际露出的列表按需加载。
+                    if (cacheOnly) networkCachePolicy(CachePolicy.DISABLED)
+                }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                 .build()
         )
     }
@@ -137,6 +192,7 @@ internal suspend fun prefetchHomeCoversWithBudget(
     entries: List<HomeCoverReturnPrefetchEntry>,
     load: suspend (HomeCoverReturnPrefetchEntry) -> Unit,
 ) {
+<<<<<<< HEAD
     val permits = Semaphore(HOME_COVER_RETURN_PREFETCH_PARALLELISM)
     coroutineScope {
         entries.map { entry ->
@@ -146,5 +202,32 @@ internal suspend fun prefetchHomeCoversWithBudget(
                 }
             }
         }.awaitAll()
+=======
+    val nextIndex = AtomicInteger()
+    coroutineScope {
+        repeat(minOf(entries.size, HOME_COVER_RETURN_PREFETCH_PARALLELISM)) {
+            launch {
+                while (isActive) {
+                    val entry = entries.getOrNull(nextIndex.getAndIncrement()) ?: break
+                    load(entry)
+                }
+            }
+        }
+    }
+}
+
+/** 一次返回手势和它的提交只启动一批。撤销后允许下一次重新预热。主线程调用。 */
+internal class HomeCoverReturnPrefetch {
+    private var job: Job? = null
+
+    fun start(scope: CoroutineScope, load: suspend () -> Unit) {
+        if (job != null) return
+        job = scope.launch { load() }
+    }
+
+    fun cancel() {
+        job?.cancel()
+        job = null
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     }
 }

@@ -23,6 +23,10 @@ import androidx.compose.material.icons.outlined.*
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 import androidx.compose.ui.platform.LocalContext
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
 /**
  * [新增] 评论反诈检测结果弹窗
@@ -121,7 +125,11 @@ fun CommentFraudResultDialog(
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w10v_got_it)) }
+=======
+            AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w10v_got_it)) }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         },
         dismissButton = onAppeal?.let { appeal ->
             { AppTextButton(onClick = appeal) { AppText(stringResource(R.string.w10v_appeal)) } }

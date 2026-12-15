@@ -1,5 +1,9 @@
 package com.android.purebilibili.feature.video.screen
 
+<<<<<<< HEAD
+=======
+import androidx.compose.animation.core.Animatable
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import androidx.compose.runtime.BroadcastFrameClock
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshots.Snapshot
@@ -41,6 +45,36 @@ class VideoDetailEntryWorkHandoffTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun firstFrameFadeDoesNotRunBehindAnUndrawnPlayer() = runTest {
+        for (reduceMotion in listOf(false, true)) {
+            val ready = mutableStateOf(false)
+            val clock = BroadcastFrameClock()
+            val reveal = Animatable(0f)
+            val job = launch(clock, start = CoroutineStart.UNDISPATCHED) {
+                revealVideoDetailFirstFrame(reveal, { ready.value }, reduceMotion)
+            }
+            fun frame(ms: Long) {
+                clock.sendFrame(ms * 1_000_000L)
+                runCurrent()
+            }
+            frame(1)
+            frame(500)
+            kotlin.test.assertEquals(0f, reveal.value)
+            Snapshot.withMutableSnapshot { ready.value = true }
+            runCurrent()
+            frame(510)
+            frame(550)
+            assertTrue(reveal.value > 0f && reveal.value < 1f)
+            frame(710)
+            kotlin.test.assertEquals(1f, reveal.value)
+            assertTrue(job.isCompleted)
+        }
+    }
+
+    @Test
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     fun frameCallbacksCannotReleaseWorkBeforeThePreviousLayout() = runTest {
         val clock = BroadcastFrameClock()
         val bodyPlaced = mutableStateOf(false)
@@ -68,7 +102,13 @@ class VideoDetailEntryWorkHandoffTest {
         assertTrue(events.isEmpty())
         Snapshot.withMutableSnapshot { bodyPlaced.value = true }
         runCurrent()
+<<<<<<< HEAD
         advanceFrames()
+=======
+        assertTrue(events.isEmpty())
+        clock.sendFrame(++timestamp)
+        runCurrent()
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         assertEquals(listOf("playback"), events)
 
         advanceFrames()

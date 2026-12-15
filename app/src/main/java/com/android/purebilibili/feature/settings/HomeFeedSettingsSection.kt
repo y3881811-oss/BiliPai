@@ -3,9 +3,13 @@ package com.android.purebilibili.feature.settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.remember
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import androidx.compose.runtime.remember
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -22,6 +26,7 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 internal fun HomeFeedSettingsSection() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+<<<<<<< HEAD
 <<<<<<< HEAD
     val feedSources by SettingsManager.getFeedSources(context).collectAsStateWithLifecycle(
         initialValue = androidx.compose.runtime.remember(context) { SettingsManager.getFeedSourcesSync(context) }
@@ -45,6 +50,8 @@ internal fun HomeFeedSettingsSection() {
         .getDynamicFeedLayoutMode(context)
         .collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.SettingsManager.DynamicFeedLayoutMode.WATERFALL)
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val feedSources by remember(context) { SettingsManager.getFeedSources(context) }.collectAsStateWithLifecycle(
         initialValue = remember(context) { SettingsManager.getFeedSourcesSync(context) }
     )
@@ -66,7 +73,10 @@ internal fun HomeFeedSettingsSection() {
     val dynamicFeedLayoutMode by remember(context) {
         SettingsManager.getDynamicFeedLayoutMode(context)
     }.collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.SettingsManager.DynamicFeedLayoutMode.WATERFALL)
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     
     FeedApiSection(
         feedSources = feedSources,
@@ -108,11 +118,16 @@ internal fun DynamicUpListVisibilityPreference() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 <<<<<<< HEAD
+<<<<<<< HEAD
     val visible by DynamicSettingsStore.observeUpListVisible(context).collectAsStateWithLifecycle(initialValue = true)
 =======
     val visible by remember(context) { DynamicSettingsStore.observeUpListVisible(context) }
         .collectAsStateWithLifecycle(initialValue = true)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val visible by remember(context) { DynamicSettingsStore.observeUpListVisible(context) }
+        .collectAsStateWithLifecycle(initialValue = true)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     SettingsItemAnchor("home.dynamic_up_list_visible") {
         com.android.purebilibili.core.ui.components.AppSwitchPreference(
             title = settingItemTitle("home.dynamic_up_list_visible"),
@@ -129,12 +144,18 @@ internal fun DynamicUpListSortModePreference() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 <<<<<<< HEAD
+<<<<<<< HEAD
     val sortMode by DynamicSettingsStore.observeUpListSortMode(context)
 =======
     val upListVisible by remember(context) { DynamicSettingsStore.observeUpListVisible(context) }
         .collectAsStateWithLifecycle(initialValue = true)
     val sortMode by remember(context) { DynamicSettingsStore.observeUpListSortMode(context) }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val upListVisible by remember(context) { DynamicSettingsStore.observeUpListVisible(context) }
+        .collectAsStateWithLifecycle(initialValue = true)
+    val sortMode by remember(context) { DynamicSettingsStore.observeUpListSortMode(context) }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         .collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.home.DynamicUpListSortMode.UPDATES_FIRST)
     SettingsItemAnchor("home.dynamic_up_list_sort_mode") {
         SettingsSingleChoicePreference(
@@ -143,9 +164,13 @@ internal fun DynamicUpListSortModePreference() {
             icon = rememberSettingsSemanticIcon(SettingsIconRole.DYNAMIC_UP_LIST_SORT),
             selectedValue = sortMode.value,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             enabled = upListVisible,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            enabled = upListVisible,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
             options = com.android.purebilibili.core.store.home.DynamicUpListSortMode.entries.map {
                 com.android.purebilibili.core.ui.components.AppSegmentOption(it.value, it.label)
             },
@@ -156,3 +181,31 @@ internal fun DynamicUpListSortModePreference() {
         )
     }
 }
+<<<<<<< HEAD
+=======
+
+@Composable
+internal fun DynamicReturnAutoRefreshPreference() {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val minutes by remember(context) { DynamicSettingsStore.observeReturnAutoRefreshMinutes(context) }
+        .collectAsStateWithLifecycle(initialValue = DynamicSettingsStore.DEFAULT_RETURN_AUTO_REFRESH_MINUTES)
+    SettingsItemAnchor("home.dynamic_return_auto_refresh_minutes") {
+        SettingsSingleChoicePreference(
+            title = settingItemTitle("home.dynamic_return_auto_refresh_minutes"),
+            subtitle = "离开动态页超过设定时长且有新动态时，返回动态页自动回顶并刷新；无更新或筛选单个 UP 主时保留浏览位置",
+            icon = rememberSettingsSemanticIcon(SettingsIconRole.DYNAMIC_RETURN_AUTO_REFRESH),
+            selectedValue = minutes,
+            options = DynamicSettingsStore.RETURN_AUTO_REFRESH_MINUTE_OPTIONS.map { option ->
+                com.android.purebilibili.core.ui.components.AppSegmentOption(
+                    value = option,
+                    label = DynamicSettingsStore.formatReturnAutoRefreshMinutesLabel(option),
+                )
+            },
+            onSelectionChange = { selected ->
+                scope.launch { DynamicSettingsStore.setReturnAutoRefreshMinutes(context, selected) }
+            },
+        )
+    }
+}
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c

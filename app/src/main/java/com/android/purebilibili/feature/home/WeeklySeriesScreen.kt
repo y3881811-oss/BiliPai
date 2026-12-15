@@ -51,6 +51,10 @@ import com.android.purebilibili.feature.home.components.shouldUseBiliPaiProgress
 import com.android.purebilibili.core.ui.components.*
 import com.android.purebilibili.data.model.response.VideoItem
 import com.android.purebilibili.feature.home.components.cards.ElegantVideoCard
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 
 @Composable
 internal fun WeeklySeriesScreen(
@@ -335,7 +339,11 @@ private fun WeeklySeriesContent(
                     }
                 }
             },
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = { showPeriods = false }) { AppText(stringResource(R.string.w8h_close)) } }
+=======
+            confirmButton = { AppDialogAction(onClick = { showPeriods = false }) { AppText(stringResource(R.string.w8h_close)) } }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         )
     }
 }

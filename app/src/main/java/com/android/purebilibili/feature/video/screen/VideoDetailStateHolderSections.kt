@@ -9,9 +9,12 @@ import androidx.compose.animation.animateBounds
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.BoxWithConstraints
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -37,24 +40,34 @@ import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.rememberCoroutineScope
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import androidx.compose.runtime.rememberCoroutineScope
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.LookaheadScope
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.network.NetworkModule
 import com.android.purebilibili.core.store.AccountSessionStore
@@ -69,9 +82,13 @@ import com.android.purebilibili.core.ui.resolveFilledButtonContainerColor
 import com.android.purebilibili.core.ui.resolveFilledButtonContentColor
 import com.android.purebilibili.core.util.AppDisplayContext
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.LocalWindowSizeClass
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.core.util.LocalWindowSizeClass
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import com.android.purebilibili.core.util.PlayerRotationSensitivity
 import com.android.purebilibili.data.model.VideoLoadError
 import com.android.purebilibili.data.model.response.BgmInfo
@@ -80,10 +97,15 @@ import com.android.purebilibili.feature.video.danmaku.DanmakuManager
 import com.android.purebilibili.feature.video.player.PlayMode
 import com.android.purebilibili.feature.video.player.PlaylistManager
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.player.twoPanePlayerKeyboardFallback
 import kotlinx.coroutines.launch
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.feature.video.player.twoPanePlayerKeyboardFallback
+import kotlinx.coroutines.launch
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 import com.android.purebilibili.feature.video.progress.PbpProgressData
 import com.android.purebilibili.feature.video.state.VideoPlayerState
 import com.android.purebilibili.feature.video.ui.components.VideoInlineSubReplyDetailContent
@@ -265,6 +287,10 @@ internal fun BoxScope.VideoDetailLandscapeCommentPanelHost(
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 internal fun VideoDetailTabletLayoutHost(
+<<<<<<< HEAD
+=======
+    scroll: TabletDetailScroll,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     shouldAvoidHinge: Boolean,
     playerState: VideoPlayerState,
     uiState: VideoPlaybackUiState,
@@ -338,6 +364,7 @@ internal fun VideoDetailTabletLayoutHost(
     }
     val allowLargeScreenCoverSharedBounds = !hasEnteredHingePartition && !shouldAvoidHinge
     val latestPlayerContent by rememberUpdatedState(playerContent)
+<<<<<<< HEAD
     val latestAnimateBounds by rememberUpdatedState(animatePosturePlayerBounds)
 
 <<<<<<< HEAD
@@ -351,6 +378,9 @@ internal fun VideoDetailTabletLayoutHost(
             if (shouldAvoidHinge) Modifier else Modifier.windowInsetsPadding(topInsets),
         ),
 =======
+=======
+
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     // 避免 BoxWithConstraints（SubcomposeLayout）包裹 movableContentOf：进出全屏或
     // 半折↔全展交接时若跨越子组合边界，会触发 AndroidView.onRelease 重建播放器 Surface。
     val density = LocalDensity.current
@@ -380,6 +410,16 @@ internal fun VideoDetailTabletLayoutHost(
     } else {
         fallbackHeightDp
     }
+<<<<<<< HEAD
+=======
+    // 上下布局的播放器高度直接跟随手指，避免姿态切换动画再次插值。
+    val stackedViewport = !shouldAvoidHinge && remember(resolvedWidthDp, resolvedHeightDp, isVerticalVideo) {
+        resolveLargeScreenVideoMetrics(
+            resolvedWidthDp, resolvedHeightDp, isVerticalVideo, enableVerticalExpand = true,
+        ).mode == LargeScreenVideoLayoutMode.AlmostSquare
+    }
+    val latestAnimateBounds by rememberUpdatedState(animatePosturePlayerBounds && !stackedViewport)
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val hostContext = LocalContext.current
     val fallbackScope = rememberCoroutineScope()
     Box(
@@ -406,7 +446,10 @@ internal fun VideoDetailTabletLayoutHost(
                     hostSizePx = size
                 }
             },
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     ) {
         LookaheadScope {
             val animatedPlayerSlot: (@Composable (Modifier) -> Unit)? = if (playerContent != null) {
@@ -432,6 +475,10 @@ internal fun VideoDetailTabletLayoutHost(
             if (shouldAvoidHinge) {
                 // 半开折痕和展开后的实体铰链都按实际安全区域切分。
                 TabletVideoLayout(
+<<<<<<< HEAD
+=======
+                    sharedComments = scroll.comments,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                     playerState = playerState,
                     uiState = uiState,
                     detailContentState = detailContentState,
@@ -493,12 +540,18 @@ internal fun VideoDetailTabletLayoutHost(
             } else {
                 LargeScreenVideoLayout(
 <<<<<<< HEAD
+<<<<<<< HEAD
                     windowWidthDp = this@BoxWithConstraints.maxWidth.value,
                     windowHeightDp = this@BoxWithConstraints.maxHeight.value,
 =======
                     windowWidthDp = resolvedWidthDp,
                     windowHeightDp = resolvedHeightDp,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    scroll = scroll,
+                    windowWidthDp = resolvedWidthDp,
+                    windowHeightDp = resolvedHeightDp,
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
                     modifier = Modifier.fillMaxSize(),
                     playerState = playerState,
                     uiState = uiState,

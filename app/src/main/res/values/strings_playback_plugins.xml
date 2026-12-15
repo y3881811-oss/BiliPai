@@ -9,9 +9,13 @@
     <string name="pb_title_long_press_speed_lock_feedback_enabled">倍速锁定与解锁气泡</string>
     <string name="pb_title_two_finger_vertical_speed_enabled">双指上下调速</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="pb_title_two_finger_horizontal_speed_enabled">双指左右调速</string>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    <string name="pb_title_two_finger_horizontal_speed_enabled">双指左右调速</string>
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     <string name="pb_title_long_press_speed_hint_hidden">隐藏长按倍速提示</string>
     <string name="pb_title_stop_playback_on_exit">离开播放页后停止</string>
     <string name="pb_title_background_playback_enabled">后台播放</string>
@@ -32,6 +36,11 @@
     <string name="pb_title_bluetooth_disconnect_rewind_enabled">断连回退与淡入续播</string>
     <string name="pb_title_bluetooth_headphone_hires_policy_enabled">耳机优先高音质（外放省流）</string>
     <string name="pb_title_bluetooth_media_button_behavior">耳机上下曲按键</string>
+<<<<<<< HEAD
+=======
+    <string name="pb_title_listen_video_auto_resume">进入听视频时自动续播</string>
+    <string name="pb_listen_video_auto_resume_desc">应用启动后首次进入听视频时，自动播放上次的曲目。关闭后停留在列表，可自行选曲。</string>
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     <string name="pb_title_startup_auto_play_enabled">重新打开后继续播放</string>
     <string name="pb_title_music_player_ui_style">听视频界面</string>
     <string name="pb_title_music_lyrics_ui_style">听视频歌词界面</string>
@@ -91,6 +100,19 @@
     <string name="pb_title_image_preview3d_page_enabled">图片立体翻页</string>
     <string name="pb_title_double_tap_jump_ahead_enabled">快进高能空降建议</string>
     <string name="pb_title_two_finger_chapter_skip_enabled">双指双击切换章节</string>
+<<<<<<< HEAD
+=======
+    <string name="pb_collapse_only_paused">仅暂停时</string>
+    <string name="pb_collapse_always">始终允许</string>
+    <string name="pb_collapse_portrait">竖屏、方形及 4:3</string>
+    <string name="pb_collapse_landscape">16:9 及更宽画面</string>
+    <string name="pb_collapse_summary">较高画面 %1$s · 宽屏 %2$s</string>
+    <string name="pb_collapse_pause_disabled">任一类画面设为「始终允许」后可用</string>
+    <string name="pb_collapse_paused_hint">仅在视频暂停后，上滑简介或评论才会收起画面</string>
+    <string name="pb_collapse_wide_hint">播放宽屏视频时，上滑简介或评论可直接收起画面</string>
+    <string name="pb_collapse_both_hint">上滑简介或评论时，较高画面缩至 16:9，宽屏画面直接收起。手动暂停后上滑可收至播放栏</string>
+    <string name="pb_collapse_hint">上滑简介或评论时，较高画面缩至 16:9。手动暂停后上滑可收至播放栏</string>
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     <string name="pb_title_portrait_player_collapse_mode">浏览时缩小视频</string>
     <string name="pb_title_video_detail_chrome_scroll_hide_enabled">浏览评论时收起排序栏</string>
     <string name="pb_title_pause_on_player_collapse_enabled">缩小后自动暂停</string>
@@ -172,11 +194,16 @@
     <string name="pb_lock_feedback_on">锁定或解除倍速锁定时显示底部提示气泡</string>
     <string name="pb_lock_feedback_off">锁定或解除倍速锁定时静默生效，不弹出提示气泡</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_two_finger_speed_subtitle">全屏未放大时双指上下滑动调速，放大后双指拖动画面</string>
 =======
     <string name="pb_two_finger_speed_subtitle">全屏未放大时双指上下滑动调速，放大后双指拖动画面；开启后自动关闭双指左右调速</string>
     <string name="pb_two_finger_horizontal_speed_subtitle">全屏未放大时双指左右滑动调速，放大后双指拖动画面；开启后自动关闭双指上下调速</string>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    <string name="pb_two_finger_speed_subtitle">全屏未放大时双指上下滑动调速，放大后双指拖动画面；开启后自动关闭双指左右调速</string>
+    <string name="pb_two_finger_horizontal_speed_subtitle">全屏未放大时双指左右滑动调速，放大后双指拖动画面；开启后自动关闭双指上下调速</string>
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     <string name="pb_hide_speed_hint_on">长按临时加速仍会生效，但不再显示倍速浮层</string>
     <string name="pb_hide_speed_hint_off">长按临时加速时显示当前倍速</string>
     <string name="pb_speed_hint_scale_title">倍速提示大小</string>
@@ -241,6 +268,7 @@
     <string name="pb_pip_perm_tap_to_open">点击前往系统设置开启</string>
     <string name="pb_require_bg_play">需先开启后台播放</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_pip_no_danmaku_on">小窗和画中画中不显示弹幕</string>
     <string name="pb_pip_no_danmaku_off">小窗和画中画中显示弹幕</string>
     <string name="pb_pip_mode_required">选择小窗或画中画模式后生效</string>
@@ -249,6 +277,11 @@
     <string name="pb_pip_no_danmaku_off">系统画中画中显示弹幕（应用内小窗不显示弹幕）</string>
     <string name="pb_pip_mode_required">选择支持系统画中画的模式后生效（应用内小窗本身不显示弹幕）</string>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    <string name="pb_pip_no_danmaku_on">系统画中画中不显示弹幕（应用内小窗始终不显示弹幕）</string>
+    <string name="pb_pip_no_danmaku_off">系统画中画中显示弹幕（应用内小窗不显示弹幕）</string>
+    <string name="pb_pip_mode_required">选择支持系统画中画的模式后生效（应用内小窗本身不显示弹幕）</string>
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     <string name="pb_audio_auto_pip_on">回到桌面或使用离开手势时，自动进入画中画</string>
     <string name="pb_audio_auto_pip_off">关闭后仅保留听视频页内的画中画按钮</string>
     <string name="pb_audio_auto_pip_requires_pip">仅支持系统画中画的模式下生效</string>
@@ -372,7 +405,11 @@
     <string name="pb_two_finger_chapter_off">关闭后双指双击不再切换章节</string>
     <string name="pb_scroll_hide_chrome_on">收起最热／最新排序与搜索入口，回到列表顶部恢复；最热评论标题始终随下滑收起</string>
     <string name="pb_scroll_hide_chrome_off">排序与搜索入口始终显示；最热评论标题仍随下滑收起、回顶出现</string>
+<<<<<<< HEAD
     <string name="pb_pause_collapse_on">浏览推荐并缩小画面时暂停，展开后恢复</string>
+=======
+    <string name="pb_pause_collapse_on">缩小到位后自动暂停，完全展开后继续播放。手动暂停的视频不会自动播放</string>
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     <string name="pb_pause_collapse_off">关闭后缩小播放器时仍继续播放</string>
     <string name="pb_portrait_swipe_fs_on">开启后在竖屏下向上滑动可快速进入全屏</string>
     <string name="pb_portrait_swipe_fs_off">关闭后竖屏上滑不再触发进入全屏</string>
@@ -401,10 +438,13 @@
     <string name="pb_auto_rotate_playback">跟随设备方向旋转播放页，并保留平板/展开态折叠屏分栏布局</string>
     <string name="pb_auto_rotate_fullscreen">跟随设备方向自动进入/退出全屏，不受系统旋转锁影响</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_horz_adapt_on">横屏时在手机、平板与折叠屏启用双栏详情布局，不再强制锁定竖屏</string>
     <string name="pb_horz_adapt_off">开启后手机横屏也可使用双栏详情页（默认仅平板和折叠屏开启）</string>
     <string name="pb_landscape_hold_subtitle">躺卧场景：自动进入横屏后不再因倾斜回正退出全屏，需手动退出</string>
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     <string name="pb_auto_rotate_paused_lock_landscape">当前全局方向为锁定横屏，自动横竖屏暂不生效；已保留原偏好</string>
     <string name="pb_auto_rotate_paused_follow_system">当前全局方向为跟随系统，应用内传感器旋转暂不生效；已保留原偏好</string>
     <string name="pb_horz_adapt_on">横屏时在手机、平板与折叠屏启用双栏详情布局，不再强制锁定竖屏</string>
@@ -416,7 +456,10 @@
     <string name="pb_rot_sens_paused_lock_landscape">当前全局方向为锁定横屏，旋转灵敏度暂不生效；已保留原偏好</string>
     <string name="pb_rot_sens_paused_follow_system">当前全局方向为跟随系统，旋转灵敏度暂不生效；已保留原偏好</string>
     <string name="pb_rot_sens_non_phone_orientation">仅在手机随方向自动进退全屏时生效。当前窗口或全屏模式不支持，已保留原偏好</string>
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     <string name="pb_landscape_back_subtitle">横屏全屏时首次返回打开评论，再次返回上一级并保持横屏</string>
     <string name="pb_show_cast_subtitle">同时控制半屏、横屏全屏和竖屏全屏的投屏入口</string>
     <string name="pb_show_follow_subtitle">关闭后保留 UP 主头像、名称和主页入口</string>
@@ -498,21 +541,28 @@
     <string name="pb_lyrics_cur_immersive">当前句大字逐词高亮上浮</string>
     <string name="pb_lyrics_cur_arc">3D 弧面纵深 · 逐词高亮</string>
     <string name="pb_lyrics_next">下一句歌词即将唱起</string>
+<<<<<<< HEAD
     <string name="pb_collapse_preview_title">效果示意：%1$s</string>
     <string name="pb_collapse_preview_off">浏览简介或评论时保持播放器大小</string>
     <string name="pb_collapse_preview_intro">看竖屏视频滑评论或简介时，上方画面自动缩小让出阅读空间</string>
     <string name="pb_collapse_preview_comment">看横屏视频滑评论区时，上方画面自动缩小，看评论更舒展</string>
     <string name="pb_collapse_preview_both">横屏与竖屏视频在浏览下方内容时，均会自动缩小上方画面</string>
     <string name="pb_collapse_preview_paused">播放中保持大屏不缩小；仅暂停后再上滑时自动收起画面</string>
+=======
+    <string name="pb_collapse_preview_off">浏览简介或评论时保持播放器大小</string>
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     <string name="pb_opt_quality_dolby_vision">杜比视界</string>
     <string name="pb_opt_audio_follow_last">跟随上次</string>
     <string name="pb_opt_audio_hires">Hi-Res 无损</string>
     <string name="pb_opt_audio_dolby">杜比全景声</string>
     <string name="pb_opt_collapse_off">关闭</string>
+<<<<<<< HEAD
     <string name="pb_opt_collapse_portrait">竖屏</string>
     <string name="pb_opt_collapse_landscape">横屏</string>
     <string name="pb_opt_collapse_both">全部</string>
     <string name="pb_opt_collapse_paused">暂停时</string>
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     <string name="pb_opt_fs_auto">自动</string>
     <string name="pb_opt_fs_none">不改</string>
     <string name="pb_opt_fs_vertical">竖屏</string>
@@ -606,11 +656,14 @@
     <string name="pb_enum_arc_tilt_vivid">立体</string>
     <string name="pb_enum_arc_curve_left">向左</string>
     <string name="pb_enum_arc_curve_right">向右</string>
+<<<<<<< HEAD
     <string name="pb_enum_collapse_desc_off">关闭播放时滚动缩小；暂停后仍可上滑简介或评论收起画面</string>
     <string name="pb_enum_collapse_desc_intro">竖屏视频评论区或简介上滑时缩小播放器</string>
     <string name="pb_enum_collapse_desc_comment">仅横屏视频详情页滚动时缩小播放器</string>
     <string name="pb_enum_collapse_desc_both">横屏和竖屏视频均可随浏览缩小</string>
     <string name="pb_enum_collapse_desc_paused">视频暂停后，上滑评论隐藏视频，上滑简介缩小播放器</string>
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     <string name="pb_enum_bottom_prog_show_desc">控件隐藏时始终显示底部细进度条</string>
     <string name="pb_enum_bottom_prog_hide_desc">不显示底部细进度条</string>
     <string name="pb_enum_bottom_prog_fs_show_desc">仅横屏全屏且控件隐藏时显示</string>
@@ -639,9 +692,12 @@
     <string name="plug_err_preview_failed">预览失败</string>
     <string name="plug_beta_banner_title">插件与扩展系统处于 Beta 测试阶段</string>
     <string name="plug_beta_banner_desc">当前 .bpx 扩展、装扮部件与第三方沙盒接口仍在持续演进。所有外部扩展均运行于无登录凭证的隔离沙盒，连续超时或异常达 3 次将自动熔断停用。</string>
+<<<<<<< HEAD
     <string name="plug_starter_pack_title">新手推荐组合</string>
     <string name="plug_starter_pack_desc">一键开启空降助手、广告净化与弹幕增强，自动跳过片头恰饭片段并优化观感；随时可在下方单独开关。</string>
     <string name="plug_starter_pack_btn">一键开启推荐插件（%1$d 项）</string>
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     <string name="plug_section_common">常用插件</string>
     <string name="plug_section_bpx_workshop">扩展工坊 (.bpx Beta)</string>
     <string name="plug_bpx_syncing">正在同步订阅源目录…</string>

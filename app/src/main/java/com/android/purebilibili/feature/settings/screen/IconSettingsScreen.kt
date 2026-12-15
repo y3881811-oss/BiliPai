@@ -144,6 +144,7 @@ fun IconSettingsScreen(
     val context = LocalContext.current
     val state by viewModel.state.collectAsStateWithLifecycle()
 <<<<<<< HEAD
+<<<<<<< HEAD
     val iconAppearance by SettingsManager.getAppIconAppearance(context)
         .collectAsStateWithLifecycle(initialValue = AppIconAppearance.FOLLOW_SYSTEM)
     val darkIconOverrideEnabled by SettingsManager.getAppIconDarkOverrideEnabled(context)
@@ -152,6 +153,8 @@ fun IconSettingsScreen(
         )
     val darkAppIcon by SettingsManager.getAppIconDark(context)
 =======
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val iconAppearance by remember(context) { SettingsManager.getAppIconAppearance(context) }
         .collectAsStateWithLifecycle(initialValue = AppIconAppearance.FOLLOW_SYSTEM)
     val darkIconOverrideEnabled by remember(context) { SettingsManager.getAppIconDarkOverrideEnabled(context) }
@@ -159,7 +162,10 @@ fun IconSettingsScreen(
             initialValue = remember(context) { SettingsManager.isAppIconDarkOverrideEnabledSync(context) },
         )
     val darkAppIcon by remember(context) { SettingsManager.getAppIconDark(context) }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
         .collectAsStateWithLifecycle(
             initialValue = remember(context) { SettingsManager.getAppIconDarkSync(context) },
         )
@@ -167,10 +173,14 @@ fun IconSettingsScreen(
     val backLabel = stringResource(R.string.common_back)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     val iconGroups = getIconGroups()
 =======
     val iconGroups = remember { getIconGroups() }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val iconGroups = remember { getIconGroups() }
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     val bottomContentPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     SettingsPageScaffold(
@@ -212,10 +222,13 @@ fun IconSettingsContent(
     darkAppIcon: String = state.appIcon,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     var isVisible by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { isVisible = true }
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
     var editingDarkSlot by rememberSaveable { mutableStateOf(SettingsManager.isSystemNightMode(context)) }
     val systemNightMode = (LocalConfiguration.current.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
     val activeEditingDark = darkIconOverrideEnabled && editingDarkSlot

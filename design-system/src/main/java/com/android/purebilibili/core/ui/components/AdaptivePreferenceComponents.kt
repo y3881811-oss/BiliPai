@@ -321,6 +321,18 @@ fun adaptivePreferenceGroupContainerColor(): Color = resolveAdaptiveGroupContain
         (LocalAppUiStyle.current != AppUiStyle.MIUIX || LocalMiuixPreferenceWallpaperGroups.current),
 )
 
+<<<<<<< HEAD
+=======
+/** 与实际分组共用圆角（液态玻璃取 `AppGlassTokens.CardCornerRadius`，原生取风格分组圆角）。 */
+@Composable
+fun adaptivePreferenceGroupCornerRadius(): Dp =
+    if (com.android.purebilibili.core.ui.rememberAppThemeRenderer() == com.android.purebilibili.core.ui.AppThemeRenderer.LIQUID_GLASS) {
+        com.android.purebilibili.core.ui.renderer.glass.AppGlassTokens.CardCornerRadius
+    } else {
+        rememberAdaptiveListVisualCapabilities().componentSpec.groupCornerRadiusDp.dp
+    }
+
+>>>>>>> afc6bf1da645395cb5f2a858e2f26da36fa6903c
 internal fun resolveAdaptiveSearchBarContainerColor(
     uiStyle: AppUiStyle,
     colorScheme: ColorScheme,
