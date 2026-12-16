@@ -238,9 +238,13 @@ class SettingsShareViewModel(
         action: suspend () -> Unit
     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         if (_uiState.value.isBusy) return
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        if (_uiState.value.isBusy) return
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         viewModelScope.launch {
             _uiState.update {
                 it.copy(

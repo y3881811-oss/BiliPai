@@ -15,9 +15,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.saveable.rememberSaveable
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
@@ -51,10 +54,14 @@ internal fun SettingsItemAnchor(
     var rowSize by remember { mutableStateOf(IntSize.Zero) }
     var highlighted by remember { mutableStateOf(false) }
 <<<<<<< HEAD
+<<<<<<< HEAD
     var searchQuery by rememberSaveable(settingId) { mutableStateOf("") }
 =======
     var searchQuery by remember(settingId) { mutableStateOf("") }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    var searchQuery by remember(settingId) { mutableStateOf("") }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     LaunchedEffect(request?.token, settingId) {
         val current = request ?: return@LaunchedEffect
         if (current.settingId != settingId || !SettingsSearchFocusController.claim(current.token)) return@LaunchedEffect
@@ -80,17 +87,23 @@ internal fun SettingsItemAnchor(
             }
             highlighted = true
 <<<<<<< HEAD
+<<<<<<< HEAD
             view.announceForAccessibility(localizedString(R.string.w16a_a11y_located_fmt, "已定位到${settingsItemDirectory.firstOrNull { it.settingId == settingId }?.title.orEmpty()}", settingsItemDirectory.firstOrNull { it.settingId == settingId }?.title.orEmpty()))
             delay(SettingsSearchHighlightTiming.HOLD_MILLIS)
         } finally {
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             settingsItemById(settingId)?.title?.let { title ->
                 view.announceForAccessibility(localizedString(R.string.w16a_a11y_located_fmt, "已定位到$title", title))
             }
             delay(SettingsSearchHighlightTiming.HOLD_MILLIS)
         } finally {
             searchQuery = ""
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             highlighted = false
             SettingsSearchFocusController.clear(current.token)
         }

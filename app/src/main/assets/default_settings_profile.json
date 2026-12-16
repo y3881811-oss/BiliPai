@@ -30,7 +30,11 @@
       "display_mode": 0,
       "home_hero_carousel_enabled": false,
       "ui_entrance_animation_enabled": false,
+<<<<<<< HEAD
       "card_transition_enabled": false,
+=======
+      "card_transition_enabled": true,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
       "card_removal_dissolve_enabled": true,
       "card_removal_dissolve_quick": false,
       "video_transition_mode": "system_preferred",
@@ -58,7 +62,11 @@
       "video_ai_summary_entry_enabled": false,
       "video_note_enabled": false,
       "video_info_default_expanded": false,
+<<<<<<< HEAD
       "video_detail_chrome_scroll_hide_enabled": false,
+=======
+      "video_detail_chrome_scroll_hide_enabled": true,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
       "click_to_play": true,
       "space_played_video_locate_prompt_enabled": false,
       "stop_playback_on_exit": true,
@@ -84,9 +92,15 @@
     },
     "gesture": {
       "exp_double_tap_like": false,
+<<<<<<< HEAD
       "swipe_hide_player": false,
       "portrait_player_collapse_mode": 0,
       "pause_on_player_collapse": true,
+=======
+      "swipe_hide_player": true,
+      "portrait_player_collapse_mode": 3,
+      "pause_on_player_collapse": false,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
       "portrait_swipe_to_fullscreen": false
     },
     "danmaku": {

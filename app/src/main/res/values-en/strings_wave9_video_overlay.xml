@@ -103,6 +103,10 @@
     <string name="w9v_gesture_volume">Volume</string>
     <string name="w9v_gesture_release_exit_fs">Release to exit fullscreen</string>
     <string name="w9v_gesture_release_enter_fs">Release to enter fullscreen</string>
+<<<<<<< HEAD
+=======
+    <string name="w9v_gesture_release_minimize">Release to go back</string>
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     <string name="w9v_locked">Locked</string>
     <string name="w9v_unlocked">Unlocked</string>
     <string name="w9v_view_full_chapters">View all chapters</string>
@@ -690,6 +694,12 @@
     <string name="w9v_scrub_rel_fine">Relative drag · Swipe up for fine seek</string>
     <string name="w9v_scrub_rel_only">Relative drag</string>
     <string name="w9v_scrub_fine_only">Swipe up for precision timeline</string>
+<<<<<<< HEAD
+=======
+    <string name="w9v_scrub_enable_question">Want finer control?</string>
+    <string name="w9v_scrub_enable_action">Enable precision timeline</string>
+    <string name="w9v_scrub_enabled">Enabled. Swipe up on your next seek to use it.</string>
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     <string name="w9v_scrub_high_energy">Highlight</string>
     <string name="w9v_scrub_release_cancel">Release to cancel seek</string>
     <string name="w9v_scrub_jump_high_energy">Jump to highlight</string>

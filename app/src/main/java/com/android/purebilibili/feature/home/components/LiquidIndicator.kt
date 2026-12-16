@@ -88,6 +88,11 @@ internal fun LiquidIndicator(
     motionSpec: BottomBarMotionSpec = resolveBottomBarMotionSpec(),
     backdrop: Backdrop? = null // [New] Backdrop for refraction
 ) {
+<<<<<<< HEAD
+=======
+    val glassQualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
+    val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val density = LocalDensity.current
     val resolvedTuning = remember(liquidGlassStyle, liquidGlassTuning) {
         liquidGlassTuning ?: resolveLiquidGlassTuning(liquidGlassStyle)
@@ -212,7 +217,13 @@ internal fun LiquidIndicator(
                                             )
                                         } else {
                                             0f
+<<<<<<< HEAD
                                         }
+=======
+                                        },
+                                        qualityTier = glassQualityTier.value,
+                                        preferFastDispersion = homeFeedScrolling.value,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                                     )
                                 }
                             },
@@ -264,6 +275,11 @@ fun SimpleLiquidIndicator(
     drawHighlightBorder: Boolean = true,
     modifier: Modifier = Modifier
 ) {
+<<<<<<< HEAD
+=======
+    val glassQualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
+    val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val density = LocalDensity.current
     val resolvedTuning = remember(liquidGlassStyle, liquidGlassTuning) {
         liquidGlassTuning ?: resolveLiquidGlassTuning(liquidGlassStyle)
@@ -351,7 +367,13 @@ fun SimpleLiquidIndicator(
                                             )
                                         } else {
                                             0f
+<<<<<<< HEAD
                                         }
+=======
+                                        },
+                                        qualityTier = glassQualityTier.value,
+                                        preferFastDispersion = homeFeedScrolling.value,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                                     )
                                 }
                             },

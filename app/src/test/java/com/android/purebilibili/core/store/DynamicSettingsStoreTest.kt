@@ -4,6 +4,10 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.mutablePreferencesOf
 import com.android.purebilibili.core.store.home.DynamicSettingsStore
 import com.android.purebilibili.core.store.home.dynamicCommentPreviewVisiblePreferencesKey
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.store.home.dynamicUpUpdateRedDotVisiblePreferencesKey
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -36,4 +40,30 @@ class DynamicSettingsStoreTest {
             ),
         )
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun upUpdateRedDotDefaultsToVisible() {
+        assertTrue(DynamicSettingsStore.resolveUpUpdateRedDotVisible(mutablePreferencesOf()))
+        val unrelated = mutablePreferencesOf(
+            booleanPreferencesKey("dynamic_up_list_visible") to false,
+        )
+        assertTrue(DynamicSettingsStore.resolveUpUpdateRedDotVisible(unrelated))
+    }
+
+    @Test
+    fun savedUpUpdateRedDotChoiceIsRespected() {
+        assertFalse(
+            DynamicSettingsStore.resolveUpUpdateRedDotVisible(
+                mutablePreferencesOf(dynamicUpUpdateRedDotVisiblePreferencesKey to false),
+            ),
+        )
+        assertTrue(
+            DynamicSettingsStore.resolveUpUpdateRedDotVisible(
+                mutablePreferencesOf(dynamicUpUpdateRedDotVisiblePreferencesKey to true),
+            ),
+        )
+    }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 }

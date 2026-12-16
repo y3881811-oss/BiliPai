@@ -10,6 +10,39 @@ import kotlin.test.assertTrue
 
 class PortraitDetailPresentationPolicyTest {
     @Test
+<<<<<<< HEAD
+=======
+    fun storedCollapseRulesApplyToDescriptionCommentsAndReplies() {
+        // Each row lists portrait playing/paused, then landscape playing/paused.
+        val expected = listOf(
+            listOf(false, false, false, false),
+            listOf(true, true, false, false),
+            listOf(false, false, true, true),
+            listOf(true, true, true, true),
+            listOf(false, true, false, true),
+            listOf(false, true, false, false),
+            listOf(false, false, false, true),
+            listOf(true, true, false, true),
+            listOf(false, true, true, true),
+        )
+        expected.forEachIndexed { stored, allowed ->
+            val mode = PortraitPlayerCollapseMode.fromValue(stored)
+            for ((tab, replies) in listOf(0 to false, 1 to false, 1 to true)) {
+                fun scroll(vertical: Boolean, paused: Boolean) =
+                    shouldEnableInlinePortraitScrollTransform(mode, tab, vertical, paused, replies)
+                assertEquals(
+                    allowed,
+                    listOf(scroll(true, false), scroll(true, true), scroll(false, false), scroll(false, true)),
+                    "mode=$stored, tab=$tab, replies=$replies",
+                )
+                assertEquals(allowed[1], shouldHidePausedInlinePlayerForComments(mode, tab, true, replies, true))
+                assertEquals(allowed[3], shouldHidePausedInlinePlayerForComments(mode, tab, true, replies, false))
+            }
+        }
+    }
+
+    @Test
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     fun portraitPagerStage_staysFullBleedUntilTheWindowIsWiderThanAFullHeightVerticalVideo() {
         assertNull(
             resolvePortraitPagerStageWidthDp(
@@ -43,6 +76,7 @@ class PortraitDetailPresentationPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun collapsedPlayToolbarJoinsTheScrollTransitionBeforeTheViewportReachesItsEndpoint() {
         // 横、竖视频都收向工具栏时，途中就必须绘制渐显层，不能等收起到位才突然出现。
         listOf(0.25f, 0.7f, 1f).forEach { progress ->
@@ -57,6 +91,26 @@ class PortraitDetailPresentationPolicyTest {
         assertFalse(shouldShowCollapsedPlayerPlayToolbar(false, 1f, 231.75f, false))
         assertFalse(shouldShowCollapsedPlayerPlayToolbar(true, 1f, 231.75f, false))
         assertFalse(shouldShowCollapsedPlayerPlayToolbar(true, 1f, 56f, true))
+=======
+    fun widePlaybackCollapsesToControlsButCompactVideoAndFullscreenStayVisible() {
+        val wide = resolvePlayingCollapseHeightDp(false, 202.5f, 202.5f)
+        val compact = resolvePlayingCollapseHeightDp(true, 360f, 202.5f)
+        assertFalse(shouldShowCollapsedPlayerPlayToolbar(0f, wide, false))
+        for (progress in listOf(0.25f, 0.7f, 1f)) {
+            assertTrue(shouldShowCollapsedPlayerPlayToolbar(progress, wide, false))
+            assertFalse(shouldShowCollapsedPlayerPlayToolbar(progress, compact, false))
+        }
+        assertFalse(shouldShowCollapsedPlayerPlayToolbar(1f, wide, true))
+    }
+
+    @Test
+    fun collapsedActionFollowsPlaybackIntentAndCompletion() {
+        assertEquals(CollapsedPlayerAction.Pause, resolveCollapsedPlayerAction(true, true, Player.STATE_READY, 500L))
+        assertEquals(CollapsedPlayerAction.Pause, resolveCollapsedPlayerAction(false, true, Player.STATE_BUFFERING, 500L))
+        assertEquals(CollapsedPlayerAction.Resume, resolveCollapsedPlayerAction(false, false, Player.STATE_READY, 500L))
+        assertEquals(CollapsedPlayerAction.Start, resolveCollapsedPlayerAction(false, false, Player.STATE_READY, 0L))
+        assertEquals(CollapsedPlayerAction.Replay, resolveCollapsedPlayerAction(false, true, Player.STATE_ENDED, 500L))
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     }
 
     @Test

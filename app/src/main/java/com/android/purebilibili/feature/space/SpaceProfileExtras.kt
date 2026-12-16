@@ -35,6 +35,10 @@ import com.android.purebilibili.core.util.BilibiliNavigationTargetParser
 import com.android.purebilibili.core.util.FormatUtils
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 @androidx.compose.runtime.Immutable
 data class SpaceProfileNotice(
@@ -144,7 +148,11 @@ internal fun SpaceProfileDialogs(
                     }
                 }
             },
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = onDismissFollowedUsers) { AppText(stringResource(R.string.w14_close)) } },
+=======
+            confirmButton = { AppDialogAction(onClick = onDismissFollowedUsers) { AppText(stringResource(R.string.w14_close)) } },
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         )
     }
     if (showReservations) {
@@ -181,7 +189,11 @@ internal fun SpaceProfileDialogs(
                     }
                 }
             },
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = onDismissReservations) { AppText(stringResource(R.string.w14_close)) } },
+=======
+            confirmButton = { AppDialogAction(onClick = onDismissReservations) { AppText(stringResource(R.string.w14_close)) } },
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         )
     }
     state.medalWall?.let { wall ->
@@ -254,11 +266,19 @@ internal fun SpaceProfileDialogs(
                     }
                 }
             },
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = onDismissMedals) { AppText(stringResource(R.string.w14_close)) } },
+=======
+            confirmButton = { AppDialogAction(onClick = onDismissMedals) { AppText(stringResource(R.string.w14_close)) } },
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         )
     }
     state.profileNotice?.let { notice ->
         AppAlertDialog(onDismissRequest = { onDismissNotice(notice.id) }, title = { AppText(notice.title) },
+<<<<<<< HEAD
             text = { AppText(notice.text) }, confirmButton = { AppTextButton(onClick = { onDismissNotice(notice.id) }) { AppText(stringResource(R.string.w14_close)) } })
+=======
+            text = { AppText(notice.text) }, confirmButton = { AppDialogAction(onClick = { onDismissNotice(notice.id) }) { AppText(stringResource(R.string.w14_close)) } })
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     }
 }

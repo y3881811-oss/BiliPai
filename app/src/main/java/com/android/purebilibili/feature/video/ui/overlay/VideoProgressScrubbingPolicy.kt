@@ -2,9 +2,18 @@ package com.android.purebilibili.feature.video.ui.overlay
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.compositionLocalOf
+<<<<<<< HEAD
 import com.android.purebilibili.data.model.response.ViewPoint
 import com.android.purebilibili.feature.video.progress.PbpRidgeSample
 import kotlin.math.abs
+=======
+import com.android.purebilibili.data.model.response.VideoshotData
+import com.android.purebilibili.data.model.response.ViewPoint
+import com.android.purebilibili.feature.video.progress.PbpRidgeSample
+import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.floor
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import kotlin.math.roundToLong
 
 @Immutable
@@ -157,10 +166,20 @@ internal class ProgressScrubSession {
     private var originPositionMs: Long = 0L
     private var latestDragPositionMs: Long = 0L
     private var dragStartY: Float = 0f
+<<<<<<< HEAD
     private var fineActive: Boolean = false
     private var fineAnchorPosMs: Long = 0L
     private var fineAnchorTouchX: Float = 0f
     private var relativeDragActive: Boolean = false
+=======
+    private var lastTouchX: Float = 0f
+    private var fineActive: Boolean = false
+    private var disabledFineAttempt = false
+    private var fineAnchorPosMs: Long = 0L
+    private var fineAnchorTouchX: Float = 0f
+    private var relativeDragActive: Boolean = false
+    private var reanchoredAfterFineExit: Boolean = false
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     private var relativeAnchorPosMs: Long = 0L
     private var relativeAnchorTouchX: Float = 0f
     private var hasLeftOrigin: Boolean = false
@@ -188,10 +207,20 @@ internal class ProgressScrubSession {
         dragStartPositionMs = targetPositionMs
         latestDragPositionMs = targetPositionMs
         dragStartY = touchY
+<<<<<<< HEAD
         fineActive = false
         fineAnchorPosMs = targetPositionMs
         fineAnchorTouchX = touchX
         relativeDragActive = relativeDragEnabled
+=======
+        lastTouchX = touchX
+        fineActive = false
+        disabledFineAttempt = false
+        fineAnchorPosMs = targetPositionMs
+        fineAnchorTouchX = touchX
+        relativeDragActive = relativeDragEnabled
+        reanchoredAfterFineExit = false
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         relativeAnchorPosMs = targetPositionMs
         relativeAnchorTouchX = touchX
         hasLeftOrigin = hasLeftOriginThreshold(targetPositionMs, safeOriginMs, durationMs)
@@ -211,8 +240,22 @@ internal class ProgressScrubSession {
         enterFinePx: Float,
         exitFinePx: Float,
         snapPoints: List<ProgressScrubSnapPoint>,
+<<<<<<< HEAD
     ): ProgressScrubUpdateResult {
         val upwardDragPx = dragStartY - touchY
+=======
+        context: android.content.Context? = null,
+    ): ProgressScrubUpdateResult {
+        val upwardDragPx = dragStartY - touchY
+        // 关闭时只观察上滑意图，不切换精度、不改变拖动锚点。下滑退回后不再询问。
+        disabledFineAttempt = resolveFineScrubbingActive(
+            currentlyActive = disabledFineAttempt,
+            enabled = !config.fineScrubbingEnabled && allowFineScrubbing,
+            upwardDragPx = upwardDragPx,
+            enterThresholdPx = enterFinePx,
+            exitThresholdPx = exitFinePx,
+        )
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         val nextFineActive = resolveFineScrubbingActive(
             currentlyActive = fineActive,
             enabled = config.fineScrubbingEnabled && allowFineScrubbing,
@@ -225,10 +268,19 @@ internal class ProgressScrubSession {
             fineActive = nextFineActive
             if (nextFineActive) {
                 fineAnchorPosMs = latestDragPositionMs
+<<<<<<< HEAD
                 fineAnchorTouchX = touchX
             } else {
                 relativeAnchorPosMs = latestDragPositionMs
                 relativeAnchorTouchX = touchX
+=======
+                fineAnchorTouchX = lastTouchX
+            } else {
+                // 绝对拖动模式退出精准时间轴后本手势内改为相对锚点续滑，避免位置突然跳变到手指绝对 X 坐标。
+                reanchoredAfterFineExit = true
+                relativeAnchorPosMs = latestDragPositionMs
+                relativeAnchorTouchX = lastTouchX
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             }
         }
         val rawTargetPositionMs = if (fineActive) {
@@ -239,7 +291,11 @@ internal class ProgressScrubSession {
                 containerWidthPx = containerWidthPx,
                 durationMs = durationMs,
             )
+<<<<<<< HEAD
         } else if (relativeDragActive) {
+=======
+        } else if (relativeDragActive || reanchoredAfterFineExit) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             val step = resolveRelativeScrubStep(
                 anchorPositionMs = relativeAnchorPosMs,
                 anchorTouchX = relativeAnchorTouchX,
@@ -268,6 +324,10 @@ internal class ProgressScrubSession {
             fineScrubbingActive = fineActive,
             snapAndOriginCancelEnabled = config.snapAndOriginCancelEnabled,
             snapPoints = snapPoints,
+<<<<<<< HEAD
+=======
+            context = context,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         )
         val targetPositionMs = resolution.positionMs
         cancelledAtOrigin = resolution.cancelledAtOrigin
@@ -276,6 +336,10 @@ internal class ProgressScrubSession {
         lastSnapKind = resolution.snapKind
         lastSnapPositionMs = resolution.positionMs
         latestDragPositionMs = targetPositionMs
+<<<<<<< HEAD
+=======
+        lastTouchX = touchX
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         return ProgressScrubUpdateResult(
             targetPositionMs = targetPositionMs,
             fineScrubbingActive = fineActive,
@@ -286,6 +350,11 @@ internal class ProgressScrubSession {
         )
     }
 
+<<<<<<< HEAD
+=======
+    fun shouldOfferFineScrubbingOnRelease(): Boolean = disabledFineAttempt && !cancelledAtOrigin
+
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     /** Returns null when cancelled at origin; otherwise the target seek position in ms. */
     fun resolveCommitPositionMs(): Long? {
         if (cancelledAtOrigin) return null
@@ -303,13 +372,21 @@ internal fun resolveProgressSeekPreviewStatusLabel(
     fineScrubbingAllowed: Boolean,
     relativeDragEnabled: Boolean,
     context: android.content.Context? = null,
+<<<<<<< HEAD
+=======
+    showFineScrubbingGuide: Boolean = true,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 ): String? {
     if (isPointerHovering) {
         return context?.getString(com.android.purebilibili.R.string.w9v_scrub_pointer_hover)
             ?: "手写笔/指针悬停预览 · 点击跳转"
     }
     if (!activeSnapLabel.isNullOrBlank()) return activeSnapLabel
+<<<<<<< HEAD
     if (isFineScrubbingActive) return null
+=======
+    if (isFineScrubbingActive || (fineScrubbingAllowed && !showFineScrubbingGuide)) return null
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     return when {
         relativeDragEnabled && fineScrubbingAllowed ->
             context?.getString(com.android.purebilibili.R.string.w9v_scrub_rel_fine) ?: "相对拖动 · 上滑精准"
@@ -445,6 +522,145 @@ internal fun resolveFilmstripFramePositionsMs(
     }
 }
 
+<<<<<<< HEAD
+=======
+@Immutable
+internal data class FilmstripTileLayout(
+    val tileIndex: Int,
+    val samplePositionMs: Long,
+    val leftPx: Float,
+    val widthPx: Float,
+)
+
+@Immutable
+internal data class FilmstripDimensions(
+    val stripHeightDp: Int,
+    val tileWidthDp: Int,
+)
+
+/**
+ * 解析精准时间轴每格缩略图代表的时间跨度（毫秒）。
+ * 有雪碧图时优先贴合真实帧采样间隔，确保连续滚动时相邻帧自然衔接、避免大片重复帧。
+ */
+internal fun resolveFilmstripStepMs(
+    durationMs: Long,
+    videoshotData: VideoshotData? = null,
+): Long {
+    if (durationMs <= 0L) return 2_000L
+    if (videoshotData != null && videoshotData.isValid) {
+        val timelineMs = videoshotData.resolveTimelineMs(durationMs)
+        if (timelineMs != null && timelineMs.size >= 2) {
+            val totalSpan = (timelineMs.last() - timelineMs.first()).coerceAtLeast(0L)
+            if (totalSpan > 0L) {
+                val avgStep = totalSpan / (timelineMs.size - 1).toLong()
+                if (avgStep > 0L) {
+                    return avgStep.coerceIn(1_000L, 15_000L)
+                }
+            }
+        }
+        val totalFrames = videoshotData.image.size * videoshotData.img_x_len * videoshotData.img_y_len
+        if (totalFrames > 0) {
+            return (durationMs / totalFrames.toLong()).coerceIn(1_000L, 15_000L)
+        }
+    }
+    return (durationMs / 40L).coerceIn(2_000L, 15_000L)
+}
+
+/**
+ * 按容器宽度与雪碧图比例计算胶片带高度和单帧宽度。
+ * 视觉密度对标横屏约 9~11 帧、竖屏约 5~6 帧的连续缩略图带。
+ */
+internal fun resolveFilmstripDimensions(
+    containerWidthDp: Float,
+    videoshotData: VideoshotData? = null,
+): FilmstripDimensions {
+    val safeWidth = containerWidthDp.takeIf { it.isFinite() && it > 0f } ?: 360f
+    val stripHeightDp = when {
+        safeWidth >= 900f -> 60
+        safeWidth >= 600f -> 54
+        safeWidth >= 340f -> 46
+        else -> 40
+    }
+    val sourceAspect = if (videoshotData != null && videoshotData.isValid) {
+        videoshotData.img_x_size.toFloat() / videoshotData.img_y_size.toFloat()
+    } else {
+        16f / 9f
+    }
+    val tileAspect = sourceAspect.coerceIn(1.25f, 1.48f)
+    val tileWidthDp = (stripHeightDp * tileAspect).toInt().coerceIn(50, 90)
+    return FilmstripDimensions(
+        stripHeightDp = stripHeightDp,
+        tileWidthDp = tileWidthDp,
+    )
+}
+
+/**
+ * 计算以 [centerPositionMs] 为中心针位置的连续滚动胶片带可见帧布局。
+ * 随时间连续平移，首尾自然停靠在 0 与 [durationMs] 边界。
+ */
+internal fun resolveVisibleFilmstripTiles(
+    centerPositionMs: Long,
+    durationMs: Long,
+    stripWidthPx: Float,
+    tileWidthPx: Float,
+    stepMs: Long,
+): List<FilmstripTileLayout> {
+    if (durationMs <= 0L || stripWidthPx <= 0f || tileWidthPx <= 0f || stepMs <= 0L) {
+        return emptyList()
+    }
+    val clampedCenterMs = centerPositionMs.coerceIn(0L, durationMs)
+    val exactTile = clampedCenterMs.toDouble() / stepMs.toDouble()
+    val centerX = stripWidthPx / 2f
+    val totalTileCount = ceil(durationMs.toDouble() / stepMs.toDouble()).toInt().coerceAtLeast(1)
+    val maxTileIndex = totalTileCount - 1
+    val halfVisibleTiles = (centerX / tileWidthPx).toDouble()
+    val firstIndex = floor(exactTile - halfVisibleTiles - 1.0).toInt().coerceAtLeast(0)
+    val lastIndex = ceil(exactTile + halfVisibleTiles + 1.0).toInt().coerceAtMost(maxTileIndex)
+    if (firstIndex > lastIndex) return emptyList()
+
+    val result = ArrayList<FilmstripTileLayout>(lastIndex - firstIndex + 1)
+    for (index in firstIndex..lastIndex) {
+        val tileStartMs = index.toLong() * stepMs
+        val tileEndMs = minOf(durationMs, (index.toLong() + 1L) * stepMs)
+        val tileDurationFraction = ((tileEndMs - tileStartMs).toFloat() / stepMs.toFloat()).coerceIn(0.05f, 1f)
+        val actualWidthPx = tileWidthPx * tileDurationFraction
+        val leftPx = centerX + ((index.toDouble() - exactTile) * tileWidthPx).toFloat()
+        if (leftPx + actualWidthPx <= 0f || leftPx >= stripWidthPx) continue
+        val samplePositionMs = ((tileStartMs + tileEndMs) / 2L).coerceIn(0L, durationMs)
+        result += FilmstripTileLayout(
+            tileIndex = index,
+            samplePositionMs = samplePositionMs,
+            leftPx = leftPx,
+            widthPx = actualWidthPx,
+        )
+    }
+    return result
+}
+
+/**
+ * 解析目标时间点所属章节标题，供精准时间轴上方轻量展示。
+ */
+internal fun resolveActiveChapterLabelAtPosition(
+    viewPoints: List<ViewPoint>,
+    positionMs: Long,
+): String? {
+    if (viewPoints.isEmpty()) return null
+    val safePos = positionMs.coerceAtLeast(0L)
+    var fallback: ViewPoint? = null
+    for (vp in viewPoints) {
+        val fromMs = vp.from.toLong() * 1000L
+        val toMs = vp.to.toLong() * 1000L
+        if (toMs > fromMs && safePos in fromMs..toMs) {
+            return vp.content.trim().ifEmpty { null }
+        }
+        if (fromMs <= safePos) {
+            fallback = vp
+        }
+    }
+    return fallback?.content?.trim()?.ifEmpty { null }
+}
+
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 /**
  * 双击快进后的高能空降建议（Jump Ahead）：
  * 优先查找前方 8s~120s 内的弹幕热度峰值，其次查找前方下一章节起点。

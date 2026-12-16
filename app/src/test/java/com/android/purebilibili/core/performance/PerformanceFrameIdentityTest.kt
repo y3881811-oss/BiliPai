@@ -38,4 +38,14 @@ class PerformanceFrameIdentityTest {
         assertEquals(1L, frames.longFrames100Ms)
         assertTrue(isPerformanceUiJank(duration, 11_600_000))
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun `environment capture reports liquid glass enabled when native or legacy setting is active`() {
+        assertTrue(resolvePerformanceCaptureLiquidGlassEnabled(androidNativeLiquidGlassEnabled = true, legacyLiquidGlassEnabled = false))
+        assertTrue(resolvePerformanceCaptureLiquidGlassEnabled(androidNativeLiquidGlassEnabled = false, legacyLiquidGlassEnabled = true))
+        assertFalse(resolvePerformanceCaptureLiquidGlassEnabled(androidNativeLiquidGlassEnabled = false, legacyLiquidGlassEnabled = false))
+    }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 }

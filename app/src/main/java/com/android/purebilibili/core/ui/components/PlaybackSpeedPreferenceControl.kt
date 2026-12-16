@@ -48,6 +48,10 @@ import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.basic.ArrowUpDown
 import top.yukonga.miuix.kmp.icon.basic.Check as NativeCheck
 import kotlin.math.roundToInt
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 fun formatPlaybackSpeed(speed: Float): String {
     val hundredths = (speed * 100f).roundToInt()
@@ -281,7 +285,11 @@ fun LongPressSpeedPreferenceControl(
                 }
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     onClick = {
                         candidate?.let { speed ->
                             onSpeedChange(speed)
@@ -294,7 +302,11 @@ fun LongPressSpeedPreferenceControl(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { showSpeedEditor = false }) {
+=======
+                AppDialogAction(onClick = { showSpeedEditor = false }) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     AppText(stringResource(R.string.w8s_action_cancel))
                 }
             }

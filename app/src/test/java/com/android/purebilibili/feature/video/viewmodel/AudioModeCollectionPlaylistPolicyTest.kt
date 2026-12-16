@@ -206,6 +206,24 @@ class AudioModeCollectionPlaylistPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun `missing queue artwork uses detail cover only for the matching video`() {
+        val display = com.android.purebilibili.feature.video.screen.buildAudioModeDisplayQueue(
+            playlist = listOf(
+                com.android.purebilibili.feature.video.player.PlaylistItem("BV1", 1L, "当前", "", "UP1"),
+                com.android.purebilibili.feature.video.player.PlaylistItem("BV2", 2L, "下一首", "", "UP2")
+            ),
+            playlistIndex = 0,
+            info = ViewInfo(bvid = "BV1", cid = 1L, pic = "//example.com/cover.jpg"),
+            displayTitle = "当前",
+            related = emptyList()
+        )
+        assertEquals(listOf("https://example.com/cover.jpg", ""), display.items.map { it.coverUrl })
+    }
+
+    @Test
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     fun `buildAudioModeDisplayQueue expands multi-part sub-items inside external playlist`() {
         val playlist = listOf(
             com.android.purebilibili.feature.video.player.PlaylistItem("BV1", 0L, "合集视频", "c1", "UP1"),

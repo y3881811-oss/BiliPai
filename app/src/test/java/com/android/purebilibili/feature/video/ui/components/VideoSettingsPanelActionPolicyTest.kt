@@ -41,6 +41,7 @@ class VideoSettingsPanelActionPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun customPanelTextKeepsLegacyTypographyOutsideMiuixNonGlassMode() {
         val source = File("src/main/java/com/android/purebilibili/feature/video/ui/components/VideoSettingsPanel.kt")
             .readText()
@@ -59,6 +60,8 @@ class VideoSettingsPanelActionPolicyTest {
     }
 
     @Test
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     fun compactPhone_usesDenseScrollablePills() {
         val policy = resolveVideoSettingsPanelActionPolicy(widthDp = 393)
 

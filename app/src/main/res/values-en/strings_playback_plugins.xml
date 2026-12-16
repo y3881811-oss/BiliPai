@@ -9,9 +9,13 @@
     <string name="pb_title_long_press_speed_lock_feedback_enabled">Speed lock/unlock toast</string>
     <string name="pb_title_two_finger_vertical_speed_enabled">Two-finger vertical swipe speed</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="pb_title_two_finger_horizontal_speed_enabled">Two-finger horizontal swipe speed</string>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    <string name="pb_title_two_finger_horizontal_speed_enabled">Two-finger horizontal swipe speed</string>
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     <string name="pb_title_long_press_speed_hint_hidden">Hide long-press speed overlay</string>
     <string name="pb_title_stop_playback_on_exit">Stop playback on exit</string>
     <string name="pb_title_background_playback_enabled">Background playback</string>
@@ -32,6 +36,11 @@
     <string name="pb_title_bluetooth_disconnect_rewind_enabled">Rewind and fade-in on disconnect</string>
     <string name="pb_title_bluetooth_headphone_hires_policy_enabled">Hi-Res on headphones (save data on speaker)</string>
     <string name="pb_title_bluetooth_media_button_behavior">Headphone prev/next buttons</string>
+<<<<<<< HEAD
+=======
+    <string name="pb_title_listen_video_auto_resume">Auto-resume when opening Listen</string>
+    <string name="pb_listen_video_auto_resume_desc">Resume the last track the first time you open Listen after launch. Turn off to browse and choose a track.</string>
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     <string name="pb_title_startup_auto_play_enabled">Resume playback on reopen</string>
     <string name="pb_title_music_player_ui_style">Audio mode layout</string>
     <string name="pb_title_music_lyrics_ui_style">Audio lyrics style</string>
@@ -91,6 +100,19 @@
     <string name="pb_title_image_preview3d_page_enabled">3D image page flip</string>
     <string name="pb_title_double_tap_jump_ahead_enabled">Jump-ahead suggestion on seek</string>
     <string name="pb_title_two_finger_chapter_skip_enabled">Two-finger double-tap to skip chapters</string>
+<<<<<<< HEAD
+=======
+    <string name="pb_collapse_only_paused">Only when paused</string>
+    <string name="pb_collapse_always">Always</string>
+    <string name="pb_collapse_portrait">Portrait, square and 4:3</string>
+    <string name="pb_collapse_landscape">16:9 and wider</string>
+    <string name="pb_collapse_summary">Taller %1$s · Wide %2$s</string>
+    <string name="pb_collapse_pause_disabled">Set either group to “Always” to use this option</string>
+    <string name="pb_collapse_paused_hint">Swipe up on the description or comments to collapse the player only when paused</string>
+    <string name="pb_collapse_wide_hint">Swipe up on the description or comments to collapse a wide player during playback.</string>
+    <string name="pb_collapse_both_hint">Swipe up on the description or comments to shrink taller videos to 16:9 or collapse wide videos. Pause manually first to show the play bar.</string>
+    <string name="pb_collapse_hint">Swipe up on the description or comments to shrink taller videos to 16:9. Pause manually first to show the play bar.</string>
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     <string name="pb_title_portrait_player_collapse_mode">Shrink player while scrolling</string>
     <string name="pb_title_video_detail_chrome_scroll_hide_enabled">Collapse sort bar when scrolling comments</string>
     <string name="pb_title_pause_on_player_collapse_enabled">Auto-pause when player shrinks</string>
@@ -172,11 +194,16 @@
     <string name="pb_lock_feedback_on">Show bottom toast when speed lock is toggled</string>
     <string name="pb_lock_feedback_off">Toggle speed lock silently without toast notification</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_two_finger_speed_subtitle">Two-finger vertical swipe adjusts speed when unzoomed, pans when zoomed</string>
 =======
     <string name="pb_two_finger_speed_subtitle">Two-finger vertical swipe adjusts speed when unzoomed, pans when zoomed; disables horizontal two-finger speed</string>
     <string name="pb_two_finger_horizontal_speed_subtitle">Two-finger horizontal swipe adjusts speed when unzoomed, pans when zoomed; disables vertical two-finger speed</string>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    <string name="pb_two_finger_speed_subtitle">Two-finger vertical swipe adjusts speed when unzoomed, pans when zoomed; disables horizontal two-finger speed</string>
+    <string name="pb_two_finger_horizontal_speed_subtitle">Two-finger horizontal swipe adjusts speed when unzoomed, pans when zoomed; disables vertical two-finger speed</string>
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     <string name="pb_hide_speed_hint_on">Long-press speed boost still works without showing the overlay badge</string>
     <string name="pb_hide_speed_hint_off">Show current speed badge while holding</string>
     <string name="pb_speed_hint_scale_title">Speed hint size</string>
@@ -241,6 +268,7 @@
     <string name="pb_pip_perm_tap_to_open">Tap to open system Settings</string>
     <string name="pb_require_bg_play">Requires background playback enabled</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_pip_no_danmaku_on">Hide danmaku inside mini player and PiP</string>
     <string name="pb_pip_no_danmaku_off">Show danmaku inside mini player and PiP</string>
     <string name="pb_pip_mode_required">Effective when Mini Player or PiP mode is selected</string>
@@ -249,6 +277,11 @@
     <string name="pb_pip_no_danmaku_off">Show danmaku in system PiP (in-app mini player does not show danmaku)</string>
     <string name="pb_pip_mode_required">Effective when a system PiP mode is selected (in-app mini player does not show danmaku)</string>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    <string name="pb_pip_no_danmaku_on">Hide danmaku in system PiP (in-app mini player never shows danmaku)</string>
+    <string name="pb_pip_no_danmaku_off">Show danmaku in system PiP (in-app mini player does not show danmaku)</string>
+    <string name="pb_pip_mode_required">Effective when a system PiP mode is selected (in-app mini player does not show danmaku)</string>
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     <string name="pb_audio_auto_pip_on">Automatically enter PiP when returning home from Audio mode</string>
     <string name="pb_audio_auto_pip_off">Only keep the manual PiP button in Audio mode</string>
     <string name="pb_audio_auto_pip_requires_pip">Effective only in modes supporting system PiP</string>
@@ -372,7 +405,11 @@
     <string name="pb_two_finger_chapter_off">Disable two-finger chapter skipping</string>
     <string name="pb_scroll_hide_chrome_on">Hide sort and search bar on scroll; restore at top</string>
     <string name="pb_scroll_hide_chrome_off">Keep sort and search bar visible while scrolling</string>
+<<<<<<< HEAD
     <string name="pb_pause_collapse_on">Pause when player shrinks while scrolling; resume on expand</string>
+=======
+    <string name="pb_pause_collapse_on">Pause when fully collapsed. Expanding the player resumes only videos paused this way.</string>
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     <string name="pb_pause_collapse_off">Keep playing when player shrinks</string>
     <string name="pb_portrait_swipe_fs_on">Swipe up in portrait player to quickly enter fullscreen</string>
     <string name="pb_portrait_swipe_fs_off">Disable swipe-up-to-fullscreen in portrait</string>
@@ -401,10 +438,13 @@
     <string name="pb_auto_rotate_playback">Rotate player with device while keeping tablet/foldable split layout</string>
     <string name="pb_auto_rotate_fullscreen">Auto-enter/exit fullscreen by device orientation, ignoring rotation lock</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_horz_adapt_on">Use two-pane detail layout in landscape on phones, tablets, and foldables without forcing portrait</string>
     <string name="pb_horz_adapt_off">Enable to allow two-pane landscape detail layout on phones (default on tablets and foldables)</string>
     <string name="pb_landscape_hold_subtitle">For lying down: stay in auto-landscape until manually exited</string>
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     <string name="pb_auto_rotate_paused_lock_landscape">Paused while global orientation is locked to landscape; your preference is preserved</string>
     <string name="pb_auto_rotate_paused_follow_system">Paused while global orientation follows system; your preference is preserved</string>
     <string name="pb_horz_adapt_on">Use two-pane detail layout in landscape on phones, tablets, and foldables without forcing portrait</string>
@@ -416,7 +456,10 @@
     <string name="pb_rot_sens_paused_lock_landscape">Paused while global orientation is locked to landscape; your preference is preserved</string>
     <string name="pb_rot_sens_paused_follow_system">Paused while global orientation follows system; your preference is preserved</string>
     <string name="pb_rot_sens_non_phone_orientation">Requires automatic fullscreen rotation on a phone. Your preference is saved while the window or fullscreen mode prevents rotation.</string>
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     <string name="pb_landscape_back_subtitle">First back opens comments in landscape fullscreen; second navigates back</string>
     <string name="pb_show_cast_subtitle">Toggle Cast button across portrait, landscape, and vertical fullscreen</string>
     <string name="pb_show_follow_subtitle">Keep UP avatar, name, and space link when hidden</string>
@@ -498,21 +541,28 @@
     <string name="pb_lyrics_cur_immersive">Large current line floats with word highlight</string>
     <string name="pb_lyrics_cur_arc">3D arc depth · Word-by-word highlight</string>
     <string name="pb_lyrics_next">Next lyric about to begin</string>
+<<<<<<< HEAD
     <string name="pb_collapse_preview_title">Preview: %1$s</string>
     <string name="pb_collapse_preview_off">Keep the player full size while browsing description or comments</string>
     <string name="pb_collapse_preview_intro">Portrait player shrinks smoothly when scrolling description or comments</string>
     <string name="pb_collapse_preview_comment">Landscape player shrinks when scrolling comments for more reading room</string>
     <string name="pb_collapse_preview_both">Both landscape and portrait videos shrink when scrolling below</string>
     <string name="pb_collapse_preview_paused">Stay full size while playing; collapse only when paused and swiping up</string>
+=======
+    <string name="pb_collapse_preview_off">Keep the player full size while browsing description or comments</string>
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     <string name="pb_opt_quality_dolby_vision">Dolby Vision</string>
     <string name="pb_opt_audio_follow_last">Last Used</string>
     <string name="pb_opt_audio_hires">Hi-Res</string>
     <string name="pb_opt_audio_dolby">Dolby Atmos</string>
     <string name="pb_opt_collapse_off">Off</string>
+<<<<<<< HEAD
     <string name="pb_opt_collapse_portrait">Portrait</string>
     <string name="pb_opt_collapse_landscape">Landscape</string>
     <string name="pb_opt_collapse_both">All</string>
     <string name="pb_opt_collapse_paused">Paused</string>
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     <string name="pb_opt_fs_auto">Auto</string>
     <string name="pb_opt_fs_none">Keep</string>
     <string name="pb_opt_fs_vertical">Portrait</string>
@@ -606,11 +656,14 @@
     <string name="pb_enum_arc_tilt_vivid">3D Vivid</string>
     <string name="pb_enum_arc_curve_left">Left</string>
     <string name="pb_enum_arc_curve_right">Right</string>
+<<<<<<< HEAD
     <string name="pb_enum_collapse_desc_off">Do not shrink while playing; swipe up when paused to collapse</string>
     <string name="pb_enum_collapse_desc_intro">Shrink portrait player when scrolling comments or description</string>
     <string name="pb_enum_collapse_desc_comment">Shrink landscape player only when scrolling details</string>
     <string name="pb_enum_collapse_desc_both">Shrink both landscape and portrait players while scrolling</string>
     <string name="pb_enum_collapse_desc_paused">When paused, swipe comments to hide video or description to shrink</string>
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     <string name="pb_enum_bottom_prog_show_desc">Always show thin bottom progress bar when controls hide</string>
     <string name="pb_enum_bottom_prog_hide_desc">Never show bottom thin progress bar</string>
     <string name="pb_enum_bottom_prog_fs_show_desc">Show only in landscape fullscreen when controls hide</string>
@@ -639,9 +692,12 @@
     <string name="plug_err_preview_failed">Preview failed</string>
     <string name="plug_beta_banner_title">Plugins &amp; Extensions are in Beta</string>
     <string name="plug_beta_banner_desc">.bpx extensions, skin components, and sandbox APIs are evolving. All third-party extensions run in an isolated credential-free sandbox and trip automatically after 3 consecutive errors.</string>
+<<<<<<< HEAD
     <string name="plug_starter_pack_title">Starter Pack</string>
     <string name="plug_starter_pack_desc">Enable SponsorBlock, Ad Filter, and Danmaku Enhance in one tap. Toggle individually anytime below.</string>
     <string name="plug_starter_pack_btn">Enable Recommended (%1$d)</string>
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     <string name="plug_section_common">Common Plugins</string>
     <string name="plug_section_bpx_workshop">Extension Workshop (.bpx Beta)</string>
     <string name="plug_bpx_syncing">Syncing registry directory…</string>

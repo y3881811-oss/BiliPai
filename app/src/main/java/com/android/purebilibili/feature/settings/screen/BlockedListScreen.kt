@@ -55,6 +55,10 @@ import com.android.purebilibili.core.util.ShareUtils
 import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.core.ui.AdaptiveLoadingIndicator
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 private enum class BlockedListTab { LOCAL, BILIBILI }
 
@@ -241,7 +245,11 @@ fun BlockedListContent(
                 )
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     onClick = {
                         onImportBlockedList(importText)
                         showImportDialog = false
@@ -253,7 +261,11 @@ fun BlockedListContent(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { showImportDialog = false }) {
+=======
+                AppDialogAction(onClick = { showImportDialog = false }) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     AppText(stringResource(R.string.w8s_action_cancel))
                 }
             }
@@ -376,7 +388,11 @@ private fun BlockedListActions(
         modifier = modifier
             .fillMaxWidth()
             .clip(AppShapes.container(ContainerLevel.Card))
+<<<<<<< HEAD
             .background(AppSurfaceTokens.cardContainer())
+=======
+            .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             .padding(12.dp)
     ) {
         AppButton(
@@ -488,7 +504,11 @@ private fun BlockedUpItem(
         modifier = Modifier
             .fillMaxWidth()
             .clip(AppShapes.container(ContainerLevel.Card))
+<<<<<<< HEAD
             .background(AppSurfaceTokens.cardContainer())
+=======
+            .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

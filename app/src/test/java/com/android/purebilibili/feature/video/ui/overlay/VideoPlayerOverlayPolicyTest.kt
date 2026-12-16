@@ -153,6 +153,7 @@ class VideoPlayerOverlayPolicyTest {
             )
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertTrue(
             com.android.purebilibili.feature.video.ui.overlay.glass.shouldShowEpisodeEntryFromVideoData(
                 relatedVideosCount = 0,
@@ -163,6 +164,8 @@ class VideoPlayerOverlayPolicyTest {
         )
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     }
 
     @Test
@@ -1206,6 +1209,20 @@ class VideoPlayerOverlayPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun tabletopScrubSurvivesUpperControlsAutoHide() {
+        assertFalse(
+            shouldCancelSeekScrubWhenControlsHidden(
+                controlsVisible = false,
+                isSeekScrubbing = true,
+                tabletopControlsVisible = true,
+            )
+        )
+    }
+
+    @Test
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     fun hiddenInlineControls_cancelActiveSeekScrub() {
         assertTrue(
             shouldCancelSeekScrubWhenControlsHidden(

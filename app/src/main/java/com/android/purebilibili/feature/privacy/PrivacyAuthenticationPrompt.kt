@@ -1,22 +1,31 @@
 package com.android.purebilibili.feature.privacy
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Intent
 import android.os.Build
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import com.android.purebilibili.R
@@ -25,20 +34,29 @@ import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 internal fun FragmentActivity.authenticatePrivacyAccess(
     request: PrivacyAuthenticationRequest,
     onResult: (PrivacyAuthenticationResult) -> Unit
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     // AndroidX 在 API 28、29 不支持强生物识别和锁屏凭据组合，直接请求系统确认锁屏凭据。
     if (Build.VERSION.SDK_INT in 28..29) {
         confirmPrivacyDeviceCredential(request, onResult)
         return
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val authenticators = BiometricManager.Authenticators.BIOMETRIC_STRONG or
         BiometricManager.Authenticators.DEVICE_CREDENTIAL
     val availability = BiometricManager.from(this).canAuthenticate(authenticators)
@@ -83,7 +101,10 @@ internal fun FragmentActivity.authenticatePrivacyAccess(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 @Suppress("DEPRECATION")
 private fun FragmentActivity.confirmPrivacyDeviceCredential(
     request: PrivacyAuthenticationRequest,
@@ -114,15 +135,22 @@ private fun FragmentActivity.confirmPrivacyDeviceCredential(
     }
 }
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 private fun resolvePrivacyAuthenticationUnavailableMessage(
     request: PrivacyAuthenticationRequest
 ): String {
     return when (request.reason) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         PrivacyAuthenticationReason.CHANGE_PRIVACY_LOCK -> localizedString(R.string.privacy_lock_setup_required, "请先设置系统锁屏，再更改隐私验证设置")
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        PrivacyAuthenticationReason.CHANGE_PRIVACY_LOCK -> localizedString(R.string.privacy_lock_setup_required, "请先设置系统锁屏，再更改隐私验证设置")
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         PrivacyAuthenticationReason.OPEN_PRIVACY_CONTENT -> localizedString(R.string.w15_priv_no_lock, "请先设置系统锁屏后再解锁隐私内容")
     }
 }

@@ -1,18 +1,37 @@
 package com.android.purebilibili.feature.live
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.data.model.response.splitLiveMessageEmotes
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import com.android.purebilibili.data.repository.LiveShieldInfo
 
 private const val FORMAL_MEMBER_RANK = 10_000
 
 /** Applies the live shield rules that can be evaluated from each incoming message. */
+<<<<<<< HEAD
 internal class LiveDanmakuFilterPolicy(info: LiveShieldInfo = LiveShieldInfo()) {
     private val keywords = info.keywords.map { it.keyword }.filter { it.isNotBlank() }
     private val userIds = info.users.map { it.uid }.filter { it > 0L }.toSet()
     private val level = info.level.coerceAtLeast(0)
+=======
+internal class LiveDanmakuFilterPolicy(
+    info: LiveShieldInfo = LiveShieldInfo(),
+    blockImageOnlyDanmaku: Boolean = false,
+) {
+    private val keywords = info.keywords.map { it.keyword }.filter { it.isNotBlank() }
+    private val userIds = info.users.map { it.uid }.filter { it > 0L }.toSet()
+    private val level = info.level.coerceAtLeast(0)
+    private val blockImageOnlyDanmaku = blockImageOnlyDanmaku
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     private val blockNonFormalMembers = info.rank > 0
 
     fun blocks(item: LiveDanmakuItem): Boolean {
         if (item.isSelf || item.isSystem || item.isSuperChat) return false
+<<<<<<< HEAD
+=======
+        if (blockImageOnlyDanmaku && isImageOnlyLiveDanmaku(item)) return true
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         if (item.uid in userIds) return true
         if (keywords.any { item.text.contains(it) }) return true
         val privileged = item.isAdmin || item.guardLevel > 0
@@ -23,3 +42,23 @@ internal class LiveDanmakuFilterPolicy(info: LiveShieldInfo = LiveShieldInfo()) 
         return false
     }
 }
+<<<<<<< HEAD
+=======
+
+/** 整条弹幕都是表情图片或表情占位，没有真实文字。 */
+internal fun isImageOnlyLiveDanmaku(item: LiveDanmakuItem): Boolean {
+    if (item.isSystem || item.isSuperChat) return false
+    val resources = buildMap {
+        putAll(item.inlineEmotes)
+        item.emoticon?.takeIf { it.url.isNotBlank() }?.let { putIfAbsent(item.text, it) }
+    }
+    if (resources.isEmpty()) return false
+    if (!item.text.isBlank()) {
+        val nonEmoteText = splitLiveMessageEmotes(item.text, resources.keys)
+            .filterNot { it.second }
+            .joinToString("") { it.first.trim() }
+        if (nonEmoteText.isNotEmpty()) return false
+    }
+    return true
+}
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c

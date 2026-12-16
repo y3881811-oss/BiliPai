@@ -6,6 +6,23 @@ import kotlin.test.assertTrue
 
 class VideoCardFloatingBackdropPolicyTest {
     @Test
+<<<<<<< HEAD
+=======
+    fun audioOnlyGlassDoesNotRecordThePlainDockBeforeOrAfterPlayback() {
+        fun needs(visible: Boolean, retained: Boolean, hosted: Boolean = true) = bottomDockNeedsBackdrop(
+            dockGlass = false, dockBlur = false, audioGlass = true, hostsAudio = hosted,
+            audioVisible = visible, retainingAudio = retained,
+        )
+        assertFalse(needs(false, false))
+        assertTrue(needs(true, false))
+        assertTrue(needs(false, true))
+        assertFalse(needs(true, true, hosted = false))
+        assertTrue(bottomDockNeedsBackdrop(true, false, false, false, false, false))
+        assertTrue(bottomDockNeedsBackdrop(false, true, false, false, false, false))
+    }
+
+    @Test
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     fun allMaterialsStopRecordingWhenNoChromeConsumesTheSource() {
         for (glass in listOf(false, true)) {
             for (exposure in VideoCardTransitionExposure.entries) {

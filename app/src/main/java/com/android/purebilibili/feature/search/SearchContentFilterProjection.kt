@@ -35,10 +35,17 @@ internal fun StateFlow<SearchUiState>.filteredSearchContent(scope: CoroutineScop
             val rooms = roomsCache.getOrPut(type) { ContentListProjection() }.filter(page.liveResults, rules) { !rules.blocksUser(it.uid) }
             val liveUsers = liveUsersCache.getOrPut(type) { ContentListProjection() }.filter(page.liveUserResults, rules) { !rules.blocksUser(it.uid) }
             val visible = filtered.size + users.size + page.bangumiResults.size + page.matchResults.size +
+<<<<<<< HEAD
                 rooms.size + liveUsers.size +
                 page.articleResults.size + page.topicResults.size + page.photoResults.size
             val raw = page.searchResults.size + page.upResults.size + page.bangumiResults.size + page.matchResults.size +
                 page.liveResults.size + page.liveUserResults.size + page.articleResults.size + page.topicResults.size + page.photoResults.size
+=======
+                page.activityResults.size + rooms.size + liveUsers.size +
+                page.articleResults.size + page.topicResults.size + page.photoResults.size
+            val raw = page.searchResults.size + page.upResults.size + page.bangumiResults.size + page.matchResults.size +
+                page.activityResults.size + page.liveResults.size + page.liveUserResults.size + page.articleResults.size + page.topicResults.size + page.photoResults.size
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             return page.copy(
                 searchResults = filtered, upResults = users,
                 liveResults = rooms, liveUserResults = liveUsers,

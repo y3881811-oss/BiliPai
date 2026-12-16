@@ -28,6 +28,23 @@ class PlaybackPreferencesSettingsTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun listenEntryResumeIsIndependentOfPlayerStartup() {
+        val old = SettingsManager.mapPlaybackPreferencesSettings(mutablePreferencesOf(
+            booleanPreferencesKey("startup_auto_play_enabled") to true
+        ))
+        assertTrue(old.startupAutoPlayEnabled)
+        assertFalse(old.listenVideoAutoResume)
+        val enabled = SettingsManager.mapPlaybackPreferencesSettings(mutablePreferencesOf(
+            booleanPreferencesKey("listen_video_auto_resume") to true
+        ))
+        assertTrue(enabled.listenVideoAutoResume)
+        assertFalse(enabled.startupAutoPlayEnabled)
+    }
+
+    @Test
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     fun oneSnapshotPreservesIndependentMiniPlayerAndQualityChoices() {
         val settings = SettingsManager.mapPlaybackPreferencesSettings(mutablePreferencesOf(
             intPreferencesKey("mini_player_mode") to 3,

@@ -8,6 +8,19 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class HomeSleepReminderPolicyTest {
+<<<<<<< HEAD
+=======
+    @Test
+    fun countdownTracksVisibleTimeAndStopsAtZero() {
+        val duration = SLEEP_REMINDER_AUTO_DISMISS_DELAY_MS
+        assertEquals(1f, sleepReminderRemainingFraction(0L, duration))
+        assertEquals(0.5f, sleepReminderRemainingFraction(2_500L, duration))
+        assertEquals(0f, sleepReminderRemainingFraction(5_000L, duration))
+        assertEquals(0f, sleepReminderRemainingFraction(5_100L, duration))
+        assertEquals(0.5f, sleepReminderRemainingFraction(5_000L, 10_000L))
+    }
+
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
     @Test
     fun `default bedtime window runs from 22_30 until 05_00`() {

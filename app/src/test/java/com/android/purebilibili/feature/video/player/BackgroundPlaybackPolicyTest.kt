@@ -15,7 +15,10 @@ class BackgroundPlaybackPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     fun sessionBackgroundOptInDoesNotOverrideBackNavigationOrPip() {
         fun continueAudio(leaving: Boolean, pip: Boolean) = shouldContinueBackgroundAudioByPolicy(
             backgroundPlaybackEnabled = false,
@@ -38,7 +41,10 @@ class BackgroundPlaybackPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     fun inAppMiniPlayerShownOnlyWhenEligible() {
         assertTrue(
             shouldShowInAppMiniPlayerByPolicy(
@@ -1617,4 +1623,47 @@ class BackgroundPlaybackPolicyTest {
             )
         )
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun foregroundVideoTrackRestorationOnlyDefersForDetachedAudioBar() {
+        assertTrue(
+            shouldRestoreVideoTrackOnEnterForeground(
+                isPageRetained = false,
+                isAudioNowPlayingActive = false,
+                isMiniMode = false,
+                isPipActiveOrPending = false,
+                isLiveMode = true,
+            )
+        )
+        assertTrue(
+            shouldRestoreVideoTrackOnEnterForeground(
+                isPageRetained = true,
+                isAudioNowPlayingActive = true,
+                isMiniMode = false,
+                isPipActiveOrPending = false,
+                isLiveMode = false,
+            )
+        )
+        assertTrue(
+            shouldRestoreVideoTrackOnEnterForeground(
+                isPageRetained = false,
+                isAudioNowPlayingActive = false,
+                isMiniMode = false,
+                isPipActiveOrPending = false,
+                isLiveMode = false,
+            )
+        )
+        assertFalse(
+            shouldRestoreVideoTrackOnEnterForeground(
+                isPageRetained = false,
+                isAudioNowPlayingActive = true,
+                isMiniMode = false,
+                isPipActiveOrPending = false,
+                isLiveMode = false,
+            )
+        )
+    }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 }

@@ -312,9 +312,12 @@ fun DynamicCommentSheet(
     menuCallbacks: ReplyMenuCallbacks? = null,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val listState = rememberLazyListState()
     val avatarPushEnabled = rememberCommentAvatarPushEnabled()
     // 骨架槽位数按可视高度估算：铺满首屏，数据到达时列表不会被撑长或缩短。
@@ -382,9 +385,12 @@ fun DynamicCommentSheet(
     AppModalBottomSheet(
         onDismissRequest = onDismiss,
 <<<<<<< HEAD
+<<<<<<< HEAD
         sheetState = sheetState,
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         dismissOnBackPress = false,
         dragHandle = null,
         // 内容自己绘制底部安全区，避免弹层默认底色在评论页下方露出一条异色带。
@@ -931,6 +937,10 @@ fun LazyListScope.dynamicInlineCommentItems(
     skeletonSlotCount: Int = DYNAMIC_COMMENT_SKELETON_MIN_SLOTS,
     pinnedReplyIds: Set<Long> = emptySet(),
     menuCallbacks: ReplyMenuCallbacks? = null,
+<<<<<<< HEAD
+=======
+    commentsSupported: Boolean = true,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 ) {
     when {
         isLoading && comments.isEmpty() -> dynamicCommentSkeletonItems(
@@ -946,7 +956,15 @@ fun LazyListScope.dynamicInlineCommentItems(
                 contentAlignment = Alignment.Center,
             ) {
                 AppText(
+<<<<<<< HEAD
                     resolveDynamicCommentEmptyLabel(),
+=======
+                    if (commentsSupported) {
+                        resolveDynamicCommentEmptyLabel()
+                    } else {
+                        stringResource(R.string.w11_dynamic_comments_unsupported)
+                    },
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     color = AppContentColors.secondaryText()
                 )
             }

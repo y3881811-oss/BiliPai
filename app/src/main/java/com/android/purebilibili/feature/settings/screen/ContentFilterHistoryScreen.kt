@@ -267,6 +267,10 @@ private fun ContentFilterReason.labelResource(): Int = when (this) {
     ContentFilterReason.GOODS_DYNAMIC -> R.string.filtered_content_reason_goods_dynamic
     ContentFilterReason.AI_BOT -> R.string.ai_reply_filter_title
     ContentFilterReason.REPEATED_REPLY -> R.string.repeated_reply_filter_title
+<<<<<<< HEAD
+=======
+    ContentFilterReason.LOCAL_COMMENT_RULE -> R.string.comment_block_title
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     ContentFilterReason.DURATION -> R.string.filtered_content_reason_duration
     ContentFilterReason.PLAY_COUNT -> R.string.filtered_content_reason_plays
     ContentFilterReason.LIKE_RATIO -> R.string.filtered_content_reason_likes

@@ -9,9 +9,13 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import com.android.purebilibili.core.network.NetworkModule
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.network.buildAppDns
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.core.network.buildAppDns
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import com.android.purebilibili.core.plugin.web.SandboxHttpCalls
 import com.android.purebilibili.core.plugin.web.WebSandboxClient
 import com.android.purebilibili.feature.web.WebViewProcessTimerBudget
@@ -20,10 +24,15 @@ import java.io.File
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CancellationException
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -35,13 +44,19 @@ import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 <<<<<<< HEAD
+<<<<<<< HEAD
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import okhttp3.CookieJar
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.OkHttpClient
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import com.android.purebilibili.R
@@ -71,10 +86,14 @@ class BiliPaiJsRuntime(
         }
         manifest
 <<<<<<< HEAD
+<<<<<<< HEAD
     }
 =======
     }.onFailure { if (it is CancellationException) throw it }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    }.onFailure { if (it is CancellationException) throw it }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
     suspend fun loadModuleItems(
         installed: InstalledBiliPaiJsPlugin,
@@ -110,10 +129,14 @@ class BiliPaiJsRuntime(
         )
         decodeMediaItems(payload)
 <<<<<<< HEAD
+<<<<<<< HEAD
     }
 =======
     }.onFailure { if (it is CancellationException) throw it }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    }.onFailure { if (it is CancellationException) throw it }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
     fun clearPluginCache(pluginId: String) {
         moduleCache.clearPlugin(pluginId)
@@ -159,10 +182,14 @@ class BiliPaiJsRuntime(
         )
         decodeMediaItems(payload)
 <<<<<<< HEAD
+<<<<<<< HEAD
     }
 =======
     }.onFailure { if (it is CancellationException) throw it }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    }.onFailure { if (it is CancellationException) throw it }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
     private fun decodeMediaItems(payload: String): List<BiliPaiJsMediaItem> {
         return json.decodeFromString(ListSerializer(BiliPaiJsMediaItem.serializer()), payload)
@@ -212,10 +239,14 @@ class BiliPaiJsRuntime(
         )
         decodeDanmuComments(payload)
 <<<<<<< HEAD
+<<<<<<< HEAD
     }
 =======
     }.onFailure { if (it is CancellationException) throw it }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    }.onFailure { if (it is CancellationException) throw it }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
     private fun decodeDanmuComments(payload: String): List<BiliPaiJsDanmuComment> {
         return json.decodeFromString(ListSerializer(BiliPaiJsDanmuComment.serializer()), payload)
@@ -225,7 +256,10 @@ class BiliPaiJsRuntime(
         const val DETAIL_CACHE_MODULE_ID = "__detail__"
         const val DANMAKU_CACHE_MODULE_ID = "__danmaku__"
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
         // 独立无 Cookie 客户端：不携带主账号 Cookie / B 站默认请求头，并统一走应用代理与连接池回收。
         val isolatedHttpClient: OkHttpClient by lazy {
@@ -239,7 +273,10 @@ class BiliPaiJsRuntime(
                 .build()
                 .also { NetworkModule.registerIdleConnectionPool(it.connectionPool) }
         }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     }
 
     private suspend fun runScript(
@@ -360,9 +397,13 @@ class BiliPaiJsRuntime(
         @JavascriptInterface
         fun get(url: String, headersJson: String): String {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             validateJsPluginHttpUrl(url)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            validateJsPluginHttpUrl(url)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             val request = Request.Builder()
                 .url(url)
                 .headers(parseHeaders(headersJson))
@@ -375,9 +416,13 @@ class BiliPaiJsRuntime(
         @JavascriptInterface
         fun post(url: String, body: String, headersJson: String): String {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             validateJsPluginHttpUrl(url)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            validateJsPluginHttpUrl(url)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             val requestBody = body.toRequestBody("application/json; charset=utf-8".toMediaTypeOrNull())
             val request = Request.Builder()
                 .url(url)
@@ -389,7 +434,10 @@ class BiliPaiJsRuntime(
         }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         private fun validateJsPluginHttpUrl(rawUrl: String) {
             val parsed = rawUrl.toHttpUrlOrNull()
                 ?: throw SecurityException("JS 插件仅允许访问合法的 HTTP/HTTPS 地址")
@@ -430,7 +478,10 @@ class BiliPaiJsRuntime(
             return false
         }
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         private fun defaultUserAgentIfMissing(builder: Request.Builder) {
             if (builder.build().header("User-Agent") == null) {
                 builder.header("User-Agent", "BiliPai JS Plugin")
@@ -439,10 +490,14 @@ class BiliPaiJsRuntime(
 
         private fun executeRequest(request: Request): String =
 <<<<<<< HEAD
+<<<<<<< HEAD
             calls.execute(NetworkModule.okHttpClient.newCall(request)) { response ->
 =======
             calls.execute(isolatedHttpClient.newCall(request)) { response ->
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            calls.execute(isolatedHttpClient.newCall(request)) { response ->
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 json.encodeToString(
                     HttpResponse.serializer(),
                     HttpResponse(

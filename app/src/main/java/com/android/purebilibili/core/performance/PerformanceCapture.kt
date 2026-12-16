@@ -90,7 +90,18 @@ internal object PerformanceCapture {
         "player_view_create", "player_release", "playback_exit_cleanup",
     )
     private data class NavigationWork(val token: PerformanceWorkToken, val durationNs: Long)
+<<<<<<< HEAD
     private data class DataEvent(val timeNs: Long, val screen: String, val action: String, val windowId: Int, val page: String)
+=======
+    private data class DataEvent(
+        val timeNs: Long,
+        val screen: String,
+        val action: String,
+        val windowId: Int,
+        val page: String,
+        val videoClickNs: Long?,
+    )
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
     fun recordScreenCommit(owner: Any, screen: String, navigationReady: Boolean) {
         if (!status.value.recording) return
@@ -101,13 +112,23 @@ internal object PerformanceCapture {
     }
 
     /** 数据工作入口事件，不等同于 HTTP 请求；不保存查询词、账号或媒体身份。 */
+<<<<<<< HEAD
     fun recordDataEvent(screen: String, action: String) {
+=======
+    fun recordDataEvent(screen: String, action: String, videoClickNs: Long? = null) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         if (!status.value.recording) return
         synchronized(this) {
             val current = session?.takeIf { status.value.recording } ?: return
             val window = registeredWindows.values.filter { it.resumed }.maxByOrNull { it.lastResumeOrder } ?: return
+<<<<<<< HEAD
             if (current.dataEvents.size == 100) current.dataEvents.removeFirst()
             current.dataEvents.addLast(DataEvent(System.nanoTime(), screen, action, window.id, window.page))
+=======
+            if (videoClickNs != null && videoClickNs < current.startedNanoTime) return
+            if (current.dataEvents.size == 100) current.dataEvents.removeFirst()
+            current.dataEvents.addLast(DataEvent(System.nanoTime(), screen, action, window.id, window.page, videoClickNs))
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         }
     }
 
@@ -349,13 +370,33 @@ internal object PerformanceCapture {
 
     suspend fun start(context: Context) {
         val environment = withContext(Dispatchers.IO) {
+<<<<<<< HEAD
+=======
+            val androidNativeLiquidGlass = com.android.purebilibili.core.store.SettingsManager
+                .getAndroidNativeLiquidGlassEnabled(context)
+                .first()
+            val legacyLiquidGlass = com.android.purebilibili.core.store.SettingsManager
+                .getLiquidGlassEnabled(context)
+                .first()
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             JSONObject().put("version", BuildConfig.VERSION_NAME).put("versionCode", BuildConfig.VERSION_CODE)
                 .put("buildType", BuildConfig.BUILD_TYPE).put("debug", BuildConfig.DEBUG)
                 .put("manufacturer", Build.MANUFACTURER).put("model", Build.MODEL)
                 .put("sdk", Build.VERSION.SDK_INT).put("android", Build.VERSION.RELEASE)
                 .put("processors", Runtime.getRuntime().availableProcessors())
                 .put("uiStyle", com.android.purebilibili.core.store.SettingsManager.getUiStyle(context).first().name)
+<<<<<<< HEAD
                 .put("liquidGlass", com.android.purebilibili.core.store.SettingsManager.getLiquidGlassEnabled(context).first())
+=======
+                .put(
+                    "liquidGlass",
+                    resolvePerformanceCaptureLiquidGlassEnabled(
+                        androidNativeLiquidGlassEnabled = androidNativeLiquidGlass,
+                        legacyLiquidGlassEnabled = legacyLiquidGlass,
+                    ),
+                )
+                .put("androidNativeLiquidGlass", androidNativeLiquidGlass)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         }
         synchronized(this) {
             val current = Session(environment).apply {
@@ -700,6 +741,15 @@ internal object PerformanceCapture {
                     JSONObject().put("offsetMs", (event.timeNs - startedNanoTime) / 1_000_000.0)
                         .put("sourceScreen", event.screen).put("action", event.action)
                         .put("windowIdAtEvent", event.windowId).put("pageAtEvent", event.page)
+<<<<<<< HEAD
+=======
+                        .apply {
+                            event.videoClickNs?.let { click ->
+                                put("clickOffsetNs", click - startedNanoTime)
+                                put("sinceClickMs", (event.timeNs - click) / 1_000_000.0)
+                            }
+                        }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 }))
                 .put("latest100NavigationWork", JSONArray(navigationWork.map { work ->
                     JSONObject().put("stage", work.token.stage).put("windowIdAtStart", work.token.windowId)
@@ -785,3 +835,11 @@ internal object PerformanceCapture {
         }
     }
 }
+<<<<<<< HEAD
+=======
+
+internal fun resolvePerformanceCaptureLiquidGlassEnabled(
+    androidNativeLiquidGlassEnabled: Boolean,
+    legacyLiquidGlassEnabled: Boolean,
+): Boolean = androidNativeLiquidGlassEnabled || legacyLiquidGlassEnabled
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c

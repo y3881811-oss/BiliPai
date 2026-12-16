@@ -153,6 +153,10 @@ internal fun HomeTopUnreadBadge(
     ) {
         AppText(
             text = text,
+<<<<<<< HEAD
+=======
+            tapToCopyEnabled = false,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             color = OpticalContrastPalette.Highlight,
             fontSize = MaterialTheme.typography.labelSmall.fontSize,
             lineHeight = MaterialTheme.typography.labelSmall.lineHeight,

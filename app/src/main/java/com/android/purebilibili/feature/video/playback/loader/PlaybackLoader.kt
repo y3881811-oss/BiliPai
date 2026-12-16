@@ -1,6 +1,10 @@
 package com.android.purebilibili.feature.video.playback.loader
 
 import com.android.purebilibili.feature.video.usecase.PlaybackDataLoadStage
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.video.usecase.PlaybackSelectionResult
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import com.android.purebilibili.feature.video.usecase.VideoLoadResult
 import com.android.purebilibili.feature.video.usecase.VideoPlaybackUseCase
 import com.android.purebilibili.data.model.response.ViewInfo
@@ -17,7 +21,11 @@ internal data class PlaybackLoadConfig(
     val onVideoInfo: (ViewInfo) -> Unit = {},
     val videoInfoLoader: (suspend () -> Result<ViewInfo>)? = null,
     val playbackSpeed: Float? = null,
+<<<<<<< HEAD
     val onPlaybackDataReady: suspend (Long, com.android.purebilibili.data.model.response.PlayUrlData) -> Unit = { _, _ -> },
+=======
+    val onPlaybackSelectionReady: suspend (Long, PlaybackSelectionResult) -> Unit = { _, _ -> },
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val onDataLoadStage: (PlaybackDataLoadStage) -> Unit = {},
 )
 
@@ -56,7 +64,11 @@ internal class PlaybackLoader(
                     isDolbyVisionSupportedOverride = config.isDolbyVisionSupported,
                     onVideoInfo = config.onVideoInfo,
                     videoInfoLoader = config.videoInfoLoader,
+<<<<<<< HEAD
                     onPlaybackDataReady = config.onPlaybackDataReady,
+=======
+                    onPlaybackSelectionReady = config.onPlaybackSelectionReady,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     playbackSpeedOverride = config.playbackSpeed,
                     onDataLoadStage = config.onDataLoadStage
                 )

@@ -45,6 +45,10 @@ class NavBackEvent(
     val swipeEdge: NavSwipeEdge,
     val touchY: Float,
     val frameTimeMillis: Long = 0,
+<<<<<<< HEAD
+=======
+    val touchX: Float = Float.NaN,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 )
 
 /**
@@ -228,4 +232,8 @@ private fun NavigationEvent.toNavBackEvent(): NavBackEvent = NavBackEvent(
     },
     touchY = touchY,
     frameTimeMillis = frameTimeMillis,
+<<<<<<< HEAD
+=======
+    touchX = touchX,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 )

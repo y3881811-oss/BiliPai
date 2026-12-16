@@ -6,9 +6,13 @@ import androidx.compose.ui.graphics.Color
 import com.android.purebilibili.core.ui.AdaptiveLoadingIndicator
 import com.android.purebilibili.feature.video.ui.components.VideoDetailSkeleton
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.ui.components.VideoDetailSkeletonLayer
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.feature.video.ui.components.VideoDetailSkeletonLayer
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import com.android.purebilibili.feature.video.ui.components.rememberCommentDockBackdrop
 import com.android.purebilibili.feature.video.ui.components.commentThreadNavigationBlur
 import com.android.purebilibili.feature.video.viewmodel.CommentSubjectKey
@@ -198,10 +202,14 @@ internal fun VideoDetailPhoneBody(
                     // 骨架保持满不透明，由上方带不透明底色的正文 0→1 覆盖淡入，
                     // 避免两层同时半透明在 t=0.5 出现 25% 透明下陷闪底色。
 <<<<<<< HEAD
+<<<<<<< HEAD
                     Box(modifier = Modifier.fillMaxSize()) {
 =======
                     VideoDetailSkeletonLayer(loading = detailContentState == null && !isLeaving) {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    VideoDetailSkeletonLayer(loading = detailContentState == null && !isLeaving) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                         VideoDetailSkeleton(
                             showRelatedSkeleton = detailRelatedVisibility == DetailRelatedVisibility.VISIBLE,
                         )
@@ -427,7 +435,15 @@ internal fun VideoDetailPhoneSuccessContentLayer(
                                 .fillMaxSize()
                                 .then(bottomInputBarBackdropSource?.modifier ?: Modifier)
                                 .then(
+<<<<<<< HEAD
                                     if (com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current) {
+=======
+                                    if (
+                                        com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current &&
+                                            showExternalPlaylistQueueBarOnCurrentTab &&
+                                            !floatingLiquidBottomInputBar
+                                    ) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                                         Modifier.hazeSourceCompat(hazeState)
                                     } else Modifier
                                 )

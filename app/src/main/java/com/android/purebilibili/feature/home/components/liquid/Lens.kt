@@ -3,6 +3,10 @@
 package com.android.purebilibili.feature.home.components.liquid
 
 import com.android.purebilibili.core.ui.effect.lens as sharedLens
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import top.yukonga.miuix.kmp.blur.BackdropEffectScope
 
 /** Keep app callers on the same shared Kyant lens as design-system value controls. */
@@ -13,7 +17,17 @@ fun BackdropEffectScope.lens(
     chromaticAberration: Float = 0f,
     chromaticEdgeBand: Float? = null,
     chromaticBandHorizontal: Boolean = false,
+<<<<<<< HEAD
 ) = sharedLens(
     refractionHeight, refractionAmount, depthEffect, chromaticAberration, chromaticEdgeBand,
     chromaticBandHorizontal = chromaticBandHorizontal,
+=======
+    qualityTier: GlassQualityTier? = null,
+    preferFastDispersion: Boolean = false,
+) = sharedLens(
+    refractionHeight, refractionAmount, depthEffect, chromaticAberration, chromaticEdgeBand,
+    chromaticBandHorizontal = chromaticBandHorizontal,
+    qualityTier = qualityTier,
+    preferFastDispersion = preferFastDispersion,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 )

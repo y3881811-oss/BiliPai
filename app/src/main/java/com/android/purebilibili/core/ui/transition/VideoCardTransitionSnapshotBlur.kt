@@ -7,7 +7,11 @@ import androidx.compose.ui.graphics.layer.drawLayer
 import com.android.purebilibili.core.ui.adaptive.MotionTier
 
 /**
+<<<<<<< HEAD
  * 来源仍挂载的容器转场复用卡片景深的来源缓存、两档静态模糊纹理与半径补偿。
+=======
+ * 来源仍挂载的容器转场复用卡片景深的来源缓存、可变半径模糊纹理与半径补偿。
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
  * 调用方负责缩放、圆角及遮罩；此处仅处理模糊，前景实时画面不进入缓存。
  */
 internal fun Modifier.videoCardTransitionSnapshotBlur(
@@ -33,8 +37,24 @@ internal fun Modifier.videoCardTransitionSnapshotBlur(
         } else {
             0f
         }
+<<<<<<< HEAD
         if (frame == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
             frame.blurRadiusPx <= 0.01f || maxBlurRadiusPx <= 0.01f
+=======
+        val defaultMaxBlurRadiusPx = resolveVideoCardTransitionMaxBlurRadiusPx(MotionTier.Normal, density)
+        val radiusScale = if (defaultMaxBlurRadiusPx > 0.01f) {
+            (maxBlurRadiusPx / defaultMaxBlurRadiusPx).coerceIn(0f, 1.25f)
+        } else {
+            0f
+        }
+        val effectiveBlurRadiusPx = if (frame != null) {
+            (frame.blurRadiusPx * radiusScale).coerceAtMost(maxBlurRadiusPx)
+        } else {
+            0f
+        }
+        if (frame == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+            effectiveBlurRadiusPx <= 0.01f
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         ) {
             if (recorded) snapshot.releaseSession()
             recorded = false
@@ -48,6 +68,7 @@ internal fun Modifier.videoCardTransitionSnapshotBlur(
                 recorded = true
             }
             refreshing = refresh
+<<<<<<< HEAD
             val cleanFrame = frame.copy(contentScale = 1f, cornerRadiusPx = 0f, shadowElevationPx = 0f)
             val weights = resolveVideoCardTwoStageBlurWeights(
                 blurAlpha = frame.blurAlpha,
@@ -87,6 +108,24 @@ internal fun Modifier.videoCardTransitionSnapshotBlur(
                 )
                 drawLayer(snapshot.contentLayer)
             }
+=======
+            val cleanFrame = frame.copy(
+                blurRadiusPx = effectiveBlurRadiusPx,
+                contentScale = 1f,
+                cornerRadiusPx = 0f,
+                shadowElevationPx = 0f,
+            )
+            val rasterScale = snapshot.prepareEffectLayer(this, effectiveBlurRadiusPx)
+            applyVideoCardTransitionSnapshotFrame(
+                contentLayer = snapshot.contentLayer,
+                snapshotState = snapshot.state,
+                frame = cleanFrame,
+                canvasSize = size,
+                rasterScale = rasterScale,
+                layerAlpha = 1f,
+            )
+            drawLayer(snapshot.contentLayer)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         }
     }
 }

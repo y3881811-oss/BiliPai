@@ -75,6 +75,10 @@ import com.android.purebilibili.core.ui.animation.EntranceGroup
 import com.android.purebilibili.core.ui.animation.entrance
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 /**
  *  底栏项目配置
@@ -201,6 +205,7 @@ fun BottomBarSettingsContent(
     val listState = rememberLazyListState()
     StatusBarScrollableContent(listState)
 <<<<<<< HEAD
+<<<<<<< HEAD
     val focusRequest by SettingsSearchFocusController.request.collectAsStateWithLifecycle()
     val deviceUiProfile = remember(windowSizeClass.widthSizeClass) {
         resolveDeviceUiProfile(
@@ -222,12 +227,17 @@ fun BottomBarSettingsContent(
             SettingsSearchFocusIds.BOTTOM_BAR_AVAILABLE to "navigation_available_title",
         ),
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     SettingsSectionFocusEffect(
         listState = listState,
         target = SettingsSearchTarget.BOTTOM_BAR,
         sectionKeys = bottomBarSectionKeys,
         legacyKeys = bottomBarLegacyKeys,
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     )
     val homeConfiguration = rememberSettingsHomeConfiguration()
     val navigationConfiguration = rememberSettingsNavigationConfiguration()
@@ -456,10 +466,15 @@ fun BottomBarSettingsContent(
                         }
                         AppPreferenceDivider()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         val scrollBarBehaviorEnabled =
                             visibilityMode == SettingsManager.BottomBarVisibilityMode.ALWAYS_VISIBLE
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        val scrollBarBehaviorEnabled =
+                            visibilityMode == SettingsManager.BottomBarVisibilityMode.ALWAYS_VISIBLE
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                         SettingsItemAnchor("navigation.bottom_bar_scroll_compact_enabled") {
                             AppSwitchPreference(
                                 icon = rememberSettingsSemanticIcon(SettingsIconRole.BOTTOM_BAR_SCROLL_COMPACT),
@@ -467,9 +482,13 @@ fun BottomBarSettingsContent(
                                 subtitle = stringResource(R.string.nav_scroll_compact_summary),
                                 checked = bottomBarScrollCompactEnabled,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 enabled = scrollBarBehaviorEnabled,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                enabled = scrollBarBehaviorEnabled,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                                 onCheckedChange = { enabled ->
                                     scope.launch { SettingsManager.setBottomBarScrollCompactEnabled(context, enabled) }
                                 },
@@ -512,9 +531,13 @@ fun BottomBarSettingsContent(
                                 subtitle = stringResource(R.string.nav_linked_dock_merge_summary),
                                 checked = linkedDockMergeOnScrollEnabled,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 enabled = scrollBarBehaviorEnabled,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                enabled = scrollBarBehaviorEnabled,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                                 onCheckedChange = { enabled ->
                                     scope.launch {
                                         SettingsManager.setLinkedDockMergeOnScrollEnabled(context, enabled)
@@ -709,9 +732,13 @@ fun BottomBarSettingsContent(
                                 subtitle = stringResource(R.string.nav_top_tab_swipe_drawer_summary),
                                 checked = homeConfiguration.homeTopTabSwipeDrawerEnabled,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 enabled = !hideTopTabs,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                enabled = !hideTopTabs,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                                 onCheckedChange = { enabled ->
                                     scope.launch { SettingsManager.setHomeTopTabSwipeDrawerEnabled(context, enabled) }
                                 },
@@ -1025,9 +1052,13 @@ fun BottomBarSettingsContent(
                             )
                         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         AppPreferenceDivider()
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        AppPreferenceDivider()
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                         SettingsItemAnchor("navigation.tablet_use_sidebar") {
                             AppSwitchPreference(
                                 icon = rememberSettingsVector(R.drawable.ph_sidebar_simple_24, R.drawable.ms_view_sidebar_24),
@@ -1070,9 +1101,13 @@ fun BottomBarSettingsContent(
                             }
                         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         AppPreferenceDivider()
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        AppPreferenceDivider()
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                         SettingsItemAnchor("navigation.sidebar_account_switcher_enabled") {
                             AppSwitchPreference(
                                 icon = rememberSettingsVector(R.drawable.ph_arrows_left_right_24, R.drawable.ms_swap_horiz_24),
@@ -1080,9 +1115,13 @@ fun BottomBarSettingsContent(
                                 subtitle = stringResource(R.string.nav_sidebar_account_switcher_summary),
                                 checked = sidebarAccountSwitcherEnabled,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 enabled = tabletUseSidebar && !isVerticalDock,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                enabled = tabletUseSidebar && !isVerticalDock,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                                 onCheckedChange = { checked ->
                                     scope.launch {
                                         SettingsManager.setSidebarAccountSwitcherEnabled(context, checked)
@@ -1153,11 +1192,17 @@ fun BottomBarSettingsContent(
                                         localOrder = localOrder + tab.id
                                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                     if (!visible && navigationConfiguration.startupBottomTabId == tab.id) {
                                         scope.launch { NavigationSettingsStore.setStartupBottomTabId(context, "") }
                                     }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                    if (!visible && navigationConfiguration.startupBottomTabId == tab.id) {
+                                        scope.launch { NavigationSettingsStore.setStartupBottomTabId(context, "") }
+                                    }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                                     saveConfig()
                                 },
                                 onLabelChange = { label ->
@@ -1211,10 +1256,15 @@ fun BottomBarSettingsContent(
                                     SettingsManager.setTabletUseSidebar(context, isLargeScreenCapable)
                                     SettingsManager.clearBottomBarItemLabels(context)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                     NavigationSettingsStore.setStartupBottomTabId(context, "")
                                     NavigationSettingsStore.setPhoneDockPlacement(context, PhoneDockPlacement.Horizontal)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                    NavigationSettingsStore.setStartupBottomTabId(context, "")
+                                    NavigationSettingsStore.setPhoneDockPlacement(context, PhoneDockPlacement.Horizontal)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                                 }
                             },
                             modifier = Modifier.fillMaxWidth(),
@@ -1256,12 +1306,25 @@ private fun BottomBarPreview(
     // 拖拽状态
     var draggingItemIndex by remember { mutableStateOf<Int?>(null) }
     var draggingItemCenter by remember { mutableFloatStateOf(0f) }
+<<<<<<< HEAD
+=======
+    val dockGlassDecision = com.android.purebilibili.core.ui.liquidglass.policy.currentLiquidGlassDecision(
+        scene = com.android.purebilibili.core.ui.AppLiquidGlassScene.BOTTOM_DOCK,
+    )
+    val previewDark = com.android.purebilibili.core.ui.isAppInDarkTheme()
+    val previewGlassShellColor = if (previewDark) {
+        Color(0xFF1F2229).copy(alpha = 0.68f)
+    } else {
+        Color.White.copy(alpha = 0.72f)
+    }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+<<<<<<< HEAD
     AppSurface(
         modifier = Modifier
             .weight(1f)
@@ -1269,6 +1332,9 @@ private fun BottomBarPreview(
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
         tonalElevation = 2.dp
     ) {
+=======
+    val previewDockContent: @Composable () -> Unit = {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
@@ -1301,13 +1367,19 @@ private fun BottomBarPreview(
                             },
                             onDragCancel = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 draggingItemIndex = null
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                                 if (draggingItemIndex != null) {
                                     draggingItemIndex = null
                                     onDragEnd()
                                 }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                             },
                             onDrag = { change, dragAmount ->
                                 if (draggingItemIndex == null) return@detectDragGesturesAfterLongPress
@@ -1415,6 +1487,7 @@ private fun BottomBarPreview(
             }
         }
     }
+<<<<<<< HEAD
     if (showDetachedSearch) {
         AppSurface(
             modifier = Modifier
@@ -1424,6 +1497,36 @@ private fun BottomBarPreview(
             tonalElevation = 2.dp,
         ) {
             Box(contentAlignment = Alignment.Center) {
+=======
+    if (dockGlassDecision.useGlassSurface) {
+        com.android.purebilibili.core.ui.liquidglass.primitives.GlassSurface(
+            modifier = Modifier.weight(1f),
+            shape = androidx.compose.foundation.shape.CircleShape,
+            containerColor = previewGlassShellColor,
+            rimHighlightAlpha = if (previewDark) 0.24f else 0.36f,
+        ) {
+            previewDockContent()
+        }
+    } else {
+        AppSurface(
+            modifier = Modifier
+                .weight(1f)
+                .clip(AppShapes.container(ContainerLevel.Dialog)),
+            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+            tonalElevation = 2.dp,
+            content = previewDockContent,
+        )
+    }
+    if (showDetachedSearch) {
+        if (dockGlassDecision.useGlassSurface) {
+            com.android.purebilibili.core.ui.liquidglass.primitives.GlassSurface(
+                modifier = Modifier.size(48.dp),
+                shape = androidx.compose.foundation.shape.CircleShape,
+                containerColor = previewGlassShellColor,
+                rimHighlightAlpha = if (previewDark) 0.24f else 0.36f,
+                contentAlignment = Alignment.Center,
+            ) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 AppIcon(
                     imageVector = searchPreviewIcon,
                     contentDescription = stringResource(R.string.common_search),
@@ -1431,6 +1534,26 @@ private fun BottomBarPreview(
                     modifier = Modifier.size(22.dp),
                 )
             }
+<<<<<<< HEAD
+=======
+        } else {
+            AppSurface(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(androidx.compose.foundation.shape.CircleShape),
+                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                tonalElevation = 2.dp,
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    AppIcon(
+                        imageVector = searchPreviewIcon,
+                        contentDescription = stringResource(R.string.common_search),
+                        tint = AppContentColors.secondaryText(),
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
+            }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         }
     }
     }
@@ -1520,7 +1643,11 @@ private fun BottomBarTabItem(
                 )
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     onClick = {
                         onLabelChange(labelDraft)
                         showLabelEditor = false
@@ -1530,7 +1657,11 @@ private fun BottomBarTabItem(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     onClick = {
                         onLabelChange("")
                         showLabelEditor = false
@@ -1543,7 +1674,10 @@ private fun BottomBarTabItem(
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 private val bottomBarSectionKeys = buildList {
     add("navigation_intro")
@@ -1569,4 +1703,7 @@ private val bottomBarLegacyKeys = mapOf(
     SettingsSearchFocusIds.BOTTOM_BAR_CURRENT to "navigation_current_title",
     SettingsSearchFocusIds.BOTTOM_BAR_AVAILABLE to "navigation_available_title",
 )
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c

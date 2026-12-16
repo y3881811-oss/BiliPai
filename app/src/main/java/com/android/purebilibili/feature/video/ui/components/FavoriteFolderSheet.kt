@@ -39,6 +39,10 @@ import com.android.purebilibili.core.ui.components.AppOutlinedTextField
 import com.android.purebilibili.core.ui.components.AppTextButton
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -235,7 +239,11 @@ fun CreateFolderDialog(
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             AppButton(
+=======
+            AppDialogAction(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 onClick = {
                     if (title.isNotBlank()) {
                         onConfirm(title, intro, isPrivate)
@@ -247,7 +255,11 @@ fun CreateFolderDialog(
             }
         },
         dismissButton = {
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss) {
+=======
+            AppDialogAction(onClick = onDismiss) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 AppText(stringResource(R.string.w10v_cancel))
             }
         }

@@ -1,6 +1,10 @@
 package com.android.purebilibili.danmaku.engine
 
 import android.content.Context
+<<<<<<< HEAD
+=======
+import android.hardware.display.DisplayManager
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import android.util.AttributeSet
 import android.view.View
 import android.widget.FrameLayout
@@ -25,6 +29,11 @@ class DanmakuRenderView @JvmOverloads constructor(
 
     private val rendererView: View = rendererHost.asView()
 
+<<<<<<< HEAD
+=======
+    val danmakuRenderLoad = rendererHost.controller.densityTracker.renderLoad
+
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val engine: DanmakuEngine = ByteDanceDanmakuEngine(rendererHost)
 
     init {
@@ -36,6 +45,38 @@ class DanmakuRenderView @JvmOverloads constructor(
         )
     }
 
+<<<<<<< HEAD
+=======
+    private var observedRefreshRate = 0f
+    private var observedModeId = -1
+    private val displayListener = object : DisplayManager.DisplayListener {
+        override fun onDisplayAdded(displayId: Int) = Unit
+        override fun onDisplayRemoved(displayId: Int) = Unit
+        override fun onDisplayChanged(displayId: Int) {
+            val panel = display ?: return
+            if (!isAttachedToWindow || panel.displayId != displayId) return
+            val rate = panel.refreshRate
+            val mode = panel.mode.modeId
+            if (rate == observedRefreshRate && mode == observedModeId) return
+            observedRefreshRate = rate
+            observedModeId = mode
+            rendererHost.onDisplayRefreshChanged()
+        }
+    }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        observedRefreshRate = display?.refreshRate ?: 0f
+        observedModeId = display?.mode?.modeId ?: -1
+        context.getSystemService(DisplayManager::class.java)?.registerDisplayListener(displayListener, null)
+    }
+
+    override fun onDetachedFromWindow() {
+        context.getSystemService(DisplayManager::class.java)?.unregisterDisplayListener(displayListener)
+        super.onDetachedFromWindow()
+    }
+
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     fun setRendererTouchable(touchable: Boolean) {
         rendererView.isClickable = touchable
         rendererView.isLongClickable = touchable

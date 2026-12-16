@@ -1,6 +1,14 @@
 package com.android.purebilibili.core.store
 
 import android.content.Context
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.plugin.BuiltinPluginIds
+import com.android.purebilibili.core.plugin.PluginManager
+import com.android.purebilibili.data.repository.watchHistoryAccountScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
@@ -41,7 +49,26 @@ object TodayWatchProfileStore {
         encodeDefaults = true
     }
 
+<<<<<<< HEAD
     fun recordWatchProgress(
+=======
+    private val collection = TodayWatchCollection()
+
+    internal suspend fun setCollectionEnabled(enabled: Boolean) = withContext(Dispatchers.IO) {
+        if (enabled) watchHistoryAccountScope() // 预热观看历史用途账号的内存快照。
+        synchronized(lock) { collection.setEnabled(enabled) }
+    }
+
+    internal fun currentSession(): TodayWatchSession? {
+        val account = TokenManager.accountIdentity.value
+        return collection.session(PluginManager.isEnabled(BuiltinPluginIds.TODAY_WATCH), account) {
+            watchHistoryAccountScope().purposeMid ?: account.mid ?: 0L
+        }
+    }
+
+    internal fun recordWatchProgress(
+        session: TodayWatchSession,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         context: Context,
         mid: Long,
         creatorName: String,
@@ -53,7 +80,12 @@ object TodayWatchProfileStore {
         if (normalizedDelta <= 0L) return
 
         synchronized(lock) {
+<<<<<<< HEAD
             val profiles = loadProfiles(context)
+=======
+            if (session != currentSession()) return
+            val profiles = loadProfiles(context, session.historyMid)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 .associateBy { it.mid }
                 .toMutableMap()
             val old = profiles[mid]
@@ -73,7 +105,11 @@ object TodayWatchProfileStore {
                 )
                 .take(MAX_CREATORS)
 
+<<<<<<< HEAD
             saveProfiles(context, trimmed)
+=======
+            if (session == currentSession()) saveProfiles(context, session.historyMid, trimmed)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         }
     }
 
@@ -82,9 +118,17 @@ object TodayWatchProfileStore {
         nowEpochSec: Long = System.currentTimeMillis() / 1000L,
         limit: Int = 20
     ): List<CreatorSignalSnapshot> {
+<<<<<<< HEAD
         val normalizedLimit = limit.coerceIn(1, 60)
         return synchronized(lock) {
             loadProfiles(context)
+=======
+        val session = currentSession() ?: return emptyList()
+        val normalizedLimit = limit.coerceIn(1, 60)
+        return synchronized(lock) {
+            if (session != currentSession()) return emptyList()
+            loadProfiles(context, session.historyMid)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 .map { profile ->
                     val engagementScore =
                         ln(profile.totalWatchSec.toDouble() + 1.0) * 0.92 +
@@ -109,10 +153,17 @@ object TodayWatchProfileStore {
         }
     }
 
+<<<<<<< HEAD
     private fun loadProfiles(context: Context): List<TodayWatchCreatorProfile> {
         val raw = context
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .getString(KEY_PAYLOAD, null)
+=======
+    private fun loadProfiles(context: Context, historyMid: Long): List<TodayWatchCreatorProfile> {
+        val raw = context
+            .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .getString("$KEY_PAYLOAD:$historyMid", null)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             .orEmpty()
         if (raw.isBlank()) return emptyList()
         return runCatching {
@@ -122,11 +173,16 @@ object TodayWatchProfileStore {
         }
     }
 
+<<<<<<< HEAD
     private fun saveProfiles(context: Context, creators: List<TodayWatchCreatorProfile>) {
+=======
+    private fun saveProfiles(context: Context, historyMid: Long, creators: List<TodayWatchCreatorProfile>) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         val raw = json.encodeToString(TodayWatchProfilePayload(creators = creators))
         context
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .edit()
+<<<<<<< HEAD
             .putString(KEY_PAYLOAD, raw)
             .apply()
     }
@@ -138,6 +194,25 @@ object TodayWatchProfileStore {
                 .edit()
                 .remove(KEY_PAYLOAD)
                 .apply()
+=======
+            .putString("$KEY_PAYLOAD:$historyMid", raw)
+            .apply()
+    }
+
+    internal fun clear(context: Context, account: AccountSessionIdentity, historyMid: Long): Boolean {
+        synchronized(lock) {
+            if (account != TokenManager.accountIdentity.value ||
+                historyMid != (watchHistoryAccountScope().purposeMid ?: account.mid ?: 0L)
+            ) return false
+            collection.invalidate()
+            // 旧版本的共享画像没有账号归属，只允许显式清空，不自动归给当前账号。
+            return context
+                .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .edit()
+                .remove("$KEY_PAYLOAD:$historyMid")
+                .remove(KEY_PAYLOAD)
+                .commit()
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         }
     }
 }

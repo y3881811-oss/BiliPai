@@ -44,6 +44,10 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 @Composable
 internal fun BluetoothAvSyncCalibratorDialog(
@@ -142,9 +146,15 @@ internal fun BluetoothAvSyncCalibratorDialog(
                 )
             }
         },
+<<<<<<< HEAD
         dismissButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w10v_cancel)) } },
         confirmButton = {
             AppTextButton(onClick = { onApplyOffsetMs(offsetMs); onDismiss() }) { AppText(stringResource(R.string.w10v_av_apply_offset)) }
+=======
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w10v_cancel)) } },
+        confirmButton = {
+            AppDialogAction(onClick = { onApplyOffsetMs(offsetMs); onDismiss() }) { AppText(stringResource(R.string.w10v_av_apply_offset)) }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         },
     )
 }

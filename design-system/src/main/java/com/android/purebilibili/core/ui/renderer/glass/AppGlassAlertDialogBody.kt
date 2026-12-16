@@ -26,6 +26,11 @@ import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.theme.AppUiStyle
 import com.android.purebilibili.core.theme.LocalAppUiStyle
 import com.android.purebilibili.core.ui.AppContentColors
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogActionTone
+import com.android.purebilibili.core.ui.ProvideAppButtonSlotPalette
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import com.android.purebilibili.core.ui.ProvideAppTextStyle
 import com.android.purebilibili.core.ui.components.ProvideAppActionContentColor
 import com.android.purebilibili.core.ui.isAppInDarkTheme
@@ -139,10 +144,16 @@ internal fun AppGlassDialogPillAction(
     onClick: () -> Unit,
     isConfirm: Boolean,
     modifier: Modifier = Modifier,
+<<<<<<< HEAD
+=======
+    enabled: Boolean = true,
+    tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     content: @Composable () -> Unit,
 ) {
     val dark = isAppInDarkTheme()
     val accent = liquidControlThemeColor()
+<<<<<<< HEAD
     val containerColor = if (isConfirm) {
         accent.copy(alpha = if (dark) 0.88f else 0.92f)
     } else {
@@ -161,6 +172,34 @@ internal fun AppGlassDialogPillAction(
         Color.White.copy(alpha = if (dark) 0.28f else 0.42f)
     } else {
         Color.White.copy(alpha = if (dark) 0.14f else 0.55f)
+=======
+    val isDestructive = tone == AppDialogActionTone.DESTRUCTIVE
+    val baseContainerColor = when {
+        isDestructive -> MaterialTheme.colorScheme.error.copy(alpha = if (dark) 0.88f else 0.92f)
+        isConfirm -> accent.copy(alpha = if (dark) 0.88f else 0.92f)
+        else -> AppGlassTokens.neutralPillFill(dark)
+    }
+    val containerColor = if (enabled) {
+        baseContainerColor
+    } else {
+        baseContainerColor.copy(alpha = baseContainerColor.alpha * 0.45f)
+    }
+    val contentColor = if (isConfirm || isDestructive) {
+        resolveGlassDialogActionContentColor(
+            containerColor = containerColor,
+            preferred = if (isDestructive) MaterialTheme.colorScheme.onError else Color.White,
+            enabled = enabled,
+            scheme = MaterialTheme.colorScheme,
+        )
+    } else {
+        val neutral = AppContentColors.primaryText()
+        if (enabled) neutral else neutral.copy(alpha = 0.45f)
+    }
+    val borderColor = when {
+        !enabled -> Color.White.copy(alpha = if (dark) 0.08f else 0.24f)
+        isDestructive || isConfirm -> Color.White.copy(alpha = if (dark) 0.28f else 0.42f)
+        else -> Color.White.copy(alpha = if (dark) 0.14f else 0.55f)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     }
 
     Box(
@@ -170,12 +209,17 @@ internal fun AppGlassDialogPillAction(
             .clip(CircleShape)
             .background(containerColor)
             .border(AppGlassTokens.SpecularBorderWidth, borderColor, CircleShape)
+<<<<<<< HEAD
             .clickable(role = Role.Button, onClick = onClick)
+=======
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             .padding(horizontal = 16.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
         ProvideAppTextStyle(
             MaterialTheme.typography.labelLarge.copy(
+<<<<<<< HEAD
                 fontWeight = if (isConfirm) FontWeight.SemiBold else FontWeight.Medium,
                 color = contentColor,
             )
@@ -184,3 +228,30 @@ internal fun AppGlassDialogPillAction(
         }
     }
 }
+=======
+                fontWeight = if (isConfirm || isDestructive) FontWeight.SemiBold else FontWeight.Medium,
+                color = contentColor,
+            )
+        ) {
+            ProvideAppActionContentColor(contentColor) {
+                if (isConfirm || isDestructive) {
+                    ProvideAppButtonSlotPalette(containerColor, enabled, content)
+                } else {
+                    content()
+                }
+            }
+        }
+    }
+}
+
+/** 禁用时底色也会变淡，先在实际底色上选字色，再降低强调程度。 */
+internal fun resolveGlassDialogActionContentColor(
+    containerColor: Color,
+    preferred: Color,
+    enabled: Boolean,
+    scheme: androidx.compose.material3.ColorScheme,
+): Color {
+    val foreground = com.android.purebilibili.core.ui.resolveButtonContentColor(containerColor, preferred, scheme)
+    return if (enabled) foreground else foreground.copy(alpha = 0.62f)
+}
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c

@@ -131,7 +131,11 @@ internal object SystemVideoCardTransition {
                 ) return@Runnable
                 motionPhase = phase
                 neighborMotion?.invoke(phase)
+<<<<<<< HEAD
                 if (phase == SystemWindowMotionPhase.RETURNED) sourceAnchor.requestReturnLanding()
+=======
+                // 系统窗口转场自身已完成连续落位，不在结束回调后追加二次补回弹。
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 if (phase.returning) onReturn?.invoke(phase)
             }
             if (Looper.myLooper() == Looper.getMainLooper()) deliver.run()
@@ -297,6 +301,7 @@ internal object SystemVideoCardTransition {
             val captureBounds = anchor.bounds(windowCoordinates = true) ?: return rejected("source_bounds_unavailable")
             captureWindowRegion(activity, captureBounds) ?: return rejected("source_pixels_unavailable")
         }
+<<<<<<< HEAD
         val windowRequest = if (request.initialRoute.isNotBlank()) {
             request
         } else {
@@ -318,6 +323,26 @@ internal object SystemVideoCardTransition {
         val bounds = if (isNowPlayingBar && layer != null) {
             anchor.bounds(windowCoordinates, allowPartial = true) ?: return rejected("source_bounds_unavailable")
         } else capturedBounds
+=======
+        val vertical = request.initialVertical || (request.initialRoute.isBlank() &&
+            com.android.purebilibili.data.repository.VideoRepository.getCachedVerticalFlag(request.bvid) == true)
+        val windowRequest = if (!vertical || request.initialRoute.isNotBlank() || request.startAudio ||
+            request.commentRootRpid > 0L || request.commentTargetRpid > 0L || request.linkStartPositionMs != null
+        ) request else {
+            val directPortrait = try {
+                com.android.purebilibili.core.store.SettingsManager.getAutoPortraitFullscreen(activity).first()
+            } catch (error: java.io.IOException) {
+                Logger.w("SystemVideoCardTransition", "竖屏偏好读取失败：${error.javaClass.simpleName}")
+                false
+            }
+            request.forSystemCardTransition(isVerticalVideo = true, directPortraitEntryEnabled = directPortrait)
+        }
+        if (!isCurrent() || !CardPositionManager.isActiveVideoCardPixelOwner(owner)) return rejected("request_expired_after_pixels")
+        // 整卡录制可随来源平移，窗口截图只能用于原矩形。布局变化交给应用内转场。
+        val bounds = anchor.bounds(windowCoordinates, allowPartial = layer != null)
+            ?: return rejected("source_bounds_unavailable")
+        if (layer == null && bounds != capturedBounds) return rejected("source_moved_after_capture")
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         if (kotlin.math.abs(thumbnail.width - bounds.width()) > 1 ||
             kotlin.math.abs(thumbnail.height - bounds.height()) > 1) return rejected(
                 "source_size_mismatch bitmap=${thumbnail.width}x${thumbnail.height} bounds=$bounds")

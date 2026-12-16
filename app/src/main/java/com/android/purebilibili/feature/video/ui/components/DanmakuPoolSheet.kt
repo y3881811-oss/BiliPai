@@ -64,6 +64,10 @@ import com.android.purebilibili.danmaku.engine.DanmakuItem
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 internal val DANMAKU_POOL_ROW_HORIZONTAL_PADDING = 12.dp
 internal val DANMAKU_POOL_ROW_VERTICAL_PADDING = 8.dp
@@ -449,7 +453,11 @@ fun DanmakuPoolSheet(
                 }
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = {
+=======
+                AppDialogAction(onClick = {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     if (showReportReasons) showReportReasons = false else selectedItemForAction = null
                 }) {
                     AppText(stringResource(if (showReportReasons) R.string.w9v_back else R.string.w9v_close))

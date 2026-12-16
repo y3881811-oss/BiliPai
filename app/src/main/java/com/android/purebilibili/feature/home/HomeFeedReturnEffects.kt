@@ -35,6 +35,12 @@ internal fun HomeFeedReturnEffects(
                     firstVisibleItemScrollOffset = gridState.firstVisibleItemScrollOffset,
                     headerOffsetPx = headerScrollState.offsetPx,
                     regularGrid = gridState.regularLayout,
+<<<<<<< HEAD
+=======
+                    firstVisibleVideoKey = gridState.firstVisibleVideoKey(),
+                    viewportWidthPx = gridState.viewportWidthPx,
+                    columns = gridState.activeColumns,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 ))
             }
             pagerCoordinator.hasSynced = false
@@ -66,10 +72,20 @@ internal fun HomeFeedReturnEffects(
             state.consumeAnchor(restoreAnchor)
             return@LaunchedEffect
         }
+<<<<<<< HEAD
+=======
+        val target = restoreAnchor.resolveReturnTarget(
+            currentVideoIndex = restoreAnchor.firstVisibleVideoKey?.let(gridState::indexOfVideo),
+            currentRegularGrid = gridState.regularLayout,
+            currentViewportWidthPx = gridState.viewportWidthPx,
+            currentColumns = gridState.activeColumns,
+        )
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         val restorePlan = resolveHomeFeedScrollRestorePlan(
             currentIndex = gridState.firstVisibleItemIndex,
             currentOffset = gridState.firstVisibleItemScrollOffset,
             currentHeaderOffsetPx = headerScrollState.offsetPx,
+<<<<<<< HEAD
             anchor = restoreAnchor,
             currentRegularGrid = gridState.regularLayout,
         )
@@ -78,11 +94,28 @@ internal fun HomeFeedReturnEffects(
                 restoreAnchor.firstVisibleItemIndex,
                 restoreAnchor.firstVisibleItemScrollOffset
             )
+=======
+            anchor = target ?: restoreAnchor,
+            currentRegularGrid = gridState.regularLayout,
+        )
+        if (gridState.isScrollInProgress) {
+            state.consumeAnchor(restoreAnchor)
+            return@LaunchedEffect
+        }
+        if (restorePlan.restoreGrid && target != null &&
+            target.firstVisibleItemIndex < gridState.totalItemsCount
+        ) {
+            gridState.scrollToItem(target.firstVisibleItemIndex, target.firstVisibleItemScrollOffset)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         }
         if (state.pendingAnchor !== restoreAnchor) return@LaunchedEffect
         if (restorePlan.restoreHeader) {
             headerScrollState.setOffsetImmediately(restoreAnchor.headerOffsetPx)
         }
         state.consumeAnchor(restoreAnchor)
+<<<<<<< HEAD
+=======
+        com.android.purebilibili.core.performance.PerformanceCapture.recordDataEvent("home", "viewport_restored")
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     }
 }

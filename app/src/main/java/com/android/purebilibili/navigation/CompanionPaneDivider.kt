@@ -16,6 +16,10 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
+<<<<<<< HEAD
+=======
+import androidx.compose.foundation.layout.padding
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemGestures
 import androidx.compose.foundation.layout.width
@@ -26,6 +30,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.geometry.Size
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -35,6 +43,11 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import com.android.purebilibili.core.ui.components.AppText
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -94,6 +107,7 @@ internal fun CompanionPaneDivider(
     // 单栏折叠停靠时用贴边细条减少遮挡；拖动中或双栏态显示完整胶囊。
     val collapsed = state.mode != CompanionPaneMode.Split && !state.isDragging
     val collapsedAtStart = state.mode == CompanionPaneMode.Video
+<<<<<<< HEAD
     Box(modifier = modifier.fillMaxSize()) {
         Box(
             Modifier
@@ -102,6 +116,93 @@ internal fun CompanionPaneDivider(
                 .fillMaxHeight()
                 .background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
         )
+=======
+    val dragPreviewZone = state.dragPreviewZone()
+    val scrimColor = MaterialTheme.colorScheme.scrim.copy(alpha = 0.24f)
+    val accentLineColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.72f)
+    val snapGuideColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.36f)
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .drawBehind {
+                if (!state.isDragging) return@drawBehind
+                val liveFraction = state.layoutFeedFraction(contentWidth.value)
+                val dividerX = (liveFraction * size.width).coerceIn(0f, size.width)
+                when (dragPreviewZone) {
+                    CompanionPaneDragZone.CollapseToVideo -> {
+                        // 拖入收起列表阈值：在将被折叠的左侧区域绘轻暗化预览，无需重测列表。
+                        val leftStart = if (direction > 0f) 0f else size.width - dividerX
+                        drawRect(
+                            color = scrimColor,
+                            topLeft = Offset(leftStart, 0f),
+                            size = Size(dividerX, size.height),
+                        )
+                    }
+                    CompanionPaneDragZone.CollapseToFeed -> {
+                        val rightWidth = (size.width - dividerX).coerceAtLeast(0f)
+                        val rightStart = if (direction > 0f) dividerX else 0f
+                        drawRect(
+                            color = scrimColor,
+                            topLeft = Offset(rightStart, 0f),
+                            size = Size(rightWidth, size.height),
+                        )
+                    }
+                    CompanionPaneDragZone.Split -> {
+                        val projected = state.projectedSplitFraction(contentWidth.value)
+                        if (kotlin.math.abs(projected - liveFraction) > 0.015f) {
+                            val snapX = (
+                                if (direction > 0f) projected * size.width
+                                else (1f - projected) * size.width
+                            ).coerceIn(0f, size.width)
+                            drawLine(
+                                color = snapGuideColor,
+                                start = Offset(snapX, 0f),
+                                end = Offset(snapX, size.height),
+                                strokeWidth = 1.5.dp.toPx(),
+                            )
+                        }
+                    }
+                    null -> Unit
+                }
+            },
+    ) {
+        Box(
+            Modifier
+                .offset { IntOffset((state.layoutFeedFraction(contentWidth.value) * widthPx).roundToInt(), 0) }
+                .width(if (state.isDragging) 2.dp else 1.dp)
+                .fillMaxHeight()
+                .background(
+                    if (state.isDragging) accentLineColor
+                    else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
+                ),
+        )
+        if (dragPreviewZone == CompanionPaneDragZone.CollapseToVideo ||
+            dragPreviewZone == CompanionPaneDragZone.CollapseToFeed
+        ) {
+            val previewLabel = if (dragPreviewZone == CompanionPaneDragZone.CollapseToVideo) video else feed
+            val badgeAlignment = if (dragPreviewZone == CompanionPaneDragZone.CollapseToVideo) {
+                Alignment.CenterEnd
+            } else {
+                Alignment.CenterStart
+            }
+            Box(
+                modifier = Modifier
+                    .align(badgeAlignment)
+                    .padding(horizontal = 24.dp)
+                    .background(
+                        color = MaterialTheme.colorScheme.inverseSurface.copy(alpha = 0.88f),
+                        shape = RoundedCornerShape(14.dp),
+                    )
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
+            ) {
+                AppText(
+                    text = previewLabel,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.inverseOnSurface,
+                )
+            }
+        }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         Box(
             modifier = Modifier
                 .align(Alignment.CenterStart)
@@ -148,6 +249,7 @@ internal fun CompanionPaneDivider(
                     }
                 }
                 .pointerInput(state, contentWidth, direction) {
+<<<<<<< HEAD
                     detectHorizontalDragGestures(
                         onDragStart = {
                             haptic(com.android.purebilibili.core.util.HapticType.LIGHT)
@@ -156,14 +258,49 @@ internal fun CompanionPaneDivider(
                         onDragEnd = {
                             val previousMode = state.mode
                             state.endDrag(contentWidth.value)
+=======
+                    val velocityTracker = VelocityTracker()
+                    var cumulativeX = 0f
+                    var lastDragZone: CompanionPaneDragZone? = null
+                    detectHorizontalDragGestures(
+                        onDragStart = {
+                            velocityTracker.resetTracking()
+                            cumulativeX = 0f
+                            haptic(com.android.purebilibili.core.util.HapticType.LIGHT)
+                            state.beginDrag()
+                            lastDragZone = state.dragPreviewZone()
+                        },
+                        onDragEnd = {
+                            val previousMode = state.mode
+                            val velocityDpPerSec = velocityTracker.calculateVelocity().x * direction / density.density
+                            state.endDrag(contentWidth.value, velocityDpPerSec = velocityDpPerSec)
+                            lastDragZone = null
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                             if (state.mode != previousMode) {
                                 haptic(com.android.purebilibili.core.util.HapticType.MEDIUM)
                             }
                         },
+<<<<<<< HEAD
                         onDragCancel = { state.cancelDrag() },
                     ) { change, delta ->
                         change.consume()
                         state.dragBy(delta * direction / widthPx)
+=======
+                        onDragCancel = {
+                            lastDragZone = null
+                            state.cancelDrag()
+                        },
+                    ) { change, delta ->
+                        change.consume()
+                        cumulativeX += delta
+                        velocityTracker.addPosition(change.uptimeMillis, Offset(cumulativeX, 0f))
+                        state.dragBy(delta * direction / widthPx)
+                        val currentZone = state.dragPreviewZone()
+                        if (currentZone != null && lastDragZone != null && currentZone != lastDragZone) {
+                            haptic(com.android.purebilibili.core.util.HapticType.LIGHT)
+                        }
+                        lastDragZone = currentZone
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     }
                 }
                 .clickable(onClickLabel = restore) {

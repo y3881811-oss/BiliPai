@@ -74,6 +74,10 @@ import java.util.UUID
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 /**
  * Import an external playlist, match its tracks to Bilibili videos, and save the local playlist.
@@ -786,12 +790,20 @@ fun ExternalPlaylistImportDialog(
             title = { Text(stringResource(R.string.w13_aud_cancel_match_title)) },
             text = { Text(stringResource(R.string.w13_aud_cancel_match_msg)) },
             confirmButton = {
+<<<<<<< HEAD
                 TextButton(onClick = { cancelMatchAndReset() }) {
+=======
+                AppDialogAction(onClick = { cancelMatchAndReset() }) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     Text(stringResource(R.string.w13_aud_cancel_match))
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 TextButton(onClick = { showCancelMatchConfirm = false }) {
+=======
+                AppDialogAction(onClick = { showCancelMatchConfirm = false }) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     Text(stringResource(R.string.w13_aud_resume_match))
                 }
             },
@@ -937,7 +949,11 @@ private fun FavoriteFolderPickerDialog(
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             TextButton(
+=======
+            AppDialogAction(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 onClick = { if (favoriting) onStop() else onStart() },
                 enabled = favoriting || (matchedCount > 0 && selectedIds.isNotEmpty()),
             ) {
@@ -953,7 +969,11 @@ private fun FavoriteFolderPickerDialog(
             }
         },
         dismissButton = {
+<<<<<<< HEAD
             TextButton(onClick = onBack, enabled = !favoriting) { Text(stringResource(R.string.w13_back)) }
+=======
+            AppDialogAction(onClick = onBack, enabled = !favoriting) { Text(stringResource(R.string.w13_back)) }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         },
     )
 }

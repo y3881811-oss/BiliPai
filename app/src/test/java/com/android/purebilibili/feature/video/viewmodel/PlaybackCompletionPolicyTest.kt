@@ -2,8 +2,11 @@ package com.android.purebilibili.feature.video.viewmodel
 
 import androidx.media3.common.Player
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import com.android.purebilibili.core.store.AutoExitFullscreenMode
 import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 import com.android.purebilibili.data.model.response.Page
@@ -13,7 +16,10 @@ import com.android.purebilibili.feature.video.playback.next.resolvePageWatchTarg
 import com.android.purebilibili.feature.video.playback.coordinator.PlaybackCoordinator
 import com.android.purebilibili.feature.video.playback.session.PlaybackSessionStore
 import com.android.purebilibili.feature.video.ui.section.shouldAutoExitFullscreenOnPlaybackEnded
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -151,7 +157,10 @@ class PlaybackCompletionPolicyTest {
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
     @Test
     fun reversedPartsExitOnlyWhenPlaybackActuallyStops() {
@@ -189,5 +198,8 @@ class PlaybackCompletionPolicyTest {
             PiliPlaybackOrder.setReversed(0L, bvid, false)
         }
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 }

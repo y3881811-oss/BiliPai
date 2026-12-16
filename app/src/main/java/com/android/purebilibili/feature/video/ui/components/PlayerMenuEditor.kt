@@ -36,6 +36,10 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 internal const val PLAYER_MENU_EDITOR_TITLE = "自定义菜单"
 
@@ -166,10 +170,17 @@ internal fun <Entry : PlayerMenuEntry> PlayerMenuEditor(
             onDismissRequest = { exitGuard.resolve(discard = false) },
             title = { AppText(stringResource(R.string.w9v_menu_discard_title)) },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { exitGuard.resolve(discard = true) }) { AppText(stringResource(R.string.w9v_menu_discard)) }
             },
             dismissButton = {
                 AppTextButton(onClick = { exitGuard.resolve(discard = false) }) { AppText(stringResource(R.string.w9v_menu_continue_editing)) }
+=======
+                AppDialogAction(onClick = { exitGuard.resolve(discard = true) }) { AppText(stringResource(R.string.w9v_menu_discard)) }
+            },
+            dismissButton = {
+                AppDialogAction(onClick = { exitGuard.resolve(discard = false) }) { AppText(stringResource(R.string.w9v_menu_continue_editing)) }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             },
         )
     }
@@ -357,7 +368,11 @@ internal fun <Entry : PlayerMenuEntry> PlayerMenuEditor(
                 title = { AppText(stringResource(R.string.w9v_save_failed)) },
                 text = { AppText(stringResource(R.string.w9v_menu_save_failed_body)) },
                 confirmButton = {
+<<<<<<< HEAD
                     AppTextButton(onClick = { saveFailed = false }) { AppText(stringResource(R.string.w9v_got_it)) }
+=======
+                    AppDialogAction(onClick = { saveFailed = false }) { AppText(stringResource(R.string.w9v_got_it)) }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 },
             )
         }

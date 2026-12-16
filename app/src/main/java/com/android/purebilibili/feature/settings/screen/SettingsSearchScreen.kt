@@ -23,12 +23,18 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import androidx.compose.runtime.mutableStateOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.android.purebilibili.feature.settings.warmSettingsSearchCatalog
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -127,6 +133,7 @@ fun SettingsSearchScreen(
             adaptiveInfo = com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo.current,
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
         val context = LocalContext.current
         val localeSignature = LocalConfiguration.current.locales.toLanguageTags()
         val localizedAliasesBySettingId = remember(context, localeSignature) {
@@ -163,6 +170,9 @@ fun SettingsSearchScreen(
 =======
         val searchResults = rememberSettingsSearchResults(searchQuery, foldableUnfoldEffectSupported)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        val searchResults = rememberSettingsSearchResults(searchQuery, foldableUnfoldEffectSupported)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         AppLazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
@@ -175,10 +185,14 @@ fun SettingsSearchScreen(
             when {
                 searchQuery.isBlank() -> {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     item(key = "hidden_gems") {
 =======
                     item(key = "hidden_gems", contentType = "hidden_gems") {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    item(key = "hidden_gems", contentType = "hidden_gems") {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                         EntranceGroup(startWhen = rootEntranceStartWhen) {
                             SettingsRootCategoryEntranceSection {
                                 com.android.purebilibili.feature.settings.SettingsHiddenGemsSpotlightCard(
@@ -191,10 +205,14 @@ fun SettingsSearchScreen(
                         }
                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
                     item(key = "quick_topics") {
 =======
                     item(key = "quick_topics", contentType = "quick_topics") {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    item(key = "quick_topics", contentType = "quick_topics") {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                         EntranceGroup(startWhen = rootEntranceStartWhen) {
                             SettingsRootCategoryEntranceSection {
                                 SettingsSearchQuickTopicsSection(
@@ -207,10 +225,14 @@ fun SettingsSearchScreen(
                         }
                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
                     item(key = "history") {
 =======
                     item(key = "history", contentType = "history") {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    item(key = "history", contentType = "history") {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                         EntranceGroup(startWhen = rootEntranceStartWhen) {
                             SettingsRootCategoryEntranceSection {
                                 SettingsSearchHistorySection(
@@ -227,13 +249,19 @@ fun SettingsSearchScreen(
                     }
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
                 searchResults.isEmpty() -> item(key = "empty") {
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 searchResults == null -> item(key = "searching", contentType = "searching") {
                     DelayedSearchProgress()
                 }
                 searchResults.isEmpty() -> item(key = "empty", contentType = "empty") {
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     SettingsSearchEmptyState(
                         onClearQuery = { searchInput.clearText() },
                         modifier = Modifier.fillMaxWidth(),
@@ -272,7 +300,10 @@ fun SettingsSearchScreen(
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 @Composable
 private fun DelayedSearchProgress() {
@@ -330,4 +361,7 @@ private fun buildSettingsAliases(context: android.content.Context): Map<String, 
             if (terms.isNotEmpty()) put(settingId, terms)
         }
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c

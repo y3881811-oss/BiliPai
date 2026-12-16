@@ -1,5 +1,10 @@
 package com.android.purebilibili.feature.home
 
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.snapshots.Snapshot
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import com.android.purebilibili.core.util.BackgroundLane
 import com.android.purebilibili.core.util.ImageLoadPriority
 import kotlinx.coroutines.CompletableDeferred
@@ -20,7 +25,39 @@ import kotlin.test.assertTrue
 class HomeCoverPreloadSchedulerTest {
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+    fun reversingWithinTheSameRowAndStoppingBypassesTheScrollThrottle() = runTest {
+        val visible = mutableStateOf<IntRange?>(10..13)
+        val motion = mutableStateOf(HomeCoverScrollMotion(true, HomeScrollDirection.FORWARD))
+        val windows = MutableStateFlow(HomeCoverPreloadWindow())
+        val producer = launch {
+            produceHomeCoverPreloadWindows(
+                motion = { motion.value }, visibleVideoRange = visible, visibleItemCount = { 4 },
+                totalItemCount = 30, columns = 2, isLowRamDevice = false, isMeteredNetwork = false,
+                maxItems = 12, windowFlow = windows,
+            )
+        }
+        runCurrent()
+        assertEquals(14..15, windows.value.near)
+        Snapshot.withMutableSnapshot { motion.value = HomeCoverScrollMotion(true, HomeScrollDirection.BACKWARD) }
+        runCurrent()
+        assertEquals(8..9, windows.value.near)
+        assertTrue(windows.value.backward)
+        assertEquals(null, windows.value.far)
+        Snapshot.withMutableSnapshot { motion.value = motion.value.copy(scrolling = false) }
+        runCurrent()
+        assertEquals(4..7, windows.value.far)
+        assertEquals(0L, testScheduler.currentTime)
+        Snapshot.withMutableSnapshot { visible.value = null }
+        runCurrent()
+        assertTrue(windows.value.isEmpty)
+        producer.cancelAndJoin()
+    }
+
+    @Test
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     fun backwardScrollLoadsClosestFirstAndRefreshesRecentlyUsedCovers() = runTest {
         val windows = MutableStateFlow(resolveHomeCoverPreloadWindow(
             visibleVideoRange = 10..13, totalItemCount = 30, columns = 2, visibleRowCount = 2,
@@ -47,7 +84,10 @@ class HomeCoverPreloadSchedulerTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     fun nearLaneProgressesWhileFarLaneWaitsAndLoads() = runTest {
         val windows = MutableStateFlow(HomeCoverPreloadWindow(far = 3..3))
         val started = mutableListOf<Pair<BackgroundLane, Int>>()

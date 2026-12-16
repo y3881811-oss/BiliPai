@@ -80,6 +80,10 @@ import kotlinx.coroutines.withContext
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.ContainerLevel
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 
 enum class DanmakuSettingsPanelAnchor {
@@ -1317,12 +1321,20 @@ private fun DanmakuBlockManagerDialog(
             title = { AppText(stringResource(R.string.vp_dm_delete_rule_title)) },
             text = { AppText(stringResource(R.string.vp_dm_delete_rule_confirm, currentRules.getOrNull(index).orEmpty())) },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = {
+=======
+                AppDialogAction(onClick = {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     updateCurrentRules { rules -> rules.filterIndexed { ruleIndex, _ -> ruleIndex != index } }
                     pendingDeleteIndex = null
                 }) { AppText(stringResource(R.string.common_confirm)) }
             },
+<<<<<<< HEAD
             dismissButton = { AppTextButton(onClick = { pendingDeleteIndex = null }) { AppText(stringResource(R.string.common_cancel)) } },
+=======
+            dismissButton = { AppDialogAction(onClick = { pendingDeleteIndex = null }) { AppText(stringResource(R.string.common_cancel)) } },
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         )
     }
     pendingEditIndex?.let { index ->
@@ -1331,7 +1343,11 @@ private fun DanmakuBlockManagerDialog(
             title = { AppText(stringResource(if (selectedTabIndex == 0) R.string.vp_dm_edit_keyword_title else R.string.vp_dm_edit_regex_title)) },
             text = { AppOutlinedTextField(value = editRuleValue, onValueChange = { editRuleValue = it }, singleLine = true) },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = {
+=======
+                AppDialogAction(onClick = {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     val candidate = editRuleValue.trim()
                     val normalized = if (selectedTabIndex == 1) normalizeDanmakuRegexManagerInput(candidate) ?: candidate else candidate
                     if (candidate.isBlank() || normalized == currentRules.getOrNull(index)) {
@@ -1342,7 +1358,11 @@ private fun DanmakuBlockManagerDialog(
                     }
                 }) { AppText(stringResource(R.string.common_confirm)) }
             },
+<<<<<<< HEAD
             dismissButton = { AppTextButton(onClick = { pendingEditIndex = null }) { AppText(stringResource(R.string.common_cancel)) } },
+=======
+            dismissButton = { AppDialogAction(onClick = { pendingEditIndex = null }) { AppText(stringResource(R.string.common_cancel)) } },
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         )
     }
 
@@ -1378,7 +1398,11 @@ private fun DanmakuBlockManagerDialog(
                 }
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppButton(
+=======
+                AppDialogAction(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     onClick = {
                         keywordRules = (keywordRules + sections.keywordRules).distinct()
                         regexRules = (regexRules + sections.regexRules).distinct()
@@ -1391,7 +1415,11 @@ private fun DanmakuBlockManagerDialog(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { pendingImportResult = null }) {
+=======
+                AppDialogAction(onClick = { pendingImportResult = null }) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     AppText(stringResource(R.string.common_cancel))
                 }
             }

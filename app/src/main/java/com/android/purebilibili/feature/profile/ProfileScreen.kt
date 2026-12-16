@@ -281,6 +281,11 @@ import kotlinx.coroutines.launch
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.ContainerLevel
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+import com.android.purebilibili.core.ui.AppDialogActionTone
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 
 internal fun shouldEnableProfileHeaderLoginClick(isLogin: Boolean): Boolean = !isLogin
@@ -1480,11 +1485,14 @@ private fun ProfileSpaceContent(
     var showEditDialog by rememberSaveable(user.mid) { mutableStateOf(initialEditAccount) }
     var avatarPreview by remember(user.mid) { mutableStateOf<String?>(null) }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val avatarSourceRect = rememberImagePreviewSourceRect()
     val openAvatarPreview: () -> Unit = {
         if (user.face.isNotBlank()) {
             prepareImagePreviewSourceTransition(avatarSourceRect.value)
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     var avatarPreviewSourceRect by remember(user.mid) { mutableStateOf<Rect?>(null) }
     val avatarPreviewSourceKey = "profile_avatar_${user.mid}"
     val avatarSourceRect = rememberImagePreviewSourceRect()
@@ -1493,7 +1501,10 @@ private fun ProfileSpaceContent(
             val snapshotRect = avatarSourceRect.value
             avatarPreviewSourceRect = snapshotRect
             prepareImagePreviewSourceTransition(snapshotRect, sourceKey = avatarPreviewSourceKey)
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             avatarPreview = user.face
         }
     }
@@ -1562,12 +1573,15 @@ private fun ProfileSpaceContent(
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     avatarPreview?.let { image ->
         val density = LocalDensity.current
         val radius = avatarSourceRect.value?.let { with(density) { (minOf(it.width, it.height) / 2f).toDp().value } } ?: 0f
         ImagePreviewDialog(images = listOf(image), initialIndex = 0, sourceRect = avatarSourceRect.value,
             sourceCornerRadiusDp = radius, onDismiss = { avatarPreview = null })
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     var isExpandedAvatarVisible by remember(user.mid) { mutableStateOf(false) }
     avatarPreview?.let { image ->
         val density = LocalDensity.current
@@ -1588,7 +1602,10 @@ private fun ProfileSpaceContent(
                 avatarPreviewSourceRect = null
             },
         )
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     }
     accountAvatarCrop?.let { source ->
         com.android.purebilibili.feature.dynamic.components.DynamicImageCropDialog(
@@ -1641,7 +1658,11 @@ private fun ProfileSpaceContent(
                 }
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { showAccountSexDialog = false }) {
+=======
+                AppDialogAction(onClick = { showAccountSexDialog = false }) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     AppText(stringResource(R.string.common_cancel))
                 }
             }
@@ -1708,7 +1729,11 @@ private fun ProfileSpaceContent(
             title = { AppText(stringResource(R.string.profile_pick_photo_title), fontWeight = FontWeight.Bold) },
             text = { AppText(stringResource(R.string.profile_pick_photo_message)) },
             confirmButton = {
+<<<<<<< HEAD
                 AppButton(
+=======
+                AppDialogAction(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     onClick = {
                         showPhotoPickerDialog = false
                         photoPickerLauncher.launch(
@@ -1720,7 +1745,11 @@ private fun ProfileSpaceContent(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { showPhotoPickerDialog = false }) {
+=======
+                AppDialogAction(onClick = { showPhotoPickerDialog = false }) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     AppText(stringResource(R.string.common_cancel))
                 }
             }
@@ -1820,17 +1849,30 @@ private fun ProfileSpaceContent(
         },
         wallpaperBoundaryPx = profileStatsTopProvider.takeIf { globalWallpaperVisible },
     )
+<<<<<<< HEAD
     val photoConnection = rememberProfileAvatarExpansionConnection(
 <<<<<<< HEAD
         photoState, mobileListState, photoExpansionEnabled, photoRangeProvider, user.face,
 =======
+=======
+    val pullExpandContext = LocalContext.current
+    val pullExpandFullImageEnabled by remember(pullExpandContext) {
+        com.android.purebilibili.core.store.ContentDisplayPreferences
+            .profileSpacePullExpandFullImage(pullExpandContext)
+    }.collectAsStateWithLifecycle(initialValue = true)
+    val photoConnection = rememberProfileAvatarExpansionConnection(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         state = photoState,
         listState = mobileListState,
         enabled = photoExpansionEnabled,
         rangeProvider = photoRangeProvider,
         photoUrl = user.face,
+<<<<<<< HEAD
         onExpandToFullPreview = openAvatarPreview,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        onExpandToFullPreview = openAvatarPreview.takeIf { pullExpandFullImageEnabled },
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     )
     val photoScope = rememberCoroutineScope()
     val photoMotion = com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current &&
@@ -1841,9 +1883,22 @@ private fun ProfileSpaceContent(
     }
     val photoVisible by remember(photoState) { derivedStateOf { photoState.offsetPx > 0f } }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     SideEffect { isExpandedAvatarVisible = photoVisible }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    SideEffect { isExpandedAvatarVisible = photoVisible }
+    // 全图预览展开接管后（或关闭瞬间）静默归位过拉位移，避免展开时底图反向回弹、关闭时精准落回方图。
+    LaunchedEffect(avatarPreview) {
+        if (avatarPreview != null) {
+            kotlinx.coroutines.delay(220L)
+            photoState.releaseFullPreviewHold()
+        } else {
+            photoState.releaseFullPreviewHold()
+        }
+    }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     androidx.activity.compose.BackHandler(enabled = photoVisible) { collapsePhoto() }
     val photoResetRequest = rememberUpdatedState(scrollToTopRequestId to space.selectedTab)
     LaunchedEffect(photoState) {
@@ -3615,10 +3670,19 @@ private fun ProfileFavoriteFolderStrip(
     onFolderClick: (Long, Long, String) -> Unit,
     contentChrome: ProfileContentChrome
 ) {
+<<<<<<< HEAD
     ProfileSpaceSection(
         title = stringResource(R.string.bottom_nav_favorite),
         count = count,
         onMoreClick = onMoreClick,
+=======
+    val moreControl = rememberSystemWindowNavigationControl(BiliPaiNavKey.Favorite, ButtonDefaults.textShape, onMoreClick)
+    ProfileSpaceSection(
+        title = stringResource(R.string.bottom_nav_favorite),
+        count = count,
+        onMoreClick = moreControl.onClick,
+        moreModifier = moreControl.modifier,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         textColor = contentChrome.onSurfaceColor
     ) {
         folders.take(6).forEach { folder ->
@@ -3627,6 +3691,10 @@ private fun ProfileFavoriteFolderStrip(
                 subtitle = stringResource(R.string.profile_folder_item_count, folder.media_count),
                 imageUrl = folder.cover,
                 contentChrome = contentChrome,
+<<<<<<< HEAD
+=======
+                transitionTarget = BiliPaiNavKey.SeasonSeriesDetail("favorite", folder.id, ownerMid, folder.title),
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 onClick = { onFolderClick(folder.id, ownerMid, folder.title) }
             )
         }
@@ -3793,7 +3861,14 @@ private fun ProfileSpacePosterCard(
     val cardWidth = cardTokens.widthDp.dp
     val coverHeight = resolveProfileCardCoverHeightDp(cardTokens).dp
     val cardHeight = resolveProfileCardHeightDp(cardTokens).dp
+<<<<<<< HEAD
     val transition = if (transitionTarget != null) {
+=======
+    val folderControl = if (transitionTarget is BiliPaiNavKey.SeasonSeriesDetail) {
+        rememberSystemWindowNavigationControl(transitionTarget, cardShape, onClick)
+    } else null
+    val transition = if (transitionTarget != null && folderControl == null) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         val density = LocalDensity.current
         val direction = LocalLayoutDirection.current
         val cornerRadius = with(density) {
@@ -3814,9 +3889,15 @@ private fun ProfileSpacePosterCard(
         modifier = Modifier
             .width(cardWidth)
             .height(cardHeight)
+<<<<<<< HEAD
             .then(transition?.modifier ?: Modifier)
             .clip(cardShape)
             .clickable(onClick = transition?.onClick ?: onClick),
+=======
+            .then(folderControl?.modifier ?: transition?.modifier ?: Modifier)
+            .clip(cardShape)
+            .clickable(onClick = folderControl?.onClick ?: transition?.onClick ?: onClick),
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         shape = cardShape,
         color = contentChrome.cardMetadataColor,
         border = BorderStroke(0.5.dp, contentChrome.cardBorderColor),
@@ -3893,6 +3974,10 @@ private fun ProfileFavoriteFolderList(ownerMid: Long, folders: List<FavFolder>, 
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 folders.forEach { folder ->
                     ProfileSpaceListRow(
+<<<<<<< HEAD
+=======
+                        target = BiliPaiNavKey.SeasonSeriesDetail("favorite", folder.id, ownerMid, folder.title),
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                         title = folder.title,
                         subtitle = stringResource(R.string.profile_folder_item_count, folder.media_count),
                         imageUrl = folder.cover,
@@ -3910,6 +3995,10 @@ private fun ProfileFavoriteFolderList(ownerMid: Long, folders: List<FavFolder>, 
                 folders.forEach { folder ->
                     Box(modifier = Modifier.width(cellWidth)) {
                         ProfileSpaceListRow(
+<<<<<<< HEAD
+=======
+                            target = BiliPaiNavKey.SeasonSeriesDetail("favorite", folder.id, ownerMid, folder.title),
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                             title = folder.title,
                             subtitle = stringResource(R.string.profile_folder_item_count, folder.media_count),
                             imageUrl = folder.cover,
@@ -4147,17 +4236,30 @@ private fun ProfileDynamicCard(
             title = { AppText(action.title) },
             text = { AppText(action.content) },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     onClick = {
                         pendingDeleteAction = null
                         onDeleteClick(action)
                     }
+<<<<<<< HEAD
                 ) {
                     AppText(action.confirmText, color = AppContentColors.error())
                 }
             },
             dismissButton = {
                 AppTextButton(onClick = { pendingDeleteAction = null }) {
+=======
+                , tone = AppDialogActionTone.DESTRUCTIVE) {
+                    AppText(action.confirmText)
+                }
+            },
+            dismissButton = {
+                AppDialogAction(onClick = { pendingDeleteAction = null }) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     AppText(action.cancelText)
                 }
             }
@@ -4462,12 +4564,30 @@ private fun ProfileDynamicAction(icon: ImageVector, text: String) {
 }
 
 @Composable
+<<<<<<< HEAD
 private fun ProfileSpaceListRow(title: String, subtitle: String, imageUrl: String, onClick: () -> Unit) {
     AppSurface(
         modifier = Modifier
             .fillMaxWidth()
             .clip(AppShapes.container(ContainerLevel.Chip))
             .clickable(onClick = onClick),
+=======
+private fun ProfileSpaceListRow(
+    target: BiliPaiNavKey.SeasonSeriesDetail,
+    title: String,
+    subtitle: String,
+    imageUrl: String,
+    onClick: () -> Unit,
+) {
+    val shape = AppShapes.container(ContainerLevel.Chip)
+    val control = rememberSystemWindowNavigationControl(target, shape, onClick)
+    AppSurface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(control.modifier)
+            .clip(shape)
+            .clickable(onClick = control.onClick),
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.42f),
         shadowElevation = 0.dp
     ) {
@@ -4578,7 +4698,11 @@ private fun ProfileEditAccountDialog(
                 }
             }
         },
+<<<<<<< HEAD
         confirmButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.common_close)) } },
+=======
+        confirmButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.common_close)) } },
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     )
 }
 
@@ -4669,8 +4793,13 @@ private fun ProfileAvatarConfirmDialog(
                 )
             }
         },
+<<<<<<< HEAD
         confirmButton = { AppButton(onClick = onConfirm) { AppText(stringResource(R.string.profile_submit_avatar)) } },
         dismissButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.common_cancel)) } },
+=======
+        confirmButton = { AppDialogAction(onClick = onConfirm) { AppText(stringResource(R.string.profile_submit_avatar)) } },
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.common_cancel)) } },
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     )
 }
 
@@ -4697,8 +4826,13 @@ private fun ProfileAccountSignDialog(
                 modifier = Modifier.fillMaxWidth(),
             )
         },
+<<<<<<< HEAD
         confirmButton = { AppButton(onClick = { onSave(sign) }, enabled = error == null && sign != initialValue) { AppText(stringResource(R.string.common_submit)) } },
         dismissButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.common_cancel)) } },
+=======
+        confirmButton = { AppDialogAction(onClick = { onSave(sign) }, enabled = error == null && sign != initialValue) { AppText(stringResource(R.string.common_submit)) } },
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.common_cancel)) } },
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     )
 }
 
@@ -4750,8 +4884,13 @@ private fun ProfileAccountFieldDialog(
                 )
             }
         },
+<<<<<<< HEAD
         confirmButton = { AppButton(onClick = { onSubmit(trimmed) }, enabled = valid) { AppText(stringResource(R.string.profile_confirm_edit)) } },
         dismissButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.common_cancel)) } }
+=======
+        confirmButton = { AppDialogAction(onClick = { onSubmit(trimmed) }, enabled = valid) { AppText(stringResource(R.string.profile_confirm_edit)) } },
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.common_cancel)) } }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     )
 }
 
@@ -5032,7 +5171,11 @@ private fun MobileProfileContent(
                 )
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppButton(
+=======
+                AppDialogAction(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     onClick = {
                         showPhotoPickerDialog = false
                         photoPickerLauncher.launch(
@@ -5044,7 +5187,11 @@ private fun MobileProfileContent(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { showPhotoPickerDialog = false }) {
+=======
+                AppDialogAction(onClick = { showPhotoPickerDialog = false }) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     AppText(stringResource(R.string.common_cancel))
                 }
             }
@@ -7173,7 +7320,11 @@ fun ProfileTripleActionEntry(
             title = { AppText(stringResource(R.string.profile_triple_success_title)) },
             text = { AppText(stringResource(R.string.profile_triple_success_message)) },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = {
+=======
+                AppDialogAction(onClick = {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     showDialog = false
                     onVipClick()
                 }) {
@@ -7181,7 +7332,11 @@ fun ProfileTripleActionEntry(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = {
+=======
+                AppDialogAction(onClick = {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     showDialog = false
                     on4KClick()
                 }) {

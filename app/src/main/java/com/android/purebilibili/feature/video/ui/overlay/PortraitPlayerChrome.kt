@@ -96,7 +96,11 @@ internal fun PortraitPlayerMetadata(
             episodeLabel?.let { it to onEpisodeClick },
             collectionLabel?.let { it to onCollectionClick },
         ).forEach { (label, onClick) ->
+<<<<<<< HEAD
             // 只有玻璃开启时添加外壳；原生信息区直接显示选集入口。
+=======
+            // 玻璃模式保留分组按压反馈。
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             PlayerControlGlassGroup(enabled = LocalPlayerControlGlassEnabled.current) {
                 Row(
                     modifier = Modifier

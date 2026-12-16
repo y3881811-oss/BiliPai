@@ -806,7 +806,12 @@ interface BilibiliApi {
         @retrofit2.http.Field("emoticonOptions") emoticonOptions: String? = null,
         @retrofit2.http.Field("rnd") rnd: Long = System.currentTimeMillis() / 1000,
         @retrofit2.http.Field("csrf") csrf: String,
+<<<<<<< HEAD
         @retrofit2.http.Field("csrf_token") csrfToken: String
+=======
+        @retrofit2.http.Field("csrf_token") csrfToken: String,
+        @retrofit2.http.Tag accountSession: AccountCookieSession,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     ): SimpleApiResponse
 
 
@@ -825,7 +830,12 @@ interface BilibiliApi {
         @retrofit2.http.Field("room_id") roomId: Long,
         @retrofit2.http.Field("platform") platform: String = "pc",
         @retrofit2.http.Field("csrf") csrf: String,
+<<<<<<< HEAD
         @retrofit2.http.Field("csrf_token") csrfToken: String
+=======
+        @retrofit2.http.Field("csrf_token") csrfToken: String,
+        @retrofit2.http.Tag accountSession: AccountCookieSession,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     ): SimpleApiResponse
 
     //  [新增] 获取直播弹幕表情
@@ -842,7 +852,12 @@ interface BilibiliApi {
         @retrofit2.http.Field("roomid") roomId: Long,
         @retrofit2.http.Field("type") type: Int,
         @retrofit2.http.Field("csrf") csrf: String,
+<<<<<<< HEAD
         @retrofit2.http.Field("csrf_token") csrfToken: String
+=======
+        @retrofit2.http.Field("csrf_token") csrfToken: String,
+        @retrofit2.http.Tag accountSession: AccountCookieSession,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     ): SimpleApiResponse
 
     @GET("https://api.live.bilibili.com/xlive/web-room/v1/index/getInfoByUser")
@@ -865,18 +880,39 @@ interface BilibiliApi {
 
     @FormUrlEncoded
     @POST("https://api.live.bilibili.com/xlive/app-ucenter/v1/fansMedal/wear")
+<<<<<<< HEAD
     suspend fun wearLiveMedal(@FieldMap fields: Map<String, String>): SimpleApiResponse
 
     @FormUrlEncoded
     @POST("https://api.live.bilibili.com/xlive/app-ucenter/v1/fansMedal/take_off")
     suspend fun takeOffLiveMedal(@FieldMap fields: Map<String, String>): SimpleApiResponse
+=======
+    suspend fun wearLiveMedal(
+        @FieldMap fields: Map<String, String>,
+        @retrofit2.http.Tag accountSession: AccountCookieSession,
+    ): SimpleApiResponse
+
+    @FormUrlEncoded
+    @POST("https://api.live.bilibili.com/xlive/app-ucenter/v1/fansMedal/take_off")
+    suspend fun takeOffLiveMedal(
+        @FieldMap fields: Map<String, String>,
+        @retrofit2.http.Tag accountSession: AccountCookieSession,
+    ): SimpleApiResponse
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
     @GET("https://api.live.bilibili.com/xlive/web-ucenter/v1/labs/ConfigPlugs")
     suspend fun getLiveMedalVisibility(): ResponseBody
 
     @FormUrlEncoded
     @POST("https://api.live.bilibili.com/xlive/web-ucenter/v1/labs/EditPlugs")
+<<<<<<< HEAD
     suspend fun updateLiveMedalVisibility(@FieldMap fields: Map<String, String>): SimpleApiResponse
+=======
+    suspend fun updateLiveMedalVisibility(
+        @FieldMap fields: Map<String, String>,
+        @retrofit2.http.Tag accountSession: AccountCookieSession,
+    ): SimpleApiResponse
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
     @retrofit2.http.FormUrlEncoded
     @retrofit2.http.POST("https://api.live.bilibili.com/liveact/user_silent")
@@ -893,7 +929,12 @@ interface BilibiliApi {
     suspend fun addLiveShieldKeyword(
         @retrofit2.http.Field("keyword") keyword: String,
         @retrofit2.http.Field("csrf") csrf: String,
+<<<<<<< HEAD
         @retrofit2.http.Field("csrf_token") csrfToken: String
+=======
+        @retrofit2.http.Field("csrf_token") csrfToken: String,
+        @retrofit2.http.Tag accountSession: AccountCookieSession,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     ): SimpleApiResponse
 
     @retrofit2.http.FormUrlEncoded
@@ -901,7 +942,12 @@ interface BilibiliApi {
     suspend fun deleteLiveShieldKeyword(
         @retrofit2.http.Field("keyword") keyword: String,
         @retrofit2.http.Field("csrf") csrf: String,
+<<<<<<< HEAD
         @retrofit2.http.Field("csrf_token") csrfToken: String
+=======
+        @retrofit2.http.Field("csrf_token") csrfToken: String,
+        @retrofit2.http.Tag accountSession: AccountCookieSession,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     ): SimpleApiResponse
 
     @retrofit2.http.FormUrlEncoded
@@ -920,7 +966,12 @@ interface BilibiliApi {
         @retrofit2.http.Field("id_str") idStr: String,
         @retrofit2.http.Field("csrf") csrf: String,
         @retrofit2.http.Field("csrf_token") csrfToken: String,
+<<<<<<< HEAD
         @retrofit2.http.Field("visit_id") visitId: String = ""
+=======
+        @retrofit2.http.Field("visit_id") visitId: String = "",
+        @retrofit2.http.Tag accountSession: AccountCookieSession,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     ): SimpleApiResponse
 
     @retrofit2.http.FormUrlEncoded
@@ -938,7 +989,12 @@ interface BilibiliApi {
         @retrofit2.http.Field("id_str") idStr: String,
         @retrofit2.http.Field("csrf") csrf: String,
         @retrofit2.http.Field("csrf_token") csrfToken: String,
+<<<<<<< HEAD
         @retrofit2.http.Field("visit_id") visitId: String = ""
+=======
+        @retrofit2.http.Field("visit_id") visitId: String = "",
+        @retrofit2.http.Tag accountSession: AccountCookieSession,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     ): SimpleApiResponse
 
     @GET("https://api.live.bilibili.com/av/v1/SuperChat/getMessageList")
@@ -997,9 +1053,15 @@ interface BilibiliApi {
     @GET("x/player/wbi/playurl")
     suspend fun getPlayUrlHtml5(@QueryMap params: Map<String, String>): PlayUrlResponse
     
+<<<<<<< HEAD
     //  [新增] 上报播放心跳（记录播放历史）
     @retrofit2.http.FormUrlEncoded
     @POST("x/click-interface/web/heartbeat")
+=======
+    //  官方客户端心跳
+    @retrofit2.http.FormUrlEncoded
+    @POST("x/report/heartbeat/mobile")
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     suspend fun reportHeartbeat(
         @retrofit2.http.FieldMap fields: Map<String, String>
     ): BaseResponse
@@ -1745,6 +1807,7 @@ interface SearchApi {
     ): com.android.purebilibili.data.model.response.SearchRecommendResponse
 
     //  综合搜索 (不支持排序)
+<<<<<<< HEAD
     @Headers(
         "Origin: https://search.bilibili.com",
         "Referer: https://search.bilibili.com/"
@@ -1820,6 +1883,83 @@ interface SearchApi {
     )
     @GET("x/web-interface/wbi/search/type")
     suspend fun searchPhoto(@QueryMap params: Map<String, String>): com.android.purebilibili.data.model.response.SearchPhotoResponse
+=======
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/all/v2")
+    suspend fun searchAll(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.SearchAllResponse
+    
+    //  [修复] 分类搜索 - 支持排序和时长筛选
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun search(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): SearchTypeResponse
+    
+    //  [新增] UP主搜索 - 专用解析
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun searchUp(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.SearchUpResponse
+    
+    //  [新增] 番剧搜索 - search_type=media_bangumi
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun searchBangumi(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.BangumiSearchResponse
+
+    //  [新增] 影视搜索 - search_type=media_ft
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun searchMediaFt(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.BangumiSearchResponse
+    
+    //  [新增] 直播搜索 - search_type=live_room
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun searchLive(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.LiveRoomSearchResponse
+
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun searchLiveUser(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.SearchLiveUserResponse
+
+    //  [新增] 专栏搜索 - search_type=article
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun searchArticle(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.SearchArticleResponse
+
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun searchTopic(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.SearchTopicResponse
+
+    @Headers("Origin: https://search.bilibili.com")
+    @GET("x/web-interface/wbi/search/type")
+    suspend fun searchPhoto(
+        @QueryMap params: Map<String, String>,
+        @retrofit2.http.Header("Referer") referer: String = "https://search.bilibili.com/",
+    ): com.android.purebilibili.data.model.response.SearchPhotoResponse
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     
     //  搜索建议/联想
     @GET("https://s.search.bilibili.com/main/suggest")
@@ -3275,9 +3415,13 @@ interface MessageApi {
 
 object NetworkModule {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Volatile
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    @Volatile
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     var appContext: Context? = null
         private set
     private val appSessionCookieJar = AppSessionCookieJar()
@@ -3304,6 +3448,7 @@ object NetworkModule {
         CoreNetworkRuntime.config = config
         appContext = context.applicationContext
 <<<<<<< HEAD
+<<<<<<< HEAD
         com.android.purebilibili.core.store.NetworkProxyStore.init(context.applicationContext)
         com.android.purebilibili.core.store.AppDohStore.init(context.applicationContext)
         com.android.purebilibili.core.store.GithubMirrorStore.init(context.applicationContext)
@@ -3311,6 +3456,8 @@ object NetworkModule {
     }
 
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         dnsNetworkMonitorScope.launch { prewarmNetworkSettings(context.applicationContext) }
         registerDnsInvalidationOnNetworkChange(context.applicationContext)
     }
@@ -3322,7 +3469,10 @@ object NetworkModule {
         com.android.purebilibili.core.store.GithubMirrorStore.init(context)
     }
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     private fun registerDnsInvalidationOnNetworkChange(context: Context) {
         if (!dnsNetworkCallbackRegistered.compareAndSet(false, true)) return
         val appContext = context.applicationContext
@@ -3634,12 +3784,15 @@ object NetworkModule {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     // HTTP 缓存目录必须落在应用私有 cacheDir；context 未就绪时不挂磁盘缓存，
     // 不能回退到 /tmp —— Android 上该路径不可写，okhttp3.Cache 重建目录会抛
     // "failed to create directory: /tmp/okhttp_cache" 并阻断清理缓存流程。
     private fun resolveHttpCacheDirectory(name: String): java.io.File? =
         appContext?.let { java.io.File(it.cacheDir, name) }
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     // HTTP 缓存目录必须落在应用私有 cacheDir，且仅由主进程独占；
     // 轻量后台进程（:message / :playback / :web）跳过磁盘缓存，避免多进程并发写同一 OkHttp DiskLruCache 导致 journal 损坏。
     // context 未就绪时不挂磁盘缓存，不能回退到 /tmp（Android 上不可写）。
@@ -3659,7 +3812,10 @@ object NetworkModule {
         }
         return processName.isNullOrBlank() || processName == context.packageName
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
     private val sharedConnectionPool = okhttp3.ConnectionPool(
         maxIdleConnections = 10,

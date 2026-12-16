@@ -1,5 +1,10 @@
 package com.android.purebilibili.feature.live
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.util.toUserFriendlyMessage
+
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import com.android.purebilibili.app.StatusBarScrollableContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -64,6 +69,10 @@ import com.android.purebilibili.core.util.localizedString
 
 @Composable
 fun LiveFollowingScreen(
+<<<<<<< HEAD
+=======
+    onLogin: () -> Unit,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     onBack: () -> Unit,
     onLiveClick: (Long, String, String) -> Unit
 ) {
@@ -95,6 +104,10 @@ fun LiveFollowingScreen(
     var items by remember { mutableStateOf<List<LiveRoom>>(emptyList()) }
     val coroutineScope = rememberCoroutineScope()
     val requests = remember { LiveBrowseRequestPolicy() }
+<<<<<<< HEAD
+=======
+    var pagesWithoutProgress by remember { mutableIntStateOf(0) }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
     fun mergeRooms(current: List<LiveRoom>, next: List<LiveRoom>, refresh: Boolean): List<LiveRoom> {
         return if (refresh) {
@@ -116,12 +129,26 @@ fun LiveFollowingScreen(
                 .onSuccess { page ->
                     if (!requests.succeed(request, page.nextPage)) return@onSuccess
                     val merged = mergeRooms(items, page.items, refresh)
+<<<<<<< HEAD
                     val advanced = refresh || page.items.isEmpty() || merged.size > items.size
                     items = merged
                     totalCount = page.totalCount
                     // 分页包含未开播主播；已收齐直播房间后不再遍历后面的未开播页。
                     val reachedLiveTotal = page.totalCount?.let { it > 0 && merged.size >= it } == true
                     hasMore = page.hasMore && advanced && !reachedLiveTotal
+=======
+                    val previousSize = if (refresh) 0 else items.size
+                    pagesWithoutProgress = when {
+                        merged.size > previousSize -> 0
+                        refresh -> 1
+                        else -> pagesWithoutProgress + 1
+                    }
+                    items = merged
+                    totalCount = page.totalCount
+                    // 分页包含未开播主播；已收齐直播房间后不再遍历后面的未开播页。
+                    val reachedLiveTotal = page.totalCount?.let { merged.size >= it } == true
+                    hasMore = page.hasMore && pagesWithoutProgress < 2 && !reachedLiveTotal
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     nextPage = page.nextPage
                     isLoading = false
                     isRefreshing = false
@@ -129,8 +156,13 @@ fun LiveFollowingScreen(
                 }
                 .onFailure {
                     if (!requests.fail(request)) return@onFailure
+<<<<<<< HEAD
                     if (refresh) error = it.message ?: localizedString(R.string.w12_live_following_load_failed, "加载关注直播失败")
                     else loadMoreError = it.message ?: localizedString(R.string.w12_load_more_failed, "加载更多失败")
+=======
+                    if (refresh) error = it.toUserFriendlyMessage(localizedString(R.string.w12_live_following_load_failed, "加载关注直播失败"))
+                    else loadMoreError = it.toUserFriendlyMessage(localizedString(R.string.w12_load_more_failed, "加载更多失败"))
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     isLoading = false
                     isRefreshing = false
                     isLoadingMore = false
@@ -145,8 +177,17 @@ fun LiveFollowingScreen(
         totalCount = null
         hasMore = false
         nextPage = 1
+<<<<<<< HEAD
         isLoading = true
         loadPage(refresh = true)
+=======
+        error = null
+        loadMoreError = null
+        isLoadingMore = false
+        isRefreshing = false
+        isLoading = accountIdentity.mid != null
+        if (isLoading) loadPage(refresh = true)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     }
 
     LiveGridPagination(
@@ -179,11 +220,21 @@ fun LiveFollowingScreen(
     ) { innerPadding ->
         AdaptivePullToRefreshBox(
             isRefreshing = isRefreshing,
+<<<<<<< HEAD
             onRefresh = { loadPage(refresh = true) },
+=======
+            onRefresh = { if (accountIdentity.mid != null) loadPage(refresh = true) },
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             indicatorTopInset = innerPadding.calculateTopPadding(),
             modifier = Modifier.fillMaxSize(),
         ) {
         when {
+<<<<<<< HEAD
+=======
+            accountIdentity.mid == null -> Box(Modifier.fillMaxSize().padding(innerPadding), contentAlignment = Alignment.Center) {
+                AppButton(onClick = onLogin) { AppText(stringResource(R.string.w12_go_login)) }
+            }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             isLoading -> ContentVideoGridSkeletonFixedColumns(
                 columns = gridColumns,
                 modifier = Modifier
@@ -220,6 +271,7 @@ fun LiveFollowingScreen(
                     verticalArrangement = Arrangement.spacedBy(metrics.cardSpaceDp.dp),
                 ) {
                     items(items, key = { it.roomid }, contentType = { "live_room" }) { item ->
+<<<<<<< HEAD
                         val card = LiveRoomCardUiModel(
                             roomId = item.roomid,
                             title = item.title,
@@ -229,6 +281,19 @@ fun LiveFollowingScreen(
                             viewerText = item.watchedShow?.textLarge.orEmpty(),
                             areaName = item.areaName,
                         )
+=======
+                        val card = remember(item) {
+                            LiveRoomCardUiModel(
+                                roomId = item.roomid,
+                                title = item.title,
+                                coverUrl = item.displayCover(),
+                                hostName = item.uname,
+                                viewerCount = item.viewerCount(),
+                                viewerText = item.watchedShow?.textLarge.orEmpty(),
+                                areaName = item.areaName,
+                            )
+                        }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                         LiveRoomCard(
                             model = card,
                             enableSharedCoverTransition = true,

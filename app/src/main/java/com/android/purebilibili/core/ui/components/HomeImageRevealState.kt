@@ -9,7 +9,11 @@ import com.android.purebilibili.core.ui.motion.continuityTween
 
 /** 每个图片身份仅对首次网络结果淡入；隐藏、失焦或关闭动效后直接完成，不在恢复时重播。 */
 internal class HomeImageRevealState {
+<<<<<<< HEAD
     private val progress = Animatable(0f)
+=======
+    private val progress by lazy(LazyThreadSafetyMode.NONE) { Animatable(0f) }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     private var receivedResult = false
     var pending by mutableStateOf(false)
         private set

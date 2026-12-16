@@ -2,6 +2,7 @@ package com.android.purebilibili.feature.video.screen
 
 import com.android.purebilibili.core.store.TabletCommentPanelWidthPreset
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.store.TabletSecondaryDefaultTab
 import com.android.purebilibili.core.util.AppFoldPosture
 import androidx.compose.runtime.compositionLocalOf
@@ -10,6 +11,10 @@ import androidx.compose.ui.graphics.Color
 import com.android.purebilibili.core.util.AppFoldPosture
 import androidx.compose.runtime.compositionLocalOf
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.core.util.AppFoldPosture
+import androidx.compose.runtime.compositionLocalOf
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 internal data class TabletTheaterModeController(
     val isActive: Boolean,
@@ -81,6 +86,7 @@ data class TabletVideoLayoutPolicy(
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 data class TabletCinemaLayoutPolicy(
     val curtainPeekWidthDp: Int,
     val curtainOpenWidthDp: Int,
@@ -104,6 +110,8 @@ internal enum class TabletSideCurtainState {
 
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 internal enum class TabletSecondaryPaneMode {
     EXPANDED,
     COMPACT,
@@ -194,16 +202,20 @@ internal fun resolveTabletCommentTabIndex(tabs: List<TabletSecondaryTab>): Int =
     tabs.indexOf(TabletSecondaryTab.COMMENTS)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun resolveTabletCinemaDefaultTab(tab: TabletSecondaryDefaultTab): Int =
     if (tab == TabletSecondaryDefaultTab.RELATED) 1 else 0
 
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 /** 发弹幕 / 弹幕开关跟随设置项；默认开启以对齐手机详情页。 */
 internal fun shouldShowTabletSecondaryDanmakuActions(
     enabled: Boolean = true,
 ): Boolean = enabled
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 internal fun shouldShowTabletCinemaDanmakuActions(
     curtainState: TabletSideCurtainState
@@ -218,6 +230,8 @@ internal fun resolveCinemaPlayerViewportWidthDp(
 )
 
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 internal data class TabletSecondaryTabLabelSet(
     val displayLabels: List<String>,
     val measurementLabels: List<String>,
@@ -264,13 +278,17 @@ internal fun resolveTabletSecondaryTabLabels(
     )
 }
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 internal fun TabletCommentPanelWidthPreset.scaleWidth(widthDp: Float): Float = when (this) {
     TabletCommentPanelWidthPreset.COMPACT -> widthDp * 0.85f
     TabletCommentPanelWidthPreset.STANDARD -> widthDp
     TabletCommentPanelWidthPreset.WIDE -> widthDp * 1.15f
     TabletCommentPanelWidthPreset.ULTRA_WIDE -> widthDp * 1.30f
 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 
 fun resolveTabletCinemaLayoutPolicy(
@@ -434,3 +452,5 @@ private fun interpolateByWidth(
 }
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c

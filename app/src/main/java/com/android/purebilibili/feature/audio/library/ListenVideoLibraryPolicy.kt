@@ -28,8 +28,12 @@ internal fun mapListenVideoPlaylists(folders: List<FavFolder>): List<ListenVideo
 
 internal fun mapListenVideoAlbums(
     collectedFolders: List<FavFolder>,
+<<<<<<< HEAD
     resources: List<FavoriteData>,
     previewCovers: Map<Long, String> = emptyMap()
+=======
+    resources: List<FavoriteData>
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 ): List<ListenVideoAlbum> {
     val merged = linkedMapOf<Long, ListenVideoAlbum>()
     fun upsert(candidate: ListenVideoAlbum) {
@@ -78,6 +82,7 @@ internal fun mapListenVideoAlbums(
             )
         )
     }
+<<<<<<< HEAD
     return merged.values.map { album ->
         val fallbackCover = previewCovers[album.seasonId]?.trim().orEmpty()
         if (album.coverUrl.isBlank() && fallbackCover.isNotBlank()) {
@@ -86,6 +91,9 @@ internal fun mapListenVideoAlbums(
             album
         }
     }
+=======
+    return merged.values.toList()
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 }
 
 internal fun FavoriteData.toListenVideoTrackOrNull(): ListenVideoTrack? {

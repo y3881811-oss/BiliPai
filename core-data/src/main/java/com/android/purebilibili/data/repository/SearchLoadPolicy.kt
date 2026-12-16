@@ -128,7 +128,11 @@ fun mergeSearchDurationResultPages(
     return merged to pageInfo
 }
 
+<<<<<<< HEAD
 private fun resolveSearchVideoMergeKey(video: VideoItem): String {
+=======
+fun resolveSearchVideoMergeKey(video: VideoItem): String {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     return when {
         video.bvid.isNotBlank() -> "bvid:${video.bvid}"
         video.aid > 0L -> "aid:${video.aid}"

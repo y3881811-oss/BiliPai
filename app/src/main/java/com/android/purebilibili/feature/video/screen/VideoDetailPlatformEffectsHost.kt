@@ -2,9 +2,13 @@ package com.android.purebilibili.feature.video.screen
 
 import android.app.Activity
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.app.PictureInPictureParams
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import android.app.PictureInPictureParams
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import android.content.Context
 import android.graphics.Rect
 import android.os.Build
@@ -15,16 +19,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -33,22 +43,31 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.media3.common.Player
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.positionInWindow
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.media3.common.Player
 import androidx.media3.common.VideoSize
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import com.android.purebilibili.core.util.resolveSafeAndroidPipRational
 import com.android.purebilibili.feature.video.player.MiniPlayerManager
 import com.android.purebilibili.feature.video.player.buildPipPlaybackRemoteActions
 import com.android.purebilibili.feature.video.ui.section.shouldKeepVideoPlaybackAwake
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.flow.collect
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 internal fun buildVideoPictureInPictureParams(
     context: Context,
@@ -93,7 +112,10 @@ internal fun Modifier.trackVideoDetailPipSourceBounds(
     }
     videoPlayerBounds.value = nextBounds
 }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 @Composable
 internal fun VideoDetailPipParamsEffect(
@@ -104,16 +126,22 @@ internal fun VideoDetailPipParamsEffect(
     player: Player?,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     var lastPipBounds by remember(player) { mutableStateOf<Rect?>(null) }
     var lastPipModeEnabled by remember(player) { mutableStateOf<Boolean?>(null) }
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val ownerToken = remember { Any() }
     var playbackSignalTick by remember(player) { mutableIntStateOf(0) }
     var lastPipBounds by remember(player) { mutableStateOf<Rect?>(null) }
     var lastPipModeEnabled by remember(player) { mutableStateOf<Boolean?>(null) }
     var lastAutoEnterEnabled by remember(player) { mutableStateOf<Boolean?>(null) }
     var lastVideoSize by remember(player) { mutableStateOf<Pair<Int, Int>?>(null) }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     var lastPipUpdateElapsedMs by remember(player) { mutableLongStateOf(0L) }
     val latestPlayer by rememberUpdatedState(player)
     val latestPlayerBoundsProvider by rememberUpdatedState(playerBoundsProvider)
@@ -124,6 +152,7 @@ internal fun VideoDetailPipParamsEffect(
             ) == true
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     // Android gesture navigation can enter PiP before onUserLeaveHint. Keep its
     // eligibility synchronized with the player, rather than a cached UI state.
@@ -154,6 +183,8 @@ internal fun VideoDetailPipParamsEffect(
                 activity.setPictureInPictureParams(
                     android.app.PictureInPictureParams.Builder()
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     // 统一监听播放状态、视频尺寸与视口边界：Activity.setPictureInPictureParams 为整包替换，
     // 禁止用仅含 autoEnterEnabled 的空 Builder 局部写入导致 sourceRectHint/比例/远程控制按钮丢失。
     DisposableEffect(activity, player, pipModeEnabled) {
@@ -188,7 +219,10 @@ internal fun VideoDetailPipParamsEffect(
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && supportsPip && activity != null) {
                 activity.setPictureInPictureParams(
                     PictureInPictureParams.Builder()
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                         .setAutoEnterEnabled(false)
                         .build()
                 )
@@ -199,10 +233,13 @@ internal fun VideoDetailPipParamsEffect(
     LaunchedEffect(activity, player, pipModeEnabled) {
         if (!pipModeEnabled || !supportsPip || activity == null) return@LaunchedEffect
 <<<<<<< HEAD
+<<<<<<< HEAD
         // 布局回调只更新画中画来源区域，详情根组件无需订阅几何变化。
         snapshotFlow { latestPlayerBoundsProvider() }.collect { bounds ->
             val modeChanged = lastPipModeEnabled == null || lastPipModeEnabled != pipModeEnabled
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         val mini = MiniPlayerManager.getInstance(context)
         // 布局回调只更新画中画来源区域，详情根组件无需订阅几何变化。
         snapshotFlow {
@@ -215,7 +252,10 @@ internal fun VideoDetailPipParamsEffect(
             val modeChanged = lastPipModeEnabled == null || lastPipModeEnabled != pipModeEnabled
             val playbackStateChanged = lastAutoEnterEnabled != autoEnterEnabled || lastVideoSize != currentVideoSize
             val initialBoundsAcquired = lastPipBounds == null && bounds != null && !bounds.isEmpty
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             val boundsChanged = hasMeaningfulVideoPlayerBoundsChange(lastPipBounds, bounds)
             val now = android.os.SystemClock.elapsedRealtime()
             if (!shouldApplyPipParamsUpdate(
@@ -224,15 +264,21 @@ internal fun VideoDetailPipParamsEffect(
                     boundsChanged = boundsChanged,
                     elapsedSinceLastUpdateMs = now - lastPipUpdateElapsedMs,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     playbackStateChanged = playbackStateChanged,
                     initialBoundsAcquired = initialBoundsAcquired,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    playbackStateChanged = playbackStateChanged,
+                    initialBoundsAcquired = initialBoundsAcquired,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 )
             ) return@collect
 
             lastPipBounds = bounds?.let(::Rect)
             lastPipModeEnabled = pipModeEnabled
+<<<<<<< HEAD
 <<<<<<< HEAD
             lastPipUpdateElapsedMs = now
             val videoWidth = latestPlayer?.videoSize?.width ?: 0
@@ -252,6 +298,8 @@ internal fun VideoDetailPipParamsEffect(
                 }
                 .build()
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             lastAutoEnterEnabled = autoEnterEnabled
             lastVideoSize = currentVideoSize
             lastPipUpdateElapsedMs = now
@@ -262,7 +310,10 @@ internal fun VideoDetailPipParamsEffect(
                 autoEnterEnabled = autoEnterEnabled,
                 seamlessResizeEnabled = true,
             )
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             activity.setPictureInPictureParams(params)
         }
     }

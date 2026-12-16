@@ -79,6 +79,14 @@ class DanmakuView @JvmOverloads constructor(context: Context,
         applyRequestedFrameRate()
     }
 
+<<<<<<< HEAD
+=======
+    override fun onDisplayRefreshChanged() {
+        updateCadenceForDisplay()
+        applyRequestedFrameRate()
+    }
+
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     override fun applyDanmakuAlpha(alpha: Int) {
         this.alpha = alpha.coerceIn(0, 255) / 255f
     }

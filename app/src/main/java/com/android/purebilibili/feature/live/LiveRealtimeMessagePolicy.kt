@@ -112,7 +112,10 @@ private fun parseLiveDanmakuMessage(json: JsonObject, myMid: Long): LiveRealtime
     return LiveRealtimeAction.EmitChat(
         LiveDanmakuItem(
             text = text,
+<<<<<<< HEAD
             rawMessage = json,
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             medal = messageMedal,
             color = extraPayload?.int("color", meta.int(3, 16777215)) ?: meta.int(3, 16777215),
             mode = extraPayload?.int("mode", meta.int(1, 1)) ?: meta.int(1, 1),
@@ -152,6 +155,10 @@ private fun parseLiveSuperChat(json: JsonObject, nowEpochSeconds: Long): LiveRea
     if (message.isBlank()) return LiveRealtimeAction.Ignore
     val id = data.long("id").takeIf { it > 0L } ?: data.long("message_id")
     val duration = data.int("time").takeIf { it > 0 } ?: data.int("duration")
+<<<<<<< HEAD
+=======
+    val price = data.int("price").takeIf { it > 0 }?.let { "¥$it" }.orEmpty()
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val medal = com.android.purebilibili.data.model.response.parseLiveSuperChatMedal(data)
     val item = LiveDanmakuItem(
         text = message,
@@ -159,7 +166,11 @@ private fun parseLiveSuperChat(json: JsonObject, nowEpochSeconds: Long): LiveRea
         uname = uname,
         isSuperChat = true,
         superChatId = id,
+<<<<<<< HEAD
         superChatPrice = data.int("price").takeIf { it > 0 }?.let { "¥$it" }.orEmpty(),
+=======
+        superChatPrice = price,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         superChatBackgroundColor = parseLiveRealtimeColor(
             data["background_bottom_color"] ?: data["background_color"]
         ),
@@ -183,6 +194,10 @@ private fun parseLiveSuperChat(json: JsonObject, nowEpochSeconds: Long): LiveRea
             startTime = data.long("start_time"),
             duration = duration,
             nowEpochSeconds = nowEpochSeconds,
+<<<<<<< HEAD
+=======
+            price = price,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         ),
     )
     return LiveRealtimeAction.EmitSuperChat(item, id)
@@ -411,3 +426,25 @@ private fun JsonElement.asPrimitiveOrNull(): JsonPrimitive? {
     if (this is JsonNull) return null
     return this as? JsonPrimitive
 }
+<<<<<<< HEAD
+=======
+
+internal fun LiveRealtimeAction.requiresImmediateDelivery(): Boolean = when (this) {
+    is LiveRealtimeAction.EmitChat -> item.isSelf || item.isSuperChat
+    is LiveRealtimeAction.UpdateWatchedText, is LiveRealtimeAction.UpdateOnlineRankCount -> false
+    else -> true
+}
+
+internal fun coalesceLiveActions(actions: List<LiveRealtimeAction>): List<LiveRealtimeAction> {
+    val watched = actions.indexOfLast { it is LiveRealtimeAction.UpdateWatchedText }
+    val online = actions.indexOfLast { it is LiveRealtimeAction.UpdateOnlineRankCount }
+    return actions.filterIndexed { index, action ->
+        when (action) {
+            LiveRealtimeAction.Ignore -> false
+            is LiveRealtimeAction.UpdateWatchedText -> index == watched
+            is LiveRealtimeAction.UpdateOnlineRankCount -> index == online
+            else -> true
+        }
+    }
+}
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c

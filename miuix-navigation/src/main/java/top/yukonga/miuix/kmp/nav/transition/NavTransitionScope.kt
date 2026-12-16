@@ -41,6 +41,14 @@ class NavGesture(
     val swipeEdge: NavSwipeEdge,
     val touchY: Float,
     val initialTouchY: Float = touchY,
+<<<<<<< HEAD
+=======
+    val touchX: Float = Float.NaN,
+    val initialTouchX: Float = touchX,
+    val freeDrag: Boolean = false,
+    val velocityX: Float = 0f,
+    val velocityY: Float = 0f,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 )
 
 /** Which release path started the current settle. */

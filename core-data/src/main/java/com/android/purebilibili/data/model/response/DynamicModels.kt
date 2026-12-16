@@ -209,6 +209,10 @@ object DynamicModulesFlexibleSerializer : KSerializer<DynamicModules> {
             is JsonArray -> {
                 var merged = DynamicModules()
                 var opusTitle: String? = null
+<<<<<<< HEAD
+=======
+                var opusBlocked: BlockedMajor? = null
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 val opusContentBlocks = mutableListOf<OpusContentBlock>()
                 element.forEach { node ->
                     val obj = node as? JsonObject ?: return@forEach
@@ -229,6 +233,17 @@ object DynamicModulesFlexibleSerializer : KSerializer<DynamicModules> {
                     if (moduleType == "MODULE_TYPE_TITLE" || titleModule != null) {
                         opusTitle = titleModule?.get("text")?.jsonPrimitive?.contentOrNull
                     }
+<<<<<<< HEAD
+=======
+                    val blockedModule = obj["module_blocked"] as? JsonObject
+                    if (moduleType == "MODULE_TYPE_BLOCKED" || blockedModule != null) {
+                        opusBlocked = blockedModule?.let {
+                            runCatching {
+                                linkCardPayloadJson.decodeFromJsonElement(BlockedMajor.serializer(), it)
+                            }.getOrNull()
+                        } ?: BlockedMajor()
+                    }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     val contentModule = obj["module_content"] as? JsonObject
                     if (moduleType == "MODULE_TYPE_CONTENT" || contentModule != null) {
                         val paragraphs = contentModule?.get("paragraphs") as? JsonArray
@@ -240,7 +255,12 @@ object DynamicModulesFlexibleSerializer : KSerializer<DynamicModules> {
                 }
                 merged.normalizeWithOpusModules(
                     title = opusTitle,
+<<<<<<< HEAD
                     contentBlocks = opusContentBlocks
+=======
+                    contentBlocks = opusContentBlocks,
+                    blocked = opusBlocked,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 )
             }
             else -> DynamicModules()
@@ -804,7 +824,12 @@ object DynamicModulesFlexibleSerializer : KSerializer<DynamicModules> {
 
     private fun DynamicModules.normalizeWithOpusModules(
         title: String?,
+<<<<<<< HEAD
         contentBlocks: List<OpusContentBlock>
+=======
+        contentBlocks: List<OpusContentBlock>,
+        blocked: BlockedMajor? = null,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     ): DynamicModules {
         val existing = module_dynamic
         val paragraphTexts = contentBlocks.mapNotNull { block ->
@@ -820,7 +845,21 @@ object DynamicModulesFlexibleSerializer : KSerializer<DynamicModules> {
         val descText = paragraphTexts.joinToString(separator = "\n").trim()
         val cleanTitle = title?.trim().takeUnless { it.isNullOrBlank() }
         val hasDerivedContent = contentBlocks.isNotEmpty() || descText.isNotBlank() || pics.isNotEmpty() || cleanTitle != null
+<<<<<<< HEAD
         if (!hasDerivedContent) return this
+=======
+        if (!hasDerivedContent) {
+            if (blocked == null) return this
+            val existingMajor = existing?.major
+            val blockedMajor = existingMajor?.copy(
+                type = existingMajor.type.ifBlank { "MAJOR_TYPE_BLOCKED" },
+                blocked = existingMajor.blocked ?: blocked,
+            ) ?: DynamicMajor(type = "MAJOR_TYPE_BLOCKED", blocked = blocked)
+            return copy(
+                module_dynamic = (existing ?: DynamicContentModule()).copy(major = blockedMajor)
+            )
+        }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
         val existingDesc = existing?.desc
         val existingDescText = existingDesc?.text.orEmpty()
@@ -873,7 +912,12 @@ object DynamicModulesFlexibleSerializer : KSerializer<DynamicModules> {
         val mergedMajor = existingMajor?.copy(
             type = "MAJOR_TYPE_OPUS",
             opus = mergedOpus,
+<<<<<<< HEAD
         ) ?: DynamicMajor(type = "MAJOR_TYPE_OPUS", opus = mergedOpus)
+=======
+            blocked = existingMajor.blocked ?: blocked,
+        ) ?: DynamicMajor(type = "MAJOR_TYPE_OPUS", opus = mergedOpus, blocked = blocked)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         return copy(
             module_dynamic = DynamicContentModule(
                 desc = mergedDesc ?: existingDesc,
@@ -895,7 +939,13 @@ object DynamicModulesFlexibleSerializer : KSerializer<DynamicModules> {
 data class DynamicBasic(
     val comment_id_str: String = "",   // 评论区 oid
     val comment_type: Int = 0,         // 评论区 type (1=视频, 11=图片, 17=动态)
+<<<<<<< HEAD
     val rid_str: String = ""           // 资源 id
+=======
+    val rid_str: String = "",          // 资源 id
+    @Serializable(with = FlexibleBooleanSerializer::class)
+    val is_only_fans: Boolean = false  // 充电专属动态标记
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 )
 
 // --- 动态模块集合 ---
@@ -1391,7 +1441,12 @@ data class DynamicMajor(
     val common: CommonMajor? = null,
     val music: MusicMajor? = null,
     val none: NoneMajor? = null,
+<<<<<<< HEAD
     val upower_common: UpowerCommonMajor? = null
+=======
+    val upower_common: UpowerCommonMajor? = null,
+    val blocked: BlockedMajor? = null
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 )
 
 //  [新增] 图文动态 (MAJOR_TYPE_OPUS) - B站新版图文格式
@@ -1547,6 +1602,35 @@ data class NoneMajor(
 )
 
 @Serializable
+<<<<<<< HEAD
+=======
+data class BlockedMajor(
+    val bg_img: BlockedThemeImage? = null,
+    @Serializable(with = FlexibleIntSerializer::class)
+    val blocked_type: Int = 0,
+    val button: BlockedButton? = null,
+    val title: String = "",
+    val hint_message: String = "",
+    val icon: BlockedThemeImage? = null,
+)
+
+@Serializable
+data class BlockedThemeImage(
+    val img_dark: String = "",
+    val img_day: String = "",
+)
+
+@Serializable
+data class BlockedButton(
+    val icon: String = "",
+    val jump_url: String = "",
+    val text: String = "",
+    @Serializable(with = FlexibleIntSerializer::class)
+    val type: Int = 0,
+)
+
+@Serializable
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 data class UpowerCommonMajor(
     val background: DynamicThemeImage? = null,
     val button: DynamicCardButton? = null,
@@ -1618,6 +1702,10 @@ data class ArchiveMajor(
     val jump_url: String = "",
     val badge: DynamicMajorBadge? = null,
     @SerialName("is_charging_arc")
+<<<<<<< HEAD
+=======
+    @Serializable(with = FlexibleBooleanSerializer::class)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val isChargingArc: Boolean = false,
     @SerialName("is_upower_exclusive")
     @Serializable(with = FlexibleBooleanSerializer::class)
@@ -1626,18 +1714,43 @@ data class ArchiveMajor(
     @Serializable(with = FlexibleBooleanSerializer::class)
     val isUpowerExclusiveWithQa: Boolean = false,
     @SerialName("elec_arc_type")
+<<<<<<< HEAD
     val elecArcType: Int = 0,
     @SerialName("is_ugcpay")
     val isUgcpay: Boolean = false,
     @SerialName("ugc_pay")
     val ugcPay: Int = 0,
     @SerialName("ugc_pay_preview")
+=======
+    @Serializable(with = FlexibleIntSerializer::class)
+    val elecArcType: Int = 0,
+    @SerialName("is_ugcpay")
+    @Serializable(with = FlexibleBooleanSerializer::class)
+    val isUgcpay: Boolean = false,
+    @SerialName("ugc_pay")
+    @Serializable(with = FlexibleIntSerializer::class)
+    val ugcPay: Int = 0,
+    @SerialName("ugc_pay_preview")
+    @Serializable(with = FlexibleIntSerializer::class)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val ugcPayPreview: Int = 0,
     @Serializable(with = FlexibleLongSerializer::class)
     val epid: Long = 0,
     @Serializable(with = FlexibleLongSerializer::class)
     val season_id: Long = 0
+<<<<<<< HEAD
 )
+=======
+) {
+    val isChargingExclusive: Boolean
+        get() = isChargingArc || isUpowerExclusive || isUpowerExclusiveWithQa ||
+            elecArcType == 1 || isUgcpay || ugcPay > 0 || ugcPayPreview > 0 ||
+            when (badge?.text?.trim()) {
+                "充电", "充电专属" -> true
+                else -> false
+            }
+}
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 @Serializable
 data class DynamicMajorBadge(

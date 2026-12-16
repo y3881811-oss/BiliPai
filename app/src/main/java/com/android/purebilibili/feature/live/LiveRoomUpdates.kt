@@ -13,10 +13,19 @@ import kotlinx.coroutines.flow.map
 @Composable
 internal fun <T> LiveRoomUpdates(
     updates: StateFlow<T>,
+<<<<<<< HEAD
     content: @Composable (T) -> Unit,
 ) {
     key(updates) {
         val value by updates.collectAsStateWithLifecycle()
+=======
+    subscribed: Boolean = true,
+    content: @Composable (T) -> Unit,
+) {
+    key(updates) {
+        // Pager 保留邻页布局，隐藏页只取快照，重新选中时从 StateFlow 当前值继续。
+        val value = if (subscribed) updates.collectAsStateWithLifecycle().value else updates.value
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         content(value)
     }
 }

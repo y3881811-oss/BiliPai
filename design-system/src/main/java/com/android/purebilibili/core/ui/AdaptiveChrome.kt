@@ -56,6 +56,10 @@ import dev.chrisbanes.haze.hazeSource
 import com.android.purebilibili.core.theme.AppUiStyle
 import com.android.purebilibili.core.theme.LocalAppUiStyle
 import com.android.purebilibili.core.theme.resolveAndroidNativeChromeTokens
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.transition.navBackButtonTransitionAnchor
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import top.yukonga.miuix.kmp.basic.Scaffold as MiuixScaffold
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior as rememberMiuixTopAppBarScrollBehavior
 import top.yukonga.miuix.kmp.basic.ScrollBehavior as MiuixTopAppBarScrollBehavior
@@ -243,13 +247,19 @@ fun AdaptiveScaffold(
     // 页面渐进模糊与玻璃图标复用同一份内容录制；未就绪时也不另建临时背景源。
     // 默认仍由 scaffold 录制，关闭玻璃时不改变 MD3 / Miuix 的原生路径。
 <<<<<<< HEAD
+<<<<<<< HEAD
     val iconBackdropEnabled = contentBackdropEnabled && LocalAppThemeConfig.current.liquidGlassEnabled
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val lowBlurBudgetForced = com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
     val iconBackdropEnabled = contentBackdropEnabled &&
         LocalAppThemeConfig.current.liquidGlassEnabled &&
         !lowBlurBudgetForced
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val localIconBackdropSource = if (iconBackdropEnabled && topBarIconBackdropSource == null) {
         com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource()
     } else null
@@ -363,6 +373,11 @@ private fun Modifier.nonEmptyHorizontalEdgeInset(
     }
 }
 
+<<<<<<< HEAD
+=======
+val LocalTopBarActionTransition = androidx.compose.runtime.staticCompositionLocalOf<Modifier> { Modifier }
+
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AdaptiveTopAppBar(
@@ -415,6 +430,10 @@ fun AdaptiveTopAppBar(
             navigationIcon = {
                 CompositionLocalProvider(
                     com.android.purebilibili.core.ui.components.LocalAppTopBarIconDecorationEnabled provides true,
+<<<<<<< HEAD
+=======
+                    com.android.purebilibili.core.ui.components.LocalAppTopBarNavBackAutoCapsuleActive provides true,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     com.android.purebilibili.core.ui.components.LocalAppActionContentColor provides LocalContentColor.current,
                     top.yukonga.miuix.kmp.theme.LocalContentColor provides LocalContentColor.current,
                 ) {
@@ -423,6 +442,10 @@ fun AdaptiveTopAppBar(
                             Modifier
                                 .nonEmptyHorizontalEdgeInset(start = glassEdgeInset)
                                 .padding(end = 6.dp)
+<<<<<<< HEAD
+=======
+                                .navBackButtonTransitionAnchor(autoSlot = true)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                         ) { navigationIcon() }
                     }
                 }
@@ -435,7 +458,12 @@ fun AdaptiveTopAppBar(
                         top.yukonga.miuix.kmp.theme.LocalContentColor provides LocalContentColor.current,
                     ) {
                         Row(
+<<<<<<< HEAD
                             modifier = Modifier.nonEmptyHorizontalEdgeInset(end = glassEdgeInset),
+=======
+                            modifier = Modifier.nonEmptyHorizontalEdgeInset(end = glassEdgeInset)
+                                .then(LocalTopBarActionTransition.current),
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                             horizontalArrangement = Arrangement.spacedBy(
                                 if (hasGlassActionSurface) 8.dp else 0.dp
                             ),

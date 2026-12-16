@@ -1,8 +1,13 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 @file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 package com.android.purebilibili.feature.video.ui.pager
 
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
@@ -70,9 +75,13 @@ fun PortraitDetailSheet(
     info: ViewInfo?,
     modifier: Modifier = Modifier,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     tags: List<com.android.purebilibili.data.model.response.VideoTag> = emptyList(),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    tags: List<com.android.purebilibili.data.model.response.VideoTag> = emptyList(),
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     currentCid: Long = 0L,
     recommendationTitle: String = stringResource(R.string.w10v_rec_videos),
     recommendations: List<RelatedVideo> = emptyList(),
@@ -88,7 +97,10 @@ fun PortraitDetailSheet(
     if (!visible && info == null) return
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     var fetchedTags by remember(info?.bvid) {
         mutableStateOf<List<com.android.purebilibili.data.model.response.VideoTag>>(emptyList())
     }
@@ -113,7 +125,10 @@ fun PortraitDetailSheet(
         raw.filter { it.tag_name.isNotBlank() }.distinctBy { it.tag_name }
     }
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val configuration = LocalConfiguration.current
     val screenHeight = configuration.screenHeightDp.dp
     val sheetMotion = rememberAppBottomSheetMotion()
@@ -270,11 +285,23 @@ fun PortraitDetailSheet(
                                                     }
                                                     showBlockConfirmDialog = false
                                                 }
+<<<<<<< HEAD
                                             }
                                         ) {
                                             AppText(
                                                 text = stringResource(if (isBlocked) R.string.w10v_unblock_up else R.string.w10v_block),
                                                 color = if (!isBlocked) AppContentColors.error() else AppContentColors.neutralAction()
+=======
+                                            },
+                                            tone = if (!isBlocked) {
+                                                com.android.purebilibili.core.ui.AppDialogActionTone.DESTRUCTIVE
+                                            } else {
+                                                com.android.purebilibili.core.ui.AppDialogActionTone.DEFAULT
+                                            },
+                                        ) {
+                                            AppText(
+                                                text = stringResource(if (isBlocked) R.string.w10v_unblock_up else R.string.w10v_block),
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                                             )
                                         }
                                     },
@@ -496,10 +523,13 @@ fun PortraitDetailSheet(
                             }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
                             // 标签 (Flow Layout usually, simplified here for now)
                             // TODO: If tags available in ViewInfo, display them.
                             // Currently ViewInfo usually has minimal info, might need separate tags fetch or check ViewInfo structure.
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                             if (displayTags.isNotEmpty()) {
                                 Spacer(modifier = Modifier.height(12.dp))
                                 FlowRow(
@@ -522,7 +552,10 @@ fun PortraitDetailSheet(
                                     }
                                 }
                             }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                         }
                     }
                 }

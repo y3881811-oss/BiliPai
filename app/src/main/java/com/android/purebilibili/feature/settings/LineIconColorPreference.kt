@@ -91,12 +91,17 @@ private fun LineIconColorEditor(
     val followThemeLabel = stringResource(R.string.w16b_follow_theme)
     val customLabel = stringResource(R.string.w15_custom)
 <<<<<<< HEAD
+<<<<<<< HEAD
     var selection by rememberSaveable {
         mutableStateOf(if (initialColor == null) followThemeLabel else customLabel)
 =======
     var useCustomColor by rememberSaveable {
         mutableStateOf(initialColor != null)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    var useCustomColor by rememberSaveable {
+        mutableStateOf(initialColor != null)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     }
     val initialHsv = remember(initialColor) {
         FloatArray(3).also {
@@ -111,12 +116,17 @@ private fun LineIconColorEditor(
     }
     val color = Color.hsv(hue, saturation, brightness)
 <<<<<<< HEAD
+<<<<<<< HEAD
     val valid = selection != customLabel || isValidMd3CustomColorHex(hex)
     val previewTint = if (selection == followThemeLabel) MaterialTheme.colorScheme.onSurfaceVariant else color
 =======
     val valid = !useCustomColor || isValidMd3CustomColorHex(hex)
     val previewTint = if (!useCustomColor) MaterialTheme.colorScheme.onSurfaceVariant else color
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val valid = !useCustomColor || isValidMd3CustomColorHex(hex)
+    val previewTint = if (!useCustomColor) MaterialTheme.colorScheme.onSurfaceVariant else color
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val maxHeight = (LocalConfiguration.current.screenHeightDp * 0.85f).dp
     AppModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -156,6 +166,7 @@ private fun LineIconColorEditor(
                     title = stringResource(R.string.w16b_color_selection),
                     icon = rememberSettingsSemanticIcon(SettingsIconRole.LINE_ICON_COLOR),
 <<<<<<< HEAD
+<<<<<<< HEAD
                     options = listOf(followThemeLabel, customLabel).map { AppSegmentOption(it, it) },
                     selectedValue = selection,
                     onSelectionChange = { value ->
@@ -165,6 +176,8 @@ private fun LineIconColorEditor(
                 )
                 if (selection == customLabel) {
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     options = listOf(
                         AppSegmentOption(false, followThemeLabel),
                         AppSegmentOption(true, customLabel),
@@ -176,7 +189,10 @@ private fun LineIconColorEditor(
                     },
                 )
                 if (useCustomColor) {
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     ThemeColorSelectionControls(
                         hue = hue,
                         saturation = saturation,
@@ -190,17 +206,23 @@ private fun LineIconColorEditor(
                         },
                         onHexChange = { input ->
 <<<<<<< HEAD
+<<<<<<< HEAD
                             hex = input
                             if (isValidMd3CustomColorHex(input)) {
                                 val hsv = FloatArray(3)
                                 android.graphics.Color.colorToHSV(parseMd3CustomColorHex(input).toArgb(), hsv)
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                             val normalized = input.trim().uppercase().take(7)
                             hex = normalized
                             if (isValidMd3CustomColorHex(normalized)) {
                                 val hsv = FloatArray(3)
                                 android.graphics.Color.colorToHSV(parseMd3CustomColorHex(normalized).toArgb(), hsv)
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                                 // 灰色不覆盖色相，黑色不覆盖饱和度，保留后续拖动选色的位置。
                                 if (hsv[1] > 0f) hue = hsv[0]
                                 if (hsv[2] > 0f) saturation = hsv[1]
@@ -223,10 +245,14 @@ private fun LineIconColorEditor(
                 }
                 AppButton(
 <<<<<<< HEAD
+<<<<<<< HEAD
                     onClick = { onSave(if (selection == localizedString(R.string.w16b_follow_theme, "跟随主题")) null else color.toArgb()) },
 =======
                     onClick = { onSave(if (!useCustomColor) null else color.toArgb()) },
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    onClick = { onSave(if (!useCustomColor) null else color.toArgb()) },
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     enabled = valid,
                     modifier = Modifier.weight(1f),
                 ) { AppText(stringResource(R.string.w11_save), tapToCopyEnabled = false) }

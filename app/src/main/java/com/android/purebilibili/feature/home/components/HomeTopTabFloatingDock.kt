@@ -20,9 +20,13 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.remember
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import androidx.compose.runtime.remember
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.size
@@ -204,15 +208,21 @@ internal fun HomeTopTabFloatingDock(
     if (categories.isEmpty()) return
     if (shouldUseOfficialMiuixHomeTopTabs(LocalAppUiStyle.current, liquidGlassEffectsEnabled) && showText && !showIcon) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         com.android.purebilibili.core.ui.components.AppNativeTabRow(
             options = categories.mapIndexed { index, label -> com.android.purebilibili.core.ui.components.AppSegmentOption(index, label) },
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         val categoryOptions = remember(categories) {
             categories.mapIndexed { index, label -> com.android.purebilibili.core.ui.components.AppSegmentOption(index, label) }
         }
         com.android.purebilibili.core.ui.components.AppNativeTabRow(
             options = categoryOptions,
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             selectedValue = selectedIndex,
             onSelectionChange = { index -> if (index == selectedIndex) onReselected() else onSelected(index) },
             modifier = modifier,

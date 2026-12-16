@@ -56,6 +56,10 @@ import kotlinx.coroutines.sync.withLock
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.util.localizedString
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 private const val TAG = "Anime4KPlugin"
 
@@ -252,7 +256,11 @@ class Anime4KPlugin : BuiltinPlugin, VideoEnhancementPluginApi {
                     )
                 },
                 confirmButton = {
+<<<<<<< HEAD
                     AppTextButton(
+=======
+                    AppDialogAction(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                         onClick = {
                             setRememberAcrossVideos(
                                 enabled = true,
@@ -265,7 +273,11 @@ class Anime4KPlugin : BuiltinPlugin, VideoEnhancementPluginApi {
                     }
                 },
                 dismissButton = {
+<<<<<<< HEAD
                     AppTextButton(onClick = { showRememberWarning = false }) {
+=======
+                    AppDialogAction(onClick = { showRememberWarning = false }) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                         AppText(stringResource(R.string.w15_cancel))
                     }
                 }

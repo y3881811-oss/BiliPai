@@ -11,6 +11,14 @@ import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.State
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.mutableStateOf
+import com.android.purebilibili.core.store.danmaku.DanmakuSettingsStore
+import com.android.purebilibili.feature.video.viewmodel.VideoComposerDraftState
+import com.android.purebilibili.feature.video.viewmodel.VideoPlaybackUiState
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -80,9 +88,40 @@ private data class CommentInputActions(
     val send: (String, List<Uri>, Boolean) -> Unit,
 )
 
+<<<<<<< HEAD
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun VideoDetailInputOverlayAdapter(
+=======
+internal class DetailInputState(
+    val showDanmaku: State<Boolean>,
+    val sendingDanmaku: State<Boolean>,
+    val drafts: State<VideoComposerDraftState>,
+    val playback: State<VideoPlaybackUiState>,
+    val preferences: State<DanmakuSettingsStore.SendPreferences>,
+)
+
+@Composable
+internal fun rememberDetailInputState(
+    context: Context,
+    viewModel: VideoPlaybackViewModel,
+    playback: State<VideoPlaybackUiState>,
+): DetailInputState {
+    val visible = viewModel.showDanmakuDialog.collectAsStateWithLifecycle()
+    val sending = viewModel.isSendingDanmaku.collectAsStateWithLifecycle()
+    val drafts = viewModel.composerDrafts.collectAsStateWithLifecycle()
+    val preferences = remember(context) { DanmakuSettingsStore.sendPreferences(context) }
+        .collectAsStateWithLifecycle(initialValue = DanmakuSettingsStore.SendPreferences())
+    return remember(visible, sending, drafts, playback, preferences) {
+        DetailInputState(visible, sending, drafts, playback, preferences)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun VideoDetailInputOverlayAdapter(
+    inputState: DetailInputState,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     context: Context,
     configuration: Configuration,
     viewModel: VideoPlaybackViewModel,
@@ -95,6 +134,7 @@ internal fun VideoDetailInputOverlayAdapter(
     hideStatusBars: Boolean,
     currentVideoPositionMsProvider: () -> Long,
 ): VideoDetailInputOverlayLayoutInfo {
+<<<<<<< HEAD
     val showDanmakuDialog by viewModel.showDanmakuDialog.collectAsStateWithLifecycle()
     val isSendingDanmaku by viewModel.isSendingDanmaku.collectAsStateWithLifecycle()
     val composerDrafts by viewModel.composerDrafts.collectAsStateWithLifecycle()
@@ -106,6 +146,8 @@ internal fun VideoDetailInputOverlayAdapter(
     val rememberedDanmakuSendFontSize by SettingsManager.getDanmakuSendFontSize(context)
         .collectAsStateWithLifecycle(initialValue = 25)
     val preferenceScope = rememberCoroutineScope()
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val visibleStatusBarHeightDp = WindowInsets.statusBars.asPaddingValues().calculateTopPadding().value
     val statusBarIgnoringVisibilityHeightDp = WindowInsets.statusBarsIgnoringVisibility
         .asPaddingValues().calculateTopPadding().value
@@ -140,6 +182,7 @@ internal fun VideoDetailInputOverlayAdapter(
         }
     }
 
+<<<<<<< HEAD
     VideoDetailDanmakuInputOverlayContent(
         snapshot = DanmakuInputSnapshot(
             visible = showDanmakuDialog && !shouldUseInlineDanmakuComposer(isFullscreenMode),
@@ -148,6 +191,43 @@ internal fun VideoDetailInputOverlayAdapter(
             initialColor = rememberedDanmakuSendColor,
             initialMode = rememberedDanmakuSendMode,
             initialFontSize = rememberedDanmakuSendFontSize,
+=======
+    DetailDanmakuInputHost(context, viewModel, inputState, isFullscreenMode, topReservedPx)
+    DetailCommentInputHost(
+        viewModel, inputState, commentStateHandle, showCommentInput && !isPortraitFullscreen,
+        currentVideoPositionMsProvider,
+    )
+    val screenHeightPx = with(LocalDensity.current) { configuration.screenHeightDp.dp.roundToPx() }
+    return VideoDetailInputOverlayLayoutInfo(screenHeightPx, topReservedPx)
+}
+
+// 首次打开前不挂载输入内容。打开后保留宿主，交给弹层完成收起、焦点及草稿交接。
+@Composable
+private fun DetailDanmakuInputHost(
+    context: Context,
+    viewModel: VideoPlaybackViewModel,
+    inputState: DetailInputState,
+    isFullscreenMode: Boolean,
+    topReservedPx: State<Int>,
+) {
+    val visible = inputState.showDanmaku.value && !shouldUseInlineDanmakuComposer(isFullscreenMode)
+    val mounted = remember(viewModel) { mutableStateOf(false) }
+    if (!visible && !mounted.value) return
+    if (visible) SideEffect { mounted.value = true }
+    val isSendingDanmaku by inputState.sendingDanmaku
+    val composerDrafts by inputState.drafts
+    val playbackState by inputState.playback
+    val preferences by inputState.preferences
+    val preferenceScope = rememberCoroutineScope()
+    VideoDetailDanmakuInputOverlayContent(
+        snapshot = DanmakuInputSnapshot(
+            visible = visible,
+            isSending = isSendingDanmaku,
+            vipColorAvailable = (playbackState as? VideoPlaybackUiState.Success)?.isVip == true,
+            initialColor = preferences.color,
+            initialMode = preferences.mode,
+            initialFontSize = preferences.fontSize,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             initialText = composerDrafts.danmaku.text,
             initialAttentionCommand = composerDrafts.danmaku.attentionCommand,
         ),
@@ -165,7 +245,24 @@ internal fun VideoDetailInputOverlayAdapter(
         ),
         topReservedPx = topReservedPx,
     )
+<<<<<<< HEAD
 
+=======
+}
+
+@Composable
+private fun DetailCommentInputHost(
+    viewModel: VideoPlaybackViewModel,
+    inputState: DetailInputState,
+    commentStateHandle: State<CommentUiState>,
+    visible: Boolean,
+    currentVideoPositionMsProvider: () -> Long,
+) {
+    val mounted = remember(viewModel) { mutableStateOf(false) }
+    if (!visible && !mounted.value) return
+    if (visible) SideEffect { mounted.value = true }
+    val composerDrafts by inputState.drafts
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val isSendingComment by viewModel.isSendingComment.collectAsStateWithLifecycle()
     val replyingToComment by viewModel.replyingToComment.collectAsStateWithLifecycle()
     val emotePackages by viewModel.emotePackages.collectAsStateWithLifecycle()
@@ -189,7 +286,11 @@ internal fun VideoDetailInputOverlayAdapter(
     VideoDetailCommentInputOverlayContent(
         snapshot = CommentInputSnapshot(
             // 竖屏全屏由当前 Pager 页持有输入框，底层详情不能同时弹出并争抢键盘焦点。
+<<<<<<< HEAD
             visible = showCommentInput && !isPortraitFullscreen,
+=======
+            visible = visible,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             draftKey = draftKey,
             isSending = isSendingComment,
             replyToName = replyingToComment?.member?.uname,
@@ -224,8 +325,11 @@ internal fun VideoDetailInputOverlayAdapter(
         ),
         currentVideoPositionMsProvider = currentVideoPositionMsProvider,
     )
+<<<<<<< HEAD
     val screenHeightPx = with(LocalDensity.current) { configuration.screenHeightDp.dp.roundToPx() }
     return VideoDetailInputOverlayLayoutInfo(screenHeightPx, topReservedPx)
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 }
 
 @Composable

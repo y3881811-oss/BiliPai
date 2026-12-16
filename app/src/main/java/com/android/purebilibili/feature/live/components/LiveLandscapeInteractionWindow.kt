@@ -14,7 +14,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Offset
+<<<<<<< HEAD
 import androidx.compose.ui.unit.DpOffset
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import androidx.compose.ui.platform.LocalConfiguration
 import com.android.purebilibili.core.ui.components.AppGlassMenu
 import com.android.purebilibili.core.ui.components.AppGlassMenuSource
@@ -79,7 +82,11 @@ internal fun LiveLandscapeInteractionWindow(
                         Rect(right, top, right, top)
                     },
                     onDismissRequest = onClose,
+<<<<<<< HEAD
                     offset = DpOffset(glassDragX.dp, glassDragY.dp),
+=======
+                    dragOffsetPx = { with(density) { androidx.compose.ui.geometry.Offset(glassDragX.dp.toPx(), glassDragY.dp.toPx()) } },
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     minWidth = panelWidth,
                     maxWidth = panelWidth,
                     maxHeight = (configuration.screenHeightDp * 0.85f).dp,

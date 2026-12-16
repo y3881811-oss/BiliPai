@@ -8,6 +8,10 @@ import com.android.purebilibili.core.ui.components.AppSegmentOption
 import com.android.purebilibili.core.ui.AppSpacingTokens
 
 import com.android.purebilibili.core.ui.AppSurfaceTokens
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import com.android.purebilibili.core.ui.globalWallpaperAwareChromeColor
 
 import androidx.compose.animation.AnimatedVisibility
@@ -144,6 +148,7 @@ fun DynamicTopBarWithTabs(
     // Shared layout request: both materials put the toggle beside the tabs and expand
     // actions downward. Glass controls decoration only, not the header structure.
 
+<<<<<<< HEAD
     BiliPaiImmersiveTopBar(
         backdrop = dockBackdrop,
         enabled = isProgressiveBlurActive,
@@ -152,6 +157,16 @@ fun DynamicTopBarWithTabs(
             !isProgressiveBlurActive,
         fadeEnabled = isProgressiveFadeActive,
         iconSurfaceColor = if (!isProgressiveBlurActive && headerBlurEnabled && hazeState != null) {
+=======
+    val headerBlurActive = headerBlurEnabled && hazeState?.let { recoverableBlurEnabled(it) } == true
+    BiliPaiImmersiveTopBar(
+        backdrop = dockBackdrop,
+        enabled = isProgressiveBlurActive,
+        headerBlurActive = headerBlurActive,
+        wallpaperBackgroundFallback = LocalGlobalWallpaperBackdropVisible.current,
+        fadeEnabled = isProgressiveFadeActive,
+        iconSurfaceColor = if (headerBlurActive && hazeState != null) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             AppSurfaceTokens.cardContainer().copy(alpha = AppSurfaceTokens.FrostedScrimAlpha)
         } else Color.Transparent,
         surfaceColor = globalWallpaperAwareChromeColor(MaterialTheme.colorScheme.background),
@@ -159,7 +174,11 @@ fun DynamicTopBarWithTabs(
         // 顶栏自身渐进模糊效果保持不变，仅收敛其向下延伸。
         extendBelowBounds = false,
         modifier = modifier.then(
+<<<<<<< HEAD
             if (!isProgressiveBlurActive && headerBlurEnabled && hazeState != null) {
+=======
+            if (headerBlurActive && hazeState != null) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 Modifier
                     .unifiedBlur(hazeState = hazeState, surfaceType = BlurSurfaceType.HEADER)
                     .background(AppSurfaceTokens.cardContainer().copy(alpha = AppSurfaceTokens.FrostedScrimAlpha))
@@ -182,20 +201,30 @@ fun DynamicTopBarWithTabs(
             verticalAlignment = Alignment.CenterVertically,
         ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             val tabOptions = remember(tabs) {
                 tabs.mapIndexed { index, label -> AppSegmentOption(index, label) }
             }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            val tabOptions = remember(tabs) {
+                tabs.mapIndexed { index, label -> AppSegmentOption(index, label) }
+            }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             AppThemeAdaptiveTabRow(
                 // Glass indicator fills the measured slot; native geometry keeps its defaults.
                 liquidGlassAdaptIndicatorToLabel = !com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled,
                 role = com.android.purebilibili.core.ui.components.AppTabRowRole.PRIMARY,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 options = tabs.mapIndexed { index, label -> AppSegmentOption(index, label) },
 =======
                 options = tabOptions,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                options = tabOptions,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 selectedValue = selectedTab,
                 onSelectionChange = onTabSelected,
                 modifier = Modifier.weight(1f).height(tabHeight),

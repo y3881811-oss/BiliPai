@@ -88,6 +88,10 @@ import com.android.purebilibili.core.util.FormatUtils
 import com.android.purebilibili.core.util.resolveSingleColumnFeedMaxWidth
 import com.android.purebilibili.core.util.responsiveContentWidth
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 /**
  * 会话行的 lazy item 身份。骨架行与真实会话行共用同一个 contentType，加载完成时
@@ -288,10 +292,14 @@ fun InboxScreen(
                                     verticalArrangement = Arrangement.Center
                                 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     AppText(uiState.error ?: stringResource(R.string.pm_msg_load_failed))
 =======
                                     AppText(uiState.error)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                    AppText(uiState.error)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                                     Spacer(modifier = Modifier.height(8.dp))
                                     AppButton(onClick = { viewModel.loadSessions() }) {
                                         AppText(stringResource(R.string.common_retry))
@@ -373,15 +381,27 @@ fun InboxScreen(
                                                     entry?.systemNotice == true -> onTopItemClick(MessageCenterDestination.SystemNotice)
                                                     entry?.isPrivate == true -> onSessionClick(session.talker_id, 1, userName)
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                     !entry?.chatUrl.isNullOrBlank() -> onOpenLink(entry!!.chatUrl)
 =======
                                                     !entry?.chatUrl.isNullOrBlank() -> onOpenLink(entry.chatUrl)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                                    !entry?.chatUrl.isNullOrBlank() -> onOpenLink(entry.chatUrl)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                                                     session.talker_id > 0 -> onSessionClick(session.talker_id, session.session_type, userName)
                                                 }
                                             }
                                         },
+<<<<<<< HEAD
                                         onAvatarClick = viewModel.entry(session)?.profileMid?.takeIf { it > 0L }?.let { mid -> { onOpenLink("bilibili://space/$mid") } },
+=======
+                                        onAvatarClick = imEntry
+                                            ?.takeIf { it.isPrivate }
+                                            ?.profileMid
+                                            ?.takeIf { mid -> mid > 0L && userInfo?.hasSpaceProfile != false }
+                                            ?.let { mid -> { onOpenLink("bilibili://space/$mid") } },
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                                         onRemove = { pendingRemoveSession = session },
                                         onMarkRead = { viewModel.markRead(session) },
                                         isPrivate = imEntry?.isPrivate == true,
@@ -450,7 +470,11 @@ fun InboxScreen(
             title = { AppText(stringResource(R.string.pm_msg_delete_session_title)) },
             text = { AppText(stringResource(R.string.pm_msg_delete_session_msg)) },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     onClick = {
                         viewModel.removeSession(session)
                         pendingRemoveSession = null
@@ -460,7 +484,11 @@ fun InboxScreen(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { pendingRemoveSession = null }) {
+=======
+                AppDialogAction(onClick = { pendingRemoveSession = null }) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     AppText(stringResource(R.string.common_cancel))
                 }
             }
@@ -549,7 +577,11 @@ private fun MessageCenterShortcutCard(
 }
 
 @Composable
+<<<<<<< HEAD
 private fun MessageUnreadBadge(
+=======
+internal fun MessageUnreadBadge(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     text: String,
     modifier: Modifier = Modifier,
     isDot: Boolean = false
@@ -575,6 +607,10 @@ private fun MessageUnreadBadge(
     ) {
         AppText(
             text = text,
+<<<<<<< HEAD
+=======
+            tapToCopyEnabled = false,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             color = AppContentColors.onAccent(),
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.SemiBold

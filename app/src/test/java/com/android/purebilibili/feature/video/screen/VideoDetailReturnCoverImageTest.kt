@@ -7,6 +7,10 @@ import androidx.compose.ui.unit.LayoutDirection
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+<<<<<<< HEAD
+=======
+import kotlin.test.assertFalse
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 class VideoDetailReturnCoverImageTest {
     @Test
@@ -30,6 +34,26 @@ class VideoDetailReturnCoverImageTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun onlyOpaqueCoversReachingAllFourEdgesCanFadeWithoutABacking() {
+        for (direction in LayoutDirection.entries) {
+            for (viewport in listOf(Size(320f, 180f), Size(400f, 300f), Size(720f, 450f))) {
+                val portrait = Size(180f, 320f)
+                val crop = resolveVideoDetailCoverDrawGeometry(portrait, viewport, ContentScale.Crop, direction)
+                val fit = resolveVideoDetailCoverDrawGeometry(portrait, viewport, ContentScale.Fit, direction)
+                assertTrue(crop.coversViewport(viewport, opaque = true))
+                assertFalse(crop.coversViewport(viewport, opaque = false))
+                assertFalse(fit.coversViewport(viewport, opaque = true))
+                for (edge in listOf(Offset(1f, 0f), Offset(-1f, 0f), Offset(0f, 1f), Offset(0f, -1f))) {
+                    assertFalse(VideoDetailCoverDrawGeometry(viewport, edge).coversViewport(viewport, opaque = true))
+                }
+            }
+        }
+    }
+
+    @Test
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     fun portraitCoverCropsVerticallyAndUnavailableIntrinsicSizeFillsTheSlot() {
         val target = Size(320f, 180f)
         val portrait = resolveVideoDetailCoverDrawGeometry(

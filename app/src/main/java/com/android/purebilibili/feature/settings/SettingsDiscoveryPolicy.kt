@@ -3,9 +3,13 @@ package com.android.purebilibili.feature.settings
 import android.os.Build
 import com.android.purebilibili.R
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.core.store.PlaybackCompletionBehavior
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import com.android.purebilibili.core.util.localizedString
 
 enum class AppearanceSceneRecipe(
@@ -225,6 +229,7 @@ internal fun collectCustomizedAppearanceSettings(
     amoledDarkEnabled: Boolean,
     liquidGlassEnabled: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
     dynamicColorEnabled: Boolean,
     focusViewingHideStatsEnabled: Boolean,
 =======
@@ -232,10 +237,16 @@ internal fun collectCustomizedAppearanceSettings(
     focusViewingHideStatsEnabled: Boolean,
     scheduleEnabled: Boolean,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    colorSource: Md3ColorSource,
+    focusViewingHideStatsEnabled: Boolean,
+    scheduleEnabled: Boolean,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 ): List<CustomizedSettingSummary> = buildList {
     if (!isDefaultUiStyle) add(CustomizedSettingSummary(localizedString(R.string.appearance_ui_preset_title, "界面风格"), uiStyleLabel, "Material 3"))
     if (!isFollowSystemTheme) add(CustomizedSettingSummary(localizedString(R.string.w16a_disc_theme_mode, "深浅主题"), themeModeLabel, localizedString(R.string.w15_ob_follow_sys, "跟随系统")))
     if (amoledDarkEnabled) add(CustomizedSettingSummary(localizedString(R.string.w16a_disc_dark_style, "深色模式风格"), localizedString(R.string.w16a_dark_amoled_spaced, "AMOLED 纯黑"), localizedString(R.string.dark_theme_style_default, "普通黑")))
+<<<<<<< HEAD
 <<<<<<< HEAD
     if (!liquidGlassEnabled) add(CustomizedSettingSummary(localizedString(R.string.w15_ob_step_glass, "液态玻璃"), localizedString(R.string.w9v_already_off, "已关闭"), localizedString(R.string.notify_enabled, "已开启")))
     if (!dynamicColorEnabled) add(CustomizedSettingSummary(localizedString(R.string.onboarding_dynamic_color_title, "动态取色"), localizedString(R.string.w9v_already_off, "已关闭"), localizedString(R.string.notify_enabled, "已开启")))
@@ -246,6 +257,8 @@ internal fun collectCustomizedPlaybackSettings(
     autoPlayEnabled: Boolean,
     bgPlayEnabled: Boolean,
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     if (liquidGlassEnabled) add(enabledSetting(localizedString(R.string.w15_ob_step_glass, "液态玻璃")))
     if (scheduleEnabled) add(enabledSetting(localizedString(R.string.appearance_dark_schedule_title, "定时深色模式")))
     if (colorSource != Md3ColorSource.FOLLOW_WALLPAPER) {
@@ -271,12 +284,16 @@ internal fun collectCustomizedPlaybackSettings(
     completion: PlaybackCompletionBehavior,
     stopOnExit: Boolean,
     ambientEnabled: Boolean,
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     loudnessEnabled: Boolean,
     sleepFadeEnabled: Boolean,
     sleepFadeDurationSec: Int,
     longPressSpeedLockEnabled: Boolean,
     twoFingerVerticalSpeedEnabled: Boolean,
+<<<<<<< HEAD
 <<<<<<< HEAD
 ): List<CustomizedSettingSummary> = buildList {
     if (autoPlayEnabled) add(CustomizedSettingSummary(localizedString(R.string.w9v_auto_play_next, "自动连播"), localizedString(R.string.notify_enabled, "已开启"), localizedString(R.string.w9v_already_off, "已关闭")))
@@ -290,6 +307,8 @@ internal fun collectCustomizedPlaybackSettings(
     if (longPressSpeedLockEnabled) add(CustomizedSettingSummary(localizedString(R.string.settings_search_topic_speed_lock, "长按锁倍速"), localizedString(R.string.notify_enabled, "已开启"), localizedString(R.string.w9v_already_off, "已关闭")))
     if (twoFingerVerticalSpeedEnabled) add(CustomizedSettingSummary(localizedString(R.string.w10v_two_finger_v_speed, "双指上下调速"), localizedString(R.string.notify_enabled, "已开启"), localizedString(R.string.w9v_already_off, "已关闭")))
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     twoFingerHorizontalSpeedEnabled: Boolean = false,
 ): List<CustomizedSettingSummary> = buildList {
     if (completion != PlaybackCompletionBehavior.STOP_AFTER_CURRENT) {
@@ -317,5 +336,8 @@ internal fun collectCustomizedPlaybackSettings(
     if (longPressSpeedLockEnabled) add(enabledSetting(localizedString(R.string.settings_search_topic_speed_lock, "长按锁倍速")))
     if (twoFingerVerticalSpeedEnabled) add(enabledSetting(localizedString(R.string.w10v_two_finger_v_speed, "双指上下调速")))
     if (twoFingerHorizontalSpeedEnabled) add(enabledSetting(localizedString(R.string.w10v_two_finger_h_speed, "双指左右调速")))
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 }

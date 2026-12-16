@@ -45,6 +45,10 @@ internal fun VideoDetailPlaybackEventEffects(
     viewModel: VideoPlaybackViewModel,
     state: VideoDetailPlaybackEventState,
     isPageVisible: Boolean,
+<<<<<<< HEAD
+=======
+    isPortraitFullscreen: Boolean,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 ) {
     val likeBulletinController by rememberUpdatedState(
         LocalAppBulletinController.current.takeIf { isPageVisible },
@@ -83,9 +87,35 @@ internal fun VideoDetailPlaybackEventEffects(
             state.popupMessage = null
         }
     }
+<<<<<<< HEAD
     LaunchedEffect(viewModel, state.danmakuManager) {
         viewModel.danmakuSentEvent.collect { danmakuData ->
             state.danmakuManager.addLocalDanmaku(
+=======
+    if (!isPortraitFullscreen) {
+        LocalDanmakuSentEffect(viewModel, state.danmakuManager) { viewModel.subjectSnapshot.value?.cid }
+    }
+    LaunchedEffect(viewModel, context.applicationContext) {
+        viewModel.initWithContext(context)
+        com.android.purebilibili.core.util.AnalyticsHelper.logScreenView("VideoDetailScreen")
+    }
+}
+
+// receiveAsFlow 会把每条回执交给一个收集者，只有当前播放宿主可以订阅。
+@Composable
+internal fun LocalDanmakuSentEffect(
+    viewModel: VideoPlaybackViewModel,
+    manager: DanmakuManager,
+    currentCid: () -> Long?,
+) {
+    val latestCid by rememberUpdatedState(currentCid)
+    LaunchedEffect(viewModel, manager) {
+        viewModel.danmakuSentEvent.collect { danmakuData ->
+            if (danmakuData.cid != latestCid() ||
+                danmakuData.account != com.android.purebilibili.core.store.TokenManager.accountIdentity.value
+            ) return@collect
+            manager.addLocalDanmaku(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 text = danmakuData.text,
                 color = danmakuData.color,
                 mode = danmakuData.mode,
@@ -94,8 +124,11 @@ internal fun VideoDetailPlaybackEventEffects(
             )
         }
     }
+<<<<<<< HEAD
     LaunchedEffect(viewModel, context.applicationContext) {
         viewModel.initWithContext(context)
         com.android.purebilibili.core.util.AnalyticsHelper.logScreenView("VideoDetailScreen")
     }
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 }

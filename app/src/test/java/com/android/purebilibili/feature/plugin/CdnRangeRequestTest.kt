@@ -83,7 +83,10 @@ class CdnRangeRequestTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     fun `fallback stops an already connected stalled candidate when another range is valid`() = runTest {
         val stalled = CountDownLatch(1)
         val closed = CountDownLatch(1)
@@ -107,7 +110,10 @@ class CdnRangeRequestTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     fun `shifted truncated and oversized bodies are rejected`() = runTest {
         listOf("bytes 0-3/100" to "abcd", "bytes 10-13/100" to "abc", "bytes 10-13/100" to "abcde").forEach { (header, body) ->
             withServer { socket -> respond(socket, 206, header, body) }.use { server ->

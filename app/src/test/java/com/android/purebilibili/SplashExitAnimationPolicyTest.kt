@@ -14,10 +14,18 @@ class SplashExitAnimationPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun enablesRealtimeBlurForSmallDedicatedIconLayersOnAndroid12Through15() {
         assertTrue(shouldUseRealtimeSplashBlur(31))
         assertTrue(shouldUseRealtimeSplashBlur(33))
         assertTrue(shouldUseRealtimeSplashBlur(34))
+=======
+    fun enablesRealtimeBlurFromAndroid12() {
+        assertTrue(shouldUseRealtimeSplashBlur(31))
+        assertTrue(shouldUseRealtimeSplashBlur(33))
+        assertTrue(shouldUseRealtimeSplashBlur(34))
+        assertTrue(shouldUseRealtimeSplashBlur(36))
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     }
 
     @Test
@@ -30,8 +38,19 @@ class SplashExitAnimationPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun disablesRealtimeBlurOnAndroid16RenderThread() {
         assertFalse(shouldUseRealtimeSplashBlur(36))
+=======
+    fun android16AndLaterOnlyBlurADedicatedIcon() {
+        assertEquals(SplashBlurMode.ICON, resolveSplashBlurMode(35, "Google", true, false))
+        for (sdk in listOf(36, 37)) {
+            assertEquals(SplashBlurMode.DEDICATED_ICON, resolveSplashBlurMode(sdk, "Google", true, false))
+            assertEquals(SplashBlurMode.NONE, resolveSplashBlurMode(sdk, "Google", true, true))
+            assertEquals(SplashBlurMode.TRAILS, resolveSplashBlurMode(sdk, "Google", false, false))
+        }
+        assertEquals(SplashBlurMode.TRAILS, resolveSplashBlurMode(33, "Samsung", true, false))
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     }
 
     @Test
@@ -84,10 +103,20 @@ class SplashExitAnimationPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun appliesRealtimeBlurOnlyAfterAnimationProgressStarts() {
         assertFalse(shouldApplySplashRealtimeBlur(useRealtimeBlur = true, progress = 0f))
         assertFalse(shouldApplySplashRealtimeBlur(useRealtimeBlur = true, progress = 0.1f))
         assertTrue(shouldApplySplashRealtimeBlur(useRealtimeBlur = true, progress = 0.12f))
         assertFalse(shouldApplySplashRealtimeBlur(useRealtimeBlur = false, progress = 0.5f))
+=======
+    fun blurStepsStaySharpAtLaunchAndReachFullStrengthBeforeExit() {
+        assertEquals(0, splashBlurLevel(0.1f))
+        assertTrue(splashBlurLevel(0.5f) in 1 until SPLASH_BLUR_STEPS)
+        assertEquals(SPLASH_BLUR_STEPS, splashBlurLevel(0.75f))
+        val levels = (0..100).map { splashBlurLevel(it / 100f) }
+        assertTrue(levels.zipWithNext().all { (previous, next) -> next >= previous })
+        assertTrue(levels.distinct().size <= SPLASH_BLUR_STEPS + 1)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     }
 }

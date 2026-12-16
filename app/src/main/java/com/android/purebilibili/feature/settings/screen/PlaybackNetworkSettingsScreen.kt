@@ -18,9 +18,13 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.LaunchedEffect
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import androidx.compose.runtime.LaunchedEffect
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -67,6 +71,10 @@ import com.android.purebilibili.feature.settings.ui.LocalSettingsTopContentPaddi
 import com.android.purebilibili.feature.settings.ui.SettingsPageScaffold
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 /**
  * 播放设置下的唯一「网络与线路」二级设置页：
@@ -116,7 +124,10 @@ internal fun PlaybackNetworkSettingsPage(
     var customDohDraft by remember { mutableStateOf("") }
     var customDohError by remember { mutableStateOf<String?>(null) }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     val focusRequest by SettingsSearchFocusController.request.collectAsStateWithLifecycle()
     LaunchedEffect(focusRequest?.token) {
@@ -131,7 +142,10 @@ internal fun PlaybackNetworkSettingsPage(
         listState.scrollToItem(targetIndex)
         clearUnclaimedSettingsFocusRequest(request.token)
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
     SettingsPageScaffold(
         title = stringResource(R.string.playback_network_hub_title),
@@ -144,9 +158,13 @@ internal fun PlaybackNetworkSettingsPage(
     ) {
         AppLazyColumn(
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             state = listState,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            state = listState,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 top = LocalSettingsTopContentPadding.current,
@@ -494,7 +512,11 @@ internal fun PlaybackNetworkSettingsPage(
                 }
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     onClick = {
                         normalizeLiveCdnHost(liveHostDraft).onSuccess { host ->
                             scope.launch {
@@ -506,7 +528,11 @@ internal fun PlaybackNetworkSettingsPage(
                 ) { AppText(stringResource(R.string.w12_save)) }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { editingLiveCdnHost = false }) {
+=======
+                AppDialogAction(onClick = { editingLiveCdnHost = false }) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     AppText(stringResource(R.string.w12_cancel))
                 }
             },
@@ -534,7 +560,11 @@ internal fun PlaybackNetworkSettingsPage(
                 }
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     onClick = {
                         validateDohEndpoint(customDohDraft).onSuccess { endpoint ->
                             AppDohStore.save(
@@ -550,7 +580,11 @@ internal fun PlaybackNetworkSettingsPage(
                 ) { AppText(stringResource(R.string.w12_save)) }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { editingCustomDoh = false }) {
+=======
+                AppDialogAction(onClick = { editingCustomDoh = false }) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     AppText(stringResource(R.string.w12_cancel))
                 }
             },

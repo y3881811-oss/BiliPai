@@ -15,6 +15,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.draw.BlurredEdgeTreatment
+import androidx.compose.ui.draw.blur
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Rect
@@ -39,10 +44,13 @@ import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.media3.common.Player
 import com.android.purebilibili.core.ui.rememberVisualWorkActive
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.blur.BlurSurfaceType
 import com.android.purebilibili.core.ui.blur.hazeSourceCompat
 import com.android.purebilibili.core.ui.blur.rememberRecoverableHazeState
 import com.android.purebilibili.core.ui.blur.unifiedBlur
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import com.android.purebilibili.core.ui.components.rememberContentImageDimFilter
 import com.android.purebilibili.feature.video.LocalVideoDetailOpeningSeed
 
@@ -124,15 +132,23 @@ internal fun InlineVideoStatusBarBackdrop(
         }
         val showBlur by remember(state, cover) {
             derivedStateOf {
+<<<<<<< HEAD
                 state.collapseProgress.value < 1f &&
+=======
+                shouldRenderInlineStatusBarBlur() &&
+                    state.collapseProgress.value < 1f &&
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     (state.ambientFrame.value != null || cover.value != null)
             }
         }
         if (!showBlur) return@Box
 
         val coverDimFilter = rememberContentImageDimFilter()
+<<<<<<< HEAD
         val hazeState = rememberRecoverableHazeState()
         val hazeStyle = remember { resolveVideoStatusBarAmbientHazeStyle() }
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         // 番剧顶部条位于播放器外侧，直接绘制画面顶边，避免返回形变时混用两套窗口坐标。
         val videoBoundsInWindow = state.videoBoundsInWindow
         var stripBoundsInWindow by remember { mutableStateOf<Rect?>(null) }
@@ -159,10 +175,21 @@ internal fun InlineVideoStatusBarBackdrop(
                 )
                 .graphicsLayer { alpha = 1f - state.collapseProgress.value },
         ) {
+<<<<<<< HEAD
             Box(
                 modifier = Modifier
                     .matchParentSize()
                     .hazeSourceCompat(hazeState)
+=======
+            // 直接在局部坐标系做 GPU 高斯模糊，避免转场期暂停 Chrome Backdrop 录制或父级缩放平移时失效/错位。
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .blur(
+                        radius = VideoStatusBarAmbientBlurRadius,
+                        edgeTreatment = BlurredEdgeTreatment.Rectangle,
+                    )
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     .drawWithCache {
                         val livePainter = state.ambientFrame.value?.let { BitmapPainter(it) }
                         onDrawBehind {
@@ -187,12 +214,15 @@ internal fun InlineVideoStatusBarBackdrop(
             Box(
                 modifier = Modifier
                     .matchParentSize()
+<<<<<<< HEAD
                     .unifiedBlur(
                         hazeState = hazeState,
                         // 沉浸背景由播放页开关控制。
                         surfaceType = BlurSurfaceType.GENERIC,
                         blurStyleOverride = hazeStyle,
                     )
+=======
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     .background(Color.Black.copy(alpha = scrimAlpha)),
             )
         }

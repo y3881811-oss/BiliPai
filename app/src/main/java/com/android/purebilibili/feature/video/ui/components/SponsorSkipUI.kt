@@ -213,7 +213,11 @@ fun SponsorContributionOverlay(
                     confirming = false
                     onSubmit()
                 }) { AppText(stringResource(R.string.w9v_confirm_submit)) }
+<<<<<<< HEAD
                 editable -> AppTextButton(
+=======
+                editable -> AppDialogAction(
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     enabled = canSubmit,
                     onClick = { if (state.sendsRemotely) confirming = true else onSubmit() },
                 ) {

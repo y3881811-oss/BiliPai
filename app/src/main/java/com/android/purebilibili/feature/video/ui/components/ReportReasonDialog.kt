@@ -12,6 +12,10 @@ import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.components.AppTextButton
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 
 /**
  * 举报原因选择对话框。
@@ -58,7 +62,11 @@ fun ReportReasonDialog(
         },
         confirmButton = {},
         dismissButton = {
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss) {
+=======
+            AppDialogAction(onClick = onDismiss) {
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 AppText(stringResource(R.string.w10v_cancel))
             }
         }

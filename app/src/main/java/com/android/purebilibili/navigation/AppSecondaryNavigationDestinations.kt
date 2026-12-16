@@ -225,6 +225,10 @@ internal fun RenderAppSecondaryNavigationDestination(
         }
         BiliPaiNavEntryContentRole.LIVE_FOLLOWING -> {
             com.android.purebilibili.feature.live.LiveFollowingScreen(
+<<<<<<< HEAD
+=======
+                onLogin = { actions.onPushKey(BiliPaiNavKey.Login) },
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 onBack = actions.onBack,
                 onLiveClick = { roomId, title, uname ->
                     actions.onNavigateToSystemCardWindowOrPush(

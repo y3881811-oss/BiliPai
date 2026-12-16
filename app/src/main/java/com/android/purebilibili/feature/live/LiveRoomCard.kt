@@ -56,6 +56,12 @@ import com.android.purebilibili.core.ui.rememberAppTopChromePolicy
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 
+<<<<<<< HEAD
+=======
+private val liveCoverGradient = Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.54f)))
+
+@androidx.compose.runtime.Immutable
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 internal data class LiveRoomCardUiModel(
     val roomId: Long,
     val title: String,
@@ -79,7 +85,11 @@ internal fun LiveRoomCard(
     searchResult: Boolean = false,
 ) {
     val topChromePolicy = rememberAppTopChromePolicy()
+<<<<<<< HEAD
     val visualSpec = resolveLiveVisualSpec(topChromePolicy.tabPresentation)
+=======
+    val visualSpec = androidx.compose.runtime.remember(topChromePolicy.tabPresentation) { resolveLiveVisualSpec(topChromePolicy.tabPresentation) }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
     val metrics = visualSpec.homeMetrics
     val sharedTransitionScope = LocalSharedTransitionScope.current
     val animatedVisibilityScope = LocalAnimatedVisibilityScope.current
@@ -154,7 +164,11 @@ internal fun LiveRoomCard(
                         .align(Alignment.BottomCenter)
                         .fillMaxWidth()
                         .heightIn(min = 50.dp)
+<<<<<<< HEAD
                         .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.54f)))),
+=======
+                        .background(liveCoverGradient),
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 )
                 Row(
                     modifier = Modifier
@@ -175,8 +189,21 @@ internal fun LiveRoomCard(
                         modifier = Modifier.weight(1f),
                     )
                     val lfmtLiveCtx = androidx.compose.ui.platform.LocalContext.current
+<<<<<<< HEAD
                     val viewerLabel = model.viewerText.ifBlank {
                         model.viewerCount?.let { stringResource(R.string.w12_live_watched_fmt, formatLiveViewerCount(it) { v -> com.android.purebilibili.core.util.LocalizedFormatUtils.formatStat(lfmtLiveCtx, v) }) }.orEmpty()
+=======
+                    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+                    val viewerLabel = androidx.compose.runtime.remember(model.viewerText, model.viewerCount, configuration, lfmtLiveCtx) {
+                        model.viewerText.ifBlank {
+                            model.viewerCount?.let { count ->
+                                val formatted = formatLiveViewerCount(count) { value ->
+                                    com.android.purebilibili.core.util.LocalizedFormatUtils.formatStat(lfmtLiveCtx, value)
+                                }
+                                lfmtLiveCtx.getString(R.string.w12_live_watched_fmt, formatted)
+                            }.orEmpty()
+                        }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                     }
                     if (viewerLabel.isNotEmpty()) {
                         Spacer(Modifier.width(AppSpacingTokens.Small))
@@ -198,7 +225,11 @@ internal fun LiveRoomCard(
                     .fillMaxWidth()
                     .heightIn(min = ((if (searchResult) 60 else visualSpec.roomCardDetailsMinHeightDp) * LocalDensity.current.fontScale).dp)
                     .then(infoBackground)
+<<<<<<< HEAD
                     .padding(start = 5.dp, top = 8.dp, end = 5.dp, bottom = 4.dp),
+=======
+                    .padding(start = 5.dp, top = 8.dp, end = if (model.feedback.isNotEmpty() && onFeedback != null) 48.dp else 5.dp, bottom = 4.dp),
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
                 AppText(
@@ -228,7 +259,11 @@ internal fun LiveRoomCard(
             onClick = { onFeedback(feedbackSource) },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
+<<<<<<< HEAD
                 .size(29.dp)
+=======
+                .size(48.dp)
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 .appGlassMenuSource(feedbackSource, onOpen = { onFeedback(feedbackSource) }),
         ) {
             com.android.purebilibili.core.ui.components.AppIcon(

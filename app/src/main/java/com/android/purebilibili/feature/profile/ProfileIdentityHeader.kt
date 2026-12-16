@@ -110,10 +110,15 @@ internal fun ProfileIdentityHeader(
                 flingBehavior = flingBehavior,
                 onCollapse = onCollapsePhoto,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 photoScrollConnection = photoScrollConnection,
                 avatarSourceRect = avatarSourceRect,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                photoScrollConnection = photoScrollConnection,
+                avatarSourceRect = avatarSourceRect,
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
                 modifier = Modifier.matchParentSize(),
             )
         }

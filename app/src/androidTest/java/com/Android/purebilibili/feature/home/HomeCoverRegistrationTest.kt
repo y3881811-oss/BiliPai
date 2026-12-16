@@ -1,7 +1,14 @@
 package com.android.purebilibili.feature.home
 
 import androidx.compose.foundation.text.BasicText
+<<<<<<< HEAD
 import androidx.compose.runtime.mutableStateOf
+=======
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
+import com.android.purebilibili.core.util.HomeCoverViewport
+import com.android.purebilibili.feature.home.components.cards.LocalHomeCoverViewport
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.android.purebilibili.core.util.HomeCoverReturnPrefetchEntry
 import com.android.purebilibili.core.util.HomeCoverReturnPrefetchRegistry
@@ -21,6 +28,10 @@ class HomeCoverRegistrationTest {
 
     @Test
     fun unrelatedRecompositionKeepsRecencyAndReentryRefreshesItWithoutDiscardingReturnSnapshot() {
+<<<<<<< HEAD
+=======
+        val viewport = HomeCoverViewport()
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
         val visible = mutableStateOf(true)
         val label = mutableStateOf("initial")
         val first = HomeCoverReturnPrefetchEntry("BV_A", "a", "a", 320, 200)
@@ -28,7 +39,13 @@ class HomeCoverRegistrationTest {
         rule.setContent {
             // Update surrounding UI without changing cover visibility or identity.
             val text = label.value
+<<<<<<< HEAD
             RegisterVisibleHomeCover(visible.value, "BV_A", "a", "a", 320, 200)
+=======
+            CompositionLocalProvider(LocalHomeCoverViewport provides viewport) {
+                RegisterVisibleHomeCover(visible.value, "BV_A", "a", "a", 320, 200)
+            }
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             BasicText(text)
         }
         rule.runOnIdle {
@@ -38,10 +55,18 @@ class HomeCoverRegistrationTest {
         }
         rule.runOnIdle {
             assertEquals(listOf(second, first), HomeCoverReturnPrefetchRegistry.snapshot())
+<<<<<<< HEAD
+=======
+            assertEquals(listOf(first), viewport.snapshot())
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             visible.value = false
         }
         rule.runOnIdle {
             assertEquals(listOf(second, first), HomeCoverReturnPrefetchRegistry.snapshot())
+<<<<<<< HEAD
+=======
+            assertTrue(viewport.snapshot().isEmpty())
+>>>>>>> e68d06eea35d3516ba6ff829c836cee7baa7a50c
             visible.value = true
         }
         rule.runOnIdle {
