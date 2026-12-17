@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import com.android.purebilibili.core.ui.AppSurfaceTokens
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 /** 分栏独立交接，保留静态骨架直到正文完全覆盖；材质与分栏尺寸由调用方决定。 */
 =======
@@ -19,6 +20,11 @@ import com.android.purebilibili.feature.video.ui.components.VideoDetailSkeletonL
 
 /** 分栏独立交接，保留骨架直到正文完全覆盖；材质与分栏尺寸由调用方决定。 */
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.feature.video.ui.components.VideoDetailSkeletonLayer
+
+/** 分栏独立交接，保留骨架直到正文完全覆盖；材质与分栏尺寸由调用方决定。 */
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 @Composable
 internal fun VideoDetailSkeletonHandoff(
     identity: String,
@@ -31,16 +37,22 @@ internal fun VideoDetailSkeletonHandoff(
 ) = key(identity) {
     val mountContent = ready && entryContentReady
 <<<<<<< HEAD
+<<<<<<< HEAD
     // 挂载许可不重启动画；已有详情继续沿用原先的揭示时机，不追加一次入场淡入。
     val reveal = rememberVideoDetailLateContentReveal(animateOnMount = false, contentVisible = ready)
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     // 首次组合已有详情时沿用导航入场。迟到的详情等分栏可以绘制后才开始淡入。
     val seeded = remember { ready }
     val reveal = rememberVideoDetailLateContentReveal(
         animateOnMount = false,
         contentVisible = mountContent || (seeded && ready),
     )
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val retainSkeleton by remember(ready, loading, entryContentReady) {
         // 详情先到、挂载许可未到时继续保留骨架，避免分栏短暂露出空白。
         derivedStateOf { loading || (ready && (!entryContentReady || reveal.value < 1f)) }
@@ -49,10 +61,14 @@ internal fun VideoDetailSkeletonHandoff(
         if (retainSkeleton) {
             // 正文带有自己的分栏底色，淡入时自然盖住骨架。
 <<<<<<< HEAD
+<<<<<<< HEAD
             Box(Modifier.fillMaxSize()) { skeleton() }
 =======
             VideoDetailSkeletonLayer(loading = loading && !ready, content = skeleton)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            VideoDetailSkeletonLayer(loading = loading && !ready, content = skeleton)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         }
         if (mountContent) {
             Box(

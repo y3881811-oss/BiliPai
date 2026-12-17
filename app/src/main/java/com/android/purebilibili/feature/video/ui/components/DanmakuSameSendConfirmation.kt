@@ -10,6 +10,10 @@ import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.components.AppTextButton
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 @Composable
 internal fun DanmakuSameSendConfirmation(
@@ -29,10 +33,18 @@ internal fun DanmakuSameSendConfirmation(
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             AppTextButton(onClick = onConfirm, enabled = !isSending && text.isNotBlank()) {
                 AppText(stringResource(if (isSending) R.string.w9v_sending_dots else R.string.w9v_send))
             }
         },
         dismissButton = { AppTextButton(onClick = onDismiss, enabled = !isSending) { AppText(stringResource(R.string.w9v_cancel)) } },
+=======
+            AppDialogAction(onClick = onConfirm, enabled = !isSending && text.isNotBlank()) {
+                AppText(stringResource(if (isSending) R.string.w9v_sending_dots else R.string.w9v_send))
+            }
+        },
+        dismissButton = { AppDialogAction(onClick = onDismiss, enabled = !isSending) { AppText(stringResource(R.string.w9v_cancel)) } },
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     )
 }

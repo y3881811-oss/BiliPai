@@ -12,6 +12,11 @@ internal data class HomeCardReturnFlags(
     val quickReturn: Boolean = false,
 )
 
+<<<<<<< HEAD
+=======
+private val IdleHomeCardReturnFlags = HomeCardReturnFlags()
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 /** 整页返回许可不应成为每张卡片的视觉参数，只有匹配来源参与封面和文字交接。 */
 @Composable
 internal fun rememberHomeCardReturnFlags(
@@ -24,6 +29,10 @@ internal fun rememberHomeCardReturnFlags(
     derivedStateOf(structuralEqualityPolicy()) {
         if (returning.value && isVideoCardSharedReturnTarget(bvid, sourceRoute, sourceKey())) {
             HomeCardReturnFlags(returning = true, quickReturn = quickReturn.value)
+<<<<<<< HEAD
         } else HomeCardReturnFlags()
+=======
+        } else IdleHomeCardReturnFlags
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     }
 }

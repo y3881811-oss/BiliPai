@@ -74,6 +74,10 @@ internal data class VideoCardSourceCoverPresentation(
     val cornerRadiusDp: Float? = null,
     val fitImage: Boolean = false,
     val usePersonalCoverMetadata: Boolean = false,
+<<<<<<< HEAD
+=======
+    val keepStatsAtBottom: Boolean = false,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 )
 
 /**

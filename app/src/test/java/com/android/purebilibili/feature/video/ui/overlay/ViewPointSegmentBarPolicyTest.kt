@@ -274,7 +274,10 @@ class ViewPointSegmentBarPolicyTest {
         assertEquals(1, findViewPointSegmentIndexAt(segments, 75_000L))
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
     @Test
     fun fillFraction_advancesProgressivelyWithinSegment() {
@@ -286,5 +289,8 @@ class ViewPointSegmentBarPolicyTest {
         assertEquals(1f, resolveViewPointSegmentFillFraction(45_000L, 10_000L, 30_000L), 0.001f)
         assertEquals(0f, resolveViewPointSegmentFillFraction(20_000L, 30_000L, 30_000L), 0.001f)
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }

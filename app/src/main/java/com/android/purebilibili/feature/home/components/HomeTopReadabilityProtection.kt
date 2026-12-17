@@ -8,7 +8,20 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.blur.ProgressiveBlur
 
+<<<<<<< HEAD
 /** 非玻璃渐进顶栏使用轻量连续遮罩，分类区域柔和加强，尾部平滑归零。 */
+=======
+internal const val HOME_TOP_PROGRESSIVE_SCRIM_BASE_ALPHA = 0.52f
+internal const val HOME_TOP_PROGRESSIVE_SCRIM_TOP_EDGE_ALPHA = 0.84f
+internal const val HOME_TOP_PROGRESSIVE_SCRIM_TAB_PEAK_ALPHA = 0.64f
+
+/**
+ * 非玻璃渐进顶栏连续可读性遮罩：
+ * - 顶部状态栏边缘柔和加强至 [HOME_TOP_PROGRESSIVE_SCRIM_TOP_EDGE_ALPHA]，防止封面穿透干扰时间与图标；
+ * - 分类标签区域按 [tabVisibility] 柔和增强至 [HOME_TOP_PROGRESSIVE_SCRIM_TAB_PEAK_ALPHA]，保障未选中标签可读；
+ * - 底部尾部按 S 曲线平滑归零，无生硬折线。
+ */
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 internal fun homeTopReadabilityStops(
     contentBottom: Float,
     tabTop: Float,
@@ -24,7 +37,14 @@ internal fun homeTopReadabilityStops(
     val bottom = tabBottom.coerceIn(top, contentEnd)
     val edge = transition.coerceAtLeast(1f)
     val base = baseAlpha.coerceIn(0f, 1f)
+<<<<<<< HEAD
     val peak = maxOf(base, 0.32f * tabVisibility.coerceIn(0f, 1f))
+=======
+    val revealScale = (base / HOME_TOP_PROGRESSIVE_SCRIM_BASE_ALPHA).coerceIn(0f, 1f)
+    val topEdgeAlpha = maxOf(base, HOME_TOP_PROGRESSIVE_SCRIM_TOP_EDGE_ALPHA * revealScale)
+    val topEdgeFadeEnd = (contentEnd * 0.42f).coerceAtLeast(edge).coerceAtMost(contentEnd.coerceAtLeast(1f))
+    val peak = maxOf(base, HOME_TOP_PROGRESSIVE_SCRIM_TAB_PEAK_ALPHA * revealScale * tabVisibility.coerceIn(0f, 1f))
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val hasTabs = bottom > top && tabVisibility > 0f
     val tabCenter = (top + bottom) / 2f
     val tabFadeStart = (top - edge).coerceAtLeast(0f)
@@ -33,9 +53,15 @@ internal fun homeTopReadabilityStops(
         val t = value.coerceIn(0f, 1f)
         return t * t * (3f - 2f * t)
     }
+<<<<<<< HEAD
     // 增加曲线采样，避免线性渐变在分类上下沿形成明显折线和整条深色平台。
     val positions = (listOf(
         0f, tabFadeStart, top, tabCenter, bottom,
+=======
+    // 增加曲线采样，避免线性渐变在状态栏及分类上下沿形成明显折线和整条硬色带。
+    val positions = (listOf(
+        0f, topEdgeFadeEnd, tabFadeStart, top, tabCenter, bottom,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         (bottom + edge).coerceAtMost(end), contentEnd,
         contentEnd + (end - contentEnd) * 0.5f, end,
     ) + (0..32).map { end * it / 32f }).distinct().sorted()
@@ -43,12 +69,26 @@ internal fun homeTopReadabilityStops(
         val baseWeight = if (y <= contentEnd) 1f else {
             smoothWeight((end - y) / (end - contentEnd).coerceAtLeast(1f))
         }
+<<<<<<< HEAD
+=======
+        val topEdgeWeight = if (y >= topEdgeFadeEnd) 0f else {
+            smoothWeight((topEdgeFadeEnd - y) / topEdgeFadeEnd.coerceAtLeast(1f))
+        }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         val tabWeight = when {
             !hasTabs -> 0f
             y <= tabCenter -> smoothWeight((y - tabFadeStart) / (tabCenter - tabFadeStart).coerceAtLeast(1f))
             else -> smoothWeight((tabFadeEnd - y) / (tabFadeEnd - tabCenter).coerceAtLeast(1f))
         }
+<<<<<<< HEAD
         y / end to (base + (peak - base) * tabWeight) * baseWeight
+=======
+        val regionAlpha = maxOf(
+            base + (topEdgeAlpha - base) * topEdgeWeight,
+            base + (peak - base) * tabWeight,
+        )
+        y / end to (regionAlpha * baseWeight).coerceIn(0f, 1f)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     }
 }
 

@@ -86,10 +86,14 @@ internal fun HapticScenePreference(enabled: Boolean) {
     SettingsItemAnchor(HAPTIC_SCENES_SETTING_ID) {
         AppPreference(
 <<<<<<< HEAD
+<<<<<<< HEAD
             icon = com.android.purebilibili.feature.settings.rememberSettingsSemanticIcon(com.android.purebilibili.feature.settings.SettingsIconRole.HAPTIC_FEEDBACK),
 =======
             icon = com.android.purebilibili.feature.settings.rememberSettingsSemanticIcon(com.android.purebilibili.feature.settings.SettingsIconRole.HAPTIC_SCENE_MENUS),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            icon = com.android.purebilibili.feature.settings.rememberSettingsSemanticIcon(com.android.purebilibili.feature.settings.SettingsIconRole.HAPTIC_SCENE_MENUS),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             title = HAPTIC_SCENES_TITLE,
             subtitle = stringResource(R.string.w16b_hap_scenes_sub),
             value = countLabel.takeUnless { glassAvailable },
@@ -217,19 +221,25 @@ private data class HapticPreviewSample(
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 private val HapticPreviewSamples = listOf(
     HapticPreviewSample(localizedString(R.string.w16b_hap_tick, "轻点刻度"), AppRichHapticPattern.NAVIGATION_TAP),
     HapticPreviewSample(localizedString(R.string.w16b_hap_detent, "确认卡扣"), AppRichHapticPattern.ACTION_CONFIRM),
     HapticPreviewSample(localizedString(R.string.w16b_hap_double_pulse, "倍速双脉冲"), AppRichHapticPattern.SPEED_LOCK),
 )
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 private val HapticPreviewSamples: List<HapticPreviewSample>
     get() = listOf(
         HapticPreviewSample(localizedString(R.string.w16b_hap_tick, "轻点刻度"), AppRichHapticPattern.NAVIGATION_TAP),
         HapticPreviewSample(localizedString(R.string.w16b_hap_detent, "确认卡扣"), AppRichHapticPattern.ACTION_CONFIRM),
         HapticPreviewSample(localizedString(R.string.w16b_hap_double_pulse, "倍速双脉冲"), AppRichHapticPattern.SPEED_LOCK),
     )
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

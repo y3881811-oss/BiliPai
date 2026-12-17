@@ -7,6 +7,10 @@ enum class PlayerErrorRecoveryAction {
     SWITCH_CDN,
     RETRY_NETWORK,
     RETRY_DECODER_FALLBACK,
+<<<<<<< HEAD
+=======
+    RETRY_PLAYER_TIMEOUT,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     RETRY_NON_NETWORK,
     GIVE_UP
 }
@@ -19,11 +23,26 @@ fun decidePlayerErrorRecovery(
     cdnSwitchCount: Int,
     maxCdnSwitches: Int,
     isDecoderLikeFailure: Boolean,
+<<<<<<< HEAD
     isPremiumAudioFailure: Boolean = false
+=======
+    isPremiumAudioFailure: Boolean = false,
+    isPlayerTimeoutFailure: Boolean = false,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 ): PlayerErrorRecoveryAction {
     if (isPremiumAudioFailure) {
         return PlayerErrorRecoveryAction.FALLBACK_PREMIUM_AUDIO
     }
+<<<<<<< HEAD
+=======
+    if (isPlayerTimeoutFailure || errorCode == PlaybackException.ERROR_CODE_TIMEOUT) {
+        return if (retryCount < 1) {
+            PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT
+        } else {
+            PlayerErrorRecoveryAction.GIVE_UP
+        }
+    }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     return if (isNetworkPlaybackError(errorCode)) {
         when {
             hasCdnAlternatives && cdnSwitchCount < maxCdnSwitches -> PlayerErrorRecoveryAction.SWITCH_CDN
@@ -75,3 +94,25 @@ fun isDecoderLikeFailure(
         cause.contains("mediacodec") ||
         cause.contains("renderer")
 }
+<<<<<<< HEAD
+=======
+
+fun isPlayerTimeoutFailure(
+    errorMessage: String?,
+    causeClassName: String?,
+    causeMessage: String? = null,
+    errorCode: Int = 0,
+): Boolean {
+    if (errorCode == PlaybackException.ERROR_CODE_TIMEOUT) return true
+    val message = errorMessage.orEmpty().lowercase()
+    val causeClass = causeClassName.orEmpty().lowercase()
+    val cause = causeMessage.orEmpty().lowercase()
+    return causeClass.contains("exotimeoutexception") ||
+        message.contains("detaching surface timed out") ||
+        cause.contains("detaching surface timed out") ||
+        message.contains("setting foreground mode timed out") ||
+        cause.contains("setting foreground mode timed out") ||
+        message.contains("player release timed out") ||
+        cause.contains("player release timed out")
+}
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0

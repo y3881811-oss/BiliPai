@@ -77,6 +77,20 @@ internal fun shouldIncludeDynamicItemInArticleTab(item: DynamicItem): Boolean {
     }
 }
 
+<<<<<<< HEAD
+=======
+internal fun isDynamicCommentSupported(item: DynamicItem): Boolean {
+    if (item.type.trim() == "DYNAMIC_TYPE_FORWARD") return true
+    if (resolveCommentTargetFromBasic(item.basic) != null) return true
+    val type = item.type.trim()
+    val major = item.modules.module_dynamic?.major
+    if (type == "DYNAMIC_TYPE_LIVE" || major?.type == "MAJOR_TYPE_LIVE" || major?.live != null) {
+        return false
+    }
+    return true
+}
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 internal fun resolveDynamicCommentTarget(item: DynamicItem): DynamicCommentTarget? {
     if (item.type.trim() == "DYNAMIC_TYPE_FORWARD") {
         item.id_str.toPositiveLongOrNull()?.let {
@@ -111,7 +125,13 @@ internal fun resolveDynamicCommentTarget(item: DynamicItem): DynamicCommentTarge
             val drawId = major?.draw?.id?.takeIf { it > 0L } ?: return null
             return DynamicCommentTarget(oid = drawId, type = 11)
         }
+<<<<<<< HEAD
     }
+=======
+        "MAJOR_TYPE_LIVE" -> return null
+    }
+    if (major?.live != null) return null
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
     return when (item.type.trim()) {
         "DYNAMIC_TYPE_AV",
@@ -141,6 +161,12 @@ internal fun resolveDynamicCommentTarget(item: DynamicItem): DynamicCommentTarge
                 ?: return null
             DynamicCommentTarget(oid = oid, type = 17)
         }
+<<<<<<< HEAD
+=======
+        "DYNAMIC_TYPE_LIVE" -> {
+            return null
+        }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         "DYNAMIC_TYPE_ARTICLE" -> {
             return null
         }

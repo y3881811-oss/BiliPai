@@ -71,6 +71,29 @@ class AppDialogComponentsPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun `dialog action visual role prioritizes destructive tone over confirm slot`() {
+        assertEquals(
+            AppDialogActionVisualRole.NEUTRAL,
+            resolveAppDialogActionVisualRole(isConfirm = false, tone = AppDialogActionTone.DEFAULT),
+        )
+        assertEquals(
+            AppDialogActionVisualRole.PRIMARY,
+            resolveAppDialogActionVisualRole(isConfirm = true, tone = AppDialogActionTone.DEFAULT),
+        )
+        assertEquals(
+            AppDialogActionVisualRole.DESTRUCTIVE,
+            resolveAppDialogActionVisualRole(isConfirm = false, tone = AppDialogActionTone.DESTRUCTIVE),
+        )
+        assertEquals(
+            AppDialogActionVisualRole.DESTRUCTIVE,
+            resolveAppDialogActionVisualRole(isConfirm = true, tone = AppDialogActionTone.DESTRUCTIVE),
+        )
+    }
+
+    @Test
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun `popup facades select native hosts and preserve the injected hinge surface`() {
         val popupSurface = java.io.File(
             "src/main/java/com/android/purebilibili/core/ui/AppPopupSurface.kt"

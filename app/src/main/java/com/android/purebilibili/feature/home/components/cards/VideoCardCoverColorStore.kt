@@ -146,7 +146,11 @@ object VideoCardCoverColorStore {
             .scale(Scale.FIT)
             .precision(Precision.EXACT)
             .allowHardware(false)
+<<<<<<< HEAD
             .allowRgb565(false)
+=======
+            .allowRgb565(true)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             .memoryCachePolicy(CachePolicy.DISABLED)
             .build()
         var sample: Bitmap? = null

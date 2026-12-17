@@ -3,6 +3,7 @@ package com.android.purebilibili.feature.home
 import com.android.purebilibili.core.util.FormatUtils
 import com.android.purebilibili.data.model.response.VideoItem
 import com.android.purebilibili.feature.home.components.cards.resolveVideoCardCoverCacheKey
+<<<<<<< HEAD
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
@@ -14,6 +15,29 @@ internal data class HomeCoverRequestSpec(
 
     // Keep the source image proportional. The card owns fitting or cropping to its frame.
     fun resolveUrl(url: String?): String = FormatUtils.buildSizedImageUrl(url, width = widthPx)
+=======
+import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.roundToInt
+
+internal fun isOfficialFourByThreeCoverRatio(coverAspectRatio: Float): Boolean =
+    abs(coverAspectRatio - HOME_FEED_OFFICIAL_COVER_ASPECT_RATIO) < 0.01f
+
+/** 4:3 档位优先使用官方 pic_4_3 / cover43 封面，无专用封面或宽屏档位回退原 pic。 */
+internal fun VideoItem.resolvePreferredCoverUrl(preferOfficial43: Boolean): String =
+    if (preferOfficial43 && pic43.isNotBlank()) pic43 else pic
+
+internal data class HomeCoverRequestSpec(
+    val widthPx: Int,
+    val heightPx: Int,
+    val preferOfficial43Cover: Boolean = false,
+) {
+    val cacheKeySuffix: String = "source_${widthPx}x$heightPx"
+
+    // 让 CDN 按卡片框比例裁切（_1c）。
+    fun resolveUrl(url: String?): String =
+        FormatUtils.buildSizedImageUrl(url, width = widthPx, height = heightPx, crop = true)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }
 
 /** Shared identity for the visible cover and its ahead-of-scroll preload. */
@@ -23,11 +47,30 @@ internal fun resolveHomeCoverImageSource(
     video: VideoItem,
     useLowQualityCover: Boolean,
     requestSpec: HomeCoverRequestSpec? = null,
+<<<<<<< HEAD
 ): HomeCoverImageSource = HomeCoverImageSource(
     url = requestSpec?.resolveUrl(video.pic)
         ?: FormatUtils.resolveVideoCoverUrl(video.pic, useLowQuality = useLowQualityCover),
     cacheKey = resolveVideoCardCoverCacheKey(video, useLowQualityCover, requestSpec),
 )
+=======
+    coverAspectRatio: Float? = null,
+): HomeCoverImageSource {
+    val preferOfficial43 = requestSpec?.preferOfficial43Cover
+        ?: (coverAspectRatio != null && isOfficialFourByThreeCoverRatio(coverAspectRatio))
+    val rawCoverUrl = video.resolvePreferredCoverUrl(preferOfficial43)
+    return HomeCoverImageSource(
+        url = requestSpec?.resolveUrl(rawCoverUrl)
+            ?: FormatUtils.resolveVideoCoverUrl(rawCoverUrl, useLowQuality = useLowQualityCover),
+        cacheKey = resolveVideoCardCoverCacheKey(
+            video = video,
+            useLowQualityCover = useLowQualityCover,
+            requestSpec = requestSpec,
+            rawCoverUrl = rawCoverUrl,
+        ),
+    )
+}
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 internal fun resolveHomeCoverRequestSpec(
     cardWidthDp: Float,
@@ -45,5 +88,9 @@ internal fun resolveHomeCoverRequestSpec(
     return HomeCoverRequestSpec(
         widthPx = widthPx,
         heightPx = (widthPx / coverAspectRatio).roundToInt(),
+<<<<<<< HEAD
+=======
+        preferOfficial43Cover = isOfficialFourByThreeCoverRatio(coverAspectRatio),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     )
 }

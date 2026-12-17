@@ -62,13 +62,19 @@ internal val LIQUID_GLASS_SCENES_TITLE: String get() = localizedString(R.string.
 /** 场景偏好独立保存，关闭总开关不会清空选择。 */
 @Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun LiquidGlassScenePreference(enabled: Boolean) {
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 internal fun LiquidGlassScenePreference(
     enabled: Boolean,
     supported: Boolean = true,
 ) {
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val context = LocalContext.current
     val settings by remember(context) { SettingsManager.getLiquidGlassScenes(context) }
         .collectAsStateWithLifecycle(initialValue = AppLiquidGlassSettings())
@@ -87,12 +93,15 @@ internal fun LiquidGlassScenePreference(
             icon = rememberSettingsSemanticIcon(SettingsIconRole.LIQUID_GLASS_SCENES),
             title = LIQUID_GLASS_SCENES_TITLE,
 <<<<<<< HEAD
+<<<<<<< HEAD
             subtitle = if (enabled) stringResource(R.string.w16b_lg_scenes_sub_on) else stringResource(R.string.w16b_lg_scenes_sub_off),
             value = countLabel.takeUnless { glassAvailable },
             showChevron = !glassAvailable,
             onClick = { expanded = true },
             trailingContent = if (glassAvailable) {
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             subtitle = when {
                 !supported -> stringResource(R.string.appearance_liquid_glass_unsupported)
                 enabled -> stringResource(R.string.w16b_lg_scenes_sub_on)
@@ -104,7 +113,10 @@ internal fun LiquidGlassScenePreference(
             textColor = AppContentColors.primaryText().copy(alpha = if (supported) 1f else 0.45f),
             iconTint = AppContentColors.secondaryText().copy(alpha = if (supported) 1f else 0.45f),
             trailingContent = if (glassAvailable && supported) {
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 {
                     Row(
                         modifier = Modifier.appGlassMenuSource(popupSource, onOpen = { expanded = true }),

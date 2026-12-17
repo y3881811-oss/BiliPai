@@ -361,11 +361,27 @@ class VideoDetailSystemBarsPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun restorePolicy_restoresSystemBarsAsSoonAsExitTransitionStarts() {
         assertTrue(
             shouldRestoreSystemBarsDuringVideoDetailExitTransition(
                 isExitTransitionInProgress = true,
                 isActuallyLeaving = false
+=======
+    fun restorePolicy_waitsForCommittedPredictiveReturn() {
+        assertFalse(
+            shouldRestoreSystemBarsDuringVideoDetailExitTransition(
+                isExitTransitionInProgress = true,
+                isActuallyLeaving = false,
+                isCommittedCardReturn = false,
+            )
+        )
+        assertTrue(
+            shouldRestoreSystemBarsDuringVideoDetailExitTransition(
+                isExitTransitionInProgress = true,
+                isActuallyLeaving = false,
+                isCommittedCardReturn = true,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             )
         )
     }

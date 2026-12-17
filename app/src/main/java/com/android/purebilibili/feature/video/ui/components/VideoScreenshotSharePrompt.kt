@@ -23,6 +23,10 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 /** Captures a frame, saves it first, then offers to share that exact saved image or invoke [onScreenshotSaved]. */
 @Composable
@@ -41,7 +45,11 @@ internal fun rememberVideoScreenshotAction(
             title = { AppText(stringResource(R.string.w10v_screenshot_saved_title)) },
             text = { AppText(stringResource(R.string.w10v_screenshot_saved_body)) },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = {
+=======
+                AppDialogAction(onClick = {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     try {
                         val intent = Intent(Intent.ACTION_SEND).apply {
                             type = "image/png"
@@ -57,7 +65,11 @@ internal fun rememberVideoScreenshotAction(
                 }) { AppText(stringResource(R.string.w10v_share_action)) }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { pendingShareUri = null }) { AppText(stringResource(R.string.w10v_dont_share_now)) }
+=======
+                AppDialogAction(onClick = { pendingShareUri = null }) { AppText(stringResource(R.string.w10v_dont_share_now)) }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             },
         )
     }

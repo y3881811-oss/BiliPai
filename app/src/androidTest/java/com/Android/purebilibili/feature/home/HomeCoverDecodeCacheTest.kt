@@ -9,6 +9,10 @@ import coil3.asImage
 import coil3.decode.DataSource
 import coil3.intercept.Interceptor
 import coil3.memory.MemoryCache
+<<<<<<< HEAD
+=======
+import coil3.request.CachePolicy
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import coil3.request.ImageResult
 import coil3.request.SuccessResult
 import com.android.purebilibili.core.util.HomeCoverReturnPrefetchEntry
@@ -26,7 +30,11 @@ class HomeCoverDecodeCacheTest {
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
 
     @Test
+<<<<<<< HEAD
     fun returnPreheatReusesOversizedAndFullSizeSmallBitmapsAcceptedByTheFeed() = runTest {
+=======
+    fun returnPreheatSkipsReadyBitmapsAndLetsCoilValidateSmallerOriginals() = runTest {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         val images = listOf(
             Bitmap.createBitmap(800, 500, Bitmap.Config.ARGB_8888).asImage(),
             Bitmap.createBitmap(320, 200, Bitmap.Config.ARGB_8888).asImage(),
@@ -40,6 +48,7 @@ class HomeCoverDecodeCacheTest {
                 // No fetcher supports this URI: a miss must fail instead of using the network.
                 HomeCoverReturnPrefetchEntry("BV_$index", "memory-only://$index", key, 640, 400)
             }
+<<<<<<< HEAD
             prefetchHomeCoverImages(context, entries, loader)
 
             assertEquals(2, results.size)
@@ -49,6 +58,42 @@ class HomeCoverDecodeCacheTest {
                 assertEquals(DataSource.MEMORY_CACHE, result.dataSource)
                 assertSame(image, result.image)
             }
+=======
+            prefetchHomeCoverImages(context, entries, loader, cacheOnly = true)
+
+            val result = results.single() as SuccessResult
+            assertEquals("return-cover-1", result.memoryCacheKey?.key)
+            assertEquals(CachePolicy.DISABLED, result.request.networkCachePolicy)
+            assertEquals(DataSource.MEMORY_CACHE, result.dataSource)
+            assertSame(images[1], result.image)
+            assertSame(images[0], loader.memoryCache?.get(MemoryCache.Key("return-cover-0"))?.image)
+        } finally {
+            loader.shutdown()
+        }
+    }
+
+    @Test
+    fun returnPreheatDoesNotReuseTheSameBaseKeyFromAnotherQualityBucket() = runTest {
+        val results = ConcurrentLinkedQueue<ImageResult>()
+        val loader = loader(results)
+        try {
+            val key = "quality-cover"
+            val image = Bitmap.createBitmap(800, 500, Bitmap.Config.ARGB_8888).asImage()
+            requireNotNull(loader.memoryCache)[MemoryCache.Key(key)] = MemoryCache.Value(image)
+            val entry = HomeCoverReturnPrefetchEntry(
+                "BV_quality", "https://i0.hdslb.com/bfs/archive/cover.jpg", key, 640, 400,
+            )
+            prefetchHomeCoverImages(context, listOf(entry), loader, cacheOnly = true)
+            val request = results.single().request
+            assertEquals(CachePolicy.DISABLED, request.networkCachePolicy)
+            org.junit.Assert.assertTrue(request.memoryCacheKeyExtras.isNotEmpty())
+
+            results.clear()
+            requireNotNull(loader.memoryCache)[MemoryCache.Key(key, request.memoryCacheKeyExtras)] =
+                MemoryCache.Value(image)
+            prefetchHomeCoverImages(context, listOf(entry), loader, cacheOnly = true)
+            assertEquals(0, results.size)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         } finally {
             loader.shutdown()
         }

@@ -82,10 +82,14 @@ fun UiSkinAnimatedAsset(
         val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate()
         val composition by rememberLottieComposition(LottieCompositionSpec.JsonString(text))
 <<<<<<< HEAD
+<<<<<<< HEAD
         val progress by animateLottieCompositionAsState(
 =======
         val progressState = animateLottieCompositionAsState(
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        val progressState = animateLottieCompositionAsState(
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             composition = composition,
             iterations = iterations,
             isPlaying = animationGate.active,
@@ -94,10 +98,14 @@ fun UiSkinAnimatedAsset(
         LottieAnimation(
             composition = composition,
 <<<<<<< HEAD
+<<<<<<< HEAD
             progress = { progress },
 =======
             progress = { progressState.value },
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            progress = { progressState.value },
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             modifier = modifier.size(size).then(animationGate.modifier),
         )
     } else {

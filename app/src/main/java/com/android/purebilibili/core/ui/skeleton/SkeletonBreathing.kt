@@ -1,11 +1,17 @@
 package com.android.purebilibili.core.ui.skeleton
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Shader
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import android.graphics.LinearGradient
+import android.graphics.Matrix
+import android.graphics.Shader
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -14,6 +20,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+<<<<<<< HEAD
 <<<<<<< HEAD
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -24,10 +31,16 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+<<<<<<< HEAD
 <<<<<<< HEAD
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
@@ -41,6 +54,8 @@ fun rememberSkeletonBreathingEnabled(): Boolean {
         .collectAsStateWithLifecycle(initialValue = false).value
 }
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.ui.graphics.LinearGradientShader
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.Shape
@@ -55,7 +70,10 @@ private val SKELETON_GRADIENT_STOP_LIST = listOf(0.1f, 0.3f, 0.5f, 0.7f)
 @Composable
 fun rememberSkeletonBreathingEnabled(): Boolean =
     LocalAppThemeConfig.current.skeletonBreathingEnabled
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 /** NaN 表示静态占位；只有开关开启且页面可见、允许动态效果时才创建动画。 */
 @Composable
@@ -92,7 +110,10 @@ private class SkeletonFill(
     val position: () -> Float,
 ) : () -> Color {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val gradientColors: List<Color> = listOf(base, highlight, highlight, base)
     val gradientColorInts: IntArray = intArrayOf(
         base.toArgb(),
@@ -101,7 +122,10 @@ private class SkeletonFill(
         base.toArgb(),
     )
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     override fun invoke(): Color = base
 }
 
@@ -117,6 +141,7 @@ internal fun (() -> Color).skeletonBrush(size: Size): Brush {
     if (!position.isFinite() || size.width <= 0f) return SolidColor(fill.base)
     val offset = size.width * position
 <<<<<<< HEAD
+<<<<<<< HEAD
     return Brush.linearGradient(
         0.1f to fill.base,
         0.3f to fill.highlight,
@@ -130,6 +155,8 @@ internal fun (() -> Color).skeletonBrush(size: Size): Brush {
 internal fun Modifier.skeletonBackground(color: () -> Color): Modifier =
     drawBehind { drawRect(brush = color.skeletonBrush(size)) }
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val from = Offset(offset, size.height * 0.35f)
     val to = Offset(offset + size.width, size.height * 0.95f)
     return object : ShaderBrush() {
@@ -182,4 +209,7 @@ internal fun Modifier.skeletonBackground(color: () -> Color, shape: Shape?): Mod
             }
         }
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0

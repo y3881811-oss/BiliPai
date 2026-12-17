@@ -16,7 +16,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.offset
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -29,7 +32,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+<<<<<<< HEAD
 import androidx.compose.runtime.mutableIntStateOf
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -54,9 +60,13 @@ import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.feature.live.LiveDanmakuItem
 import com.android.purebilibili.feature.live.formatLiveSuperChatCountdown
 import com.android.purebilibili.feature.live.resolveLiveSuperChatColor
+<<<<<<< HEAD
 import com.android.purebilibili.feature.live.remainingLiveSuperChatSeconds
 import com.android.purebilibili.feature.live.resolveLiveSuperChatFlashEndTime
 import kotlinx.coroutines.delay
+=======
+import com.android.purebilibili.feature.live.resolveLiveSuperChatFlashEndTime
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import kotlinx.coroutines.flow.SharedFlow
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
@@ -81,13 +91,18 @@ fun LiveSuperChatFlashOverlay(
     cardScale: Float = 1f,
 ) {
     var current by remember { mutableStateOf<LiveDanmakuItem?>(null) }
+<<<<<<< HEAD
     var remainingSec by remember { mutableIntStateOf(0) }
     var flashEndTime by remember { mutableLongStateOf(0L) }
     var menuPaused by remember { mutableStateOf(false) }
+=======
+    var pausedAt by remember { mutableLongStateOf(0L) }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
     LaunchedEffect(flashFlow) {
         flashFlow.collect { item ->
             val now = System.currentTimeMillis() / 1_000L
+<<<<<<< HEAD
             flashEndTime = resolveLiveSuperChatFlashEndTime(item.superChatEndTime, now)
             remainingSec = remainingLiveSuperChatSeconds(flashEndTime, now)
             current = item
@@ -104,12 +119,23 @@ fun LiveSuperChatFlashOverlay(
         current = null
     }
 
+=======
+            pausedAt = 0L
+            current = item.copy(superChatEndTime = resolveLiveSuperChatFlashEndTime(item.superChatEndTime, now))
+        }
+    }
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     Box(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.BottomStart
     ) {
         AnimatedVisibility(
+<<<<<<< HEAD
             visible = current != null && (persistUntilDismiss || remainingSec > 0),
+=======
+            visible = current != null,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             enter = fadeIn() + slideInVertically { it / 2 },
             exit = fadeOut() + slideOutVertically { it / 2 },
             modifier = Modifier
@@ -119,11 +145,16 @@ fun LiveSuperChatFlashOverlay(
             val item = current ?: return@AnimatedVisibility
             Box(Modifier.liveSuperChatAppearance(opacity, cardScale)) {
                 LiveSuperChatCard(
+<<<<<<< HEAD
                     item = item.copy(superChatEndTime = flashEndTime),
+=======
+                    item = item,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     onExpired = { current = null },
                     onUserClick = { onUserClick(item.uid) },
                     onReport = { onReport(item) },
                     persistent = persistUntilDismiss,
+<<<<<<< HEAD
                     onMenuVisibilityChange = { menuPaused = it },
                     onCountdownPauseChange = { paused -> onCountdownPauseChange(item, paused) },
                 )
@@ -131,6 +162,23 @@ fun LiveSuperChatFlashOverlay(
                     modifier = Modifier.align(Alignment.TopEnd).offset(x = 6.dp, y = (-6).dp)
                         .size(24.dp).clip(CircleShape).background(Color.White)
                         .clickable { current = null },
+=======
+                    onCountdownPauseChange = { paused ->
+                        onCountdownPauseChange(item, paused)
+                        if (current?.superChatId == item.superChatId) {
+                            val now = System.currentTimeMillis() / 1_000L
+                            if (paused) pausedAt = now
+                            else if (pausedAt > 0L) {
+                                current = item.copy(superChatEndTime = item.superChatEndTime + (now - pausedAt).coerceAtLeast(0))
+                                pausedAt = 0L
+                            }
+                        }
+                    },
+                )
+                Box(
+                    modifier = Modifier.align(Alignment.TopEnd).size(48.dp)
+                        .clickable { current = null }.padding(12.dp).clip(CircleShape).background(Color.White),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     contentAlignment = Alignment.Center,
                 ) {
                     AppIcon(Icons.Filled.Close, stringResource(R.string.w12_close), tint = Color.Black, modifier = Modifier.size(14.dp))

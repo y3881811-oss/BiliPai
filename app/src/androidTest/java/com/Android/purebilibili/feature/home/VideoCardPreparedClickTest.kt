@@ -10,10 +10,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.geometry.Rect
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.ui.transition.recordNativeVideoCardLayer
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.util.CardPositionManager
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.feature.home.components.cards.VideoCardCaptureState
 import com.android.purebilibili.feature.home.components.cards.VideoCardPreparedClickEffect
 import com.android.purebilibili.feature.home.components.cards.VideoCardSourceInteraction
@@ -63,6 +71,30 @@ class VideoCardPreparedClickTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun laterRecordedSourceSupersedesAnEarlierGridTap() {
+        rule.setContent { Source(allowed = true, recordOverlay = true) }
+        try {
+            rule.runOnIdle {
+                interaction.requestClick()
+                CardPositionManager.recordVideoCardPosition(
+                    bvid = "BVlater", sourceRoute = "home", bounds = Rect(0f, 0f, 120f, 90f),
+                    screenWidth = 360f, screenHeight = 640f, clickNs = interaction.clickTimeNs() + 1L,
+                )
+            }
+            rule.waitUntil { !interaction.preparing }
+            rule.runOnIdle {
+                assertEquals(0, clicks)
+                assertEquals("home:BVlater", CardPositionManager.lastClickedVideoSourceKey)
+            }
+        } finally {
+            rule.runOnIdle { CardPositionManager.clear() }
+        }
+    }
+
+    @Test
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun replacingContentWhileWaitingDoesNotNavigateToThePreviousVideo() {
         var identity by mutableStateOf("first")
         var overlay by mutableStateOf(false)

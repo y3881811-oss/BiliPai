@@ -250,6 +250,10 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 @Composable
 internal fun VideoDetailFollowGroupDialog(
@@ -331,7 +335,11 @@ internal fun VideoDetailFollowGroupDialog(
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             AppButton(
+=======
+            AppDialogAction(
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 onClick = { viewModel.saveFollowGroupSelection() },
                 enabled = !isFollowGroupsLoading && !isSavingFollowGroups
             ) {
@@ -347,7 +355,11 @@ internal fun VideoDetailFollowGroupDialog(
             }
         },
         dismissButton = {
+<<<<<<< HEAD
             AppTextButton(
+=======
+            AppDialogAction(
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 onClick = { viewModel.dismissFollowGroupDialog() },
                 enabled = !isSavingFollowGroups
             ) {
@@ -480,7 +492,11 @@ internal fun VideoDetailQualitySwitchFailureDialog(
                     }
                 },
                 confirmButton = {
+<<<<<<< HEAD
                     AppTextButton(
+=======
+                    AppDialogAction(
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         onClick = {
                             com.android.purebilibili.core.util.LogCollector.exportAndShare(context)
                             dismissQualitySwitchFailureDialogAfterUserChoice()
@@ -490,7 +506,11 @@ internal fun VideoDetailQualitySwitchFailureDialog(
                     }
                 },
                 dismissButton = {
+<<<<<<< HEAD
                     AppTextButton(onClick = { dismissQualitySwitchFailureDialogAfterUserChoice() }) {
+=======
+                    AppDialogAction(onClick = { dismissQualitySwitchFailureDialogAfterUserChoice() }) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         AppText(stringResource(R.string.w10v_close))
                     }
                 }

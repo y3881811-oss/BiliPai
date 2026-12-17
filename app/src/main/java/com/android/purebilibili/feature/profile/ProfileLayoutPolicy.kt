@@ -142,6 +142,7 @@ internal fun resolveProfileTabletBannerParallaxShiftPx(
 
 internal fun resolveProfileTabletScrollOffsetPx(
     railScrollPx: Int,
+<<<<<<< HEAD
     feedFirstVisibleItemIndex: Int,
     feedFirstVisibleItemScrollOffset: Int,
     approximateRowHeightPx: Float = 180f,
@@ -155,6 +156,24 @@ internal fun resolveProfileTabletScrollOffsetPx(
         feedFirstVisibleItemScrollOffset.toFloat().coerceAtLeast(0f)
     }
     return maxOf(railScrollPx.toFloat().coerceAtLeast(0f), feedScrollPx)
+=======
+    feedScrollPx: Float,
+): Float {
+    return maxOf(
+        railScrollPx.toFloat().coerceAtLeast(0f),
+        feedScrollPx.takeIf { it.isFinite() }?.coerceAtLeast(0f) ?: 0f,
+    )
+}
+
+internal fun resolveProfileTabletFeedScrollOffsetPx(
+    bodyItemOffsetPx: Int?,
+    stickyHeaderHeightPx: Int,
+): Float {
+    if (bodyItemOffsetPx == null || stickyHeaderHeightPx < 0) {
+        return 0f
+    }
+    return (stickyHeaderHeightPx - bodyItemOffsetPx).coerceAtLeast(0).toFloat()
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }
 
 internal fun resolveProfileTabletTopChromeProgress(

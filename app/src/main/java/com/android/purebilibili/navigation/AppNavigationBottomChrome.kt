@@ -313,6 +313,21 @@ internal fun AppNavigationBottomBarDock(
                         if (showAudioNowPlayingInDock && audioNowPlayingItem != null && audioNowPlayingCover != null) {
                             { audioModifier, dockMergeProgress, iconOnlyProgress,
                                 compactClick, layoutStable, hostInteractive ->
+<<<<<<< HEAD
+=======
+                                // 联动播放条退场时仍会保留上一帧的内容，直到槽位真正移除。
+                                if (nowPlayingGlassEnabled && !bottomBarHomeSettings.bottomDockGlassEnabled &&
+                                    !isBottomBarBlurEnabled && bottomBarBackdrop != null
+                                ) {
+                                    val demand = com.android.purebilibili.core.ui.blur.LocalFloatingChromeBackdropDemand.current
+                                    if (demand != null) {
+                                        DisposableEffect(demand) {
+                                            val release = demand.retainDockedAudio()
+                                            onDispose { release() }
+                                        }
+                                    }
+                                }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 val playbackManager = miniPlayerManager ?: MiniPlayerManager.getInstance(context)
                                 AudioNowPlayingBar(
                                     state = AudioNowPlayingBarState(

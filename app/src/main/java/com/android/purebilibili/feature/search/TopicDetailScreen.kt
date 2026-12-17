@@ -1,6 +1,11 @@
 package com.android.purebilibili.feature.search
 
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.components.asyncListItemMotion
+import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.app.StatusBarScrollableContent
 
@@ -176,6 +181,14 @@ fun TopicDetailScreen(
         ) {
             // 骨架与真实内容共用同一个 LazyColumn 与同一个 contentType：数据到达时
             // LazyList 在原地替换 item（配合 animateItem 交叉淡入），不再整棵子树重建。
+<<<<<<< HEAD
+=======
+            val listMotionPhase = rememberAsyncListMotionPhase(
+                scopeKey = topicId,
+                showSkeleton = showInitialSkeleton,
+                contentAvailable = state.details != null || state.items.isNotEmpty(),
+            )
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             LazyColumn(
                 state = listState,
                 contentPadding = PaddingValues(
@@ -195,7 +208,11 @@ fun TopicDetailScreen(
                 when {
                     showInitialSkeleton -> {
                         item(key = "topic_header_skeleton") {
+<<<<<<< HEAD
                             TopicHeaderCardSkeleton(modifier = Modifier.animateItem())
+=======
+                            TopicHeaderCardSkeleton(modifier = asyncListItemMotion(listMotionPhase))
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         }
                         items(
                             count = TOPIC_DETAIL_SKELETON_ITEM_COUNT,
@@ -203,7 +220,11 @@ fun TopicDetailScreen(
                             contentType = { TOPIC_DYNAMIC_CARD_CONTENT_TYPE }
                         ) { _ ->
                             DynamicFeedSkeletonCard(
+<<<<<<< HEAD
                                 modifier = Modifier.animateItem(),
+=======
+                                modifier = asyncListItemMotion(listMotionPhase),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 blockColor = skeletonBlockColor,
                             )
                         }
@@ -277,7 +298,11 @@ fun TopicDetailScreen(
                             key = { _, item -> item.id_str },
                             contentType = { _, _ -> TOPIC_DYNAMIC_CARD_CONTENT_TYPE }
                         ) { index, item ->
+<<<<<<< HEAD
                             Box(modifier = Modifier.animateItem()) {
+=======
+                            Box(modifier = asyncListItemMotion(listMotionPhase)) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 DynamicCardV2(
                                     item = item,
                                     gifImageLoader = context.imageLoader,
@@ -639,12 +664,17 @@ private fun TopicHeaderCard(
                             .clip(CircleShape)
                             .background(MaterialTheme.colorScheme.surfaceVariant)
 <<<<<<< HEAD
+<<<<<<< HEAD
                             .appActionClickable(enabled = (creator?.uid ?: 0L) > 0L) {
                                 onUserClick(creator?.uid ?: 0L)
 =======
                             .appActionClickable(enabled = creator.uid > 0L) {
                                 onUserClick(creator.uid)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                            .appActionClickable(enabled = creator.uid > 0L) {
+                                onUserClick(creator.uid)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                             },
                         contentScale = ContentScale.Crop
                     )

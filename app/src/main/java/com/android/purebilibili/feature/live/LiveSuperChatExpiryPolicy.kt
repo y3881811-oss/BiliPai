@@ -4,9 +4,21 @@ package com.android.purebilibili.feature.live
  * SC 期限在消息进入状态层时归一化一次；仅在菜单暂停结束时补偿暂停时长，不因页面重入续期。
  */
 internal const val DEFAULT_LIVE_SUPER_CHAT_DURATION_SEC = 60
+<<<<<<< HEAD
 
 internal fun resolveLiveSuperChatDurationSec(durationSec: Int): Int {
     return durationSec.takeIf { it > 0 } ?: DEFAULT_LIVE_SUPER_CHAT_DURATION_SEC
+=======
+internal const val SHORT_LIVE_SUPER_CHAT_DURATION_SEC = 5
+private const val SHORT_LIVE_SUPER_CHAT_PRICE = 2
+
+internal fun resolveLiveSuperChatDurationSec(durationSec: Int, price: String = ""): Int {
+    if (durationSec > 0) return durationSec
+    if (parseLiveSuperChatPrice(price) == SHORT_LIVE_SUPER_CHAT_PRICE) {
+        return SHORT_LIVE_SUPER_CHAT_DURATION_SEC
+    }
+    return DEFAULT_LIVE_SUPER_CHAT_DURATION_SEC
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }
 
 internal fun resolveLiveSuperChatEndTime(
@@ -14,12 +26,26 @@ internal fun resolveLiveSuperChatEndTime(
     startTime: Long,
     duration: Int,
     nowEpochSeconds: Long,
+<<<<<<< HEAD
 ): Long {
     if (endTime > 0L) return endTime
     if (startTime > 0L && duration > 0) return startTime + duration
     return nowEpochSeconds + resolveLiveSuperChatDurationSec(duration)
 }
 
+=======
+    price: String = "",
+): Long {
+    if (endTime > 0L) return endTime
+    val resolvedDuration = resolveLiveSuperChatDurationSec(duration, price)
+    if (startTime > 0L) return startTime + resolvedDuration
+    return nowEpochSeconds + resolvedDuration
+}
+
+private fun parseLiveSuperChatPrice(price: String): Int? =
+    price.trim().removePrefix("¥").removePrefix("￥").toIntOrNull()
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 internal fun remainingLiveSuperChatSeconds(
     endTime: Long,
     nowEpochSeconds: Long,

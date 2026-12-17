@@ -1,6 +1,13 @@
 package com.android.purebilibili.feature.video.screen
 
+<<<<<<< HEAD
 import java.io.File
+=======
+import com.android.purebilibili.feature.video.ui.overlay.shouldDockTabletopDetailControls
+
+import java.io.File
+import com.android.purebilibili.core.util.AppFoldPosture
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.core.store.TabletSecondaryDefaultTab
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -10,6 +17,18 @@ import kotlin.test.assertTrue
 class TabletVideoLayoutPolicyTest {
 
     @Test
+<<<<<<< HEAD
+=======
+    fun tabletopControlsLeaveRoomForTheDetailTabsAndComments() {
+        assertTrue(shouldDockTabletopDetailControls(AppFoldPosture.Tabletop, 360, false))
+        assertFalse(shouldDockTabletopDetailControls(AppFoldPosture.Tabletop, 200, false))
+        assertFalse(shouldDockTabletopDetailControls(AppFoldPosture.Tabletop, 360, true))
+        assertFalse(shouldDockTabletopDetailControls(AppFoldPosture.Book, 600, false))
+        assertFalse(shouldDockTabletopDetailControls(AppFoldPosture.Flat, 600, false))
+    }
+
+    @Test
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun secondaryPaneDefaultFindsTheRequestedTabInEitherOrder() {
         assertEquals(
             0,
@@ -33,10 +52,13 @@ class TabletVideoLayoutPolicyTest {
             ),
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(1, resolveTabletCinemaDefaultTab(TabletSecondaryDefaultTab.RELATED))
         assertEquals(0, resolveTabletCinemaDefaultTab(TabletSecondaryDefaultTab.COMMENTS))
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         assertEquals(
             1,
             resolveTabletCommentTabIndex(
@@ -128,7 +150,10 @@ class TabletVideoLayoutPolicyTest {
         assertTrue(playerHeightDp <= 390f * 0.68f + 0.5f)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
     @Test
     fun secondaryCommentTabHonorsCommentCountSettingAndSeparatesMeasurementWidth() {
@@ -181,5 +206,8 @@ class TabletVideoLayoutPolicyTest {
         assertEquals(listOf("相关推荐", "评论", "播放列表"), hidden.displayLabels)
         assertEquals(listOf("相关推荐", "评论", "播放列表"), hidden.measurementLabels)
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }

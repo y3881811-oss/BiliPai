@@ -14,6 +14,10 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import kotlinx.coroutines.CoroutineScope
+<<<<<<< HEAD
+=======
+import kotlinx.coroutines.CoroutineStart
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -100,7 +104,13 @@ class InteractiveHighlight(
     fun updatePosition(point: Offset) {
         requestedPosition = point
         positionJob?.cancel()
+<<<<<<< HEAD
         positionJob = animationScope.launch { positionAnimation.snapTo(point) }
+=======
+        positionJob = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            positionAnimation.snapTo(point)
+        }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     }
 
     fun release() {

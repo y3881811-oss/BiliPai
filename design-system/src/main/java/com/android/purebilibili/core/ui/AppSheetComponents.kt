@@ -37,10 +37,14 @@ import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material3.rememberModalBottomSheetState
 =======
 import androidx.compose.material3.rememberBottomSheetState
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import androidx.compose.material3.rememberBottomSheetState
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -367,13 +371,19 @@ fun AppModalBottomSheet(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
 <<<<<<< HEAD
+<<<<<<< HEAD
     sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     sheetState: SheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     ),
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     shape: Shape? = null,
     containerColor: Color = MaterialTheme.colorScheme.surface,
     contentColor: Color = AppContentColors.primaryText(),

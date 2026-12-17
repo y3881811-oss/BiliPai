@@ -58,6 +58,7 @@ private val VIDEO_CARD_RETURN_SPATIAL_EASING: Easing =
 private val VIDEO_CARD_ELEGANT_ENTER_EASING: Easing =
     CubicBezierEasing(0.22f, 0.14f, 0.18f, 1f)
 <<<<<<< HEAD
+<<<<<<< HEAD
 private val VIDEO_CARD_ELEGANT_RETURN_EASING: Easing =
     CubicBezierEasing(0.22f, 0.20f, 0.26f, 1f)
 private val VIDEO_CARD_SNAPPY_ENTER_EASING: Easing =
@@ -72,6 +73,8 @@ private val VIDEO_CARD_FLUID_RETURN_EASING: Easing =
 internal fun resolveCardTransitionEnterEasing(config: CardTransitionMotionConfig): Easing {
     val safe = config.normalized()
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 private val VIDEO_CARD_SNAPPY_ENTER_EASING: Easing =
     CubicBezierEasing(0.18f, 0.78f, 0.24f, 1f)
 private val VIDEO_CARD_FLUID_ENTER_EASING: Easing =
@@ -80,7 +83,10 @@ private val VIDEO_CARD_FLUID_ENTER_EASING: Easing =
 internal fun resolveCardTransitionEnterEasing(config: CardTransitionMotionConfig): Easing {
     val safe = config.normalized()
     if (safe.springEnabled) return CardSpringEasing(safe)
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     return when (safe.curve) {
         CardTransitionCurve.STANDARD -> VIDEO_CARD_SPATIAL_EASING
         CardTransitionCurve.ELEGANT -> VIDEO_CARD_ELEGANT_ENTER_EASING
@@ -96,6 +102,7 @@ internal fun resolveCardTransitionEnterEasing(config: CardTransitionMotionConfig
 internal fun resolveCardTransitionReturnEasing(config: CardTransitionMotionConfig): Easing {
     val safe = config.normalized()
 <<<<<<< HEAD
+<<<<<<< HEAD
     return when (safe.curve) {
         CardTransitionCurve.STANDARD -> VIDEO_CARD_RETURN_SPATIAL_EASING
         CardTransitionCurve.ELEGANT -> VIDEO_CARD_ELEGANT_RETURN_EASING
@@ -107,12 +114,17 @@ internal fun resolveCardTransitionReturnEasing(config: CardTransitionMotionConfi
         )
     }
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     if (safe.springEnabled) return CardSpringEasing(safe)
     if (safe.returnBezier == null && safe.curve == CardTransitionCurve.STANDARD) return VIDEO_CARD_RETURN_SPATIAL_EASING
     if (safe.returnBezier == null && safe.curve == CardTransitionCurve.LINEAR) return LinearEasing
     val p = safe.returnPoints()
     return CubicBezierEasing(p.x1, p.y1, p.x2, p.y2)
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }
 
 internal data class VideoHeroMotionSpec(
@@ -134,12 +146,15 @@ internal data class VideoHeroMotionSpec(
     val cancelSpatialSpec: Easing get() =
         if (reducedMotion) VIDEO_CARD_SPATIAL_EASING else resolveCardTransitionEnterEasing(motionConfig)
 <<<<<<< HEAD
+<<<<<<< HEAD
     val usesExplicitCurveTween: Boolean get() =
         !reducedMotion && (
             motionConfig.curve == CardTransitionCurve.LINEAR ||
                 motionConfig.curve == CardTransitionCurve.CUSTOM_BEZIER
             )
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val usesExplicitEnterCurveTween: Boolean get() =
         !reducedMotion && (
             motionConfig.springEnabled ||
@@ -154,7 +169,10 @@ internal data class VideoHeroMotionSpec(
             )
     val usesExplicitCurveTween: Boolean
         get() = usesExplicitEnterCurveTween || usesExplicitReturnCurveTween
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val predictiveSeekSpec: Easing get() = LinearEasing
     val effectsEasing: Easing get() = LinearEasing // progress is already eased by the owner
     val handoffTimeline get() = VideoCardTransitionVisualTimeline

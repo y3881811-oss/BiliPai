@@ -1,8 +1,13 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 @file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 package com.android.purebilibili.feature.video.ui.pager
 
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
@@ -70,9 +75,13 @@ fun PortraitDetailSheet(
     info: ViewInfo?,
     modifier: Modifier = Modifier,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     tags: List<com.android.purebilibili.data.model.response.VideoTag> = emptyList(),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    tags: List<com.android.purebilibili.data.model.response.VideoTag> = emptyList(),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     currentCid: Long = 0L,
     recommendationTitle: String = stringResource(R.string.w10v_rec_videos),
     recommendations: List<RelatedVideo> = emptyList(),
@@ -80,6 +89,10 @@ fun PortraitDetailSheet(
     /** Select multi-P by cid (same bvid) or season episode by bvid+cid. */
     onCollectionItemClick: (bvid: String, cid: Long) -> Unit = { _, _ -> },
     onAuthorClick: (Long) -> Unit = {},
+<<<<<<< HEAD
+=======
+    onOpenLiveRoom: ((String) -> Unit)? = null,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     danmakuEnabled: Boolean = true,
     onDanmakuToggle: () -> Unit = {},
     onActiveChange: (Boolean) -> Unit = {},
@@ -88,7 +101,10 @@ fun PortraitDetailSheet(
     if (!visible && info == null) return
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     var fetchedTags by remember(info?.bvid) {
         mutableStateOf<List<com.android.purebilibili.data.model.response.VideoTag>>(emptyList())
     }
@@ -97,7 +113,14 @@ fun PortraitDetailSheet(
         if (!visible || bvid.isBlank() || tags.isNotEmpty() || fetchedTags.isNotEmpty()) return@LaunchedEffect
         val loaded = try {
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+<<<<<<< HEAD
                 com.android.purebilibili.core.network.NetworkModule.api.getVideoTags(bvid).data.orEmpty()
+=======
+                com.android.purebilibili.core.network.NetworkModule.api
+                    .getVideoTags(bvid, currentCid.takeIf { it > 0L })
+                    .data
+                    .orEmpty()
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
@@ -113,7 +136,10 @@ fun PortraitDetailSheet(
         raw.filter { it.tag_name.isNotBlank() }.distinctBy { it.tag_name }
     }
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val configuration = LocalConfiguration.current
     val screenHeight = configuration.screenHeightDp.dp
     val sheetMotion = rememberAppBottomSheetMotion()
@@ -270,11 +296,23 @@ fun PortraitDetailSheet(
                                                     }
                                                     showBlockConfirmDialog = false
                                                 }
+<<<<<<< HEAD
                                             }
                                         ) {
                                             AppText(
                                                 text = stringResource(if (isBlocked) R.string.w10v_unblock_up else R.string.w10v_block),
                                                 color = if (!isBlocked) AppContentColors.error() else AppContentColors.neutralAction()
+=======
+                                            },
+                                            tone = if (!isBlocked) {
+                                                com.android.purebilibili.core.ui.AppDialogActionTone.DESTRUCTIVE
+                                            } else {
+                                                com.android.purebilibili.core.ui.AppDialogActionTone.DEFAULT
+                                            },
+                                        ) {
+                                            AppText(
+                                                text = stringResource(if (isBlocked) R.string.w10v_unblock_up else R.string.w10v_block),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                             )
                                         }
                                     },
@@ -353,12 +391,30 @@ fun PortraitDetailSheet(
                                 Column(
                                     verticalArrangement = Arrangement.Center
                                 ) {
+<<<<<<< HEAD
                                     AppText(
                                         text = info.owner.name,
                                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
                                         color = if (isBlocked) AppContentColors.neutralAction() else AppContentColors.error(),
                                         modifier = Modifier.clickable { showBlockConfirmDialog = true }
                                     )
+=======
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        AppText(
+                                            text = info.owner.name,
+                                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
+                                            color = if (isBlocked) AppContentColors.neutralAction() else AppContentColors.error(),
+                                            modifier = Modifier.clickable { showBlockConfirmDialog = true }
+                                        )
+                                        if (info.owner.mid > 0L) {
+                                            com.android.purebilibili.feature.video.ui.section.VideoOwnerLiveBadge(
+                                                ownerMid = info.owner.mid,
+                                                modifier = Modifier.padding(start = 6.dp),
+                                                onOpenLiveRoom = onOpenLiveRoom,
+                                            )
+                                        }
+                                    }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                     Spacer(modifier = Modifier.height(2.dp))
                                     AppText(
                                         text = stringResource(R.string.w10v_portrait_stats_fmt, com.android.purebilibili.core.util.LocalizedFormatUtils.formatStat(lfmtContext, info.stat.view.toLong()), com.android.purebilibili.core.util.LocalizedFormatUtils.formatStat(lfmtContext, info.stat.danmaku.toLong())),
@@ -496,10 +552,13 @@ fun PortraitDetailSheet(
                             }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
                             // 标签 (Flow Layout usually, simplified here for now)
                             // TODO: If tags available in ViewInfo, display them.
                             // Currently ViewInfo usually has minimal info, might need separate tags fetch or check ViewInfo structure.
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                             if (displayTags.isNotEmpty()) {
                                 Spacer(modifier = Modifier.height(12.dp))
                                 FlowRow(
@@ -522,7 +581,10 @@ fun PortraitDetailSheet(
                                     }
                                 }
                             }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         }
                     }
                 }

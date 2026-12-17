@@ -41,6 +41,10 @@ import top.yukonga.miuix.kmp.nav.transition.NavRole
 import top.yukonga.miuix.kmp.nav.transition.NavSettle
 import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
 import top.yukonga.miuix.kmp.nav.transition.NavTransition
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.navigation3.landingVelocity
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import top.yukonga.miuix.kmp.nav.transition.NavTransitionScope
 import top.yukonga.miuix.kmp.nav.transition.NavSettlePhase
 
@@ -171,6 +175,15 @@ internal fun resolveMiuixVideoCardGestureCornerPx(
 internal fun resolveMiuixVideoCardDepthProgress(relativeDepth: Float): Float =
     topProgress(relativeDepth)
 
+<<<<<<< HEAD
+=======
+internal fun shouldUseScaleFreePredictiveBackPreview(
+    gestureActive: Boolean,
+    settlePhase: NavSettlePhase?,
+): Boolean = settlePhase == NavSettlePhase.Cancel ||
+    (gestureActive && settlePhase == null)
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 internal fun resolveMiuixVideoCardOuterScale(sourceScale: Float, depth: Float, landingScale: Float): Float {
     val source = sourceScale.coerceIn(0.05f, 1f)
     return source + (1f - source) * depth.coerceIn(0f, 1f) - source * (1f - landingScale)
@@ -634,6 +647,11 @@ internal class MiuixVideoCardTransitionProgress(
 
     fun depthOrNull(): Float? = topScope?.let { spatialFrame(it).size }
 
+<<<<<<< HEAD
+=======
+    fun landingVelocity(): Float = topScope?.landingVelocity() ?: 0f
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun releaseVelocity(): Float = topScope?.settle?.releaseVelocity ?: 0f
 
     fun settleStateOrNull(): VideoCardTransitionSettleState? = settleState
@@ -698,12 +716,18 @@ internal fun resolveVideoHeroNavMotion(
         dampingRatio = dampingRatio, stiffness = stiffness, visibilityThreshold = .001f,
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
     val programmaticSpec = if (spec.usesExplicitCurveTween) {
 =======
     val programmaticSpec = if (
         if (returning) spec.usesExplicitReturnCurveTween else spec.usesExplicitEnterCurveTween
     ) {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val programmaticSpec = if (
+        if (returning) spec.usesExplicitReturnCurveTween else spec.usesExplicitEnterCurveTween
+    ) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         NavSettleSpec.Tween(
             durationMillis = if (returning) spec.returnDurationMillis else spec.enterDurationMillis,
             easing = if (returning) spec.returnSpatialSpec else spec.enterSpatialSpec,
@@ -770,6 +794,13 @@ internal fun miuixVideoCardNavTransition(
                     val height = scope.layoutSize.height.toFloat().coerceAtLeast(1f)
                     val depth = scope.relativeDepth
                     if (depth <= 0f) {
+<<<<<<< HEAD
+=======
+                        val previewOnly = shouldUseScaleFreePredictiveBackPreview(
+                            gestureActive = scope.gesture != null,
+                            settlePhase = scope.settle?.phase,
+                        )
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         // 帧内记忆：同一帧多层 graphicsLayer 只推进一次状态机。
                         val frame = progress.spatialFrame(scope)
                         val morph = frame.size
@@ -784,6 +815,7 @@ internal fun miuixVideoCardNavTransition(
                         val outer = resolveMiuixVideoCardOuterScales(
                             sourceScaleX, sourceScaleY, morph, landingScale, contentScale,
                         )
+<<<<<<< HEAD
                         val outerScaleX = outer.x
                         val outerScaleY = outer.y
                         scaleX = outerScaleX
@@ -791,13 +823,27 @@ internal fun miuixVideoCardNavTransition(
                         transformOrigin = TransformOrigin(0f, 0f)
                         val centerX = bounds.center.x + (width / 2f - bounds.center.x) * frame.position
                         val centerY = bounds.center.y + (height / 2f - bounds.center.y) * frame.position
+=======
+                        val outerScaleX = if (previewOnly) 1f else outer.x
+                        val outerScaleY = if (previewOnly) 1f else outer.y
+                        scaleX = outerScaleX
+                        scaleY = outerScaleY
+                        transformOrigin = TransformOrigin(0f, 0f)
+                        val position = if (previewOnly) frame.position * 0.12f else frame.position
+                        val centerX = width / 2f + (bounds.center.x - width / 2f) * position
+                        val centerY = height / 2f + (bounds.center.y - height / 2f) * position
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         translationX = centerX - width * outerScaleX / 2f
                         translationY = centerY - height * outerScaleY / 2f
                         // Keep the complete flying entry opaque. The source card and the detail entry
                         // already share the same geometry driver; an entry-level alpha handoff would
                         // expose the player's black Surface frame at landing.
                         alpha = 1f
+<<<<<<< HEAD
                         val needsClip = morph < 0.999f
+=======
+                        val needsClip = !previewOnly && morph < 0.999f
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         clip = needsClip
                         // 圆角终点是窗口实际贴合的四角半径（分屏/侧栏贴边角归零，屏幕贴边角保留物理圆角）。
                         val sourceRadiusPx = resolveVideoCardSourceClipRadiusPx(
@@ -864,6 +910,13 @@ internal fun miuixVideoCardNavTransition(
                 }.graphicsLayer {
                     val depth = scope.relativeDepth
                     if (depth <= 0f) {
+<<<<<<< HEAD
+=======
+                        val previewOnly = shouldUseScaleFreePredictiveBackPreview(
+                            gestureActive = scope.gesture != null,
+                            settlePhase = scope.settle?.phase,
+                        )
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         val width = scope.layoutSize.width.toFloat().coerceAtLeast(1f)
                         val height = scope.layoutSize.height.toFloat().coerceAtLeast(1f)
                         // 帧内记忆：同一帧多层 graphicsLayer 只推进一次状态机。
@@ -878,8 +931,13 @@ internal fun miuixVideoCardNavTransition(
                         val outer = resolveMiuixVideoCardOuterScales(
                             bounds.width / width, bounds.height / height, morph, landingScale, contentScale,
                         )
+<<<<<<< HEAD
                         val outerScaleX = outer.x
                         val outerScaleY = outer.y
+=======
+                        val outerScaleX = if (previewOnly) 1f else outer.x
+                        val outerScaleY = if (previewOnly) 1f else outer.y
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         val safeOuterScaleX = outerScaleX.coerceAtLeast(0.01f)
                         val safeOuterScaleY = outerScaleY.coerceAtLeast(0.01f)
                         val uniformScale = when (contentScale) {

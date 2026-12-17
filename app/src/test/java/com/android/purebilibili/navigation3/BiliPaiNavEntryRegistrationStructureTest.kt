@@ -23,7 +23,11 @@ class BiliPaiNavEntryRegistrationStructureTest {
             .map { it.groupValues[1] }
             .toSet()
 
+<<<<<<< HEAD
         val registeredKeys = Regex("""entry<BiliPaiNavKey\.([A-Za-z]+)>""")
+=======
+        val registeredKeys = Regex("""(?:entry|settingsEntry|sharedControlEntry)<BiliPaiNavKey\.([A-Za-z]+)>""")
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             .findAll(providerSource)
             .map { it.groupValues[1] }
             .toSet()

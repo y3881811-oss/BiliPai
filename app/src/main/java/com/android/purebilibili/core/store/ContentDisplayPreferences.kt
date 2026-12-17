@@ -15,6 +15,10 @@ internal data class ContentImageSettings(
     val listQuality: Int = 0,
     val previewQuality: Int = 0,
     val darkDimPercent: Int = 0,
+<<<<<<< HEAD
+=======
+    val preferLowQualityCoverInDataSaver: Boolean = false,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 )
 
 internal enum class ScrollFeedbackPreset(val value: Int, private val defaultLabel: String) {
@@ -34,7 +38,13 @@ internal object ContentDisplayPreferences {
     val listQualityKey = intPreferencesKey("content_list_image_quality")
     val previewQualityKey = intPreferencesKey("content_preview_image_quality")
     val darkDimKey = intPreferencesKey("content_dark_image_dim_percent")
+<<<<<<< HEAD
     val previewRotateButtonVisibleKey = booleanPreferencesKey("content_preview_rotate_button_visible")
+=======
+    val lowQualityCoverInDataSaverKey = booleanPreferencesKey("low_quality_home_cover_in_data_saver")
+    val previewRotateButtonVisibleKey = booleanPreferencesKey("content_preview_rotate_button_visible")
+    val profileSpacePullExpandFullImageKey = booleanPreferencesKey("profile_space_pull_expand_full_image")
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val springKey = intPreferencesKey("scroll_feedback_preset")
     val rememberPlayerAdjustmentsKey = booleanPreferencesKey("remember_player_adjustments")
     val rotationSensitivityKey = intPreferencesKey("player_rotation_sensitivity")
@@ -64,9 +74,16 @@ internal object ContentDisplayPreferences {
 
     fun images(context: Context) = context.settingsDataStore.data.map { prefs ->
         ContentImageSettings(
+<<<<<<< HEAD
             normalizeQuality(prefs[listQualityKey] ?: 0),
             normalizeQuality(prefs[previewQualityKey] ?: 0),
             normalizeDim(prefs[darkDimKey] ?: 0),
+=======
+            listQuality = normalizeQuality(prefs[listQualityKey] ?: 0),
+            previewQuality = normalizeQuality(prefs[previewQualityKey] ?: 0),
+            darkDimPercent = normalizeDim(prefs[darkDimKey] ?: 0),
+            preferLowQualityCoverInDataSaver = prefs[lowQualityCoverInDataSaverKey] ?: false,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         )
     }.distinctUntilChanged()
 
@@ -80,6 +97,17 @@ internal object ContentDisplayPreferences {
         context.settingsDataStore.edit { it[previewRotateButtonVisibleKey] = visible }
     }
 
+<<<<<<< HEAD
+=======
+    fun profileSpacePullExpandFullImage(context: Context) = context.settingsDataStore.data
+        .map { prefs -> prefs[profileSpacePullExpandFullImageKey] ?: true }
+        .distinctUntilChanged()
+
+    suspend fun setProfileSpacePullExpandFullImage(context: Context, enabled: Boolean) {
+        context.settingsDataStore.edit { it[profileSpacePullExpandFullImageKey] = enabled }
+    }
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun spring(context: Context) = context.settingsDataStore.data
         .map { ScrollFeedbackPreset.fromValue(it[springKey] ?: 0) }.distinctUntilChanged()
 

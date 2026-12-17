@@ -111,9 +111,19 @@ class HomeFeedBackgroundMergeTest {
 
     @Test
     fun incrementalRefreshAppliesTagRulesToRetainedCardsAndCountsOnlyNewCards() = runTest {
+<<<<<<< HEAD
         val tagFilter = VideoTagFilter(loadTags = { id ->
             if (id == "blocked") listOf("剧透") else listOf("日常")
         })
+=======
+        val tagFilter = VideoTagFilter(
+            loadTags = { id ->
+                if (id == "blocked") listOf("剧透") else listOf("日常")
+            },
+            requestScope = backgroundScope,
+            requestIntervalMs = 0L,
+        )
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         val filter: suspend (List<VideoItem>) -> List<VideoItem> = { items ->
             tagFilter.filter(items, listOf("剧透"), VideoItem::bvid)
         }

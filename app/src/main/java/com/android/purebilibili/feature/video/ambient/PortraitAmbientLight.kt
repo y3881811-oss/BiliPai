@@ -3,6 +3,7 @@ package com.android.purebilibili.feature.video.ambient
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+<<<<<<< HEAD
 import androidx.media3.common.Player
 import androidx.media3.ui.PlayerView
 
@@ -10,6 +11,16 @@ import androidx.media3.ui.PlayerView
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
 internal fun rememberPortraitAmbientPresentation(
+=======
+import androidx.compose.runtime.MutableState
+import androidx.media3.common.Player
+import androidx.media3.ui.PlayerView
+
+/** 竖屏和直播没有外部采样宿主。玻璃可独立请求底图，不开启额外的氛围光。 */
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+@Composable
+internal fun rememberStandaloneAmbientPresentation(
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     player: Player,
     playerView: PlayerView?,
     identity: Any,
@@ -20,8 +31,14 @@ internal fun rememberPortraitAmbientPresentation(
     firstFrameReady: Boolean,
     hdr: Boolean,
     anime4k: Boolean,
+<<<<<<< HEAD
 ): AmbientPresentation? {
     if (!enabled) return null
+=======
+    glassFrame: MutableState<AmbientRenderFrame?>? = null,
+): AmbientPresentation? {
+    if (!enabled && glassFrame == null) return null
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val presentation = remember(player, identity) { AmbientPresentation() }
     val controller = remember(presentation) { AmbientFrameController(presentation) }
     CompositionLocalProvider(
@@ -42,8 +59,17 @@ internal fun rememberPortraitAmbientPresentation(
             transitioning = false,
             firstFrameReady = firstFrameReady,
             statusBar = false,
+<<<<<<< HEAD
             diagnosticLogging = false,
         )
     }
     return presentation
+=======
+            glassFrame = glassFrame,
+            allowGlow = enabled,
+            diagnosticLogging = false,
+        )
+    }
+    return presentation.takeIf { enabled }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }

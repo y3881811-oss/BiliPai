@@ -1155,7 +1155,10 @@ private fun settingsSearchCatalog(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 internal class LocalizedSettingsCache<T : Any>(private val build: () -> T) {
     @Volatile private var cached: Pair<String, T>? = null
 
@@ -1166,7 +1169,10 @@ internal class LocalizedSettingsCache<T : Any>(private val build: () -> T) {
     }
 }
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 private fun settingsSearchLocaleTag(): String =
     com.android.purebilibili.core.network.NetworkModule.appContext
         ?.resources?.configuration?.locales?.toLanguageTags().orEmpty()
@@ -1206,6 +1212,10 @@ private fun buildSettingsSearchCatalog(
                 MULTILINGUAL_SETTINGS_SEARCH_ALIASES[item.settingId].orEmpty() +
                 legacy?.settingId?.let { MULTILINGUAL_SETTINGS_SEARCH_ALIASES[it].orEmpty() }.orEmpty() +
                 when (item.settingId) {
+<<<<<<< HEAD
+=======
+                "playback.listen_video_auto_resume" -> listOf("听视频", "自动播放", "自动跳转", "上次曲目", "续播")
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 "playback.click_to_play_enabled", "playback.auto_play_enabled",
                 "playback.startup_auto_play_enabled", "playback.external_playlist_auto_continue_enabled" -> listOf("自动播放")
                 "playback.next_watch_hint_enabled" -> listOf("下一集", "相关推荐", "倒计时", "接下来观看", "接下来观看卡片", "片尾提示", "片尾推荐", "即将播放浮卡", "连播倒计时", "片尾即将播放倒计时")

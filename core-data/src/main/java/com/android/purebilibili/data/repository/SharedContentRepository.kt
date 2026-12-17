@@ -104,6 +104,14 @@ object SharedContentRepository {
         detailCache.invalidate(DetailKey(videoMetadataAccountScope(), lookup.bvid, lookup.aid))
     }
 
+<<<<<<< HEAD
+=======
+    /** 仅独立纯听进程使用。与播放队列保留的上一首、当前、下一首对应。 */
+    fun limitDetailsForAudioProcess() {
+        detailCache.limitCompletedEntries(3)
+    }
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun clearDetailCache() {
         detailCache.clearCompleted()
     }

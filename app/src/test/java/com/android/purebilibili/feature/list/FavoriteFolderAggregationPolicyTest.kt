@@ -6,6 +6,11 @@ import com.android.purebilibili.data.model.response.Owner
 import com.android.purebilibili.data.model.response.Upper
 import com.android.purebilibili.data.model.response.VideoItem
 import com.android.purebilibili.data.repository.FavoriteRequestException
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.navigation3.BiliPaiNavKey
+import com.android.purebilibili.navigation3.resolveSystemWindowCardIdentity
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import java.io.IOException
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -16,6 +21,20 @@ import kotlinx.coroutines.test.runTest
 class FavoriteFolderAggregationPolicyTest {
 
     @Test
+<<<<<<< HEAD
+=======
+    fun folderAndSeasonWithMatchingIdsHaveSeparateTransitionSources() {
+        val folder = FavFolder(id = 0L, fid = 123L, mid = 45L, title = "收藏")
+        val owned = favoriteFolderDetailKey(folder)
+        assertEquals(BiliPaiNavKey.SeasonSeriesDetail("favorite", 123L, 45L, "收藏"), owned)
+        val subscribed = folder.copy(id = 123L, type = 21, source = FavFolderSource.SUBSCRIBED)
+        val season = requireNotNull(resolveSubscribedFavoriteFolderRoute(subscribed)).toDetailKey()
+        assertEquals(owned.copy(type = "favorite_season", sharedElementTransition = true), season)
+        assertTrue(resolveSystemWindowCardIdentity(owned) != resolveSystemWindowCardIdentity(season))
+    }
+
+    @Test
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun `subscribed folder keys separate collection types and retain fid identity`() {
         val folder = FavFolder(id = 12L, fid = 34L, type = 11)
 

@@ -19,12 +19,27 @@ internal class VideoLoadTimeline(private val nowMs: () -> Long) {
     private var startedAtMs = 0L
     private val stages = mutableSetOf<VideoLoadStage>()
 
+<<<<<<< HEAD
     fun start(token: Long) {
+=======
+    private var entryClickNs: Long? = null
+
+    @Synchronized
+    fun start(token: Long, clickNs: Long? = null) {
+        entryClickNs = clickNs
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         requestToken = token
         startedAtMs = nowMs()
         stages.clear()
     }
 
+<<<<<<< HEAD
+=======
+    @Synchronized
+    fun clickFor(token: Long): Long? = entryClickNs.takeIf { token == requestToken }
+
+    @Synchronized
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun mark(stage: VideoLoadStage, token: Long): Long? {
         if (token != requestToken) return null
         if (stage == VideoLoadStage.FIRST_FRAME && VideoLoadStage.PLAYER_PREPARE_REQUESTED !in stages) {

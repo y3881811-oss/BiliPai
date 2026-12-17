@@ -6,7 +6,13 @@ package top.yukonga.miuix.kmp.nav.gesture
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import kotlinx.coroutines.flow.Flow
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.nav.runtime.snapToFinger
+=======
+import top.yukonga.miuix.kmp.nav.runtime.anchoredProgress
+import top.yukonga.miuix.kmp.nav.runtime.snapToFinger
+import top.yukonga.miuix.kmp.nav.transition.NavMotion
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 /**
  * Drives `animatedTop` from a predictive-back [NavBackEvent] stream, implementing the finger-
@@ -18,7 +24,11 @@ import top.yukonga.miuix.kmp.nav.runtime.snapToFinger
  *   is the progress already travelled toward pop (`topIndex - value`, signed; negative while a
  *   pop-settle is still reeling a leaving entry out above the new top).
  * - **During the gesture** each event maps to
+<<<<<<< HEAD
  *   `animatedTop.snapToFinger(topIndex, event.progress, anchor)` — additive, strictly linear,
+=======
+ *   `animatedTop.snapToFinger(topIndex, event.progress * scale, anchor)` — additive, strictly linear,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
  *   1:1 with the finger. The first event (`progress ≈ 0`) therefore lands exactly on the
  *   sampled value: zero jump when interrupting a running push/pop.
  * - The function returns when the stream completes. Convergence (commit -> `topIndex - 1`,
@@ -40,6 +50,11 @@ internal suspend fun drivePredictiveBack(
     animatedTop: Animatable<Float, AnimationVector1D>,
     topIndex: Int,
     isActive: () -> Boolean = { true },
+<<<<<<< HEAD
+=======
+    motion: NavMotion = NavMotion.Default,
+    onPreviewScale: (Float) -> Unit = {},
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     onProgressApplied: (Float) -> Unit = {},
 ) {
     // Atomic grab: halt the in-flight settle, THEN read the value (spec §3.2). Order matters —
@@ -50,10 +65,23 @@ internal suspend fun drivePredictiveBack(
     // acquire the driver in that interval; the old collector must not publish into it.
     if (!isActive()) return
     val anchor = topIndex - animatedTop.value
+<<<<<<< HEAD
     events.collect { event ->
         if (!isActive()) return@collect
         animatedTop.snapToFinger(topIndex = topIndex, progress = event.progress, anchor = anchor)
         if (!isActive()) return@collect
         onProgressApplied((topIndex - animatedTop.value).coerceIn(0f, 1f))
+=======
+    val scale = motion.previewScale(anchor)
+    onPreviewScale(scale)
+    events.collect { event ->
+        if (!isActive()) return@collect
+        animatedTop.snapToFinger(topIndex = topIndex, progress = event.progress * scale, anchor = anchor)
+        if (!isActive()) return@collect
+        val decisionProgress = if (scale == 1f) topIndex - animatedTop.value else {
+            anchoredProgress(anchor, event.progress)
+        }
+        onProgressApplied(decisionProgress.coerceIn(0f, 1f))
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     }
 }

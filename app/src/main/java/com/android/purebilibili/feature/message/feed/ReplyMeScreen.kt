@@ -25,6 +25,11 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import com.android.purebilibili.core.ui.components.AppIcon
 import androidx.compose.material3.MaterialTheme
 import com.android.purebilibili.core.ui.components.AppText
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.components.asyncListItemMotion
+import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
@@ -274,6 +279,14 @@ fun ReplyMeScreen(
                 indicatorTopInset = paddingValues.calculateTopPadding(),
                 modifier = Modifier.fillMaxSize()
             ) {
+<<<<<<< HEAD
+=======
+                val listMotionPhase = rememberAsyncListMotionPhase(
+                    scopeKey = Unit,
+                    showSkeleton = uiState.isLoading,
+                    contentAvailable = uiState.items.isNotEmpty(),
+                )
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 LazyColumn(
                     state = rememberStatusBarLazyListState(),
                     modifier = Modifier.fillMaxSize().responsiveContentWidth(),
@@ -289,7 +302,11 @@ fun ReplyMeScreen(
                             ) { index ->
                                 MessageFeedCardSkeleton(
                                     slotIndex = index,
+<<<<<<< HEAD
                                     modifier = Modifier.animateItem(),
+=======
+                                    modifier = asyncListItemMotion(listMotionPhase),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 )
                             }
                         }
@@ -324,7 +341,11 @@ fun ReplyMeScreen(
                                 contentType = { MESSAGE_FEED_CARD_CONTENT_TYPE }
                             ) { item ->
                                 ReplyMeCard(
+<<<<<<< HEAD
                                     modifier = Modifier.animateItem(),
+=======
+                                    modifier = asyncListItemMotion(listMotionPhase),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                     item = item,
                                     onClick = {
                                         item.item?.let { content ->

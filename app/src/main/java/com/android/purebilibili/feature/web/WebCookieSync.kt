@@ -3,13 +3,26 @@ package com.android.purebilibili.feature.web
 import android.content.Context
 import android.webkit.CookieManager
 import kotlinx.coroutines.Dispatchers
+<<<<<<< HEAD
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+=======
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.coroutines.resume
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 private val cookieSyncLock = Mutex()
 
 /** Resolve the current main account at page creation, including after an Activity is restored. */
+<<<<<<< HEAD
 internal suspend fun syncBilibiliLoginCookies(context: Context) = withContext(Dispatchers.IO) {
     cookieSyncLock.withLock {
         val cookies = requireNotNull(context.contentResolver.call(
@@ -31,6 +44,54 @@ internal suspend fun syncBilibiliLoginCookies(context: Context) = withContext(Di
             }
         }
         manager.flush()
+=======
+internal suspend fun syncBilibiliLoginCookies(context: Context) {
+    cookieSyncLock.withLock {
+        val cookies = withContext(Dispatchers.IO) {
+            requireNotNull(context.contentResolver.call(
+                WebHostBridgeProvider.uri(context),
+                WebHostBridgeProvider.READ_COOKIES,
+                null,
+                null,
+            ))
+        }
+        withContext(Dispatchers.Main) {
+            val manager = CookieManager.getInstance()
+            manager.setAcceptCookie(true)
+            val headers = buildList {
+                for (name in cookies.keySet()) {
+                    val value = cookies.getString(name) ?: continue
+                    buildBilibiliWebCookie(name, value)?.let { add(it) }
+                }
+                for (name in WEB_LOGIN_COOKIE_NAMES) {
+                    if (cookies.getString(name).isNullOrBlank()) {
+                        buildExpiredBilibiliWebCookie(name)?.let { add(it) }
+                    }
+                }
+            }
+            writeCookiesAndAwait(manager, headers)
+        }
+        withContext(Dispatchers.IO) {
+            CookieManager.getInstance().flush()
+        }
+    }
+}
+
+private suspend fun writeCookiesAndAwait(manager: CookieManager, headers: List<String>) {
+    if (headers.isEmpty()) return
+    withTimeoutOrNull(2_000L) {
+        coroutineScope {
+            headers.map { header ->
+                async {
+                    suspendCancellableCoroutine { continuation ->
+                        manager.setCookie(BILIBILI_WEB_COOKIE_TARGET, header) { _ ->
+                            if (continuation.isActive) continuation.resume(Unit)
+                        }
+                    }
+                }
+            }.awaitAll()
+        }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     }
 }
 

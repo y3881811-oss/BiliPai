@@ -52,8 +52,12 @@ fun WelcomeDialog(githubUrl: String, onConfirm: () -> Unit) {
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             AppButton(onClick = onConfirm, colors = ButtonDefaults.buttonColors(containerColor = resolveFilledButtonContainerColor(MaterialTheme.colorScheme),
 contentColor = resolveFilledButtonContentColor(MaterialTheme.colorScheme))) {
+=======
+            com.android.purebilibili.core.ui.AppDialogAction(onClick = onConfirm) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 AppText(stringResource(R.string.w8h_enter_app))
             }
         },

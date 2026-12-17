@@ -71,6 +71,11 @@ internal fun PlayerControlProgressBar(
     verticalHeightScale: Float = 1f,
     horizontalSeekOnly: Boolean = false,
     chapterBar: (@Composable BoxScope.() -> Unit)? = null,
+<<<<<<< HEAD
+=======
+    fineScrubBottomOffsetDp: Dp = 0.dp,
+    onFineScrubbingChanged: (Boolean) -> Unit = {},
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 ) {
     val duration by remember(progressProvider) {
         derivedStateOf { progressProvider().duration }
@@ -112,6 +117,11 @@ internal fun PlayerControlProgressBar(
         verticalHeightScale = verticalHeightScale,
         horizontalSeekOnly = horizontalSeekOnly,
         chapterBar = chapterBar,
+<<<<<<< HEAD
+=======
+        fineScrubBottomOffsetDp = fineScrubBottomOffsetDp,
+        onFineScrubbingChanged = onFineScrubbingChanged,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     )
 }
 

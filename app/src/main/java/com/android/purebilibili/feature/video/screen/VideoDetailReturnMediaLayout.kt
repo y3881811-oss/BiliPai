@@ -628,7 +628,17 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
         0.dp
     } else miuixLandingState.sourceChromeSnapshot?.coverPresentation
         ?.cornerRadiusDp?.dp ?: AppShapes.mediaCoverCornerDp()
+<<<<<<< HEAD
     val returnMediaInverseScaleProvider: () -> MiuixVideoCardInverseScale = {
+=======
+    val returnMediaInverseScaleProvider: () -> MiuixVideoCardInverseScale = provider@{
+        if (!isCommittedCardReturn &&
+            (videoCardDepthBackgroundState.isReturnGestureInProgressProvider() ||
+                videoCardDepthBackgroundState.isGestureRestoreInProgressProvider())
+        ) {
+            return@provider MiuixVideoCardInverseScale(1f, 1f)
+        }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         val landing = landingLayoutForMedia
         val frozenX = landing?.sourceScale ?: 1f
         if (!entryOwnsMiuixCardTransition || !miuixLandingState.enabled) {
@@ -659,7 +669,17 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
                 )
         }
     }
+<<<<<<< HEAD
     val flyingSourceChromeAlphaProvider: () -> Float = {
+=======
+    val flyingSourceChromeAlphaProvider: () -> Float = provider@{
+        if (!isCommittedCardReturn &&
+            (videoCardDepthBackgroundState.isReturnGestureInProgressProvider() ||
+                videoCardDepthBackgroundState.isGestureRestoreInProgressProvider())
+        ) {
+            return@provider 0f
+        }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         resolveVideoDetailFlyingSourceChromeAlpha(
             morphDepthProgress = miuixLandingState.progressProvider(),
             phase = videoCardDepthBackgroundState.phaseProvider(),
@@ -679,7 +699,17 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
                     com.android.purebilibili.core.ui.adaptive.MotionTier.Reduced,
         )
     }
+<<<<<<< HEAD
     val returnMediaHandoffProgressProvider: () -> Float = {
+=======
+    val returnMediaHandoffProgressProvider: () -> Float = provider@{
+        if (!isCommittedCardReturn &&
+            (videoCardDepthBackgroundState.isReturnGestureInProgressProvider() ||
+                videoCardDepthBackgroundState.isGestureRestoreInProgressProvider())
+        ) {
+            return@provider 0f
+        }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         if (!entryOwnsMiuixCardTransition || !miuixLandingState.enabled) {
             0f
         } else if (isCommittedCardReturn &&

@@ -13,9 +13,16 @@ internal fun <T> bottomBarChromeHeightMotionSpec(): TweenSpec<T> = iosMorphTween
 
 internal fun <T> bottomBarSearchGapMotionSpec(): TweenSpec<T> = iosMorphTween(240)
 
+<<<<<<< HEAD
 internal fun <T> bottomBarSearchMorphSpring(): SpringSpec<T> = spring(
     dampingRatio = 0.82f,
     stiffness = 360f,
+=======
+internal fun <T> bottomBarSearchMorphSpring(visibilityThreshold: T? = null): SpringSpec<T> = spring(
+    dampingRatio = 0.82f,
+    stiffness = 360f,
+    visibilityThreshold = visibilityThreshold,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 )
 
 internal fun <T> bottomBarContentVisibilityMotionSpec(): TweenSpec<T> = tween(

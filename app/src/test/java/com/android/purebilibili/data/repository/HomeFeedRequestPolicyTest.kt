@@ -28,8 +28,13 @@ class HomeFeedRequestPolicyTest {
         assertEquals("3", next["idx"])
         assertNull(initial["ps"])
         assertNull(next["ps"])
+<<<<<<< HEAD
         assertEquals("1", initial["column"])
         assertEquals("1", next["column"])
+=======
+        assertEquals("4", initial["column"])
+        assertEquals("4", next["column"])
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         assertEquals("5", initial["flush"])
         assertEquals("8", next["flush"])
         assertEquals("124", next["ts"])
@@ -72,43 +77,81 @@ class HomeFeedRequestPolicyTest {
         val initial = buildSignedHomeHdCredentialFeedParams(0, null, timestampSec = 123L)
         val next = buildSignedHomeHdCredentialFeedParams(1, "test-token", timestampSec = 124L)
 
+<<<<<<< HEAD
         assertEquals("android_i", initial["mobi_app"])
         assertEquals("phone", initial["device"])
         assertEquals("8430300", initial["build"])
         assertEquals("1", initial["column"])
         assertEquals("8", initial["flush"])
+=======
+        assertEquals("android_hd", initial["mobi_app"])
+        assertEquals("pad", initial["device"])
+        assertEquals("2001100", initial["build"])
+        assertEquals("4", initial["column"])
+        assertEquals("5", initial["flush"])
+        assertNull(initial["window_size_type"])
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         assertEquals("0", initial["idx"])
         assertEquals("true", initial["pull"])
         assertNull(initial["access_key"])
         assertEquals(AppSignUtils.ANDROID_HD_APP_KEY, initial["appkey"])
         assertNotNull(initial["sign"])
         assertEquals("1", next["idx"])
+<<<<<<< HEAD
         assertEquals("false", next["pull"])
+=======
+        assertEquals("true", next["pull"])
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         assertEquals("test-token", next["access_key"])
         assertNotEquals(initial["sign"], next["sign"])
     }
 
     @Test
+<<<<<<< HEAD
     fun fourByThreeRequestsDoubleColumnCoversOnBothMobileRoutes() {
         val wideMobileCovers = usesWideMobileRecommendationCovers(HomeFeedCardStyle.OFFICIAL)
+=======
+    fun bothMobileRoutesSendActualGridColumns() {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         val phone = buildSignedHomePhoneFeedParams(
             idx = 3,
             accessToken = "test-token",
             platform = TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID,
+<<<<<<< HEAD
             flush = HOME_FEED_FLUSH_PULL_UP,
             timestampSec = 123L,
             wideMobileCovers = wideMobileCovers,
+=======
+            columns = 5,
+            flush = HOME_FEED_FLUSH_PULL_UP,
+            timestampSec = 123L,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         )
         val hd = buildSignedHomeHdCredentialFeedParams(
             pageIndex = 0,
             accessToken = null,
             timestampSec = 123L,
+<<<<<<< HEAD
             wideMobileCovers = wideMobileCovers,
         )
         assertEquals("2", phone["column"])
         assertEquals("2", hd["column"])
         assertTrue(usesWideMobileRecommendationCovers(HomeFeedCardStyle.CURRENT))
         assertTrue(usesWideMobileRecommendationCovers(HomeFeedCardStyle.BILIPAI))
+=======
+            columns = 5,
+        )
+        assertEquals("4", phone["column"])
+        assertEquals("4", hd["column"])
+        assertEquals(
+            "4",
+            buildSignedHomePhoneFeedParams(0, "test-token", TokenManager.ACCESS_TOKEN_PLATFORM_TV, columns = 20)["column"],
+        )
+        assertEquals(
+            "1",
+            buildSignedHomeHdCredentialFeedParams(0, null, columns = 0)["column"],
+        )
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     }
 
     @Test
@@ -182,6 +225,25 @@ class HomeFeedRequestPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun mobileFeedCursorUsesLastCardIdx() {
+        val mobile = listOf(
+            VideoItem(id = 1797308814L, bvid = "BV1"),
+            VideoItem(id = 1797308805L, bvid = "BV2"),
+        )
+        val page = mergeOrderedHomeFeedResults(
+            listOf(HomeFeedSource.MOBILE to Result.success(mobile))
+        ).getOrThrow()
+
+        assertEquals(1797308805, page.nextSourceCursors[HomeFeedSource.MOBILE])
+        val next = HomeFeedSourceCursors().advance(page.succeededSources, page.nextSourceCursors)
+        assertEquals(1797308805, next.indexFor(HomeFeedSource.MOBILE))
+        assertNull(resolveNextHomeFeedCursor(HomeFeedSource.WEB, mobile))
+    }
+
+    @Test
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun orderedMergeHonorsUserOrderAndProducesMultiSourceFallbackNotice() {
         val merged = mergeOrderedHomeFeedResults(
             listOf(

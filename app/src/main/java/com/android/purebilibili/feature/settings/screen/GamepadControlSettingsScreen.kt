@@ -851,7 +851,11 @@ private fun GamepadKeyCaptureDialog(
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             AppTextButton(
+=======
+            com.android.purebilibili.core.ui.AppDialogAction(
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 enabled = capturedKeyCode != null,
                 onClick = { capturedKeyCode?.let(onSave) },
             ) {
@@ -859,18 +863,44 @@ private fun GamepadKeyCaptureDialog(
             }
         },
         dismissButton = {
+<<<<<<< HEAD
             Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (slot.allowUnbind && currentKeyCode != GamepadKeyCodes.UNBOUND) {
                     AppTextButton(onClick = onUnbindSlot) {
+=======
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                if (slot.allowUnbind && currentKeyCode != GamepadKeyCodes.UNBOUND) {
+                    com.android.purebilibili.core.ui.AppDialogAction(
+                        onClick = onUnbindSlot,
+                        modifier = Modifier.weight(1f),
+                    ) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         AppText(stringResource(R.string.w8s_gp_unbind))
                     }
                 }
                 if (isCustomized) {
+<<<<<<< HEAD
                     AppTextButton(onClick = onResetSlot) {
                         AppText(stringResource(R.string.w8s_gp_default_btn))
                     }
                 }
                 AppTextButton(onClick = onDismiss) {
+=======
+                    com.android.purebilibili.core.ui.AppDialogAction(
+                        onClick = onResetSlot,
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        AppText(stringResource(R.string.w8s_gp_default_btn))
+                    }
+                }
+                com.android.purebilibili.core.ui.AppDialogAction(
+                    onClick = onDismiss,
+                    modifier = Modifier.weight(1f),
+                ) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     AppText(stringResource(R.string.w8s_action_cancel))
                 }
             }

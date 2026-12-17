@@ -35,6 +35,10 @@ import com.android.purebilibili.core.util.Logger
 import com.android.purebilibili.feature.dynamic.DYNAMIC_SEARCH_DIAG_TAG
 import com.android.purebilibili.feature.dynamic.SidebarUser
 import com.android.purebilibili.feature.dynamic.searchDynamicAuthors
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 @Composable
 internal fun DynamicAuthorSearchDialog(
@@ -59,7 +63,11 @@ internal fun DynamicAuthorSearchDialog(
                 onComposed = onComposed,
             )
         },
+<<<<<<< HEAD
         confirmButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w9u_common_close)) } },
+=======
+        confirmButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w9u_common_close)) } },
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     )
 }
 

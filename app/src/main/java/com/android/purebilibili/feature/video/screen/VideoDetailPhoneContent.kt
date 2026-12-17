@@ -6,9 +6,13 @@ import androidx.compose.ui.graphics.Color
 import com.android.purebilibili.core.ui.AdaptiveLoadingIndicator
 import com.android.purebilibili.feature.video.ui.components.VideoDetailSkeleton
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.ui.components.VideoDetailSkeletonLayer
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.feature.video.ui.components.VideoDetailSkeletonLayer
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.feature.video.ui.components.rememberCommentDockBackdrop
 import com.android.purebilibili.feature.video.ui.components.commentThreadNavigationBlur
 import com.android.purebilibili.feature.video.viewmodel.CommentSubjectKey
@@ -75,7 +79,10 @@ import com.android.purebilibili.feature.video.viewmodel.VideoEngagementUiState
 import com.android.purebilibili.feature.video.viewmodel.VideoPlaybackUiState
 import com.android.purebilibili.feature.video.viewmodel.withEngagementUiState
 import com.android.purebilibili.feature.video.viewmodel.toEngagementSeed
+<<<<<<< HEAD
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.feature.video.player.PlaylistItem
 import top.yukonga.miuix.kmp.blur.layerBackdrop
 import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
@@ -86,6 +93,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.store.SettingsManager
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 @Composable
 internal fun VideoDetailPhoneBody(
@@ -100,7 +111,11 @@ internal fun VideoDetailPhoneBody(
     isLeaving: Boolean,
     deferVideoDetailEntryContent: Boolean,
     entryRelatedReady: Boolean,
+<<<<<<< HEAD
     danmakuSettingReady: Boolean,
+=======
+    headerSettings: SettingsManager.VideoDetailHeaderSettings?,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     detailRelatedVisibility: DetailRelatedVisibility,
     suppressPhoneDetailBodyForDirectPortrait: Boolean,
     detachSecondaryContentForReturn: Boolean,
@@ -108,6 +123,7 @@ internal fun VideoDetailPhoneBody(
     phoneTheaterController: TabletTheaterModeController?,
     onRetry: () -> Unit,
     modifier: Modifier,
+<<<<<<< HEAD
     successContent: @Composable (VideoPlaybackUiState.Success, Boolean, Boolean, State<Float>, VideoDetailPhoneEntrySettings) -> Unit,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -118,6 +134,10 @@ internal fun VideoDetailPhoneBody(
         com.android.purebilibili.core.store.SettingsManager.getShowOnlineCount(context)
     }.collectAsStateWithLifecycle(initialValue = null)
     val entrySettingsReady = showVideoDetailCommentCount != null && showOnlineCount != null && danmakuSettingReady
+=======
+    successContent: @Composable (VideoPlaybackUiState.Success, Boolean, Boolean, State<Float>, SettingsManager.VideoDetailHeaderSettings) -> Unit,
+) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     // 「竖屏直达」morph 期间不绘制详情 body，避免先露出简介/评论再跳竖全屏。
     // 错误态仍展示，避免黑屏无法重试。
     key(currentBvid) {
@@ -134,7 +154,11 @@ internal fun VideoDetailPhoneBody(
         )
         val readyForSkeletonReveal = shouldRevealPhoneDetailContentFromSkeleton(
             hasDetailContent = detailContentState != null,
+<<<<<<< HEAD
             detailContentVisible = detailContentVisible && entrySettingsReady,
+=======
+            detailContentVisible = detailContentVisible && headerSettings != null,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             entryRelatedReady = entryRelatedReady,
             relatedAlreadyLoaded = detailContentState?.relatedLoadState ==
                 VideoPlaybackUiState.RelatedLoadState.READY,
@@ -198,10 +222,14 @@ internal fun VideoDetailPhoneBody(
                     // 骨架保持满不透明，由上方带不透明底色的正文 0→1 覆盖淡入，
                     // 避免两层同时半透明在 t=0.5 出现 25% 透明下陷闪底色。
 <<<<<<< HEAD
+<<<<<<< HEAD
                     Box(modifier = Modifier.fillMaxSize()) {
 =======
                     VideoDetailSkeletonLayer(loading = detailContentState == null && !isLeaving) {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    VideoDetailSkeletonLayer(loading = detailContentState == null && !isLeaving) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         VideoDetailSkeleton(
                             showRelatedSkeleton = detailRelatedVisibility == DetailRelatedVisibility.VISIBLE,
                         )
@@ -227,15 +255,23 @@ internal fun VideoDetailPhoneBody(
                         }
                     }
 
+<<<<<<< HEAD
                     detailContentState != null -> successContent(
+=======
+                    detailContentState != null && headerSettings != null -> successContent(
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         detailContentState,
                         detailContentVisible,
                         navigationOwnsContentVisibility,
                         skeletonHandoffReveal,
+<<<<<<< HEAD
                         VideoDetailPhoneEntrySettings(
                             showCommentCount = showVideoDetailCommentCount == true,
                             showOnlineCount = showOnlineCount == true,
                         ),
+=======
+                        headerSettings,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     )
 
                     uiState is VideoPlaybackUiState.Error -> {
@@ -250,11 +286,14 @@ internal fun VideoDetailPhoneBody(
     }
 }
 
+<<<<<<< HEAD
 internal data class VideoDetailPhoneEntrySettings(
     val showCommentCount: Boolean,
     val showOnlineCount: Boolean,
 )
 
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 @Composable
 internal fun VideoDetailPhoneSuccessContentLayer(
     success: VideoPlaybackUiState.Success,
@@ -314,7 +353,11 @@ internal fun VideoDetailPhoneSuccessContentLayer(
     commentThreadCoveredBlurProgressProvider: () -> Float = { 0f },
     commentPullToRefreshEnabled: Boolean = true,
     contentReveal: androidx.compose.runtime.State<Float>,
+<<<<<<< HEAD
     entrySettings: VideoDetailPhoneEntrySettings,
+=======
+    entrySettings: SettingsManager.VideoDetailHeaderSettings,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     onBodyPlaced: () -> Unit,
     detailRelatedVisibility: DetailRelatedVisibility = rememberDetailRelatedVisibility(),
 ) {
@@ -427,7 +470,15 @@ internal fun VideoDetailPhoneSuccessContentLayer(
                                 .fillMaxSize()
                                 .then(bottomInputBarBackdropSource?.modifier ?: Modifier)
                                 .then(
+<<<<<<< HEAD
                                     if (com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current) {
+=======
+                                    if (
+                                        com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current &&
+                                            showExternalPlaylistQueueBarOnCurrentTab &&
+                                            !floatingLiquidBottomInputBar
+                                    ) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                         Modifier.hazeSourceCompat(hazeState)
                                     } else Modifier
                                 )
@@ -502,8 +553,12 @@ internal fun VideoDetailPhoneSuccessContentLayer(
                                         sourceRouteForSharedElement = sourceRouteForSharedElement,
                                         isPlayerCollapsed = isPlayerCollapsed,
                                         onlineCount = success.onlineCount,
+<<<<<<< HEAD
                                         showOnlineCount = entrySettings.showOnlineCount,
                                         showVideoDetailCommentCount = entrySettings.showCommentCount,
+=======
+                                        headerSettings = entrySettings,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                         ownerFollowerCount = success.ownerFollowerCount,
                                         ownerVideoCount = success.ownerVideoCount,
                                         showUpBadge = homeUpBadgesVisible,

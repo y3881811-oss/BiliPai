@@ -45,6 +45,10 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+<<<<<<< HEAD
+=======
+import kotlinx.coroutines.CoroutineStart
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -200,7 +204,13 @@ fun Modifier.appElasticPress(
                     pressJob = scope.launch {
                         press.animateTo(1f, appPressHighlightPressSpec())
                     }
+<<<<<<< HEAD
                     positionJob = scope.launch { position.snapTo(down.position) }
+=======
+                    positionJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
+                        position.snapTo(down.position)
+                    }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     val pointerId = down.id
                     try {
                         while (true) {
@@ -213,7 +223,13 @@ fun Modifier.appElasticPress(
                                 if (change.isConsumed && !allowConsumedDrag()) break
                                 if (effectiveDragEnabled) {
                                     positionJob?.cancel()
+<<<<<<< HEAD
                                     positionJob = scope.launch { position.snapTo(change.position) }
+=======
+                                    positionJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
+                                        position.snapTo(change.position)
+                                    }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 }
                             }
                         }

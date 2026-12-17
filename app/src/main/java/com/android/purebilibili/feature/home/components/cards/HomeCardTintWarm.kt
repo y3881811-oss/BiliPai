@@ -35,10 +35,18 @@ internal suspend fun warmHomeCardCoverTint(
     cacheKey: String,
     coverUrl: String,
     settleMillis: Long = HOME_CARD_TINT_WARM_SETTLE_MS,
+<<<<<<< HEAD
+=======
+    isCurrent: () -> Boolean = { true },
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 ): Color? {
     if (cacheKey.isBlank() || coverUrl.isBlank()) return null
     return try {
         AppImageLoadPriority.backgroundLocalWork(settleMillis) {
+<<<<<<< HEAD
+=======
+            if (!isCurrent()) return@backgroundLocalWork null
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             VideoCardCoverColorStore.extractColor(
                 context = context,
                 cacheKey = cacheKey,

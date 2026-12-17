@@ -9,6 +9,10 @@ object BiliImageQualityPolicy {
 
     const val HIGH_QUALITY = 100
     const val DATA_SAVER_QUALITY = 10
+<<<<<<< HEAD
+=======
+    const val DATA_SAVER_COVER_MAX_WIDTH_PX = 240
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     private val cdnWidthBuckets = intArrayOf(240, 320, 480, 672, 960, 1280)
     private val supportedHosts = arrayOf("hdslb.com", "biliimg.com")
     private val qualityParameter = Regex("(?:^|_)\\d+q(?=_|$)")
@@ -58,13 +62,22 @@ object BiliImageQualityPolicy {
 
     /**
      * 解析最终图片 URL 并返回本次实际追加到 URL 中的 CDN 宽度桶；
+<<<<<<< HEAD
      * 若原 URL 已自带宽度参数（如 `640w`）或不受支持，则 [ResolvedImageUrl.appliedWidthBucket] 为 null，
+=======
+     * 若原 URL 已自带宽度参数（如 `640w`）且未指定 [maxWidthPx]，或 URL 不受支持，则
+     * [ResolvedImageUrl.appliedWidthBucket] 为 null，
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
      * 避免预取与显示路径因附带未生效的宽度桶而产生不同的缓存键。
      */
     fun resolveUrlWithMetadata(
         url: String,
         quality: Int,
         targetWidthPx: Int? = null,
+<<<<<<< HEAD
+=======
+        maxWidthPx: Int? = null,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     ): ResolvedImageUrl {
         // 签名和查询参数地址、动图与装饰素材保持服务端原有语义。
         if (!supportsCdnTransforms(url) || "/bfs/emote/" in url || "/bfs/garb/" in url) {
@@ -79,6 +92,7 @@ object BiliImageQualityPolicy {
         if ('!' in suffix) return ResolvedImageUrl(url)
         val transform = suffix.substringBeforeLast('.', suffix)
             .replace(qualityParameter, "").trim('_')
+<<<<<<< HEAD
         val widthBucket = targetWidthPx
             ?.takeUnless { widthParameter.containsMatchIn(transform) }
             ?.let(::resolveCdnWidthBucket)
@@ -86,6 +100,25 @@ object BiliImageQualityPolicy {
             widthBucket == null -> transform
             transform.isEmpty() -> "${widthBucket}w"
             else -> "${transform}_${widthBucket}w"
+=======
+        val capWidthBucket = maxWidthPx?.let(::resolveCdnWidthBucket)
+        val cappedTransform = if (capWidthBucket != null && widthParameter.containsMatchIn(transform)) {
+            widthParameter.replace(transform) { match ->
+                val prefix = if (match.value.startsWith('_')) "_" else ""
+                "${prefix}${capWidthBucket}w"
+            }.trim('_')
+        } else {
+            transform
+        }
+        val widthBucket = capWidthBucket ?: targetWidthPx
+            ?.takeUnless { widthParameter.containsMatchIn(cappedTransform) }
+            ?.let(::resolveCdnWidthBucket)
+        val sizedTransform = when {
+            widthBucket == null -> cappedTransform
+            widthParameter.containsMatchIn(cappedTransform) -> cappedTransform
+            cappedTransform.isEmpty() -> "${widthBucket}w"
+            else -> "${cappedTransform}_${widthBucket}w"
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         }
         val parameters = if (sizedTransform.isEmpty()) "${safeQuality}q" else "${sizedTransform}_${safeQuality}q"
         return ResolvedImageUrl(

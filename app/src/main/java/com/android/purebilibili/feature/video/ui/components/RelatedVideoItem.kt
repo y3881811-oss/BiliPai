@@ -30,8 +30,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.WatchLater
+<<<<<<< HEAD
 import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
 import androidx.compose.material.icons.outlined.QueueMusic
+=======
+import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
+import androidx.compose.material.icons.outlined.SkipNext
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.material.icons.outlined.Person
 import com.android.purebilibili.core.ui.components.AppDropdownMenu
 import com.android.purebilibili.core.ui.components.AppDropdownMenuItem
@@ -114,7 +119,12 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 /**
  * PiliPlus horizontal cards use a 16:10 cover.
  */
+<<<<<<< HEAD
 internal const val RELATED_VIDEO_CARD_COVER_ASPECT_RATIO = 16f / 10f
+=======
+internal const val RELATED_VIDEO_CARD_COVER_ASPECT_RATIO =
+    com.android.purebilibili.core.ui.DEFAULT_VIDEO_CARD_COVER_ASPECT_RATIO
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 internal const val RELATED_VIDEO_GRID_COLUMNS = 1
 
@@ -186,7 +196,11 @@ internal fun rememberRelatedVideoCardLayout(): HomeFeedCardLayout {
     val context = LocalContext.current
     val homeFeedCardStyle by SettingsManager
         .getHomeFeedCardStyle(context)
+<<<<<<< HEAD
         .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.CURRENT)
+=======
+        .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     return remember(homeFeedCardStyle) {
         resolveHomeFeedCardLayout(homeFeedCardStyle)
     }
@@ -363,9 +377,16 @@ fun RelatedVideoItem(
             .clip(cardShape)
             .clickable(onClick = triggerRelatedVideoClick)
     ) {
+<<<<<<< HEAD
         HorizontalVideoCardFrame(
             plainHorizontal = true,
             coverAspectRatio = stackedCoverAspectRatio.takeIf { stacked },
+=======
+        val effectiveCoverAspectRatio = stackedCoverAspectRatio ?: com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+        HorizontalVideoCardFrame(
+            plainHorizontal = true,
+            coverAspectRatio = effectiveCoverAspectRatio,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             stacked = stacked,
             fillInfoHeight = true,
             coverModifier = Modifier.onPlaced { coordinates ->
@@ -380,7 +401,11 @@ fun RelatedVideoItem(
                     colorFilter = rememberContentImageDimFilter(),
                     model = coverRequest,
                     contentDescription = null,
+<<<<<<< HEAD
                     contentScale = ContentScale.Crop,
+=======
+                    contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(effectiveCoverAspectRatio),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     alignment = Alignment.Center,
                     modifier = Modifier.fillMaxSize(),
                 )
@@ -569,7 +594,11 @@ internal fun RelatedVideoGridRow(
                         if (video.bvid.isNotBlank()) {
                             AppDropdownMenuItem(
                                 text = { AppText(stringResource(R.string.w10v_play_next_in_queue)) },
+<<<<<<< HEAD
                                 leadingIcon = { AppIcon(Icons.AutoMirrored.Outlined.PlaylistPlay, null) },
+=======
+                                leadingIcon = { AppIcon(Icons.Outlined.SkipNext, null) },
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 onClick = {
                                     menuVideo = null
                                     val added = com.android.purebilibili.feature.video.player.PlaylistManager.enqueuePlayNext(
@@ -591,7 +620,11 @@ internal fun RelatedVideoGridRow(
                             )
                             AppDropdownMenuItem(
                                 text = { AppText(stringResource(R.string.w10v_add_to_queue)) },
+<<<<<<< HEAD
                                 leadingIcon = { AppIcon(Icons.Outlined.QueueMusic, null) },
+=======
+                                leadingIcon = { AppIcon(Icons.AutoMirrored.Outlined.PlaylistAdd, null) },
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 onClick = {
                                     menuVideo = null
                                     val added = com.android.purebilibili.feature.video.player.PlaylistManager.enqueueToEnd(

@@ -15,6 +15,10 @@ import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.ViewGroup
 import android.view.WindowManager
+<<<<<<< HEAD
+=======
+import android.webkit.CookieManager
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -345,6 +349,10 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
     ) {
         val shortReviewReport = isShortReviewReportUrl(initialUrl)
         val creatorWeeklyReport = isCreatorWeeklyReportUrl(initialUrl)
+<<<<<<< HEAD
+=======
+        val bilibiliWebPage = shouldEnableThirdPartyCookiesForBilibiliPage(currentPageUrl)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         val browser = BrowserWebView(browserThemeContext(this, darkTheme)).apply {
             if (intent.getBooleanExtra(EXTRA_SCROLL_HAPTIC, false)) {
                 onScrollBoundary = {
@@ -365,7 +373,11 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
             if (androidx.webkit.WebViewFeature.isFeatureSupported(androidx.webkit.WebViewFeature.ALGORITHMIC_DARKENING)) {
                 androidx.webkit.WebSettingsCompat.setAlgorithmicDarkeningAllowed(settings, darkTheme && !shortReviewReport)
             }
+<<<<<<< HEAD
             if (mobileUserAgent || shortReviewReport || creatorWeeklyReport) {
+=======
+            if (mobileUserAgent || shortReviewReport || creatorWeeklyReport || bilibiliWebPage) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 settings.userAgentString = MOBILE_USER_AGENT
             }
             if (shortReviewReport || creatorWeeklyReport) {
@@ -399,7 +411,17 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
             webViewClient = object : WebViewClient() {
                 override fun doUpdateVisitedHistory(view: WebView, loadedUrl: String?, isReload: Boolean) {
                     super.doUpdateVisitedHistory(view, loadedUrl, isReload)
+<<<<<<< HEAD
                     if (!loadedUrl.isNullOrBlank()) currentPageUrl = loadedUrl
+=======
+                    if (!loadedUrl.isNullOrBlank()) {
+                        currentPageUrl = loadedUrl
+                        if (shouldEnableThirdPartyCookiesForBilibiliPage(loadedUrl)) {
+                            view.settings.userAgentString = MOBILE_USER_AGENT
+                            CookieManager.getInstance().setAcceptThirdPartyCookies(view, true)
+                        }
+                    }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 }
 
                 override fun onPageFinished(view: WebView, loadedUrl: String?) {
@@ -430,6 +452,12 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
                 }
             }
         }
+<<<<<<< HEAD
+=======
+        if (bilibiliWebPage) {
+            CookieManager.getInstance().setAcceptThirdPartyCookies(browser, true)
+        }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         webView = browser
         root.addView(browser)
         if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {

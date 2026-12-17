@@ -4,6 +4,14 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 import java.util.Locale
 
+<<<<<<< HEAD
+=======
+internal const val SLEEP_REMINDER_AUTO_DISMISS_DELAY_MS = 5_000L
+
+internal fun sleepReminderRemainingFraction(elapsedMs: Long, timeoutMs: Long): Float =
+    if (timeoutMs <= 0L) 0f else 1f - elapsedMs.coerceIn(0L, timeoutMs).toFloat() / timeoutMs
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 internal const val SLEEP_REMINDER_WINDOW_END_HOUR = 5
 internal const val SLEEP_REMINDER_DEFAULT_START_MINUTES = 22 * 60 + 30
 

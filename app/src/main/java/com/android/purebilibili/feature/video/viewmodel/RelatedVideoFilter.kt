@@ -6,6 +6,10 @@ import com.android.purebilibili.data.model.response.RelatedVideo
 import com.android.purebilibili.data.model.response.VideoItem
 import com.android.purebilibili.data.model.response.toVideoItem
 import com.android.purebilibili.feature.plugin.filterVideoTagMatches
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.plugin.filterVideoTagMatchesFromCache
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.plugin.sdk.FeedKind
 
 /** 保留推荐接口的尺寸信息与条目身份，同时复用视频过滤规则及过滤后的顺序。 */
@@ -28,3 +32,16 @@ internal suspend fun filterRelatedVideoRecommendations(items: List<RelatedVideo>
     }
     return filterVideoTagMatches(filtered, bvid = { it.bvid }, asVideoItem = { it.toVideoItem() })
 }
+<<<<<<< HEAD
+=======
+
+internal suspend fun filterRelatedVideoRecommendationsFromCache(
+    items: List<RelatedVideo>,
+): List<RelatedVideo> {
+    return filterVideoTagMatchesFromCache(
+        items = items,
+        bvid = { it.bvid },
+        asVideoItem = { it.toVideoItem() },
+    )
+}
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0

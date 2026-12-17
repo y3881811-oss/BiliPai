@@ -1197,11 +1197,16 @@ internal fun Modifier.biliPaiMiuixFloatingDockSurface(
 
     // Keep optical callbacks stable when navigation or unrelated rim animation
     // recomposes chrome. Each callback is keyed only by the inputs it draws.
+<<<<<<< HEAD
+=======
+    val qualityTierState = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val backdropShape = remember(shape) { { shape } }
     val backdropEffects = remember(
         materialBlur, renderGlassEffects, blurEnabled, blurRadius, drawShellLens, inheritShellOptics,
         effectiveShellLensIntensity, materialSpec.vibrancy, materialSpec.blurRadiusDp,
         materialSpec.shellRefractionHeightDp, materialSpec.shellRefractionAmountDp,
+<<<<<<< HEAD
         materialSpec.shellChromaticAberration, liquidGlassTuning.saturation,
     ) {
         val block: top.yukonga.miuix.kmp.blur.BackdropEffectScope.() -> Unit = {
@@ -1244,6 +1249,62 @@ internal fun Modifier.biliPaiMiuixFloatingDockSurface(
                             ).dp.toPx(),
                         chromaticAberration = materialSpec.shellChromaticAberration
                     )
+=======
+        materialSpec.shellChromaticAberration, liquidGlassTuning.saturation, qualityTierState,
+    ) {
+        val block: top.yukonga.miuix.kmp.blur.BackdropEffectScope.() -> Unit = {
+            if (renderGlassEffects) {
+                val tier = qualityTierState.value
+                if (tier.allowsRealtimeBackdrop) {
+                    val allowLens = drawShellLens && tier.allowsRefraction
+                    val resolvedShellRefractionAmountDp = if (allowLens) {
+                        materialSpec.shellRefractionAmountDp *
+                            effectiveShellLensIntensity
+                    } else {
+                        0f
+                    }
+                    padding = maxOf(
+                        padding,
+                        resolveFloatingDockEffectPaddingDp(
+                            refractionAmountDp = resolvedShellRefractionAmountDp,
+                            pressBloomDp = AppSpacingTokens.Large.value,
+                        ).dp.toPx(),
+                    )
+                    if (materialSpec.vibrancy && !inheritShellOptics) {
+                        miuixVibrancy(liquidGlassTuning.saturation)
+                    }
+                    if (!inheritShellOptics) {
+                        val blurScale = when (tier) {
+                            com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier.T3_FULL -> 1f
+                            com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier.T2_FAST -> 0.9f
+                            com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier.T1_LIGHT -> 0.65f
+                            com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier.T0_SAFE -> 0f
+                        }
+                        val resolvedBlurRadius =
+                            materialSpec.blurRadiusDp?.dp ?: AppSpacingTokens.ExtraSmall
+                        materialBlur(resolvedBlurRadius.toPx() * blurScale)
+                    }
+                    if (
+                        allowLens &&
+                        effectiveShellLensIntensity > 0f &&
+                        materialSpec.shellRefractionHeightDp > 0f &&
+                        materialSpec.shellRefractionAmountDp > 0f
+                    ) {
+                        miuixLens(
+                            refractionHeight = (
+                                materialSpec.shellRefractionHeightDp *
+                                    effectiveShellLensIntensity
+                                ).dp.toPx(),
+                            refractionAmount = (
+                                materialSpec.shellRefractionAmountDp *
+                                    effectiveShellLensIntensity
+                                ).dp.toPx(),
+                            chromaticAberration = if (tier.allowsDispersion) {
+                                materialSpec.shellChromaticAberration
+                            } else 0f,
+                        )
+                    }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 }
             } else if (blurEnabled) {
                 val resolvedBlurRadius = maxOf(blurRadius, 25.dp)

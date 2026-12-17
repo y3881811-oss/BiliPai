@@ -44,6 +44,11 @@ import com.android.purebilibili.core.store.TokenManager
 import com.android.purebilibili.core.util.MediaUtils
 import com.android.purebilibili.core.util.Logger
 import com.android.purebilibili.data.model.response.Dash
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.data.model.response.ViewInfo
+import com.android.purebilibili.data.repository.SharedContentRepository
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.feature.video.playback.audio.AUDIO_QUALITY_AUTO
 import com.android.purebilibili.feature.video.playback.audio.isPremiumAudioPlaybackFailure
 import com.android.purebilibili.feature.video.playback.audio.resolveAudioStreamSelection
@@ -122,12 +127,20 @@ class BackgroundAudioService : MediaLibraryService() {
 
     override fun onCreate() {
         super.onCreate()
+<<<<<<< HEAD
+=======
+        SharedContentRepository.limitDetailsForAudioProcess()
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         fairMemoryTrimReceiver = com.android.purebilibili.core.lifecycle.registerFairMemoryReceiver(
             context = this,
             scope = scope,
             trim = {
                 // 仅清本进程可重建的详情缓存，保持当前曲目、队列和音频缓冲连续。
+<<<<<<< HEAD
                 com.android.purebilibili.data.repository.SharedContentRepository.clearDetailCache()
+=======
+                SharedContentRepository.clearDetailCache()
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             },
             checkpoint = {
                 withContext(Dispatchers.Main.immediate) {
@@ -798,12 +811,21 @@ class BackgroundAudioService : MediaLibraryService() {
         val manualOutputDeviceId: Int? = null,
     )
 
+<<<<<<< HEAD
+=======
+    // 完整详情仅在展开分 P 时需要，MediaItem 的标签只保留音轨选择数据。
+    private data class LoadedAudioCatalog(val catalog: AudioCatalog, val info: ViewInfo)
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     private data class AudioCatalog(
         val cid: Long,
         val dash: Dash,
         val dolbySupported: Boolean,
         val dolbySoftware: Boolean,
+<<<<<<< HEAD
         val info: com.android.purebilibili.data.model.response.ViewInfo? = null,
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     ) {
         fun select(quality: Int, speed: Float): SelectedAudio? {
             val candidate = resolveAudioStreamSelection(
@@ -830,7 +852,11 @@ class BackgroundAudioService : MediaLibraryService() {
                     putString("cover", entry.cover)
                 }).build()).build()
 
+<<<<<<< HEAD
     private suspend fun loadAudioCatalog(entry: PlaylistItem, request: BackgroundAudioSnapshot): AudioCatalog {
+=======
+    private suspend fun loadAudioCatalog(entry: PlaylistItem, request: BackgroundAudioSnapshot): LoadedAudioCatalog {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         TokenManager.refreshServiceSession(this)
         check(request.accountMid == TokenManager.midCache)
         val loaded = SharedPlaybackRepository.load(SharedPlaybackRequest(
@@ -845,12 +871,19 @@ class BackgroundAudioService : MediaLibraryService() {
                 dash = dash,
                 dolbySupported = MediaUtils.isDolbyAtmosAudioSupported(),
                 dolbySoftware = MediaUtils.isDolbySoftwareAudioDecoderRequired(),
+<<<<<<< HEAD
                 info = loaded.info,
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             )
         }
         TokenManager.refreshServiceSession(this)
         check(request.accountMid == TokenManager.midCache)
+<<<<<<< HEAD
         return catalog
+=======
+        return LoadedAudioCatalog(catalog, loaded.info)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     }
 
     private suspend fun resolve(
@@ -865,7 +898,11 @@ class BackgroundAudioService : MediaLibraryService() {
         } else {
             AudioOutputDeviceInfo.UNKNOWN
         }
+<<<<<<< HEAD
         val catalog = loadAudioCatalog(entry, request)
+=======
+        val (catalog, info) = loadAudioCatalog(entry, request)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         val route = AudioOutputRouteMonitor.currentForSession(player.audioSessionId)
             .takeUnless { it == AudioOutputDeviceInfo.UNKNOWN } ?: initialRoute
         val manualSource = failedSource?.takeIf { it.manualOutputDeviceId != null }
@@ -877,12 +914,20 @@ class BackgroundAudioService : MediaLibraryService() {
             activeSnapshot === request &&
             index >= activeSnapshot.index &&
             activeSnapshot.queue.getOrNull(index) == entry &&
+<<<<<<< HEAD
             (catalog.info?.pages?.size ?: 0) > 1
+=======
+            info.pages.size > 1
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         ) {
             val (expandedQueue, expandedIndex) = expandCurrentVideoPagesForBackgroundTransfer(
                 queue = activeSnapshot.queue,
                 index = index,
+<<<<<<< HEAD
                 info = catalog.info,
+=======
+                info = info,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 currentBvid = entry.bvid,
                 currentCid = catalog.cid,
             )
@@ -928,7 +973,11 @@ class BackgroundAudioService : MediaLibraryService() {
         }
 
         val ticket = generation
+<<<<<<< HEAD
         val catalog = currentSource.catalog ?: loadAudioCatalog(entry, request)
+=======
+        val catalog = currentSource.catalog ?: loadAudioCatalog(entry, request).catalog
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         if (nativeReleased || !committed || ticket != generation || !player.playWhenReady ||
             player.playbackState != Player.STATE_READY ||
             player.currentMediaItem !== item || catalog.cid != entry.cid || request.accountMid != TokenManager.midCache ||
@@ -1212,7 +1261,12 @@ class BackgroundAudioService : MediaLibraryService() {
         TokenManager.refreshServiceSession(this)
         if (TokenManager.midCache != state.accountMid) return
         com.android.purebilibili.data.repository.HistoryRepository.reportPlayback(
+<<<<<<< HEAD
             item.bvid, item.cid, state.positionMs / 1000L, playedMs / 1000L, historyStartedAt
+=======
+            item.bvid, item.cid, state.positionMs / 1000L, playedMs / 1000L, historyStartedAt,
+            isAudioPlay = true,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         )
     }
 
@@ -1398,6 +1452,10 @@ class BackgroundAudioService : MediaLibraryService() {
         }
         scope.cancel()
         releaseNativeResources()
+<<<<<<< HEAD
+=======
+        SharedContentRepository.clearDetailCache()
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         super.onDestroy()
     }
 

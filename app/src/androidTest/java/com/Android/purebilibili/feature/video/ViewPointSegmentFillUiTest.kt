@@ -39,6 +39,7 @@ class ViewPointSegmentFillUiTest {
         rule.setContent {
             MaterialTheme(colorScheme = lightColorScheme(primary = Color.Red)) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 Box(Modifier.background(Color.Black)) {
                     // Position changes only through the provider, including a simulated seek preview.
                     if (glass) {
@@ -49,13 +50,18 @@ class ViewPointSegmentFillUiTest {
                         )
                     } else {
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 androidx.compose.runtime.CompositionLocalProvider(
                     com.android.purebilibili.core.ui.LocalAppThemeConfig provides
                         com.android.purebilibili.core.ui.AppThemeConfig(liquidGlassEnabled = glass),
                 ) {
                     Box(Modifier.background(Color.Black)) {
                         // Position changes only through the provider, including a simulated seek preview.
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         com.android.purebilibili.feature.video.ui.overlay.ViewPointSegmentBar(
                             viewPoints = chapters, durationMs = 20_000, currentPositionMs = 0,
                             onSeek = {}, positionProvider = { position.longValue },

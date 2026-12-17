@@ -305,7 +305,11 @@ private fun ShortcutGroupCard(
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .clip(AppShapes.container(ContainerLevel.Field))
+<<<<<<< HEAD
             .background(AppSurfaceTokens.cardContainer())
+=======
+            .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     ) {
         rows.forEachIndexed { index, row ->
             ShortcutRow(
@@ -479,7 +483,11 @@ private fun ShortcutKeyCaptureDialog(
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             AppTextButton(
+=======
+            com.android.purebilibili.core.ui.AppDialogAction(
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 enabled = capturedBinding != null && validationError == null,
                 onClick = { capturedBinding?.let(onSave) },
             ) {
@@ -487,6 +495,7 @@ private fun ShortcutKeyCaptureDialog(
             }
         },
         dismissButton = {
+<<<<<<< HEAD
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (overrides.isCustomized(slot)) {
                     AppTextButton(onClick = onResetSlot) {
@@ -494,6 +503,24 @@ private fun ShortcutKeyCaptureDialog(
                     }
                 }
                 AppTextButton(onClick = onDismiss) {
+=======
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                if (overrides.isCustomized(slot)) {
+                    com.android.purebilibili.core.ui.AppDialogAction(
+                        onClick = onResetSlot,
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        AppText(stringResource(R.string.common_reset_default))
+                    }
+                }
+                com.android.purebilibili.core.ui.AppDialogAction(
+                    onClick = onDismiss,
+                    modifier = Modifier.weight(1f),
+                ) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     AppText(stringResource(R.string.common_cancel))
                 }
             }

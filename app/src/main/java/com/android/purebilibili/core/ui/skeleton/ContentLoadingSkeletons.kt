@@ -63,6 +63,7 @@ fun ContentSkeletonBlock(
     modifier: Modifier = Modifier,
     shape: Shape = AppShapes.container(ContainerLevel.Tag),
 <<<<<<< HEAD
+<<<<<<< HEAD
 ) {
     Box(
         modifier = modifier
@@ -70,6 +71,8 @@ fun ContentSkeletonBlock(
             .background(color),
     )
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     sweep: (() -> Color)? = null,
 ) {
     if (sweep == null) {
@@ -77,7 +80,10 @@ fun ContentSkeletonBlock(
     } else {
         Box(modifier = modifier.skeletonBackground(sweep, shape))
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }
 
 @Composable
@@ -213,7 +219,11 @@ fun ContentVideoGridSkeletonFixedColumns(
 
 @Composable
 fun ContentVideoGridItemSkeleton(
+<<<<<<< HEAD
     coverAspectRatio: Float = 4f / 3f,
+=======
+    coverAspectRatio: Float = com.android.purebilibili.core.ui.videoCardCoverAspectRatio(),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     blockColor: Color = Color.Unspecified,
     modifier: Modifier = Modifier,
     infoHorizontalPadding: Dp = 0.dp,
@@ -224,6 +234,10 @@ fun ContentVideoGridItemSkeleton(
     if (horizontal) {
         HorizontalContentVideoSkeleton(
             colorProvider = colorProvider,
+<<<<<<< HEAD
+=======
+            coverAspectRatio = coverAspectRatio,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             modifier = modifier,
         )
         return
@@ -263,12 +277,20 @@ fun ContentVideoGridItemSkeleton(
 @Composable
 private fun HorizontalContentVideoSkeleton(
     colorProvider: () -> Color,
+<<<<<<< HEAD
+=======
+    coverAspectRatio: Float = com.android.purebilibili.core.ui.videoCardCoverAspectRatio(),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     modifier: Modifier = Modifier,
 ) {
     val typography = com.android.purebilibili.feature.home.components.cards.horizontalVideoCardTypography()
     com.android.purebilibili.feature.home.components.cards.HorizontalVideoCardFrame(
         plainHorizontal = true,
         fillInfoHeight = true,
+<<<<<<< HEAD
+=======
+        coverAspectRatio = coverAspectRatio,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         modifier = modifier.padding(vertical = HORIZONTAL_VIDEO_CARD_VERTICAL_PADDING_DP.dp),
         trailingContent = { Spacer(Modifier.size(29.dp)) },
         coverContent = {
@@ -338,6 +360,7 @@ fun MediaListRowSkeleton(
     blockColorProvider: (() -> Color)? = null,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
@@ -350,6 +373,8 @@ fun MediaListRowSkeleton(
         modifier = modifier
             .then(animationGate.modifier)
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val gateModifier: Modifier
     val color: () -> Color
     if (blockColorProvider != null) {
@@ -368,7 +393,10 @@ fun MediaListRowSkeleton(
     Row(
         modifier = modifier
             .then(gateModifier)
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             .fillMaxWidth()
             .padding(contentPadding),
         verticalAlignment = Alignment.CenterVertically,
@@ -415,6 +443,7 @@ fun UserListRowSkeleton(
     blockColorProvider: (() -> Color)? = null,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
@@ -427,6 +456,8 @@ fun UserListRowSkeleton(
         modifier = modifier
             .then(animationGate.modifier)
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val gateModifier: Modifier
     val color: () -> Color
     if (blockColorProvider != null) {
@@ -445,7 +476,10 @@ fun UserListRowSkeleton(
     Row(
         modifier = modifier
             .then(gateModifier)
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -517,9 +551,13 @@ fun CommentListItemSkeleton(
     blockColor: Color? = null,
     slotIndex: Int = 0,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     blockColorProvider: (() -> Color)? = null,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    blockColorProvider: (() -> Color)? = null,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 ) {
     val color = blockColor ?: rememberCommentSkeletonBlockColor()
     val bodyLineCount = resolveCommentSkeletonBodyLineCount(slotIndex)
@@ -537,9 +575,13 @@ fun CommentListItemSkeleton(
             ContentSkeletonBlock(
                 color = color,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 sweep = blockColorProvider,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                sweep = blockColorProvider,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 shape = CircleShape,
                 modifier = Modifier.size(COMMENT_SKELETON_AVATAR_SIZE_DP.dp),
             )
@@ -548,9 +590,13 @@ fun CommentListItemSkeleton(
                 ContentSkeletonBlock(
                     color = color,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     sweep = blockColorProvider,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    sweep = blockColorProvider,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     modifier = Modifier
                         .fillMaxWidth(0.34f)
                         .height(COMMENT_SKELETON_NAME_HEIGHT_DP.dp),
@@ -559,9 +605,13 @@ fun CommentListItemSkeleton(
                 ContentSkeletonBlock(
                     color = color,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     sweep = blockColorProvider,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    sweep = blockColorProvider,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     modifier = Modifier
                         .fillMaxWidth(0.46f)
                         .height(COMMENT_SKELETON_META_HEIGHT_DP.dp),
@@ -573,9 +623,13 @@ fun CommentListItemSkeleton(
             ContentSkeletonBlock(
                 color = color,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 sweep = blockColorProvider,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                sweep = blockColorProvider,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 modifier = Modifier
                     .fillMaxWidth(if (line == bodyLineCount - 1) 0.72f else 0.96f)
                     .height(COMMENT_SKELETON_BODY_HEIGHT_DP.dp),
@@ -592,9 +646,13 @@ fun CommentListItemSkeleton(
             ContentSkeletonBlock(
                 color = color,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 sweep = blockColorProvider,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                sweep = blockColorProvider,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 modifier = Modifier
                     .fillMaxWidth(0.42f)
                     .height(COMMENT_SKELETON_ACTION_BAR_HEIGHT_DP.dp),
@@ -652,7 +710,11 @@ fun ContentMediaListSkeleton(
     contentPadding: PaddingValues = PaddingValues(vertical = 8.dp),
     useUserRow: Boolean = false,
     mediaRowCoverWidth: Dp = 128.dp,
+<<<<<<< HEAD
     mediaRowCoverAspectRatio: Float = 16f / 10f,
+=======
+    mediaRowCoverAspectRatio: Float = com.android.purebilibili.core.ui.videoCardCoverAspectRatio(),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     mediaRowContentPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
     mediaRowContentGap: Dp = 12.dp,
 ) {
@@ -701,19 +763,27 @@ fun ArticleDetailSkeleton(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         item {
 =======
         item(key = "article_detail_skeleton_title", contentType = "article_detail_skeleton_title") {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        item(key = "article_detail_skeleton_title", contentType = "article_detail_skeleton_title") {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             ContentSkeletonBlock(blockColor, Modifier.fillMaxWidth(0.92f).height(28.dp))
             Spacer(Modifier.height(10.dp))
             ContentSkeletonBlock(blockColor, Modifier.fillMaxWidth(0.68f).height(28.dp))
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
         item {
 =======
         item(key = "article_detail_skeleton_author", contentType = "article_detail_skeleton_author") {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        item(key = "article_detail_skeleton_author", contentType = "article_detail_skeleton_author") {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             Row(verticalAlignment = Alignment.CenterVertically) {
                 ContentSkeletonBlock(blockColor, Modifier.size(42.dp), CircleShape)
                 Spacer(Modifier.width(12.dp))
@@ -725,14 +795,20 @@ fun ArticleDetailSkeleton(
             }
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
         lazyListItems(List(7) { it }) { index ->
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         lazyListItems(
             items = List(7) { it },
             key = { "article_detail_skeleton_line_$it" },
             contentType = { "article_detail_skeleton_line" },
         ) { index ->
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             ContentSkeletonBlock(
                 blockColor,
                 Modifier
@@ -757,10 +833,14 @@ fun PosterDetailSkeleton(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         item {
 =======
         item(key = "poster_detail_skeleton_header", contentType = "poster_detail_skeleton_header") {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        item(key = "poster_detail_skeleton_header", contentType = "poster_detail_skeleton_header") {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             Row {
                 ContentSkeletonBlock(
                     blockColor,
@@ -777,10 +857,13 @@ fun PosterDetailSkeleton(
             }
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
         item { ContentSkeletonBlock(blockColor, Modifier.fillMaxWidth().height(44.dp)) }
         item { ContentSkeletonBlock(blockColor, Modifier.fillMaxWidth(0.34f).height(20.dp)) }
         lazyListItems(List(4) { it }) { index ->
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         item(key = "poster_detail_skeleton_action", contentType = "poster_detail_skeleton_action") {
             ContentSkeletonBlock(blockColor, Modifier.fillMaxWidth().height(44.dp))
         }
@@ -792,7 +875,10 @@ fun PosterDetailSkeleton(
             key = { "poster_detail_skeleton_line_$it" },
             contentType = { "poster_detail_skeleton_line" },
         ) { index ->
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             ContentSkeletonBlock(
                 blockColor,
                 Modifier.fillMaxWidth(if (index == 3) 0.66f else 1f).height(15.dp),
@@ -825,14 +911,20 @@ fun ContentCategoryGridSkeleton(
         verticalArrangement = Arrangement.spacedBy(spacing),
     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         lazyGridItems(List(safeColumns * rows.coerceAtLeast(1)) { it }) {
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         lazyGridItems(
             items = List(safeColumns * rows.coerceAtLeast(1)) { it },
             key = { "content_category_grid_skeleton_$it" },
             contentType = { "content_category_grid_skeleton" },
         ) {
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 ContentSkeletonBlock(
                     blockColor,
@@ -864,10 +956,14 @@ fun TrendingListSkeleton(
         userScrollEnabled = false,
     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         item {
 =======
         item(key = "trending_list_skeleton_banner", contentType = "trending_list_skeleton_banner") {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        item(key = "trending_list_skeleton_banner", contentType = "trending_list_skeleton_banner") {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             ContentSkeletonBlock(
                 blockColor,
                 Modifier.fillMaxWidth().height(240.dp),
@@ -875,14 +971,20 @@ fun TrendingListSkeleton(
             )
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
         lazyListItems(List(itemCount.coerceAtLeast(0)) { it }) { index ->
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         lazyListItems(
             items = List(itemCount.coerceAtLeast(0)) { it },
             key = { "trending_list_skeleton_row_$it" },
             contentType = { "trending_list_skeleton_row" },
         ) { index ->
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

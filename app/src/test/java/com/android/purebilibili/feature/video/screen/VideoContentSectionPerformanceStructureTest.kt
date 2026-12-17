@@ -36,6 +36,7 @@ class VideoContentSectionPerformanceStructureTest {
         )
     }
 
+<<<<<<< HEAD
     @Test
     fun videoContentSection_collapsesIntroCommentTabBarWithInterruptibleNestedScroll() {
         val source = loadSource(
@@ -80,6 +81,8 @@ class VideoContentSectionPerformanceStructureTest {
         assertTrue(source.contains("showDanmakuActions && shouldShowVideoContentTabBarDanmakuActions(selectedTabIndex)"))
     }
 
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     private fun loadSource(path: String): String {
         val candidates = listOf(
             File(path),

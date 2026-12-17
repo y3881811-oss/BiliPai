@@ -6,9 +6,13 @@ package com.android.purebilibili.feature.video.state
 
 import com.android.purebilibili.feature.video.player.MiniPlayerManager
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.player.PlayerBackgroundPlaybackSessions
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.feature.video.player.PlayerBackgroundPlaybackSessions
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.feature.video.VideoActivity
 import com.android.purebilibili.feature.video.viewmodel.VideoPlaybackViewModel
 import com.android.purebilibili.feature.video.viewmodel.VideoPlaybackUiState
@@ -78,6 +82,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.Job
+<<<<<<< HEAD
+=======
+import kotlinx.coroutines.delay
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -892,6 +900,7 @@ class VideoPlayerState(
                 pendingResumeIntentAfterBuffering = true
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
             if (
                 shouldAutoResumeAfterBufferingRecovery(
                     hasPendingResumeIntent = pendingResumeIntentAfterBuffering,
@@ -914,6 +923,9 @@ class VideoPlayerState(
 =======
             if (playbackState == Player.STATE_ENDED) pendingResumeIntentAfterBuffering = false
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            if (playbackState == Player.STATE_ENDED) pendingResumeIntentAfterBuffering = false
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             val currentPlayWhenReady = player.playWhenReady
             val currentIsPlaying = player.isPlaying
             val currentPositionMs = player.currentPosition
@@ -941,7 +953,10 @@ class VideoPlayerState(
         }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         // 同一批次的暂停/焦点回调先撤销旧意图，再处理缓冲结束。
         override fun onEvents(player: Player, events: Player.Events) {
             if (!events.contains(Player.EVENT_PLAYBACK_STATE_CHANGED)) return
@@ -965,7 +980,10 @@ class VideoPlayerState(
             }
         }
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
             if (
                 shouldClearResumeIntentForPlayWhenReadyChange(
@@ -1394,10 +1412,18 @@ fun rememberVideoPlayerState(
     //  [修复] 添加唯一 key 强制在每次进入时重新创建 player
     // 解决重复打开同一视频时 player 已被释放导致无声音的问题
     val playerCreationKey = remember { System.currentTimeMillis() }
+<<<<<<< HEAD
     val preferredPlaybackSpeed = remember(context) {
         SettingsManager.getPreferredPlaybackSpeedSync(context)
     }
     
+=======
+    
+    // 只在新建媒体会话时读取一次点击偏好，小窗回接保留当前播放意图。
+    val entryPlayIntent = remember(context, bvid, cid, playbackSessionActive, reusedPlaybackIntentAtEntry) {
+        reusedPlaybackIntentAtEntry ?: (playbackSessionActive && SettingsManager.getClickToPlaySync(context))
+    }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val player = remember(context, bvid, playerCreationKey) {
         // 如果小窗有这个视频的 player，直接复用
         val reusedPlayer = if (reuseFromMiniPlayerAtEntry) {
@@ -1421,12 +1447,19 @@ fun rememberVideoPlayerState(
                         com.android.purebilibili.core.player.PlayerVolumeController
                             .preferredVolumeSync()
                     }
+<<<<<<< HEAD
                     setPlaybackSpeed(preferredPlaybackSpeed)
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     //  [重构] 不在此处调用 prepare()，因为还没有媒体源
                     // prepare() 和 playWhenReady 将在 attachPlayer/loadVideo 设置媒体源后调用
                     playWhenReady = !startPaused &&
                         playbackSessionActive &&
+<<<<<<< HEAD
                         playbackReturnState.resolveAutoPlay(bvid, cid, SettingsManager.getClickToPlaySync(context))
+=======
+                        playbackReturnState.resolveAutoPlay(bvid, cid, entryPlayIntent)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 }
         }
         AbandonableResource(rememberedPlayer) {
@@ -1463,6 +1496,11 @@ fun rememberVideoPlayerState(
         }
     }
 
+<<<<<<< HEAD
+=======
+    val homeFeedScrollInProgress = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     DisposableEffect(player, holder) {
         miniPlayerManager.retainPlayerForPage(player)
         holder.attachPlayerListeners()
@@ -1490,7 +1528,14 @@ fun rememberVideoPlayerState(
                 player.pause()
                 val appContext = context.applicationContext
                 val windowView = context.findActivity()?.window?.decorView
+<<<<<<< HEAD
                 schedulePlaybackRelease(windowView) {
+=======
+                schedulePlaybackRelease(
+                    windowView = windowView,
+                    isInteractionBusy = { homeFeedScrollInProgress.value },
+                ) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     if (miniPlayerManager.hasDetailPlayerOwner(player)) return@schedulePlaybackRelease
                     com.android.purebilibili.core.ui.transition.VideoCardTransitionDiagnostics.measureWork(
                         "player_release",
@@ -1520,11 +1565,16 @@ fun rememberVideoPlayerState(
     //  [修复] 记录是否从后台音频模式恢复（后台音频时不应 seek 回旧位置）
     var wasBackgroundAudio by remember { mutableStateOf(false) }
 <<<<<<< HEAD
+<<<<<<< HEAD
     var hasTransientResumeIntent by remember { mutableStateOf(false) }
 =======
     var hasTransientResumeIntent by remember(player) { mutableStateOf(false) }
     var timerVersionAtPause by remember(player) { mutableLongStateOf(0L) }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    var hasTransientResumeIntent by remember(player) { mutableStateOf(false) }
+    var timerVersionAtPause by remember(player) { mutableLongStateOf(0L) }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     
     val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
     val hostActivity = remember(context) { context.findActivity() }
@@ -1575,12 +1625,18 @@ fun rememberVideoPlayerState(
                     //  [修复] 记录后台音频状态，恢复时不要 seek 回旧位置
                     wasBackgroundAudio = pauseDecision.shouldMarkBackgroundAudioSession
 <<<<<<< HEAD
+<<<<<<< HEAD
                     hasTransientResumeIntent = pauseDecision.shouldPersistTransientResumeIntent
 =======
                     hasTransientResumeIntent = pauseDecision.shouldPersistTransientResumeIntent &&
                         player.playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE
                     timerVersionAtPause = PlayerBackgroundPlaybackSessions.timerPauseVersion(player)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    hasTransientResumeIntent = pauseDecision.shouldPersistTransientResumeIntent &&
+                        player.playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE
+                    timerVersionAtPause = PlayerBackgroundPlaybackSessions.timerPauseVersion(player)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     
                     if (pauseDecision.shouldPausePlayback) {
                         playbackReturnState.suspend(
@@ -1608,12 +1664,18 @@ fun rememberVideoPlayerState(
                     }
                     playbackReturnState.resume(PlaybackPauseOwner.LIFECYCLE)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     if (timerVersionAtPause != PlayerBackgroundPlaybackSessions.timerPauseVersion(player)) {
                         hasTransientResumeIntent = false
                         playbackReturnState.recordPlaybackIntent(returnMediaBvid, returnMediaCid, player.playWhenReady)
                     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     val shouldEnsureAudibleOnForeground =
                         !miniPlayerManager.isMiniMode && !miniPlayerManager.isSystemPipActive
                     val isLeavingByNavigation = miniPlayerManager.isLeavingByNavigation
@@ -1640,12 +1702,18 @@ fun rememberVideoPlayerState(
                     }
                     
 <<<<<<< HEAD
+<<<<<<< HEAD
                     if (resumeDecision.shouldResumePlayback) {
 =======
                     if (resumeDecision.shouldResumePlayback &&
                         player.playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE
                     ) {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    if (resumeDecision.shouldResumePlayback &&
+                        player.playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE
+                    ) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         // 只有当完全暂停时才检查是否需要恢复
                         // 移除 seekTo(savedPosition)，因为 player.currentPosition 才是最新的（即使暂停了也还在该位置）
                         // 且 seekTo 会导致 PiP 返回时回退到进入 PiP 前的旧位置
@@ -1695,12 +1763,20 @@ fun rememberVideoPlayerState(
         }
         fun scheduleRecovery(
             error: androidx.media3.common.PlaybackException,
+<<<<<<< HEAD
+=======
+            delayMs: Long = 0L,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             recover: () -> Unit,
         ) {
             cancelRecovery()
             val ticket = viewModel.playbackRecoveryGeneration
             val mediaItem = player.currentMediaItem
             recoveryJob = scope.launch {
+<<<<<<< HEAD
+=======
+                if (delayMs > 0L) delay(delayMs)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 if (!recoverySessionActive ||
                     ticket != viewModel.playbackRecoveryGeneration ||
                     player.currentMediaItem !== mediaItem ||
@@ -1750,7 +1826,17 @@ fun rememberVideoPlayerState(
                         causeClassName = causeName,
                         errorCode = error.errorCode,
                     ),
+<<<<<<< HEAD
                     isPremiumAudioFailure = isPremiumAudioFailure
+=======
+                    isPremiumAudioFailure = isPremiumAudioFailure,
+                    isPlayerTimeoutFailure = isPlayerTimeoutFailure(
+                        errorMessage = error.message,
+                        causeClassName = causeName,
+                        causeMessage = error.cause?.message,
+                        errorCode = error.errorCode,
+                    ),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 )
 
                 when (action) {
@@ -1772,6 +1858,22 @@ fun rememberVideoPlayerState(
                         }
                     }
 
+<<<<<<< HEAD
+=======
+                    PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT -> {
+                        retryCountRef.count++
+                        com.android.purebilibili.core.util.Logger.w(
+                            "VideoPlayerState",
+                            "🛟 Player timeout error ($errorCodeName), scheduling delayed playback reload"
+                        )
+                        // ExoPlayer 超时时已将自身停至 IDLE；先留出解码器/Surface 退出窗口，再重载播放，
+                        // 避免立即重绑或清空 Surface 触发连续 detachSurfaceTimeoutMs 主线程阻塞。
+                        scheduleRecovery(error, delayMs = 350L) {
+                            viewModel.retry()
+                        }
+                    }
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     PlayerErrorRecoveryAction.RETRY_NON_NETWORK -> {
                         retryCountRef.count++
                         com.android.purebilibili.core.util.Logger.d(
@@ -1897,6 +1999,10 @@ fun rememberVideoPlayerState(
         onDispose { viewModel.setRelatedPublicationAllowed(true) }
     }
 
+<<<<<<< HEAD
+=======
+    val detailEntryCover = com.android.purebilibili.feature.video.LocalVideoDetailEntryCover.current
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     // 入场完成只放行已有的准备任务。切换媒体或重建播放器时才重新校正会话。
     LaunchedEffect(
         viewModel,
@@ -1976,11 +2082,19 @@ fun rememberVideoPlayerState(
         viewModel.loadVideo(
             bvid = bvid,
             cid = cid,
+<<<<<<< HEAD
+=======
+            entryClickNs = detailEntryCover?.takeIf { it.bvid == bvid }?.takeLoadClickNs(),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             fallbackResumePositionMs = if (resumeSameRemoteItem) remoteResume?.positionMs ?: fallbackResumePositionMs else fallbackResumePositionMs,
             linkStartPositionMs = linkStartPositionMs,
             autoPlay = if (resumeSameRemoteItem) remoteResume?.playing
                 else playbackReturnState.resolveAutoPlay(
+<<<<<<< HEAD
                     bvid, cid, reusedPlaybackIntentAtEntry ?: SettingsManager.getClickToPlaySync(context)
+=======
+                    bvid, cid, entryPlayIntent
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 ),
         )
     }

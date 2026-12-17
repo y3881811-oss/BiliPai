@@ -74,7 +74,12 @@ object FormatUtils {
         url: String?,
         width: Int,
         height: Int? = null,
+<<<<<<< HEAD
         format: String = "webp"
+=======
+        format: String = "webp",
+        crop: Boolean = false
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     ): String {
         val normalized = normalizeImageUrl(url)
         if (width <= 0 || (height != null && height <= 0) ||
@@ -82,7 +87,12 @@ object FormatUtils {
             '@' in normalized.substringAfterLast('/')
         ) return normalized
         val heightSuffix = height?.let { "_${it}h" }.orEmpty()
+<<<<<<< HEAD
         return "$normalized@${width}w$heightSuffix.$format"
+=======
+        val cropSuffix = if (crop && height != null) "_1c" else ""
+        return "$normalized@${width}w$heightSuffix$cropSuffix.$format"
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     }
 
     fun normalizeImageUrl(url: String?): String {

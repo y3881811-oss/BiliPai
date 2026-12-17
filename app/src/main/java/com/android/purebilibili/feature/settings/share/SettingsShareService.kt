@@ -72,6 +72,7 @@ class SettingsShareService(private val context: Context) : SettingsShareServiceC
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     /** Applies the bundled profile once, only for a genuinely new settings store. */
     suspend fun applyBundledDefaultIfNeeded(): Result<Boolean> = withContext(Dispatchers.IO) {
         runCatching {
@@ -81,6 +82,8 @@ class SettingsShareService(private val context: Context) : SettingsShareServiceC
                 marker.edit().putBoolean(DEFAULT_PROFILE_APPLIED_KEY, true).apply()
                 return@runCatching false
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     private inline fun <T> runSuspendCatching(block: () -> T): Result<T> = try {
         Result.success(block())
     } catch (cancelled: kotlinx.coroutines.CancellationException) {
@@ -97,7 +100,10 @@ class SettingsShareService(private val context: Context) : SettingsShareServiceC
             if (context.settingsDataStore.data.first().asMap().isNotEmpty()) {
                 marker.edit().putBoolean(DEFAULT_PROFILE_APPLIED_KEY, true).apply()
                 return@runSuspendCatching false
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             }
             val profile = context.assets.open(DEFAULT_PROFILE_ASSET).use { input ->
                 decodeProfile(input.bufferedReader(Charsets.UTF_8).readText())
@@ -107,6 +113,7 @@ class SettingsShareService(private val context: Context) : SettingsShareServiceC
                 settings = flattenSettingsShareSections(profile.sections)
                     .filterKeys { it !in PRIVATE_DEFAULT_PROFILE_KEYS },
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
             // 内置配置只应用于空设置库；同步播放器的影子缓存，避免设置页与首播行为不一致。
             SettingsManager.setClickToPlay(context, SettingsManager.getClickToPlay(context).first())
@@ -125,6 +132,8 @@ class SettingsShareService(private val context: Context) : SettingsShareServiceC
             )
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             SettingsManager.markHomeVisualDefaultsCurrent(context)
             marker.edit().putBoolean(DEFAULT_PROFILE_APPLIED_KEY, true).apply()
             true
@@ -191,10 +200,14 @@ class SettingsShareService(private val context: Context) : SettingsShareServiceC
         includeDeviceDebug: Boolean,
     ): Result<SettingsShareExportArtifact> = withContext(Dispatchers.IO) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         runCatching {
 =======
         runSuspendCatching {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        runSuspendCatching {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             val artifact = createExportArtifact(
                 profileName = profileName,
                 includeDeviceDebug = includeDeviceDebug,
@@ -211,10 +224,14 @@ class SettingsShareService(private val context: Context) : SettingsShareServiceC
         includeDeviceDebug: Boolean,
     ): Result<Uri> = withContext(Dispatchers.IO) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         runCatching {
 =======
         runSuspendCatching {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        runSuspendCatching {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             val artifact = createExportArtifact(
                 profileName = profileName,
                 includeDeviceDebug = includeDeviceDebug,
@@ -225,10 +242,14 @@ class SettingsShareService(private val context: Context) : SettingsShareServiceC
 
     suspend fun createLiquidGlassShareUri(): Result<Uri> = withContext(Dispatchers.IO) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         runCatching {
 =======
         runSuspendCatching {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        runSuspendCatching {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             val artifact = createLiquidGlassExportArtifact()
             writeShareArtifactToCache(artifact)
         }
@@ -360,10 +381,14 @@ class SettingsShareService(private val context: Context) : SettingsShareServiceC
     override suspend fun readImportSession(uri: Uri): Result<SettingsShareImportSession> =
         withContext(Dispatchers.IO) {
 <<<<<<< HEAD
+<<<<<<< HEAD
             runCatching {
 =======
             runSuspendCatching {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            runSuspendCatching {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 val rawJson = context.contentResolver.openInputStream(uri)?.use { input ->
                     input.bufferedReader(Charsets.UTF_8).readText()
                 } ?: error(localizedString(R.string.w16a_shr_err_read, "无法读取导入文件"))
@@ -389,10 +414,14 @@ class SettingsShareService(private val context: Context) : SettingsShareServiceC
     suspend fun readLiquidGlassImportSession(uri: Uri): Result<SettingsShareImportSession> =
         withContext(Dispatchers.IO) {
 <<<<<<< HEAD
+<<<<<<< HEAD
             runCatching {
 =======
             runSuspendCatching {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            runSuspendCatching {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 val rawJson = context.contentResolver.openInputStream(uri)?.use { input ->
                     input.bufferedReader(Charsets.UTF_8).readText()
                 } ?: error(localizedString(R.string.w16a_shr_err_read, "无法读取导入文件"))
@@ -419,10 +448,14 @@ class SettingsShareService(private val context: Context) : SettingsShareServiceC
         session: SettingsShareImportSession,
     ): Result<SettingsShareApplyResult> = withContext(Dispatchers.IO) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         runCatching {
 =======
         runSuspendCatching {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        runSuspendCatching {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             val allowedKeys = SettingsManager.getLiquidGlassShareableSettingsEntryDefinitions()
                 .mapTo(linkedSetOf()) { it.storageKey }
             val settings = flattenSettingsShareSections(session.profile.sections)
@@ -441,10 +474,14 @@ class SettingsShareService(private val context: Context) : SettingsShareServiceC
     suspend fun buildTransferImportSession(rawJson: String): Result<SettingsShareImportSession> =
         withContext(Dispatchers.IO) {
 <<<<<<< HEAD
+<<<<<<< HEAD
             runCatching {
 =======
             runSuspendCatching {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            runSuspendCatching {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 val profile = decodeProfile(rawJson)
                 val normalizedProfile = normalizeThemeSelectionForImport(profile.sections)
                     .let { sections ->
@@ -464,10 +501,14 @@ class SettingsShareService(private val context: Context) : SettingsShareServiceC
     override suspend fun applyImport(session: SettingsShareImportSession): Result<SettingsShareApplyResult> =
         withContext(Dispatchers.IO) {
 <<<<<<< HEAD
+<<<<<<< HEAD
             runCatching {
 =======
             runSuspendCatching {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            runSuspendCatching {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 val settings = flattenSettingsShareSections(session.profile.sections)
                 SettingsManager.applyShareableSettingsSnapshot(
                     context = context,
@@ -479,10 +520,14 @@ class SettingsShareService(private val context: Context) : SettingsShareServiceC
     override suspend fun listSavedProfiles(): Result<List<SavedSettingsProfile>> =
         withContext(Dispatchers.IO) {
 <<<<<<< HEAD
+<<<<<<< HEAD
             runCatching {
 =======
             runSuspendCatching {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            runSuspendCatching {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 savedProfilesDirectory.listFiles()
                     .orEmpty()
                     .filter { it.isFile && it.extension == "json" }
@@ -503,10 +548,14 @@ class SettingsShareService(private val context: Context) : SettingsShareServiceC
     override suspend fun saveCurrentProfile(name: String): Result<SavedSettingsProfile> =
         withContext(Dispatchers.IO) {
 <<<<<<< HEAD
+<<<<<<< HEAD
             runCatching {
 =======
             runSuspendCatching {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            runSuspendCatching {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 val normalizedName = name.trim().take(80).ifBlank { error(localizedString(R.string.w16a_shr_err_prof_empty, "配置名不能为空")) }
                 val artifact = createExportArtifact(
                     profileName = normalizedName,
@@ -527,25 +576,35 @@ class SettingsShareService(private val context: Context) : SettingsShareServiceC
         profile: SavedSettingsProfile,
     ): Result<SettingsShareApplyResult> = withContext(Dispatchers.IO) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         runCatching {
 =======
         runSuspendCatching {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        runSuspendCatching {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             val file = File(savedProfilesDirectory, profile.fileName)
             require(file.parentFile?.canonicalFile == savedProfilesDirectory.canonicalFile) {
                 localizedString(R.string.w16a_shr_err_prof_inv, "无效的配置文件")
             }
             val saved = decodeProfile(file.readText(Charsets.UTF_8))
 <<<<<<< HEAD
+<<<<<<< HEAD
             SettingsManager.applyShareableSettingsSnapshot(
                 context = context,
                 settings = flattenSettingsShareSections(saved.sections),
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             val normalizedSections = normalizeThemeSelectionForImport(saved.sections)
             SettingsManager.applyShareableSettingsSnapshot(
                 context = context,
                 settings = flattenSettingsShareSections(normalizedSections),
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             )
         }
     }

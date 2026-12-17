@@ -127,6 +127,14 @@ internal class DanmakuSurfaceView @JvmOverloads constructor(
         applySurfaceFrameRateHint()
     }
 
+<<<<<<< HEAD
+=======
+    override fun onDisplayRefreshChanged() {
+        updateCadenceForDisplayOnMain()
+        applySurfaceFrameRateHint()
+    }
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     override fun applyDanmakuAlpha(alpha: Int) {
         currentAlpha = alpha.coerceIn(0, 255)
     }

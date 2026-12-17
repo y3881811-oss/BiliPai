@@ -89,6 +89,10 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import kotlinx.coroutines.launch
 import com.android.purebilibili.core.util.localizedString
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 enum class LoginMethod {
     /** Official Bilibili TV QR login; the phone confirms on Bilibili's servers. */
@@ -810,7 +814,11 @@ internal fun BiliPaiTransferDialog(
         },
         confirmButton = {
             if (importReport != null) {
+<<<<<<< HEAD
                 AppTextButton(onClick = if (lastImportedSession) onContinueLogin else onDismiss) {
+=======
+                AppDialogAction(onClick = if (lastImportedSession) onContinueLogin else onDismiss) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     AppText(
                         stringResource(
                             if (lastImportedSession) R.string.login_transfer_continue_login else R.string.common_done
@@ -818,7 +826,11 @@ internal fun BiliPaiTransferDialog(
                     )
                 }
             } else {
+<<<<<<< HEAD
                 AppTextButton(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.common_cancel)) }
+=======
+                AppDialogAction(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.common_cancel)) }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             }
         },
     )

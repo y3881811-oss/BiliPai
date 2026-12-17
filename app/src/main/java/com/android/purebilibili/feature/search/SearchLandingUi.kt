@@ -1,6 +1,12 @@
 package com.android.purebilibili.feature.search
 
 import com.android.purebilibili.core.ui.AppContentColors
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppChromeSizeTokens
+import com.android.purebilibili.core.ui.rememberPlatformIcon
+import com.android.purebilibili.core.ui.rememberAppHistoryIcon
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -26,6 +32,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.imePadding
+<<<<<<< HEAD
+=======
+import androidx.compose.foundation.layout.offset
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -70,6 +80,10 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.semantics.Role
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -1183,6 +1197,15 @@ private fun SearchHistoryHeader(
             horizontalArrangement = Arrangement.SpaceBetween,
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
+<<<<<<< HEAD
+=======
+            val recording = shouldRecordSearchHistory(recordSearchHistory, globalPrivacyMode)
+            val recordingColor = when {
+                globalPrivacyMode -> AppContentColors.secondaryText().copy(alpha = 0.5f)
+                recording -> AppContentColors.primaryText()
+                else -> AppContentColors.secondaryText().copy(alpha = 0.65f)
+            }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AppText(
                     text = stringResource(R.string.w8h_search_history_title),
@@ -1190,10 +1213,42 @@ private fun SearchHistoryHeader(
                         fontWeight = FontWeight.SemiBold
                     )
                 )
+<<<<<<< HEAD
                 AppIconButton(onClick = onTransfer) {
                     AppIcon(
                         imageVector = Icons.Outlined.SwapVert,
                         contentDescription = stringResource(R.string.search_history_transfer),
+=======
+                AppIconButton(
+                    onClick = onToggleHistoryRecording,
+                    enabled = !globalPrivacyMode,
+                    modifier = Modifier.size(width = 40.dp, height = 48.dp),
+                ) {
+                    AppIcon(
+                        imageVector = rememberAppHistoryIcon(),
+                        contentDescription = stringResource(
+                            if (recording) R.string.w8h_search_history_off_desc
+                            else R.string.w8h_search_history_on_desc
+                        ),
+                        modifier = Modifier
+                            .size(20.dp)
+                            .offset(x = 3.dp),
+                        tint = recordingColor,
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .size(width = 40.dp, height = 48.dp)
+                        .appActionClickable(role = Role.Button, onClick = onTransfer),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    AppIcon(
+                        imageVector = rememberPlatformIcon(Icons.Outlined.SwapVert),
+                        contentDescription = stringResource(R.string.search_history_transfer),
+                        modifier = Modifier
+                            .size(16.dp)
+                            .offset(x = (-9).dp),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     )
                 }
             }
@@ -1202,6 +1257,7 @@ private fun SearchHistoryHeader(
                 verticalArrangement = Arrangement.spacedBy(AppSpacingTokens.ExtraSmall),
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
+<<<<<<< HEAD
                 AppTextButton(
                     onClick = onToggleHistoryRecording,
                     enabled = !globalPrivacyMode,
@@ -1232,6 +1288,31 @@ private fun SearchHistoryHeader(
                         Spacer(modifier = Modifier.width(2.dp))
                         AppText(text = stringResource(R.string.w8h_clear), style = MaterialTheme.typography.labelLarge)
                     }
+=======
+                if (hasHistory) {
+                    Row(
+                        modifier = Modifier
+                            .heightIn(min = AppChromeSizeTokens.MinimumTouchTarget)
+                            .appActionClickable(role = Role.Button, onClick = onClear)
+                            .padding(horizontal = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        AppIcon(
+                            imageVector = rememberPlatformIcon(Icons.Outlined.ClearAll),
+                            contentDescription = stringResource(R.string.w8h_clear),
+                            modifier = Modifier.size(18.dp),
+                            tint = AppContentColors.primaryText(),
+                        )
+                        Spacer(modifier = Modifier.width(2.dp))
+                        AppText(
+                            text = stringResource(R.string.w8h_clear),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = AppContentColors.primaryText(),
+                        )
+                    }
+                }
+                if (hasHistory) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     AppIconButton(onClick = onToggleExpanded) {
                         AppIcon(
                             imageVector = Icons.Rounded.KeyboardArrowUp,

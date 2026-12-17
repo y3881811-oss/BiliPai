@@ -13,6 +13,11 @@ internal interface DanmakuRenderHost {
 
     fun setTargetFrameRateHz(fps: Float)
 
+<<<<<<< HEAD
+=======
+    fun onDisplayRefreshChanged()
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun applyDanmakuAlpha(alpha: Int)
 
     fun asView(): View

@@ -56,7 +56,11 @@ internal fun LazyGridScope.liveHomeHeaderSkeletonItems(
     color: () -> Color,
 ) {
     if (showFollowSection) {
+<<<<<<< HEAD
         item(key = "live_follow_header_skeleton", span = { GridItemSpan(maxLineSpan) }) {
+=======
+        item(key = "live_follow_header_skeleton", contentType = "live_follow_header_skeleton", span = { GridItemSpan(maxLineSpan) }) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 ContentSkeletonBlock(color, Modifier.weight(1f).height(22.dp))
                 Spacer(Modifier.width(24.dp))
@@ -65,7 +69,11 @@ internal fun LazyGridScope.liveHomeHeaderSkeletonItems(
         }
         liveFollowAvatarsSkeletonItem(metrics, color)
     }
+<<<<<<< HEAD
     item(key = "live_categories_skeleton", span = { GridItemSpan(maxLineSpan) }) {
+=======
+    item(key = "live_categories_skeleton", contentType = "live_categories_skeleton", span = { GridItemSpan(maxLineSpan) }) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             repeat(4) {
                 ContentSkeletonBlock(color, Modifier.weight(1f).height(40.dp))
@@ -79,7 +87,11 @@ internal fun LazyGridScope.liveRoomSkeletonItems(
     metrics: LiveBiliPaiHomeMetrics,
     color: () -> Color,
 ) {
+<<<<<<< HEAD
     items(count, key = { "live_room_skeleton_$it" }) {
+=======
+    items(count, key = { "live_room_skeleton_$it" }, contentType = { "live_room_skeleton" }) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         ContentVideoGridItemSkeleton(
             coverAspectRatio = metrics.coverAspectRatio,
             blockColorProvider = color,
@@ -92,7 +104,11 @@ internal fun LazyGridScope.liveFollowAvatarsSkeletonItem(
     metrics: LiveBiliPaiHomeMetrics,
     color: () -> Color,
 ) {
+<<<<<<< HEAD
     item(key = "live_follow_avatars_skeleton", span = { GridItemSpan(maxLineSpan) }) {
+=======
+    item(key = "live_follow_avatars_skeleton", contentType = "live_follow_avatars_skeleton", span = { GridItemSpan(maxLineSpan) }) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val count = ceil(maxWidth.value / metrics.followItemExtentDp).toInt()
             Row(Modifier.clipToBounds()) {

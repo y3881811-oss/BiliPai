@@ -30,10 +30,46 @@ import dev.chrisbanes.haze.HazeState
 import top.yukonga.miuix.kmp.blur.Backdrop
 import kotlin.math.roundToInt
 
+<<<<<<< HEAD
+=======
+internal const val SCROLL_COMPACT_VISIBILITY_THRESHOLD = 0.0005f
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 internal fun resolveScrollCompactExtent(expanded: Int, button: Int, progress: Float): Int =
     (expanded + (button - expanded) * progress.coerceIn(-0.03f, 1.03f))
         .roundToInt().coerceAtLeast(1)
 
+<<<<<<< HEAD
+=======
+/**
+ * 液态玻璃路径下，收缩/展开末尾过冲阶段提供体积守恒的轻微挤压回弹；
+ * 静止在 0f 或 1f 以及非玻璃原生路径严格返回 (1f, 1f)。
+ */
+internal fun resolveScrollCompactSquashScale(progress: Float, glassEnabled: Boolean): Pair<Float, Float> {
+    if (!glassEnabled) return 1f to 1f
+    return when {
+        progress > 1f -> {
+            val overshoot = (progress - 1f).coerceIn(0f, 0.06f)
+            (1f - overshoot * 0.85f) to (1f + overshoot * 0.75f)
+        }
+        progress < 0f -> {
+            val overshoot = (-progress).coerceIn(0f, 0.05f)
+            (1f + overshoot * 0.55f) to (1f - overshoot * 0.40f)
+        }
+        else -> 1f to 1f
+    }
+}
+
+/** 收缩态圆球内图标的落槽缩放：随进度由 0.80 弹入至 1.0，玻璃过冲时微弹再回正。 */
+internal fun resolveScrollCompactIconScale(progress: Float, glassEnabled: Boolean): Float {
+    val clamped = ((progress - 0.25f) / 0.75f).coerceIn(0f, 1f)
+    val base = 0.80f + 0.20f * clamped
+    if (!glassEnabled || progress <= 1f) return base
+    val overshoot = (progress - 1f).coerceIn(0f, 0.06f)
+    return base + overshoot * 0.70f
+}
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 /** Expanded glass must preserve the indicator's press/drag overflow beyond the resting shell. */
 internal fun shouldClipScrollCompactNavigation(progress: Float): Boolean = progress > 0f
 
@@ -76,7 +112,13 @@ internal fun ScrollCompactNavigation(
             com.android.purebilibili.core.ui.components.LocalScrollFeedbackPreset.current,
             damping = targetSpring.dampingRatio,
             stiffness = targetSpring.stiffness,
+<<<<<<< HEAD
         ),
+=======
+            visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
+        ),
+        visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         label = "scrollCompactNavigation",
     )
     val accent = com.android.purebilibili.core.ui.AppInteractionColors.nativeNavigation(
@@ -110,9 +152,29 @@ internal fun ScrollCompactNavigation(
                     }
                 }
                 .graphicsLayer {
+<<<<<<< HEAD
                     val amount = progress.value.coerceIn(0f, 1f)
                     alpha = 1f - amount
                     val shouldClip = shouldClipScrollCompactNavigation(progress.value)
+=======
+                    val raw = progress.value
+                    val amount = raw.coerceIn(0f, 1f)
+                    // 展开态内容在前 58% 收窄过程自然退场并轻微向左聚拢微缩，避免被裁切框生硬腰斩。
+                    alpha = 1f - (amount / 0.58f).coerceIn(0f, 1f)
+                    if (amount > 0f) {
+                        translationX = -amount * (buttonSizePx * 0.16f)
+                        val contentScale = 1f - amount * 0.05f
+                        scaleX = contentScale
+                        scaleY = contentScale
+                        transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f)
+                    } else if (raw < 0f && glassEnabled) {
+                        val (sx, sy) = resolveScrollCompactSquashScale(raw, glassEnabled = true)
+                        scaleX = sx
+                        scaleY = sy
+                        transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f)
+                    }
+                    val shouldClip = shouldClipScrollCompactNavigation(raw)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     if (shouldClip) {
                         shape = morphClipShape
                     }
@@ -132,14 +194,31 @@ internal fun ScrollCompactNavigation(
                 .layout { measurable, _ ->
                     val amount = progress.value
                     if (amount <= 0f) return@layout layout(expandedWidthPx, expandedHeightPx) {}
+<<<<<<< HEAD
                     val width = resolveScrollCompactExtent(expandedWidthPx, buttonSizePx, amount)
                     val height = resolveScrollCompactExtent(expandedHeightPx, buttonSizePx, amount)
+=======
+                    val clamped = amount.coerceIn(0f, 1f)
+                    val width = resolveScrollCompactExtent(expandedWidthPx, buttonSizePx, clamped)
+                    val height = resolveScrollCompactExtent(expandedHeightPx, buttonSizePx, clamped)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     val placeable = measurable.measure(Constraints.fixed(width, height))
                     layout(expandedWidthPx, expandedHeightPx) {
                         placeable.placeRelative(0, (expandedHeightPx - height) / 2)
                     }
                 }
+<<<<<<< HEAD
                 .graphicsLayer { alpha = progress.value.coerceIn(0f, 1f) }
+=======
+                .graphicsLayer {
+                    val raw = progress.value
+                    alpha = raw.coerceIn(0f, 1f)
+                    val (sx, sy) = resolveScrollCompactSquashScale(raw, glassEnabled = glassEnabled)
+                    scaleX = sx
+                    scaleY = sy
+                    transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f)
+                }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 .biliPaiFloatingDockShell(
                     backdrop = backdrop,
                     containerColor = containerColor,
@@ -163,7 +242,15 @@ internal fun ScrollCompactNavigation(
                     selected = true,
                     size = resolveBottomBarCompactSkinHomeIconSize(),
                     modifier = Modifier.graphicsLayer {
+<<<<<<< HEAD
                         alpha = ((progress.value - 0.2f) / 0.8f).coerceIn(0f, 1f)
+=======
+                        val raw = progress.value
+                        alpha = ((raw - 0.30f) / 0.62f).coerceIn(0f, 1f)
+                        val iconScale = resolveScrollCompactIconScale(raw, glassEnabled = glassEnabled)
+                        scaleX = iconScale
+                        scaleY = iconScale
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     },
                 )
             } else {
@@ -174,7 +261,15 @@ internal fun ScrollCompactNavigation(
                     contentDescription = expandBarDesc,
                     tint = accent,
                     modifier = Modifier.graphicsLayer {
+<<<<<<< HEAD
                         alpha = ((progress.value - 0.2f) / 0.8f).coerceIn(0f, 1f)
+=======
+                        val raw = progress.value
+                        alpha = ((raw - 0.30f) / 0.62f).coerceIn(0f, 1f)
+                        val iconScale = resolveScrollCompactIconScale(raw, glassEnabled = glassEnabled)
+                        scaleX = iconScale
+                        scaleY = iconScale
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     },
                 )
             }

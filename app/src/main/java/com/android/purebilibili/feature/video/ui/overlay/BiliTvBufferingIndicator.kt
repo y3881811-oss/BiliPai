@@ -3,6 +3,11 @@ package com.android.purebilibili.feature.video.ui.overlay
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import android.os.Build
 import androidx.compose.foundation.layout.Column
+<<<<<<< HEAD
+=======
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -24,6 +29,53 @@ import androidx.compose.ui.unit.dp
 import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.components.AppText
 import androidx.compose.ui.res.stringResource
+<<<<<<< HEAD
+=======
+import androidx.media3.common.Player
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.analytics.AnalyticsListener
+import java.util.Locale
+
+internal fun formatPlaybackNetworkSpeed(bytesPerSecond: Long?): String? {
+    if (bytesPerSecond == null || bytesPerSecond <= 0L) return null
+    val bytesPerKilobyte = 1024.0
+    val bytesPerMegabyte = bytesPerKilobyte * 1024.0
+    return if (bytesPerSecond < bytesPerMegabyte) {
+        val kbPerSecond = bytesPerSecond / bytesPerKilobyte
+        if (kbPerSecond < 10.0) {
+            String.format(Locale.US, "%.1f KB/s", kbPerSecond)
+        } else {
+            String.format(Locale.US, "%.0f KB/s", kbPerSecond)
+        }
+    } else {
+        String.format(Locale.US, "%.1f MB/s", bytesPerSecond / bytesPerMegabyte)
+    }
+}
+
+@Composable
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+internal fun rememberPlaybackNetworkSpeed(player: Player?): Long? {
+    var bytesPerSecond by remember(player) { mutableStateOf<Long?>(null) }
+    DisposableEffect(player) {
+        val exoPlayer = player as? ExoPlayer ?: return@DisposableEffect onDispose {}
+        val listener = object : AnalyticsListener {
+            override fun onBandwidthEstimate(
+                eventTime: AnalyticsListener.EventTime,
+                totalLoadTimeMs: Int,
+                totalBytesLoaded: Long,
+                bitrateEstimate: Long,
+            ) {
+                if (bitrateEstimate > 0L) {
+                    bytesPerSecond = (bitrateEstimate / 8L).coerceAtLeast(1L)
+                }
+            }
+        }
+        exoPlayer.addAnalyticsListener(listener)
+        onDispose { exoPlayer.removeAnalyticsListener(listener) }
+    }
+    return bytesPerSecond
+}
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 /** 视频播放共用的小电视动画；仅改变图案和文案，不叠加背景遮罩。 */
 @Composable
@@ -81,6 +133,10 @@ internal fun BiliTvAnimatedBufferingIndicator(
 internal fun PlayerLoadingIndicator(
     label: String,
     tint: Color,
+<<<<<<< HEAD
+=======
+    networkSpeedBytesPerSecond: Long? = null,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     modifier: Modifier = Modifier,
     size: Dp = 32.dp,
 ) {
@@ -94,6 +150,17 @@ internal fun PlayerLoadingIndicator(
             color = Color.White,
             style = MaterialTheme.typography.labelMedium,
         )
+<<<<<<< HEAD
+=======
+        formatPlaybackNetworkSpeed(networkSpeedBytesPerSecond)?.let { speedLabel ->
+            Spacer(modifier = Modifier.height(2.dp))
+            AppText(
+                text = speedLabel,
+                color = tint,
+                style = MaterialTheme.typography.labelSmall,
+            )
+        }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     }
 }
 
@@ -101,12 +168,20 @@ internal fun PlayerLoadingIndicator(
 @Composable
 internal fun BiliTvBufferingIndicator(
     tint: Color,
+<<<<<<< HEAD
+=======
+    networkSpeedBytesPerSecond: Long? = null,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     modifier: Modifier = Modifier,
     bufferedProvider: () -> Long = { 0L },
 ) {
     PlayerLoadingIndicator(
         label = stringResource(if (bufferedProvider() > 0L) R.string.w9v_buffering_dots else R.string.w9v_loading_dots),
         tint = tint,
+<<<<<<< HEAD
+=======
+        networkSpeedBytesPerSecond = networkSpeedBytesPerSecond,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         modifier = modifier.padding(20.dp),
     )
 }

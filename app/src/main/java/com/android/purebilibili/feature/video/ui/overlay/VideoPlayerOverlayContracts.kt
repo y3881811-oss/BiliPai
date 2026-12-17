@@ -44,6 +44,10 @@ data class VideoPlayerOverlayState(
     val cid: Long = 0L,
     val videoOwnerName: String = "",
     val videoOwnerFace: String = "",
+<<<<<<< HEAD
+=======
+    val videoOwnerMid: Long = 0L,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val videoDuration: Long = 0L,
     val videoTitle: String = "",
     val currentAid: Long = 0L,
@@ -306,4 +310,8 @@ data class VideoPlayerOverlayActions(
     val onEnterCleanScreen: (() -> Unit)? = null,
     val onOpenVideoDetails: (() -> Unit)? = null,
     val onOpenAuthorPreview: (() -> Unit)? = null,
+<<<<<<< HEAD
+=======
+    val onOpenLiveRoom: ((String) -> Unit)? = null,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 )

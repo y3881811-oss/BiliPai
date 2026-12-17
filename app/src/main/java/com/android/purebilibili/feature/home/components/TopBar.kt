@@ -1131,6 +1131,7 @@ private fun LightweightHomeTopTabs(
     val resolvedLiquidGlassTuning = remember(liquidGlassStyle, liquidGlassTuning) {
         liquidGlassTuning ?: resolveLiquidGlassTuning(liquidGlassStyle)
     }
+<<<<<<< HEAD
     val adaptiveReadabilityEnabled = isLiquidGlassEnabled &&
         resolvedLiquidGlassTuning.readabilityMode == LiquidGlassReadabilityMode.ADAPTIVE
     val adaptiveReadabilityState = rememberLiquidGlassAdaptiveReadabilityState(
@@ -1142,6 +1143,8 @@ private fun LightweightHomeTopTabs(
         state = adaptiveReadabilityState,
         enabled = adaptiveReadabilityEnabled,
     )
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val haptic = com.android.purebilibili.core.util.rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.NAVIGATION)
     val scrollChannel = com.android.purebilibili.feature.home.LocalHomeScrollChannel.current
     val currentOnCategoryReselected by rememberUpdatedState(onCategoryReselected)
@@ -1432,6 +1435,20 @@ private fun LightweightHomeTopTabs(
                 density = density,
             )
         } else {
+<<<<<<< HEAD
+=======
+        val adaptiveReadabilityEnabled = isLiquidGlassEnabled &&
+            resolvedLiquidGlassTuning.readabilityMode == LiquidGlassReadabilityMode.ADAPTIVE
+        val adaptiveReadabilityState = rememberLiquidGlassAdaptiveReadabilityState(
+            enabled = adaptiveReadabilityEnabled,
+            samplingAllowed = isViewportSyncEnabled && !isTransitionRunning,
+        )
+        val adaptiveTopTabContentColor = rememberLiquidGlassAdaptiveContentColor(
+            stableColor = AppContentColors.primaryText(),
+            state = adaptiveReadabilityState,
+            enabled = adaptiveReadabilityEnabled,
+        )
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         // Match the bottom bar's actual app-surface luminance. The system theme can differ
         // from the active app theme and previously produced a dark gray capture on light pages.
         val isDarkTheme = resolveBottomBarDarkTheme(AppSurfaceTokens.background())
@@ -1797,12 +1814,21 @@ private fun LightweightHomeTopTabs(
             hasBackdrop = miuixBackdrop != null,
             indicatorVisualPolicy = topTabIndicatorVisualPolicy
         )
+<<<<<<< HEAD
         // Match the bottom bar's two-source topology. The local source first records the
         // already-frosted dock material and tinted labels, so the indicator never falls
         // back to a raw-page-only frame during idle/gesture transitions.
         val effectiveTopTabMiuixContentBackdrop = when {
             !topTabIndicatorBackdropPolicy.useIndicatorBackdrop || topTabMiuixContentBackdrop == null -> null
             topTabIndicatorBackdropPolicy.useCombinedBackdrop && miuixBackdrop != null ->
+=======
+        val captureTopTabShellBackdrop = topTabIndicatorVisualPolicy.shouldRefract
+        // Match the bottom bar's two-source topology. Only compose the raw-page + capture
+        // layers together while the capsule is actively refracting; idle rests reuse capture.
+        val effectiveTopTabMiuixContentBackdrop = when {
+            !topTabIndicatorBackdropPolicy.useIndicatorBackdrop || topTabMiuixContentBackdrop == null -> null
+            captureTopTabShellBackdrop && topTabIndicatorBackdropPolicy.useCombinedBackdrop && miuixBackdrop != null ->
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 rememberMiuixCombinedBackdrop(miuixBackdrop, topTabMiuixContentBackdrop)
             else -> topTabMiuixContentBackdrop
         }
@@ -2038,6 +2064,10 @@ private fun LightweightHomeTopTabs(
                     LightweightTopTabGlassCaptureLayer(
                         topTabCaptureHeight = topTabCaptureHeight,
                         topTabCaptureSource = topTabCaptureSource,
+<<<<<<< HEAD
+=======
+                        captureShellBackdrop = captureTopTabShellBackdrop,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         miuixBackdrop = miuixBackdrop,
                         topTabHorizontalPaddingPx = topTabHorizontalPaddingPx,
                         topTabListScrollOffsetPxProvider = topTabListScrollOffsetPxProvider,
@@ -2377,6 +2407,10 @@ private fun LightweightTopTabFloatingDockBranch(
 private fun androidx.compose.foundation.layout.BoxScope.LightweightTopTabGlassCaptureLayer(
     topTabCaptureHeight: Dp,
     topTabCaptureSource: com.android.purebilibili.core.ui.blur.ChromeBackdropSource?,
+<<<<<<< HEAD
+=======
+    captureShellBackdrop: Boolean,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     miuixBackdrop: MiuixBackdrop?,
     topTabHorizontalPaddingPx: Float,
     topTabListScrollOffsetPxProvider: () -> Float,
@@ -2407,7 +2441,11 @@ private fun androidx.compose.foundation.layout.BoxScope.LightweightTopTabGlassCa
             .zIndex(0f)
             .then(topTabCaptureSource?.modifier ?: Modifier)
             .run {
+<<<<<<< HEAD
                 if (miuixBackdrop != null) {
+=======
+                if (miuixBackdrop != null && captureShellBackdrop) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     graphicsLayer {
                         // Only mirror LazyRow content origin (padding - scroll).
                         translationX =
@@ -2424,6 +2462,16 @@ private fun androidx.compose.foundation.layout.BoxScope.LightweightTopTabGlassCa
                             ),
                             liquidGlassTuning = resolvedLiquidGlassTuning,
                         )
+<<<<<<< HEAD
+=======
+                } else if (miuixBackdrop != null) {
+                    // 静止态指示器未处于折射运动时跳过隐藏层二次全壳模糊/折射，由外层可见玻璃壳承托。
+                    graphicsLayer {
+                        translationX =
+                            topTabHorizontalPaddingPx -
+                                topTabListScrollOffsetPxProvider()
+                    }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 } else {
                     // No page backdrop: still record local tint layer for indicator.
                     graphicsLayer {

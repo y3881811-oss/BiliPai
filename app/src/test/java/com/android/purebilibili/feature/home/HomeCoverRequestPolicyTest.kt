@@ -14,7 +14,11 @@ class HomeCoverRequestPolicyTest {
         val spec = HomeCoverRequestSpec(640, 400)
         val source = resolveHomeCoverImageSource(video, false, spec)
 
+<<<<<<< HEAD
         assertEquals("${video.pic}@640w.webp", source.url)
+=======
+        assertEquals("${video.pic}@640w_400h_1c.webp", source.url)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         assertEquals(resolveVideoCardCoverCacheKey(video, false, spec), source.cacheKey)
         assertTrue(source.cacheKey.endsWith("source_640x400"))
     }
@@ -86,7 +90,11 @@ class HomeCoverRequestPolicyTest {
                 coverAspectRatio = ratio,
             )
             assertEquals(HomeCoverRequestSpec(240, height), spec)
+<<<<<<< HEAD
             assertEquals("$url@240w.webp", spec.resolveUrl(url))
+=======
+            assertEquals("$url@240w_${height}h_1c.webp", spec.resolveUrl(url))
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             spec.cacheKeySuffix
         }
         assertEquals(cases.size, cacheKeys.toSet().size)

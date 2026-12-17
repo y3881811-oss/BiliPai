@@ -8,10 +8,32 @@ import com.android.purebilibili.core.store.HomeWallpaperEffectMode
 import com.android.purebilibili.core.store.HomeWallpaperEffectScope
 import com.android.purebilibili.core.ui.AppSurfaceTokens
 import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackgroundPhase
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.navigation3.BiliPaiNavKey
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import kotlin.math.max
 import kotlin.math.min
 
 private const val HOME_WALLPAPER_MAIN_HOST_ROUTE = "main_host"
+<<<<<<< HEAD
+=======
+private const val DYNAMIC_WALLPAPER_LOW_BUDGET_MIN_BLUR_DP = 10f
+
+/** 页面在壁纸体系中的归属域；新增 [BiliPaiNavKey] 时由编译器强制归类。 */
+internal enum class WallpaperPageZone {
+    /** 首页：壁纸主展示面。 */
+    HOME,
+    /** 浏览、发现、个人列表与消息流：卡片/列表结构，延续首页壁纸连贯性。 */
+    BROWSING,
+    /** 正文阅读与条目详情仅在全局档位启用。 */
+    DETAIL,
+    /** 自带头图/个人装扮壁纸页（我的、UP 主空间）：避免与首页壁纸上下拼接冲突。 */
+    OWNED_HEADER,
+    /** 设置页、沉浸播放与独立画布始终使用各自的背景。 */
+    EXCLUDED,
+}
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 /**
  * 底栏宿主的当前路由是 `main_host`，真正的首页/动态等 tab 在 [mainHostTabRoute]。
@@ -29,6 +51,7 @@ internal fun resolveGlobalHomeWallpaperRoute(
     return normalized
 }
 
+<<<<<<< HEAD
 // 浏览与设置页面复用根层壁纸；播放器和独立网页保留自己的底图。
 private val GLOBAL_WALLPAPER_PAGE_ROUTES = setOf(
     "home", "dynamic", "dynamic_detail", "article", "article_collection", "comment_detail",
@@ -44,12 +67,99 @@ private val GLOBAL_WALLPAPER_PAGE_ROUTES = setOf(
     "bangumi", "weekly_series", "season_series_detail",
 )
 
+=======
+private val WALLPAPER_BROWSING_ROUTES = setOf(
+    "dynamic", "subscriptions",
+    "search", "search_trending", "topic",
+    "history", "history_search", "personal_recap", "personal_recap_ups",
+    "favorite", "favorite_subscribed", "favorite_search",
+    "liked_videos", "watch_later", "watch_later_search",
+    "following", "fans", "download_list",
+    "live_list", "live_search", "live_area", "live_area_detail",
+    "live_following", "live_match", "match_info",
+    "inbox", "message", "chat",
+    "partition", "category",
+    "bangumi", "weekly_series", "season_series_detail",
+    "space_web_videos", "upower_rank", "member_guard",
+    "js_plugin",
+)
+
+private val WALLPAPER_DETAIL_ROUTES = setOf(
+    "article", "article_collection", "dynamic_detail", "comment_detail",
+    "bangumi_review", "bgm_detail", "music",
+    "account_ledger", "aicu",
+)
+
+private val WALLPAPER_OWNED_HEADER_ROUTES = setOf(
+    "profile", "space",
+)
+
+internal fun resolveWallpaperPageZone(
+    key: BiliPaiNavKey?,
+    mainHostTabKey: BiliPaiNavKey? = null,
+): WallpaperPageZone {
+    val resolvedKey = if (key == BiliPaiNavKey.MainHost) mainHostTabKey else key
+    return resolvedKey?.wallpaperZone ?: WallpaperPageZone.EXCLUDED
+}
+
+internal fun resolveWallpaperPageZone(
+    currentRoute: String?,
+    mainHostTabRoute: String? = null,
+): WallpaperPageZone {
+    val route = resolveGlobalHomeWallpaperRoute(
+        currentRoute = currentRoute,
+        mainHostTabRoute = mainHostTabRoute,
+    ) ?: return WallpaperPageZone.EXCLUDED
+    if (route == "bangumi/play" || route.startsWith("bangumi/play/")) {
+        return WallpaperPageZone.EXCLUDED
+    }
+    if (route.startsWith("bangumi/")) {
+        return WallpaperPageZone.DETAIL
+    }
+    return when (route.substringBefore('/')) {
+        "home" -> WallpaperPageZone.HOME
+        in WALLPAPER_BROWSING_ROUTES -> WallpaperPageZone.BROWSING
+        in WALLPAPER_DETAIL_ROUTES -> WallpaperPageZone.DETAIL
+        in WALLPAPER_OWNED_HEADER_ROUTES -> WallpaperPageZone.OWNED_HEADER
+        else -> WallpaperPageZone.EXCLUDED
+    }
+}
+
+internal fun shouldRenderGlobalHomeWallpaperForZone(
+    effectScope: HomeWallpaperEffectScope,
+    zone: WallpaperPageZone,
+): Boolean {
+    return when (effectScope) {
+        HomeWallpaperEffectScope.HOME_ONLY -> false
+        HomeWallpaperEffectScope.BROWSING -> zone == WallpaperPageZone.HOME ||
+            zone == WallpaperPageZone.BROWSING
+        HomeWallpaperEffectScope.GLOBAL -> zone == WallpaperPageZone.HOME ||
+            zone == WallpaperPageZone.BROWSING ||
+            zone == WallpaperPageZone.DETAIL
+    }
+}
+
+/** Whether a typed destination uses the shared root wallpaper under [effectScope]. */
+internal fun shouldRenderGlobalHomeWallpaperBackdrop(
+    effectScope: HomeWallpaperEffectScope,
+    key: BiliPaiNavKey?,
+    mainHostTabKey: BiliPaiNavKey? = null,
+): Boolean {
+    if (!effectScope.usesRootWallpaper) return false
+    return shouldRenderGlobalHomeWallpaperForZone(
+        effectScope = effectScope,
+        zone = resolveWallpaperPageZone(key = key, mainHostTabKey = mainHostTabKey),
+    )
+}
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 /** Whether a destination uses the shared wallpaper rather than its own media background. */
 internal fun shouldRenderGlobalHomeWallpaperBackdrop(
     effectScope: HomeWallpaperEffectScope,
     currentRoute: String?,
     mainHostTabRoute: String? = null,
 ): Boolean {
+<<<<<<< HEAD
     if (effectScope != HomeWallpaperEffectScope.GLOBAL) return false
     val route = resolveGlobalHomeWallpaperRoute(
         currentRoute = currentRoute,
@@ -59,6 +169,32 @@ internal fun shouldRenderGlobalHomeWallpaperBackdrop(
     // bangumi/play is a player even though bangumi itself is a catalog page.
     if (route == "bangumi/play" || route.startsWith("bangumi/play/")) return false
     return route.substringBefore('/') in GLOBAL_WALLPAPER_PAGE_ROUTES
+=======
+    if (!effectScope.usesRootWallpaper) return false
+    return shouldRenderGlobalHomeWallpaperForZone(
+        effectScope = effectScope,
+        zone = resolveWallpaperPageZone(
+            currentRoute = currentRoute,
+            mainHostTabRoute = mainHostTabRoute,
+        ),
+    )
+}
+
+/**
+ * 静态壁纸不受低模糊预算剥离（列表滚动不会逐帧重绘静态底图）；
+ * 动态壁纸在低预算下折半并保留下限，绝不退化为 0dp 原图。
+ */
+internal fun resolveEffectiveHomeWallpaperBlurRadiusDp(
+    requestedBlurRadiusDp: Float,
+    isStaticWallpaper: Boolean,
+    lowBlurBudgetForced: Boolean,
+): Float {
+    if (!requestedBlurRadiusDp.isFinite() || requestedBlurRadiusDp <= 0f) return 0f
+    if (isStaticWallpaper || !lowBlurBudgetForced) return requestedBlurRadiusDp
+    return (requestedBlurRadiusDp * 0.5f)
+        .coerceAtLeast(DYNAMIC_WALLPAPER_LOW_BUDGET_MIN_BLUR_DP)
+        .coerceAtMost(requestedBlurRadiusDp)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }
 
 /**
@@ -84,6 +220,20 @@ internal fun shouldApplyVideoCardDepthToGlobalHomeWallpaper(
 internal fun shouldExposeGlobalHomeWallpaperChrome(
     effectScope: HomeWallpaperEffectScope,
     hasWallpaperUri: Boolean,
+<<<<<<< HEAD
+=======
+    key: BiliPaiNavKey?,
+    mainHostTabKey: BiliPaiNavKey? = null,
+): Boolean = shouldRenderGlobalHomeWallpaperBackdrop(
+    effectScope = effectScope,
+    key = key,
+    mainHostTabKey = mainHostTabKey,
+) && hasWallpaperUri
+
+internal fun shouldExposeGlobalHomeWallpaperChrome(
+    effectScope: HomeWallpaperEffectScope,
+    hasWallpaperUri: Boolean,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     currentRoute: String?,
     mainHostTabRoute: String? = null,
 ): Boolean = shouldRenderGlobalHomeWallpaperBackdrop(

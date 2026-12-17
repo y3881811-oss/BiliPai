@@ -104,6 +104,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 /**
  * 拆出手柄/键盘事件分发、Anime4K 独立渲染面、弹幕复合层与尾部浮层宿主，
@@ -209,6 +213,7 @@ internal fun VideoPlayerGamepadControllerEffect(
                         params.screenBrightness
                     } else {
 <<<<<<< HEAD
+<<<<<<< HEAD
                         runCatching {
                             Settings.System.getInt(
                                 context.contentResolver,
@@ -219,6 +224,10 @@ internal fun VideoPlayerGamepadControllerEffect(
                         com.android.purebilibili.core.util.SystemBrightnessController
                             .readSystemBrightnessFraction(context)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        com.android.purebilibili.core.util.SystemBrightnessController
+                            .readSystemBrightnessFraction(context)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     }
                     params.screenBrightness = (base + action.deltaFraction).coerceIn(0.02f, 1.0f)
                     window.attributes = params
@@ -607,6 +616,10 @@ internal fun VideoPlayerDanmakuLayerHost(
     pageBackdropCapture: PlayerPageBackdropCapture?,
     shouldShowDanmakuLayer: Boolean,
     danmakuRenderWorkActive: Boolean,
+<<<<<<< HEAD
+=======
+    pauseDanmakuForTransition: Boolean,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     hdrPresentation: State<VideoHdrPresentationState>,
     danmakuHotBarEnabled: Boolean,
     danmakuFontScale: Float,
@@ -650,12 +663,23 @@ internal fun VideoPlayerDanmakuLayerHost(
     val useIndependentSurface = shouldUseIndependentDanmakuSurface(
         useTextureVideoSurface = useTextureVideoSurface,
         anime4kActive = anime4kActive,
+<<<<<<< HEAD
         capturePlayerPage = pageBackdropCapture?.activePage != null,
         isInPipMode = isInPipMode,
         fullscreenAmbientGlowEnabled = fullscreenAmbientGlowEnabled,
     )
     val renderingPaused = !shouldShowDanmakuLayer || !danmakuRenderWorkActive
     val targetFrameRateHz = rememberPlayerDanmakuTargetFrameRateHz(
+=======
+        isInPipMode = isInPipMode,
+        fullscreenAmbientGlowEnabled = fullscreenAmbientGlowEnabled,
+    )
+    val renderingPaused = !shouldShowDanmakuLayer ||
+        !danmakuRenderWorkActive ||
+        pauseDanmakuForTransition
+    val targetFrameRateHz = rememberPlayerDanmakuTargetFrameRateHz(
+        danmakuRenderLoad = danmakuManager.danmakuRenderLoad,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         player = playerState.player,
         isPlaying = observedIsPlaying && !renderingPaused,
         videoSurfaceView = videoSurfaceView,
@@ -730,6 +754,10 @@ internal fun VideoPlayerDanmakuLayerHost(
                 viewport = viewport,
                 useFullscreenTextSize = useFullscreenDanmakuBaseline,
                 renderingPaused = renderingPaused,
+<<<<<<< HEAD
+=======
+                preserveFrameOnPause = shouldShowDanmakuLayer,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 brightnessFactor = danmakuBrightnessFactor,
                 useIndependentSurface = useIndependentSurface,
                 surfaceVisible = shouldShowDanmakuLayer,
@@ -876,6 +904,10 @@ internal fun VideoPlayerDanmakuLayerHost(
                 isFavorited = isFavorited,
                 isFollowSubmitting = isFollowSubmitting,
                 isTripleSubmitting = isTripleSubmitting,
+<<<<<<< HEAD
+=======
+                renderingPaused = renderingPaused,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 modifier = Modifier.fillMaxSize(),
             )
             // 关联视频命令弹幕：跳转前确认
@@ -890,7 +922,11 @@ internal fun VideoPlayerDanmakuLayerHost(
                         AppText(stringResource(R.string.w10v_jump_linked_confirm_fmt, linkItem.linkTitle.ifBlank { linkItem.content }))
                     },
                     confirmButton = {
+<<<<<<< HEAD
                         AppTextButton(onClick = {
+=======
+                        AppDialogAction(onClick = {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                             val item = pendingCommandLinkItem
                             pendingCommandLinkItem = null
                             if (item != null) {
@@ -902,7 +938,11 @@ internal fun VideoPlayerDanmakuLayerHost(
                         }
                     },
                     dismissButton = {
+<<<<<<< HEAD
                         AppTextButton(onClick = { pendingCommandLinkItem = null }) {
+=======
+                        AppDialogAction(onClick = { pendingCommandLinkItem = null }) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                             AppText(stringResource(R.string.w10v_cancel))
                         }
                     },

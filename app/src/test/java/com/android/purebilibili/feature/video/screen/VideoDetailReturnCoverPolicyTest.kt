@@ -5,6 +5,15 @@ import com.android.purebilibili.core.ui.transition.VideoCardSourceCoverPresentat
 import com.android.purebilibili.core.ui.transition.VideoCardSourceLayout
 import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackgroundPhase
 import com.android.purebilibili.core.ui.transition.VideoSharedTransitionPlaybackIntent
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.transition.VideoCardReturnCoverOwnership
+import com.android.purebilibili.feature.video.danmaku.shouldUseIndependentDanmakuSurface
+import com.android.purebilibili.feature.video.ui.section.resolveNavigationLiveSurfaceTextureEnabled
+import com.android.purebilibili.feature.video.ui.section.shouldUsePlayerPageTexture
+import com.android.purebilibili.feature.video.ui.section.shouldUseTextureSurfaceForFlip
+import com.android.purebilibili.navigation.shouldEnableVideoDetailSharedTransition
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -535,6 +544,18 @@ class VideoDetailReturnCoverPolicyTest {
                 entryOwnsCardTransition = true,
             )
         )
+<<<<<<< HEAD
+=======
+        assertFalse(
+            shouldTreatVideoDetailCardExitAsReturning(
+                isExitTransitionInProgress = true,
+                sharedBoundsActive = true,
+                keepLoadedContentForBackPreview = false,
+                entryOwnsCardTransition = true,
+                isCommittedCardReturn = false,
+            )
+        )
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     }
 
     @Test
@@ -733,6 +754,36 @@ class VideoDetailReturnCoverPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun uncommittedPredictiveGestureKeepsCollapsedPlayerInPlace() {
+        assertFalse(
+            shouldExpandPlayerViewportForSharedReturn(
+                isExitTransitionInProgress = true,
+                isReturnGestureInProgress = true,
+                isPredictiveBackGestureInProgress = true,
+            )
+        )
+        assertFalse(
+            shouldExpandPlayerViewportForSharedReturn(
+                isExitTransitionInProgress = true,
+                isReturnGestureInProgress = false,
+                isGestureRestoreInProgress = true,
+                isPredictiveBackGestureInProgress = true,
+            )
+        )
+        assertTrue(
+            shouldExpandPlayerViewportForSharedReturn(
+                isExitTransitionInProgress = true,
+                isReturnGestureInProgress = false,
+                isCommittedCardReturn = true,
+                isPredictiveBackGestureInProgress = true,
+            )
+        )
+    }
+
+    @Test
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun exitTransitionInProgressFallsBackToCardClockReturning() {
         assertTrue(
             shouldTreatVideoDetailExitTransitionInProgress(
@@ -817,6 +868,41 @@ class VideoDetailReturnCoverPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun `predictive back keeps comment content still until return commits`() {
+        assertTrue(
+            shouldFreezeVideoDetailSecondaryContentDuringBackGesture(
+                isCommittedCardReturn = false,
+                isExitTransitionInProgress = false,
+                predictiveBackFrozen = true,
+            )
+        )
+        assertTrue(
+            shouldFreezeVideoDetailSecondaryContentDuringBackGesture(
+                isCommittedCardReturn = false,
+                isExitTransitionInProgress = true,
+                predictiveBackFrozen = false,
+            )
+        )
+        assertFalse(
+            shouldFreezeVideoDetailSecondaryContentDuringBackGesture(
+                isCommittedCardReturn = true,
+                isExitTransitionInProgress = true,
+                predictiveBackFrozen = true,
+            )
+        )
+        assertFalse(
+            shouldFreezeVideoDetailSecondaryContentDuringBackGesture(
+                isCommittedCardReturn = false,
+                isExitTransitionInProgress = false,
+                predictiveBackFrozen = false,
+            )
+        )
+    }
+
+    @Test
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun `shared return morph keeps playback session after stack pop`() {
         // 轻滑即松：栈已非详情但 exit morph 仍在 → 必须保活，否则前半段黑壳。
         assertTrue(
@@ -1914,9 +2000,58 @@ class VideoDetailReturnCoverPolicyTest {
             .substringBefore("val handleBack =")
 
         assertFalse(actionBlock.contains("forceCoverOnlyOnReturn = true"))
+<<<<<<< HEAD
         assertTrue(source.contains("useTextureSurfaceForNavigation = useTextureSurfaceForNavigation"))
         assertTrue(source.contains("resolveNavigationLiveSurfaceTextureEnabled("))
         assertTrue(source.contains("getLiveSurfaceCardTransitionEnabled("))
+=======
+    }
+
+    @Test
+    fun sharedCardReturnsWithCoverAndKeepsIndependentPlaybackUnlessLiveFramesAreRequested() {
+        val transitionEnabled = shouldEnableVideoDetailSharedTransition(
+            cardTransitionEnabled = true,
+            sourceRoute = "home",
+        )
+        for (live in listOf(false, true)) {
+            val useLiveFrames = resolveNavigationLiveSurfaceTextureEnabled(
+                cardTransitionEnabled = transitionEnabled,
+                sharedContainerActive = true,
+                liveSurfaceCardTransitionEnabled = live,
+            )
+            val texture = shouldUsePlayerPageTexture(
+                hdr = false,
+                existingTextureRequest = shouldUseTextureSurfaceForFlip(
+                    isFlippedHorizontal = false,
+                    isFlippedVertical = false,
+                    navigationTransformEnabled = useLiveFrames,
+                    preferCompatibleTextureSurface = false,
+                ),
+            )
+            assertEquals(live, texture)
+            val independentDanmaku = shouldUseIndependentDanmakuSurface(
+                useTextureVideoSurface = texture,
+                anime4kActive = false,
+                isInPipMode = false,
+                sdkInt = android.os.Build.VERSION_CODES.R,
+                preferCompatibleTextureSurface = false,
+            )
+            assertEquals(!live, independentDanmaku)
+            val ownership = resolveVideoDetailReturnCoverOwnership(
+                transitionEnabled = transitionEnabled,
+                sharedBoundsActive = true,
+                keepLoadedContentForBackPreview = false,
+                playbackIntent = VideoSharedTransitionPlaybackIntent.ImmediatePlayback,
+                detailContentReady = true,
+                hasResidentCover = true,
+                liveSurfaceCardTransitionEnabled = useLiveFrames,
+            )
+            assertEquals(
+                if (live) VideoCardReturnCoverOwnership.LIVE_SURFACE else VideoCardReturnCoverOwnership.RESIDENT_COVER,
+                ownership,
+            )
+        }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     }
 
     @Test

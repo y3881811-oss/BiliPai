@@ -8,6 +8,10 @@ import com.android.purebilibili.core.ui.AppContentColors
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+<<<<<<< HEAD
+=======
+import androidx.compose.foundation.layout.Arrangement
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -205,12 +209,16 @@ private fun RestReminderDialog(
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             AppButton(
                 onClick = onRest,
                 colors = ButtonDefaults.buttonColors(containerColor = accent),
                 shape = AppShapes.container(ContainerLevel.Card),
                 modifier = Modifier.fillMaxWidth()
             ) {
+=======
+            com.android.purebilibili.core.ui.AppDialogAction(onClick = onRest) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 AppText(stringResource(R.string.w15_eye_rested), fontWeight = FontWeight.Medium)
             }
         },
@@ -218,14 +226,22 @@ private fun RestReminderDialog(
             if (layoutPolicy.useCompactSecondaryActions) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
+<<<<<<< HEAD
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     AppTextButton(
+=======
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    com.android.purebilibili.core.ui.AppDialogAction(
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         onClick = onSnooze,
                         modifier = Modifier.weight(1f)
                     ) {
                         AppText(stringResource(R.string.w15_eye_snooze_fmt, snoozeMinutes))
                     }
+<<<<<<< HEAD
                     Spacer(modifier = Modifier.width(4.dp))
                     AppTextButton(
                         onClick = onDismiss,
@@ -240,11 +256,27 @@ private fun RestReminderDialog(
             } else {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     AppTextButton(
+=======
+                    com.android.purebilibili.core.ui.AppDialogAction(
+                        onClick = onDismiss,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        AppText(stringResource(R.string.w15_eye_keep_watching))
+                    }
+                }
+            } else {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    com.android.purebilibili.core.ui.AppDialogAction(
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         onClick = onSnooze,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         AppText(stringResource(R.string.w15_eye_snooze_fmt, snoozeMinutes))
                     }
+<<<<<<< HEAD
                     AppTextButton(
                         onClick = onDismiss,
                         modifier = Modifier.fillMaxWidth()
@@ -253,6 +285,13 @@ private fun RestReminderDialog(
                             stringResource(R.string.w15_eye_keep_watching),
                             color = AppSurfaceTokens.onSurfaceVariantActions()
                         )
+=======
+                    com.android.purebilibili.core.ui.AppDialogAction(
+                        onClick = onDismiss,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        AppText(stringResource(R.string.w15_eye_keep_watching))
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     }
                 }
             }

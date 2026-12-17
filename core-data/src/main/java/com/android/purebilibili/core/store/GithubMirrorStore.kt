@@ -29,9 +29,13 @@ object GithubMirrorStore {
     val settings: StateFlow<GithubMirrorSettings> = mutableSettings.asStateFlow()
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Synchronized
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    @Synchronized
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun init(context: Context) {
         if (initialized) return
         val loaded = load(context.applicationContext)
@@ -41,14 +45,20 @@ object GithubMirrorStore {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun getSync(): GithubMirrorSettings = cached
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     /** 网络工作线程首个请求可能早于后台预热，必须先恢复配置再选路。UI 订阅 settings。 */
     fun getSync(): GithubMirrorSettings {
         if (!initialized) com.android.purebilibili.core.network.NetworkModule.appContext?.let(::init)
         return cached
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
     fun getSync(context: Context): GithubMirrorSettings {
         if (!initialized) {
@@ -58,9 +68,13 @@ object GithubMirrorStore {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Synchronized
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    @Synchronized
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun save(context: Context, settings: GithubMirrorSettings) {
         val appContext = context.applicationContext
         val normalized = settings.copy(
@@ -75,9 +89,13 @@ object GithubMirrorStore {
         cached = normalized
         mutableSettings.value = normalized
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         initialized = true
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        initialized = true
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     }
 
     private fun load(context: Context): GithubMirrorSettings {

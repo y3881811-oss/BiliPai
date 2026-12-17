@@ -33,6 +33,55 @@ class VideoPlayerDanmakuLoadPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun durationHint_usesMetadataBeforePlayerIsReady() {
+        assertEquals(
+            240_000L,
+            resolveDanmakuDurationHintMs(
+                playerDurationMs = 0L,
+                metadataDurationMs = 240_000L,
+            )
+        )
+        assertEquals(
+            360_000L,
+            resolveDanmakuDurationHintMs(
+                playerDurationMs = 360_000L,
+                metadataDurationMs = 240_000L,
+            )
+        )
+    }
+
+    @Test
+    fun durationWait_isSkippedWhenSameEpisodeCacheIsReady() {
+        assertTrue(
+            shouldWaitForDanmakuDuration(
+                cid = 10086L,
+                danmakuEnabled = true,
+                hasCachedData = false,
+                durationHintMs = 0L,
+            )
+        )
+        assertFalse(
+            shouldWaitForDanmakuDuration(
+                cid = 10086L,
+                danmakuEnabled = true,
+                hasCachedData = true,
+                durationHintMs = 0L,
+            )
+        )
+        assertFalse(
+            shouldWaitForDanmakuDuration(
+                cid = 10086L,
+                danmakuEnabled = true,
+                hasCachedData = false,
+                durationHintMs = 240_000L,
+            )
+        )
+    }
+
+    @Test
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun immediateLoad_staysDisabledWhenCidInvalidOrDanmakuOff() {
         assertFalse(
             resolveVideoPlayerDanmakuLoadPolicy(

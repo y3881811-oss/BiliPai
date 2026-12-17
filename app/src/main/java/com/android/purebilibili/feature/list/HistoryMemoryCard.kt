@@ -8,6 +8,10 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+<<<<<<< HEAD
+=======
+import androidx.compose.foundation.layout.width
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
 import androidx.compose.material.icons.outlined.AutoAwesome
@@ -113,14 +117,25 @@ internal fun HistoryMemoryCard(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             if (pick.coverUrl.isNotBlank()) {
+<<<<<<< HEAD
+=======
+                val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 PageAwareAsyncImage(
                     dimInDarkTheme = true,
                     model = pick.coverUrl,
                     contentDescription = pick.title,
+<<<<<<< HEAD
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .size(width = 86.dp, height = 54.dp)
                         .aspectRatio(16f / 10f)
+=======
+                    contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+                    modifier = Modifier
+                        .width(86.dp)
+                        .aspectRatio(coverAspectRatio)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         .clip(AppShapes.container(ContainerLevel.Chip)),
                 )
             }

@@ -40,7 +40,12 @@ data class LiveAppSearchRoom(
 
 @Serializable
 data class LiveAppSearchUser(
+<<<<<<< HEAD
     val roomid: Long,
+=======
+    val roomid: Long = 0,
+    val uid: Long = 0,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val name: String = "",
     val face: String = "",
     @SerialName("live_status") val liveStatus: Int = 0,

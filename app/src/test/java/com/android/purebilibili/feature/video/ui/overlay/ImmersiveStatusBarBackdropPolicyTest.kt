@@ -4,6 +4,10 @@ import com.android.purebilibili.feature.video.ambient.ambientIntervalMs
 import com.android.purebilibili.feature.video.ambient.ambientSampleSize
 import kotlin.test.Test
 import kotlin.test.assertEquals
+<<<<<<< HEAD
+=======
+import kotlin.test.assertFalse
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import kotlin.test.assertTrue
 
 class ImmersiveStatusBarBackdropPolicyTest {
@@ -16,4 +20,14 @@ class ImmersiveStatusBarBackdropPolicyTest {
         assertEquals(54 to 96, ambientSampleSize(1080, 1920))
     }
 
+<<<<<<< HEAD
+=======
+    @Test
+    fun `inline status bar blur requires platform RenderEffect support`() {
+        assertFalse(shouldRenderInlineStatusBarBlur(sdkInt = 30))
+        assertTrue(shouldRenderInlineStatusBarBlur(sdkInt = 31))
+        assertTrue(shouldRenderInlineStatusBarBlur(sdkInt = 35))
+    }
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }

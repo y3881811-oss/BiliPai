@@ -95,12 +95,18 @@ class CdnTransferPolicyTest {
             assertEquals(listOf(second, first), CdnTransferRuntime.rank(listOf(first, second)))
             assertEquals(listOf(first), CdnTransferRuntime.rank(listOf(first)))
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             assertEquals(listOf(second), CdnTransferRuntime.rankForDispatch(listOf(first, second)))
             assertEquals(listOf(first), CdnTransferRuntime.rankForDispatch(listOf(first)))
             CdnTransferRuntime.networkChanged("new-network")
             assertEquals(listOf(first, second), CdnTransferRuntime.rankForDispatch(listOf(first, second)))
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         } finally {
             CdnTransferRuntime.restoreRoutes()
         }

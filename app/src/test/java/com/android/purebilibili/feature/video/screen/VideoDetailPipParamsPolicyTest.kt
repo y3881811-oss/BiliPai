@@ -52,7 +52,10 @@ class VideoDetailPipParamsPolicyTest {
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
     @Test
     fun `updates immediately on playback state or initial source bounds acquisition`() {
@@ -75,5 +78,8 @@ class VideoDetailPipParamsPolicyTest {
             )
         )
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }

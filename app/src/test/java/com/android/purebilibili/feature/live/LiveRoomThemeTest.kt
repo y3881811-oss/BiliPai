@@ -1,5 +1,10 @@
 package com.android.purebilibili.feature.live
 
+<<<<<<< HEAD
+=======
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.ui.graphics.Color
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.core.ui.AppThemeConfig
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -19,4 +24,26 @@ class LiveRoomThemeTest {
         assertFalse(glass.hapticFeedbackEnabled)
         assertEquals(true, glass.globalTextTapCopyEnabled)
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun `room dark scheme keeps host accent and dark surfaces`() {
+        val host = darkColorScheme(
+            primary = Color(0xFF123456),
+            onPrimary = Color.White,
+            primaryContainer = Color(0xFF654321),
+            onPrimaryContainer = Color.Black,
+            primaryFixed = Color(0xFFABCDEF),
+            onPrimaryFixed = Color.Black,
+        )
+        val room = liveRoomColorScheme(host)
+
+        assertEquals(host.primary, room.primary)
+        assertEquals(host.onPrimary, room.onPrimary)
+        assertEquals(host.primaryContainer, room.primaryContainer)
+        assertEquals(host.primaryFixed, room.primaryFixed)
+        assertEquals(darkColorScheme().background, room.background)
+    }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }

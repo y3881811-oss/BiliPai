@@ -3,24 +3,34 @@ package com.android.purebilibili.core.ui.transition
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.ui.geometry.Rect
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.store.CardTransitionBlurRhythm
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.datastore.preferences.core.preferencesOf
 import com.android.purebilibili.core.store.CardBezier
 import com.android.purebilibili.core.store.CardTransitionBlurRhythm
 import com.android.purebilibili.feature.settings.CardMotionEditor
 import com.android.purebilibili.feature.settings.editedBezier
 import com.android.purebilibili.navigation3.sharedCardMotion
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.core.store.CardTransitionCurve
 import com.android.purebilibili.core.store.CardTransitionMotionConfig
 import com.android.purebilibili.core.store.CardTransitionMotionPreset
 import com.android.purebilibili.core.store.CardTransitionPresetCodec
 import com.android.purebilibili.core.store.SavedCardTransitionPreset
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.SettingsManager
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.core.store.SettingsManager
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.navigation3.predictiveback.resolveVideoHeroNavMotion
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -35,7 +45,18 @@ class CardTransitionMotionConfigTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+    fun changingOnlyBlurKeepsTheDefaultPageTimingButCustomReturnsOptIn() {
+        val subtle = CardTransitionMotionConfig.Standard.copy(blurRhythm = CardTransitionBlurRhythm.SUBTLE)
+        assertFalse(CardMotionTiming(subtle, 360).hasCustomTiming)
+        assertTrue(CardMotionTiming(subtle.copy(returnDurationRatio = 0.95f), 360).hasCustomTiming)
+        assertTrue(CardMotionTiming(subtle.copy(durationMillis = 450), 450).hasCustomTiming)
+    }
+
+    @Test
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun androidSharedAndPreviewUseTheSameDirectionAndDuration() {
         val config = CardTransitionMotionConfig.Standard.copy(
             preset = CardTransitionMotionPreset.CUSTOM,
@@ -77,7 +98,13 @@ class CardTransitionMotionConfigTest {
             assertEquals(0f, samples.first(), 0f)
             assertEquals(1f, samples.last(), 0f)
             assertTrue(samples.zipWithNext().all { (a, b) -> b >= a && b <= 1f })
+<<<<<<< HEAD
             assertTrue((sharedCardMotion(timing, true).commit as NavSettleSpec.Spring).dampingRatio >= 1f)
+=======
+            val commit = sharedCardMotion(timing, true).commit as NavSettleSpec.Spring
+            assertEquals(damping.coerceAtLeast(1f), commit.dampingRatio, 0.0001f)
+            assertTrue(commit.clampOvershoot)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         }
     }
 
@@ -193,7 +220,10 @@ class CardTransitionMotionConfigTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun builtInPresets_resolveDistinctDurationsAndCurves_withStandardMatchingDefault() {
         val standard = CardTransitionMotionConfig.forPreset(CardTransitionMotionPreset.STANDARD)
         val elegant = CardTransitionMotionConfig.forPreset(CardTransitionMotionPreset.ELEGANT)
@@ -245,10 +275,14 @@ class CardTransitionMotionConfigTest {
 
         assertEquals(460, hero.enterDurationMillis)
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals((460 * 0.86f).toInt(), hero.returnDurationMillis)
 =======
         assertEquals(396, hero.returnDurationMillis)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        assertEquals(396, hero.returnDurationMillis)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         assertFalse(hero.usesExplicitCurveTween)
 
         val enterMid = hero.enterSpatialSpec.transform(0.5f)
@@ -299,7 +333,10 @@ class CardTransitionMotionConfigTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun independentReturnCurveDoesNotRetimeTheOpeningSpring() {
         val config = CardTransitionMotionConfig.Standard.copy(
             preset = CardTransitionMotionPreset.CUSTOM,
@@ -317,7 +354,10 @@ class CardTransitionMotionConfigTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun customBezierConfig_drivesSharedBoundsSpecAndDistinctCurves() {
         val customConfig = CardTransitionMotionConfig(
             preset = CardTransitionMotionPreset.CUSTOM,

@@ -84,7 +84,16 @@ class NavMotion(
         durationMillis = NavDriverSpec.PROGRAMMATIC_DURATION_MILLIS,
         easing = NavProgrammaticEasing,
     ),
+<<<<<<< HEAD
 ) {
+=======
+    /** Portion of visual depth available before release. Gesture decisions use raw travel. */
+    val previewFraction: Float = 1f,
+) {
+    internal fun previewScale(anchor: Float): Float =
+        if (previewFraction == 1f) 1f else (previewFraction - anchor.coerceAtLeast(0f)).coerceAtLeast(0f)
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     companion object {
         /** Shared default instance: the established navigation feel, no overshoot anywhere. */
         val Default: NavMotion = NavMotion()

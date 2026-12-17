@@ -43,4 +43,27 @@ class CommentThreadNavigationBlurTest {
         assertEquals(0f, idle.alpha, 0.001f)
         assertEquals(0f, idle.scrimAlpha, 0.001f)
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun `blur radius follows gesture progress instead of staying fixed`() {
+        val half = resolveCommentThreadBlurFrame(
+            progress = 0.5f,
+            density = 3f,
+            isDarkTheme = true,
+            sdkInt = Build.VERSION_CODES.S,
+        )
+        val full = resolveCommentThreadBlurFrame(
+            progress = 1f,
+            density = 3f,
+            isDarkTheme = true,
+            sdkInt = Build.VERSION_CODES.S,
+        )
+
+        assertTrue(half.radiusPx > 0f)
+        assertTrue(half.radiusPx < full.radiusPx)
+        assertTrue(half.scrimAlpha < full.scrimAlpha)
+    }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }

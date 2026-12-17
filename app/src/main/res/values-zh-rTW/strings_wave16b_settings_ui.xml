@@ -129,10 +129,14 @@
     <string name="w16b_recipe_pb_title">快速播放配方</string>
     <string name="w16b_recipe_reset_pb">恢復預設播放</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w16b_recipe_reset_pb_sub">還原環境光與手勢預設值</string>
 =======
     <string name="w16b_recipe_reset_pb_sub">查看並還原播放配方修改的選項</string>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    <string name="w16b_recipe_reset_pb_sub">查看並還原播放配方修改的選項</string>
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     <string name="w16b_recipe_reset_pb_msg">已恢復預設播放配方項目</string>
     <string name="w16b_recipe_custom_pb">已自訂的播放項目</string>
     <string name="w16b_modified_cnt_fmt">已改 %1$d 項</string>
@@ -405,6 +409,13 @@
     <string name="w16b_storage_usage">儲存空間使用狀況</string>
     <string name="w16b_cache_measuring">正在統計快取佔用…</string>
     <string name="w16b_cache_disk_mem_fmt">可回收磁碟 %1$s · 記憶體約 %2$s</string>
+<<<<<<< HEAD
+=======
+    <string name="w16b_cache_disk_only_fmt">可回收磁碟 %1$s</string>
+    <string name="w16b_cache_mem_only_fmt">記憶體約 %1$s</string>
+    <string name="w16b_cache_expand_desc">展開說明</string>
+    <string name="w16b_cache_collapse_desc">收起說明</string>
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     <string name="w16b_dev_storage_measuring">裝置儲存空間統計中</string>
     <string name="w16b_dev_and_cache_fmt">%1$s；應用程式快取 %2$s</string>
     <string name="w16b_rebuildable">可重建</string>

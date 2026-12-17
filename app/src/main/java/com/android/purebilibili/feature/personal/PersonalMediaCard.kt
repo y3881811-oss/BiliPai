@@ -87,7 +87,12 @@ internal fun PersonalMediaCardFrame(
     stackedSupportingContentAtBottom: Boolean = false,
 ) {
     val fontScale = LocalDensity.current.fontScale
+<<<<<<< HEAD
     val minimumHeight = resolvePersonalMediaCardMinHeightDp(fontScale).dp
+=======
+    val resolvedCoverAspectRatio = coverAspectRatio ?: com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+    val minimumHeight = resolvePersonalMediaCardMinHeightDp(fontScale, resolvedCoverAspectRatio).dp
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val cardShape = AppShapes.container(ContainerLevel.Card)
     val cardSurface = wallpaperMediaCardSurface(AppSurfaceTokens.cardContainer(), cardShape)
 
@@ -108,7 +113,11 @@ internal fun PersonalMediaCardFrame(
     ) {
         Box {
             if (stacked) {
+<<<<<<< HEAD
                 val stackedCoverAspectRatio = coverAspectRatio ?: com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+=======
+                val stackedCoverAspectRatio = resolvedCoverAspectRatio
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 Column(
                     modifier = if (stackedSupportingContentAtBottom) Modifier.fillMaxHeight() else Modifier,
                 ) {
@@ -247,6 +256,7 @@ internal fun PersonalMediaCardSkeleton(
     horizontalCoverMaxWidthDp: Float? = null,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
@@ -256,6 +266,8 @@ internal fun PersonalMediaCardSkeleton(
     AppSurface(
         modifier = modifier.then(animationGate.modifier)
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val gateModifier: Modifier
     val color: () -> Color
     if (blockColor != null) {
@@ -272,7 +284,10 @@ internal fun PersonalMediaCardSkeleton(
 
     AppSurface(
         modifier = modifier.then(gateModifier)
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             .fillMaxWidth(),
         shape = cardShape,
         color = AppSurfaceTokens.cardContainer(),

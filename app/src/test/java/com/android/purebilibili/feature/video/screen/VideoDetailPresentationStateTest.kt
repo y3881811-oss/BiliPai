@@ -103,4 +103,15 @@ class VideoDetailPresentationStateTest {
         assertTrue(state.navigatingToMiniModeState.value)
     }
 
+<<<<<<< HEAD
+=======
+    @Test
+    fun restoredCommentTabStartsPagerOnTheCommentPage() {
+        assertEquals(1, resolveVideoContentInitialPage(selectedTabIndex = 1))
+        assertEquals(0, resolveVideoContentInitialPage(selectedTabIndex = 0))
+        assertEquals(1, resolveVideoContentInitialPage(selectedTabIndex = 9))
+        assertEquals(0, resolveVideoContentInitialPage(selectedTabIndex = 1, pageCount = 0))
+    }
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }

@@ -113,6 +113,10 @@ import com.android.purebilibili.core.ui.animation.EntranceGroup
 import com.android.purebilibili.core.ui.animation.entrance
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 /**
  *  外观设置二级页面
@@ -149,6 +153,7 @@ fun AppearanceSettingsScreen(
     val restartDialogMessage = stringResource(R.string.app_language_restart_dialog_message)
     val restartDialogConfirm = stringResource(R.string.app_language_restart_dialog_confirm)
 <<<<<<< HEAD
+<<<<<<< HEAD
     val displayLevel = when (state.displayMode) {
         0 -> 0.35f
         1 -> 0.6f
@@ -162,6 +167,8 @@ fun AppearanceSettingsScreen(
     val appearanceAnimationSpeed = if (state.dynamicColor) 1.1f else 1f
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
     val bottomContentPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
@@ -213,7 +220,11 @@ fun AppearanceSettingsScreen(
             title = { AppText(restartDialogTitle) },
             text = { AppText(restartDialogMessage) },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     onClick = {
                         pendingLanguageRestart = null
                         coroutineScope.launch {
@@ -229,7 +240,11 @@ fun AppearanceSettingsScreen(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { pendingLanguageRestart = null }) {
+=======
+                AppDialogAction(onClick = { pendingLanguageRestart = null }) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     AppText(stringResource(R.string.common_cancel))
                 }
             }
@@ -494,6 +509,10 @@ fun AppearanceSettingsContent(
     val homeWallpaperEffectScopeOptions = remember {
         listOf(
             AppSegmentOption(HomeWallpaperEffectScope.HOME_ONLY, context.getString(R.string.appearance_wallpaper_scope_home)),
+<<<<<<< HEAD
+=======
+            AppSegmentOption(HomeWallpaperEffectScope.BROWSING, context.getString(R.string.appearance_wallpaper_scope_browsing)),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             AppSegmentOption(HomeWallpaperEffectScope.GLOBAL, context.getString(R.string.appearance_wallpaper_scope_global))
         )
     }
@@ -621,6 +640,7 @@ fun AppearanceSettingsContent(
         configuration = palettePreviewConfiguration,
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
     val fontPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
@@ -646,6 +666,9 @@ fun AppearanceSettingsContent(
 =======
     val pickFont = rememberAppFontPicker(viewModel)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val pickFont = rememberAppFontPicker(viewModel)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
     EntranceGroup {
     LazyColumn(
@@ -659,10 +682,14 @@ fun AppearanceSettingsContent(
         item(key = "appearance_scene_recipes") {
             Box(modifier = Modifier.entrance()) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppearanceSceneRecipesSection()
 =======
                 AppearanceSceneRecipesSection(viewModel)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                AppearanceSceneRecipesSection(viewModel)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             }
         }
         //  显示模式
@@ -724,9 +751,13 @@ fun AppearanceSettingsContent(
                         // 液态玻璃总开关与玻璃材质条目位于「动效与反馈」页的玻璃分组。
                         // 这里只保留与玻璃无关的显示样式条目。
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         AppPreferenceDivider()
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        AppPreferenceDivider()
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
                         SettingsItemAnchor("appearance.app_list_item_style") {
                             SettingsSingleChoicePreference(
@@ -886,12 +917,16 @@ fun AppearanceSettingsContent(
                             },
                             selectedValue = state.themeMode,
 <<<<<<< HEAD
+<<<<<<< HEAD
                             onSelectionChange = { mode ->
                                 viewModel.setThemeMode(mode)
                             }
 =======
                             onSelectionChange = viewModel::setThemeMode
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                            onSelectionChange = viewModel::setThemeMode
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         )
 
                         AppPreferenceDivider()
@@ -1053,10 +1088,14 @@ fun AppearanceSettingsContent(
                                         seed = selectedCustomThemeColor,
                                         paletteStyle = state.colorStyle,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         colorSpec = state.colorSpec,
 =======
                                         colorSpec = effectiveColorSpec,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                        colorSpec = effectiveColorSpec,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                         colorContrast = state.colorContrast,
                                         onRepair = { dark ->
                                             scope.launch {
@@ -1110,10 +1149,14 @@ fun AppearanceSettingsContent(
                                     seedColor = seedPreviewColor,
                                     isDark = resolveColorSchemeIsDark(MaterialTheme.colorScheme),
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     colorSpec = state.colorSpec,
 =======
                                     colorSpec = effectiveColorSpec,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                    colorSpec = effectiveColorSpec,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                     configuration = palettePreviewConfiguration,
                                     paletteStyle = state.colorStyle,
                                     colorContrast = state.colorContrast,
@@ -1141,10 +1184,14 @@ fun AppearanceSettingsContent(
                                         isDark = resolveColorSchemeIsDark(MaterialTheme.colorScheme),
                                         paletteStyles = colorStyleOptions.map { it.value },
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         colorSpec = state.colorSpec,
 =======
                                         colorSpec = effectiveColorSpec,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                        colorSpec = effectiveColorSpec,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                         colorContrast = state.colorContrast,
                                         seedPaletteStyle = state.seedPaletteStyle,
                                         configuration = palettePreviewConfiguration,
@@ -1200,10 +1247,14 @@ fun AppearanceSettingsContent(
                                     seed = seedPreviewColor,
                                     style = state.colorStyle,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     spec = state.colorSpec,
 =======
                                     spec = effectiveColorSpec,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                    spec = effectiveColorSpec,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                     contrast = state.colorContrast,
                                     seedStyle = state.seedPaletteStyle,
                                     configuration = palettePreviewConfiguration,
@@ -1452,10 +1503,15 @@ fun AppearanceSettingsContent(
                         }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         AppPreferenceDivider()
 
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        AppPreferenceDivider()
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         SettingsItemAnchor("appearance.app_font_weight_preset") {
                             SettingsSingleChoicePreference(
                                 icon = rememberSettingsSemanticIcon(SettingsIconRole.FONT_WEIGHT),
@@ -1487,10 +1543,14 @@ fun AppearanceSettingsContent(
                             value = context.getString(if (state.appFontDisplayName.isBlank()) R.string.appearance_font_default_value else R.string.appearance_font_change_value),
                             onClick = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 fontPickerLauncher.launch(arrayOf("*/*"))
 =======
                                 pickFont()
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                pickFont()
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                             },
                             iconTint = AppContentColors.secondaryText()
                         )
@@ -1508,9 +1568,12 @@ fun AppearanceSettingsContent(
                                     subtitle = context.getString(R.string.appearance_font_reset_summary),
                                     onClick = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         deleteStoredAppFont(context, state.appFontFileName)
                                         viewModel.clearAppFontFile()
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                         val fileToDelete = state.appFontFileName
                                         viewModel.clearAppFontFile()
                                         scope.launch {
@@ -1518,7 +1581,10 @@ fun AppearanceSettingsContent(
                                                 deleteStoredAppFont(context, fileToDelete)
                                             }
                                         }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                         AppStatusPillBus.showOrToast(context, context.getString(R.string.appearance_font_reset_toast))
                                     },
                                     iconTint = AppContentColors.secondaryText(),
@@ -1633,17 +1699,23 @@ fun AppearanceSettingsContent(
                         value = when(state.appIcon) {
                             "Blue Snow Maid", stringResource(R.string.icon_blue_snow_maid), "icon_blue_snow_maid" -> context.getString(R.string.appearance_icon_blue_snow_maid)
 <<<<<<< HEAD
+<<<<<<< HEAD
                             "Blue Snow Maid Front", stringResource(R.string.icon_blue_snow_maid_front), "icon_blue_snow_maid_front" -> context.getString(R.string.appearance_icon_blue_snow_maid_front)
                             // 🎀 二次元少女系列
 =======
                             "icon_blue_snow_maid_announcement" -> context.getString(R.string.icon_blue_snow_maid_announcement)
                             "Blue Snow Maid Front", stringResource(R.string.icon_blue_snow_maid_front), "icon_blue_snow_maid_front" -> context.getString(R.string.appearance_icon_blue_snow_maid_front)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                            "icon_blue_snow_maid_announcement" -> context.getString(R.string.icon_blue_snow_maid_announcement)
+                            "Blue Snow Maid Front", stringResource(R.string.icon_blue_snow_maid_front), "icon_blue_snow_maid_front" -> context.getString(R.string.appearance_icon_blue_snow_maid_front)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                             "BiliPai", "icon_bilipai" -> "BiliPai"
                             "BiliPai Pink", "icon_bilipai_pink" -> context.getString(R.string.appearance_icon_bilipai_pink)
                             "BiliPai White", "icon_bilipai_white" -> context.getString(R.string.appearance_icon_bilipai_white)
                             "icon_bilipai_theme" -> context.getString(R.string.icon_bilipai_theme)
                             "BiliPai Monet", "icon_bilipai_monet" -> "BiliPai Monet"
+<<<<<<< HEAD
 <<<<<<< HEAD
                             "Yuki" -> context.getString(R.string.appearance_icon_yuki)
                             "Anime", "icon_anime" -> context.getString(R.string.appearance_icon_anime)
@@ -1656,6 +1728,9 @@ fun AppearanceSettingsContent(
 =======
                             "3D", "icon_3d" -> context.getString(R.string.appearance_icon_3d)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                            "3D", "icon_3d" -> context.getString(R.string.appearance_icon_3d)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                             else -> context.getString(R.string.appearance_icon_blue_snow_maid)
                         },
                         onClick = onNavigateToIconSettings,
@@ -2094,8 +2169,13 @@ fun AppearanceSettingsContent(
                                 HomeFeedCardStyle.CURRENT -> R.string.home_settings_card_ratio_current
                                 HomeFeedCardStyle.OFFICIAL -> R.string.home_settings_card_ratio_official
                                 HomeFeedCardStyle.BILIPAI -> R.string.home_settings_card_ratio_bilipai
+<<<<<<< HEAD
                             }) + context.getString(R.string.home_settings_card_ratio_horizontal_fixed),
                             options = HomeFeedCardStyle.entries.map {
+=======
+                            }) + context.getString(R.string.home_settings_card_ratio_global_scope),
+                            options = HomeFeedCardStyle.displayOrder.map {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 AppSegmentOption(it, context.getString(when (it) {
                                     HomeFeedCardStyle.CURRENT -> R.string.appearance_home_card_ratio_current_label
                                     HomeFeedCardStyle.OFFICIAL -> R.string.appearance_home_card_ratio_official_label
@@ -2296,9 +2376,13 @@ fun AppearanceSettingsContent(
                             },
                             selectedValue = homeConfiguration.refreshLocatorDurationSeconds,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             enabled = homeConfiguration.refreshLocatorButtonVisible,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                            enabled = homeConfiguration.refreshLocatorButtonVisible,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                             onSelectionChange = { seconds ->
                                 scope.launch {
                                     SettingsManager.setRefreshLocatorDurationSeconds(context, seconds)
@@ -2516,6 +2600,14 @@ fun AppearanceSettingsContent(
                                         title = settingItemTitle("appearance.home_wallpaper_effect_scope"),
                                         subtitle = when (homeWallpaperEffectScope) {
                                             HomeWallpaperEffectScope.HOME_ONLY -> context.getString(R.string.appearance_wallpaper_scope_home_summary)
+<<<<<<< HEAD
+=======
+                                            HomeWallpaperEffectScope.BROWSING -> if (homeWallpaperIsStatic) {
+                                                context.getString(R.string.appearance_wallpaper_scope_browsing_summary)
+                                            } else {
+                                                context.getString(R.string.appearance_wallpaper_motion_summary)
+                                            }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                             HomeWallpaperEffectScope.GLOBAL -> if (
                                                 homeWallpaperIsStatic
                                             ) {
@@ -2848,10 +2940,14 @@ fun AppearanceSettingsContent(
             initialHex = state.md3CustomColorHex,
             paletteStyle = state.colorStyle,
 <<<<<<< HEAD
+<<<<<<< HEAD
             colorSpec = state.colorSpec,
 =======
             colorSpec = effectiveColorSpec,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            colorSpec = effectiveColorSpec,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             colorContrast = state.colorContrast,
             seedPaletteStyle = state.seedPaletteStyle,
             previewConfiguration = palettePreviewConfiguration,
@@ -2870,10 +2966,14 @@ fun AppearanceSettingsContent(
             roleTarget = target,
             paletteStyle = state.colorStyle,
 <<<<<<< HEAD
+<<<<<<< HEAD
             colorSpec = state.colorSpec,
 =======
             colorSpec = effectiveColorSpec,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            colorSpec = effectiveColorSpec,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             colorContrast = state.colorContrast,
             seedPaletteStyle = state.seedPaletteStyle,
             previewConfiguration = palettePreviewConfiguration,
@@ -3099,6 +3199,7 @@ internal fun ThemeRoleModeEditor(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 Text(stringResource(R.string.appearance_theme_preview_primary), color = finalScheme.onSurface)
                 Text(stringResource(R.string.appearance_theme_preview_secondary), color = finalScheme.onSurfaceVariant)
                 Text(stringResource(R.string.appearance_theme_preview_selected), color = finalScheme.onSecondaryContainer,
@@ -3107,6 +3208,11 @@ internal fun ThemeRoleModeEditor(
                 AppText(stringResource(R.string.appearance_theme_preview_secondary), color = finalScheme.onSurfaceVariant)
                 AppText(stringResource(R.string.appearance_theme_preview_selected), color = finalScheme.onSecondaryContainer,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                AppText(stringResource(R.string.appearance_theme_preview_primary), color = finalScheme.onSurface)
+                AppText(stringResource(R.string.appearance_theme_preview_secondary), color = finalScheme.onSurfaceVariant)
+                AppText(stringResource(R.string.appearance_theme_preview_selected), color = finalScheme.onSecondaryContainer,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     modifier = Modifier.background(finalScheme.secondaryContainer,
                         AppShapes.container(ContainerLevel.Field)).padding(8.dp))
             }
@@ -3168,6 +3274,7 @@ internal fun shouldEmitMd3ColorPickerSelectionHaptic(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 private data class Md3ColorPickerSliderPositions(
     val hue: Float,
     val saturation: Float,
@@ -3224,6 +3331,8 @@ private fun Md3ColorPickerSliderFrame(
 
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 internal fun restartApp(context: android.content.Context) {
     val launchIntent = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return
@@ -3356,10 +3465,14 @@ private fun resolveAppUiScaleSegmentOptions(): List<AppSegmentOption<AppUiScaleP
 
 private fun resolveAppDpiOverrideSegmentOptions(): List<AppSegmentOption<Int>> {
 <<<<<<< HEAD
+<<<<<<< HEAD
     return listOf(90, 95, 100, 105, 110).map { percent ->
 =======
     return listOf(90, 95, 100, 105, 110, 115).map { percent ->
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    return listOf(90, 95, 100, 105, 110, 115).map { percent ->
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         AppSegmentOption(value = percent, label = "$percent%")
     }
 }
@@ -3412,7 +3525,10 @@ internal fun resolveDisplayedAppDpiPercent(
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 @Composable
 private fun rememberAppFontPicker(viewModel: SettingsViewModel): () -> Unit {
@@ -3446,4 +3562,7 @@ private fun rememberAppFontPicker(viewModel: SettingsViewModel): () -> Unit {
     }
     return { fontPickerLauncher.launch(arrayOf("*/*")) }
 }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0

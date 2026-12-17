@@ -87,6 +87,7 @@ internal fun resolveSpaceSecondarySwitchChromeSpec(
     selectedId: String,
     @Suppress("UNUSED_PARAMETER") uiStyle: AppUiStyle = AppUiStyle.MIUIX,
 ): SpaceSegmentedTabChromeSpec {
+<<<<<<< HEAD
     val itemWidthDp = resolveSpaceContributionTabItemWidthDpFromTitles(items.map { it.title })
     // 页面列表已经提供左右边距，二级标签不再额外缩窄横向滚动视口。
     val horizontalPaddingDp = 0
@@ -99,6 +100,17 @@ internal fun resolveSpaceSecondarySwitchChromeSpec(
         scrollable = items.size > 3,
         liquidGlassEffectsEnabled = true,
         dragSelectionEnabled = items.size > 1
+=======
+    return SpaceSegmentedTabChromeSpec(
+        selectedIndex = items.indexOfFirst { it.id == selectedId }.coerceAtLeast(0),
+        heightDp = AppChromeSizeTokens.MinimumTouchTarget.value.toInt(),
+        indicatorHeightDp = 30,
+        horizontalPaddingDp = SPACE_SEGMENTED_TAB_HORIZONTAL_PADDING_DP,
+        itemWidthDp = null,
+        scrollable = items.isNotEmpty(),
+        liquidGlassEffectsEnabled = false,
+        dragSelectionEnabled = false
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     )
 }
 

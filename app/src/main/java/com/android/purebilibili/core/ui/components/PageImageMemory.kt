@@ -14,6 +14,13 @@ import androidx.compose.ui.graphics.painter.Painter
 import coil3.BitmapImage
 import coil3.DrawableImage
 import coil3.Image
+<<<<<<< HEAD
+=======
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.job
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import java.util.Collections
 import java.util.WeakHashMap
 
@@ -24,6 +31,24 @@ internal class PageImageMemory {
     var generation by mutableLongStateOf(0L)
         private set
     private val slots = mutableSetOf<PageImageSlot>()
+<<<<<<< HEAD
+=======
+    private val preloads = mutableSetOf<Job>()
+
+    // 页面停止提交帧时，不能依赖下一次重组取消正在解码的预取窗口。
+    suspend fun runPreload(expectedGeneration: Long, work: suspend CoroutineScope.() -> Unit) {
+        if (released || generation != expectedGeneration) return
+        coroutineScope {
+            val job = coroutineContext.job
+            preloads.add(job)
+            try {
+                coroutineScope(work)
+            } finally {
+                preloads.remove(job)
+            }
+        }
+    }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
     fun register(slot: PageImageSlot) {
         slots.add(slot)
@@ -37,6 +62,12 @@ internal class PageImageMemory {
 
     fun release() {
         released = true
+<<<<<<< HEAD
+=======
+        val pending = preloads.toList()
+        preloads.clear()
+        pending.forEach { it.cancel() }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         slots.forEach { it.release() }
         generation++
     }

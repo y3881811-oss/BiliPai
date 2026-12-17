@@ -58,6 +58,7 @@ object BpxInstaller {
         preview: BpxPreviewPackage,
         settingValues: Map<String, String> = emptyMap(),
 <<<<<<< HEAD
+<<<<<<< HEAD
     ): Result<InstalledBpxRecord> = runCatching {
         val appContext = context.applicationContext
         val root = File(appContext.filesDir, "bpx_extensions").also { it.mkdirs() }
@@ -102,6 +103,8 @@ object BpxInstaller {
         refreshState(appContext)
         record
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     ): Result<InstalledBpxRecord> = withContext(Dispatchers.IO) {
         runCatching {
             val appContext = context.applicationContext
@@ -147,7 +150,10 @@ object BpxInstaller {
             refreshState(appContext)
             record
         }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     }
 
     suspend fun setEnabled(context: Context, extensionId: String, enabled: Boolean) = withContext(Dispatchers.IO) {
@@ -160,11 +166,14 @@ object BpxInstaller {
         val updated = current.copy(enabled = enabled, trippedCount = if (enabled) 0 else current.trippedCount)
         mf.writeText(json.encodeToString(updated))
 <<<<<<< HEAD
+<<<<<<< HEAD
         if ("feed.pipe" in current.manifest.mounts.map { it.slot } && current.manifest.rules.isNotEmpty()) {
             JsonPluginManager.initialize(appContext)
             JsonPluginManager.setEnabled(extensionId, enabled)
         }
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         val slots = current.manifest.mounts.map { it.slot }.toSet()
         if ("feed.pipe" in slots && current.manifest.rules.isNotEmpty()) {
             JsonPluginManager.initialize(appContext)
@@ -177,7 +186,10 @@ object BpxInstaller {
                 deactivateSkinForBpx(appContext, current.manifest.id)
             }
         }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         refreshState(appContext)
     }
 
@@ -228,11 +240,14 @@ object BpxInstaller {
         current?.let { File(root, it.sourceFileName).delete() }
         File(File(appContext.filesDir, "bpx_storage"), safeId).deleteRecursively()
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (current != null && "feed.pipe" in current.manifest.mounts.map { it.slot }) {
             JsonPluginManager.initialize(appContext)
             JsonPluginManager.removePlugin(extensionId)
         }
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         val slots = current?.manifest?.mounts?.map { it.slot }?.toSet().orEmpty()
         if (current != null && "feed.pipe" in slots) {
             JsonPluginManager.initialize(appContext)
@@ -241,7 +256,10 @@ object BpxInstaller {
         if (current != null && "theme.skin" in slots) {
             uninstallSkinForBpx(appContext, current.manifest.id)
         }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         refreshState(appContext)
     }
 
@@ -315,7 +333,10 @@ object BpxInstaller {
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
     private fun deactivateSkinForBpx(context: Context, skinId: String) {
         val currentSelection = UiSkinSettingsStore.readSelection(context)
@@ -344,5 +365,8 @@ object BpxInstaller {
             .filter { it.skinId == skinId }
             .forEach { pkg -> store.deleteInstalledPackage(pkg.installId) }
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }

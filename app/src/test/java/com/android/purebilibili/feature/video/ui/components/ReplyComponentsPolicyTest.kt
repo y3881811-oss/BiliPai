@@ -409,6 +409,41 @@ class ReplyComponentsPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun `primary tap replies before opening a thread when reply action exists`() {
+        assertEquals(
+            ReplyPrimaryTapTarget.Reply,
+            resolveReplyPrimaryTapTarget(
+                hasReplyAction = true,
+                hasThread = true,
+            )
+        )
+        assertEquals(
+            ReplyPrimaryTapTarget.Reply,
+            resolveReplyPrimaryTapTarget(
+                hasReplyAction = true,
+                hasThread = false,
+            )
+        )
+        assertEquals(
+            ReplyPrimaryTapTarget.Thread,
+            resolveReplyPrimaryTapTarget(
+                hasReplyAction = false,
+                hasThread = true,
+            )
+        )
+        assertEquals(
+            ReplyPrimaryTapTarget.Default,
+            resolveReplyPrimaryTapTarget(
+                hasReplyAction = false,
+                hasThread = false,
+            )
+        )
+    }
+
+    @Test
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun `buildReplyCommentShareText includes author message and comment url`() {
         val text = buildReplyCommentShareText(
             ReplyItem(
@@ -466,6 +501,46 @@ class ReplyComponentsPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun `long press exposes body and nickname comment block actions without author shortcut`() {
+        val actions = buildReplyActionSheetActions(
+            canCheckFraud = false,
+            canReport = false,
+            canShare = false,
+            canBlockUser = false,
+            canBlockCommentKeyword = true,
+            canBlockCommentNickname = true,
+        )
+        assertTrue(ReplyActionSheetAction.BLOCK_COMMENT_KEYWORD in actions)
+        assertTrue(ReplyActionSheetAction.BLOCK_COMMENT_NICKNAME in actions)
+        assertFalse(ReplyActionSheetAction.BLOCK_USER in actions)
+    }
+
+    @Test
+    fun `long press menu keeps reply available`() {
+        assertTrue(ReplyActionSheetAction.REPLY in LONG_PRESS_MENU_ACTIONS)
+    }
+
+    @Test
+    fun `long press comment menu never includes the author uid shortcut`() {
+        val actions = buildReplyActionSheetActions(
+            canCheckFraud = false,
+            canReport = false,
+            canShare = false,
+            canBlockUser = true,
+            canBlockCommentKeyword = true,
+            canBlockCommentNickname = true,
+        )
+        val actionNames = actions.map { it.name }
+        assertFalse(actionNames.any { it.startsWith("BLOCK_COMMENT_AUTHOR") })
+        assertTrue(ReplyActionSheetAction.BLOCK_COMMENT_KEYWORD in actions)
+        assertTrue(ReplyActionSheetAction.BLOCK_COMMENT_NICKNAME in actions)
+        assertTrue(ReplyActionSheetAction.BLOCK_USER in actions)
+    }
+
+    @Test
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     fun `reply action sheet can omit username copy when disabled`() {
         assertFalse(
             buildReplyActionSheetActions(

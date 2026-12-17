@@ -32,10 +32,14 @@ private fun settingsCategoryIconColor(category: SettingsRootCategory): Color =
 
 /** Shared names from the directory keep page, search and tablet colors in sync. */
 <<<<<<< HEAD
+<<<<<<< HEAD
 private val settingsFunctionIconColors: Map<String, Color> by lazy {
 =======
 private fun buildSettingsFunctionIconColors(): Map<String, Color> =
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+private fun buildSettingsFunctionIconColors(): Map<String, Color> =
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     buildMap {
         settingsItemDirectory.forEach { item ->
             // Functional names keep semantic colors stable across page and search.
@@ -49,11 +53,16 @@ private fun buildSettingsFunctionIconColors(): Map<String, Color> =
         put(settingsDestinationCopy(SettingsSearchTarget.DONATE).title, AppPreferenceIconPalette[5])
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 }
 =======
 
 private val settingsFunctionIconColors = LocalizedSettingsCache(::buildSettingsFunctionIconColors)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+
+private val settingsFunctionIconColors = LocalizedSettingsCache(::buildSettingsFunctionIconColors)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 @Composable
 internal fun settingsIconColors(): Map<String, Color>? =
@@ -63,10 +72,14 @@ internal fun settingsIconColors(): Map<String, Color>? =
             com.android.purebilibili.core.ui.AppIconStyle.VIVID_COLORFUL,
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
     ) settingsFunctionIconColors else null
 =======
     ) settingsFunctionIconColors() else null
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    ) settingsFunctionIconColors() else null
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 /** Also works for dialogs composed beside the page scaffold and the tablet sidebar. */
 @Composable

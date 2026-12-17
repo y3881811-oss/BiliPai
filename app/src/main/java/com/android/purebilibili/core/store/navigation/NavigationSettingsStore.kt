@@ -43,7 +43,10 @@ enum class SidebarPlacement(val value: String, val label: String) {
     }
 }
 internal val liquidIndicatorWobblePreferencesKey = booleanPreferencesKey("liquid_indicator_wobble_enabled")
+<<<<<<< HEAD
 internal val liquidIndicatorDynamicLengthPreferencesKey = booleanPreferencesKey("liquid_indicator_dynamic_length_enabled")
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 internal val miuixPredictiveBackMaxProgressPercentPreferencesKey =
     intPreferencesKey("miuix_predictive_back_max_progress_percent")
 
@@ -157,6 +160,11 @@ object NavigationSettingsStore {
         booleanPreferencesKey("settings_container_morph_enabled")
     private val keyFullScreenSwipeBackEnabled =
         booleanPreferencesKey("full_screen_swipe_back_enabled")
+<<<<<<< HEAD
+=======
+    private val keyVideoFreeDragReturnEnabled =
+        booleanPreferencesKey("video_free_drag_return_enabled")
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     private val keyBottomBarOrder = stringPreferencesKey("bottom_bar_order")
     private val keyBottomBarVisibleTabs = stringPreferencesKey("bottom_bar_visible_tabs")
     private val keyListenVideoMigrationComplete = booleanPreferencesKey("listen_video_bottom_tab_migration_complete")
@@ -273,10 +281,13 @@ object NavigationSettingsStore {
         }
     }
 
+<<<<<<< HEAD
     suspend fun setLiquidIndicatorDynamicLengthEnabled(context: Context, enabled: Boolean) {
         context.settingsDataStore.edit { it[liquidIndicatorDynamicLengthPreferencesKey] = enabled }
     }
 
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     suspend fun setLiquidIndicatorWobbleEnabled(context: Context, enabled: Boolean) {
         context.settingsDataStore.edit { it[liquidIndicatorWobblePreferencesKey] = enabled }
     }
@@ -329,4 +340,19 @@ object NavigationSettingsStore {
             preferences[keyFullScreenSwipeBackEnabled] = enabled
         }
     }
+<<<<<<< HEAD
+=======
+
+    /** 视频自由跟手返回（默认关闭，开启后在安卓共享元素一镜到底下支持 360° 全向跟手拖拽与任意落点回弹）。 */
+    fun getVideoFreeDragReturnEnabled(context: Context): Flow<Boolean> =
+        context.settingsDataStore.data
+            .map { preferences -> preferences[keyVideoFreeDragReturnEnabled] ?: false }
+            .distinctUntilChanged()
+
+    suspend fun setVideoFreeDragReturnEnabled(context: Context, enabled: Boolean) {
+        context.settingsDataStore.edit { preferences ->
+            preferences[keyVideoFreeDragReturnEnabled] = enabled
+        }
+    }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }

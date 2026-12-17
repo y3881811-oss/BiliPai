@@ -74,9 +74,12 @@ import com.android.purebilibili.feature.settings.share.SettingsShareService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.runBlocking
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -105,9 +108,13 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
             "player_settings_cache",
             "app_prefs",
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             "theme_cache",
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            "theme_cache",
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         )
     }
 
@@ -145,6 +152,15 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         schedulePendingLauncherIconFlush()
     }
 
+<<<<<<< HEAD
+=======
+    internal fun onBackgroundPipEnded() {
+        // 小窗可能跨过原深度回收时点。退出后复核网页和窗口状态，前台恢复仍会取消任务。
+        if (StartupRecovery.isRecoveryMode || !releaseBackgroundPageImages()) return
+        scheduleDeepBackgroundMemoryTrim()
+    }
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     internal fun onWebHostVisibilityChanged(visible: Boolean) {
         webWindowBackgroundJob?.cancel()
         if (visible) {
@@ -191,6 +207,7 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         deepBackgroundTrimJob = AppScope.ioScope.launch {
             delay(DEEP_BACKGROUND_TRIM_DELAY_MS)
             val shouldEvictIdleConnections = kotlinx.coroutines.withContext(Dispatchers.Main.immediate) {
+<<<<<<< HEAD
                 if (!BackgroundManager.isInBackground || WebHostBridgeProvider.hasVisibleWebWindow) {
                     return@withContext false
                 }
@@ -199,6 +216,14 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
                 releaseTransitionVisualCaches()
                 releaseBackgroundPageImages()
                 com.android.purebilibili.core.util.CardPositionManager.clear()
+=======
+                if (!canReleaseBackgroundVisuals()) return@withContext false
+                val miniPlayer = com.android.purebilibili.feature.video.player.MiniPlayerManager.getInstanceOrNull()
+                releaseTransitionVisualCaches()
+                releaseBackgroundPageImages()
+                com.android.purebilibili.core.util.CardPositionManager.clear()
+                com.android.purebilibili.feature.video.screen.releaseBackgroundReturnCards()
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 _imageLoader?.memoryCache?.clear()
                 com.android.purebilibili.core.plugin.feed.PublicContentImageLoader.clearMemoryCache()
                 com.android.purebilibili.feature.video.danmaku.DanmakuSessionFactory.trimCachesForBackground(
@@ -210,8 +235,12 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
                     level = ComponentCallbacks2.TRIM_MEMORY_BACKGROUND,
                     requestIdlePlaybackRelease = true,
                 )
+<<<<<<< HEAD
                 val isAudioPlaying = miniPlayer?.let { it.isActive && it.player?.isPlaying == true } ?: false
                 !isAudioPlaying
+=======
+                miniPlayer?.needsPlaybackConnections() != true
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             }
             if (shouldEvictIdleConnections) {
                 NetworkModule.evictIdleConnections()
@@ -239,12 +268,22 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         if (!AppPageImageMemory.released) AppPageImageMemory.release()
     }
 
+<<<<<<< HEAD
     private fun releaseBackgroundPageImages(): Boolean {
         if (!BackgroundManager.isInBackground ||
             WebHostBridgeProvider.hasVisibleWebWindow ||
             com.android.purebilibili.feature.video.player.MiniPlayerManager.getInstanceOrNull()
                 ?.shouldKeepPlaybackForPipTransition() == true
         ) return false
+=======
+    private fun canReleaseBackgroundVisuals(): Boolean =
+        BackgroundManager.isInBackground && !WebHostBridgeProvider.hasVisibleWebWindow &&
+            com.android.purebilibili.feature.video.player.MiniPlayerManager.getInstanceOrNull()
+                ?.shouldKeepPlaybackForPipTransition() != true
+
+    private fun releaseBackgroundPageImages(): Boolean {
+        if (!canReleaseBackgroundVisuals()) return false
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         releasePageImageReferences()
         imageMemoryBudget?.background()
         com.android.purebilibili.core.plugin.feed.PublicContentImageLoader.background()
@@ -353,12 +392,21 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         AppScope.ioScope.launch { NetworkModule.prewarmNetworkSettings(this@PureApplication) }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         // 尽早在 IO 线程触发冷启及高频首帧必读 SP 文件的异步加载，让后续主线程读取命中内存缓存。
         AppScope.ioScope.launch {
             SettingsManager.prewarmSyncCachePrefs(this@PureApplication)
+=======
+        AppScope.ioScope.launch { NetworkModule.prewarmNetworkSettings(this@PureApplication) }
+        // 尽早在 IO 线程触发冷启及高频首帧必读 SP 文件的异步加载，让后续主线程读取命中内存缓存。
+        AppScope.ioScope.launch {
+            SettingsManager.prewarmSyncCachePrefs(this@PureApplication)
+            com.android.purebilibili.core.store.danmaku.DanmakuSettingsStore
+                .startDanmakuSettingsCache(this@PureApplication)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             for (prefsName in STARTUP_PREWARM_PREFS_NAMES) {
                 getSharedPreferences(prefsName, Context.MODE_PRIVATE)
             }
@@ -398,6 +446,12 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         Logger.init(this)
         com.android.purebilibili.core.store.ContentFilterRules.prepareProcessCollector()
         AppScope.ioScope.launch {
+<<<<<<< HEAD
+=======
+            com.android.purebilibili.core.store.ContentFilterRules.collectLocalCommentRules(this@PureApplication)
+        }
+        AppScope.ioScope.launch {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             com.android.purebilibili.core.ui.observeSystemTouchFeedback(this@PureApplication)
         }
         AppScope.ioScope.launch {
@@ -459,6 +513,10 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
     }
 
     private fun initializeNormalRuntime() {
+<<<<<<< HEAD
+=======
+        com.android.purebilibili.core.store.VideoDetailSettingsCache.get(this)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         fairMemoryTrimReceiver?.let { unregisterReceiver(it) }
         fairMemoryTrimReceiver = com.android.purebilibili.core.lifecycle.registerFairMemoryReceiver(
             context = this,
@@ -469,9 +527,17 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
                     releaseBackgroundPageImages()
                     _imageLoader?.memoryCache?.clear()
                     com.android.purebilibili.core.plugin.feed.PublicContentImageLoader.clearMemoryCache()
+<<<<<<< HEAD
                     com.android.purebilibili.feature.video.danmaku.DanmakuSessionFactory.trimCachesForBackground(
                         releaseParsedData = true,
                     )
+=======
+                    if (canReleaseBackgroundVisuals()) {
+                        com.android.purebilibili.feature.video.danmaku.DanmakuSessionFactory.trimCachesForBackground(
+                            releaseParsedData = true,
+                        )
+                    }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 }
                 com.android.purebilibili.feature.home.HomeUpAvatarCacheStore.trimMemoryForBackground()
                 releaseRebuildableMemoryCaches()
@@ -519,6 +585,7 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         // 首次运行的内置默认 profile 在同一协程内先于该迁移应用（串行），
         // 保证最终生效的是内置 profile 的取值,与旧的同步路径语义一致。
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (PureApplicationRuntimeConfig.shouldBlockStartupForHomeVisualDefaultsMigration()) {
             runBlocking(Dispatchers.IO) {
                 SettingsShareService(this@PureApplication)
@@ -532,11 +599,16 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
                 SettingsManager.ensureHomeVisualDefaults(this@PureApplication)
             }
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         AppScope.ioScope.launch {
             SettingsShareService(this@PureApplication)
                 .applyBundledDefaultIfNeeded()
             SettingsManager.ensureHomeVisualDefaults(this@PureApplication)
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         }
         startupOrchestrator.runImmediate(::runStartupTask)
         startupOrchestrator.scheduleDeferred(::runStartupTask)
@@ -863,7 +935,11 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         // （BACKGROUND / MODERATE / COMPLETE）或前台临界（RUNNING_CRITICAL）时执行。
         // 壁纸调色板与封面代表色表体积可忽略，重建代价却是「解码 + Palette 聚类」，故不清理。
         if (plan.releaseDerivedCaches) {
+<<<<<<< HEAD
             if (BackgroundManager.isInBackground) {
+=======
+            if (canReleaseBackgroundVisuals()) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 com.android.purebilibili.feature.video.danmaku.DanmakuSessionFactory.trimCachesForBackground(
                     releaseParsedData = plan.clearImageMemoryCache,
                 )
@@ -875,6 +951,7 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         }
 
         // 释放 OkHttp 空闲连接与 socket 缓冲；没有活跃的后台音频播放时才做。
+<<<<<<< HEAD
 <<<<<<< HEAD
         // 清空连接池会让回前台的所有请求重新走 DNS/TCP/TLS，因此只跟随真实后台压力。
 =======
@@ -891,6 +968,15 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
                     NetworkModule.evictIdleConnections()
                 }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        // 在主线程读取播放器播放态，Socket 关闭与连接池清理派发到 IO 线程执行。
+        if (plan.releaseIdleNetworkConnections) {
+            val miniPlayer = com.android.purebilibili.feature.video.player.MiniPlayerManager.getInstanceOrNull()
+            if (miniPlayer?.needsPlaybackConnections() != true) {
+                AppScope.ioScope.launch {
+                    NetworkModule.evictIdleConnections()
+                }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             }
         }
     }
@@ -943,9 +1029,17 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         releaseBackgroundPageImages()
         _imageLoader?.memoryCache?.clear()
         com.android.purebilibili.core.plugin.feed.PublicContentImageLoader.clearMemoryCache()
+<<<<<<< HEAD
         com.android.purebilibili.feature.video.danmaku.DanmakuSessionFactory.trimCachesForBackground(
             releaseParsedData = true,
         )
+=======
+        if (canReleaseBackgroundVisuals()) {
+            com.android.purebilibili.feature.video.danmaku.DanmakuSessionFactory.trimCachesForBackground(
+                releaseParsedData = true,
+            )
+        }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         com.android.purebilibili.feature.home.HomeUpAvatarCacheStore.trimMemoryForBackground()
         releaseRebuildableMemoryCaches()
         if (plan.notifyPlayerHeavyOptimization) {
@@ -957,16 +1051,24 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
                 )
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
         NetworkModule.evictIdleConnections()
 =======
         val miniPlayer = com.android.purebilibili.feature.video.player.MiniPlayerManager.getInstanceOrNull()
         val isAudioPlaying = miniPlayer?.let { it.isActive && it.player?.isPlaying == true } ?: false
         if (!isAudioPlaying) {
+=======
+        val miniPlayer = com.android.purebilibili.feature.video.player.MiniPlayerManager.getInstanceOrNull()
+        if (miniPlayer?.needsPlaybackConnections() != true) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             AppScope.ioScope.launch {
                 NetworkModule.evictIdleConnections()
             }
         }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         Logger.d(PureApplicationRuntimeConfig.TAG, "🚨 onLowMemory, cleared all caches")
     }
 
@@ -1095,9 +1197,13 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 
                     SettingsManager.setAppIcon(this@PureApplication, DEFAULT_APP_ICON_KEY)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     SettingsManager.setAppIconDark(this@PureApplication, DEFAULT_APP_ICON_KEY)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    SettingsManager.setAppIconDark(this@PureApplication, DEFAULT_APP_ICON_KEY)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
                     com.android.purebilibili.core.store.syncAppLauncherIcon(
                         this@PureApplication,

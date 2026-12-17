@@ -26,6 +26,10 @@ import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 @Composable
 internal fun SpacePrivacySettingsScreen(
@@ -125,8 +129,13 @@ internal fun SpacePrivacySettingsContent(
             onDismissRequest = { confirmDiscard = false },
             title = { AppText(stringResource(R.string.w9v_menu_discard_title)) },
             text = { AppText(stringResource(R.string.w16b_priv_unsaved_desc)) },
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = { confirmDiscard = false; onBack() }) { AppText(localizedString(R.string.w9v_menu_discard, "放弃修改")) } },
             dismissButton = { AppTextButton(onClick = { confirmDiscard = false }) { AppText(localizedString(R.string.w11_continue_edit, "继续编辑")) } },
+=======
+            confirmButton = { AppDialogAction(onClick = { confirmDiscard = false; onBack() }) { AppText(localizedString(R.string.w9v_menu_discard, "放弃修改")) } },
+            dismissButton = { AppDialogAction(onClick = { confirmDiscard = false }) { AppText(localizedString(R.string.w11_continue_edit, "继续编辑")) } },
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         )
     }
 }

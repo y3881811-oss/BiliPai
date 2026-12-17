@@ -278,6 +278,10 @@ class HomeRegularCardMetadataTest {
     fun missingPublishTimeStaysHiddenUntilDateArrivesWithoutAddingAnotherFooterRow() {
         var video by mutableStateOf(VideoItem(bvid = "BV_publish_time_fixture"))
         val knownPubdate = 1_700_000_000L
+<<<<<<< HEAD
+=======
+        val imageWorkAllowed = mutableStateOf(false)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         rule.setContent {
             MaterialTheme {
                 CompositionLocalProvider(LocalDensity provides Density(1f, 2f)) {
@@ -285,7 +289,11 @@ class HomeRegularCardMetadataTest {
                         VideoCardDurationPublishRow(
                             durationText = "12:34:56",
                             publishTimeText = rememberVideoCardPublishTimeText(
+<<<<<<< HEAD
                                 video, enabled = true, isVisibleInWindow = false,
+=======
+                                video, enabled = true, imageWorkAllowed = imageWorkAllowed,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                             ),
                             emphasizePublishTime = false,
                             publishTimeColor = Color.Gray,

@@ -10,6 +10,11 @@ import com.android.purebilibili.core.ui.AppContentColors
 import coil3.request.crossfade
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppText
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.components.asyncListItemMotion
+import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 import com.android.purebilibili.core.ui.AppSpacingTokens
 
@@ -37,10 +42,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.People
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material.icons.outlined.Sort
 =======
 import androidx.compose.material.icons.automirrored.outlined.Sort
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import androidx.compose.material.icons.automirrored.outlined.Sort
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.core.ui.components.AppWindowAction
 import com.android.purebilibili.core.ui.components.AppWindowActionMenu
 import com.android.purebilibili.core.store.AccountSessionIdentity
@@ -74,6 +83,10 @@ import com.android.purebilibili.core.ui.UserAvatarCornerMarkBadge
 import com.android.purebilibili.core.ui.resolveUserAvatarCornerMark
 import com.android.purebilibili.core.ui.globalWallpaperAwareBackground
 import com.android.purebilibili.core.ui.rememberAppBackIcon
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.rememberAppErrorIcon
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.core.ui.AdaptiveLoadingIndicator
 import com.android.purebilibili.core.ui.AppSurfaceTokens
 import com.android.purebilibili.core.ui.components.AppButton
@@ -117,6 +130,10 @@ import kotlinx.collections.immutable.toPersistentSet
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.util.localizedString
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 // UI 状态
 @Immutable
@@ -247,6 +264,11 @@ internal fun hasMixedFollowGroupSelection(groupSets: List<Set<Long>>): Boolean {
 class FollowingListViewModel : ViewModel() {
     private val _uiState = MutableStateFlow<FollowingListUiState>(FollowingListUiState.Loading)
     val uiState = _uiState.asStateFlow()
+<<<<<<< HEAD
+=======
+    private val _ownerName = MutableStateFlow("")
+    val ownerName = _ownerName.asStateFlow()
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
     private val _isBatchUnfollowing = MutableStateFlow(false)
     val isBatchUnfollowing = _isBatchUnfollowing.asStateFlow()
@@ -312,6 +334,20 @@ class FollowingListViewModel : ViewModel() {
         loadRemainingPagesJob?.cancel()
         loadRemainingPagesJob = null
         if (!sameList) {
+<<<<<<< HEAD
+=======
+            _ownerName.value = ""
+            if (mid != identity.mid) {
+                viewModelScope.launch {
+                    val response = runCatching {
+                        NetworkModule.api.getUserCard(mid = mid, photo = false)
+                    }.getOrNull()
+                    if (currentMid == mid && response?.code == 0) {
+                        _ownerName.value = response.data?.card?.name.orEmpty()
+                    }
+                }
+            }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             removedUserMids.clear()
             nextFollowingPage = 1
             clearSelectedGroup()
@@ -349,19 +385,27 @@ class FollowingListViewModel : ViewModel() {
                     canReuseFollowingPages(cached.users, cached.total, firstPage, data.total)
                 if (!keepVerifiedPages) nextFollowingPage = 2
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val users = if (keepVerifiedPages && cached != null) {
 =======
                 val users = if (keepVerifiedPages) {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                val users = if (keepVerifiedPages) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     firstPage + cached.users.drop(firstPage.size)
                 } else {
                     firstPage
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val hasMore = if (keepVerifiedPages && cached != null) {
 =======
                 val hasMore = if (keepVerifiedPages) {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                val hasMore = if (keepVerifiedPages) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     cached.hasMore || forceRefresh && isFollowingListIncomplete(users.size, data.total)
                 } else {
                     firstPage.isNotEmpty() && isFollowingListIncomplete(firstPage.size, data.total)
@@ -728,6 +772,10 @@ fun FollowingListScreen(
     viewModel: FollowingListViewModel = viewModel()
 ) {
     val allState by viewModel.uiState.collectAsStateWithLifecycle()
+<<<<<<< HEAD
+=======
+    val ownerName by viewModel.ownerName.collectAsStateWithLifecycle()
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val groupState by viewModel.groupState.collectAsStateWithLifecycle()
     val accountIdentity by TokenManager.accountIdentity.collectAsStateWithLifecycle()
     var showGroupOrder by remember(mid, accountIdentity) { mutableStateOf(false) }
@@ -750,6 +798,14 @@ fun FollowingListScreen(
     }
     val pullRefreshState = rememberPullToRefreshState()
     val ownList = mid > 0L && mid == accountIdentity.mid
+<<<<<<< HEAD
+=======
+    val screenTitle = when {
+        ownList -> stringResource(R.string.w14_my_following)
+        ownerName.isNotBlank() -> stringResource(R.string.w14_user_following_fmt, ownerName)
+        else -> stringResource(R.string.w14_msg_tab_follow)
+    }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     var selectedGroupFilter by remember(mid, accountIdentity) { mutableStateOf<Long?>(null) }
     val selectedTag = selectedGroupFilter.takeIf { ownList }
     val uiState = if (selectedTag == null) allState else {
@@ -825,7 +881,11 @@ fun FollowingListScreen(
         topBar = {
             Column {
             AppTopBar(
+<<<<<<< HEAD
                 title = stringResource(R.string.w14_my_following),
+=======
+                title = screenTitle,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 navigationIcon = {
                     AppIconButton(onClick = onBack) {
                         AppIcon(rememberAppBackIcon(), contentDescription = stringResource(R.string.w14_back))
@@ -838,10 +898,14 @@ fun FollowingListScreen(
                                 AppWindowAction(label = stringResource(R.string.w14_fans_list), icon = Icons.Outlined.People, onClick = { onFansClick(mid) }),
                                 AppWindowAction(
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     label = stringResource(R.string.w14_follow_group_order_title), icon = Icons.Outlined.Sort,
 =======
                                     label = stringResource(R.string.w14_follow_group_order_title), icon = Icons.AutoMirrored.Outlined.Sort,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                    label = stringResource(R.string.w14_follow_group_order_title), icon = Icons.AutoMirrored.Outlined.Sort,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                     enabled = !isBatchUnfollowing,
                                     onClick = { showGroupOrder = true },
                                 ),
@@ -982,6 +1046,14 @@ fun FollowingListScreen(
                 // contentType，数据到达时是 item 原地替换，列表不会被整棵重建，首屏不跳。
                 val errorState = uiState as? FollowingListUiState.Error
                 val showInitialSkeleton = uiState is FollowingListUiState.Loading
+<<<<<<< HEAD
+=======
+                val listMotionPhase = rememberAsyncListMotionPhase(
+                    scopeKey = Triple(mid, selectedTag, searchQuery),
+                    showSkeleton = showInitialSkeleton,
+                    contentAvailable = filteredUsers.isNotEmpty(),
+                )
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
                         // Scaffold + search sit above this box; indicator at list region top.
                         AdaptivePullToRefreshBox(
@@ -1046,7 +1118,11 @@ fun FollowingListScreen(
                                             contentType = { FOLLOWING_USER_ROW_CONTENT_TYPE }
                                         ) { index ->
                                             FollowingUserRowSkeleton(
+<<<<<<< HEAD
                                                 modifier = Modifier.animateItem(),
+=======
+                                                modifier = asyncListItemMotion(listMotionPhase),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                                 slotIndex = index,
                                             )
                                         }
@@ -1061,7 +1137,27 @@ fun FollowingListScreen(
                                                 contentAlignment = Alignment.Center
                                             ) {
                                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
+<<<<<<< HEAD
                                                     AppText("😢", fontSize = MaterialTheme.typography.displaySmall.fontSize)
+=======
+                                                    AppSurface(
+                                                        shape = CircleShape,
+                                                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                                                        modifier = Modifier.size(64.dp),
+                                                    ) {
+                                                        Box(
+                                                            modifier = Modifier.fillMaxSize(),
+                                                            contentAlignment = Alignment.Center,
+                                                        ) {
+                                                            AppIcon(
+                                                                imageVector = rememberAppErrorIcon(),
+                                                                contentDescription = null,
+                                                                tint = AppContentColors.secondaryText(),
+                                                                modifier = Modifier.size(30.dp),
+                                                            )
+                                                        }
+                                                    }
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                                     Spacer(Modifier.height(AppSpacingTokens.Large))
                                                     AppText(errorState.message, color = AppContentColors.secondaryText())
                                                     Spacer(Modifier.height(AppSpacingTokens.Large))
@@ -1135,7 +1231,11 @@ fun FollowingListScreen(
                                                 isEditMode = isEditMode,
                                                 isSelected = selectedMids.contains(user.mid),
                                                 onFansClick = { onFansClick(user.mid) },
+<<<<<<< HEAD
                                                 modifier = Modifier.animateItem(),
+=======
+                                                modifier = asyncListItemMotion(listMotionPhase),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                                 onClick = {
                                                     if (isEditMode) {
                                                         selectedMids = toggleFollowingSelection(selectedMids, user.mid)
@@ -1178,7 +1278,11 @@ fun FollowingListScreen(
                                 title = { AppText(stringResource(R.string.w14_batch_unfollow_title)) },
                                 text = { AppText(stringResource(R.string.w14_batch_unfollow_confirm_fmt, selectedCount)) },
                                 confirmButton = {
+<<<<<<< HEAD
                                     AppButton(
+=======
+                                    AppDialogAction(
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                         onClick = {
                                             val targets = selectedMids.toList()
                                             scope.launch {
@@ -1202,7 +1306,11 @@ fun FollowingListScreen(
                                     }
                                 },
                                 dismissButton = {
+<<<<<<< HEAD
                                     AppTextButton(
+=======
+                                    AppDialogAction(
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                         onClick = { showBatchUnfollowConfirm = false },
                                         enabled = !isBatchUnfollowing
                                     ) {
@@ -1292,7 +1400,11 @@ fun FollowingListScreen(
                                     }
                                 },
                                 confirmButton = {
+<<<<<<< HEAD
                                     AppButton(
+=======
+                                    AppDialogAction(
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                         onClick = {
                                             groupDialogSaving = true
                                             scope.launch {
@@ -1329,7 +1441,11 @@ fun FollowingListScreen(
                                     }
                                 },
                                 dismissButton = {
+<<<<<<< HEAD
                                     AppTextButton(
+=======
+                                    AppDialogAction(
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                         onClick = { showBatchGroupDialog = false },
                                         enabled = !groupDialogSaving
                                     ) {

@@ -42,9 +42,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.android.purebilibili.R
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.animation.entrance
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.adaptiveSquircleBackground
 import com.android.purebilibili.core.ui.AppSemanticAccentRole
@@ -95,6 +98,10 @@ import com.android.purebilibili.core.ui.common.rememberClipboardCopyHandler
 import com.android.purebilibili.core.ui.components.AppPreferenceDivider as SettingsDivider
 import com.android.purebilibili.core.ui.components.AppSliderDialogPreference as SettingSliderItem
 import com.android.purebilibili.core.ui.components.AppPreferenceGroupPresentation
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.components.LocalAppPreferenceGroupPresentation
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.core.util.localizedString
 
 
@@ -114,11 +121,15 @@ internal fun SettingsCardGroup(
     content: @Composable ColumnScope.() -> Unit
 ) {
     SettingsGroup(
+<<<<<<< HEAD
         presentation = if (LocalAppUiStyle.current == AppUiStyle.MIUIX) {
             AppPreferenceGroupPresentation.CARD
         } else {
             AppPreferenceGroupPresentation.FLAT
         },
+=======
+        presentation = LocalAppPreferenceGroupPresentation.current,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     ) {
         content()
     }
@@ -269,11 +280,17 @@ internal fun SettingsRootCategoryListSection(
         }
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val completion by remember(context) {
         com.android.purebilibili.core.store.SettingsManager.getPlaybackCompletionBehavior(context)
     }.collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.PlaybackCompletionBehavior.STOP_AFTER_CURRENT)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val completion by remember(context) {
+        com.android.purebilibili.core.store.SettingsManager.getPlaybackCompletionBehavior(context)
+    }.collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.PlaybackCompletionBehavior.STOP_AFTER_CURRENT)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val dynamicColorEnabled by remember(context) {
         com.android.purebilibili.core.store.SettingsManager.getDynamicColor(context)
     }.collectAsStateWithLifecycle(initialValue = true)
@@ -311,11 +328,16 @@ internal fun SettingsRootCategoryListSection(
                         sleepFadeDurationSec = sleepFadeDurationSec,
                         loudnessEnabled = loudnessEnabled,
 <<<<<<< HEAD
+<<<<<<< HEAD
                         autoPlayEnabled = autoPlayEnabled,
 =======
                         autoPlayEnabled = autoPlayEnabled && completion ==
                             com.android.purebilibili.core.store.PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        autoPlayEnabled = autoPlayEnabled && completion ==
+                            com.android.purebilibili.core.store.PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         fallbackSubtitle = defaultSubtitle,
                     )
                     else -> defaultSubtitle
@@ -367,7 +389,11 @@ private fun SettingsCategoryContainerOrigin(
         onClick = onClick,
         first = first,
         last = false,
+<<<<<<< HEAD
         flatGroup = LocalAppUiStyle.current != AppUiStyle.MIUIX,
+=======
+        flatGroup = LocalAppPreferenceGroupPresentation.current == AppPreferenceGroupPresentation.FLAT,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         content = content,
     )
 }
@@ -1214,8 +1240,17 @@ fun FeedApiSection(
             )
         }
         SettingsAdaptiveDivider()
+<<<<<<< HEAD
         com.android.purebilibili.feature.settings.DynamicUpListVisibilityPreference()
         SettingsAdaptiveDivider()
+=======
+        com.android.purebilibili.feature.settings.DynamicReturnAutoRefreshPreference()
+        SettingsAdaptiveDivider()
+        com.android.purebilibili.feature.settings.DynamicUpListVisibilityPreference()
+        SettingsAdaptiveDivider()
+        com.android.purebilibili.feature.settings.DynamicUpUpdateRedDotPreference()
+        SettingsAdaptiveDivider()
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         com.android.purebilibili.feature.settings.DynamicUpListSortModePreference()
         SettingsAdaptiveDivider()
         SettingsItemAnchor("home.dynamic_comment_preview_visible") {
@@ -1519,12 +1554,16 @@ internal fun NetworkProxySection() {
     val context = LocalContext.current
     val siblingTints = rememberSettingsSiblingIconTints(2, paletteOffset = 2)
 <<<<<<< HEAD
+<<<<<<< HEAD
     val proxySettings by NetworkProxyStore.settings.collectAsStateWithLifecycle(
         initialValue = remember(context) { NetworkProxyStore.getSync(context) }
     )
 =======
     val proxySettings by NetworkProxyStore.settings.collectAsStateWithLifecycle()
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val proxySettings by NetworkProxyStore.settings.collectAsStateWithLifecycle()
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     var showProxyDialog by remember { mutableStateOf(false) }
 
     SettingsCardGroup {
@@ -2225,6 +2264,7 @@ private fun NetworkProxyEditDialog(
         },
         confirmButton = {
             AppDialogAction(
+<<<<<<< HEAD
                 onClick = {
                     if (canSave) {
                         onConfirm(draft)
@@ -2239,6 +2279,12 @@ private fun NetworkProxyEditDialog(
                         AppContentColors.primaryText().copy(alpha = 0.38f)
                     },
                 )
+=======
+                enabled = canSave,
+                onClick = { onConfirm(draft) },
+            ) {
+                AppText(stringResource(R.string.common_save))
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             }
         },
         dismissButton = {
@@ -2750,7 +2796,11 @@ internal fun AboutDeveloperItem(
             .width(76.dp)
             .clip(AppShapes.container(ContainerLevel.Chip))
             .clickable { uriHandler.openUri(developer.profileUrl) }
+<<<<<<< HEAD
             .padding(vertical = 4.dp),
+=======
+            .padding(horizontal = AppSpacingTokens.ExtraSmall, vertical = 4.dp),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(

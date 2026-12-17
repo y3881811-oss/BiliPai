@@ -23,16 +23,22 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.CompositingStrategy
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -60,10 +66,15 @@ internal fun ProfileExpandedAvatar(
     flingBehavior: FlingBehavior,
     onCollapse: () -> Unit,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     photoScrollConnection: NestedScrollConnection? = null,
     avatarSourceRect: androidx.compose.runtime.MutableState<androidx.compose.ui.geometry.Rect?>? = null,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    photoScrollConnection: NestedScrollConnection? = null,
+    avatarSourceRect: androidx.compose.runtime.MutableState<androidx.compose.ui.geometry.Rect?>? = null,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -76,12 +87,18 @@ internal fun ProfileExpandedAvatar(
     }
     val visible by remember(fractionProvider) { derivedStateOf { fractionProvider() > 0f } }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val previewSourceHidden = com.android.purebilibili.feature.dynamic.components.isImagePreviewSourceHidden(
         bounds = avatarSourceRect?.value,
         sourceKey = "profile_avatar_${user.mid}",
     )
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val blurCache = remember { com.android.purebilibili.core.ui.transition.BlurRenderEffectCache() }
     val blurEnabled = com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current &&
         !com.android.purebilibili.core.ui.motion.rememberSystemReduceMotion() &&
@@ -100,10 +117,14 @@ internal fun ProfileExpandedAvatar(
                         val progress = fractionProvider()
                         val circularSize = circularSizeDp(progress)
 <<<<<<< HEAD
+<<<<<<< HEAD
                         alpha = if (progress > 0f) 1f else 0f
 =======
                         alpha = if (progress > 0f && !previewSourceHidden) 1f else 0f
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        alpha = if (progress > 0f && !previewSourceHidden) 1f else 0f
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         shadowElevation = 16.dp.toPx() * progress * (1f - progress)
                         shape = RoundedCornerShape((circularSize / 2f * (1f - progress)).dp)
                         clip = true
@@ -135,7 +156,10 @@ internal fun ProfileExpandedAvatar(
                     .then(
                         if (visible) Modifier
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                             .then(
                                 if (avatarSourceRect != null) {
                                     Modifier.onGloballyPositioned { coords ->
@@ -146,7 +170,10 @@ internal fun ProfileExpandedAvatar(
                                 }
                             )
                             .then(photoScrollConnection?.let { Modifier.nestedScroll(it) } ?: Modifier)
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                             .appScrollBoundaryHaptics(listState)
                             .scrollable(listState, Orientation.Vertical, reverseDirection = true, flingBehavior = flingBehavior)
                             .clickable(onClick = onCollapse)

@@ -1,6 +1,11 @@
 // 文件路径: feature/video/screen/TabletVideoLayout.kt
 package com.android.purebilibili.feature.video.screen
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.video.ui.overlay.shouldDockTabletopDetailControls
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import com.android.purebilibili.app.StatusBarScrollableContent
 import com.android.purebilibili.app.rememberStatusBarLazyListState
@@ -14,9 +19,13 @@ import com.android.purebilibili.core.util.HapticType
 
 import com.android.purebilibili.feature.video.ui.components.RelatedVideoList
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.viewmodel.resolveReplyCount
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.feature.video.viewmodel.resolveReplyCount
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 import androidx.compose.foundation.focusGroup
 import com.android.purebilibili.core.ui.AppContentColors
@@ -35,6 +44,12 @@ import com.android.purebilibili.core.ui.common.verticalPriorityHorizontalPagerSw
 import com.android.purebilibili.core.ui.components.AppHorizontalPager as HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.layout.*
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.platform.LocalDensity
+import com.android.purebilibili.feature.video.ui.overlay.LocalTabletopDetailControls
+import com.android.purebilibili.feature.video.ui.overlay.TabletopDetailControls
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.core.ui.components.AppLazyColumn as LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -48,7 +63,10 @@ import androidx.compose.animation.core.tween
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+<<<<<<< HEAD
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
@@ -217,6 +235,7 @@ internal fun TabletSecondaryLiquidTabRow(
     isScrollInProgressProvider: () -> Boolean,
     modifier: Modifier = Modifier,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ) {
     val liquidGlassEnabled = LocalAppThemeConfig.current.liquidGlassEnabled
     AppThemeAdaptiveTabRow(
@@ -226,6 +245,8 @@ internal fun TabletSecondaryLiquidTabRow(
         centerContent = false,
         options = labels.mapIndexed { index, label -> AppSegmentOption(index, label) },
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     measurementLabels: List<String>? = null,
 ) {
     val liquidGlassEnabled = LocalAppThemeConfig.current.liquidGlassEnabled
@@ -248,7 +269,10 @@ internal fun TabletSecondaryLiquidTabRow(
         role = com.android.purebilibili.core.ui.components.AppTabRowRole.SECONDARY,
         centerContent = false,
         options = tabOptions,
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         selectedValue = selectedIndex,
         onSelectionChange = onSelected,
         // The weighted slot sits inside 16dp pane padding and beside danmaku actions;
@@ -292,6 +316,10 @@ internal fun TabletSecondaryLiquidTabRow(
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 internal fun TabletVideoLayout(
+<<<<<<< HEAD
+=======
+    sharedComments: androidx.compose.foundation.lazy.LazyListState,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     playerState: VideoPlayerState,
     uiState: VideoPlaybackUiState,
     detailContentState: VideoPlaybackUiState.Success? = null,
@@ -340,13 +368,21 @@ internal fun TabletVideoLayout(
     onPlayModeClick: () -> Unit = {},
     forceCoverOnlyOnReturn: Boolean = false,
     predictiveBackCancelRecoveryGeneration: Int = 0,
+<<<<<<< HEAD
     liveSurfaceCardTransitionEnabled: Boolean = true,
+=======
+    liveSurfaceCardTransitionEnabled: Boolean = false,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     isPlayerSurfaceReady: Boolean = true,
     primaryContentReady: Boolean = true,
     commentsContentReady: Boolean = true,
     relatedContentReady: Boolean = true,
+<<<<<<< HEAD
     videoAiSummaryEntryEnabled: Boolean = true,
     videoNoteEnabled: Boolean = true,
+=======
+    headerSettings: SettingsManager.VideoDetailHeaderSettings?,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     videoNoteDefaultCollapsed: Boolean = true,
     playerContent: (@Composable (Modifier) -> Unit)? = null,
     externalQueueTitle: String = stringResource(R.string.w10v_playlist),
@@ -356,11 +392,17 @@ internal fun TabletVideoLayout(
 ) {
     val adaptiveInfo = com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo.current
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val windowSizeClass = LocalWindowSizeClass.current
     val effectiveWidthDp = windowSizeClass.widthDp.value.toInt().takeIf { it > 0 } ?: configuration.screenWidthDp
     val effectiveHeightDp = windowSizeClass.heightDp.value.toInt().takeIf { it > 0 } ?: configuration.screenHeightDp
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val windowSizeClass = LocalWindowSizeClass.current
+    val effectiveWidthDp = windowSizeClass.widthDp.value.toInt().takeIf { it > 0 } ?: configuration.screenWidthDp
+    val effectiveHeightDp = windowSizeClass.heightDp.value.toInt().takeIf { it > 0 } ?: configuration.screenHeightDp
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val companionPane = LocalVideoCompanionPane.current
     val contentState = detailContentState ?: (uiState as? VideoPlaybackUiState.Success)
     val hasHingePartition = adaptiveInfo.shouldAvoidHinge
@@ -374,18 +416,24 @@ internal fun TabletVideoLayout(
         }
     } else adaptiveInfo.posture
 <<<<<<< HEAD
+<<<<<<< HEAD
     val layoutPolicy = remember(configuration.screenWidthDp, configuration.screenHeightDp, layoutPosture) {
         resolveTabletVideoLayoutPolicy(
             widthDp = configuration.screenWidthDp,
             foldPosture = layoutPosture,
             heightDp = configuration.screenHeightDp,
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val layoutPolicy = remember(effectiveWidthDp, effectiveHeightDp, layoutPosture) {
         resolveTabletVideoLayoutPolicy(
             widthDp = effectiveWidthDp,
             foldPosture = layoutPosture,
             heightDp = effectiveHeightDp,
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         )
     }
     var secondaryPaneModeName by rememberSaveable(bvid) {
@@ -400,7 +448,11 @@ internal fun TabletVideoLayout(
         basePrimaryRatio = layoutPolicy.primaryRatio,
         secondaryPaneMode = secondaryPaneMode
     )
+<<<<<<< HEAD
     val detailRelatedVisible = rememberDetailRelatedVisibility().isVisible()
+=======
+    val detailRelatedVisible = headerSettings?.showRelatedVideos == true
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val useThreePaneLayout = !companionPane && detailRelatedVisible &&
         LocalWindowSizeClass.current.shouldUseThreePaneLayout &&
         !layoutPolicy.useTabletopLayout
@@ -415,6 +467,7 @@ internal fun TabletVideoLayout(
     // 🖥️ [修复] 使用 LocalContext 获取 Activity，而非 playerState.context
     val context = LocalContext.current
 <<<<<<< HEAD
+<<<<<<< HEAD
     val secondaryDefaultTab by SettingsManager
         .getTabletSecondaryDefaultTab(context)
         .collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.TabletSecondaryDefaultTab.RELATED)
@@ -427,6 +480,12 @@ internal fun TabletVideoLayout(
     val theaterModePreferred by SettingsManager
         .getTabletTheaterModeEnabled(context)
         .collectAsStateWithLifecycle(initialValue = false)
+=======
+    val secondaryDefaultTab = headerSettings?.secondaryDefaultTab
+        ?: com.android.purebilibili.core.store.TabletSecondaryDefaultTab.RELATED
+    val secondaryDanmakuActionsEnabled = headerSettings?.secondaryDanmakuActions ?: true
+    val theaterModePreferred = headerSettings?.tabletTheaterMode == true
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val theaterScope = rememberCoroutineScope()
     var theaterSideCurtainOpen by rememberSaveable(bvid) { mutableStateOf(false) }
     val isTheaterMode = resolveTabletTheaterModeActive(
@@ -466,7 +525,25 @@ internal fun TabletVideoLayout(
             ?: (context as? android.content.ContextWrapper)?.baseContext as? android.app.Activity
     }
 
+<<<<<<< HEAD
     CompositionLocalProvider(LocalTabletTheaterModeController provides theaterController) {
+=======
+    // 直接测量铰链避让后的可用高度，分屏和系统栏变化时不按整窗高度猜测。
+    val density = LocalDensity.current
+    var lowerPaneHeightPx by remember { mutableIntStateOf(0) }
+    val controls = if (shouldDockTabletopDetailControls(
+            posture = adaptiveInfo.posture,
+            lowerHeightDp = (lowerPaneHeightPx / density.density).toInt(),
+            companionPane = companionPane,
+        )
+    ) {
+        remember(bvid) { TabletopDetailControls() }
+    } else null
+    CompositionLocalProvider(
+        LocalTabletTheaterModeController provides theaterController,
+        LocalTabletopDetailControls provides controls,
+    ) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     AppSplitLayout(
         secondaryPaneVisible = !effectiveSecondaryPaneHidden,
         allowCompactHeightTwoPane = true,
@@ -477,8 +554,14 @@ internal fun TabletVideoLayout(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
+<<<<<<< HEAD
                         .windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout.only(WindowInsetsSides.Top)))
                         .videoDetailBacking(MaterialTheme.colorScheme.background, wallpaperCardBackingAlpha)
+=======
+                        .then(if (controls != null) Modifier.background(Color.Black) else Modifier)
+                        .windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout.only(WindowInsetsSides.Top)))
+                        .videoDetailBacking(if (controls != null) Color.Black else MaterialTheme.colorScheme.background, wallpaperCardBackingAlpha)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 ) {
                 // 视频播放器（固定高度，不参与滚动）
 
@@ -540,6 +623,10 @@ internal fun TabletVideoLayout(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
+<<<<<<< HEAD
+=======
+                        .then(if (controls != null) Modifier.fillMaxHeight() else Modifier)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         .then(
                             if (isTheaterMode) {
                                 Modifier.videoDetailTransitionSurface(Color.Black, transitionChromeAlphaProvider)
@@ -564,10 +651,14 @@ internal fun TabletVideoLayout(
                                     resolveTabletTheaterPlayerSizeDp(
                                         availableWidthDp = availableWidthDp,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         screenHeightDp = configuration.screenHeightDp,
 =======
                                         screenHeightDp = effectiveHeightDp,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                        screenHeightDp = effectiveHeightDp,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                         isTheaterMode = isTheaterMode,
                                         useTabletopLayout = false,
                                         policyMaxWidthDp = layoutPolicy.playerMaxWidthDp,
@@ -646,9 +737,13 @@ internal fun TabletVideoLayout(
                     resolveNextWatch = playbackActions.resolveNextWatch,
                     playNextWatch = playbackActions.playNextWatch,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     playbackEnds = playbackActions.playbackEnds,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    playbackEnds = playbackActions.playbackEnds,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                     onSavePostcardToNote = playbackActions.openVideoNoteWithPostcard,
                                     onJumpToLastPlayedPart = playbackActions.jumpToLastPlayedPart,
                                     onDismissPartResumeNotice = playbackActions.dismissPartResumeNotice,
@@ -751,7 +846,11 @@ internal fun TabletVideoLayout(
                     VideoDetailSkeletonHandoff(
                         identity = bvid,
                         ready = contentState != null,
+<<<<<<< HEAD
                         entryContentReady = primaryContentReady,
+=======
+                        entryContentReady = headerSettings != null && primaryContentReady,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         loading = contentState == null && uiState is VideoPlaybackUiState.Loading,
                         modifier = Modifier
                             .weight(1f)
@@ -761,7 +860,11 @@ internal fun TabletVideoLayout(
                             .videoDetailTransitionChrome(transitionChromeAlphaProvider),
                         skeleton = { VideoDetailInfoPaneSkeleton(Modifier.fillMaxSize()) },
                     ) {
+<<<<<<< HEAD
                         if (contentState != null) {
+=======
+                        if (contentState != null && headerSettings != null) {
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                             val showSupportingInfoInPrimary =
                                 !layoutPolicy.useTabletopLayout && !companionPane
                             val relatedTabFirstInSecondary = detailRelatedVisible &&
@@ -795,8 +898,12 @@ internal fun TabletVideoLayout(
                                     }
                                 },
                                 onUpClick = onUpClick,
+<<<<<<< HEAD
                                 videoAiSummaryEntryEnabled = videoAiSummaryEntryEnabled,
                                 videoNoteEnabled = videoNoteEnabled,
+=======
+                                headerSettings = headerSettings,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 videoNoteDefaultCollapsed = videoNoteDefaultCollapsed,
                                 showRelatedVideos = companionPane && detailRelatedVisible,
                                 statusBarScrollEnabled = companionPane,
@@ -824,32 +931,65 @@ internal fun TabletVideoLayout(
         }
     },
         secondaryContent = {
+<<<<<<< HEAD
             Box(Modifier.fillMaxSize().focusGroup().videoDetailTransitionChrome(transitionChromeAlphaProvider)) {
                 // 📝 右侧：评论 / 相关推荐
+=======
+            Column(
+                Modifier.fillMaxSize()
+                    .then(
+                        if (layoutPolicy.useTabletopLayout) {
+                            Modifier.onSizeChanged { lowerPaneHeightPx = it.height }
+                        } else Modifier
+                    )
+                    .focusGroup()
+                    .videoDetailTransitionChrome(transitionChromeAlphaProvider)
+            ) {
+                controls?.Render()
+                // 右侧或悬停下屏：简介、评论与相关推荐
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 val showRelatedFirstSkeleton = !useThreePaneLayout && detailRelatedVisible &&
                     secondaryDefaultTab == com.android.purebilibili.core.store.TabletSecondaryDefaultTab.RELATED
                 VideoDetailSkeletonHandoff(
                     identity = bvid,
                     ready = contentState != null,
+<<<<<<< HEAD
                     entryContentReady = if (!showRelatedFirstSkeleton) commentsContentReady else relatedContentReady,
+=======
+                    entryContentReady = headerSettings != null &&
+                        (if (showRelatedFirstSkeleton) relatedContentReady else commentsContentReady),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     loading = contentState == null && uiState is VideoPlaybackUiState.Loading,
                     modifier = Modifier.fillMaxSize(),
                     skeleton = {
                         VideoDetailSecondaryPaneSkeleton(
                             showComments = !showRelatedFirstSkeleton,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             showDanmakuActions = secondaryDanmakuActionsEnabled,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                            showDanmakuActions = secondaryDanmakuActionsEnabled,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                             modifier = Modifier.fillMaxSize(),
                             showIntro = layoutPolicy.useTabletopLayout,
                         )
                     },
                 ) {
+<<<<<<< HEAD
                     if (contentState != null) {
                         val success = contentState
                         Box(modifier = Modifier.fillMaxSize()) {
                             TabletSecondaryContent(
+=======
+                    if (contentState != null && headerSettings != null) {
+                        val success = contentState
+                        Box(modifier = Modifier.fillMaxSize()) {
+                            TabletSecondaryContent(
+                                headerSettings = headerSettings,
+                                sharedComments = sharedComments,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 success = success,
                                 commentStateHandle = commentStateHandle,
                                 subReplyStateHandle = subReplyStateHandle,
@@ -859,6 +999,10 @@ internal fun TabletVideoLayout(
                                 commentActions = commentActions,
                                 playerState = playerState,
                                 onUpClick = onUpClick,
+<<<<<<< HEAD
+=======
+                                applyStatusBarPadding = !layoutPolicy.useTabletopLayout,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 paneMode = secondaryPaneMode,
                                 onPaneModeChange = { secondaryPaneModeName = it.name },
                                 onRelatedVideoClick = onRelatedVideoClick,
@@ -897,8 +1041,12 @@ internal fun TabletVideoLayout(
                                                 requestedSecondaryTabName = TabletSecondaryTab.OWNER_UPLOADS.name
                                             },
                                             onUpClick = onUpClick,
+<<<<<<< HEAD
                                             videoAiSummaryEntryEnabled = videoAiSummaryEntryEnabled,
                                             videoNoteEnabled = videoNoteEnabled,
+=======
+                                            headerSettings = headerSettings,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                             videoNoteDefaultCollapsed = videoNoteDefaultCollapsed,
                                             modifier = Modifier.fillMaxSize(),
                                         )
@@ -916,22 +1064,37 @@ internal fun TabletVideoLayout(
                     VideoDetailSkeletonHandoff(
                         identity = bvid,
                         ready = contentState != null,
+<<<<<<< HEAD
                         entryContentReady = relatedContentReady,
+=======
+                        entryContentReady = headerSettings != null && relatedContentReady,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         loading = contentState == null && uiState is VideoPlaybackUiState.Loading,
                         modifier = Modifier.fillMaxSize(),
                         skeleton = {
                             VideoDetailSecondaryPaneSkeleton(
                                 showComments = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 showDanmakuActions = false,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                                showDanmakuActions = false,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 modifier = Modifier.fillMaxSize(),
                             )
                         },
                     ) {
+<<<<<<< HEAD
                         if (contentState != null) {
                             TabletSecondaryContent(
+=======
+                        if (contentState != null && headerSettings != null) {
+                            TabletSecondaryContent(
+                                headerSettings = headerSettings,
+                                sharedComments = sharedComments,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 success = contentState,
                                 commentStateHandle = commentStateHandle,
                                 subReplyStateHandle = subReplyStateHandle,
@@ -980,8 +1143,12 @@ internal fun TabletVideoInfoPane(
     onDanmakuToggle: () -> Unit,
     onOwnerUploadsClick: () -> Unit,
     onUpClick: (Long) -> Unit,
+<<<<<<< HEAD
     videoAiSummaryEntryEnabled: Boolean = true,
     videoNoteEnabled: Boolean = true,
+=======
+    headerSettings: SettingsManager.VideoDetailHeaderSettings,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     videoNoteDefaultCollapsed: Boolean = true,
     modifier: Modifier = Modifier,
     showRelatedVideos: Boolean = true,
@@ -1082,13 +1249,20 @@ internal fun TabletVideoInfoPane(
         sponsorVideoLabel = success.sponsorVideoLabel,
         aiSummary = success.aiSummary,
         aiSummaryPrompt = success.aiSummaryPrompt,
+<<<<<<< HEAD
         videoAiSummaryEntryEnabled = videoAiSummaryEntryEnabled,
+=======
+        headerSettings = headerSettings,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         onRetryAiSummary = playbackActions.retryAiSummary,
         onCreateNoteDraftFromAiSummary = playbackActions.createVideoNoteDraftFromAiSummary,
         onTimestampClick = { timestamp -> playbackActions.seekTo(timestamp) },
         videoNoteState = success.videoNoteState,
         isLoggedIn = success.isLoggedIn,
+<<<<<<< HEAD
         videoNoteEnabled = videoNoteEnabled,
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         videoNoteDefaultCollapsed = videoNoteDefaultCollapsed,
         onOpenVideoNoteEditor = playbackActions.openVideoNoteEditor,
         onRetryVideoNote = playbackActions.retryVideoNote,
@@ -1127,6 +1301,12 @@ internal fun TabletVideoInfoPane(
  */
 @Composable
 internal fun TabletSecondaryContent(
+<<<<<<< HEAD
+=======
+    headerSettings: SettingsManager.VideoDetailHeaderSettings,
+    playerScroll: androidx.compose.ui.input.nestedscroll.NestedScrollConnection? = null,
+    sharedComments: androidx.compose.foundation.lazy.LazyListState,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     success: VideoPlaybackUiState.Success,
     commentStateHandle: androidx.compose.runtime.State<CommentUiState>,
     subReplyStateHandle: androidx.compose.runtime.State<SubReplyUiState>,
@@ -1167,6 +1347,7 @@ internal fun TabletSecondaryContent(
     )
     var pendingVideoShare by remember { mutableStateOf<VideoSharePayload?>(null) }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val tabs = remember(
         success.info.ugc_season,
         success.info.owner.mid,
@@ -1197,12 +1378,17 @@ internal fun TabletSecondaryContent(
         }
     }
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val tabs = rememberSecondaryTabs(
         fixedTab, introContent != null, externalQueueContent != null,
         includeRelatedTab, relatedTabFirst, success.info.ugc_season != null,
         includeOwnerUploadsTab && success.info.owner.mid > 0L,
     )
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val relatedTabIndex = tabs.indexOf(TabletSecondaryTab.RELATED).coerceAtLeast(0)
     var selectedTab by rememberSaveable(success.info.bvid, fixedTab, relatedTabFirst) {
         mutableIntStateOf(
@@ -1229,9 +1415,13 @@ internal fun TabletSecondaryContent(
     val avatarPushEnabled = com.android.purebilibili.feature.video.ui.components.rememberCommentAvatarPushEnabled()
     val context = androidx.compose.ui.platform.LocalContext.current
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val secondaryTabLabels = rememberTabletTabLabels(tabs, externalQueueTitle, success, commentState)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val secondaryTabLabels = rememberTabletTabLabels(tabs, externalQueueTitle, success, commentState, headerSettings.showCommentCount)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val uriHandler = LocalUriHandler.current
     val scope = rememberCoroutineScope()
     val latestOnRequestedTabConsumed by rememberUpdatedState(onRequestedTabConsumed)
@@ -1364,11 +1554,16 @@ internal fun TabletSecondaryContent(
             ) {
                 TabletSecondaryLiquidTabRow(
 <<<<<<< HEAD
+<<<<<<< HEAD
                     labels = tabs.map { if (it == TabletSecondaryTab.QUEUE) externalQueueTitle else it.localizedLabel() },
 =======
                     labels = secondaryTabLabels.displayLabels,
                     measurementLabels = secondaryTabLabels.measurementLabels,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    labels = secondaryTabLabels.displayLabels,
+                    measurementLabels = secondaryTabLabels.measurementLabels,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     selectedIndex = pagerState.tabSelectedPage,
                     onSelected = ::selectSecondaryTab,
                     indicatorPositionProvider = {
@@ -1395,11 +1590,16 @@ internal fun TabletSecondaryContent(
             ) {
                 AppText(
 <<<<<<< HEAD
+<<<<<<< HEAD
                     text = requireNotNull(fixedTab).label,
 =======
                     text = secondaryTabLabels.displayLabels.firstOrNull()
                         ?: requireNotNull(fixedTab).localizedLabel(),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    text = secondaryTabLabels.displayLabels.firstOrNull()
+                        ?: requireNotNull(fixedTab).localizedLabel(),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
                     modifier = Modifier.weight(1f),
@@ -1425,7 +1625,11 @@ internal fun TabletSecondaryContent(
         ) { page ->
             when (tabs[page]) {
                 TabletSecondaryTab.COMMENTS -> {
+<<<<<<< HEAD
                     val listState = rememberLazyListState()
+=======
+                    val listState = sharedComments
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     val repliesError = commentState.repliesError
                     // 首包尚未完成或正在刷新时保留骨架；真实空页不依赖控制文案或数量判断。
                     val pendingFirstLoad = commentState.replies.isEmpty() &&
@@ -1524,9 +1728,13 @@ internal fun TabletSecondaryContent(
                             )
                         } else null
                         val commentChromeBackdrop = commentChromeBackdropSource?.backdrop
+<<<<<<< HEAD
                         val hideSortHeader by remember(context) {
                             SettingsManager.getVideoDetailChromeScrollHideEnabled(context)
                         }.collectAsStateWithLifecycle(initialValue = false)
+=======
+                        val hideSortHeader = headerSettings.hideChromeOnScroll
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         val sortHeaderHeightPx = remember { mutableFloatStateOf(0f) }
                         val sortHeaderCollapsePx = remember(listState) { mutableFloatStateOf(0f) }
                         val sortHeaderScroll = rememberVideoCommentHeaderScrollConnection(
@@ -1577,6 +1785,11 @@ internal fun TabletSecondaryContent(
                                 state = listState,
                                 modifier = Modifier
                                     .fillMaxSize()
+<<<<<<< HEAD
+=======
+                                    // 列表回顶后先展开播放器，再把剩余下拉交给刷新容器。
+                                    .then(if (playerScroll != null) Modifier.nestedScroll(playerScroll) else Modifier)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                     .nestedScroll(sortHeaderScroll)
                                     .then(commentChromeBackdropSource?.modifier ?: Modifier),
                                 contentPadding = PaddingValues(
@@ -1608,7 +1821,11 @@ internal fun TabletSecondaryContent(
                             }
                             items(
                                 items = commentState.replies,
+<<<<<<< HEAD
                                 key = { "reply_${it.rpid}" },
+=======
+                                key = { it.rpid },
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 contentType = { resolveReplyItemContentType(it) }
                             ) { reply ->
                                 val menuBindings = resolveReplyMenuBindings(
@@ -1627,7 +1844,10 @@ internal fun TabletSecondaryContent(
                                 ) {
                                     ReplyItemView(
                                         avatarListState = listState.takeIf { avatarPushEnabled },
+<<<<<<< HEAD
                                         avatarItemKey = "reply_${reply.rpid}",
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                         item = reply,
                                         emoteMap = success.emoteMap,
                                         upMid = success.info.owner.mid,
@@ -1959,17 +2179,29 @@ private fun TabletCollectionPane(
                 shape = AppShapes.container(ContainerLevel.Card),
                 modifier = Modifier.fillMaxWidth()
             ) {
+<<<<<<< HEAD
                 Box(
                     modifier = Modifier
                         .width(112.dp)
                         .aspectRatio(16f / 9f)
+=======
+                val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+                Box(
+                    modifier = Modifier
+                        .width(112.dp)
+                        .aspectRatio(coverAspectRatio)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         .clip(AppShapes.container(ContainerLevel.Chip)),
                 ) {
                     PageAwareAsyncImage(
                         colorFilter = rememberContentImageDimFilter(),
                         model = com.android.purebilibili.core.util.FormatUtils.fixImageUrl(episode.arc?.pic.orEmpty()),
                         contentDescription = episode.title,
+<<<<<<< HEAD
                         contentScale = ContentScale.Crop,
+=======
+                        contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         modifier = Modifier.fillMaxSize()
                     )
                     com.android.purebilibili.feature.video.ui.components.CollectionAccessBadge(
@@ -2033,13 +2265,20 @@ private fun ScrollableVideoInfoSection(
     sponsorVideoLabel: String = "",
     aiSummary: AiSummaryData? = null,
     aiSummaryPrompt: AiSummaryPromptState? = null,
+<<<<<<< HEAD
     videoAiSummaryEntryEnabled: Boolean = true,
+=======
+    headerSettings: SettingsManager.VideoDetailHeaderSettings,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     onRetryAiSummary: () -> Unit = {},
     onCreateNoteDraftFromAiSummary: () -> Unit = {},
     onTimestampClick: (Long) -> Unit = {},
     videoNoteState: VideoNoteUiState = VideoNoteUiState(),
     isLoggedIn: Boolean = false,
+<<<<<<< HEAD
     videoNoteEnabled: Boolean = true,
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     videoNoteDefaultCollapsed: Boolean = true,
     onOpenVideoNoteEditor: () -> Unit = {},
     onRetryVideoNote: () -> Unit = {},
@@ -2062,7 +2301,10 @@ private fun ScrollableVideoInfoSection(
     modifier: Modifier = Modifier,
     ownerTrailingContent: (@Composable RowScope.() -> Unit)? = null,
 ) {
+<<<<<<< HEAD
     val context = androidx.compose.ui.platform.LocalContext.current
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val windowSizeClass = LocalWindowSizeClass.current
     val adaptiveInfo = LocalAppWindowAdaptiveInfo.current
     val systemReduceMotion = rememberSystemReduceMotion()
@@ -2083,11 +2325,16 @@ private fun ScrollableVideoInfoSection(
     LaunchedEffect(info.bvid) {
         entranceVisible = true
     }
+<<<<<<< HEAD
     val defaultInfoExpanded by remember(context) {
         SettingsManager.getVideoInfoDefaultExpanded(context)
     }.collectAsStateWithLifecycle(initialValue = false)
     val supportingInfoExpansion = key(info.bvid) { rememberSaveable { mutableStateOf<Boolean?>(null) } }
     val supportingInfoExpanded = supportingInfoExpansion.value ?: defaultInfoExpanded
+=======
+    val supportingInfoExpansion = key(info.bvid) { rememberSaveable { mutableStateOf<Boolean?>(null) } }
+    val supportingInfoExpanded = supportingInfoExpansion.value ?: headerSettings.defaultExpanded
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     var showAiSummarySheet by remember(info.bvid) { mutableStateOf(false) }
     var showNoteListSheet by remember(info.bvid) { mutableStateOf(false) }
     val introListState = rememberLazyListState()
@@ -2109,6 +2356,10 @@ private fun ScrollableVideoInfoSection(
                 spec = entranceSpec,
             ) {
                 UpInfoSection(
+<<<<<<< HEAD
+=======
+                    showFollowButton = headerSettings.showFollowButton,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     info = info,
                     onOpenLiveRoom = onOpenBilibiliLink,
                     isFollowing = isFollowing,
@@ -2132,6 +2383,10 @@ private fun ScrollableVideoInfoSection(
                 spec = entranceSpec,
             ) {
                 VideoTitleWithDesc(
+<<<<<<< HEAD
+=======
+                    headerSettings = headerSettings,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     info = info,
                     showDescriptionAndTags = !showSupportingInfo,
                     expandedOverride = if (showSupportingInfo) supportingInfoExpanded else null,
@@ -2147,8 +2402,13 @@ private fun ScrollableVideoInfoSection(
                     sponsorLabel = sponsorVideoLabel,
                     trailingStatsContent = {
                         VideoSupplementStatsActions(
+<<<<<<< HEAD
                             showAiSummary = videoAiSummaryEntryEnabled,
                             showNote = videoNoteEnabled,
+=======
+                            showAiSummary = headerSettings.showAiSummary,
+                            showNote = headerSettings.showNote,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                             onAiSummaryClick = { showAiSummarySheet = true },
                             onNoteClick = { showNoteListSheet = true },
                         )
@@ -2207,6 +2467,10 @@ private fun ScrollableVideoInfoSection(
                         }
                     }
                     com.android.purebilibili.feature.video.ui.section.VideoDescriptionAndTags(
+<<<<<<< HEAD
+=======
+                        headerSettings = headerSettings,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         info = info,
                         videoTags = videoTags,
                         expanded = supportingInfoExpanded,
@@ -2221,7 +2485,11 @@ private fun ScrollableVideoInfoSection(
         }
 
         if (showSupportingInfo &&
+<<<<<<< HEAD
             videoAiSummaryEntryEnabled &&
+=======
+            headerSettings.showAiSummary &&
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             com.android.purebilibili.feature.video.ui.section.hasAiSummaryContent(aiSummary)
         ) {
             val summaryPreview = aiSummary?.modelResult?.summary?.trim().orEmpty().ifBlank {
@@ -2443,12 +2711,18 @@ private fun TabletVideoInfoStaggeredItem(
 @Composable
 private fun TabletRelatedCarouselSkeleton(modifier: Modifier = Modifier) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate()
 =======
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
+        respectComponentMotion = false,
+    )
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val color = com.android.purebilibili.core.ui.skeleton.rememberContentSkeletonBlockColor(
         com.android.purebilibili.core.ui.skeleton.rememberSkeletonSweepState(
             animated = animationGate.active,
@@ -2480,7 +2754,11 @@ private fun TabletRelatedCarouselSkeleton(modifier: Modifier = Modifier) {
                     com.android.purebilibili.core.ui.skeleton.ContentSkeletonBlock(
                         color = color,
                         shape = AppShapes.container(ContainerLevel.Chip),
+<<<<<<< HEAD
                         modifier = Modifier.fillMaxWidth().aspectRatio(1.6f),
+=======
+                        modifier = Modifier.fillMaxWidth().aspectRatio(com.android.purebilibili.core.ui.videoCardCoverAspectRatio()),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     )
                     Spacer(Modifier.height(6.dp))
                     com.android.purebilibili.core.ui.skeleton.ContentSkeletonText(
@@ -2572,10 +2850,18 @@ private fun TabletIntroRelatedSection(
                                 onRelatedVideoClick(video.bvid, navOptions)
                             },
                     ) {
+<<<<<<< HEAD
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .aspectRatio(1.6f)
+=======
+                        val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .aspectRatio(coverAspectRatio)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 .clip(AppShapes.container(ContainerLevel.Chip))
                                 .background(MaterialTheme.colorScheme.surfaceVariant),
                         ) {
@@ -2583,7 +2869,11 @@ private fun TabletIntroRelatedSection(
                                 colorFilter = rememberContentImageDimFilter(),
                                 model = com.android.purebilibili.core.util.FormatUtils.fixImageUrl(video.pic),
                                 contentDescription = null,
+<<<<<<< HEAD
                                 contentScale = ContentScale.Crop,
+=======
+                                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 modifier = Modifier.fillMaxSize(),
                             )
                             com.android.purebilibili.core.ui.components.VideoStatusBadges(
@@ -2675,10 +2965,18 @@ private fun TabletIntroCollectionStrip(
                     modifier = Modifier.width(142.dp),
                 ) {
                     Column(modifier = Modifier.padding(8.dp)) {
+<<<<<<< HEAD
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .aspectRatio(16f / 9f)
+=======
+                        val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .aspectRatio(coverAspectRatio)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 .clip(AppShapes.container(ContainerLevel.Chip))
                                 .background(MaterialTheme.colorScheme.surfaceVariant),
                         ) {
@@ -2688,7 +2986,11 @@ private fun TabletIntroCollectionStrip(
                                     episode.arc?.pic.orEmpty(),
                                 ),
                                 contentDescription = episode.title,
+<<<<<<< HEAD
                                 contentScale = ContentScale.Crop,
+=======
+                                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 modifier = Modifier.fillMaxSize(),
                             )
                             com.android.purebilibili.feature.video.ui.components.CollectionAccessBadge(
@@ -2860,6 +3162,7 @@ private fun TabletIntroHotCommentsPreview(
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 @Composable
@@ -2875,6 +3178,8 @@ internal fun rememberTabletPanePreferences(): Pair<com.android.purebilibili.core
         secondaryDefaultTab to secondaryDanmakuActionsEnabled
     }
 }
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 
 @Composable
 private fun rememberTabletTabLabels(
@@ -2882,11 +3187,17 @@ private fun rememberTabletTabLabels(
     externalQueueTitle: String,
     success: VideoPlaybackUiState.Success,
     commentState: CommentUiState,
+<<<<<<< HEAD
 ): TabletSecondaryTabLabelSet {
     val context = LocalContext.current
     val showVideoDetailCommentCount by remember(context) {
         SettingsManager.getShowVideoDetailCommentCount(context)
     }.collectAsStateWithLifecycle(initialValue = false)
+=======
+    showVideoDetailCommentCount: Boolean,
+): TabletSecondaryTabLabelSet {
+    val context = LocalContext.current
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     val commentReplyCount = commentState.resolveReplyCount(
         subject = com.android.purebilibili.feature.video.viewmodel.CommentSubjectKey(success.info.aid),
         detailCount = success.info.stat.reply,
@@ -2951,4 +3262,7 @@ private fun rememberSecondaryTabs(
         if (hasOwnerUploads) add(TabletSecondaryTab.OWNER_UPLOADS)
     }
 }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0

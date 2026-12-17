@@ -3,6 +3,7 @@ package com.android.purebilibili.navigation3
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.compositionLocalOf
@@ -10,11 +11,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshots.Snapshot
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -32,6 +38,12 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.AppSurfaceTokens
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.transition.NavigationReturnLandingStyle
+import com.android.purebilibili.core.ui.transition.isVisibleReturnLanding
+import com.android.purebilibili.core.ui.transition.navigationReturnLanding
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.feature.settings.LocalSettingsContainerOwner
 import com.android.purebilibili.feature.settings.SettingsSharedContainerOrigin
 import com.android.purebilibili.feature.settings.SettingsSharedContainerSources
@@ -48,6 +60,18 @@ internal val LocalNavigationSharedSurfaceVisible = compositionLocalOf { true }
 /** 可随 Compose 图层同步缩放与裁切的 TextureView 表面在自身确定性容器形变期间允许保持可见；被上层子容器覆盖时仍隐藏。 */
 internal val LocalNavigationSharedTextureSurfaceVisible = compositionLocalOf { true }
 
+<<<<<<< HEAD
+=======
+/** 目标页通知共享容器“当前播放器正以可随图层缩放的实况 TextureView 渲染首帧”，供返回时延后静帧封面交接。 */
+internal class NavigationSharedLiveTextureState {
+    @Volatile
+    var active: Boolean = false
+}
+
+internal val LocalNavigationSharedLiveTextureState =
+    staticCompositionLocalOf<NavigationSharedLiveTextureState?> { null }
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 internal fun supportsNavigationSharedContainer(
     target: BiliPaiNavKey,
     owner: BiliPaiNavKey? = null,
@@ -61,11 +85,17 @@ internal fun supportsNavigationSharedContainer(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 /** 听视频横条与列表里同一视频的卡片是两个不同的返回位置。 */
 internal data class NowPlayingSharedIdentity(val bvid: String, val cid: Long)
 
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+/** 听视频横条与列表里同一视频的卡片是两个不同的返回位置。 */
+internal data class NowPlayingSharedIdentity(val bvid: String, val cid: Long)
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 internal class NavigationSharedContainerSource(
     val sources: SettingsSharedContainerSources,
     val origin: SettingsSharedContainerOrigin,
@@ -89,6 +119,7 @@ internal fun rememberNavigationSharedContainerSource(identity: Any): NavigationS
         // 只复用旧节点已卸载（未附着）的原转场 origin；同页并存多张同 bvid 活跃卡片时各自独立，
         // 避免后布局卡片覆写活跃源卡的坐标与快照层。
 <<<<<<< HEAD
+<<<<<<< HEAD
         val existing = sources.sources.values.firstOrNull {
             it.owner == owner && it.sourceIdentity == identity && it.coordinates?.isAttached != true
 =======
@@ -96,6 +127,11 @@ internal fun rememberNavigationSharedContainerSource(identity: Any): NavigationS
         val existing = Snapshot.withoutReadObservation {
             sources.detachedOrigin(owner, identity)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        // 只在实例创建时查找一次。其他卡片开始或结束转场无需使整屏列表项失效。
+        val existing = Snapshot.withoutReadObservation {
+            sources.detachedOrigin(owner, identity)
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         }
         NavigationSharedContainerSource(
             sources,
@@ -133,9 +169,13 @@ private class SharedSourceLayerHolder(
         val current = layer ?: return
         if (origin.capturedSourceLayer === current) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             origin.releaseCapturedLayer = null
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            origin.releaseCapturedLayer = null
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             origin.capturedSourceLayer = null
             origin.capturedSourceLayerWidth = 0f
             origin.capturedSourceLayerHeight = 0f
@@ -150,6 +190,7 @@ private class SharedSourceLayerHolder(
 }
 
 @Composable
+<<<<<<< HEAD
 internal fun navigationSharedContainerSourceModifier(
     source: NavigationSharedContainerSource?,
     shape: Shape,
@@ -216,11 +257,33 @@ internal fun navigationSharedContainerSourceModifier(
             layerHolder.recordedGeneration != generation ||
                 (activeBounds != null && activeBounds.deterministicGeometry && (
 =======
+=======
+internal fun Modifier.sharedContainerSourceCaptureAndHide(
+    origin: SettingsSharedContainerOrigin,
+    recordSourceLayer: Boolean = true,
+): Modifier {
+    val graphicsContext = LocalGraphicsContext.current
+    val layerHolder = remember(origin, graphicsContext) { SharedSourceLayerHolder(graphicsContext) }
+    DisposableEffect(origin, layerHolder) {
+        onDispose {
+            layerHolder.release(origin)
+            if (origin.sharedBounds == null) {
+                origin.capturedSourceBitmap = null
+            }
+        }
+    }
+    return this.drawWithContent {
+        val activeBounds = origin.sharedBounds
+        val generation = origin.captureGeneration
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         // 点击可预录首帧。被子页面覆盖后重新挂载的父转场也可以重新取得自己的图层。
         val shouldCapture = recordSourceLayer && (
             (generation > 0 && layerHolder.recordedGeneration != generation) ||
                 (activeBounds?.deterministicGeometry == true && (
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                     layerHolder.layer == null ||
                         layerHolder.recordedWidth != size.width ||
                         layerHolder.recordedHeight != size.height ||
@@ -241,13 +304,19 @@ internal fun navigationSharedContainerSourceModifier(
             origin.capturedSourceLayerWidth = size.width
             origin.capturedSourceLayerHeight = size.height
 <<<<<<< HEAD
+<<<<<<< HEAD
             origin.capturedSourceLayer = layer
 =======
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             if (origin.capturedSourceLayer !== layer) {
                 origin.capturedSourceLayer = layer
                 origin.releaseCapturedLayer = { layerHolder.release(origin) }
             }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             recordedLayer = layer
         }
         val hideForDeterministicFlight = activeBounds != null &&
@@ -255,12 +324,17 @@ internal fun navigationSharedContainerSourceModifier(
             origin.available &&
             activeBounds.destinationPlaced &&
 <<<<<<< HEAD
+<<<<<<< HEAD
             origin.resolveSourceRectInHost?.invoke() != null &&
             isDeterministicSharedSourceCardHidden(activeBounds)
 =======
             isDeterministicSharedSourceCardHidden(activeBounds) &&
             origin.resolveSourceRectInHost?.invoke() != null
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            isDeterministicSharedSourceCardHidden(activeBounds) &&
+            origin.resolveSourceRectInHost?.invoke() != null
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
         if (!hideForDeterministicFlight) {
             if (recordedLayer != null) {
                 drawLayer(recordedLayer)
@@ -268,5 +342,53 @@ internal fun navigationSharedContainerSourceModifier(
                 drawContent()
             }
         }
+<<<<<<< HEAD
     }.then(settingsSharedContainerBounds(source.origin.sharedBounds))
+=======
+    }
+}
+
+@Composable
+internal fun navigationSharedContainerSourceModifier(
+    source: NavigationSharedContainerSource?,
+    shape: Shape,
+    recordSourceLayer: Boolean = true,
+    landingStyle: NavigationReturnLandingStyle? = null,
+): Modifier {
+    if (source == null) return Modifier
+    val density = LocalDensity.current
+    val direction = LocalLayoutDirection.current
+    val updateRadius = remember(source, shape, density, direction) {
+        { coordinates: LayoutCoordinates ->
+            val radius = AppShapes.transitionCornerRadiusPx(
+                shape, Size(coordinates.size.width.toFloat(), coordinates.size.height.toFloat()), direction, density,
+            ) / density.density
+            source.origin.topRadius = radius.dp
+            source.origin.bottomRadius = radius.dp
+        }
+    }
+    SideEffect { source.origin.radiusUpdater = updateRadius }
+    return Modifier.onGloballyPositioned {
+        val origin = source.origin
+        source.ownedCoordinates = it
+        origin.coordinates = it
+        // 列表静止滚动期不逐帧算可见边界与圆角，仅在点击 capture 与共享转场激活时更新。
+        if (origin.sharedBounds != null) {
+            origin.available = source.sources.isAvailable(it, origin.depthZoomPivot)
+            updateRadius(it)
+        }
+    }.then(
+        if (landingStyle != null) {
+            Modifier.navigationReturnLanding(
+                landing = source.origin.returnLanding,
+                sharedBoundsReleased = source.origin.sharedBounds == null,
+                style = landingStyle,
+                isSourceVisible = { source.origin.coordinates.isVisibleReturnLanding() },
+            )
+        } else Modifier,
+    ).sharedContainerSourceCaptureAndHide(
+        origin = source.origin,
+        recordSourceLayer = recordSourceLayer,
+    )
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }

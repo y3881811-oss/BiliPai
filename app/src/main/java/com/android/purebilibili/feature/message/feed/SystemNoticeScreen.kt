@@ -19,6 +19,11 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import com.android.purebilibili.core.ui.components.AppIcon
 import androidx.compose.material3.MaterialTheme
 import com.android.purebilibili.core.ui.components.AppText
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.components.asyncListItemMotion
+import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import com.android.purebilibili.core.ui.components.appCombinedClickable
 import androidx.compose.runtime.*
 import com.android.purebilibili.feature.message.*
@@ -267,6 +272,14 @@ fun SystemNoticeScreen(
                 indicatorTopInset = paddingValues.calculateTopPadding(),
                 modifier = Modifier.fillMaxSize()
             ) {
+<<<<<<< HEAD
+=======
+                val listMotionPhase = rememberAsyncListMotionPhase(
+                    scopeKey = Unit,
+                    showSkeleton = uiState.isLoading,
+                    contentAvailable = uiState.items.isNotEmpty(),
+                )
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 LazyColumn(
                     state = rememberStatusBarLazyListState(),
                     modifier = Modifier.fillMaxSize().responsiveContentWidth(),
@@ -282,7 +295,11 @@ fun SystemNoticeScreen(
                             ) { index ->
                                 MessageFeedNoticeSkeleton(
                                     slotIndex = index,
+<<<<<<< HEAD
                                     modifier = Modifier.animateItem(),
+=======
+                                    modifier = asyncListItemMotion(listMotionPhase),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                 )
                             }
                         }
@@ -317,7 +334,11 @@ fun SystemNoticeScreen(
                                 contentType = { MESSAGE_FEED_CARD_CONTENT_TYPE }
                             ) { item ->
                                 val annotatedContent = rememberSystemNoticeAnnotatedContent(item.content)
+<<<<<<< HEAD
                                 MessageFeedCard(modifier = Modifier.fillMaxWidth().animateItem()
+=======
+                                MessageFeedCard(modifier = asyncListItemMotion(listMotionPhase).fillMaxWidth()
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                                     .appCombinedClickable(onClick = {}, onLongClick = { pendingDelete = item.id })
                                     .messageSecondaryClick { pendingDelete = item.id }) {
                                     Column(

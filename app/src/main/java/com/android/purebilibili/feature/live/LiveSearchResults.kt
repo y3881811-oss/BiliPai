@@ -7,6 +7,10 @@ import androidx.compose.runtime.setValue
 import com.android.purebilibili.data.repository.LIVE_SEARCH_PAGE_SIZE
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.util.toUserFriendlyMessage
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 import kotlinx.coroutines.launch
 import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
@@ -65,18 +69,31 @@ internal class LiveSearchResults<T> {
             result
                 .onSuccess { (newItems, count) ->
                     requests.succeed(request)
+<<<<<<< HEAD
                     items = (if (reset) newItems else items + newItems).distinctBy(itemKey)
                     if (reset || count != null) total = count
                     nextPage = request.page + 1
                     hasMore = newItems.isNotEmpty() && (
+=======
+                    val previousSize = items.size
+                    items = (if (reset) newItems else items + newItems).distinctBy(itemKey)
+                    if (reset || count != null) total = count
+                    nextPage = request.page + 1
+                    hasMore = newItems.isNotEmpty() && (reset || items.size > previousSize) && (
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                         total?.let { items.size < it }
                             ?: (newItems.size == LIVE_SEARCH_PAGE_SIZE)
                         )
                 }
                 .onFailure {
                     requests.fail(request)
+<<<<<<< HEAD
                     if (reset) error = it.message ?: localizedString(R.string.w12_live_search_failed, "直播搜索失败")
                     else moreError = it.message ?: localizedString(R.string.w12_load_more_failed, "加载更多失败")
+=======
+                    if (reset) error = it.toUserFriendlyMessage(localizedString(R.string.w12_live_search_failed, "直播搜索失败"))
+                    else moreError = it.toUserFriendlyMessage(localizedString(R.string.w12_load_more_failed, "加载更多失败"))
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
                 }
             loading = false
             loadingMore = false

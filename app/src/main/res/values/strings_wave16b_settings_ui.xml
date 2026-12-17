@@ -129,10 +129,14 @@
     <string name="w16b_recipe_pb_title">快速播放配方</string>
     <string name="w16b_recipe_reset_pb">恢复默认播放</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w16b_recipe_reset_pb_sub">还原环境光与手势默认值</string>
 =======
     <string name="w16b_recipe_reset_pb_sub">查看并还原播放配方修改的选项</string>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    <string name="w16b_recipe_reset_pb_sub">查看并还原播放配方修改的选项</string>
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     <string name="w16b_recipe_reset_pb_msg">已恢复默认播放配方项</string>
     <string name="w16b_recipe_custom_pb">已自定义的播放项</string>
     <string name="w16b_modified_cnt_fmt">已改 %1$d 项</string>
@@ -405,6 +409,13 @@
     <string name="w16b_storage_usage">存储使用情况</string>
     <string name="w16b_cache_measuring">正在统计缓存占用…</string>
     <string name="w16b_cache_disk_mem_fmt">可回收磁盘 %1$s · 内存约 %2$s</string>
+<<<<<<< HEAD
+=======
+    <string name="w16b_cache_disk_only_fmt">可回收磁盘 %1$s</string>
+    <string name="w16b_cache_mem_only_fmt">内存约 %1$s</string>
+    <string name="w16b_cache_expand_desc">展开说明</string>
+    <string name="w16b_cache_collapse_desc">收起说明</string>
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     <string name="w16b_dev_storage_measuring">设备存储统计中</string>
     <string name="w16b_dev_and_cache_fmt">%1$s；应用缓存 %2$s</string>
     <string name="w16b_rebuildable">可重建</string>

@@ -1209,7 +1209,12 @@ private fun PosterGridCard(
             text = item.title,
             modifier = Modifier.padding(top = 5.dp),
             style = MaterialTheme.typography.bodyMedium,
+<<<<<<< HEAD
             maxLines = 1,
+=======
+            minLines = 2,
+            maxLines = 2,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             overflow = TextOverflow.Ellipsis,
         )
         AppText(
@@ -1254,7 +1259,12 @@ private fun SearchPosterCard(
             text = plainSearchTitle(item),
             modifier = Modifier.padding(top = 5.dp),
             style = MaterialTheme.typography.bodyMedium,
+<<<<<<< HEAD
             maxLines = 1,
+=======
+            minLines = 2,
+            maxLines = 2,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             overflow = TextOverflow.Ellipsis,
         )
         AppText(
@@ -1295,16 +1305,43 @@ private fun PosterImage(
         if (badge.isNotBlank()) {
             BangumiBadge(text = badge, modifier = Modifier.align(Alignment.TopEnd).padding(6.dp))
         }
+<<<<<<< HEAD
         if (bottomBadge.isNotBlank()) {
             BangumiBadge(
                 text = bottomBadge,
                 modifier = Modifier.align(Alignment.BottomStart).padding(6.dp),
                 singleLine = true,
+=======
+        val displayedBottomBadge = remember(bottomBadge) {
+            keepBangumiScheduleTextTogether(bottomBadge)
+        }
+        if (displayedBottomBadge.isNotBlank()) {
+            BangumiBadge(
+                text = displayedBottomBadge,
+                modifier = Modifier.align(Alignment.BottomStart).padding(6.dp),
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             )
         }
     }
 }
 
+<<<<<<< HEAD
+=======
+private val BANGUMI_WEEKLY_SCHEDULE_PATTERN = Regex("每周[一二三四五六日天]")
+private val BANGUMI_SCHEDULE_TIME_PATTERN = Regex("\\d{1,2}:\\d{2}")
+
+private fun keepBangumiScheduleTextTogether(text: String): String {
+    if (text.isBlank()) return text
+    return text
+        .replace(BANGUMI_WEEKLY_SCHEDULE_PATTERN) { match ->
+            match.value.toList().joinToString("\u2060")
+        }
+        .replace(BANGUMI_SCHEDULE_TIME_PATTERN) { match ->
+            match.value.toList().joinToString("\u2060")
+        }
+}
+
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 @Composable
 private fun FollowPosterCard(
     item: FollowBangumiItem,
@@ -1338,7 +1375,12 @@ private fun FollowPosterCard(
             item.title,
             modifier = Modifier.padding(top = 5.dp),
             style = MaterialTheme.typography.bodyMedium,
+<<<<<<< HEAD
             maxLines = 1,
+=======
+            minLines = 2,
+            maxLines = 2,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             overflow = TextOverflow.Ellipsis,
         )
         item.progress.ifBlank { item.newEp?.indexShow.orEmpty() }.takeIf { it.isNotBlank() }?.let { subtitle ->
@@ -1388,7 +1430,12 @@ private fun TimelineEpisodeCard(
             episode.title,
             modifier = Modifier.padding(top = 5.dp),
             style = MaterialTheme.typography.bodyMedium,
+<<<<<<< HEAD
             maxLines = 1,
+=======
+            minLines = 2,
+            maxLines = 2,
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             overflow = TextOverflow.Ellipsis,
         )
         resolveTimelineEpisodeUpdateLabel(episode).takeIf(String::isNotBlank)?.let { updateLabel ->

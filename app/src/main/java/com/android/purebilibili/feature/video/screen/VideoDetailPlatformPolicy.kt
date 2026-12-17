@@ -234,11 +234,20 @@ internal fun shouldApplyStatusBarPaddingToVideoPlayerChrome(
 
 internal fun shouldRestoreSystemBarsDuringVideoDetailExitTransition(
     isExitTransitionInProgress: Boolean,
+<<<<<<< HEAD
     isActuallyLeaving: Boolean
 ): Boolean {
     if (!isExitTransitionInProgress) return false
     if (isActuallyLeaving) return false
     return true
+=======
+    isActuallyLeaving: Boolean,
+    isCommittedCardReturn: Boolean = false,
+): Boolean {
+    if (!isExitTransitionInProgress) return false
+    if (isActuallyLeaving) return false
+    return isCommittedCardReturn
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
 }
 
 /**
@@ -513,10 +522,14 @@ internal fun resolveIsPlayerCollapsed(
     collapseTolerancePx: Float = 10f
 ): Boolean {
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (!swipeHidePlayerEnabled) return false
 =======
     if (!swipeHidePlayerEnabled || videoHeightPx <= collapseTolerancePx) return false
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    if (!swipeHidePlayerEnabled || videoHeightPx <= collapseTolerancePx) return false
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     return playerHeightOffsetPx <= (-videoHeightPx + collapseTolerancePx)
 }
 
@@ -609,12 +622,22 @@ internal fun resolvePhoneFullscreenEnterOrientation(
     isVerticalVideo: Boolean,
     preferPortraitForFlatFoldable: Boolean = false
 ): Int? {
+<<<<<<< HEAD
+=======
+    @Suppress("UNUSED_PARAMETER")
+    val ignoredVerticalVideo = isVerticalVideo
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
     return when (fullscreenMode) {
         com.android.purebilibili.core.store.FullscreenMode.NONE -> null
         com.android.purebilibili.core.store.FullscreenMode.VERTICAL -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         com.android.purebilibili.core.store.FullscreenMode.HORIZONTAL -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         com.android.purebilibili.core.store.FullscreenMode.AUTO -> {
+<<<<<<< HEAD
             if (isVerticalVideo || preferPortraitForFlatFoldable) ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+=======
+            // 竖屏视频已有独立的「竖屏」按钮和上滑手势进入竖屏全屏，点击全屏按钮直接进入横屏全屏。
+            if (preferPortraitForFlatFoldable) ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+>>>>>>> a6fabf8509623dae3eb2d5407bb831f4ceac55f0
             else ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         }
     }
