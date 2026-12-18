@@ -227,7 +227,11 @@ internal fun PlayerSettingsRow(
         if (icon == null) {
             PiliPlusDanmakuSettingsIcon(size = 20.dp, tint = iconTint)
         } else {
+<<<<<<< HEAD
             Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(20.dp), tint = iconTint)
+=======
+            AppIcon(imageVector = icon, contentDescription = null, modifier = Modifier.size(20.dp), tint = iconTint)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         }
     }
     val rowModifier = Modifier.fillMaxWidth()
@@ -282,7 +286,11 @@ internal fun PlayerSettingsPopupRow(
                 title = title,
                 subtitle = current,
                 trailing = {
+<<<<<<< HEAD
                     Icon(
+=======
+                    AppIcon(
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         imageVector = Icons.Outlined.ExpandMore,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -362,7 +370,11 @@ internal fun PlayerSettingsSelectionRow(
     ListItem(
         headlineContent = { Text(title, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (enabled) 1f else 0.38f)) },
         supportingContent = if (subtitle != null) ({ Text(subtitle, style = MaterialTheme.typography.bodySmall) }) else null,
+<<<<<<< HEAD
         trailingContent = { if (selected) Icon(Icons.Outlined.Done, null, tint = MaterialTheme.colorScheme.primary) },
+=======
+        trailingContent = { if (selected) AppIcon(Icons.Outlined.Done, null, tint = MaterialTheme.colorScheme.primary) },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         modifier = rowModifier,
         // 玻璃容器接管时透出父容器；其他场景保留原生列表底色。
         colors = ListItemDefaults.colors(

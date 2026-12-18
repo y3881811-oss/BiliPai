@@ -8,6 +8,10 @@ import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
 import android.os.Build
+<<<<<<< HEAD
+=======
+import android.os.SystemClock
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.foundation.layout.Column
 import com.android.purebilibili.core.ui.AppAlertDialog as AlertDialog
 import com.android.purebilibili.core.ui.components.AppOutlinedTextField as OutlinedTextField
@@ -34,6 +38,11 @@ import com.android.purebilibili.feature.plugin.PlaybackCdnPreference
 import com.android.purebilibili.feature.plugin.applyPlaybackCdnPreference
 import com.android.purebilibili.feature.plugin.buildPlaybackCdnCandidates
 import com.android.purebilibili.feature.plugin.selectPlaybackCdnUrl
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.audio.player.PlaybackSleepTimer
+import com.android.purebilibili.feature.video.player.MiniPlayerManager
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.feature.video.ui.pager.buildPortraitCachedMediaSourceFactory
 import com.android.purebilibili.feature.web.WebViewScreen
 import kotlinx.coroutines.launch
@@ -196,6 +205,7 @@ fun rememberPiliPlayerMenuSession(
         }.collectAsStateWithLifecycle(initialValue = 0).value
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val savedBackgroundEnabled by remember(context) { SettingsManager.getBackgroundPlaybackEnabled(context) }
         .collectAsStateWithLifecycle(
             initialValue = remember(context) { SettingsManager.getBackgroundPlaybackEnabledSync(context) }
@@ -204,6 +214,11 @@ fun rememberPiliPlayerMenuSession(
         .collectAsStateWithLifecycle(
             initialValue = remember(context) { !SettingsManager.getStopPlaybackOnExitSync(context) && SettingsManager.getBackgroundPlaybackEnabledSync(context) }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val savedBackgroundEnabled by remember(context) { SettingsManager.effectiveBackgroundPlayback(context) }
+        .collectAsStateWithLifecycle(
+            initialValue = remember(context) { !SettingsManager.getStopPlaybackOnExitSync(context) && SettingsManager.getBackgroundPlaybackEnabledSync(context) }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         )
     val backgroundManager = remember(context) { com.android.purebilibili.feature.video.player.MiniPlayerManager.getInstance(context) }
     val backgroundKey = if (player != null && backgroundManager.isPlayerManaged(player) && backgroundManager.isLiveMode) {
@@ -294,6 +309,7 @@ fun rememberPiliPlayerMenuSession(
     var editedVideo by remember(player, bvid, cid, videoUrl) { mutableStateOf(videoUrl) }
     var editedAudio by remember(player, bvid, cid, audioUrl) { mutableStateOf(audioUrl) }
     var showReport by remember(bvid, aid) { mutableStateOf(false) }
+<<<<<<< HEAD
     val sleepTimer = remember(player, context) { player?.let { PiliPlayerSleepTimer.forPlayer(it, context) } }
     val timerMinutes by remember(sleepTimer) {
         sleepTimer?.minutes ?: kotlinx.coroutines.flow.MutableStateFlow<Int?>(null)
@@ -307,6 +323,19 @@ fun rememberPiliPlayerMenuSession(
     }
     SideEffect {
         exitApp?.let { sleepTimer?.exitApp = it }
+=======
+    val miniPlayerManager = remember(context) { MiniPlayerManager.getInstance(context) }
+    val activeLocalSleepTimer by miniPlayerManager.sleepTimer.collectAsStateWithLifecycle()
+    val activeSleepTimer = activeLocalSleepTimer?.takeIf { player != null && it.player === player }?.timer
+    val timerMinutes = (activeSleepTimer as? PlaybackSleepTimer.Countdown)?.minutes
+    val waitForCurrentEnd = activeSleepTimer is PlaybackSleepTimer.AfterCurrent
+    val timerActivity = remember(context) { context.findPiliActivity() }
+    LaunchedEffect(miniPlayerManager, timerActivity) {
+        miniPlayerManager.attachSleepTimerActivity(timerActivity)
+    }
+    LaunchedEffect(miniPlayerManager, exitApp) {
+        exitApp?.let { miniPlayerManager.sleepTimerExitApp = it }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     if (editUrls) {
@@ -409,6 +438,7 @@ fun rememberPiliPlayerMenuSession(
         onDownloadVideo = actions.onDownloadVideo,
         sleepTimerMinutes = timerMinutes,
         onSleepTimerChange = { minutes ->
+<<<<<<< HEAD
             if (sleepTimer != null) sleepTimer.setTimer(minutes)
             else AppStatusPillBus.showOrToast(context, context.getString(R.string.w9v_no_active_player))
         },
@@ -426,6 +456,39 @@ fun rememberPiliPlayerMenuSession(
         sleepExitApp = exitApp ?: sleepTimer?.exitApp ?: false,
         onSleepExitAppChange = { value ->
             sleepTimer?.exitApp = value
+=======
+            if (player != null) {
+                val timer = minutes?.takeIf { it > 0 }?.let {
+                    PlaybackSleepTimer.Countdown(it, SystemClock.elapsedRealtime() + it * 60_000L)
+                }
+                miniPlayerManager.setSleepTimer(player, timer)
+            } else {
+                AppStatusPillBus.showOrToast(context, context.getString(R.string.w9v_no_active_player))
+            }
+        },
+        sleepWaitForCurrentVideoEnd = waitForCurrentEnd,
+        onSleepWaitForCurrentVideoEndChange = { enabled ->
+            if (player == null) {
+                AppStatusPillBus.showOrToast(context, context.getString(R.string.w9v_no_active_player))
+            } else if (enabled) {
+                miniPlayerManager.sleepTimerExitApp = exitApp ?: false
+                if (shouldFinishWaitingForCurrentVideoEnd(
+                        playbackState = player.playbackState,
+                        hasError = player.playerError != null,
+                    )
+                ) {
+                    miniPlayerManager.triggerSleepAfterCurrentNow(player)
+                } else {
+                    miniPlayerManager.setSleepTimer(player, PlaybackSleepTimer.AfterCurrent(bvid, cid))
+                }
+            } else {
+                miniPlayerManager.setSleepTimer(player, null)
+            }
+        },
+        sleepExitApp = exitApp ?: miniPlayerManager.sleepTimerExitApp,
+        onSleepExitAppChange = { value ->
+            miniPlayerManager.sleepTimerExitApp = value
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             scope.launch { PiliPlayerMenuStore.setSleepExitApp(context, value) }
         },
         cdnServiceLabels = cdnLabels,

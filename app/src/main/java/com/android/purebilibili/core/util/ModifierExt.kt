@@ -9,15 +9,19 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.skeleton.skeletonBackground
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalView
 import com.android.purebilibili.core.theme.AppUiStyle
 import com.android.purebilibili.core.theme.LocalAppUiStyle
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 /**
  * 骨架屏闪光特效 Modifier（深浅色主题自适应）。
@@ -34,6 +38,8 @@ fun Modifier.shimmerEffect(): Modifier = composed {
 
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 // =============================================================================
 //  [问题2修复] 防抖点击 - 防止快速点击导致双重导航
 // =============================================================================
@@ -111,6 +117,7 @@ fun <T> rememberDebounceCallback(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /**
  * 视频网格骨架（历史列表等）。
  * 使用与首页一致的绘制阶段扫光，保留封面尺寸。
@@ -135,6 +142,8 @@ fun VideoGridItemSkeleton(
 
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 // =============================================================================
 //  Android 特有功能：触觉反馈 + 弹性点击
 // =============================================================================

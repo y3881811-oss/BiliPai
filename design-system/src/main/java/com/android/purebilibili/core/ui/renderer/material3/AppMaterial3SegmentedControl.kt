@@ -2,11 +2,25 @@ package com.android.purebilibili.core.ui.renderer.material3
 
 import com.android.purebilibili.core.ui.AppContentColors
 
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.platform.LocalDensity
+=======
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import com.android.purebilibili.core.ui.components.appHorizontalScroll as horizontalScroll
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.wrapContentWidth
@@ -17,7 +31,13 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.Tab
 import androidx.compose.runtime.Composable
+<<<<<<< HEAD
 import androidx.compose.runtime.remember
+=======
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -27,15 +47,30 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.Dp
+<<<<<<< HEAD
 import androidx.compose.ui.unit.dp
+=======
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import com.android.purebilibili.core.ui.AppChromeSizeTokens
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.core.ui.components.AppTabRowIndicatorPresentation
 import com.android.purebilibili.core.ui.components.AppSegmentOption
 import com.android.purebilibili.core.ui.components.AppSegmentedControlColors
 import com.android.purebilibili.core.ui.components.AppPrimaryScrollableTabRow
 import com.android.purebilibili.core.ui.components.AppPrimaryTabRow
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.resolveAppSegmentedLabelFontSize
 import com.android.purebilibili.core.ui.components.resolveAppSegmentedSelectionIndex
 import com.android.purebilibili.core.ui.components.resolveAppTabSlotGeometry
+=======
+import com.android.purebilibili.core.ui.resolveAppSegmentedControlSlotLayout
+import com.android.purebilibili.core.ui.components.resolveAppSegmentedLabelFontSize
+import com.android.purebilibili.core.ui.components.resolveAppSegmentedSelectionIndex
+import com.android.purebilibili.core.ui.components.resolveAppTabSlotGeometry
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filter
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 @Composable
 internal fun <T> AppMaterial3SegmentedControl(
@@ -56,6 +91,7 @@ internal fun <T> AppMaterial3SegmentedControl(
     val resolvedLabelFontSize = if (labelFontSize.isSpecified) labelFontSize else resolveAppSegmentedLabelFontSize(
         MaterialTheme.typography.labelLarge.fontSize, options.size, longestLabelLength
     )
+<<<<<<< HEAD
     BoxWithConstraints(
         modifier = if (itemWidth != null) {
             modifier.width(itemWidth * options.size + containerHorizontalPadding * 2)
@@ -103,6 +139,135 @@ internal fun <T> AppMaterial3SegmentedControl(
             }
         }
     }
+=======
+    val labelStyle = MaterialTheme.typography.labelLarge.copy(
+        fontSize = resolvedLabelFontSize,
+        fontWeight = FontWeight.SemiBold,
+    )
+    val segmentedContentPadding = SegmentedButtonDefaults.ContentPadding
+    val layoutDirection = LocalLayoutDirection.current
+    val horizontalLabelPadding =
+        segmentedContentPadding.calculateStartPadding(layoutDirection) +
+            segmentedContentPadding.calculateEndPadding(layoutDirection)
+    // Material 3 reserves the icon slot even when the optional check icon is omitted.
+    val iconSlotWidth = SegmentedButtonDefaults.IconSize + 8.dp
+    val showsCheckIcon = itemWidth == null && options.size <= 3
+    val iconAllowance = if (showsCheckIcon) iconSlotWidth else iconSlotWidth / 2
+    val textMeasurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val measuredItemWidths = remember(
+        options, labelStyle, textMeasurer, density, horizontalLabelPadding, iconAllowance,
+    ) {
+        options.map { option ->
+            with(density) {
+                val labelWidthPx = textMeasurer.measure(
+                    text = option.label,
+                    style = labelStyle,
+                    maxLines = 1,
+                    softWrap = false,
+                ).size.width
+                labelWidthPx.toDp() + horizontalLabelPadding + iconAllowance
+            }
+        }
+    }
+    val requiredItemWidth = measuredItemWidths.maxOrNull() ?: 0.dp
+    val fixedShellItemWidth = itemWidth?.let { maxOf(it, requiredItemWidth) }
+    val scrollState = rememberScrollState()
+    val motionEnabled = com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current
+    val selectedIndex = resolveAppSegmentedSelectionIndex(options, selectedValue)
+    BoxWithConstraints(
+        modifier = if (itemWidth != null) {
+            modifier.width(fixedShellItemWidth!! * options.size + containerHorizontalPadding * 2)
+        } else modifier.fillMaxWidth(),
+    ) {
+        val itemOverlap = if (itemWidth != null) 0.dp else SegmentedButtonDefaults.BorderWidth
+        val slotSpacing = -itemOverlap
+        val layout = resolveAppSegmentedControlSlotLayout(
+            optionCount = options.size,
+            maxWidth = maxWidth,
+            containerHorizontalPadding = containerHorizontalPadding,
+            fixedItemWidth = itemWidth,
+            measuredItemWidths = measuredItemWidths,
+            itemSpacing = slotSpacing,
+        )
+        LaunchedEffect(
+            selectedIndex, layout.itemWidth, layout.horizontalPadding, layout.scrollable,
+            slotSpacing, motionEnabled, density,
+        ) {
+            if (!layout.scrollable) return@LaunchedEffect
+            snapshotFlow { scrollState.maxValue to scrollState.viewportSize }
+                .filter { (maxScroll, viewport) -> maxScroll != Int.MAX_VALUE && viewport > 0 }
+                .collectLatest { (maxScroll, viewport) ->
+                    val left = with(density) {
+                        (
+                            layout.horizontalPadding +
+                                (layout.itemWidth + slotSpacing) * selectedIndex
+                            ).roundToPx()
+                    }
+                    val right = left + with(density) { layout.itemWidth.roundToPx() }
+                    val offset = scrollState.value
+                    val target = when {
+                        right - left >= viewport -> left
+                        left < offset -> left
+                        right > offset + viewport -> right - viewport
+                        else -> offset
+                    }.coerceIn(0, maxScroll)
+                    if (target != offset) {
+                        if (motionEnabled) scrollState.animateScrollTo(target) else scrollState.scrollTo(target)
+                    }
+                }
+        }
+        Box(
+            modifier = Modifier
+                .width(layout.viewportWidth)
+                .then(if (height != null) Modifier.height(height) else Modifier)
+                .horizontalScroll(scrollState, enabled = layout.scrollable),
+        ) {
+            SingleChoiceSegmentedButtonRow(
+                modifier = Modifier
+                    .width(layout.contentWidth)
+                    .padding(horizontal = layout.horizontalPadding)
+                    .then(if (height != null) Modifier.height(height) else Modifier),
+                space = itemOverlap,
+            ) {
+                options.forEachIndexed { index, option ->
+                    val selected = option.value == selectedValue
+                    SegmentedButton(
+                        selected = selected,
+                        onClick = { onSelectionChange(option.value) },
+                        enabled = enabled,
+                        shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
+                        colors = SegmentedButtonDefaults.colors(
+                            activeContainerColor = colors.activeContainerColor,
+                            activeContentColor = colors.activeContentColor,
+                            inactiveContainerColor = Color.Transparent,
+                            inactiveContentColor = colors.inactiveContentColor,
+                            disabledActiveContainerColor = colors.activeContainerColor.copy(alpha = 0.35f),
+                            disabledActiveContentColor = colors.activeContentColor.copy(alpha = 0.55f),
+                            disabledInactiveContainerColor = Color.Transparent,
+                            disabledInactiveContentColor = colors.inactiveContentColor.copy(alpha = 0.45f),
+                        ),
+                        border = SegmentedButtonDefaults.borderStroke(color = MaterialTheme.colorScheme.outline),
+                        modifier = Modifier.weight(1f)
+                            .then(if (height != null) Modifier.height(height) else Modifier),
+                        contentPadding = segmentedContentPadding,
+                        icon = {
+                            if (showsCheckIcon) {
+                                SegmentedButtonDefaults.Icon(active = selected)
+                            }
+                        },
+                    ) {
+                        Text(
+                            text = option.label,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            style = labelStyle,
+                        )
+                    }
+                }
+            }
+        }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 }
 
@@ -152,21 +317,51 @@ internal fun <T> AppMaterial3TabRow(
     // their own sizing; equal-width hit targets and Tab layout stay unchanged.
     val textMeasurer = rememberTextMeasurer()
     val density = LocalDensity.current
+<<<<<<< HEAD
     val labelSizes = remember(options, selectedValue, textMeasurer, labelStyle) {
         options.map { option ->
             textMeasurer.measure(
                 text = option.label,
                 style = labelStyle.copy(
                     fontWeight = if (option.value == selectedValue) FontWeight.SemiBold else FontWeight.Medium,
+=======
+    val labelSizes = remember(options, textMeasurer, labelStyle) {
+        options.map { option ->
+            val medium = textMeasurer.measure(
+                text = option.label,
+                style = labelStyle.copy(
+                    fontWeight = FontWeight.Medium,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 ),
                 maxLines = 1,
                 softWrap = false,
             ).size
+<<<<<<< HEAD
+=======
+            val semiBold = textMeasurer.measure(
+                text = option.label,
+                style = labelStyle.copy(
+                    fontWeight = FontWeight.SemiBold,
+                ),
+                maxLines = 1,
+                softWrap = false,
+            ).size
+            IntSize(
+                width = maxOf(medium.width, semiBold.width),
+                height = maxOf(medium.height, semiBold.height),
+            )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         }
     }
     val labelContentWidths = remember(labelSizes, density) {
         with(density) { labelSizes.map { it.width.toDp() } }
     }
+<<<<<<< HEAD
+=======
+    val measuredTabItemWidths = labelContentWidths.map { labelWidth ->
+        maxOf(AppChromeSizeTokens.MinimumTouchTarget, labelWidth + 32.dp)
+    }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val labelContentHeight = with(density) { labelSizes.maxOfOrNull { it.height }?.toDp() }
     val tabs: @Composable (Dp?) -> Unit = { slotWidth ->
         options.forEach { option ->
@@ -213,6 +408,7 @@ internal fun <T> AppMaterial3TabRow(
         }
     }
     if (fixedItemWidth != null) {
+<<<<<<< HEAD
         BoxWithConstraints(
             modifier = modifier.width(fixedItemWidth * options.size + containerHorizontalPadding * 2),
             contentAlignment = if (centerContent) Alignment.Center else Alignment.CenterStart,
@@ -221,6 +417,29 @@ internal fun <T> AppMaterial3TabRow(
                 options.size, fixedItemWidth, containerHorizontalPadding, maxWidth, scrollable,
             )
             if (scrollable) {
+=======
+        val fixedShellItemWidth = maxOf(
+            fixedItemWidth,
+            measuredTabItemWidths.maxOrNull() ?: 0.dp,
+        )
+        BoxWithConstraints(
+            modifier = modifier.width(fixedShellItemWidth * options.size + containerHorizontalPadding * 2),
+            contentAlignment = if (centerContent) Alignment.Center else Alignment.CenterStart,
+        ) {
+            val slotLayout = resolveAppSegmentedControlSlotLayout(
+                optionCount = options.size,
+                maxWidth = maxWidth,
+                containerHorizontalPadding = containerHorizontalPadding,
+                fixedItemWidth = fixedItemWidth,
+                measuredItemWidths = measuredTabItemWidths,
+                itemSpacing = 0.dp,
+            )
+            val effectiveScrollable = scrollable || slotLayout.scrollable
+            val geometry = resolveAppTabSlotGeometry(
+                options.size, slotLayout.itemWidth, containerHorizontalPadding, maxWidth, effectiveScrollable,
+            )
+            if (effectiveScrollable) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 AppPrimaryScrollableTabRow(
                     selectedTabIndex = selectedIndex,
                     modifier = Modifier.width(geometry.containerWidth),
@@ -265,6 +484,7 @@ internal fun <T> AppMaterial3TabRow(
             )
         }
     } else {
+<<<<<<< HEAD
         AppPrimaryTabRow(
             selectedTabIndex = selectedIndex,
             modifier = modifier.fillMaxWidth().padding(horizontal = containerHorizontalPadding),
@@ -274,5 +494,40 @@ internal fun <T> AppMaterial3TabRow(
             labelContentHeight = labelContentHeight,
             tabs = { tabs(null) },
         )
+=======
+        BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+            val slotLayout = resolveAppSegmentedControlSlotLayout(
+                optionCount = options.size,
+                maxWidth = maxWidth,
+                containerHorizontalPadding = containerHorizontalPadding,
+                fixedItemWidth = null,
+                measuredItemWidths = measuredTabItemWidths,
+                itemSpacing = 0.dp,
+            )
+            if (slotLayout.scrollable) {
+                AppPrimaryScrollableTabRow(
+                    selectedTabIndex = selectedIndex,
+                    modifier = Modifier.fillMaxWidth(),
+                    containerColor = Color.Transparent,
+                    edgePadding = slotLayout.horizontalPadding,
+                    minTabWidth = slotLayout.itemWidth,
+                    indicatorPositionProvider = indicatorPositionProvider,
+                    labelContentWidths = labelContentWidths,
+                    labelContentHeight = labelContentHeight,
+                    tabs = { tabs(slotLayout.itemWidth) },
+                )
+            } else {
+                AppPrimaryTabRow(
+                    selectedTabIndex = selectedIndex,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = slotLayout.horizontalPadding),
+                    containerColor = Color.Transparent,
+                    indicatorPositionProvider = indicatorPositionProvider,
+                    labelContentWidths = labelContentWidths,
+                    labelContentHeight = labelContentHeight,
+                    tabs = { tabs(null) },
+                )
+            }
+        }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 }

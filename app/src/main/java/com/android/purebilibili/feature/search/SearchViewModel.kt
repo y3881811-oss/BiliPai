@@ -6,6 +6,14 @@ import androidx.lifecycle.viewModelScope
 import androidx.room.withTransaction
 import com.android.purebilibili.core.database.AppDatabase
 import com.android.purebilibili.core.database.entity.SearchHistory
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.plugin.BuiltinPluginIds
+import com.android.purebilibili.core.plugin.PluginManager
+import com.android.purebilibili.feature.plugin.AdFilterPlugin
+import com.android.purebilibili.feature.plugin.filterVideoTagMatchesCachedAndPrefetch
+import com.android.purebilibili.feature.plugin.filterVideoTagMatchesFromCache
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.data.model.response.SearchArticleItem
 import com.android.purebilibili.data.model.response.SearchLiveUserItem
 import com.android.purebilibili.data.model.response.SearchPhotoItem
@@ -17,6 +25,10 @@ import com.android.purebilibili.plugin.sdk.FeedKind
 import com.android.purebilibili.data.model.response.BangumiSearchItem
 import com.android.purebilibili.data.model.response.LiveRoomSearchItem
 import com.android.purebilibili.data.model.response.MatchContestInfo
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.data.model.response.SearchActivityItem
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.data.model.response.SearchCorrectionTip
 import com.android.purebilibili.data.model.response.SearchRelatedQuery
 import com.android.purebilibili.data.repository.SearchRepository
@@ -29,6 +41,10 @@ import com.android.purebilibili.data.repository.SearchPhotoCategory
 import com.android.purebilibili.data.repository.SearchOrderSort
 import com.android.purebilibili.data.repository.SearchUpOrder
 import com.android.purebilibili.data.repository.SearchUserType
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.data.repository.resolveSearchVideoMergeKey
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.data.repository.toggleSearchDurationSelection
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -40,6 +56,10 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+<<<<<<< HEAD
+=======
+import kotlinx.coroutines.flow.collectLatest
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -66,6 +86,11 @@ data class SearchUiState(
     val bangumiResults: List<BangumiSearchItem> = emptyList(),
     //  赛事结果（综合搜索 esports 块）
     val matchResults: List<MatchContestInfo> = emptyList(),
+<<<<<<< HEAD
+=======
+    //  直播活动结果（综合搜索 activity 块）
+    val activityResults: List<SearchActivityItem> = emptyList(),
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     //  [新增] 直播结果
     val liveResults: List<LiveRoomSearchItem> = emptyList(),
     val liveUserResults: List<SearchLiveUserItem> = emptyList(),
@@ -133,6 +158,10 @@ data class SearchResultPageUiState(
     val upResults: List<SearchUpItem> = emptyList(),
     val bangumiResults: List<BangumiSearchItem> = emptyList(),
     val matchResults: List<MatchContestInfo> = emptyList(),
+<<<<<<< HEAD
+=======
+    val activityResults: List<SearchActivityItem> = emptyList(),
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val liveResults: List<LiveRoomSearchItem> = emptyList(),
     val liveUserResults: List<SearchLiveUserItem> = emptyList(),
     val articleResults: List<SearchArticleItem> = emptyList(),
@@ -157,7 +186,11 @@ internal fun SearchUiState.toCurrentSearchResultPage(): SearchResultPageUiState 
         totalPages = totalPages,
         hasMoreResults = hasMoreResults,
         totalCount = when (searchType) {
+<<<<<<< HEAD
             SearchType.ALL -> searchResults.size + upResults.size + bangumiResults.size + matchResults.size
+=======
+            SearchType.ALL -> searchResults.size + upResults.size + bangumiResults.size + matchResults.size + activityResults.size
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             SearchType.VIDEO -> searchResults.size
             SearchType.UP -> upResults.size
             SearchType.BANGUMI, SearchType.MEDIA_FT -> bangumiResults.size
@@ -172,6 +205,10 @@ internal fun SearchUiState.toCurrentSearchResultPage(): SearchResultPageUiState 
         upResults = upResults,
         bangumiResults = bangumiResults,
         matchResults = matchResults,
+<<<<<<< HEAD
+=======
+        activityResults = activityResults,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         liveResults = liveResults,
         liveUserResults = liveUserResults,
         articleResults = articleResults,
@@ -214,6 +251,10 @@ internal fun SearchUiState.withSearchResultPageMirrored(
         upResults = pageState.upResults,
         bangumiResults = pageState.bangumiResults,
         matchResults = pageState.matchResults,
+<<<<<<< HEAD
+=======
+        activityResults = pageState.activityResults,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         liveResults = pageState.liveResults,
         liveUserResults = pageState.liveUserResults,
         articleResults = pageState.articleResults,
@@ -245,6 +286,11 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
     private val pagingSessions = mutableMapOf<SearchType, SearchPagingSession>()
     private val pagingGenerations = mutableMapOf<SearchType, Long>()
     private val pagingJobs = mutableMapOf<SearchType, Job>()
+<<<<<<< HEAD
+=======
+    @Volatile
+    private var resolvedBlockedVideoBvids: Set<String> = emptySet()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     private var activeSearchSessionId: Long = 0L
     private var landingBootstrapStarted = false
 
@@ -293,6 +339,16 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
                     }
                 }
         }
+<<<<<<< HEAD
+=======
+        viewModelScope.launch {
+            PluginManager.awaitPluginReady(BuiltinPluginIds.AD_FILTER)
+            val plugin = PluginManager.getPlugin(AdFilterPlugin::class) ?: return@launch
+            plugin.tagLookupUpdates.collectLatest {
+                reFilterResolvedSearchTagContent()
+            }
+        }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     fun ensureLandingBootstrap() {
@@ -364,6 +420,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
             delay(180) // 防抖 180ms
             if (!searchAutocompleteEnabled) return@launch
 <<<<<<< HEAD
+<<<<<<< HEAD
             val result = SearchRepository.getSuggestRich(trimmed)
             result.onSuccess { suggestions ->
                 if (!searchAutocompleteEnabled || trimmed != _uiState.value.query.trim()) return@onSuccess
@@ -389,6 +446,8 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
     }
     
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             publishSuggestions(trimmed, emptyList())
             val remote = SearchRepository.getSuggestRich(trimmed).getOrNull() ?: return@launch
             publishSuggestions(trimmed, remote.map { it.toSearchSuggestionUiModel() })
@@ -409,7 +468,10 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     //  切换搜索类型
     fun setSearchType(type: SearchType) {
         val snapshot = _uiState.value
@@ -451,6 +513,10 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
                     upResults = emptyList(),
                     bangumiResults = emptyList(),
                     matchResults = emptyList(),
+<<<<<<< HEAD
+=======
+                    activityResults = emptyList(),
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     liveResults = emptyList(),
                     liveUserResults = emptyList(),
                     articleResults = emptyList(),
@@ -582,9 +648,13 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
         val normalizedKeyword = keyword.trim()
         if (normalizedKeyword.isBlank()) return
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         suggestJob?.cancel()
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        suggestJob?.cancel()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         com.android.purebilibili.core.performance.PerformanceCapture.recordDataEvent("search", "query_submitted")
 
         val context = getApplication<android.app.Application>()
@@ -598,6 +668,10 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
         val searchSessionId = activeSearchSessionId + 1L
         activeSearchSessionId = searchSessionId
         if (shouldClearCachedPages) {
+<<<<<<< HEAD
+=======
+            resolvedBlockedVideoBvids = emptySet()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             pagingJobs.values.forEach { it.cancel() }
             pagingJobs.clear()
             pagingSessions.clear()
@@ -623,10 +697,18 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
                 hasMoreResults = false,
                 isLoadingMore = false,
                 emptyStateReason = SearchEmptyStateReason.NONE,
+<<<<<<< HEAD
                 searchResults = if (shouldClearCachedPages || searchType == SearchType.VIDEO) emptyList() else it.searchResults,
                 upResults = if (shouldClearCachedPages) emptyList() else it.upResults,
                 bangumiResults = if (shouldClearCachedPages) emptyList() else it.bangumiResults,
                 matchResults = if (shouldClearCachedPages) emptyList() else it.matchResults,
+=======
+                searchResults = if (shouldClearCachedPages || searchType == SearchType.VIDEO || searchType == SearchType.ALL) emptyList() else it.searchResults,
+                upResults = if (shouldClearCachedPages || searchType == SearchType.ALL) emptyList() else it.upResults,
+                bangumiResults = if (shouldClearCachedPages || searchType == SearchType.ALL) emptyList() else it.bangumiResults,
+                matchResults = if (shouldClearCachedPages || searchType == SearchType.ALL) emptyList() else it.matchResults,
+                activityResults = if (shouldClearCachedPages || searchType == SearchType.ALL) emptyList() else it.activityResults,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 liveResults = if (shouldClearCachedPages) emptyList() else it.liveResults,
                 liveUserResults = if (shouldClearCachedPages) emptyList() else it.liveUserResults,
                 articleResults = if (shouldClearCachedPages) emptyList() else it.articleResults,
@@ -651,6 +733,10 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
                 if (pagingGenerations[searchType] == searchSessionId &&
                     _uiState.value.submittedQuery == normalizedKeyword && _uiState.value.showResults
                 ) {
+<<<<<<< HEAD
+=======
+                    val firstChunk = pages.firstOrNull()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     val last = pages.lastOrNull()
                     val refresh = loads?.refresh
                     val append = loads?.append
@@ -661,12 +747,23 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
                         error = if (refresh is androidx.paging.LoadState.Error) refresh.error.message ?: "搜索失败" else null,
                         loadMoreError = if (append is androidx.paging.LoadState.Error) append.error.message ?: "加载更多失败" else null,
                     )
+<<<<<<< HEAD
                     _uiState.update { current ->
                         val cached = current.withSearchResultPage(searchType, merged)
                         val counted = if (last == null) cached else cached.copy(
                             searchTypeCounts = cached.searchTypeCounts + (searchType to last.info.totalResults))
                         if (current.searchType == searchType) counted.withSearchResultPageMirrored(searchType, merged)
                             .copy(totalResults = last?.info?.totalResults ?: -1)
+=======
+                    val visiblePage = merged.withoutBlockedVideoTags(resolvedBlockedVideoBvids)
+                    val resolvedTotalResults = firstChunk?.info?.totalResults ?: last?.info?.totalResults
+                    _uiState.update { current ->
+                        val cached = current.withSearchResultPage(searchType, visiblePage)
+                        val counted = if (resolvedTotalResults == null) cached else cached.copy(
+                            searchTypeCounts = cached.searchTypeCounts + (searchType to resolvedTotalResults))
+                        if (current.searchType == searchType) counted.withSearchResultPageMirrored(searchType, visiblePage)
+                            .copy(totalResults = resolvedTotalResults ?: -1)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         else counted
                     }
                 }
@@ -696,7 +793,11 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
         suspend fun videos(items: List<VideoItem>): List<VideoItem> {
             val native = items
             val builtin = com.android.purebilibili.core.plugin.PluginManager.filterFeedItemsBeforeContentProjection(native, feedKind = FeedKind.SEARCH)
+<<<<<<< HEAD
             return com.android.purebilibili.feature.plugin.filterVideoTagMatches(
+=======
+            return filterVideoTagMatchesCachedAndPrefetch(
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 com.android.purebilibili.core.plugin.json.JsonPluginManager.filterVideos(builtin),
                 bvid = { it.bvid },
                 asVideoItem = { it },
@@ -707,7 +808,11 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
             val visibleUps = items
             val nested = visibleUps.flatMap { it.res.orEmpty() }
             if (nested.isEmpty()) return visibleUps
+<<<<<<< HEAD
             val visibleVideos = com.android.purebilibili.feature.plugin.filterVideoTagMatches(
+=======
+            val visibleVideos = filterVideoTagMatchesCachedAndPrefetch(
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 nested,
                 bvid = { it.bvid },
                 asVideoItem = { it.toVideoItem() },
@@ -720,7 +825,11 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
         }
         fun chunk(page: SearchResultPageUiState, info: SearchRepository.SearchPageInfo, rawCount: Int): SearchPageChunk {
             val visible = page.searchResults.size + page.upResults.size + page.bangumiResults.size +
+<<<<<<< HEAD
                 page.matchResults.size + page.liveResults.size + page.liveUserResults.size + page.articleResults.size +
+=======
+                page.matchResults.size + page.activityResults.size + page.liveResults.size + page.liveUserResults.size + page.articleResults.size +
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 page.topicResults.size + page.photoResults.size
             return SearchPageChunk(page.copy(currentPage = info.currentPage, totalPages = info.totalPages,
                 hasMoreResults = info.hasMore, totalCount = visible,
@@ -761,12 +870,20 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
                         upResults = ups(result.ups),
                         bangumiResults = result.bangumi,
                         matchResults = result.matches,
+<<<<<<< HEAD
+=======
+                        activityResults = result.activities,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         correctionTip = result.correctionTip,
                         relatedQueries = result.relatedQueries,
                         extraWords = result.extraWords,
                     ),
                     result.pageInfo,
+<<<<<<< HEAD
                     result.videos.size + result.ups.size + result.bangumi.size + result.matches.size
+=======
+                    result.videos.size + result.ups.size + result.bangumi.size + result.matches.size + result.activities.size
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 )
             }
             SearchType.VIDEO -> {
@@ -816,14 +933,68 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+<<<<<<< HEAD
+=======
+    private suspend fun reFilterResolvedSearchTagContent() {
+        val plugin = PluginManager.getEnabledPlugin(AdFilterPlugin::class) ?: return
+        if (!plugin.hasVideoTagRules()) return
+        val snapshot = _uiState.value
+        if (!snapshot.showResults || snapshot.submittedQuery.isBlank()) return
+        val sessionId = snapshot.searchSessionId
+        val query = snapshot.submittedQuery
+        val videos = snapshot.videoItemsForTagBackfill()
+        if (videos.isEmpty()) return
+        val visible = withContext(Dispatchers.Default) {
+            filterVideoTagMatchesFromCache(
+                items = videos,
+                bvid = { it.bvid },
+                asVideoItem = { it },
+            )
+        }
+        if (visible.size == videos.size) return
+        val allowed = visible.mapTo(hashSetOf()) { it.bvid }
+        val blocked = videos.asSequence()
+            .map { it.bvid }
+            .filter { it !in allowed }
+            .toSet()
+        if (blocked.isEmpty()) return
+        val current = _uiState.value
+        if (
+            current.searchSessionId != sessionId ||
+            current.submittedQuery != query ||
+            !current.showResults
+        ) return
+        resolvedBlockedVideoBvids = resolvedBlockedVideoBvids + blocked
+        _uiState.update { state ->
+            if (
+                state.searchSessionId != sessionId ||
+                state.submittedQuery != query ||
+                !state.showResults
+            ) {
+                state
+            } else {
+                state.withoutBlockedVideoTags(blocked)
+            }
+        }
+    }
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     private fun mergeSearchChunks(chunks: List<SearchPageChunk>): SearchResultPageUiState {
         val last = chunks.lastOrNull()?.page ?: return SearchResultPageUiState()
         val pages = chunks.map { it.page }
         val merged = last.copy(
+<<<<<<< HEAD
             searchResults = pages.flatMap { it.searchResults }.distinctBy { it.bvid },
             upResults = pages.flatMap { it.upResults }.distinctBy { it.mid },
             bangumiResults = pages.flatMap { it.bangumiResults }.distinctBy { it.seasonId },
             matchResults = pages.flatMap { it.matchResults }.distinctBy { it.id },
+=======
+            searchResults = pages.flatMap { it.searchResults }.distinctBy(::resolveSearchVideoMergeKey),
+            upResults = pages.flatMap { it.upResults }.distinctBy { it.mid },
+            bangumiResults = pages.flatMap { it.bangumiResults }.distinctBy { it.seasonId },
+            matchResults = pages.flatMap { it.matchResults }.distinctBy { it.id },
+            activityResults = pages.flatMap { it.activityResults }.distinctBy { it.url.ifBlank { it.id.toString() } },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             liveResults = pages.flatMap { it.liveResults }.distinctBy { it.roomid },
             liveUserResults = pages.flatMap { it.liveUserResults }.distinctBy { it.uid },
             articleResults = pages.flatMap { it.articleResults }.distinctBy { it.id },
@@ -834,7 +1005,11 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
             extraWords = pages.firstOrNull { it.extraWords.isNotEmpty() }?.extraWords.orEmpty(),
         )
         val visibleCount = merged.searchResults.size + merged.upResults.size + merged.bangumiResults.size +
+<<<<<<< HEAD
             merged.matchResults.size + merged.liveResults.size + merged.liveUserResults.size + merged.articleResults.size +
+=======
+            merged.matchResults.size + merged.activityResults.size + merged.liveResults.size + merged.liveUserResults.size + merged.articleResults.size +
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             merged.topicResults.size + merged.photoResults.size
         return merged.copy(totalCount = visibleCount,
             emptyStateReason = if (visibleCount > 0) SearchEmptyStateReason.NONE else last.emptyStateReason)

@@ -3,16 +3,22 @@ package com.android.purebilibili.feature.space
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.ui.unit.Velocity
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import kotlin.test.assertTrue
 
 class SpaceBannerPullConnectionTest {
@@ -41,7 +47,10 @@ class SpaceBannerPullConnectionTest {
         assertEquals(0f, connection.offsetPx, 0.001f)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
     @Test
     fun bannerPull_expandsToFullPreviewWhenReleasedPastThreshold() = runTest {
@@ -67,9 +76,23 @@ class SpaceBannerPullConnectionTest {
         assertTrue(shouldExpandSpaceBannerToFullPreview(connection.offsetPx, 120f))
         assertEquals(1, thresholdHits)
 
+<<<<<<< HEAD
         connection.onPreFling(Velocity.Zero)
         assertEquals(1, expandHits)
         connection.cancel()
     }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        val stretchedOffset = connection.offsetPx
+        connection.onPreFling(Velocity.Zero)
+        assertEquals(1, expandHits)
+        // 松手触发全图预览时应保持当前拉伸位移不反向回弹，直至预览接管释放。
+        assertTrue(connection.holdingForFullPreview)
+        assertEquals(stretchedOffset, connection.offsetPx, 0.01f)
+        connection.releaseFullPreviewHold()
+        assertFalse(connection.holdingForFullPreview)
+        assertEquals(0f, connection.offsetPx, 0.01f)
+        connection.cancel()
+    }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 }

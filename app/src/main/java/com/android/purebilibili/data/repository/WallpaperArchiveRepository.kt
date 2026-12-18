@@ -12,7 +12,11 @@ import kotlinx.serialization.json.booleanOrNull
 import okhttp3.OkHttpClient
 import okhttp3.MediaType.Companion.toMediaType
 import retrofit2.Retrofit
+<<<<<<< HEAD
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
+=======
+import com.android.purebilibili.core.network.asStreamingConverterFactory
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import retrofit2.http.GET
 import retrofit2.http.Url
 import com.android.purebilibili.R
@@ -42,7 +46,11 @@ internal object WallpaperArchiveRepository {
         Retrofit.Builder()
             .baseUrl("https://api.github.com/")
             .client(client)
+<<<<<<< HEAD
             .addConverterFactory(Json { ignoreUnknownKeys = true }.asConverterFactory("application/json".toMediaType()))
+=======
+            .addConverterFactory(Json { ignoreUnknownKeys = true }.asStreamingConverterFactory("application/json".toMediaType()))
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             .build()
             .create(WallpaperArchiveApi::class.java)
     }

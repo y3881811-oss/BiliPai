@@ -9,10 +9,14 @@
 [简体中文](README.md) · [English](README_EN.md)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 <img src="https://img.shields.io/badge/Source-0.13.0%20%28664%29-007AFF?style=flat-square" alt="Source 0.13.0 (664)" />
 =======
 <img src="https://img.shields.io/badge/Source-0.13.2%20%28666%29-007AFF?style=flat-square" alt="Source 0.13.2 (666)" />
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+<img src="https://img.shields.io/badge/Source-0.14.4%20%28685%29-007AFF?style=flat-square" alt="Source 0.14.4 (685)" />
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 <img src="https://img.shields.io/badge/Android-8.0%2B-34C759?style=flat-square" alt="Android 8.0+" />
 <img src="https://img.shields.io/badge/License-GPLv3-FF3B30?style=flat-square" alt="GPLv3" />
 
@@ -74,7 +78,11 @@ Built-in plugins cover sponsor skipping, ad filtering, Anime4K, danmaku, eye car
 - `.bpskin` skin packs: import backgrounds, colors and selected motion assets without executing code.
 - `.bpplugin` Kotlin packages: package previews and capability authorization are supported; external Dex execution is not yet available.
 
+<<<<<<< HEAD
 Enable **去广告增强** (ad filtering) in the plugin center and edit **视频标签屏蔽词** to block keywords in actual video tags across home recommendations, search results and related videos. Refresh the list after changing rules. With no tag keywords, no extra tag requests are made; failed or timed-out lookups keep videos whose tags could not be checked.
+=======
+Enable **去广告增强** (ad filtering) in the plugin center and edit **视频标签屏蔽词** to block keywords in actual video tags across home recommendations, search results and related videos. Refresh the list after changing rules. With no tag keywords, no extra tag requests are made. Tag lookups coalesce requests for the same video, cap concurrency and back off after failures or rate limits; completed lookups backfill active home and related lists, while failed or timed-out lookups keep videos whose tags could not be checked.
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 Review the source and declared permissions before importing third-party plugins. See the [plugin development guide](docs/PLUGIN_DEVELOPMENT.md), [Kotlin plugin SDK](plugins/sdk/README.md) and [JS plugin examples](examples/plugins/README.md).
 
@@ -139,9 +147,13 @@ This is an unofficial client and is not affiliated with BiliBili. Content belong
 <div align="center">
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 <sub>Source version 0.13.0 (664) · Updated 2026-12-11 · Made by [YangY](https://x.com/YangY_0x00)</sub>
 =======
 <sub>Source version 0.13.2 (666) · Updated 2026-12-13 · Made by [YangY](https://x.com/YangY_0x00)</sub>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+<sub>Source version 0.14.4 (685) · Updated 2026-12-18 · Made by [YangY](https://x.com/YangY_0x00)</sub>
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 </div>

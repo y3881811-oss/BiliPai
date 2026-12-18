@@ -40,9 +40,21 @@ internal interface NavigationEntryTransition {
     val isTop: Boolean
     val isRunning: Boolean
     val isRemoving: Boolean
+<<<<<<< HEAD
     val relativeDepth: Float
 }
 
+=======
+    val gestureActive: Boolean
+    val relativeDepth: Float
+}
+
+internal fun shouldKeepPlayerDanmakuWorkForReturn(
+    gestureActive: Boolean,
+    isRemoving: Boolean,
+): Boolean = gestureActive || isRemoving
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 /**
  * 全局共享元素动画开关，所有来源页和目标页必须共同遵守。
  */

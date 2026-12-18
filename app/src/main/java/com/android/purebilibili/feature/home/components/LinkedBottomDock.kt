@@ -273,6 +273,10 @@ internal fun LinkedBottomDock(
                         glassEnabled = glassMorphMotion,
                         style = dockMotionStyle,
                         expanding = linkedDockMotionExpanding(initialState, targetState),
+<<<<<<< HEAD
+=======
+                        visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     )
                 }
             },
@@ -287,6 +291,10 @@ internal fun LinkedBottomDock(
                         glassEnabled = glassMorphMotion,
                         style = dockMotionStyle,
                         expanding = linkedDockMotionExpanding(initialState, targetState),
+<<<<<<< HEAD
+=======
+                        visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     )
                 }
             },
@@ -301,6 +309,10 @@ internal fun LinkedBottomDock(
                         glassEnabled = glassMorphMotion,
                         style = dockMotionStyle,
                         expanding = linkedDockMotionExpanding(initialState, targetState),
+<<<<<<< HEAD
+=======
+                        visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     )
                 }
             },

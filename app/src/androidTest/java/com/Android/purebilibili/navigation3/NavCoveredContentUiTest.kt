@@ -2,7 +2,19 @@ package com.android.purebilibili.navigation3
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+<<<<<<< HEAD
 import androidx.compose.runtime.SideEffect
+=======
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
+import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
+import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.unit.dp
+import com.android.purebilibili.core.ui.transition.StaggeredGridReturnScrollAnchorEffect
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -27,6 +39,49 @@ class NavCoveredContentUiTest {
     val composeRule = createComposeRule()
 
     @Test
+<<<<<<< HEAD
+=======
+    fun coveredGridRestoresOffsetOnlyWithinSameSessionEvenWhenPageStaysActive() {
+        val visible = mutableStateOf(true)
+        val generation = mutableStateOf(1L)
+        lateinit var grid: LazyStaggeredGridState
+        composeRule.setContent {
+            grid = rememberLazyStaggeredGridState()
+            CompositionLocalProvider(LocalNavEntryContentVisible provides visible.value) {
+                StaggeredGridReturnScrollAnchorEffect(true, generation.value) { grid }
+                LazyVerticalStaggeredGrid(
+                    columns = StaggeredGridCells.Fixed(1),
+                    state = grid,
+                    modifier = Modifier.height(160.dp),
+                ) {
+                    for (id in 1..20) {
+                        item(key = id, contentType = "card") { Box(Modifier.height(100.dp)) }
+                    }
+                }
+            }
+        }
+        composeRule.runOnIdle { grid.requestScrollToItem(5, 18) }
+        composeRule.runOnIdle { visible.value = false }
+        composeRule.runOnIdle { grid.requestScrollToItem(2) }
+        composeRule.runOnIdle {
+            assertEquals(2, grid.firstVisibleItemIndex)
+            visible.value = true
+        }
+        composeRule.runOnIdle {
+            assertEquals(5, grid.firstVisibleItemIndex)
+            assertEquals(18, grid.firstVisibleItemScrollOffset)
+            visible.value = false
+        }
+        composeRule.runOnIdle {
+            generation.value = 2L
+            grid.requestScrollToItem(0)
+        }
+        composeRule.runOnIdle { visible.value = true }
+        composeRule.runOnIdle { assertEquals(0, grid.firstVisibleItemIndex) }
+    }
+
+    @Test
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun changingNavigationStyleKeepsCoveredWorkPausedAndModalBackgroundVisible() {
         val stack = NavBackStack<BiliPaiNavKey>(BiliPaiNavKey.Settings, BiliPaiNavKey.AnimationSettings)
         val transition = mutableStateOf<NavTransition>(NavTransitions.MiuixDefault)

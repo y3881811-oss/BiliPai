@@ -188,7 +188,10 @@ class PlayerPresentationPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun `clamshell foldable tabletop posture uses in-window manual fullscreen instead of orientation lock`() {
         val displayContext = resolveAppDisplayContext(
             AppDisplayContextInput(
@@ -231,7 +234,10 @@ class PlayerPresentationPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun `ordinary landscape phone still auto-generates fullscreen`() {
         val displayContext = resolveAppDisplayContext(
             AppDisplayContextInput(
@@ -424,8 +430,11 @@ class PlayerPresentationPolicyTest {
             maximumWindowHeightDp = 393,
             isInMultiWindowMode = false,
             foldableDisplayRole = AppFoldableDisplayRole.Standard,
+<<<<<<< HEAD
             hasCurrentFoldingFeature = false,
             hasHingeAngleSensor = false,
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         )
         val landscapeDetail = resolvePlayerPresentationPolicy(
             displayContext = phoneDisplay,
@@ -459,8 +468,11 @@ class PlayerPresentationPolicyTest {
             maximumWindowHeightDp = 393,
             isInMultiWindowMode = false,
             foldableDisplayRole = AppFoldableDisplayRole.Standard,
+<<<<<<< HEAD
             hasCurrentFoldingFeature = false,
             hasHingeAngleSensor = false,
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         )
         val presentation = resolvePlayerPresentationPolicy(
             displayContext = phoneDisplay,

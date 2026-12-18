@@ -264,6 +264,10 @@ import kotlin.math.roundToInt
 import top.yukonga.miuix.kmp.blur.Backdrop as MiuixBackdrop
 import com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 internal enum class MusicGlassMaterialMode {
     LIQUID,
@@ -3250,8 +3254,13 @@ private fun ImmersiveBottomQueueShelf(
             onDismissRequest = { confirmClear = false },
             title = { AppText(stringResource(R.string.pm_aud_clear_queue_title)) },
             text = { AppText(stringResource(R.string.pm_aud_clear_queue_msg)) },
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = { onQueueClear(); confirmClear = false }) { AppText(stringResource(R.string.pm_aud_clear_queue)) } },
             dismissButton = { AppTextButton(onClick = { confirmClear = false }) { AppText(stringResource(R.string.common_cancel)) } },
+=======
+            confirmButton = { AppDialogAction(onClick = { onQueueClear(); confirmClear = false }) { AppText(stringResource(R.string.pm_aud_clear_queue)) } },
+            dismissButton = { AppDialogAction(onClick = { confirmClear = false }) { AppText(stringResource(R.string.common_cancel)) } },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         )
     }
 }
@@ -3332,7 +3341,11 @@ private fun MusicQueueActionButton(
                     }
                 }
             },
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = { expanded = false }) { AppText(stringResource(R.string.common_close)) } },
+=======
+            confirmButton = { AppDialogAction(onClick = { expanded = false }) { AppText(stringResource(R.string.common_close)) } },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         )
     }
 }

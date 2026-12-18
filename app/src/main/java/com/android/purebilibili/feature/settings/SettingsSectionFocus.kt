@@ -24,6 +24,11 @@ internal fun SettingsSectionFocusEffect(
             fallbackKey = legacyKeys[current.focusId] ?: current.focusId,
         )
         if (index == null) {
+<<<<<<< HEAD
+=======
+            // 形变期间来源页和目标页会同时存在，来源页不能清除另一个分组的定位。
+            if (settingsDetailFor(settingsFocusKey(current.settingId, current.focusId)) != null) return@LaunchedEffect
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             SettingsSearchFocusController.clear(current.token)
             return@LaunchedEffect
         }

@@ -91,10 +91,14 @@ internal fun rememberPlayerBackgroundPlaybackSession(owner: Any?, key: String): 
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 番剧在后台按播放偏好暂停，长期闲置时释放解码资源，画中画继续使用当前播放器。 */
 =======
 /** 番剧与离线视频在后台按播放偏好暂停，长期闲置时释放解码资源，画中画继续使用当前播放器。 */
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+/** 番剧与离线视频在后台按播放偏好暂停，长期闲置时释放解码资源，画中画继续使用当前播放器。 */
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 @Composable
 internal fun PlayerBackgroundPlaybackLifecycleEffect(
     player: ExoPlayer,
@@ -167,10 +171,14 @@ internal fun PlayerBackgroundPlaybackLifecycleEffect(
                         return
                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
                     if (reason == Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST) resumeItem = null
 =======
                     resumeItem = null
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    resumeItem = null
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 }
                 updateBackgroundPlayback()
             }
@@ -190,9 +198,13 @@ internal fun PlayerBackgroundPlaybackLifecycleEffect(
                     val sleepDue = latestSleepDeadline()?.let { it <= SystemClock.elapsedRealtime() } == true
                     if (shouldResume && !sleepDue &&
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         player.playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE &&
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        player.playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE &&
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         timerVersionAtPause == PlayerBackgroundPlaybackSessions.timerPauseVersion(player)
                     ) {
                         player.play()
@@ -205,10 +217,14 @@ internal fun PlayerBackgroundPlaybackLifecycleEffect(
         lifecycleOwner.lifecycle.addObserver(observer)
         val settingsJob = scope.launch {
 <<<<<<< HEAD
+<<<<<<< HEAD
             combine(SettingsManager.getBackgroundPlaybackEnabled(context), snapshotFlow { latestPip }) { enabled, _ ->
 =======
             combine(SettingsManager.effectiveBackgroundPlayback(context), snapshotFlow { latestPip to latestKey }) { enabled, _ ->
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            combine(SettingsManager.effectiveBackgroundPlayback(context), snapshotFlow { latestPip to latestKey }) { enabled, _ ->
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 enabled
             }.collect { enabled ->
                 savedBackgroundPlaybackEnabled = enabled

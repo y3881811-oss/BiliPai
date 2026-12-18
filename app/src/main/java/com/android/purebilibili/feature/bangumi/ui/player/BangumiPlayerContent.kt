@@ -51,8 +51,11 @@ import com.android.purebilibili.core.ui.AppHapticScene
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.ContainerLevel
 import com.android.purebilibili.core.ui.AppAlertDialog
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.rememberAppCheckCircleIcon
 import com.android.purebilibili.core.ui.rememberAppProfileAddIcon
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.core.ui.components.AppButton
 import com.android.purebilibili.core.ui.components.AppOutlinedTextField
 import com.android.purebilibili.core.ui.components.AppSurface
@@ -83,6 +86,10 @@ import com.android.purebilibili.feature.bangumi.BANGUMI_FOLLOW_STATUS_WATCHING
 import com.android.purebilibili.feature.bangumi.isBangumiFollowed
 import com.android.purebilibili.feature.video.ui.components.CommentFraudFeedbackHost
 import com.android.purebilibili.feature.video.screen.VideoContentTabBar
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.navigation3.FreezeScrollableDuringPredictiveBack
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.feature.video.ui.components.SubReplySheet
 import com.android.purebilibili.feature.video.ui.components.commentThreadNavigationBlur
 import com.android.purebilibili.feature.video.ui.components.CommentInputDialog
@@ -106,6 +113,10 @@ import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 /** 同一份番剧内容在普通页面、大屏分栏和全屏评论抽屉中的展示范围。 */
 enum class BangumiPlayerContentMode {
@@ -148,7 +159,15 @@ fun BangumiPlayerContent(
     isVideoPlaying: Boolean = false,
     handleCommentFeedback: Boolean = true,
     onTimestampClick: ((Long) -> Unit)? = null,
+<<<<<<< HEAD
     currentVideoPositionMsProvider: () -> Long = { 0L }
+=======
+    currentVideoPositionMsProvider: () -> Long = { 0L },
+    danmakuEnabled: Boolean = false,
+    showDanmakuActions: Boolean = false,
+    onDanmakuSendClick: () -> Unit = {},
+    onDanmakuToggle: () -> Unit = {},
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 ) {
     val lfmtContext = androidx.compose.ui.platform.LocalContext.current
     androidx.compose.runtime.CompositionLocalProvider(
@@ -176,19 +195,30 @@ fun BangumiPlayerContent(
     val isCourse = detail.seasonType == 10
     val usePortraitIntroduction = !isCourse && !isLargeScreenLayout
     val isFollowing = isBangumiFollowed(detail.userStatus)
+<<<<<<< HEAD
     val followedIcon = rememberAppCheckCircleIcon()
     val followIcon = rememberAppProfileAddIcon()
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     var showFollowStatusDialog by remember { mutableStateOf(false) }
     var showEpisodeSheet by rememberSaveable(detail.seasonId) { mutableStateOf(false) }
     var showDetailPanel by rememberSaveable(detail.seasonId) { mutableStateOf(false) }
     var showCoverPreview by remember(detail.seasonId) { mutableStateOf(false) }
     val introductionListState = rememberLazyListState()
+<<<<<<< HEAD
+=======
+    FreezeScrollableDuringPredictiveBack(introductionListState)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val liquidGlassEnabled = LocalAppThemeConfig.current.liquidGlassEnabled
     val commentsOnly = contentMode == BangumiPlayerContentMode.Comments ||
         contentMode == BangumiPlayerContentMode.CommentOverlay
     val showTabBar = contentMode == BangumiPlayerContentMode.Tabs ||
         contentMode == BangumiPlayerContentMode.Comments
     val pagerState = rememberPagerState(pageCount = { if (contentMode == BangumiPlayerContentMode.Tabs) 2 else 1 })
+<<<<<<< HEAD
+=======
+    FreezeScrollableDuringPredictiveBack(pagerState)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val tabSelectionAnimationSpec = com.android.purebilibili.feature.video.screen.rememberVideoContentTabSelectionAnimationSpec()
     val pagerInteractions = remember(pagerState) { MutableInteractionSource() }
     val pagerDragHeld by pagerInteractions.collectIsDraggedAsState()
@@ -221,6 +251,10 @@ fun BangumiPlayerContent(
     val introLabel = stringResource(R.string.w12_intro)
     val tabs = if (commentsOnly) listOf(commentTabTitle) else listOf(introLabel, commentTabTitle)
     val commentListState = key(currentEpisode.id) { rememberLazyListState() }
+<<<<<<< HEAD
+=======
+    FreezeScrollableDuringPredictiveBack(commentListState)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
     var commentInputVisible by rememberSaveable(currentEpisode.id) { mutableStateOf(false) }
     var emotePackages by remember { mutableStateOf<List<EmotePackage>>(emptyList()) }
@@ -284,10 +318,17 @@ fun BangumiPlayerContent(
             },
             sortMode = commentState.sortMode,
             onSortModeChange = commentViewModel::setSortMode,
+<<<<<<< HEAD
             onDanmakuSendClick = {},
             danmakuEnabled = false,
             onDanmakuToggle = {},
             showDanmakuActions = false,
+=======
+            onDanmakuSendClick = onDanmakuSendClick,
+            danmakuEnabled = danmakuEnabled,
+            onDanmakuToggle = onDanmakuToggle,
+            showDanmakuActions = showDanmakuActions,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             showNearbyAction = true,
             modifier = tabModifier,
             miuixBackdrop = if (liquidGlassEnabled) selectionBackdrop else null,
@@ -300,6 +341,14 @@ fun BangumiPlayerContent(
 
     val isCinemaSeason = detail.seasonType in listOf(2, 3, 5, 7)
     val pgcFollowLabel = stringResource(if (isCinemaSeason) R.string.w12_pgm_follow_cinema else R.string.w12_pgm_follow_anime)
+<<<<<<< HEAD
+=======
+    val compactFollowButtonHeight = if (contentDensity.fontScale <= 1.5f) {
+        Modifier.height(32.dp)
+    } else {
+        Modifier
+    }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val followButton: @Composable () -> Unit = {
         AppButton(
             onClick = {
@@ -317,7 +366,14 @@ fun BangumiPlayerContent(
                     }
                 }
             },
+<<<<<<< HEAD
             modifier = Modifier.widthIn(max = 140.dp),
+=======
+            modifier = Modifier
+                .widthIn(max = 140.dp)
+                .then(compactFollowButtonHeight),
+            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             colors = if (isFollowing) {
                 ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -330,12 +386,15 @@ fun BangumiPlayerContent(
                 )
             }
         ) {
+<<<<<<< HEAD
             AppIcon(
                 if (isFollowing) followedIcon else followIcon,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp)
             )
             Spacer(modifier = Modifier.width(4.dp))
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             val followLabel = if (isCourse) {
                 if (isFollowing) stringResource(R.string.w12_pgm_followed_prefix_fmt, stringResource(R.string.w12_favorite)) else stringResource(R.string.w12_favorite)
             } else {
@@ -353,14 +412,28 @@ fun BangumiPlayerContent(
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
+<<<<<<< HEAD
             verticalAlignment = Alignment.CenterVertically,
+=======
+            verticalAlignment = Alignment.Top,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         ) {
             AppText(
                 text = detail.title,
                 modifier = Modifier.weight(1f).clickable(enabled = !isCourse) { showDetailPanel = true },
+<<<<<<< HEAD
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 maxLines = 2,
+=======
+                style = if (usePortraitIntroduction) {
+                    MaterialTheme.typography.titleMedium
+                } else {
+                    MaterialTheme.typography.titleLarge
+                },
+                fontWeight = FontWeight.Bold,
+                maxLines = if (usePortraitIntroduction) 1 else Int.MAX_VALUE,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 overflow = TextOverflow.Ellipsis,
             )
             followButton()
@@ -387,8 +460,11 @@ fun BangumiPlayerContent(
                 text = stringResource(R.string.w12_pgm_now_playing_fmt, currentPlayingLabel),
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppContentColors.accent(),
+<<<<<<< HEAD
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             )
 
         }
@@ -434,6 +510,7 @@ fun BangumiPlayerContent(
                     color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                 )
 
+<<<<<<< HEAD
                 // 选集标题、快速跳转与全部选集入口
                 Row(
                     modifier = Modifier
@@ -448,11 +525,25 @@ fun BangumiPlayerContent(
                         modifier = Modifier
                             .weight(1f)
                             .clip(AppShapes.container(ContainerLevel.Pill))
+=======
+                // 选集标题与更新信息；辅助文案使用较小主题字阶，窄屏按项换行。
+                val updateDescription = detail.newEp?.desc.orEmpty()
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    FlowRow(
+                        modifier = Modifier
+                            .fillMaxWidth()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             .clickable {
                                 episodeHaptic(HapticType.LIGHT)
                                 showEpisodeSheet = true
                             }
                             .padding(vertical = 2.dp),
+<<<<<<< HEAD
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
@@ -511,6 +602,46 @@ fun BangumiPlayerContent(
                             color = AppContentColors.accent()
                         )
                     }
+=======
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        AppText(
+                            text = stringResource(R.string.sm_bgm_collection),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        if (usePortraitIntroduction) {
+                            AppText(
+                                text = stringResource(R.string.w12_pgm_now_playing_label),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = AppContentColors.secondaryText(),
+                                maxLines = 1,
+                                softWrap = false,
+                            )
+                            AppText(
+                                text = currentEpisode.longTitle.ifBlank { currentEpisode.title },
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.Medium,
+                            )
+                        } else {
+                            AppText(
+                                text = stringResource(R.string.w12_pgm_episodes_tab_fmt, allEpisodes.size),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = AppContentColors.secondaryText(),
+                            )
+                        }
+                        if (updateDescription.isNotBlank()) {
+                            AppText(
+                                text = updateDescription,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Medium,
+                                color = AppContentColors.accent(),
+                            )
+                        }
+                    }
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 }
             }
 
@@ -524,6 +655,10 @@ fun BangumiPlayerContent(
                         mutableIntStateOf(currentEpisodeIndex.coerceAtLeast(0) / episodesPerPage)
                     }
                     val pageListState = rememberLazyListState(initialFirstVisibleItemIndex = selectedPage)
+<<<<<<< HEAD
+=======
+                    FreezeScrollableDuringPredictiveBack(pageListState)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     LaunchedEffect(selectedPage, totalPages) {
                         pageListState.animateScrollToItem(selectedPage.coerceIn(0, (totalPages - 1).coerceAtLeast(0)))
                     }
@@ -576,6 +711,16 @@ fun BangumiPlayerContent(
                         onEpisodeClick = onEpisodeClick,
                         modifier = Modifier.fillMaxWidth(),
                     )
+<<<<<<< HEAD
+=======
+
+                    BangumiEpisodeActionsRow(
+                        allEpisodes = allEpisodes,
+                        onEpisodeClick = onEpisodeClick,
+                        onShowAll = { showEpisodeSheet = true },
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 }
             } else {
                 // 普通剧集列表
@@ -588,6 +733,15 @@ fun BangumiPlayerContent(
                         onEpisodeClick = onEpisodeClick,
                         modifier = Modifier.fillMaxWidth(),
                     )
+<<<<<<< HEAD
+=======
+                    BangumiEpisodeActionsRow(
+                        allEpisodes = allEpisodes,
+                        onEpisodeClick = onEpisodeClick,
+                        onShowAll = { showEpisodeSheet = true },
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 }
             }
         }
@@ -1160,7 +1314,11 @@ fun BangumiPlayerContent(
                 }
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     onClick = {
                         showFollowStatusDialog = false
                         onFollowStatusSelect(BANGUMI_FOLLOW_STATUS_UNFOLLOW)
@@ -1170,7 +1328,11 @@ fun BangumiPlayerContent(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { showFollowStatusDialog = false }) {
+=======
+                AppDialogAction(onClick = { showFollowStatusDialog = false }) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     AppText(stringResource(R.string.w12_close))
                 }
             }
@@ -1303,7 +1465,11 @@ fun EpisodeChipSelectable(
         AppSurface(
             modifier = Modifier
                 .width(180.dp)
+<<<<<<< HEAD
                 .height(68.dp)
+=======
+                .heightIn(min = 68.dp)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 .clickable(onClick = onClick),
             shape = AppShapes.container(ContainerLevel.Card),
             color = if (isSelected) {
@@ -1314,7 +1480,11 @@ fun EpisodeChipSelectable(
         ) {
             Column(
                 modifier = Modifier
+<<<<<<< HEAD
                     .fillMaxSize()
+=======
+                    .fillMaxWidth()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     .padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
@@ -1346,8 +1516,11 @@ fun EpisodeChipSelectable(
                         } else {
                             AppContentColors.secondaryText()
                         },
+<<<<<<< HEAD
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     )
                 }
             }
@@ -1369,6 +1542,75 @@ fun EpisodeChipSelectable(
     }
 }
 
+<<<<<<< HEAD
+=======
+@Composable
+private fun BangumiEpisodeActionsRow(
+    allEpisodes: List<BangumiEpisode>,
+    onEpisodeClick: (BangumiEpisode) -> Unit,
+    onShowAll: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val episodeHaptic = rememberHapticFeedback(AppHapticScene.MENUS)
+    var showJumpDialog by remember { mutableStateOf(false) }
+
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
+    ) {
+        if (allEpisodes.size > 50) {
+            AppSurface(
+                onClick = {
+                    episodeHaptic(HapticType.LIGHT)
+                    showJumpDialog = true
+                },
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                shape = AppShapes.container(ContainerLevel.Pill),
+            ) {
+                AppText(
+                    text = stringResource(R.string.w12_jump_to),
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = AppContentColors.secondaryText(),
+                )
+            }
+        }
+
+        AppSurface(
+            onClick = {
+                episodeHaptic(HapticType.LIGHT)
+                onShowAll()
+            },
+            color = MaterialTheme.colorScheme.surfaceVariant,
+            shape = AppShapes.container(ContainerLevel.Pill),
+        ) {
+            AppText(
+                text = stringResource(R.string.w12_pgm_all_episodes_fmt, allEpisodes.size),
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                style = MaterialTheme.typography.labelSmall,
+                color = AppContentColors.accent(),
+            )
+        }
+    }
+
+    if (showJumpDialog) {
+        EpisodeJumpDialog(
+            totalEpisodes = allEpisodes.size,
+            onJump = { epNumber ->
+                val targetEpisode = allEpisodes.getOrNull(epNumber - 1)
+                if (targetEpisode != null) {
+                    episodeHaptic(HapticType.LIGHT)
+                    onEpisodeClick(targetEpisode)
+                }
+                showJumpDialog = false
+            },
+            onDismiss = { showJumpDialog = false },
+        )
+    }
+}
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 /**
  * 快速跳转集数对话框
  */
@@ -1425,12 +1667,20 @@ fun EpisodeJumpDialog(
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             AppTextButton(onClick = submitJump) {
+=======
+            AppDialogAction(onClick = submitJump) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 AppText(stringResource(R.string.w12_jump_to))
             }
         },
         dismissButton = {
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss) {
+=======
+            AppDialogAction(onClick = onDismiss) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 AppText(stringResource(R.string.w12_cancel))
             }
         }

@@ -21,6 +21,16 @@ class GithubMirrorInterceptor(
         if (original.method != "GET" && original.method != "HEAD") {
             return chain.proceed(original)
         }
+<<<<<<< HEAD
+=======
+        val host = original.url.host
+        if (!host.equals("raw.githubusercontent.com", ignoreCase = true) &&
+            !host.equals("gist.githubusercontent.com", ignoreCase = true) &&
+            !host.equals("github.com", ignoreCase = true)
+        ) {
+            return chain.proceed(original)
+        }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         if (original.header("Authorization") != null || original.header("Cookie") != null) {
             return chain.proceed(original)
         }

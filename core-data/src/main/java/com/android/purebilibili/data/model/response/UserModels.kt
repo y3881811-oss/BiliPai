@@ -86,3 +86,26 @@ data class MemberAccountData(
     val nickFree: Boolean = false,
     val rank: String = ""
 )
+<<<<<<< HEAD
+=======
+
+@Serializable
+data class UpRealNameResponse(
+    val code: Int = -1,
+    val message: String = "",
+    val data: UpRealNameData? = null,
+)
+
+@Serializable
+data class UpRealNameData(
+    val name: String = "",
+    @SerialName("reject_page")
+    val rejectPage: UpRealNameRejectPage? = null,
+)
+
+@Serializable
+data class UpRealNameRejectPage(
+    val title: String = "",
+    val text: String = "",
+)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527

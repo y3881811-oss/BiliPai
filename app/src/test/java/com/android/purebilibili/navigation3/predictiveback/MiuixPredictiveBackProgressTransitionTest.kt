@@ -1,6 +1,9 @@
 package com.android.purebilibili.navigation3.predictiveback
 
+<<<<<<< HEAD
 import java.io.File
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -146,6 +149,7 @@ class MiuixPredictiveBackProgressTransitionTest {
             ),
         )
     }
+<<<<<<< HEAD
 
     @Test
     fun `gesture conflict routes keep their excluded or dedicated transitions`() {
@@ -188,4 +192,6 @@ class MiuixPredictiveBackProgressTransitionTest {
                 .contains("transition = fullscreenVideoCardTransition"),
         )
     }
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 }

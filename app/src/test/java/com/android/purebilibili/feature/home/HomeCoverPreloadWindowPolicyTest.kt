@@ -255,6 +255,7 @@ class HomeCoverPreloadWindowPolicyTest {
         assertEquals(12, result.nearCount + result.farCount)
     }
 
+<<<<<<< HEAD
     // W23
     @Test
     fun scrollDirectionIsDerivedFromPreviousFirstVisibleIndex() {
@@ -276,6 +277,8 @@ class HomeCoverPreloadWindowPolicyTest {
         )
     }
 
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     // W24
     @Test
     fun decodeBudgetIsDerivedFromPerItemBytes() {

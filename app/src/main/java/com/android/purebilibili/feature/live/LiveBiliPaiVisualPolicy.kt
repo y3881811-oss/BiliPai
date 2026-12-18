@@ -119,7 +119,11 @@ internal fun resolveLiveVisualSpec(
             followItemExtentDp = 70,
         ),
         roomCardDetailsMinHeightDp = roomCardDetailsMinHeightDp,
+<<<<<<< HEAD
         playerButtonTouchTargetDp = 30,
+=======
+        playerButtonTouchTargetDp = 48,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         playerButtonVisualSizeDp = playerButtonVisualSizeDp,
         playerQualityDialogWidthDp = 280,
         emptyStateContainerSizeDp = 64,

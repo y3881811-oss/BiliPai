@@ -83,7 +83,11 @@ private fun realtimeCoveredBlurTransition(
             }
             // 模糊只作用于被覆盖页；开关关闭或进入/退出的顶层页不挂额外效果图层。
             if (!blurEnabled || scope.role != NavRole.Covered) return transformed
+<<<<<<< HEAD
             return transformed.navigationBlurBlend {
+=======
+            return transformed.navigationBlurBlend(freezeOpaqueSource = true) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 val progress = if (scope.gesture != null || scope.settle != null) {
                     val coveredDepth = if (progressControlEnabled && scope.relativeDepth > 0f) {
                         resolveMiuixPredictiveBackCoveredDepth(scope, maxPreviewFraction)

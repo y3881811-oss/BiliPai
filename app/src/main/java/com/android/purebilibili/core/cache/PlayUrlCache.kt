@@ -207,9 +207,17 @@ object PlayUrlCache {
         data: PlayUrlData,
         quality: Int? = null,
         audioLang: String? = null,
+<<<<<<< HEAD
         accountScope: String = videoPlaybackAccountScope()
     ) {
         val key = generateKey(bvid, cid, quality, audioLang, accountScope)
+=======
+        accountScope: String = videoPlaybackAccountScope(),
+        expectedData: PlayUrlData? = null,
+    ) {
+        val key = generateKey(bvid, cid, quality, audioLang, accountScope)
+        if (expectedData != null && cache.get(key)?.data !== expectedData) return
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         val entry = CachedPlayUrl(
             bvid = bvid,
             cid = cid,

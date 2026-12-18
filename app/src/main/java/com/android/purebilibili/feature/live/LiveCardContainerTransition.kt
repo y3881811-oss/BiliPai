@@ -2,6 +2,7 @@ package com.android.purebilibili.feature.live
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+<<<<<<< HEAD
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -10,10 +11,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+=======
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
+<<<<<<< HEAD
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
@@ -33,6 +42,21 @@ import kotlinx.coroutines.flow.first
 // 复用导航容器的坐标、快照及失效校验；目录独立于设置动效开关。
 internal val LocalLiveCardContainerSources = staticCompositionLocalOf<SettingsContainerSources?> { null }
 internal val LocalLiveCardContainerOwner = staticCompositionLocalOf<BiliPaiNavKey?> { null }
+=======
+import androidx.compose.ui.graphics.layer.GraphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalGraphicsContext
+import androidx.compose.ui.unit.Dp
+import com.android.purebilibili.core.ui.transition.LocalVideoCardSourceTrackingEnabled
+import com.android.purebilibili.core.ui.transition.videoCardSourceAnchor
+import com.android.purebilibili.navigation3.BiliPaiNavKey
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 internal val LocalLiveCardContainerActive = staticCompositionLocalOf { false }
 
 internal data class LiveCardContainerTransition(
@@ -43,6 +67,7 @@ internal data class LiveCardContainerTransition(
     val badgeModifier: Modifier = Modifier,
 )
 
+<<<<<<< HEAD
 private class LiveAvatarCompanionCapture(val layer: GraphicsLayer) {
     val anchor = SettingsContainerAnchor()
 
@@ -51,6 +76,8 @@ private class LiveAvatarCompanionCapture(val layer: GraphicsLayer) {
             ?.let { SettingsContainerCompanion(layer, it.translate(-origin)) }
 }
 
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 private fun clearLiveTransitionLayer(layer: GraphicsLayer) {
     if (layer.isReleased) return
     if (layer.size.width <= 1 && layer.size.height <= 1) return
@@ -61,6 +88,7 @@ private fun clearLiveTransitionLayer(layer: GraphicsLayer) {
     ) {}
 }
 
+<<<<<<< HEAD
 @Composable
 private fun rememberLiveAvatarCompanionCapture(): LiveAvatarCompanionCapture {
     val layer = rememberGraphicsLayer()
@@ -87,11 +115,18 @@ private fun LiveAvatarCompanionCapture.sourceModifier(hidden: () -> Boolean): Mo
     }
 
 /** 每个实际入口持有自己的快照；同一房间的头像与卡片不会共用落点。 */
+=======
+/**
+ * 路线 A：直播/番剧/动态/专栏等非视频卡片统一登记 `videoCardSourceAnchor` 与系统窗口来源，
+ * 由 `SettingsSharedContainerTransition` 或系统窗口转场接管，不再维护旧版 `SettingsContainerTransition` 分支。
+ */
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 @Composable
 internal fun rememberLiveCardContainerTransition(
     roomId: Long,
     title: String,
     hostName: String,
+<<<<<<< HEAD
     color: Color,
     cornerRadius: Dp,
     onClick: () -> Unit,
@@ -223,5 +258,91 @@ internal fun rememberLiveCardContainerTransition(
         badgeModifier = badgeCapture?.sourceModifier {
             selected && navigationScope?.let { it.relativeDepth > 0f || it.isRunning } == true
         } ?: Modifier,
+=======
+    @Suppress("UNUSED_PARAMETER") color: Color,
+    cornerRadius: Dp,
+    onClick: () -> Unit,
+    @Suppress("UNUSED_PARAMETER") enabled: Boolean = true,
+    @Suppress("UNUSED_PARAMETER") includeAvatarCompanions: Boolean = false,
+    containerTarget: BiliPaiNavKey? = null,
+    @Suppress("UNUSED_PARAMETER") avatarSource: Boolean = includeAvatarCompanions,
+): LiveCardContainerTransition {
+    if (!LocalVideoCardSourceTrackingEnabled.current || (roomId <= 0 && containerTarget == null)) {
+        return LiveCardContainerTransition(Modifier, onClick)
+    }
+    val target = containerTarget
+        ?: BiliPaiNavKey.Live(roomId = roomId.toString(), title = title, uname = hostName)
+    val systemSource = com.android.purebilibili.navigation3.rememberSystemWindowCardSource(target)
+        ?: return LiveCardContainerTransition(Modifier, onClick)
+    val radiusPx = with(LocalDensity.current) { cornerRadius.toPx() }
+    val captureNativeLayer =
+        com.android.purebilibili.core.ui.transition.LocalSystemVideoCardCaptureEnabled.current
+    val graphicsContext = LocalGraphicsContext.current
+    val layerState = remember(systemSource, graphicsContext) {
+        mutableStateOf<GraphicsLayer?>(null)
+    }
+    var pendingCapture by remember(systemSource) {
+        mutableStateOf<CompletableDeferred<Unit>?>(null)
+    }
+    val captureScope = rememberCoroutineScope()
+    fun releaseLayerIfIdle() {
+        val current = layerState.value ?: return
+        if (com.android.purebilibili.core.util.CardPositionManager.isNativeVideoCardLayerCurrentOwner(current)) {
+            return
+        }
+        clearLiveTransitionLayer(current)
+        if (!current.isReleased) graphicsContext.releaseGraphicsLayer(current)
+        layerState.value = null
+        pendingCapture = null
+    }
+    DisposableEffect(systemSource, graphicsContext) {
+        onDispose { releaseLayerIfIdle() }
+    }
+    return LiveCardContainerTransition(
+        modifier = Modifier
+            .onGloballyPositioned { systemSource.coordinates = it }
+            .videoCardSourceAnchor(
+                systemSource.identity,
+                androidx.compose.foundation.shape.RoundedCornerShape(cornerRadius),
+            )
+            .then(
+                if (captureNativeLayer) {
+                    Modifier.drawWithContent {
+                        val layer = layerState.value?.takeUnless { it.isReleased }
+                        val pending = pendingCapture
+                        if (layer != null && pending != null && !pending.isCompleted) {
+                            layer.record { this@drawWithContent.drawContent() }
+                            drawLayer(layer)
+                            pending.complete(Unit)
+                        } else {
+                            drawContent()
+                        }
+                    }
+                } else {
+                    Modifier
+                }
+            ),
+        onClick = {
+            if (!captureNativeLayer) {
+                systemSource.record(radiusPx, null)
+                onClick()
+            } else if (pendingCapture == null) {
+                val pending = CompletableDeferred<Unit>()
+                layerState.value = graphicsContext.createGraphicsLayer()
+                pendingCapture = pending
+                captureScope.launch {
+                    try {
+                        val ready = withTimeoutOrNull(180L) { pending.await() } != null
+                        kotlinx.coroutines.yield()
+                        systemSource.record(radiusPx, layerState.value?.takeIf { ready })
+                        onClick()
+                    } finally {
+                        pendingCapture = null
+                        releaseLayerIfIdle()
+                    }
+                }
+            }
+        },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     )
 }

@@ -731,7 +731,11 @@ internal fun resolveMiuixIconForMaterial(materialIcon: ImageVector): ImageVector
         "Mic", "MicNone" -> MiuixIcons.MiuixMic
         "MicOff" -> MiuixIcons.MiuixMicSlash
         "MusicNote", "LibraryMusic" -> MiuixIcons.MiuixMusic
+<<<<<<< HEAD
         "PlaylistPlay", "QueueMusic" -> MiuixIcons.MiuixPlaylist
+=======
+        "QueueMusic" -> MiuixIcons.MiuixPlaylist
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         "Cast", "LiveTv", "Tv" -> MiuixIcons.MiuixScreenMirroring
         "Send" -> MiuixIcons.MiuixSend
         "Comment", "ChatBubbleOutline", "ModeComment", "DynamicFeed" -> MiuixIcons.MiuixCommunity

@@ -31,6 +31,10 @@ internal fun ImageRequest.withBiliImageQuality(
     dataSaver: Boolean = SettingsManager.isDataSaverActive(context),
     listQuality: Int = com.android.purebilibili.core.store.ContentDisplayPreferences.imageSnapshot.listQuality,
     targetWidthPx: Int? = null,
+<<<<<<< HEAD
+=======
+    maxWidthPx: Int? = null,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     disableCrossfade: Boolean = false,
 ): ImageRequest {
     if (extras[OriginalBiliImage] == true) {
@@ -42,6 +46,10 @@ internal fun ImageRequest.withBiliImageQuality(
     return applyBiliImageQualityTransform(
         selectedQuality = selectedQuality,
         targetWidthPx = targetWidthPx,
+<<<<<<< HEAD
+=======
+        maxWidthPx = maxWidthPx,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         disableCrossfade = disableCrossfade,
     )
 }
@@ -49,6 +57,10 @@ internal fun ImageRequest.withBiliImageQuality(
 private fun ImageRequest.applyBiliImageQualityTransform(
     selectedQuality: Int,
     targetWidthPx: Int?,
+<<<<<<< HEAD
+=======
+    maxWidthPx: Int? = null,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     disableCrossfade: Boolean = false,
 ): ImageRequest {
     val url = when (val value = data) {
@@ -56,7 +68,16 @@ private fun ImageRequest.applyBiliImageQualityTransform(
         is android.net.Uri -> value.toString()
         else -> return if (disableCrossfade) newBuilder().crossfade(false).build() else this
     }
+<<<<<<< HEAD
     val resolution = BiliImageQualityPolicy.resolveUrlWithMetadata(url, selectedQuality, targetWidthPx)
+=======
+    val resolution = BiliImageQualityPolicy.resolveUrlWithMetadata(
+        url = url,
+        quality = selectedQuality,
+        targetWidthPx = targetWidthPx,
+        maxWidthPx = maxWidthPx,
+    )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val resolved = resolution.url
     val quality = selectedQuality.toString()
     // 仅当本次 URL 变换实际追加了宽度桶（或请求上一次已记录该宽度桶）时才写入宽度缓存维度；

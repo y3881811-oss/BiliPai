@@ -172,6 +172,14 @@ internal fun DynamicFilterSheet(
                     onClick = { onFilterChange(filterState.copy(hideLiveRcmd = !filterState.hideLiveRcmd)) },
                     label = { AppText(stringResource(R.string.w11_hide_live_rcmd)) },
                 )
+<<<<<<< HEAD
+=======
+                AppFilterChip(
+                    selected = filterState.hideChargingExclusive,
+                    onClick = { onFilterChange(filterState.copy(hideChargingExclusive = !filterState.hideChargingExclusive)) },
+                    label = { AppText(stringResource(R.string.w11_hide_charging_exclusive)) },
+                )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             }
 
             AppHorizontalDivider()

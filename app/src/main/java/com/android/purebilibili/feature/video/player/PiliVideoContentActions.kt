@@ -51,6 +51,10 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 data class PiliVideoContentActions(
     val onWatchLater: () -> Unit,
@@ -180,7 +184,11 @@ private fun rememberPiliVideoContentActionsForIdentity(
             title = { AppText(stringResource(R.string.w10b_save_cover)) },
             text = { AppText(stringResource(R.string.w10b_save_cover_confirm)) },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(enabled = !savingCover, onClick = {
+=======
+                AppDialogAction(enabled = !savingCover, onClick = {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     savingCover = true
                     scope.launch {
                         try {
@@ -197,7 +205,11 @@ private fun rememberPiliVideoContentActionsForIdentity(
                 }) { AppText(stringResource(if (savingCover) R.string.w10b_saving_short else R.string.w10b_save)) }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(enabled = !savingCover, onClick = { coverToSave = null }) { AppText(stringResource(R.string.w10b_cancel)) }
+=======
+                AppDialogAction(enabled = !savingCover, onClick = { coverToSave = null }) { AppText(stringResource(R.string.w10b_cancel)) }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             }
         )
     }
@@ -369,10 +381,16 @@ private fun rememberPiliVideoContentActionsForIdentity(
                 scope.launch {
                     try {
                         val targetAid = targetInfo().aid
+<<<<<<< HEAD
                         val response = withContext(Dispatchers.IO) { NetworkModule.api.getWatchLaterList() }
                         require(response.code == 0) { response.message.ifBlank { context.getString(R.string.w10b_watch_later_read_err) } }
                         val existing = response.data?.list.orEmpty().any { it.aid == targetAid }
                         val added = ActionRepository.toggleWatchLater(targetAid, !existing).getOrThrow()
+=======
+                        val added = ActionRepository.toggleWatchLater(targetAid) {
+                            metadata?.aid == targetAid
+                        }.getOrThrow()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         feedback(context.getString(if (added) R.string.w10b_watch_later_added_alt else R.string.w10b_watch_later_removed))
                     } catch (error: Exception) {
                         if (error is CancellationException) throw error

@@ -19,6 +19,11 @@ import com.android.purebilibili.core.theme.AppUiStyle
 import com.android.purebilibili.core.theme.LocalAppUiStyle
 import com.android.purebilibili.core.ui.AppThemeConfig
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.video.ui.overlay.BindTabletopDetailControls
+import com.android.purebilibili.feature.video.ui.overlay.TabletopDetailControls
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.feature.video.ui.overlay.BottomControlBar
 import com.android.purebilibili.feature.video.ui.overlay.PlayerProgress
 import com.android.purebilibili.feature.video.screen.ContinuousPlayerOrientationRequest
@@ -37,6 +42,42 @@ class BottomControlBarUiRegressionTest {
     @get:Rule val rule = createComposeRule()
 
     @Test
+<<<<<<< HEAD
+=======
+    fun tabletopControlsFollowTheCurrentEpisodeAndDetachWhenLeavingThePane() {
+        val host = TabletopDetailControls()
+        val episode = mutableStateOf(1)
+        val attached = mutableStateOf(true)
+        val clicks = mutableListOf<Int>()
+        rule.setContent {
+            MaterialTheme { MiuixTheme {
+                if (attached.value) {
+                    val current = episode.value
+                    BindTabletopDetailControls(host) {
+                        BottomControlBar(
+                            isFullscreen = false,
+                            showPlayPauseButton = true,
+                            onPlayPauseClick = { clicks.add(current) },
+                            onSeek = {},
+                            onToggleFullscreen = {},
+                        )
+                    }
+                }
+                host.Render()
+            } }
+        }
+        rule.onNodeWithTag("player_play_pause").assertIsDisplayed().performClick()
+        rule.runOnIdle { episode.value = 2 }
+        rule.onNodeWithTag("player_play_pause").assertIsDisplayed().performClick()
+        rule.runOnIdle {
+            assertEquals(listOf(1, 2), clicks)
+            attached.value = false
+        }
+        rule.onNodeWithTag("player_play_pause").assertDoesNotExist()
+    }
+
+    @Test
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun replacementPlaybackButtonTogglesAndDisappearsWhenCenterControlIsRestored() {
         val playing = mutableStateOf(false)
         val showReplacement = mutableStateOf(true)

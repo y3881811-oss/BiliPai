@@ -107,10 +107,17 @@ class SettingsSearchPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun queryByGlassKeyword_hitsAppearanceEntry() {
         val results = resolveSettingsSearchResults("玻璃")
 
         assertTrue(results.any { it.target == SettingsSearchTarget.APPEARANCE })
+=======
+    fun queryByGlassKeyword_hitsAnimationOrAppearanceEntry() {
+        val results = resolveSettingsSearchResults("玻璃")
+
+        assertTrue(results.any { it.target == SettingsSearchTarget.ANIMATION || it.target == SettingsSearchTarget.APPEARANCE })
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Test
@@ -169,7 +176,11 @@ class SettingsSearchPolicyTest {
         assertTrue(
             results.any {
                 it.target == SettingsSearchTarget.APPEARANCE &&
+<<<<<<< HEAD
                     it.focusId == SettingsSearchFocusIds.APPEARANCE_THEME
+=======
+                    it.focusId == "appearance_theme_color"
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             }
         )
     }
@@ -188,7 +199,11 @@ class SettingsSearchPolicyTest {
 
         assertEquals("屏幕刷新率", result?.title)
         assertEquals(SettingsSearchTarget.APPEARANCE, result?.target)
+<<<<<<< HEAD
         assertEquals(SettingsSearchFocusIds.APPEARANCE_THEME, result?.focusId)
+=======
+        assertEquals("appearance_screen", result?.focusId)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Test

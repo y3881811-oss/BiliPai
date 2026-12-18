@@ -11,6 +11,28 @@ import kotlin.test.assertTrue
 class VideoDetailFullscreenOrientationPolicyTest {
 
     @Test
+<<<<<<< HEAD
+=======
+    fun nearSquareFullscreenStillProvidesCommentsOutsidePortraitPager() {
+        assertTrue(shouldProvideFullscreenCommentPanel(
+            isFullscreenMode = true,
+            isPipMode = false,
+            isPortraitFullscreen = false,
+        ))
+        assertFalse(shouldProvideFullscreenCommentPanel(
+            isFullscreenMode = true,
+            isPipMode = false,
+            isPortraitFullscreen = true,
+        ))
+        assertFalse(shouldProvideFullscreenCommentPanel(
+            isFullscreenMode = false,
+            isPipMode = false,
+            isPortraitFullscreen = false,
+        ))
+    }
+
+    @Test
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun portraitPagerExcludesLandscapeFullscreenEvenBeforeConfigurationRotates() {
         for (orientationDriven in listOf(false, true)) {
             for (manualRequest in listOf(false, true)) {

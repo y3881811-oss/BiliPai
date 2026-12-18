@@ -5,6 +5,7 @@ import com.android.purebilibili.core.ui.components.AppSegmentedChrome
 import com.android.purebilibili.core.ui.components.resolveAppSegmentedChrome
 import com.android.purebilibili.core.ui.components.resolveAppSegmentedLabelFontSizeSp
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.AppOrientationPolicy
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -14,11 +15,20 @@ import com.android.purebilibili.core.store.player.DEFAULT_AUDIO_QUALITY_FOLLOW_L
 import com.android.purebilibili.core.store.PortraitPlayerCollapseMode
 <<<<<<< HEAD
 =======
+=======
+import com.android.purebilibili.core.store.AppOrientationPolicy
+import com.android.purebilibili.core.store.FullscreenAspectRatio
+import com.android.purebilibili.core.store.FullscreenMode
+import com.android.purebilibili.core.store.player.DEFAULT_AUDIO_QUALITY_FOLLOW_LAST
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.core.util.AppDisplayContext
 import com.android.purebilibili.core.util.AppDisplayNaturalOrientation
 import com.android.purebilibili.core.util.AppFoldPosture
 import com.android.purebilibili.core.util.AppFoldableDisplayRole
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -290,6 +300,7 @@ class PlaybackSettingsSelectionPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun `resolvePortraitPlayerCollapseModeSegmentOptions should expose orientation strategy modes`() {
         val modes = resolvePortraitPlayerCollapseModeSegmentOptions().map { it.value }
         assertEquals(
@@ -309,6 +320,8 @@ class PlaybackSettingsSelectionPolicyTest {
     }
 
     @Test
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun `fullscreen swipe seek setting should use adaptive switch style`() {
         val source = File("src/main/java/com/android/purebilibili/feature/settings/screen/PlaybackSettingsScreen.kt")
             .readText()
@@ -386,7 +399,10 @@ class PlaybackSettingsSelectionPolicyTest {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     @Test
     fun `orientation settings policy keeps right pane enabled under global lock landscape and aligns device rules`() {
         val phoneDisplay = AppDisplayContext(
@@ -544,7 +560,10 @@ class PlaybackSettingsSelectionPolicyTest {
         )
     }
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     private fun loadSource(path: String): String {
         val candidates = listOf(
             File(path),

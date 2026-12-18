@@ -68,9 +68,13 @@ object BpxSandboxRuntime {
             .cookieJar(CookieJar.NO_COOKIES)
             .dns(buildAppDns())
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             .proxySelector(NetworkModule.buildAppProxySelector())
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            .proxySelector(NetworkModule.buildAppProxySelector())
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             .protocols(NetworkModule.resolveSharedNetworkProtocols())
             .connectTimeout(10, TimeUnit.SECONDS)
             .readTimeout(25, TimeUnit.SECONDS)

@@ -4,21 +4,38 @@ import com.android.purebilibili.core.ui.AppContentColors
 import com.android.purebilibili.core.theme.AppUiStyle
 import com.android.purebilibili.core.theme.LocalAppUiStyle
 import com.android.purebilibili.core.ui.components.AppIcon
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.AppSegmentOption
 import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.components.AppTextButton
+=======
+import com.android.purebilibili.core.ui.rememberPlatformIcon
+import com.android.purebilibili.core.ui.components.appActionClickable
+import com.android.purebilibili.core.ui.components.AppSegmentOption
+import com.android.purebilibili.core.ui.components.AppText
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.core.ui.components.AppThemeAdaptiveTabRow
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material.icons.Icons
+<<<<<<< HEAD
 import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.compose.material.icons.outlined.Search
+=======
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.rounded.Whatshot
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import com.android.purebilibili.core.ui.components.AppIconButton
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.semantics.Role
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -182,14 +199,53 @@ fun CommentSortHeader(
                     modifier = Modifier.size(spec.heightDp.dp),
                 ) {
                     AppIcon(
+<<<<<<< HEAD
                         imageVector = Icons.Outlined.Search,
+=======
+                        imageVector = rememberPlatformIcon(Icons.Outlined.Search),
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         contentDescription = stringResource(R.string.w10v_search_comments),
                         modifier = Modifier.size(18.dp),
                         tint = AppContentColors.secondaryText(),
                     )
                 }
             }
+<<<<<<< HEAD
             if (uiStyle == AppUiStyle.MIUIX) {
+=======
+            if (!liquidGlassEnabled) {
+                Row(
+                    modifier = Modifier
+                        .heightIn(min = AppChromeSizeTokens.MinimumTouchTarget)
+                        .appActionClickable(role = Role.Button) {
+                            onSortModeChange(
+                                if (sortMode == CommentSortMode.HOT) CommentSortMode.NEWEST else CommentSortMode.HOT
+                            )
+                        }
+                        .padding(horizontal = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    AppIcon(
+                        imageVector = rememberPlatformIcon(
+                            if (sortMode == CommentSortMode.HOT) {
+                                Icons.Rounded.Whatshot
+                            } else {
+                                Icons.Outlined.Schedule
+                            },
+                        ),
+                        contentDescription = stringResource(R.string.w10v_switch_comment_sort),
+                        modifier = Modifier.size(18.dp),
+                        tint = AppContentColors.primaryText(),
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    AppText(
+                        text = sortMode.localizedLabel(),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = AppContentColors.primaryText(),
+                    )
+                }
+            } else {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 val sortOptions = remember(sortModes) {
                     sortModes.map { AppSegmentOption(it, it.label) }
                 }
@@ -198,8 +254,12 @@ fun CommentSortHeader(
                     contentAlignment = Alignment.CenterStart,
                 ) {
                     AppThemeAdaptiveTabRow(
+<<<<<<< HEAD
                         // Glass indicator fills the measured slot; native geometry keeps its defaults.
                         liquidGlassAdaptIndicatorToLabel = !com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled,
+=======
+                        liquidGlassAdaptIndicatorToLabel = false,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         role = com.android.purebilibili.core.ui.components.AppTabRowRole.FILTER,
                         options = sortOptions,
                         selectedValue = sortMode,
@@ -209,12 +269,17 @@ fun CommentSortHeader(
                         indicatorHeight = spec.indicatorHeightDp.dp,
                         labelFontSize = com.android.purebilibili.core.ui.appTabLabelFontSize(),
                         compactMiuixWhenTwoOptions = true,
+<<<<<<< HEAD
                         // 排序栏固定为两个槽位，玻璃指示器拖动放大时需要越过轨道边缘绘制。
                         forceEqualWidth = liquidGlassEnabled,
+=======
+                        forceEqualWidth = true,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         dragSelectionEnabled = true,
                         tapPressRefractionEnabled = false,
                     )
                 }
+<<<<<<< HEAD
             } else {
                 AppTextButton(
                     onClick = {
@@ -231,6 +296,8 @@ fun CommentSortHeader(
                     Spacer(modifier = Modifier.width(6.dp))
                     AppText(text = sortMode.localizedLabel(), style = MaterialTheme.typography.bodyMedium)
                 }
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             }
         }
     }

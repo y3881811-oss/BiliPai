@@ -1087,7 +1087,13 @@ internal fun VideoCommentMainList(
     val appearance = rememberVideoCommentAppearance()
     val commentGlassEnabled = com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled
     val commentChromeBackdropSource = if (commentGlassEnabled) {
+<<<<<<< HEAD
         com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource()
+=======
+        com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource(
+            drawScreenContentDirectly = true,
+        )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     } else null
     val commentChromeBackdrop = commentChromeBackdropSource?.backdrop
     // 首屏骨架按视口高度铺够槽位：少铺会让列表在数据到达时被撑长、整体跳一下。

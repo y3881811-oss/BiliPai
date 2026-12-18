@@ -3,15 +3,26 @@ package com.android.purebilibili.feature.settings
 
 import android.app.Application
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.content.Context
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.core.ui.AppStatusPillBus
+import kotlinx.coroutines.flow.asStateFlow
+import java.io.IOException
+import android.content.Context
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.android.purebilibili.core.store.DEFAULT_APP_ICON_KEY
 import com.android.purebilibili.core.store.AppIconAppearance
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.store.DEFAULT_CARD_TRANSITION_ENABLED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.store.PlaybackPreferencesSettings
 import com.android.purebilibili.core.store.BottomBarSearchAutoExpandMode
@@ -100,20 +111,30 @@ data class SettingsUiState(
     val isBottomBarFloating: Boolean = true,
     val bottomBarLabelMode: Int = 1,  // 0=图标+文字, 1=仅图标, 2=仅文字
 <<<<<<< HEAD
+<<<<<<< HEAD
     val headerBlurEnabled: Boolean = true,
     val progressiveTopBlurEnabled: Boolean = true,
     val progressiveTopFadeEnabled: Boolean = true,
     val bottomBarBlurEnabled: Boolean = true,
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val headerBlurEnabled: Boolean = false,
     val progressiveTopBlurEnabled: Boolean = false,
     val progressiveTopFadeEnabled: Boolean = true,
     val bottomBarBlurEnabled: Boolean = false,
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val blurIntensity: BlurIntensity = BlurIntensity.THIN,  //  模糊强度
     val displayMode: Int = 0,
     val cardAnimationEnabled: Boolean = false,     //  卡片进场动画（默认关闭）
     val cardTransitionEnabled: Boolean = false,    //  卡片过渡动画（默认关闭）
+=======
+    val blurIntensity: BlurIntensity = BlurIntensity.THIN,  //  模糊强度
+    val displayMode: Int = 0,
+    val cardAnimationEnabled: Boolean = false,     //  卡片进场动画（默认关闭）
+    val cardTransitionEnabled: Boolean = DEFAULT_CARD_TRANSITION_ENABLED,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val smartVisualGuardEnabled: Boolean = false, // [Retired] 智能流畅优先已下线
     val cacheSize: String = localizedString(R.string.w16a_calculating_dots, "计算中…"),
     val cacheBreakdown: CacheUtils.CacheBreakdown? = null,  //  详细缓存统计
@@ -141,10 +162,14 @@ data class SettingsUiState(
     val bottomBarSearchLayoutMode: BottomBarSearchLayoutMode =
         BottomBarSearchLayoutMode.FULL_DOCK,
 <<<<<<< HEAD
+<<<<<<< HEAD
     val androidNativeLiquidGlassEnabled: Boolean = true,
 =======
     val androidNativeLiquidGlassEnabled: Boolean = false,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val androidNativeLiquidGlassEnabled: Boolean = false,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val liquidGlassStyle: com.android.purebilibili.core.store.LiquidGlassStyle = com.android.purebilibili.core.store.LiquidGlassStyle.CLASSIC, // [New]
     val liquidGlassMode: LiquidGlassMode = LiquidGlassMode.BALANCED,
     val liquidGlassStrength: Float = 0.52f,
@@ -210,10 +235,14 @@ data class ExtraSettings(
     val bottomBarSearchLayoutMode: BottomBarSearchLayoutMode =
         BottomBarSearchLayoutMode.FULL_DOCK,
 <<<<<<< HEAD
+<<<<<<< HEAD
     val androidNativeLiquidGlassEnabled: Boolean = true,
 =======
     val androidNativeLiquidGlassEnabled: Boolean = false,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val androidNativeLiquidGlassEnabled: Boolean = false,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val liquidGlassStyle: com.android.purebilibili.core.store.LiquidGlassStyle, // [New]
     val liquidGlassMode: LiquidGlassMode, // [New]
     val liquidGlassStrength: Float, // [New]
@@ -869,7 +898,59 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+    private val lastAppearanceChange = MutableStateFlow<AppearanceUndo?>(null)
+    internal val appearanceUndo = lastAppearanceChange.asStateFlow()
+
+    internal fun applyAppearanceRecipe(recipe: AppearanceSceneRecipe) = applySceneRecipe { context ->
+        var undo: AppearanceUndo? = null
+        val cached = try {
+            editAppearanceRecipe(context, recipe) { undo = applyAppearancePreferences(it, recipe) }
+        } catch (error: IOException) {
+            reportRecipeFailure(error)
+            return@applySceneRecipe
+        }
+        if (undo != null) lastAppearanceChange.value = undo
+        com.android.purebilibili.core.util.AnalyticsHelper.logRecipeApplied(
+            category = "appearance", recipeId = recipe.name.lowercase(),
+        )
+        AppStatusPillBus.showOrToast(context, when {
+            !cached -> context.getString(R.string.recipe_cache_warning)
+            undo == null -> context.getString(R.string.recipe_unchanged)
+            else -> recipe.summaryToast
+        })
+    }
+
+    internal fun undoAppearanceRecipe(change: AppearanceUndo) = applySceneRecipe { context ->
+        if (lastAppearanceChange.value !== change) return@applySceneRecipe
+        var restored = false
+        val cached = try {
+            editAppearanceRecipe(context, change.recipe) { restored = change.restore(it) }
+        } catch (error: IOException) {
+            reportRecipeFailure(error)
+            return@applySceneRecipe
+        }
+        lastAppearanceChange.value = null
+        val message = when {
+            !restored -> R.string.recipe_undo_conflict
+            !cached -> R.string.recipe_cache_warning
+            else -> R.string.recipe_restored
+        }
+        AppStatusPillBus.showOrToast(context, context.getString(message))
+    }
+
+    internal fun clearAppearanceUndo() {
+        lastAppearanceChange.value = null
+    }
+
+    private fun reportRecipeFailure(error: IOException) {
+        com.android.purebilibili.core.util.Logger.e("SettingsViewModel", "Appearance preference write failed", error)
+        AppStatusPillBus.showOrToast(context, context.getString(R.string.recipe_save_failed))
+    }
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     private var recipeJob: Job? = null
 
     // 配方包含多项写入。滚出列表不应中断保存，连续点按也不应交叉写入。
@@ -878,7 +959,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         recipeJob = viewModelScope.launch { apply(context) }
     }
 
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun setThemePresentation(selection: AppUiStyle, liquidGlassEnabled: Boolean) {
         viewModelScope.launch {
             SettingsManager.setThemePresentation(context, selection, liquidGlassEnabled)
@@ -898,10 +982,14 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     fun setThemeMode(mode: AppThemeMode) { 
         viewModelScope.launch { 
 <<<<<<< HEAD
+<<<<<<< HEAD
             SettingsManager.setThemeMode(context, mode)
 =======
             SettingsManager.setThemeMode(context, mode, disableSchedule = true)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            SettingsManager.setThemeMode(context, mode, disableSchedule = true)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             com.android.purebilibili.core.util.AnalyticsHelper.logSettingChange("theme_mode", mode.name.lowercase())
         } 
     }
@@ -1116,6 +1204,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     }
     
     //  [新增] 首页展示模式
+<<<<<<< HEAD
     fun setDisplayMode(mode: Int) { 
         viewModelScope.launch { 
             // 兼容旧的 shared preferences
@@ -1134,6 +1223,12 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         } 
     }
     
+=======
+    fun setDisplayMode(mode: Int) {
+        viewModelScope.launch { SettingsManager.setDisplayMode(context, mode) }
+    }
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     //  [新增] 实验性功能
     fun toggleAuto1080p(value: Boolean) { viewModelScope.launch { SettingsManager.setAuto1080p(context, value) } }
     fun toggleAutoSkipOpEd(value: Boolean) { viewModelScope.launch { SettingsManager.setAutoSkipOpEd(context, value) } }
@@ -1288,7 +1383,11 @@ internal class SettingsViewModelFactory(
 // Move DisplayMode enum here to be accessible
 enum class DisplayMode(private val defaultTitle: String, private val defaultDescription: String, val titleRes: Int, val descriptionRes: Int, val value: Int) {
     DoubleGrid(defaultTitle = "多列网格", defaultDescription = "按屏幕宽度排列多列视频", titleRes = R.string.home_settings_display_mode_grid, descriptionRes = R.string.home_settings_display_mode_grid_desc, value = 0),
+<<<<<<< HEAD
     SingleColumn(defaultTitle = "单列视频", defaultDescription = "每行显示一个视频", titleRes = R.string.home_settings_display_mode_single, descriptionRes = R.string.home_settings_display_mode_single_desc, value = 1);
+=======
+    SingleColumn(defaultTitle = "单列视频", defaultDescription = "按窗口宽度自动显示一列或两列大封面视频", titleRes = R.string.home_settings_display_mode_single, descriptionRes = R.string.home_settings_display_mode_single_desc, value = 1);
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
     val title: String get() = localizedString(titleRes, defaultTitle)
     val description: String get() = localizedString(descriptionRes, defaultDescription)

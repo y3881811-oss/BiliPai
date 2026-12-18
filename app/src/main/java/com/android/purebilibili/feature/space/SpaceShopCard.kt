@@ -23,7 +23,10 @@ internal val LocalShopContainerMotionEnabled = androidx.compose.runtime.staticCo
 internal fun SpaceShopCard(product: SpaceShopProduct, onWebClick: (String, String) -> Unit, modifier: Modifier = Modifier) {
     val target = shopWebUrl(product.url)
     val key = target?.let { com.android.purebilibili.navigation3.BiliPaiNavKey.Web(it, product.title) }
+<<<<<<< HEAD
     val sources = com.android.purebilibili.feature.live.LocalLiveCardContainerSources.current
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val container = com.android.purebilibili.feature.live.rememberLiveCardContainerTransition(
         roomId = 0L,
         title = product.title,
@@ -33,7 +36,10 @@ internal fun SpaceShopCard(product: SpaceShopProduct, onWebClick: (String, Strin
         enabled = LocalShopContainerMotionEnabled.current && target != null && !com.android.purebilibili.feature.web.shouldOpenWebUrlExternally(target),
         containerTarget = key,
         onClick = {
+<<<<<<< HEAD
             key?.let { sources?.sources?.get(it)?.previewImageUrl = product.cover }
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             target?.let { onWebClick(it, product.title) }
         },
     )

@@ -18,6 +18,10 @@ internal fun VideoDanmakuRenderSurface(
     viewport: DanmakuViewport,
     useFullscreenTextSize: Boolean,
     renderingPaused: Boolean,
+<<<<<<< HEAD
+=======
+    preserveFrameOnPause: Boolean = false,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     brightnessFactor: Float = 1f,
     useIndependentSurface: Boolean = false,
     surfaceVisible: Boolean = true,
@@ -47,7 +51,15 @@ internal fun VideoDanmakuRenderSurface(
                     lastBrightnessRef[0] = brightnessFactor
                     engine.setTargetFrameRateHz(targetFrameRateHz)
                     lastTargetFrameRateRef[0] = targetFrameRateHz
+<<<<<<< HEAD
                     manager.setRenderingPaused(this, renderingPaused)
+=======
+                    manager.setRenderingPaused(
+                        this,
+                        paused = renderingPaused,
+                        preserveFrameOnPause = preserveFrameOnPause,
+                    )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     manager.attachView(this)
                 }
             },
@@ -84,7 +96,15 @@ internal fun VideoDanmakuRenderSurface(
                     view.engine.setTargetFrameRateHz(targetFrameRateHz)
                     lastTargetFrameRateRef[0] = targetFrameRateHz
                 }
+<<<<<<< HEAD
                 manager.setRenderingPaused(view, renderingPaused)
+=======
+                manager.setRenderingPaused(
+                    view,
+                    paused = renderingPaused,
+                    preserveFrameOnPause = preserveFrameOnPause,
+                )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             },
             onRelease = { view ->
                 if (lastBrightnessRef[0] != 1f) {

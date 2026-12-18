@@ -102,8 +102,15 @@ internal fun BangumiCommentPanel(
     val themeConfig = LocalAppThemeConfig.current
     val liquidGlassEnabled = themeConfig.liquidGlassEnabled
     val commentBarGlassEnabled = rememberVideoCommentBarGlassEnabled()
+<<<<<<< HEAD
     val progressiveHeaderEnabled = themeConfig.progressiveTopBlurEnabled && !themeConfig.headerBlurEnabled
     val solidHeaderEnabled = themeConfig.progressiveTopFadeEnabled && !themeConfig.headerBlurEnabled
+=======
+    val progressiveHeaderEnabled = liquidGlassEnabled &&
+        themeConfig.progressiveTopBlurEnabled && !themeConfig.headerBlurEnabled
+    val solidHeaderEnabled = liquidGlassEnabled &&
+        themeConfig.progressiveTopFadeEnabled && !themeConfig.headerBlurEnabled
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val floatingHeader = liquidGlassEnabled || progressiveHeaderEnabled || solidHeaderEnabled
     val backdropSource = if (liquidGlassEnabled || progressiveHeaderEnabled || commentBarGlassEnabled) {
         com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource()
@@ -120,7 +127,11 @@ internal fun BangumiCommentPanel(
     }
     val hideSortDock by remember(context) {
         SettingsManager.getVideoDetailChromeScrollHideEnabled(context)
+<<<<<<< HEAD
     }.collectAsStateWithLifecycle(initialValue = false)
+=======
+    }.collectAsStateWithLifecycle(initialValue = true)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val headerCollapsePx = remember(listState) { mutableFloatStateOf(0f) }
     val headerScroll = rememberVideoCommentHeaderScrollConnection(
         listState = listState,

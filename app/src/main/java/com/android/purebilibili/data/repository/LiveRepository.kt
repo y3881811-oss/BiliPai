@@ -10,9 +10,12 @@ import com.android.purebilibili.core.store.TokenManager
 import com.android.purebilibili.data.model.response.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+<<<<<<< HEAD
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -54,7 +57,10 @@ data class LivePrefetchDanmaku(
     val userLevelKnown: Boolean = false,
     val userRank: Int = 0,
     val userRankKnown: Boolean = false,
+<<<<<<< HEAD
     val rawMessage: JsonObject? = null,
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val emoticonUrl: String? = null,
     val replyToName: String = "",
     val replyToUid: Long = 0L,
@@ -205,7 +211,10 @@ internal fun parseLiveDanmakuHistoryItems(rawJson: String): Result<List<LivePref
                     uid = user?.long("uid") ?: 0L,
                     uname = base?.string("name").orEmpty(),
                     text = obj.string("text"),
+<<<<<<< HEAD
                     rawMessage = obj,
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     medal = messageMedal,
                     emoticon = parseLiveMessageEmote(obj.obj("emoticon")),
                     inlineEmotes = parseLiveMessageEmotes(obj.obj("emots")),
@@ -554,7 +563,11 @@ object LiveRepository {
     private val roomInitCache = OnDemandRequestCache<Long, LiveRoomInitData?>(
         maxEntries = 32,
         maxAgeMs = ROOM_INIT_TTL_MS,
+<<<<<<< HEAD
         canCache = { it != null },
+=======
+        canCache = { it?.liveStatus == 1 },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     )
     private val redPocketRequests = OnDemandRequestCache<Pair<Long, AccountSessionIdentity>, Result<LiveRedPocketInfo?>>(
         maxEntries = 1,
@@ -1054,6 +1067,7 @@ object LiveRepository {
      */
     suspend fun getFollowedLive(page: Int = 1): Result<List<LiveRoom>> = getFollowedLivePage(page).map { it.items }
 
+<<<<<<< HEAD
     /** 聚合关注直播间各页，不把接口首批数据当作完整关注列表；已知总页数时剩余页并发拉取。 */
     suspend fun getAllFollowedLive(): Result<LivePagedResult<LiveRoom>> {
         val rooms = linkedMapOf<Long, LiveRoom>()
@@ -1098,6 +1112,15 @@ object LiveRepository {
             }
             page = data.nextPage
         }
+=======
+    /** livingNum 只统计开播主播，接口总页数还包含未开播主播。 */
+    suspend fun getAllFollowedLive(): Result<LivePagedResult<LiveRoom>> {
+        val account = TokenManager.accountIdentity.value
+        return collectFollowedLiveRooms(
+            checkAccount = { requireLiveAccount(account) },
+            load = { page -> getFollowedLivePage(page) },
+        )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     suspend fun getFollowedLivePage(
@@ -1351,7 +1374,12 @@ object LiveRepository {
                 )
             )
             check(TokenManager.accountIdentity.value == account) { "Live account changed" }
+<<<<<<< HEAD
             parseLiveShieldInfo(api.getLiveInfoByUser(params, session).string())
+=======
+            val rawShieldJson = api.getLiveInfoByUser(params, session).string()
+            parseLiveShieldInfo(rawShieldJson)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             Result.failure(e)
@@ -1413,12 +1441,40 @@ object LiveRepository {
         }
     }
 
+<<<<<<< HEAD
     internal suspend fun updateLiveMedalWearing(medalId: Long?): Result<Unit> = withContext(Dispatchers.IO) {
         val csrf = TokenManager.csrfCache ?: return@withContext Result.failure(IllegalStateException(localizedString(R.string.w11_please_login, "请先登录")))
         val fields = mapOf("csrf" to csrf, "csrf_token" to csrf, "target_id" to "0", "room_id" to "0")
         try {
             val response = if (medalId == null) api.takeOffLiveMedal(fields)
                 else api.wearLiveMedal(fields + ("medal_id" to medalId.toString()))
+=======
+    private fun requireLiveAccount(account: AccountSessionIdentity) {
+        if (TokenManager.accountIdentity.value != account) throw CancellationException("Live account changed")
+    }
+
+    private suspend fun <T> withLiveWrite(
+        write: suspend (AccountCookieSession, String, AccountSessionIdentity) -> Result<T>,
+    ): Result<T> {
+        val account = TokenManager.accountIdentity.value
+        val result = withContext(Dispatchers.IO) {
+            val session = AccountCookieSession.main()
+            requireLiveAccount(account)
+            val csrf = session.seed["bili_jct"].orEmpty()
+            if (csrf.isBlank()) return@withContext Result.failure(IllegalStateException(localizedString(R.string.w11_please_login, "请先登录")))
+            write(session, csrf, account)
+        }
+        requireLiveAccount(account)
+        return result
+    }
+
+    internal suspend fun updateLiveMedalWearing(medalId: Long?): Result<Unit> = withLiveWrite { session, csrf, account ->
+        val fields = mapOf("csrf" to csrf, "csrf_token" to csrf, "target_id" to "0", "room_id" to "0")
+        try {
+            requireLiveAccount(account)
+            val response = if (medalId == null) api.takeOffLiveMedal(fields, session)
+                else api.wearLiveMedal(fields + ("medal_id" to medalId.toString()), session)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             if (response.code == 0) Result.success(Unit)
             else Result.failure(IllegalStateException(response.message.ifBlank { localizedString(R.string.w17_live_medal_upd_fail, "更新粉丝勋章失败") }))
         } catch (cancelled: CancellationException) {
@@ -1442,14 +1498,24 @@ object LiveRepository {
         }
 
     internal suspend fun setLiveMedalVisibility(option: LiveMedalVisibilityOption, enabled: Boolean): Result<Unit> =
+<<<<<<< HEAD
         withContext(Dispatchers.IO) {
             val csrf = TokenManager.csrfCache ?: return@withContext Result.failure(IllegalStateException(localizedString(R.string.w11_please_login, "请先登录")))
             try {
+=======
+        withLiveWrite { session, csrf, account ->
+            try {
+                requireLiveAccount(account)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 val response = api.updateLiveMedalVisibility(
                     mapOf(
                         "key" to option.apiKey, "status" to if (enabled) "1" else "0",
                         "csrf" to csrf, "csrf_token" to csrf,
                     ),
+<<<<<<< HEAD
+=======
+                    accountSession = session,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 )
                 if (response.code == 0) Result.success(Unit)
                 else Result.failure(IllegalStateException(response.message.ifBlank { localizedString(R.string.w17_live_medal_disp_fail, "更新勋章展示设置失败") }))
@@ -1490,6 +1556,7 @@ object LiveRepository {
         }
     }
 
+<<<<<<< HEAD
     suspend fun addLiveShieldKeyword(keyword: String): Result<Boolean> = withContext(Dispatchers.IO) {
         try {
             val csrf = com.android.purebilibili.core.store.TokenManager.csrfCache ?: ""
@@ -1500,6 +1567,18 @@ object LiveRepository {
                 keyword = trimmed,
                 csrf = csrf,
                 csrfToken = csrf
+=======
+    suspend fun addLiveShieldKeyword(keyword: String): Result<Boolean> = withLiveWrite { session, csrf, account ->
+        try {
+            val trimmed = keyword.trim()
+            if (trimmed.isBlank()) return@withLiveWrite Result.failure(Exception(localizedString(R.string.w14_msg_enter_keyword, "请输入屏蔽词")))
+            requireLiveAccount(account)
+            val resp = api.addLiveShieldKeyword(
+                keyword = trimmed,
+                csrf = csrf,
+                csrfToken = csrf,
+                accountSession = session,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             )
             if (resp.code == 0) Result.success(true) else Result.failure(Exception(resp.message.ifBlank { localizedString(R.string.w12_live_keyword_add_failed, "添加屏蔽词失败") }))
         } catch (e: Exception) {
@@ -1508,6 +1587,7 @@ object LiveRepository {
         }
     }
 
+<<<<<<< HEAD
     suspend fun deleteLiveShieldKeyword(keyword: String): Result<Boolean> = withContext(Dispatchers.IO) {
         try {
             val csrf = com.android.purebilibili.core.store.TokenManager.csrfCache ?: ""
@@ -1516,6 +1596,16 @@ object LiveRepository {
                 keyword = keyword,
                 csrf = csrf,
                 csrfToken = csrf
+=======
+    suspend fun deleteLiveShieldKeyword(keyword: String): Result<Boolean> = withLiveWrite { session, csrf, account ->
+        try {
+            requireLiveAccount(account)
+            val resp = api.deleteLiveShieldKeyword(
+                keyword = keyword,
+                csrf = csrf,
+                csrfToken = csrf,
+                accountSession = session,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             )
             if (resp.code == 0) Result.success(true) else Result.failure(Exception(resp.message.ifBlank { localizedString(R.string.w12_live_keyword_delete_failed, "删除屏蔽词失败") }))
         } catch (e: Exception) {
@@ -1528,17 +1618,29 @@ object LiveRepository {
         roomId: Long,
         uid: Long,
         type: Int = 1
+<<<<<<< HEAD
     ): Result<LiveShieldUser> = withContext(Dispatchers.IO) {
         try {
             val realRoomId = resolveRealRoomId(roomId)
             val csrf = com.android.purebilibili.core.store.TokenManager.csrfCache ?: ""
             if (csrf.isBlank()) return@withContext Result.failure(Exception(localizedString(R.string.w11_please_login, "请先登录")))
+=======
+    ): Result<LiveShieldUser> = withLiveWrite { session, csrf, account ->
+        try {
+            val realRoomId = resolveRealRoomId(roomId)
+            requireLiveAccount(account)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             val resp = api.shieldLiveUser(
                 uid = uid,
                 roomId = realRoomId,
                 type = type,
                 csrf = csrf,
+<<<<<<< HEAD
                 csrfToken = csrf
+=======
+                csrfToken = csrf,
+                accountSession = session,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             )
             if (resp.code == 0) {
                 Result.success(LiveShieldUser(uid = uid))
@@ -1551,11 +1653,18 @@ object LiveRepository {
         }
     }
 
+<<<<<<< HEAD
     suspend fun reportLiveDanmaku(request: LiveDanmakuReportRequest): Result<Boolean> = withContext(Dispatchers.IO) {
         try {
             val csrf = com.android.purebilibili.core.store.TokenManager.csrfCache ?: ""
             if (csrf.isBlank()) return@withContext Result.failure(Exception(localizedString(R.string.w11_please_login, "请先登录")))
             val realRoomId = resolveRealRoomId(request.roomId)
+=======
+    suspend fun reportLiveDanmaku(request: LiveDanmakuReportRequest): Result<Boolean> = withLiveWrite { session, csrf, account ->
+        try {
+            val realRoomId = resolveRealRoomId(request.roomId)
+            requireLiveAccount(account)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             val resp = api.reportLiveDanmaku(
                 roomId = realRoomId,
                 targetUid = request.uid,
@@ -1567,7 +1676,12 @@ object LiveRepository {
                 idStr = request.dmid,
                 dmType = request.dmType,
                 csrf = csrf,
+<<<<<<< HEAD
                 csrfToken = csrf
+=======
+                csrfToken = csrf,
+                accountSession = session,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             )
             if (resp.code == 0) Result.success(true) else Result.failure(Exception(resp.message.ifBlank { localizedString(R.string.w11_report_failed, "举报失败") }))
         } catch (e: Exception) {
@@ -1576,11 +1690,18 @@ object LiveRepository {
         }
     }
 
+<<<<<<< HEAD
     suspend fun reportSuperChat(request: LiveSuperChatReportRequest): Result<Boolean> = withContext(Dispatchers.IO) {
         try {
             val csrf = com.android.purebilibili.core.store.TokenManager.csrfCache ?: ""
             if (csrf.isBlank()) return@withContext Result.failure(Exception(localizedString(R.string.w11_please_login, "请先登录")))
             val realRoomId = resolveRealRoomId(request.roomId)
+=======
+    suspend fun reportSuperChat(request: LiveSuperChatReportRequest): Result<Boolean> = withLiveWrite { session, csrf, account ->
+        try {
+            val realRoomId = resolveRealRoomId(request.roomId)
+            requireLiveAccount(account)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             val resp = api.reportLiveSuperChat(
                 id = request.messageId,
                 roomId = realRoomId,
@@ -1592,7 +1713,12 @@ object LiveRepository {
                 token = request.token,
                 idStr = request.messageId.toString(),
                 csrf = csrf,
+<<<<<<< HEAD
                 csrfToken = csrf
+=======
+                csrfToken = csrf,
+                accountSession = session,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             )
             if (resp.code == 0) Result.success(true) else Result.failure(Exception(resp.message.ifBlank { localizedString(R.string.w17_live_sc_rpt_fail, "举报醒目留言失败") }))
         } catch (e: Exception) {
@@ -1738,6 +1864,7 @@ object LiveRepository {
         return sendDanmaku(LiveDanmakuSendRequest(roomId = roomId, message = msg))
     }
 
+<<<<<<< HEAD
     suspend fun sendDanmaku(request: LiveDanmakuSendRequest): Result<Boolean> = withContext(Dispatchers.IO) {
         try {
             val realRoomId = resolveRealRoomId(request.roomId)
@@ -1746,6 +1873,15 @@ object LiveRepository {
 
             val signedParams = signWithWbi(mapOf("web_location" to "444.8"))
             val isStandaloneEmoticon = request.dmType == 1
+=======
+    suspend fun sendDanmaku(request: LiveDanmakuSendRequest): Result<Boolean> = withLiveWrite { session, csrf, account ->
+        try {
+            val realRoomId = resolveRealRoomId(request.roomId)
+
+            val signedParams = signWithWbi(mapOf("web_location" to "444.8"))
+            val isStandaloneEmoticon = request.dmType == 1
+            requireLiveAccount(account)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             val resp = api.sendLiveDanmaku(
                 signedParams = signedParams,
                 roomId = realRoomId,
@@ -1765,7 +1901,12 @@ object LiveRepository {
                 dmType = request.dmType,
                 emoticonOptions = request.emoticonOptions,
                 csrf = csrf,
+<<<<<<< HEAD
                 csrfToken = csrf
+=======
+                csrfToken = csrf,
+                accountSession = session,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             )
 
             if (resp.code == 0) {
@@ -1825,10 +1966,17 @@ object LiveRepository {
     /**
      * 进房上报（登录态，写入直播观看历史）
      */
+<<<<<<< HEAD
     suspend fun reportRoomEntry(roomId: Long): Result<Boolean> = withContext(Dispatchers.IO) {
         try {
             val csrf = com.android.purebilibili.core.store.TokenManager.csrfCache ?: ""
             val resp = api.reportLiveRoomEntry(roomId = roomId, csrf = csrf, csrfToken = csrf)
+=======
+    suspend fun reportRoomEntry(roomId: Long): Result<Boolean> = withLiveWrite { session, csrf, account ->
+        try {
+            requireLiveAccount(account)
+            val resp = api.reportLiveRoomEntry(roomId = roomId, csrf = csrf, csrfToken = csrf, accountSession = session)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             if (resp.code == 0) Result.success(true) else Result.failure(Exception(resp.message))
         } catch (e: Exception) {
             if (e is CancellationException) throw e

@@ -7,9 +7,18 @@ enum class ContentFilterReason {
     BLOCKED_USER, KEYWORD, TITLE_PATTERN, AD_TITLE, GOODS, GOODS_DYNAMIC, AI_BOT, REPEATED_REPLY,
     DURATION, PLAY_COUNT, LIKE_RATIO, CATEGORY, SPONSORED, CLICKBAIT, TAG, PLUGIN,
     DYNAMIC_FORWARD, DYNAMIC_LOTTERY, DYNAMIC_RESERVE, DYNAMIC_ARTICLE, DYNAMIC_LIVE,
+<<<<<<< HEAD
 }
 
 enum class FilteredContentKind { COMMENT, VIDEO, DYNAMIC }
+=======
+    DYNAMIC_CHARGING_EXCLUSIVE, LOCAL_COMMENT_RULE,
+    LIVE_DANMAKU_KEYWORD, LIVE_DANMAKU_USER,
+    RECOMMEND_TITLE, RECOMMEND_UP_NAME, LIVE_TITLE, LIVE_UP_NAME,
+}
+
+enum class FilteredContentKind { COMMENT, VIDEO, DYNAMIC, LIVE }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 data class ContentFilterHit(
     val id: String,
@@ -28,6 +37,10 @@ object ContentFilterHistory {
     private val comments = LinkedHashMap<String, ContentFilterHit>()
     private val videos = LinkedHashMap<String, ContentFilterHit>()
     private val dynamics = LinkedHashMap<String, ContentFilterHit>()
+<<<<<<< HEAD
+=======
+    private val lives = LinkedHashMap<String, ContentFilterHit>()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     private val mutableRevision = MutableStateFlow(0L)
     val revision = mutableRevision.asStateFlow()
     private var account = TokenManager.accountIdentity.value
@@ -44,6 +57,10 @@ object ContentFilterHistory {
             comments.clear()
             videos.clear()
             dynamics.clear()
+<<<<<<< HEAD
+=======
+            lives.clear()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         }
         val entries = entries(kind)
         if (entries[hit.id] == hit) return
@@ -78,5 +95,9 @@ object ContentFilterHistory {
         FilteredContentKind.COMMENT -> comments
         FilteredContentKind.VIDEO -> videos
         FilteredContentKind.DYNAMIC -> dynamics
+<<<<<<< HEAD
+=======
+        FilteredContentKind.LIVE -> lives
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 }

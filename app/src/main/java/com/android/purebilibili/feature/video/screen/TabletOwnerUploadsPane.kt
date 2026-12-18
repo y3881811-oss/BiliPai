@@ -16,7 +16,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+<<<<<<< HEAD
 import androidx.compose.ui.layout.ContentScale
+=======
+import androidx.compose.runtime.key
+import androidx.compose.ui.res.stringResource
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -25,14 +30,20 @@ import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.ContainerLevel
 import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.util.FormatUtils
+<<<<<<< HEAD
 import com.android.purebilibili.feature.space.SpaceUiState
 import com.android.purebilibili.feature.space.SpaceViewModel
+=======
+import com.android.purebilibili.core.store.TokenManager
+import com.android.purebilibili.core.ui.components.AppTextButton
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.R
 
 @Composable
 internal fun TabletOwnerUploadsPane(
     mid: Long,
     onVideoClick: (String, android.os.Bundle?) -> Unit,
+<<<<<<< HEAD
     spaceViewModel: SpaceViewModel = viewModel(key = "tablet_owner_uploads_$mid")
 ) {
     val lfmtContext = androidx.compose.ui.platform.LocalContext.current
@@ -49,11 +60,30 @@ internal fun TabletOwnerUploadsPane(
             AppText(current.message, color = AppContentColors.error())
         }
         is SpaceUiState.Success -> LazyColumn(
+=======
+    uploads: TabletOwnerUploadsViewModel = viewModel(key = "tablet_owner_uploads_$mid")
+) {
+    val account by TokenManager.accountIdentity.collectAsStateWithLifecycle()
+    val state by uploads.state.collectAsStateWithLifecycle()
+    LaunchedEffect(mid, account) { uploads.load(mid, account) }
+    key(mid, account) {
+        val current = state.takeIf { it.account == account && it.mid == mid } ?: TabletOwnerUploadsState()
+        val lfmtContext = androidx.compose.ui.platform.LocalContext.current
+        LazyColumn(
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+<<<<<<< HEAD
             items(current.videos, key = { it.bvid.ifBlank { it.aid.toString() } }) { video ->
+=======
+            items(
+                current.videos,
+                key = { it.bvid.ifBlank { it.aid.toString() } },
+                contentType = { "upload" },
+            ) { video ->
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -63,14 +93,25 @@ internal fun TabletOwnerUploadsPane(
                         .padding(10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+<<<<<<< HEAD
+=======
+                    val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     PageAwareAsyncImage(
                         colorFilter = rememberContentImageDimFilter(),
                         model = FormatUtils.fixImageUrl(video.pic),
                         contentDescription = video.title,
+<<<<<<< HEAD
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .width(112.dp)
                             .aspectRatio(16f / 9f)
+=======
+                        contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+                        modifier = Modifier
+                            .width(112.dp)
+                            .aspectRatio(coverAspectRatio)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             .clip(AppShapes.container(ContainerLevel.Chip))
                     )
                     Spacer(Modifier.width(10.dp))
@@ -94,6 +135,26 @@ internal fun TabletOwnerUploadsPane(
                     }
                 }
             }
+<<<<<<< HEAD
+=======
+            if (current.loading || current.failed || current.hasMore || current.videos.isEmpty()) {
+                item(key = "uploads_footer", contentType = "status") {
+                    Box(Modifier.fillMaxWidth().padding(12.dp), contentAlignment = Alignment.Center) {
+                        when {
+                            current.failed -> AppTextButton(onClick = uploads::loadMoreOrRetry) {
+                                AppText(stringResource(R.string.w14_spc_video_load_retry))
+                            }
+                            current.loading -> AdaptiveLoadingIndicator()
+                            current.hasMore -> {
+                                LaunchedEffect(current.videos.size) { uploads.loadMoreOrRetry() }
+                                AdaptiveLoadingIndicator()
+                            }
+                            else -> AppText(stringResource(R.string.w10v_no_uploads_yet))
+                        }
+                    }
+                }
+            }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         }
     }
 }

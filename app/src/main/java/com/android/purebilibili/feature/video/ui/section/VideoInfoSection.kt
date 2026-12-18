@@ -105,12 +105,15 @@ import com.android.purebilibili.core.ui.components.resolveUpNameColor
 import com.android.purebilibili.core.ui.components.UserUpBadge
 import com.android.purebilibili.core.theme.AppUiStyle
 import com.android.purebilibili.core.theme.LocalAppUiStyle
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.transition.LocalVideoSharedTransitionSpeedSettings
 import com.android.purebilibili.core.ui.transition.resolveVideoMetadataSharedTransitionMotionSpec
 import com.android.purebilibili.core.ui.transition.shouldEnableVideoCoverSharedTransition
 import com.android.purebilibili.core.ui.transition.shouldEnableVideoMetadataSharedTransition
 import com.android.purebilibili.core.ui.transition.shouldUseVideoCardShellSharedBounds
 import com.android.purebilibili.core.ui.transition.videoMetadataSharedElementBoundsTransformSpec
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.data.model.response.BgmInfo
 import com.android.purebilibili.data.model.response.AiSummaryData
 import com.android.purebilibili.data.model.response.Owner
@@ -133,7 +136,10 @@ import com.android.purebilibili.core.ui.motion.rememberSystemReduceMotion
 import com.android.purebilibili.feature.video.screen.VIDEO_DETAIL_ENTRY_REVEAL_DURATION_MS
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+<<<<<<< HEAD
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.ContainerLevel
 import com.android.purebilibili.feature.web.PublicWebLinkText
@@ -530,8 +536,14 @@ private fun VideoTitleWithInlineSponsor(
 
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class, androidx.compose.animation.ExperimentalSharedTransitionApi::class)
 @Composable
+<<<<<<< HEAD
 fun VideoTitleWithDesc(
     info: ViewInfo,
+=======
+internal fun VideoTitleWithDesc(
+    info: ViewInfo,
+    headerSettings: SettingsManager.VideoDetailHeaderSettings,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     videoTags: List<VideoTag> = emptyList(),  //  视频标签
     bgmList: List<BgmInfo> = emptyList(),
     onlineCount: String = "",
@@ -552,6 +564,7 @@ fun VideoTitleWithDesc(
     trailingStatsContent: (@Composable () -> Unit)? = null,
 ) {
     val lfmtContext = androidx.compose.ui.platform.LocalContext.current
+<<<<<<< HEAD
     val context = LocalContext.current
     val isMaterial3 = LocalAppUiStyle.current == AppUiStyle.MATERIAL3
     val horizontalPadding = if (isMaterial3) 16.dp else 12.dp
@@ -564,6 +577,12 @@ fun VideoTitleWithDesc(
     val showDetailBgm by remember(context) {
         com.android.purebilibili.core.store.SettingsManager.getVideoDetailBgmVisible(context)
     }.collectAsStateWithLifecycle(initialValue = false)
+=======
+    val isMaterial3 = LocalAppUiStyle.current == AppUiStyle.MATERIAL3
+    val horizontalPadding = if (isMaterial3) 16.dp else 12.dp
+    val argueMsgShown = headerSettings.showDeclaration
+    val showDetailBgm = headerSettings.showBgm
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     // 简介滚出列表视口再回来时，仍使用当前视频的手动选择。
     val localExpansion = key(info.bvid) { rememberSaveable { mutableStateOf<Boolean?>(null) } }
     val expanded = expandedOverride
@@ -571,7 +590,11 @@ fun VideoTitleWithDesc(
         ?: resolveVideoInfoInitialExpandedState(
             hasDescription = info.desc.isNotBlank(),
             hasTags = videoTags.isNotEmpty(),
+<<<<<<< HEAD
             defaultExpanded = defaultExpanded
+=======
+            defaultExpanded = headerSettings.defaultExpanded
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         )
     // 展开目标改变时才读取滚动动画预算，避免滚动中途替换尺寸动画。
     val animateExpansion = remember(info.bvid, expanded) { animateLayout }
@@ -609,6 +632,7 @@ fun VideoTitleWithDesc(
         resolveVideoDetailBadges(info, context = lfmtSecCtx2)
     }
 
+<<<<<<< HEAD
     //  尝试获取共享元素作用域
     val sharedTransitionScope = com.android.purebilibili.core.ui.LocalSharedTransitionScope.current
     val animatedVisibilityScope = com.android.purebilibili.core.ui.LocalAnimatedVisibilityScope.current
@@ -637,6 +661,10 @@ fun VideoTitleWithDesc(
         )
     }
 
+=======
+    // 路线 A：视频详情与来源卡的一镜到底由 SettingsSharedContainerTransition 确定性图层容器唯一接管，
+    // 不再订阅空置的 SharedTransitionScope / AnimatedVisibilityScope，也不再挂载未生效的 metadata sharedBounds。
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -662,6 +690,7 @@ fun VideoTitleWithDesc(
                 .padding(bottom = if (isMaterial3) 4.dp else 3.dp),
             verticalAlignment = Alignment.Top
         ) {
+<<<<<<< HEAD
             //  共享元素过渡 - 标题
             var titleModifier = if (animateExpansion) Modifier.animateContentSize() else Modifier
 
@@ -686,6 +715,9 @@ fun VideoTitleWithDesc(
                     )
                 }
             }
+=======
+            val titleModifier = if (animateExpansion) Modifier.animateContentSize() else Modifier
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
             SelectionContainer(modifier = Modifier.weight(1f)) {
                 val titleMaxLines = if (expanded) Int.MAX_VALUE else 2
@@ -736,6 +768,7 @@ fun VideoTitleWithDesc(
         val inlineDeclarations = argueMsgShown && (argueMsg.isNotBlank() || noReprint) &&
             videoBadges.isEmpty() && honorChips.isEmpty()
 
+<<<<<<< HEAD
         // 各材质共用：在线人数紧跟发布时间，作为同一组参与流式测量。
         // AI/笔记独立占据统计区右侧，不能覆盖文字；窄窗口可将时间与人数整组换行。
         val statsTextStyle = if (isMaterial3) {
@@ -746,6 +779,14 @@ fun VideoTitleWithDesc(
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
+=======
+        // 各材质共用：在线人数紧跟发布时间，作为同一组参与流式测量；紧凑字号与间距让常规手机宽度下尽量单行完整展示。
+        // AI/笔记独立占据统计区右侧，不能覆盖文字；极窄窗口或大字号下仍可将时间与人数整组换行。
+        val statsTextStyle = MaterialTheme.typography.labelSmall
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             verticalAlignment = Alignment.Top,
         ) {
             Column(
@@ -758,7 +799,11 @@ fun VideoTitleWithDesc(
             ) {
                 FlowRow(
                     modifier = Modifier.fillMaxWidth(),
+<<<<<<< HEAD
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
+=======
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     // Stats Row split for shared element transitions
@@ -767,6 +812,7 @@ fun VideoTitleWithDesc(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         // Views
+<<<<<<< HEAD
                         var viewsModifier = Modifier.wrapContentSize()
                         if (metadataSharedEnabled) {
                             with(requireNotNull(sharedTransitionScope)) {
@@ -788,6 +834,9 @@ fun VideoTitleWithDesc(
                                 )
                             }
                         }
+=======
+                        val viewsModifier = Modifier.wrapContentSize()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         if (!com.android.purebilibili.core.ui.LocalAppThemeConfig.current.focusViewingHideStatsEnabled) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = viewsModifier) {
                             AppIcon(
@@ -804,6 +853,7 @@ fun VideoTitleWithDesc(
                             )
                         }
 
+<<<<<<< HEAD
                         Spacer(Modifier.width(10.dp))
 
                         // Danmaku
@@ -828,6 +878,12 @@ fun VideoTitleWithDesc(
                                 )
                             }
                         }
+=======
+                        Spacer(Modifier.width(6.dp))
+
+                        // Danmaku
+                        val danmakuModifier = Modifier.wrapContentSize()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = danmakuModifier) {
                             AppIcon(
                                 imageVector = Icons.Outlined.Subtitles,
@@ -848,7 +904,11 @@ fun VideoTitleWithDesc(
                     if (publishTimeRowText.isNotBlank() || showOnlineCount) {
                         Row(
                             modifier = Modifier.width(IntrinsicSize.Max),
+<<<<<<< HEAD
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
+=======
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             if (publishTimeRowText.isNotBlank()) {
@@ -943,6 +1003,10 @@ fun VideoTitleWithDesc(
 
         if (showDescriptionAndTags) {
             VideoDescriptionAndTags(
+<<<<<<< HEAD
+=======
+                headerSettings = headerSettings,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 info = info,
                 videoTags = videoTags,
                 expanded = expanded,
@@ -958,8 +1022,14 @@ fun VideoTitleWithDesc(
 /** Shared rich description and tags; large-screen info panes also show a compact preview. */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
+<<<<<<< HEAD
 fun VideoDescriptionAndTags(
     info: ViewInfo,
+=======
+internal fun VideoDescriptionAndTags(
+    info: ViewInfo,
+    headerSettings: SettingsManager.VideoDetailHeaderSettings,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     videoTags: List<VideoTag>,
     expanded: Boolean,
     modifier: Modifier = Modifier,
@@ -969,6 +1039,7 @@ fun VideoDescriptionAndTags(
     onBgmClick: (BgmInfo) -> Unit = {},
     onTagClick: (String) -> Unit = {},
 ) {
+<<<<<<< HEAD
     val context = LocalContext.current
     val descriptionUrlHandler = key(info.bvid, info.cid) {
         rememberSponsorVideoLinkHandler(info, onDescriptionUrlClick)
@@ -976,6 +1047,12 @@ fun VideoDescriptionAndTags(
     val showDetailBgm by remember(context) {
         com.android.purebilibili.core.store.SettingsManager.getVideoDetailBgmVisible(context)
     }.collectAsStateWithLifecycle(initialValue = true)
+=======
+    val descriptionUrlHandler = key(info.bvid, info.cid) {
+        rememberSponsorVideoLinkHandler(info, onDescriptionUrlClick)
+    }
+    val showDetailBgm = headerSettings.showBgm
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val visibleVideoTags = remember(videoTags, showDetailBgm) {
         filterVideoDetailTags(videoTags = videoTags, showBgm = showDetailBgm)
     }
@@ -1089,6 +1166,7 @@ fun VideoDescriptionAndTags(
                 androidx.compose.animation.ExitTransition.None
             }
         ) {
+<<<<<<< HEAD
             val videoTagSize by com.android.purebilibili.core.store.SettingsManager
                 .getVideoTagSizePreset(context)
                 .collectAsStateWithLifecycle(
@@ -1096,6 +1174,10 @@ fun VideoDescriptionAndTags(
                 )
             val tagMetrics = com.android.purebilibili.core.ui.components
                 .resolveAppTagChipMetrics(videoTagSize)
+=======
+            val tagMetrics = com.android.purebilibili.core.ui.components
+                .resolveAppTagChipMetrics(headerSettings.tagSize)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             Column {
                 Spacer(Modifier.height(4.dp))
                 // Keep native touch expansion without reserving a 48dp layout box per tag.
@@ -1122,7 +1204,11 @@ fun VideoDescriptionAndTags(
                                 label = if (tag.tag_type == "bgm") tag.tag_name.replaceFirst("发现", stringResource(R.string.vp_info_bgm_tag_prefix)) else tag.tag_name,
                                 onClick = tagControl.onClick,
                                 modifier = tagControl.modifier.copyOnLongPress(tag.tag_name, stringResource(R.string.vp_info_tag_label)),
+<<<<<<< HEAD
                                 size = videoTagSize,
+=======
+                                size = headerSettings.tagSize,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             )
                         }
                     }
@@ -1255,6 +1341,10 @@ private fun VideoInfoChip(
 @Composable
 fun UpInfoSection(
     info: ViewInfo,
+<<<<<<< HEAD
+=======
+    showFollowButton: Boolean,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     isFollowing: Boolean = false,
     followStatusKnown: Boolean = false,
     onFollowClick: () -> Unit = {},
@@ -1270,18 +1360,25 @@ fun UpInfoSection(
     trailingContent: (@Composable RowScope.() -> Unit)? = null,
     onOpenLiveRoom: ((String) -> Unit)? = null,
 ) {
+<<<<<<< HEAD
     val playerControlVisibility by com.android.purebilibili.core.store.SettingsManager
         .getPlayerControlVisibilitySettings(LocalContext.current)
         .collectAsStateWithLifecycle(
             initialValue = com.android.purebilibili.core.store.PlayerControlVisibilitySettings()
         )
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     if (shouldShowCreatorTeamSection(info)) {
         CreatorTeamSection(
             staff = remember(info.owner, info.staff) { resolveCreatorTeamMembers(info) },
             ownerMid = info.owner.mid,
             ownerFollowing = isFollowing,
             ownerFollowStatusKnown = followStatusKnown,
+<<<<<<< HEAD
             showOwnerFollow = playerControlVisibility.showFollowButton,
+=======
+            showOwnerFollow = showFollowButton,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             onOwnerFollowClick = onFollowClick,
             onMemberClick = onUpClick,
             horizontalPadding = horizontalPadding,
@@ -1290,6 +1387,7 @@ fun UpInfoSection(
         )
         return
     }
+<<<<<<< HEAD
     //  尝试获取共享元素作用域
     val sharedTransitionScope = com.android.purebilibili.core.ui.LocalSharedTransitionScope.current
     val animatedVisibilityScope = com.android.purebilibili.core.ui.LocalAnimatedVisibilityScope.current
@@ -1317,6 +1415,8 @@ fun UpInfoSection(
             speedSettings = sharedTransitionSpeedSettings
         )
     }
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     // 统计是所有材质共有的详情信息，不调整 MD3、Miuix 或玻璃的原生控件参数。
     val cachedOwner = VideoRepository.getCachedCreatorCardStats(info.owner.mid)
     val lfmtUpStatsCtx = androidx.compose.ui.platform.LocalContext.current
@@ -1325,10 +1425,22 @@ fun UpInfoSection(
             com.android.purebilibili.core.util.LocalizedFormatUtils.formatStat(lfmtUpStatsCtx, it)
         }.single()
     }
+<<<<<<< HEAD
     val followerLabel = resolveVideoDetailOwnerStatsLabels(
         followerCount ?: cachedOwner?.followerCount, null, context = lfmtUpStatsCtx,
     ) { com.android.purebilibili.core.util.LocalizedFormatUtils.formatStat(lfmtUpStatsCtx, it) }
         .firstOrNull() ?: stringResource(R.string.vp_info_fans_placeholder)
+=======
+    val resolvedFollowerLabel = resolveVideoDetailOwnerStatsLabels(
+        followerCount ?: cachedOwner?.followerCount, null, context = lfmtUpStatsCtx,
+    ) { com.android.purebilibili.core.util.LocalizedFormatUtils.formatStat(lfmtUpStatsCtx, it) }
+        .firstOrNull()
+    val followerLabel = resolvedFollowerLabel ?: stringResource(R.string.vp_info_fans_placeholder)
+    // 有缓存时按首帧真实值预留。晚到的短计数不挤动投稿数，长计数仍可撑开。
+    val followerSlotMeasurementLabel = remember(info.owner.mid, followerMeasurementLabel) {
+        resolvedFollowerLabel ?: followerMeasurementLabel
+    }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val videoCountLabel = resolveVideoDetailOwnerStatsLabels(
         null, videoCount ?: cachedOwner?.videoCount, context = lfmtUpStatsCtx,
     ) { com.android.purebilibili.core.util.LocalizedFormatUtils.formatStat(lfmtUpStatsCtx, it) }
@@ -1347,6 +1459,7 @@ fun UpInfoSection(
         val avatarGap = 10.dp
         val avatarContent: @Composable () -> Unit = {
             if (showOwnerAvatar) {
+<<<<<<< HEAD
                 var sharedFaceModifier: Modifier = Modifier
                 if (metadataSharedEnabled) {
                     with(requireNotNull(sharedTransitionScope)) {
@@ -1369,6 +1482,9 @@ fun UpInfoSection(
                         )
                     }
                 }
+=======
+                val sharedFaceModifier: Modifier = Modifier
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 val ownerStaff = info.staff.firstOrNull { it.mid == info.owner.mid }
 
                 if (info.owner.face.isNotBlank()) {
@@ -1409,6 +1525,7 @@ fun UpInfoSection(
                 modifier = rowModifier,
                 verticalAlignment = Alignment.CenterVertically
             ) {
+<<<<<<< HEAD
                 var upNameModifier: Modifier = Modifier
 
                 if (metadataSharedEnabled) {
@@ -1433,6 +1550,9 @@ fun UpInfoSection(
                 }
 
                 upNameModifier = upNameModifier.copyOnLongPress(info.owner.name, stringResource(R.string.vp_info_up_name))
+=======
+                val upNameModifier: Modifier = Modifier.copyOnLongPress(info.owner.name, stringResource(R.string.vp_info_up_name))
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
                 if (showInlineOwnerIdentity) {
                     if (info.owner.face.isNotBlank()) {
@@ -1506,6 +1626,7 @@ fun UpInfoSection(
         }
 
         val followButtonContent: @Composable () -> Unit = {
+<<<<<<< HEAD
             var followActionModifier = Modifier
                 .heightIn(min = if (isCompact) 26.dp else 28.dp)
                 .widthIn(min = if (isCompact) 56.dp else 68.dp)
@@ -1530,6 +1651,11 @@ fun UpInfoSection(
                     )
                 }
             }
+=======
+            val followActionModifier = Modifier
+                .heightIn(min = if (isCompact) 26.dp else 28.dp)
+                .widthIn(min = if (isCompact) 56.dp else 68.dp)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
             val nativeFollowColors = com.android.purebilibili.core.ui.AppInteractionColors.nativeFollow(
                 isFollowing = isFollowing,
@@ -1550,7 +1676,10 @@ fun UpInfoSection(
             val followLabelStyle = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium)
             val animateFollowLabel = LocalComponentMotionEnabled.current && !rememberSystemReduceMotion()
             // 状态未确认仍显示完整文案；非玻璃 Miuix 使用原生禁用配色，其余材质保留既有占位策略。
+<<<<<<< HEAD
             // 关系状态回填继续沿用原有文案过渡。
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             AppSurface(
                 onClick = rememberFollowActionWithConfirmation(
                     targetKey = info.owner.mid,
@@ -1580,6 +1709,7 @@ fun UpInfoSection(
                             modifier = Modifier.alpha(0f).clearAndSetSemantics { },
                         )
                     }
+<<<<<<< HEAD
                     Crossfade(
                         targetState = if (isFollowing) followedLabel else followLabel,
                         animationSpec = if (animateFollowLabel) continuityTween(180) else snap(),
@@ -1595,6 +1725,26 @@ fun UpInfoSection(
                                 FollowTextTone.ON_PRIMARY_CONTAINER -> MaterialTheme.colorScheme.onPrimaryContainer
                             },
                         )
+=======
+                    // 首次确认关注关系时直接显示结果，后续主动切换仍保留过渡。
+                    key(info.owner.mid, followStatusKnown) {
+                        Crossfade(
+                            targetState = if (isFollowing) followedLabel else followLabel,
+                            animationSpec = if (animateFollowLabel) continuityTween(180) else snap(),
+                            label = "videoDetailFollowLabel"
+                        ) { followLabel ->
+                            AppText(
+                                text = followLabel,
+                                maxLines = 1,
+                                softWrap = false,
+                                style = followLabelStyle,
+                                color = nativeFollowColors?.content ?: if (isFollowing) followAccent else when (followVisualPolicy.detailTextTone) {
+                                    FollowTextTone.ON_PRIMARY -> AppContentColors.onAccent()
+                                    FollowTextTone.ON_PRIMARY_CONTAINER -> MaterialTheme.colorScheme.onPrimaryContainer
+                                },
+                            )
+                        }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     }
                 }
             }
@@ -1611,7 +1761,11 @@ fun UpInfoSection(
                 Column(modifier = Modifier.weight(1f)) {
                     upNameContent(if (isCompact) Modifier.fillMaxWidth() else Modifier)
                     Spacer(modifier = Modifier.height(2.dp))
+<<<<<<< HEAD
                     OwnerStatsRow(followerLabel, videoCountLabel, followerMeasurementLabel)
+=======
+                    OwnerStatsRow(followerLabel, videoCountLabel, followerSlotMeasurementLabel)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 }
             }
         }
@@ -1623,14 +1777,22 @@ fun UpInfoSection(
         if (isCompact) {
             Column(modifier = ownerRowModifier) {
                 ownerIdentity(Modifier.fillMaxWidth())
+<<<<<<< HEAD
                 if (playerControlVisibility.showFollowButton || trailingContent != null) {
+=======
+                if (showFollowButton || trailingContent != null) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     Spacer(modifier = Modifier.height(4.dp))
                     Row(
                         modifier = Modifier.padding(start = avatarGap + (if (showOwnerAvatar) avatarSize else 0.dp)),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
+<<<<<<< HEAD
                         if (playerControlVisibility.showFollowButton) followButtonContent()
+=======
+                        if (showFollowButton) followButtonContent()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         trailingContent?.invoke(this)
                     }
                 }
@@ -1641,9 +1803,15 @@ fun UpInfoSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 ownerIdentity(Modifier.weight(1f))
+<<<<<<< HEAD
                 if (playerControlVisibility.showFollowButton) followButtonContent()
                 if (trailingContent != null) {
                     if (playerControlVisibility.showFollowButton) {
+=======
+                if (showFollowButton) followButtonContent()
+                if (trailingContent != null) {
+                    if (showFollowButton) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         Spacer(modifier = Modifier.width(8.dp))
                     }
                     trailingContent()
@@ -1989,19 +2157,32 @@ private fun VideoDetailBgmSlot(
 @Composable
 private fun VideoDetailOnlineCountSlot(text: String, style: androidx.compose.ui.text.TextStyle) {
     val color = AppContentColors.accent().copy(alpha = 0.82f)
+<<<<<<< HEAD
+=======
+    val placeholder = stringResource(R.string.w10b_watching_now_fmt, "8888")
+    // 占位和真实人数共同决定宽度，短人数回填时发布时间不跳行。
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     Box {
         VideoOnlineCountLabel(
             color = color,
             modifier = Modifier.alpha(0f).clearAndSetSemantics { },
         ) {
             AppText(
+<<<<<<< HEAD
                 text = stringResource(R.string.w10b_watching_now_fmt, "8888"),
+=======
+                text = placeholder,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 style = style,
                 maxLines = 1,
             )
         }
         if (text.isNotBlank()) {
+<<<<<<< HEAD
             VideoOnlineCountLabel(color = color, modifier = Modifier.matchParentSize()) {
+=======
+            VideoOnlineCountLabel(color = color) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 AppText(
                     text = text,
                     style = style,
@@ -2251,6 +2432,7 @@ private fun OwnerStatsRow(followerLabel: String, videoCountLabel: String, follow
                 color = color,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+<<<<<<< HEAD
                 modifier = Modifier.matchParentSize(),
             )
         }
@@ -2261,5 +2443,18 @@ private fun OwnerStatsRow(followerLabel: String, videoCountLabel: String, follow
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
+=======
+            )
+        }
+        Box(modifier = Modifier.weight(1f, fill = false)) {
+            AppText(
+                text = videoCountLabel,
+                style = style,
+                color = color,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 }

@@ -35,6 +35,10 @@ import com.android.purebilibili.core.ui.LocalAppThemeConfig
 import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
 import com.android.purebilibili.core.ui.LocalSystemReduceMotion
 import com.android.purebilibili.core.ui.currentAppSemanticIconFamily
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.rememberPlatformIcon
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.core.ui.rememberAppBackIcon
 import com.android.purebilibili.core.ui.rememberAppChevronForwardIcon
 import com.android.purebilibili.core.ui.motion.AppMotionTokens
@@ -403,9 +407,19 @@ private fun AppCascadingActionMenuBody(
                             leadingIcon = action.iconContent?.let { content -> { content(Modifier) } } ?: action.icon?.let { icon ->
                                 {
                                     if (action.iconTint == null || !action.enabled) {
+<<<<<<< HEAD
                                         AppIcon(icon, contentDescription = null)
                                     } else {
                                         AppIcon(icon, contentDescription = null, tint = action.iconTint)
+=======
+                                        AppIcon(rememberPlatformIcon(icon), contentDescription = null)
+                                    } else {
+                                        AppIcon(
+                                            rememberPlatformIcon(icon),
+                                            contentDescription = null,
+                                            tint = action.iconTint,
+                                        )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                                     }
                                 }
                             },
@@ -453,9 +467,19 @@ private fun AppCascadingActionMenuBody(
                             leadingIcon = action.iconContent?.let { content -> { content(Modifier) } } ?: action.icon?.let { icon ->
                                 {
                                     if (action.iconTint == null) {
+<<<<<<< HEAD
                                         AppIcon(icon, contentDescription = null)
                                     } else {
                                         AppIcon(icon, contentDescription = null, tint = action.iconTint)
+=======
+                                        AppIcon(rememberPlatformIcon(icon), contentDescription = null)
+                                    } else {
+                                        AppIcon(
+                                            rememberPlatformIcon(icon),
+                                            contentDescription = null,
+                                            tint = action.iconTint,
+                                        )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                                     }
                                 }
                             },

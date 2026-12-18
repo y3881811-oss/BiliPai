@@ -12,7 +12,15 @@ internal data class GlassMorphSpringSpec(val dampingRatio: Float, val response: 
 
     private val sampler = FloatSpringSpec(dampingRatio = dampingRatio, stiffness = stiffness)
 
+<<<<<<< HEAD
     fun <T> asComposeSpring(): SpringSpec<T> = spring(dampingRatio = dampingRatio, stiffness = stiffness)
+=======
+    fun <T> asComposeSpring(visibilityThreshold: T? = null): SpringSpec<T> = spring(
+        dampingRatio = dampingRatio,
+        stiffness = stiffness,
+        visibilityThreshold = visibilityThreshold,
+    )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
     data class Sample(val value: Float, val velocity: Float)
 

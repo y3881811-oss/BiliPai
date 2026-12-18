@@ -40,7 +40,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import com.android.purebilibili.core.ui.components.appVerticalScroll as verticalScroll
 import androidx.compose.foundation.layout.*
+<<<<<<< HEAD
 import androidx.compose.foundation.lazy.rememberLazyListState
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.core.ui.components.AppLazyColumn as LazyColumn
 import com.android.purebilibili.core.ui.components.AppLazyRow as LazyRow
 import androidx.compose.foundation.shape.CircleShape
@@ -113,6 +116,10 @@ import com.android.purebilibili.core.ui.animation.EntranceGroup
 import com.android.purebilibili.core.ui.animation.entrance
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 /**
  *  外观设置二级页面
@@ -149,6 +156,7 @@ fun AppearanceSettingsScreen(
     val restartDialogMessage = stringResource(R.string.app_language_restart_dialog_message)
     val restartDialogConfirm = stringResource(R.string.app_language_restart_dialog_confirm)
 <<<<<<< HEAD
+<<<<<<< HEAD
     val displayLevel = when (state.displayMode) {
         0 -> 0.35f
         1 -> 0.6f
@@ -162,6 +170,8 @@ fun AppearanceSettingsScreen(
     val appearanceAnimationSpeed = if (state.dynamicColor) 1.1f else 1f
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
     val bottomContentPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
@@ -182,9 +192,20 @@ fun AppearanceSettingsScreen(
         }
     }
 
+<<<<<<< HEAD
     SettingsPageScaffold(
         title = screenTitle,
         onBack = onBack,
+=======
+    val navigation = rememberDetailNavigation(
+        if (contentMode == AppearanceSettingsContentMode.HOME) SettingsSearchTarget.HOME_FEED else SettingsSearchTarget.APPEARANCE,
+        onBack,
+        if (contentMode == AppearanceSettingsContentMode.HOME) homeDetails else appearanceDetails,
+    )
+    SettingsPageScaffold(
+        title = navigation.page?.let { stringResource(it.title) } ?: screenTitle,
+        onBack = navigation.back,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         backContentDescription = backLabel,
         bottomContentPadding = bottomContentPadding,
         scrollHost = SettingsPageScrollHost.External,
@@ -193,6 +214,10 @@ fun AppearanceSettingsScreen(
     ) {
         CompositionLocalProvider(LocalSettingsLiquidGlassEnabled provides effectiveLiquidGlassEnabled) {
             AppearanceSettingsContent(
+<<<<<<< HEAD
+=======
+                navigation = navigation,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 state = state,
                 onNavigateToIconSettings = onNavigateToIconSettings,
                 contentMode = contentMode,
@@ -213,7 +238,11 @@ fun AppearanceSettingsScreen(
             title = { AppText(restartDialogTitle) },
             text = { AppText(restartDialogMessage) },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(
+=======
+                AppDialogAction(
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     onClick = {
                         pendingLanguageRestart = null
                         coroutineScope.launch {
@@ -229,7 +258,11 @@ fun AppearanceSettingsScreen(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
                 AppTextButton(onClick = { pendingLanguageRestart = null }) {
+=======
+                AppDialogAction(onClick = { pendingLanguageRestart = null }) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     AppText(stringResource(R.string.common_cancel))
                 }
             }
@@ -250,7 +283,12 @@ fun HomeSettingsScreen(
 }
 
 @Composable
+<<<<<<< HEAD
 fun AppearanceSettingsContent(
+=======
+private fun AppearanceSettingsContent(
+    navigation: DetailNavigation,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     modifier: Modifier = Modifier,
     state: SettingsUiState,
     onNavigateToIconSettings: () -> Unit,
@@ -324,15 +362,22 @@ fun AppearanceSettingsContent(
             )
         }
     }
+<<<<<<< HEAD
     val listState = rememberLazyListState()
     StatusBarScrollableContent(listState)
     val focusRequest by SettingsSearchFocusController.request.collectAsStateWithLifecycle()
+=======
+    val page = navigation.page
+    val listState = navigation.list
+    StatusBarScrollableContent(listState)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     // Animation Trigger
     val displayModeTint = rememberAdaptiveSemanticIconTint(AppContentColors.accent())
 
     val displayMetricsSnapshot = LocalDisplayMetricsSnapshot.current
     val windowSizeClass = LocalWindowSizeClass.current
     val isTablet = windowSizeClass.isTablet
+<<<<<<< HEAD
     val sectionKeys = when (contentMode) {
         AppearanceSettingsContentMode.APPEARANCE -> listOf(
             "appearance_scene_recipes",
@@ -344,11 +389,19 @@ fun AppearanceSettingsContent(
             "appearance_language_title", "appearance_language",
         )
         AppearanceSettingsContentMode.HOME -> homeSettingsScrollItemKeys
+=======
+    val sectionKeys = page?.keys ?: when (contentMode) {
+        AppearanceSettingsContentMode.APPEARANCE -> listOf(
+            "appearance_scene_recipes", "appearance_display_mode_title", "appearance_display_mode", "appearance_links",
+        )
+        AppearanceSettingsContentMode.HOME -> listOf("home_list_title", "home_mode")
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
     SettingsSectionFocusEffect(
         listState = listState,
         target = if (contentMode == AppearanceSettingsContentMode.HOME) SettingsSearchTarget.HOME_FEED else SettingsSearchTarget.APPEARANCE,
         sectionKeys = sectionKeys,
+<<<<<<< HEAD
         legacyKeys = mapOf(
             SettingsSearchFocusIds.APPEARANCE_THEME to "appearance_display_mode_title",
             "appearance.dark_theme_schedule" to "appearance_theme_color",
@@ -357,6 +410,8 @@ fun AppearanceSettingsContent(
             SettingsSearchFocusIds.APPEARANCE_PERSONALIZATION to "appearance_splash_icon_title",
             SettingsSearchFocusIds.HOME_OVERVIEW to "home_list_title",
         ),
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     )
     val deviceUiProfile = remember(windowSizeClass.widthSizeClass) {
         resolveDeviceUiProfile(
@@ -364,7 +419,10 @@ fun AppearanceSettingsContent(
         )
     }
     val scope = rememberCoroutineScope()
+<<<<<<< HEAD
     val themeSectionTitle = stringResource(R.string.appearance_theme_color_section)
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val themeModeTitle = stringResource(R.string.appearance_theme_mode_title)
     val themeModeSubtitle = stringResource(R.string.appearance_theme_mode_subtitle)
     val themeModeFollowSystemLabel = stringResource(R.string.theme_mode_follow_system)
@@ -477,10 +535,20 @@ fun AppearanceSettingsContent(
     val splashWallpaperFallbackUri by remember(context) { SettingsManager.getSplashWallpaperUri(context) }
         .collectAsStateWithLifecycle(initialValue = "")
     val resolvedHomeWallpaperUri = remember(dedicatedHomeWallpaperUri, splashWallpaperFallbackUri) {
+<<<<<<< HEAD
         dedicatedHomeWallpaperUri.ifBlank { splashWallpaperFallbackUri }.trim()
     }
     val homeWallpaperFollowsSplash = dedicatedHomeWallpaperUri.isBlank() && splashWallpaperFallbackUri.isNotBlank()
     val homeWallpaperIsStatic = com.android.purebilibili.core.ui.wallpaper.rememberIsStaticWallpaper(resolvedHomeWallpaperUri)
+=======
+        com.android.purebilibili.feature.home.resolveHomeWallpaperUri(dedicatedHomeWallpaperUri, splashWallpaperFallbackUri)
+    }
+    val homeWallpaperFollowsSplash = dedicatedHomeWallpaperUri.isBlank() && splashWallpaperFallbackUri.isNotBlank()
+    val homeWallpaperIsStatic = key(resolvedHomeWallpaperUri) {
+        com.android.purebilibili.core.ui.wallpaper.rememberIsStaticWallpaper(resolvedHomeWallpaperUri)
+    }
+    val previewWallpaper = PreviewWallpaper(resolvedHomeWallpaperUri, homeWallpaperSelection, homeWallpaperIsStatic)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val homeWallpaperEffectMode = homeConfiguration.homeWallpaperEffectMode
     val homeWallpaperEffectScope = homeConfiguration.homeWallpaperEffectScope
     val homeWallpaperEffectOptions = remember {
@@ -494,6 +562,10 @@ fun AppearanceSettingsContent(
     val homeWallpaperEffectScopeOptions = remember {
         listOf(
             AppSegmentOption(HomeWallpaperEffectScope.HOME_ONLY, context.getString(R.string.appearance_wallpaper_scope_home)),
+<<<<<<< HEAD
+=======
+            AppSegmentOption(HomeWallpaperEffectScope.BROWSING, context.getString(R.string.appearance_wallpaper_scope_browsing)),
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             AppSegmentOption(HomeWallpaperEffectScope.GLOBAL, context.getString(R.string.appearance_wallpaper_scope_global))
         )
     }
@@ -620,6 +692,7 @@ fun AppearanceSettingsContent(
         seedPaletteStyle = state.seedPaletteStyle,
         configuration = palettePreviewConfiguration,
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
     val fontPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
@@ -850,11 +923,117 @@ fun AppearanceSettingsContent(
                                         SettingsManager.setHideGlobalStatusBar(context, enabled)
                                     }
                                 },
+=======
+    val pickFont = rememberAppFontPicker(viewModel)
+
+    var previewWindow by rememberSaveable(contentMode, windowSizeClass.widthDp, windowSizeClass.heightDp) {
+        mutableStateOf(PreviewWindow.Current)
+    }
+    val previewDetail = page == SettingsDetail.Layout || page == SettingsDetail.Cards ||
+        page == SettingsDetail.Wallpaper || page == SettingsDetail.Modules
+    val pinPreview = previewDetail && windowSizeClass.heightDp >= 600.dp && windowSizeClass.widthDp >= 320.dp &&
+        androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.3f
+    val topInset = LocalSettingsTopContentPadding.current
+    Column(modifier.fillMaxSize()) {
+        if (pinPreview) {
+            Spacer(Modifier.height(topInset))
+            HomeCardSettingsPreview(homeConfiguration, showOnlineCount, previewWindow, previewWallpaper) { previewWindow = it }
+        }
+    EntranceGroup {
+    LazyColumn(
+        state = listState,
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(top = if (pinPreview) 0.dp else topInset, bottom = contentBottomPadding),
+    ) {
+        if (page == null && contentMode == AppearanceSettingsContentMode.APPEARANCE) {
+            item(key = "appearance_scene_recipes") {
+                Box(modifier = Modifier.entrance()) {
+                    AppearanceSceneRecipesSection(viewModel, themeOptionPreviewPalettes)
+                }
+            }
+            //  显示模式
+            item(key = "appearance_display_mode_title") {
+                Box(modifier = Modifier.entrance()) {
+                    AppPreferenceSectionTitle(context.getString(R.string.appearance_section_interface_effects))
+                }
+            }
+            item(key = "appearance_display_mode") {
+                Box(modifier = Modifier.entrance()) {
+                    AppPreferenceGroup {
+                        Column {
+                            ThemePresentationPreference(
+                                currentUiStyle = state.themeSelection,
+                                liquidGlassEnabled = state.androidNativeLiquidGlassEnabled,
+                                onSelect = { targetStyle, targetGlass, anchor ->
+                                    val controller = themeSwitchTransitionController
+                                    if (controller != null) {
+                                        controller.runTransition(anchorInWindow = anchor) {
+                                            viewModel.setThemePresentation(targetStyle, targetGlass)
+                                        }
+                                    } else {
+                                        viewModel.setThemePresentation(targetStyle, targetGlass)
+                                    }
+                                },
+                            )
+                            AppPreferenceDivider()
+                            SettingsSingleChoicePreference(
+                                icon = rememberSettingsSemanticIcon(SettingsIconRole.THEME_MODE),
+                                title = "${themeModeTitle}：$selectedThemeModeLabel",
+                                subtitle = themeModeSubtitle,
+                                options = themeModeOptions,
+                                // 每个选项配迷你屏幕示意图：跟随系统为浅深对角拼接，浅色/深色
+                                // 各自按当前种子推导的方案着色，选中前即可看到实际观感。
+                                optionLeading = { mode ->
+                                    ThemeOptionPreviewThumb(
+                                        kind = when (mode) {
+                                            AppThemeMode.FOLLOW_SYSTEM -> ThemeOptionPreviewKind.FOLLOW_SYSTEM
+                                            AppThemeMode.LIGHT -> ThemeOptionPreviewKind.LIGHT
+                                            AppThemeMode.DARK -> ThemeOptionPreviewKind.DARK
+                                        },
+                                        palettes = themeOptionPreviewPalettes,
+                                    )
+                                },
+                                selectedValue = state.themeMode,
+                                onSelectionChange = viewModel::setThemeMode
+                            )
+                            AppPreferenceDivider()
+
+                            SettingsItemAnchor("appearance.md3_color_source") {
+                                SettingsSingleChoicePreference(
+                                    icon = rememberSettingsSemanticIcon(SettingsIconRole.MD3_COLOR_SOURCE),
+                                    title = settingItemTitle("appearance.md3_color_source"),
+                                    subtitle = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                                        context.getString(R.string.appearance_md3_color_source_wallpaper_summary)
+                                    } else {
+                                        context.getString(R.string.appearance_md3_color_source_fallback_summary)
+                                    },
+                                    options = md3ColorSourceOptions,
+                                    selectedValue = state.md3ColorSource,
+                                    onSelectionChange = viewModel::setMd3ColorSource
+                                )
+                            }
+                            AppPreferenceDivider()
+                            SettingsSingleChoicePreference(
+                                icon = rememberSettingsSemanticIcon(SettingsIconRole.APP_LANGUAGE),
+                                iconTint = AppContentColors.secondaryText(),
+                                title = stringResource(
+                                    R.string.appearance_app_language_current_title,
+                                    appLanguageTitle,
+                                    selectedAppLanguageLabel,
+                                ),
+                                subtitle = appLanguageSubtitle,
+                                options = appLanguageOptions,
+                                selectedValue = state.appLanguage,
+                                onSelectionChange = { language ->
+                                    onAppLanguageChange(language)
+                                }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             )
                         }
                     }
                 }
             }
+<<<<<<< HEAD
         }
 
         //  主题与色彩
@@ -1394,18 +1573,674 @@ fun AppearanceSettingsContent(
                                             if (rowColors.size < 5) {
                                                 repeat(5 - rowColors.size) {
                                                     Spacer(modifier = Modifier.weight(1f))
+=======
+            item(key = "appearance_links", contentType = "settings_links") {
+                SettingsDetailLinks(navigation.links, navigation.open) { detail ->
+                    when (detail) {
+                        SettingsDetail.Colors -> selectedMd3ColorSourceLabel
+                        SettingsDetail.Text -> state.appFontSizePreset.label
+                        SettingsDetail.Display -> selectedScreenDisplayModeLabel
+                        else -> null
+                    }
+                }
+            }
+        }
+        if (page == SettingsDetail.Controls) {
+            item(key = "appearance_controls", contentType = "settings_preference_group") {
+                AppPreferenceGroup {
+                    SettingsItemAnchor("appearance.theme_switch_transition_style") {
+                        SettingsSingleChoicePreference(
+                            icon = rememberSettingsSemanticIcon(SettingsIconRole.THEME_SWITCH_TRANSITION),
+                            title = stringResource(R.string.appearance_theme_switch_transition_title),
+                            subtitle = themeConfiguration.themeSwitchTransitionStyle.localizedDescription(),
+                            options = themeSwitchTransitionOptions,
+                            selectedValue = themeConfiguration.themeSwitchTransitionStyle,
+                            onSelectionChange = viewModel::setThemeSwitchTransitionStyle,
+                        )
+                    }
+                    AppPreferenceDivider()
+
+                    SettingsItemAnchor("appearance.app_list_item_style") {
+                        SettingsSingleChoicePreference(
+                            icon = rememberSettingsSemanticIcon(SettingsIconRole.LIST_ITEM_STYLE),
+                            title = context.getString(R.string.appearance_list_item_style_title),
+                            subtitle = context.getString(R.string.appearance_list_item_style_summary),
+                            options = appListItemStyleOptions,
+                            selectedValue = state.appListItemStyle,
+                            optionLeading = { style ->
+                                SettingsOptionPreviewThumb(SettingsOptionPreview.ListItem(mode = when (style) {
+                                    AppListItemStyle.AUTO -> 0
+                                    AppListItemStyle.CUSTOM -> 1
+                                    AppListItemStyle.NATIVE -> 2
+                                }))
+                            },
+                            onSelectionChange = { style ->
+                                viewModel.setAppListItemStyle(style)
+                            }
+                        )
+                    }
+
+                    AppPreferenceDivider()
+
+                    SettingsItemAnchor("appearance.app_icon_style") {
+                        SettingsSingleChoicePreference(
+                            icon = rememberSettingsSemanticIcon(SettingsIconRole.ICON_STYLE),
+                            title = context.getString(R.string.appearance_icon_style_title),
+                            subtitle = context.getString(R.string.appearance_icon_style_summary),
+                            options = appIconStyleOptions,
+                            selectedValue = state.appIconStyle,
+                            optionLeading = { style ->
+                                SettingsOptionPreviewThumb(SettingsOptionPreview.IconChip(mode = when (style) {
+                                    AppIconStyle.AUTO -> 0
+                                    AppIconStyle.THEME_CONTAINER -> 1
+                                    AppIconStyle.MD3_STANDARD -> 2
+                                    AppIconStyle.SOFT_COLORFUL -> 3
+                                    AppIconStyle.VIVID_COLORFUL -> 4
+                                }))
+                            },
+                            onSelectionChange = { style ->
+                                viewModel.setAppIconStyle(style)
+                            }
+                        )
+                    }
+
+                    AppPreferenceDivider()
+
+                    if (com.android.purebilibili.core.ui.rememberResolvedAppIconStyle() == AppIconStyle.MD3_STANDARD) {
+                        LineIconColorPreference()
+                        AppPreferenceDivider()
+                    }
+
+                    SettingsItemAnchor(SETTINGS_ICON_GLYPHS_SETTING_ID) {
+                        SettingsSingleChoicePreference(
+                            icon = rememberSettingsSemanticIcon(SettingsIconRole.SETTINGS_ICON_GLYPHS),
+                            title = settingItemTitle(SETTINGS_ICON_GLYPHS_SETTING_ID, context),
+                            subtitle = context.getString(R.string.appearance_settings_icon_glyphs_summary),
+                            options = settingsIconGlyphOptions,
+                            selectedValue = themeConfiguration.settingsIconGlyphs,
+                            optionLeading = { glyphs ->
+                                SettingsIconGlyphPreviewStrip(glyphs = glyphs)
+                            },
+                            onSelectionChange = { glyphs ->
+                                scope.launch {
+                                    SettingsManager.setSettingsIconGlyphs(context, glyphs)
+                                }
+                            },
+                        )
+                    }
+
+                    AppPreferenceDivider()
+
+                    SettingsItemAnchor("appearance.single_choice_presentation") {
+                        SettingsSingleChoicePreference(
+                            icon = rememberSettingsSemanticIcon(SettingsIconRole.CHOICE_MENU_STYLE),
+                            title = context.getString(R.string.appearance_single_choice_title),
+                            subtitle = context.getString(R.string.appearance_single_choice_summary),
+                            options = singleChoicePresentationOptions,
+                            selectedValue = singleChoicePresentation,
+                            optionLeading = { value -> SettingsOptionPreviewThumb(SettingsOptionPreview.Choice(
+                                anchored = value == com.android.purebilibili.core.ui.components.AppSingleChoicePresentation.WINDOW_POPUP,
+                            )) },
+                            onSelectionChange = { presentation ->
+                                scope.launch {
+                                    SettingsManager.setSingleChoicePresentation(
+                                        context = context,
+                                        presentation = presentation,
+                                    )
+                                }
+                            },
+                        )
+                    }
+                }
+            }
+        }
+        if (page == SettingsDetail.Display) {
+            item(key = "appearance_screen", contentType = "settings_preference_group") {
+                AppPreferenceGroup {
+                    SettingsSingleChoicePreference(
+                        icon = rememberSettingsSemanticIcon(SettingsIconRole.SCREEN_REFRESH_RATE),
+                        title = context.getString(R.string.appearance_refresh_rate_title, selectedScreenDisplayModeLabel),
+                        subtitle = context.getString(R.string.appearance_refresh_rate_summary),
+                        options = screenDisplayModeOptions,
+                        selectedValue = selectedScreenDisplayModeId,
+                        enabled = activity != null && supportedDisplayModes.isNotEmpty(),
+                        onSelectionChange = { modeId ->
+                            scope.launch {
+                                SettingsManager.setScreenDisplayModeId(context, modeId)
+                                activity?.applyPreferredDisplayMode(modeId)
+                            }
+                        },
+                    )
+                    AppPreferenceDivider()
+
+                    SettingsItemAnchor("appearance.app_orientation_policy") {
+                        SettingsSingleChoicePreference(
+                            icon = rememberSettingsSemanticIcon(SettingsIconRole.APP_ORIENTATION_POLICY),
+                            title = stringResource(R.string.appearance_app_orientation_policy_title),
+                            subtitle = appOrientationPolicy.description,
+                            options = appOrientationPolicyOptions,
+                            selectedValue = appOrientationPolicy,
+                            onSelectionChange = { policy ->
+                                scope.launch {
+                                    SettingsManager.setAppOrientationPolicy(context, policy)
+                                }
+                            },
+                        )
+                    }
+
+                    AppPreferenceDivider()
+
+                    SettingsItemAnchor("appearance.hide_global_status_bar") {
+                        AppSwitchPreference(
+                            icon = rememberSettingsSemanticIcon(SettingsIconRole.HIDE_GLOBAL_STATUS_BAR),
+                            title = stringResource(R.string.appearance_hide_global_status_bar_title),
+                            subtitle = stringResource(R.string.appearance_hide_global_status_bar_summary),
+                            checked = hideGlobalStatusBar,
+                            onCheckedChange = { enabled ->
+                                scope.launch {
+                                    SettingsManager.setHideGlobalStatusBar(context, enabled)
+                                }
+                            },
+                        )
+                    }
+                }
+            }
+            item(key = "content_image_display_title") {
+                AppPreferenceSectionTitle(stringResource(R.string.appearance_image_display_section))
+            }
+            item(key = "content_image_display") {
+                com.android.purebilibili.feature.settings.ContentImagePreferences()
+            }
+        }
+        if (page == SettingsDetail.Colors) {
+            item(key = "appearance_theme_color") {
+                Box(modifier = Modifier.entrance()) {
+                    AppPreferenceGroup {
+                        Column {
+                            SettingsItemAnchor("appearance.dark_theme_schedule") {
+                                DarkThemeSchedulePreference(
+                                    schedule = state.darkThemeSchedule,
+                                    onChange = viewModel::setDarkThemeSchedule,
+                                )
+                            }
+
+                            androidx.compose.animation.AnimatedVisibility(
+                                visible = state.themeMode != AppThemeMode.LIGHT || state.darkThemeSchedule.enabled,
+                                enter = androidx.compose.animation.expandVertically() + androidx.compose.animation.fadeIn(),
+                                exit = androidx.compose.animation.shrinkVertically() + androidx.compose.animation.fadeOut()
+                            ) {
+                                Column {
+                                    AppPreferenceDivider()
+                                    SettingsSingleChoicePreference(
+                                        icon = rememberSettingsSemanticIcon(SettingsIconRole.DARK_THEME_STYLE),
+                                        title = "${darkThemeStyleTitle}：$selectedDarkThemeStyleLabel",
+                                        subtitle = darkThemeStyleSubtitle,
+                                        options = darkThemeStyleOptions,
+                                        // 普通黑与 AMOLED 纯黑用底面明度区分的示意图，
+                                        // 均按当前种子与色彩设置生成深色方案。
+                                        optionLeading = { style ->
+                                            ThemeOptionPreviewThumb(
+                                                kind = when (style) {
+                                                    DarkThemeStyle.DEFAULT -> ThemeOptionPreviewKind.DARK
+                                                    DarkThemeStyle.AMOLED -> ThemeOptionPreviewKind.AMOLED
+                                                },
+                                                palettes = themeOptionPreviewPalettes,
+                                            )
+                                        },
+                                        selectedValue = state.darkThemeStyle,
+                                        onSelectionChange = { style ->
+                                            viewModel.setDarkThemeStyle(style)
+                                        }
+                                    )
+                                }
+                            }
+                            AnimatedVisibility(
+                                visible = state.md3ColorSource != Md3ColorSource.CUSTOM,
+                                enter = expandVertically() + fadeIn(),
+                                exit = shrinkVertically() + fadeOut()
+                            ) {
+                                Column(modifier = Modifier.padding(top = 12.dp)) {
+                                    if (state.md3ColorSource == Md3ColorSource.WALLPAPER_RETONED) {
+                                        WallpaperPaletteEditor(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp))
+                                    } else {
+                                        DynamicColorPreview()
+                                    }
+                                    com.android.purebilibili.feature.settings.WallpaperCompatibilitySettings()
+                                }
+                            }
+
+                            AppPreferenceDivider()
+                            AppPreference(
+                                icon = rememberSettingsSemanticIcon(SettingsIconRole.CUSTOM_MD3_COLOR),
+                                title = context.getString(R.string.appearance_custom_theme_color_title),
+                                subtitle = if (state.md3ColorSource == Md3ColorSource.CUSTOM) {
+                                    context.getString(R.string.appearance_custom_theme_color_summary)
+                                } else {
+                                    context.getString(R.string.appearance_custom_theme_color_following_summary)
+                                },
+                                value = state.md3CustomColorHex,
+                                onClick = { showMd3ColorPickerDialog = true },
+                                iconTint = AppContentColors.accent()
+                            )
+
+                            AnimatedVisibility(
+                                visible = showThemeColorPicker && !state.seedPaletteStyle.enabled,
+                                enter = expandVertically() + fadeIn(),
+                                exit = shrinkVertically() + fadeOut()
+                            ) {
+                                Column {
+                                    AppPreferenceDivider()
+                                    SettingsItemAnchor("appearance.theme_role_overrides.enabled") {
+                                        AppSwitchPreference(
+                                            icon = rememberSettingsSemanticIcon(SettingsIconRole.ADVANCED_COLOR),
+                                            title = settingItemTitle("appearance.theme_role_overrides.enabled"),
+                                            subtitle = resolveAdvancedPaletteSubtitle(state.themeSelection),
+                                            checked = themeRoleOverrides.enabled,
+                                            onCheckedChange = { enabled ->
+                                                scope.launch {
+                                                    SettingsManager.setThemeRoleOverrides(
+                                                        context,
+                                                        if (enabled) {
+                                                            com.android.purebilibili.core.theme.enableThemeRoleOverrides(
+                                                                current = themeRoleOverrides,
+                                                                base = baseThemeRoleOverrides,
+                                                                customColorHex = state.md3CustomColorHex,
+                                                            )
+                                                        } else {
+                                                            themeRoleOverrides.copy(enabled = false)
+                                                        }
+                                                    )
+                                                }
+                                            },
+                                            iconTint = AppContentColors.accent()
+                                        )
+                                    }
+
+                                    Column(
+                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                                    ) {
+                                        com.android.purebilibili.core.ui.components.AppTextButton(
+                                            onClick = {
+                                                roleColorTarget = null
+                                                scope.launch {
+                                                    // 清除两种明暗模式的手动覆盖，让当前主题重新提供完整默认色板。
+                                                    SettingsManager.setThemeRoleOverrides(context, ThemeRoleOverrides())
+                                                }
+                                            },
+                                            enabled = storedThemeRoleOverrides != ThemeRoleOverrides(),
+                                        ) {
+                                            AppText(stringResource(
+                                                if (palettePreviewConfiguration.uiStyle == AppUiStyle.MIUIX) {
+                                                    R.string.appearance_theme_restore_miuix_palette
+                                                } else {
+                                                    R.string.appearance_theme_restore_md3_palette
+                                                }
+                                            ))
+                                        }
+                                        AppText(
+                                            text = stringResource(R.string.appearance_theme_restore_palette_summary),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = AppContentColors.secondaryText(),
+                                        )
+                                    }
+
+                                    AnimatedVisibility(
+                                        visible = themeRoleOverrides.enabled,
+                                        enter = expandVertically() + fadeIn(),
+                                        exit = shrinkVertically() + fadeOut()
+                                    ) {
+                                        ThemeRoleOverrideEditor(
+                                            overrides = themeRoleOverrides,
+                                            onColorClick = { roleColorTarget = it },
+                                            configuration = palettePreviewConfiguration,
+                                            seed = selectedCustomThemeColor,
+                                            paletteStyle = state.colorStyle,
+                                            colorSpec = effectiveColorSpec,
+                                            colorContrast = state.colorContrast,
+                                            onRepair = { dark ->
+                                                scope.launch {
+                                                    SettingsManager.setThemeRoleOverrides(context, if (dark) {
+                                                        themeRoleOverrides.copy(dark = repairThemeRoleTextContrast(themeRoleOverrides.dark, true))
+                                                    } else {
+                                                        themeRoleOverrides.copy(light = repairThemeRoleTextContrast(themeRoleOverrides.light, false))
+                                                    })
+                                                }
+                                            },
+                                        )
+                                    }
+                                }
+                            }
+
+                            AnimatedVisibility(
+                                visible = shouldShowMd3PaletteStyleControls(state.md3ColorSource),
+                                enter = expandVertically() + fadeIn(),
+                                exit = shrinkVertically() + fadeOut()
+                            ) {
+                                var advancedColorTuningExpanded by rememberSaveable { mutableStateOf(false) }
+                                Column {
+                                    AppPreferenceDivider()
+                                    AppPreference(
+                                        icon = rememberSettingsSemanticIcon(SettingsIconRole.COLOR_STYLE),
+                                        title = stringResource(R.string.appearance_advanced_color_tuning_title),
+                                        subtitle = if (advancedColorTuningExpanded) {
+                                            stringResource(R.string.appearance_advanced_color_tuning_collapse)
+                                        } else {
+                                            stringResource(R.string.appearance_advanced_color_tuning_expand)
+                                        },
+                                        onClick = { advancedColorTuningExpanded = !advancedColorTuningExpanded },
+                                        showChevron = true,
+                                        iconTint = AppContentColors.secondaryText(),
+                                    )
+                                    AnimatedVisibility(
+                                        visible = advancedColorTuningExpanded,
+                                        enter = expandVertically() + fadeIn(),
+                                        exit = shrinkVertically() + fadeOut(),
+                                    ) {
+                                        Column {
+                                            AppText(
+                                                text = stringResource(R.string.appearance_palette_standard_hint),
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = AppContentColors.secondaryText(),
+                                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                                            )
+                                    // 种子已提升到内容顶部计算（themePreviewSeed），此处直接复用。
+                                    val seedPreviewColor = themePreviewSeed
+                                    val seedPreviewSwatches = rememberSeedStyleSwatches(
+                                        seedColor = seedPreviewColor,
+                                        isDark = resolveColorSchemeIsDark(MaterialTheme.colorScheme),
+                                        colorSpec = effectiveColorSpec,
+                                        configuration = palettePreviewConfiguration,
+                                        paletteStyle = state.colorStyle,
+                                        colorContrast = state.colorContrast,
+                                    )
+                                    val seedOptions = remember { resolveSeedPaletteStyleOptions() }
+                                    AppPreferenceDivider()
+                                    ThemePresetChoiceSetting(
+                                        icon = rememberSettingsSemanticIcon(SettingsIconRole.SEED_PALETTE),
+                                        title = context.getString(R.string.appearance_theme_palette_title),
+                                        subtitle = context.getString(R.string.appearance_seed_palette_current, state.seedPaletteStyle.label, resolveSeedPaletteStyleDescription(state.seedPaletteStyle)),
+                                        selectedValue = state.seedPaletteStyle,
+                                        options = seedOptions,
+                                        optionLeading = { style ->
+                                            seedPreviewSwatches[style]?.let { ThemeStyleSwatch(it) }
+                                        },
+                                        onSelectionChange = viewModel::setSeedPaletteStyle,
+                                        iconTint = AppContentColors.secondaryText(),
+                                    )
+
+                                    if (!state.seedPaletteStyle.enabled) {
+                                        // 风格小样：用当前生效的种子色与色彩标准，预演每种风格的实际配色。
+                                        val stylePreviewSeed = seedPreviewColor
+                                        val stylePreviewSwatches = rememberThemeStylePaletteSwatches(
+                                            seedColor = stylePreviewSeed,
+                                            isDark = resolveColorSchemeIsDark(MaterialTheme.colorScheme),
+                                            paletteStyles = colorStyleOptions.map { it.value },
+                                            colorSpec = effectiveColorSpec,
+                                            colorContrast = state.colorContrast,
+                                            seedPaletteStyle = state.seedPaletteStyle,
+                                            configuration = palettePreviewConfiguration,
+                                        )
+                                        val styleSwatchByStyle = remember(stylePreviewSwatches) {
+                                            colorStyleOptions.map { it.value }.zip(stylePreviewSwatches).toMap()
+                                        }
+
+                                        AppPreferenceDivider()
+                                        ThemePresetChoiceSetting(
+                                            icon = rememberSettingsSemanticIcon(SettingsIconRole.COLOR_STYLE),
+                                            title = context.getString(R.string.appearance_color_style_title),
+                                            subtitle = resolveColorStyleSubtitle(state.colorStyle),
+                                            selectedValue = state.colorStyle,
+                                            options = colorStyleOptions,
+                                            optionLeading = { style ->
+                                                val swatch = styleSwatchByStyle[style]
+                                                if (swatch != null) {
+                                                    ThemeStyleSwatch(swatch)
+                                                }
+                                            },
+                                            onSelectionChange = viewModel::setThemeColorStyle,
+                                            iconTint = AppContentColors.secondaryText()
+                                        )
+
+                                    }
+                                    if (shouldShowColorSpecControl(state.seedPaletteStyle)) {
+                                        AppPreferenceDivider()
+                                        ThemePresetChoiceSetting(
+                                            icon = rememberSettingsSemanticIcon(SettingsIconRole.COLOR_SPEC),
+                                            title = context.getString(R.string.appearance_color_spec_title),
+                                            subtitle = resolveSelectedColorSpecSubtitle(state.colorSpec, state.colorStyle, state.seedPaletteStyle),
+                                            selectedValue = effectiveColorSpec,
+                                            options = colorSpecOptions,
+                                            onSelectionChange = viewModel::setThemeColorSpec,
+                                            iconTint = AppContentColors.secondaryText()
+                                        )
+
+                                    }
+                                    if (!state.seedPaletteStyle.enabled) {
+                                        AppPreferenceDivider()
+                                        ThemePresetChoiceSetting(
+                                            icon = rememberSettingsVector(R.drawable.ph_sun_dim_24, R.drawable.ms_brightness_medium_24),
+                                            title = context.getString(R.string.appearance_color_contrast_title),
+                                            subtitle = resolveColorContrastSubtitle(state.colorContrast),
+                                            selectedValue = state.colorContrast,
+                                            options = colorContrastOptions,
+                                            onSelectionChange = viewModel::setThemeColorContrast,
+                                            iconTint = AppContentColors.secondaryText()
+                                        )
+                                    }
+                                    ThemePaletteContrastSummary(
+                                        seed = seedPreviewColor,
+                                        style = state.colorStyle,
+                                        spec = effectiveColorSpec,
+                                        contrast = state.colorContrast,
+                                        seedStyle = state.seedPaletteStyle,
+                                        configuration = palettePreviewConfiguration,
+                                        modifier = Modifier.fillMaxWidth(),
+                                    )
+                                        }
+                                    }
+                                }
+                            }
+
+                            // 主题色选择 (仅当动态取色关闭时显示)
+                            androidx.compose.animation.AnimatedVisibility(
+                                visible = showThemeColorPicker,
+                                enter =   androidx.compose.animation.expandVertically() +   androidx.compose.animation.fadeIn(),
+                                exit =   androidx.compose.animation.shrinkVertically() +   androidx.compose.animation.fadeOut()
+                            ) {
+                                Column {
+                                    AppPreferenceDivider()
+                                    AppPreference(
+                                        icon = rememberSettingsSemanticIcon(SettingsIconRole.THEME_COLOR_PICKER),
+                                        title = context.getString(R.string.appearance_theme_color_title, selectedThemeColorName),
+                                        subtitle = if (themeColorPaletteExpanded) {
+                                            context.getString(R.string.appearance_theme_color_palette_collapse, state.md3CustomColorHex)
+                                        } else {
+                                            context.getString(R.string.appearance_theme_color_palette_expand, state.md3CustomColorHex)
+                                        },
+                                        value = context.getString(if (themeColorPaletteExpanded) R.string.appearance_collapse else R.string.appearance_expand),
+                                        onClick = { themeColorPaletteExpanded = !themeColorPaletteExpanded },
+                                        iconTint = AppContentColors.accent(),
+                                    )
+
+                                    AnimatedVisibility(
+                                        visible = themeColorPaletteExpanded,
+                                        enter = expandVertically() + fadeIn(),
+                                        exit = shrinkVertically() + fadeOut(),
+                                    ) {
+                                        Column(modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 16.dp)) {
+
+                                    // 预设色板每格的三色预览：跟随当前色彩风格 / 色彩标准与明暗，
+                                    // 展开时整组算一次，网格滚动不重复生成方案。
+                                    val palettePreviewIsDark =
+                                        resolveColorSchemeIsDark(MaterialTheme.colorScheme)
+                                    val presetSwatches = rememberThemePresetPaletteSwatches(
+                                        seedColors = displayedThemeColors,
+                                        isDark = palettePreviewIsDark,
+                                        paletteStyle = state.colorStyle,
+                                        colorSpec = effectiveColorSpec,
+                                        colorContrast = state.colorContrast,
+                                        seedPaletteStyle = state.seedPaletteStyle,
+                                        configuration = palettePreviewConfiguration.copy(
+                                            source = Md3ColorSource.CUSTOM, syncControlAccentToSeed = true,
+                                        ),
+                                    )
+
+                                    //  [Redesign] Theme Color Grid - Strict 2 Rows x 5 Columns
+                                    val spacing = 12.dp
+
+                                    Column(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalArrangement = Arrangement.spacedBy(16.dp) // 增加行间距以容纳文字
+                                    ) {
+                                        displayedThemeColors.chunked(5).forEach { rowColors ->
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                horizontalArrangement = Arrangement.spacedBy(spacing)
+                                            ) {
+                                                rowColors.forEach { color ->
+                                                    val index = displayedThemeColors.indexOf(color)
+                                                    val isSelected = selectedCustomThemeColor == color
+
+                                                    Column(
+                                                        modifier = Modifier.weight(1f),
+                                                        horizontalAlignment = Alignment.CenterHorizontally
+                                                    ) {
+                                                        // 选中状态动画
+                                                        val scale by androidx.compose.animation.core.animateFloatAsState(
+                                                            targetValue = if (isSelected) 1.1f else 1.0f,
+                                                            label = "scale",
+                                                            animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy)
+                                                        )
+
+                                                        // 版式对齐 PiliPlus `common/widgets/color_palette.dart`：
+                                                        // 圆角方形容器内放一个圆，圆内上半 primary、左下 tertiary、
+                                                        // 右下 primaryContainer；选中时叠容器色圆盘 + primary 对勾。
+                                                        val swatch = presetSwatches.getOrElse(index) {
+                                                            // 预览数据缺失时退回种子色本身，避免色板出现空档。
+                                                            ThemePresetPaletteSwatch(
+                                                                primary = color,
+                                                                tertiary = color,
+                                                                primaryContainer = color
+                                                            )
+                                                        }
+
+                                                        Box(
+                                                            modifier = Modifier
+                                                                .aspectRatio(1f) // Ensure square aspect ratio for perfect circles
+                                                                .graphicsLayer {
+                                                                    scaleX = scale
+                                                                    scaleY = scale
+                                                                }
+                                                                .clip(AppShapes.container(ContainerLevel.Card))
+                                                                .background(
+                                                                    if (state.seedPaletteStyle.enabled) swatch.inverseOnSurface
+                                                                    else AppSurfaceTokens.cardContainer()
+                                                                )
+                                                                .clickable {
+                                                                    if (state.seedPaletteStyle.enabled) {
+                                                                        viewModel.applyMd3CustomColor(formatMd3CustomColorHex(color))
+                                                                    } else {
+                                                                        viewModel.setThemeColorIndex(index)
+                                                                    }
+                                                                },
+                                                            contentAlignment = Alignment.Center
+                                                        ) {
+                                                            Box(
+                                                                modifier = Modifier
+                                                                    .fillMaxSize()
+                                                                    .padding(6.dp) // 方形容器与圆饼之间的留白
+                                                                    .clip(CircleShape)
+                                                            ) {
+                                                                Column(modifier = Modifier.fillMaxSize()) {
+                                                                    Box(
+                                                                        modifier = Modifier
+                                                                            .fillMaxWidth()
+                                                                            .weight(1f)
+                                                                            .background(swatch.primary)
+                                                                    )
+                                                                    Row(
+                                                                        modifier = Modifier
+                                                                            .fillMaxWidth()
+                                                                            .weight(1f)
+                                                                    ) {
+                                                                        Box(
+                                                                            modifier = Modifier
+                                                                                .fillMaxHeight()
+                                                                                .weight(1f)
+                                                                                .background(swatch.tertiary)
+                                                                        )
+                                                                        Box(
+                                                                            modifier = Modifier
+                                                                                .fillMaxHeight()
+                                                                                .weight(1f)
+                                                                                .background(swatch.primaryContainer)
+                                                                        )
+                                                                    }
+                                                                }
+
+                                                                androidx.compose.animation.AnimatedVisibility(
+                                                                    visible = isSelected,
+                                                                    modifier = Modifier.align(Alignment.Center),
+                                                                    enter = androidx.compose.animation.fadeIn() + androidx.compose.animation.scaleIn(),
+                                                                    exit = androidx.compose.animation.fadeOut() + androidx.compose.animation.scaleOut()
+                                                                ) {
+                                                                    Box(
+                                                                        modifier = Modifier
+                                                                            .size(23.dp)
+                                                                            .background(
+                                                                                if (state.seedPaletteStyle.enabled) swatch.surfaceContainer
+                                                                                else AppSurfaceTokens.surfaceContainerHighest(),
+                                                                                CircleShape
+                                                                            ),
+                                                                        contentAlignment = Alignment.Center
+                                                                    ) {
+                                                                        AppIcon(
+                                                                            rememberSettingsVector(R.drawable.ph_check_24, R.drawable.ms_check_24),
+                                                                            contentDescription = null,
+                                                                            tint = swatch.primary,
+                                                                            modifier = Modifier.size(12.dp)
+                                                                        )
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+
+                                                        // 颜色名称
+                                                        Spacer(modifier = Modifier.height(8.dp))
+                                                        AppText(
+                                                            text = displayedThemeColorNames.getOrElse(index) { "" },
+                                                            style = MaterialTheme.typography.labelSmall,
+                                                            color = if (isSelected) AppContentColors.accent() else AppContentColors.secondaryText(),
+                                                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                                            maxLines = 1
+                                                        )
+                                                    }
+                                                }
+
+                                                // Fill empty spots if last row has fewer than 5 items
+                                                if (rowColors.size < 5) {
+                                                    repeat(5 - rowColors.size) {
+                                                        Spacer(modifier = Modifier.weight(1f))
+                                                    }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                                                 }
                                             }
                                         }
                                     }
                                 }
                             }
+<<<<<<< HEAD
                         }
+=======
+                                }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             }
                         }
                     }
                 }
             }
+<<<<<<< HEAD
         }
 
         //  首页配色预览：不依赖颜色来源，始终展示当前主题的实际取色
@@ -1550,11 +2385,247 @@ fun AppearanceSettingsContent(
                                 onSelectionChange = { preset ->
                                     viewModel.setAppUiScalePreset(preset)
                                 }
+=======
+
+            //  首页配色预览：不依赖颜色来源，始终展示当前主题的实际取色
+            item(key = "appearance_theme_home_preview") {
+                // 独立圆角分组之间保留外部间距，玻璃、MD3 与 Miuix 共用，避免两张卡片相贴。
+                Box(modifier = Modifier.padding(top = 16.dp).entrance()) {
+                    // 交给设置页分组承载：圆角、水平边距与容器色由 AppPreferenceGroup 统一决定。
+                    AppPreferenceGroup {
+                        ExpandableThemeHomePreview()
+                    }
+                }
+            }
+        }
+        if (page == SettingsDetail.Text) {
+            item(key = "appearance_text_size_title") {
+                Box(modifier = Modifier.entrance()) {
+                    AppPreferenceSectionTitle(context.getString(R.string.appearance_section_text_size))
+                }
+            }
+            item(key = "appearance_text_size") {
+                Box(modifier = Modifier.entrance()) {
+                    AppPreferenceGroup {
+                        Column {
+                            SettingsItemAnchor("appearance.app_font_size_preset") {
+                                SettingsSingleChoicePreference(
+                                    icon = rememberSettingsSemanticIcon(SettingsIconRole.FONT_SIZE),
+                                    title = context.getString(R.string.appearance_setting_font_size_title),
+                                    subtitle = context.getString(R.string.appearance_font_size_summary),
+                                    options = resolveAppFontSizeSegmentOptions().map { it.copy(label = context.getString(when (it.value) {
+                                        AppFontSizePreset.SMALLEST -> R.string.appearance_font_size_smallest
+                                        AppFontSizePreset.SMALLER -> R.string.appearance_font_size_smaller
+                                        AppFontSizePreset.SMALL -> R.string.appearance_font_size_small
+                                        AppFontSizePreset.DEFAULT -> R.string.appearance_font_size_default
+                                        AppFontSizePreset.LARGE -> R.string.appearance_font_size_large
+                                        AppFontSizePreset.LARGER -> R.string.appearance_font_size_larger
+                                        AppFontSizePreset.EXTRA_LARGE -> R.string.appearance_font_size_extra_large
+                                        AppFontSizePreset.EXTRA_EXTRA_LARGE -> R.string.appearance_font_size_extra_extra_large
+                                    })) },
+                                    selectedValue = state.appFontSizePreset,
+                                    optionLeading = { value -> SettingsOptionPreviewThumb(SettingsOptionPreview.Typography(scale = value.multiplier)) },
+                                    onSelectionChange = { preset ->
+                                        viewModel.setAppFontSizePreset(preset)
+                                    }
+                                )
+                            }
+
+                            AppPreferenceDivider()
+
+                            SettingsItemAnchor("appearance.app_font_weight_preset") {
+                                SettingsSingleChoicePreference(
+                                    icon = rememberSettingsSemanticIcon(SettingsIconRole.FONT_WEIGHT),
+                                    title = context.getString(R.string.appearance_setting_font_weight_title),
+                                    subtitle = context.getString(R.string.appearance_font_weight_summary),
+                                    options = resolveAppFontWeightSegmentOptions().map { it.copy(label = context.getString(when (it.value) {
+                                        AppFontWeightPreset.FOLLOW_THEME -> R.string.appearance_font_weight_follow
+                                        AppFontWeightPreset.MEDIUM -> R.string.appearance_font_weight_medium
+                                        AppFontWeightPreset.SEMI_BOLD -> R.string.appearance_font_weight_semibold
+                                        AppFontWeightPreset.BOLD -> R.string.appearance_font_weight_bold
+                                    })) },
+                                    selectedValue = state.appFontWeightPreset,
+                                    optionLeading = { value -> SettingsOptionPreviewThumb(SettingsOptionPreview.Typography(weight = value.fontWeight)) },
+                                    onSelectionChange = { preset ->
+                                        viewModel.setAppFontWeightPreset(preset)
+                                    }
+                                )
+                            }
+
+                            AppPreferenceDivider()
+                                AppPreference(
+                                    icon = rememberSettingsSemanticIcon(SettingsIconRole.FONT_FILE),
+                                title = context.getString(R.string.appearance_font_file_title),
+                                subtitle = if (state.appFontDisplayName.isBlank()) {
+                                    context.getString(R.string.appearance_font_file_import_summary)
+                                } else {
+                                    context.getString(R.string.appearance_font_file_current_summary, state.appFontDisplayName)
+                                },
+                                value = context.getString(if (state.appFontDisplayName.isBlank()) R.string.appearance_font_default_value else R.string.appearance_font_change_value),
+                                onClick = {
+                                    pickFont()
+                                },
+                                iconTint = AppContentColors.secondaryText()
+                            )
+
+                            AnimatedVisibility(
+                                visible = state.appFontFileName.isNotBlank(),
+                                enter = expandVertically() + fadeIn(),
+                                exit = shrinkVertically() + fadeOut()
+                            ) {
+                                Column {
+                                    AppPreferenceDivider()
+                                        AppPreference(
+                                            icon = rememberSettingsSemanticIcon(SettingsIconRole.REPLAY_ONBOARDING),
+                                        title = context.getString(R.string.appearance_font_reset_title),
+                                        subtitle = context.getString(R.string.appearance_font_reset_summary),
+                                        onClick = {
+                                            val fileToDelete = state.appFontFileName
+                                            viewModel.clearAppFontFile()
+                                            scope.launch {
+                                                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                                    deleteStoredAppFont(context, fileToDelete)
+                                                }
+                                            }
+                                            AppStatusPillBus.showOrToast(context, context.getString(R.string.appearance_font_reset_toast))
+                                        },
+                                        iconTint = AppContentColors.secondaryText(),
+                                        showChevron = false
+                                    )
+                                }
+                            }
+
+                            AppPreferenceDivider()
+
+                            SettingsItemAnchor("appearance.app_ui_scale_preset") {
+                                val useFineTuning = state.appDpiOverridePercent > 0
+                                SettingsSingleChoicePreference(
+                                    icon = rememberSettingsSemanticIcon(SettingsIconRole.DISPLAY_SCALE),
+                                    title = context.getString(R.string.appearance_setting_ui_scale_title),
+                                    subtitle = if (useFineTuning) {
+                                        context.getString(R.string.appearance_ui_scale_fine_tuning_active)
+                                    } else {
+                                        context.getString(R.string.appearance_ui_scale_summary)
+                                    },
+                                    options = resolveAppUiScaleSegmentOptions().map { it.copy(label = context.getString(when (it.value) {
+                                        AppUiScalePreset.COMPACT -> R.string.appearance_ui_scale_compact
+                                        AppUiScalePreset.STANDARD -> R.string.appearance_ui_scale_standard
+                                        AppUiScalePreset.COMFORTABLE -> R.string.appearance_ui_scale_comfortable
+                                        AppUiScalePreset.LARGE -> R.string.appearance_ui_scale_large
+                                    })) },
+                                    selectedValue = state.appUiScalePreset.takeUnless { useFineTuning },
+                                    optionLeading = { value -> SettingsOptionPreviewThumb(SettingsOptionPreview.Density(value.densityMultiplier)) },
+                                    onSelectionChange = { preset ->
+                                        viewModel.setAppUiScalePreset(preset)
+                                    }
+                                )
+                            }
+
+                            AppPreferenceDivider()
+
+                                AppSwitchPreference(
+                                    icon = rememberSettingsSemanticIcon(SettingsIconRole.DISPLAY_SCALE),
+                                title = context.getString(R.string.appearance_display_scale_title),
+                                subtitle = resolveDpiOverrideSubtitle(
+                                    context = context,
+                                    systemDensityDpi = displayMetricsSnapshot.systemDensityDpi,
+                                    systemSmallestWidthDp = displayMetricsSnapshot.systemSmallestWidthDp,
+                                    currentOverridePercent = state.appDpiOverridePercent,
+                                ),
+                                checked = state.appDpiOverridePercent > 0,
+                                onCheckedChange = { enabled ->
+                                    viewModel.setAppDpiOverridePercent(
+                                        if (enabled) DEFAULT_APP_DPI_OVERRIDE_PERCENT else 0
+                                    )
+                                },
+                                iconTint = AppContentColors.secondaryText()
+                            )
+
+                            AnimatedVisibility(
+                                visible = state.appDpiOverridePercent > 0,
+                                enter = androidx.compose.animation.expandVertically() + androidx.compose.animation.fadeIn(),
+                                exit = androidx.compose.animation.shrinkVertically() + androidx.compose.animation.fadeOut()
+                            ) {
+                                Column(modifier = Modifier.padding(top = 16.dp)) {
+                                    SettingsSingleChoicePreference(
+                                        icon = rememberSettingsSemanticIcon(SettingsIconRole.DISPLAY_SCALE_LARGE),
+                                        title = context.getString(R.string.appearance_display_scale_title_percent, resolveDisplayedAppDpiPercent(state.appDpiOverridePercent)),
+                                        subtitle = context.getString(R.string.appearance_display_scale_summary),
+                                        options = resolveAppDpiOverrideSegmentOptions(),
+                                        selectedValue = resolveDisplayedAppDpiPercent(state.appDpiOverridePercent),
+                                        onSelectionChange = { percent ->
+                                            viewModel.setAppDpiOverridePercent(percent)
+                                        }
+                                    )
+
+                                    Spacer(modifier = Modifier.height(16.dp))
+                                    AppText(
+                                        text = resolveDisplayMetricsSummary(context, displayMetricsSnapshot),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = AppContentColors.secondaryText(),
+                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                                    )
+                                }
+                            }
+                            AppPreferenceDivider()
+                            SettingsTextCopyPreference()
+                        }
+                    }
+                }
+            }
+        }
+        if (page == SettingsDetail.Splash) {
+            //  开屏与图标
+            item(key = "appearance_splash_icon_title") {
+                Box(modifier = Modifier.entrance()) {
+                    AppPreferenceSectionTitle(context.getString(R.string.appearance_section_splash_icon))
+                }
+            }
+            item(key = "appearance_splash_icon") {
+                Box(modifier = Modifier.entrance()) {
+                    AppPreferenceGroup {
+                        val isSplashEnabled by remember(context) { com.android.purebilibili.core.store.SettingsManager.isSplashEnabled(context) }.collectAsStateWithLifecycle(initialValue = false)
+                        val splashRandomEnabled by remember(context) { com.android.purebilibili.core.store.SettingsManager.getSplashRandomEnabled(context) }.collectAsStateWithLifecycle(initialValue = false)
+                        val splashRandomPoolUris by remember(context) { com.android.purebilibili.core.store.SettingsManager.getSplashRandomPoolUris(context) }.collectAsStateWithLifecycle(initialValue = emptyList())
+                        val splashIconAnimationEnabled by remember(context) { com.android.purebilibili.core.store.SettingsManager.getSplashIconAnimationEnabled(context) }.collectAsStateWithLifecycle(initialValue = true)
+                        // 复用页面已订阅的开屏壁纸，列表项回收后不重新订阅和回退占位值。
+                        val splashWallpaperUri = splashWallpaperFallbackUri
+                        val hasSplashWallpaper = !splashWallpaperUri.isNullOrBlank()
+                        val splashRandomPoolPreview = remember(splashRandomPoolUris) {
+                            resolveSplashRandomPoolPreviewState(poolUris = splashRandomPoolUris)
+                        }
+
+                        // 图标设置
+                        SettingsNavigationContainerOrigin(
+                            target = com.android.purebilibili.navigation3.BiliPaiNavKey.IconSettings,
+                            onClick = onNavigateToIconSettings,
+                            last = false,
+                        ) { source, navigate ->
+                            AppPreference(
+                                icon = rememberSettingsSemanticIcon(SettingsIconRole.APP_ICON),
+                                title = context.getString(R.string.appearance_app_icon_title),
+                                value = when(state.appIcon) {
+                                    "Blue Snow Maid", stringResource(R.string.icon_blue_snow_maid), "icon_blue_snow_maid" -> context.getString(R.string.appearance_icon_blue_snow_maid)
+                                    "icon_blue_snow_maid_announcement" -> context.getString(R.string.icon_blue_snow_maid_announcement)
+                                    "Blue Snow Maid Front", stringResource(R.string.icon_blue_snow_maid_front), "icon_blue_snow_maid_front" -> context.getString(R.string.appearance_icon_blue_snow_maid_front)
+                                    "BiliPai", "icon_bilipai" -> "BiliPai"
+                                    "BiliPai Pink", "icon_bilipai_pink" -> context.getString(R.string.appearance_icon_bilipai_pink)
+                                    "BiliPai White", "icon_bilipai_white" -> context.getString(R.string.appearance_icon_bilipai_white)
+                                    "icon_bilipai_theme" -> context.getString(R.string.icon_bilipai_theme)
+                                    "BiliPai Monet", "icon_bilipai_monet" -> "BiliPai Monet"
+                                    "3D", "icon_3d" -> context.getString(R.string.appearance_icon_3d)
+                                    else -> context.getString(R.string.appearance_icon_blue_snow_maid)
+                                },
+                                contentModifier = source,
+                                onClick = navigate,
+                                iconTint = AppContentColors.secondaryText()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             )
                         }
 
                         AppPreferenceDivider()
 
+<<<<<<< HEAD
 	                        AppSwitchPreference(
 	                            icon = rememberSettingsSemanticIcon(SettingsIconRole.DISPLAY_SCALE),
                             title = context.getString(R.string.appearance_display_scale_title),
@@ -1843,12 +2914,195 @@ fun AppearanceSettingsContent(
                                 com.android.purebilibili.feature.profile.SplashWallpaperPickerSheet(
                                     onDismiss = { showWallpaperPicker = false }
                                 )
+=======
+                        // 开关项
+                        SettingsItemAnchor("appearance.is_splash_enabled") {
+                            AppSwitchPreference(
+                                icon = rememberSettingsSemanticIcon(SettingsIconRole.SPLASH_WALLPAPER),
+                                title = context.getString(R.string.appearance_splash_enabled_title),
+                                subtitle = context.getString(R.string.appearance_splash_enabled_summary),
+                                checked = isSplashEnabled,
+                                onCheckedChange = { viewModel.toggleSplashEnabled(it) },
+                                iconTint = AppContentColors.secondaryText()
+                            )
+                        }
+
+                        AppPreferenceDivider()
+                        SettingsItemAnchor("appearance.splash_random_enabled") {
+                            AppSwitchPreference(
+                                icon = rememberSettingsSemanticIcon(SettingsIconRole.RANDOM_WALLPAPER),
+                                title = context.getString(R.string.appearance_splash_random_title),
+                                subtitle = context.getString(R.string.appearance_splash_random_summary),
+                                checked = splashRandomEnabled,
+                                onCheckedChange = { viewModel.toggleSplashRandomEnabled(it) },
+                                iconTint = AppContentColors.secondaryText()
+                            )
+                        }
+
+                        androidx.compose.animation.AnimatedVisibility(
+                            visible = isSplashEnabled && splashRandomEnabled,
+                            enter = androidx.compose.animation.expandVertically() + androidx.compose.animation.fadeIn(),
+                            exit = androidx.compose.animation.shrinkVertically() + androidx.compose.animation.fadeOut()
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp, vertical = 10.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    AppText(
+                                        text = context.getString(R.string.appearance_splash_random_pool_label),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = AppContentColors.primaryText()
+                                    )
+                                    Spacer(modifier = Modifier.weight(1f))
+                                    AppText(
+                                        text = context.getString(R.string.appearance_splash_count, splashRandomPoolPreview.totalCount),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = AppContentColors.link()
+                                    )
+                                }
+
+                                Spacer(modifier = Modifier.height(8.dp))
+
+                                if (splashRandomPoolPreview.previewUris.isEmpty()) {
+                                    AppText(
+                                        text = context.getString(R.string.appearance_splash_no_visible),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = AppContentColors.secondaryText()
+                                    )
+                                } else {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        splashRandomPoolPreview.previewUris.forEach { previewUri ->
+                                            PageAwareAsyncImage(
+                                                model = coil3.request.ImageRequest.Builder(context)
+                                                    .data(previewUri)
+                                                    .crossfade(true)
+                                                    .build(),
+                                                contentDescription = null,
+                                                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                                modifier = Modifier
+                                                    .size(width = 42.dp, height = 72.dp)
+                                                    .clip(AppShapes.container(ContainerLevel.Field))
+                                                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                                            )
+                                        }
+                                    }
+                                    if (splashRandomPoolPreview.totalCount > splashRandomPoolPreview.previewUris.size) {
+                                        Spacer(modifier = Modifier.height(6.dp))
+                                        AppText(
+                                            text = context.getString(R.string.appearance_splash_remaining_count, splashRandomPoolPreview.totalCount - splashRandomPoolPreview.previewUris.size),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = AppContentColors.secondaryText()
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        AppPreferenceDivider()
+                        SettingsItemAnchor("appearance.splash_icon_animation_enabled") {
+                            AppSwitchPreference(
+                                icon = rememberSettingsSemanticIcon(SettingsIconRole.SPLASH_ICON_ANIMATION),
+                                title = context.getString(R.string.appearance_splash_animation_title),
+                                subtitle = context.getString(R.string.appearance_splash_animation_summary),
+                                checked = splashIconAnimationEnabled,
+                                onCheckedChange = { viewModel.toggleSplashIconAnimationEnabled(it) },
+                                iconTint = AppContentColors.secondaryText()
+                            )
+                        }
+
+                        // 当开启时，显示选择壁纸入口
+                        androidx.compose.animation.AnimatedVisibility(
+                            visible = isSplashEnabled,
+                            enter = androidx.compose.animation.expandVertically() + androidx.compose.animation.fadeIn(),
+                            exit = androidx.compose.animation.shrinkVertically() + androidx.compose.animation.fadeOut()
+                        ) {
+                            Column {
+                                AppPreferenceDivider()
+
+                                var showWallpaperPicker by remember { mutableStateOf(false) }
+
+                                // 选择壁纸按钮
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable { showWallpaperPicker = true }
+                                        .padding(16.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    // 壁纸缩略图预览
+                                    Box(
+                                        modifier = Modifier
+                                            .size(60.dp)
+                                            .clip(AppShapes.container(ContainerLevel.Field))
+                                            .background(MaterialTheme.colorScheme.surfaceVariant)
+                                    ) {
+                                        if (hasSplashWallpaper) {
+                                            PageAwareAsyncImage(
+                                                model = coil3.request.ImageRequest.Builder(context)
+                                                    .data(splashWallpaperUri)
+                                                    .crossfade(true)
+                                                    .build(),
+                                                contentDescription = null,
+                                                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                                modifier = Modifier.fillMaxSize()
+                                            )
+                                        } else {
+                                            Box(
+                                                modifier = Modifier.fillMaxSize(),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                AppIcon(
+                                                    rememberSettingsVector(R.drawable.ph_image_24, R.drawable.ms_photo_24),
+                                                    contentDescription = null,
+                                                    tint = AppContentColors.secondaryText(),
+                                                    modifier = Modifier.size(24.dp)
+                                                )
+                                            }
+                                        }
+                                    }
+
+                                    Spacer(modifier = Modifier.width(16.dp))
+
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        AppText(
+                                            text = context.getString(R.string.appearance_splash_choose_wallpaper),
+                                            style = MaterialTheme.typography.bodyLarge,
+                                            color = AppContentColors.primaryText()
+                                        )
+                                        AppText(
+                                            text = context.getString(if (hasSplashWallpaper) R.string.appearance_splash_wallpaper_set_summary else R.string.appearance_splash_wallpaper_empty_summary),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = AppContentColors.secondaryText()
+                                        )
+                                    }
+
+                                    AppIcon(
+                                        rememberSettingsVector(R.drawable.ph_caret_right_24, R.drawable.ms_keyboard_arrow_right_24),
+                                        contentDescription = null,
+                                        tint = AppContentColors.secondaryText().copy(alpha = 0.5f),
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+
+                                // 壁纸选择 Sheet
+                                if (showWallpaperPicker) {
+                                    com.android.purebilibili.feature.profile.SplashWallpaperPickerSheet(
+                                        onDismiss = { showWallpaperPicker = false }
+                                    )
+                                }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             }
                         }
                     }
                 }
             }
         }
+<<<<<<< HEAD
 
         item(key = "content_image_display_title") {
             AppPreferenceSectionTitle(stringResource(R.string.appearance_image_display_section))
@@ -1886,16 +3140,25 @@ fun AppearanceSettingsContent(
         }
 
         if (contentMode == AppearanceSettingsContentMode.HOME) {
+=======
+        if (page == null && contentMode == AppearanceSettingsContentMode.HOME) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             //  首页与列表
             item(key = "home_list_title") {
                 Box(modifier = Modifier.entrance()) {
                     AppPreferenceSectionTitle(context.getString(R.string.home_settings_section_list))
                 }
             }
+<<<<<<< HEAD
             // 标题负责页面入场，滚动到卡片中段时直接显示。
             item(key = "home_list", contentType = "settings_preference_group") {
                 AppPreferenceGroup(segment = AppPreferenceGroupSegment.FIRST) {
                     val displayMode = state.displayMode
+=======
+            item(key = "home_mode", contentType = "settings_preference_group") {
+                AppPreferenceGroup(modifier = Modifier.padding(bottom = 16.dp)) {
+                    val displayMode = homeConfiguration.displayMode
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     val currentDisplayMode = DisplayMode.entries
                         .firstOrNull { it.value == displayMode }
                     SettingsSingleChoicePreference(
@@ -1912,22 +3175,72 @@ fun AppearanceSettingsContent(
                             }))
                         },
                         selectedValue = displayMode,
+<<<<<<< HEAD
                         optionLeading = { value -> SettingsOptionPreviewThumb(SettingsOptionPreview.Feed(
                             columns = if (value == DisplayMode.SingleColumn.value) 1 else 2,
                             horizontalCards = value == DisplayMode.SingleColumn.value,
                         )) },
+=======
+                        optionLeading = { value ->
+                            val sample = resolveHomePreviewLayout(
+                                homeConfiguration.copy(displayMode = value), previewWindow.resolve(windowSizeClass),
+                                com.android.purebilibili.core.ui.isMiuixNonGlassEnabled(),
+                            )
+                            SettingsOptionPreviewThumb(SettingsOptionPreview.Feed(sample.columns, sample.horizontal))
+                        },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         icon = rememberSettingsSemanticIcon(SettingsIconRole.HOME_FEED),
                         iconTint = displayModeTint,
                         onSelectionChange = viewModel::setDisplayMode,
                     )
+<<<<<<< HEAD
 
                     AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
+=======
+                    SettingsDetailRows(navigation.links, navigation.open, hasLeadingRow = true) { detail ->
+                        when (detail) {
+                            SettingsDetail.Layout -> context.getString(
+                                R.string.home_settings_grid_columns_count,
+                                resolveHomePreviewLayout(
+                                    homeConfiguration, previewWindow.resolve(windowSizeClass), nativeMiuix = false,
+                                ).columns,
+                            )
+                            SettingsDetail.Cards -> homeFeedCardStyle.label
+                            else -> null
+                        }
+                    }
+                }
+            }
+        }
+        if (page == SettingsDetail.Layout) {
+            item(key = "home_list", contentType = "settings_preference_group") {
+                AppPreferenceGroup {
+                    if (!pinPreview) {
+                        HomeCardSettingsPreview(homeConfiguration, showOnlineCount, previewWindow, previewWallpaper) { previewWindow = it }
+                        AppPreferenceDivider()
+                    }
+                    if (homeConfiguration.displayMode == DisplayMode.SingleColumn.value) {
+                        AppText(
+                            text = stringResource(R.string.home_sample_story_hint),
+                            modifier = Modifier.padding(16.dp),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = AppContentColors.secondaryText(),
+                        )
+                        AppPreferenceDivider()
+                    }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     SettingsItemAnchor("appearance.single_column_card_style") {
                         val singleColumnCardStyle = homeConfiguration.singleColumnCardStyle
                         SettingsSingleChoicePreference(
                             icon = rememberSettingsSemanticIcon(SettingsIconRole.SINGLE_COLUMN_CARD_STYLE),
                             title = context.getString(R.string.home_settings_single_column_style_title),
+<<<<<<< HEAD
                             subtitle = context.getString(when (singleColumnCardStyle) {
+=======
+                            subtitle = if (homeConfiguration.displayMode == DisplayMode.SingleColumn.value) {
+                                context.getString(R.string.home_sample_horizontal_hint)
+                            } else context.getString(when (singleColumnCardStyle) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                                 SingleColumnCardStyle.HORIZONTAL -> R.string.home_settings_single_column_style_horizontal_desc
                                 SingleColumnCardStyle.LARGE_COVER -> R.string.home_settings_single_column_style_large_cover_desc
                             }),
@@ -1997,7 +3310,14 @@ fun AppearanceSettingsContent(
                             },
                             selectedValue = homeConfiguration.gridColumnCountCompact,
                             optionLeading = { value -> SettingsOptionPreviewThumb(SettingsOptionPreview.Feed(columns = value)) },
+<<<<<<< HEAD
                             onSelectionChange = { count -> scope.launch { SettingsManager.setGridColumnCountCompact(context, count) } },
+=======
+                            onSelectionChange = { count ->
+                                scope.launch { SettingsManager.setGridColumnCountCompact(context, count) }
+                                previewWindow = PreviewWindow.Compact.forEditing(windowSizeClass)
+                            },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         )
                     }
                     AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
@@ -2016,7 +3336,14 @@ fun AppearanceSettingsContent(
                             },
                             selectedValue = homeConfiguration.gridColumnCountWidePortrait,
                             optionLeading = { value -> SettingsOptionPreviewThumb(SettingsOptionPreview.Feed(columns = value)) },
+<<<<<<< HEAD
                             onSelectionChange = { count -> scope.launch { SettingsManager.setGridColumnCountWidePortrait(context, count) } },
+=======
+                            onSelectionChange = { count ->
+                                scope.launch { SettingsManager.setGridColumnCountWidePortrait(context, count) }
+                                previewWindow = PreviewWindow.Portrait.forEditing(windowSizeClass)
+                            },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         )
                     }
                     AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
@@ -2035,10 +3362,20 @@ fun AppearanceSettingsContent(
                             },
                             selectedValue = homeConfiguration.gridColumnCount,
                             optionLeading = { value -> SettingsOptionPreviewThumb(SettingsOptionPreview.Feed(columns = value)) },
+<<<<<<< HEAD
                             onSelectionChange = { count -> scope.launch { SettingsManager.setGridColumnCount(context, count) } },
                         )
                     }
                     if (isTablet && state.displayMode == 0) {
+=======
+                            onSelectionChange = { count ->
+                                scope.launch { SettingsManager.setGridColumnCount(context, count) }
+                                previewWindow = PreviewWindow.Landscape.forEditing(windowSizeClass)
+                            },
+                        )
+                    }
+                    if (isTablet && homeConfiguration.displayMode == 0) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
                         SettingsItemAnchor("appearance.home_feed_card_width_preset") {
                             SettingsSingleChoicePreference(
@@ -2058,15 +3395,30 @@ fun AppearanceSettingsContent(
                                         HomeFeedCardWidthPreset.ULTRA_WIDE -> R.string.home_settings_card_width_ultra_wide
                                     }))
                                 },
+<<<<<<< HEAD
                                 selectedValue = state.homeFeedCardWidthPreset,
+=======
+                                selectedValue = homeConfiguration.homeFeedCardWidthPreset,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                                 onSelectionChange = viewModel::setHomeFeedCardWidthPreset,
                             )
                         }
                     }
                 }
             }
+<<<<<<< HEAD
             item(key = HOME_LIST_CARD_ITEMS, contentType = "settings_preference_group") {
                 AppPreferenceGroup(segment = AppPreferenceGroupSegment.MIDDLE) {
+=======
+        }
+        if (page == SettingsDetail.Cards) {
+            item(key = HOME_LIST_CARD_ITEMS, contentType = "settings_preference_group") {
+                AppPreferenceGroup {
+                    if (!pinPreview) {
+                        HomeCardSettingsPreview(homeConfiguration, showOnlineCount, previewWindow, previewWallpaper) { previewWindow = it }
+                        AppPreferenceDivider()
+                    }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     SettingsItemAnchor("appearance.full_video_card_content_visible") {
                         AppSwitchPreference(
                             icon = rememberSettingsSemanticIcon(SettingsIconRole.FULL_VIDEO_CARD_CONTENT),
@@ -2094,8 +3446,13 @@ fun AppearanceSettingsContent(
                                 HomeFeedCardStyle.CURRENT -> R.string.home_settings_card_ratio_current
                                 HomeFeedCardStyle.OFFICIAL -> R.string.home_settings_card_ratio_official
                                 HomeFeedCardStyle.BILIPAI -> R.string.home_settings_card_ratio_bilipai
+<<<<<<< HEAD
                             }) + context.getString(R.string.home_settings_card_ratio_horizontal_fixed),
                             options = HomeFeedCardStyle.entries.map {
+=======
+                            }) + context.getString(R.string.home_settings_card_ratio_global_scope),
+                            options = HomeFeedCardStyle.displayOrder.map {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                                 AppSegmentOption(it, context.getString(when (it) {
                                     HomeFeedCardStyle.CURRENT -> R.string.appearance_home_card_ratio_current_label
                                     HomeFeedCardStyle.OFFICIAL -> R.string.appearance_home_card_ratio_official_label
@@ -2212,10 +3569,39 @@ fun AppearanceSettingsContent(
                             iconTint = AppContentColors.secondaryText()
                         )
                     }
+<<<<<<< HEAD
                 }
             }
             item(key = HOME_LIST_REFRESH_ITEMS, contentType = "settings_preference_group") {
                 AppPreferenceGroup(segment = AppPreferenceGroupSegment.LAST) {
+=======
+
+                    AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
+                    SettingsItemAnchor("appearance.show_online_count") {
+                        AppSwitchPreference(
+                            icon = rememberSettingsSemanticIcon(SettingsIconRole.HOME_ONLINE_COUNT),
+                            title = settingItemTitle("appearance.show_online_count"),
+                            subtitle = if (showOnlineCount) {
+                                context.getString(R.string.appearance_home_online_on)
+                            } else {
+                                context.getString(R.string.appearance_home_online_off)
+                            },
+                            checked = showOnlineCount,
+                            onCheckedChange = {
+                                scope.launch {
+                                    SettingsManager.setShowCardOnlineCount(context, it)
+                                }
+                            },
+                            iconTint = AppContentColors.secondaryText()
+                        )
+                    }
+                }
+            }
+        }
+        if (page == SettingsDetail.Refresh) {
+            item(key = HOME_LIST_REFRESH_ITEMS, contentType = "settings_preference_group") {
+                AppPreferenceGroup {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     com.android.purebilibili.feature.settings.RecommendRetentionPreference()
                     AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
                     com.android.purebilibili.feature.settings.HomeBackgroundAutoRefreshPreference()
@@ -2296,9 +3682,13 @@ fun AppearanceSettingsContent(
                             },
                             selectedValue = homeConfiguration.refreshLocatorDurationSeconds,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             enabled = homeConfiguration.refreshLocatorButtonVisible,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                            enabled = homeConfiguration.refreshLocatorButtonVisible,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             onSelectionChange = { seconds ->
                                 scope.launch {
                                     SettingsManager.setRefreshLocatorDurationSeconds(context, seconds)
@@ -2323,6 +3713,7 @@ fun AppearanceSettingsContent(
                         )
                     }
 
+<<<<<<< HEAD
                     AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
                     SettingsItemAnchor("appearance.show_online_count") {
                         AppSwitchPreference(
@@ -2345,6 +3736,13 @@ fun AppearanceSettingsContent(
                 }
             }
 
+=======
+
+                }
+            }
+        }
+        if (page == SettingsDetail.Wallpaper) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             //  首页壁纸与氛围
             item(key = "home_wallpaper_title") {
                 Box(modifier = Modifier.entrance()) {
@@ -2354,6 +3752,13 @@ fun AppearanceSettingsContent(
             item(key = "home_wallpaper") {
                 Box(modifier = Modifier.entrance()) {
                     AppPreferenceGroup {
+<<<<<<< HEAD
+=======
+                        if (!pinPreview) {
+                            HomeCardSettingsPreview(homeConfiguration, showOnlineCount, previewWindow, previewWallpaper) { previewWindow = it }
+                            AppPreferenceDivider()
+                        }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         var showHomeWallpaperPicker by remember { mutableStateOf(false) }
                         var editingWallpaper by remember {
                             mutableStateOf<com.android.purebilibili.core.store.home.HomeWallpaperSelection?>(null)
@@ -2374,7 +3779,11 @@ fun AppearanceSettingsContent(
                                     .clip(AppShapes.container(ContainerLevel.Field))
                                     .background(MaterialTheme.colorScheme.surfaceVariant)
                             ) {
+<<<<<<< HEAD
                                 if (resolvedHomeWallpaperUri.isNotBlank()) {
+=======
+                                if (resolvedHomeWallpaperUri.isNotBlank() && homeWallpaperIsStatic) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                                     com.android.purebilibili.core.ui.wallpaper.WallpaperMedia(
                                         uri = resolvedHomeWallpaperUri,
                                         playbackEnabled = false,
@@ -2516,6 +3925,14 @@ fun AppearanceSettingsContent(
                                         title = settingItemTitle("appearance.home_wallpaper_effect_scope"),
                                         subtitle = when (homeWallpaperEffectScope) {
                                             HomeWallpaperEffectScope.HOME_ONLY -> context.getString(R.string.appearance_wallpaper_scope_home_summary)
+<<<<<<< HEAD
+=======
+                                            HomeWallpaperEffectScope.BROWSING -> if (homeWallpaperIsStatic) {
+                                                context.getString(R.string.appearance_wallpaper_scope_browsing_summary)
+                                            } else {
+                                                context.getString(R.string.appearance_wallpaper_motion_summary)
+                                            }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                                             HomeWallpaperEffectScope.GLOBAL -> if (
                                                 homeWallpaperIsStatic
                                             ) {
@@ -2536,7 +3953,11 @@ fun AppearanceSettingsContent(
                             }
                         }
 
+<<<<<<< HEAD
                         // 「卡片背景模糊」位于「动效与反馈」页的液态玻璃与磨砂分组。
+=======
+                        // 「卡片背景模糊」位于「动效与反馈」的模糊效果页。
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
                         SettingsItemAnchor("appearance.home_card_dynamic_tint_enabled") {
                             SettingsSingleChoicePreference(
@@ -2557,7 +3978,12 @@ fun AppearanceSettingsContent(
                     }
                 }
             }
+<<<<<<< HEAD
 
+=======
+        }
+        if (page == SettingsDetail.Modules) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             //  内容与推荐流
             item(key = "home_recommendation_title") {
                 Box(modifier = Modifier.entrance()) {
@@ -2567,6 +3993,13 @@ fun AppearanceSettingsContent(
             item(key = "home_recommendation") {
                 Box(modifier = Modifier.entrance()) {
                     AppPreferenceGroup {
+<<<<<<< HEAD
+=======
+                        if (!pinPreview) {
+                            HomeCardSettingsPreview(homeConfiguration, showOnlineCount, previewWindow, previewWallpaper) { previewWindow = it }
+                            AppPreferenceDivider()
+                        }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         SettingsItemAnchor("appearance.home_hero_carousel_enabled") {
                             AppSwitchPreference(
                                 icon = rememberSettingsSemanticIcon(SettingsIconRole.HOME_HERO_CAROUSEL),
@@ -2628,7 +4061,12 @@ fun AppearanceSettingsContent(
                     }
                 }
             }
+<<<<<<< HEAD
 
+=======
+        }
+        if (page == SettingsDetail.Browse) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             //  浏览交互与手势
             item(key = "home_browsing_title") {
                 Box(modifier = Modifier.entrance()) {
@@ -2789,7 +4227,11 @@ fun AppearanceSettingsContent(
                 }
             }
         }
+<<<<<<< HEAD
         if (contentMode == AppearanceSettingsContentMode.HOME) {
+=======
+        if (page == SettingsDetail.Dynamic) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             item(key = "home_options") {
                 Column {
                     AppPreferenceSectionTitle(context.getString(R.string.appearance_recommend_dynamic_section))
@@ -2800,6 +4242,10 @@ fun AppearanceSettingsContent(
 
     }
     }
+<<<<<<< HEAD
+=======
+    }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
     if (showSleepReminderDialog) {
         val isDarkTheme = com.android.purebilibili.core.ui.isAppInDarkTheme()
@@ -2848,10 +4294,14 @@ fun AppearanceSettingsContent(
             initialHex = state.md3CustomColorHex,
             paletteStyle = state.colorStyle,
 <<<<<<< HEAD
+<<<<<<< HEAD
             colorSpec = state.colorSpec,
 =======
             colorSpec = effectiveColorSpec,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            colorSpec = effectiveColorSpec,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             colorContrast = state.colorContrast,
             seedPaletteStyle = state.seedPaletteStyle,
             previewConfiguration = palettePreviewConfiguration,
@@ -2870,10 +4320,14 @@ fun AppearanceSettingsContent(
             roleTarget = target,
             paletteStyle = state.colorStyle,
 <<<<<<< HEAD
+<<<<<<< HEAD
             colorSpec = state.colorSpec,
 =======
             colorSpec = effectiveColorSpec,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            colorSpec = effectiveColorSpec,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             colorContrast = state.colorContrast,
             seedPaletteStyle = state.seedPaletteStyle,
             previewConfiguration = palettePreviewConfiguration,
@@ -3099,6 +4553,7 @@ internal fun ThemeRoleModeEditor(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 Text(stringResource(R.string.appearance_theme_preview_primary), color = finalScheme.onSurface)
                 Text(stringResource(R.string.appearance_theme_preview_secondary), color = finalScheme.onSurfaceVariant)
                 Text(stringResource(R.string.appearance_theme_preview_selected), color = finalScheme.onSecondaryContainer,
@@ -3107,6 +4562,11 @@ internal fun ThemeRoleModeEditor(
                 AppText(stringResource(R.string.appearance_theme_preview_secondary), color = finalScheme.onSurfaceVariant)
                 AppText(stringResource(R.string.appearance_theme_preview_selected), color = finalScheme.onSecondaryContainer,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                AppText(stringResource(R.string.appearance_theme_preview_primary), color = finalScheme.onSurface)
+                AppText(stringResource(R.string.appearance_theme_preview_secondary), color = finalScheme.onSurfaceVariant)
+                AppText(stringResource(R.string.appearance_theme_preview_selected), color = finalScheme.onSecondaryContainer,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     modifier = Modifier.background(finalScheme.secondaryContainer,
                         AppShapes.container(ContainerLevel.Field)).padding(8.dp))
             }
@@ -3168,6 +4628,7 @@ internal fun shouldEmitMd3ColorPickerSelectionHaptic(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 private data class Md3ColorPickerSliderPositions(
     val hue: Float,
     val saturation: Float,
@@ -3224,6 +4685,8 @@ private fun Md3ColorPickerSliderFrame(
 
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 internal fun restartApp(context: android.content.Context) {
     val launchIntent = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return
@@ -3356,10 +4819,14 @@ private fun resolveAppUiScaleSegmentOptions(): List<AppSegmentOption<AppUiScaleP
 
 private fun resolveAppDpiOverrideSegmentOptions(): List<AppSegmentOption<Int>> {
 <<<<<<< HEAD
+<<<<<<< HEAD
     return listOf(90, 95, 100, 105, 110).map { percent ->
 =======
     return listOf(90, 95, 100, 105, 110, 115).map { percent ->
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    return listOf(90, 95, 100, 105, 110, 115).map { percent ->
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         AppSegmentOption(value = percent, label = "$percent%")
     }
 }
@@ -3412,7 +4879,10 @@ internal fun resolveDisplayedAppDpiPercent(
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 @Composable
 private fun rememberAppFontPicker(viewModel: SettingsViewModel): () -> Unit {
@@ -3446,4 +4916,7 @@ private fun rememberAppFontPicker(viewModel: SettingsViewModel): () -> Unit {
     }
     return { fontPickerLauncher.launch(arrayOf("*/*")) }
 }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527

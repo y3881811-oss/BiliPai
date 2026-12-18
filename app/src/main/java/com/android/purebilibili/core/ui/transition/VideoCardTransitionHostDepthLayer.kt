@@ -43,6 +43,10 @@ internal fun VideoCardTransitionHostDepthLayer(
     maskProgressProvider: (() -> Float)? = null,
     /** 用户「散焦节奏」对应的模糊半径缩放系数；默认 1.0 保持原强度。 */
     blurRadiusScaleProvider: () -> Float = { 1f },
+<<<<<<< HEAD
+=======
+    blurProgressProvider: () -> Float = progressProvider,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     /** 全局壁纸开启时跳过不透明缩放间隙填充，空隙露出主题 backing 色与壁纸观感连贯。 */
     wallpaperBackdropVisible: Boolean = false,
     modifier: Modifier = Modifier,
@@ -90,7 +94,11 @@ internal fun VideoCardTransitionHostDepthLayer(
                     exposure = exposure,
                     liveProgress = maskProgressProvider?.invoke() ?: progress,
                 )
+<<<<<<< HEAD
                 val frozenLayerAlpha = resolveVideoCardTransitionFrozenLayerAlpha(
+=======
+                val frozenLayerAlpha = snapshotState.frozenAlpha(
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     exposure = exposure,
                     depthProgress = progress,
                 )
@@ -120,6 +128,7 @@ internal fun VideoCardTransitionHostDepthLayer(
                     deviceCornerRadiusPx = deviceCornerRadiusPx,
                     scaleReduction = scaleReductionProvider(),
                     maskProgress = maskProgress,
+<<<<<<< HEAD
                 )
                 // 两档静态模糊（清晰 ↔ 轻散焦 ↔ 满模糊）：固定半径只光栅化一次，
                 // 避免中段将 12dp 浓雾直接叠在清晰文字上产生重影光晕。
@@ -128,6 +137,17 @@ internal fun VideoCardTransitionHostDepthLayer(
                 }
                 val fixedBlurRadiusPx = if (frame.blurRadiusPx > 0.01f) {
                     resolveVideoCardTransitionMaxBlurRadiusPx(motionTier, density) * blurRadiusScale
+=======
+                    blurProgress = resolveHostOwnedDepthProgress(exposure, blurProgressProvider()),
+                )
+                // 随进度改变模糊半径（量化步长由 frame.blurRadiusPx 决定），
+                // 保持满不透明度绘制模糊层，避免中段透出下层清晰文字。
+                val safeRadiusScale = blurRadiusScaleProvider().let {
+                    if (it.isFinite()) it.coerceIn(0.35f, 1.25f) else 1f
+                }
+                val effectiveBlurRadiusPx = if (frame.blurRadiusPx > 0.01f) {
+                    frame.blurRadiusPx * safeRadiusScale
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 } else {
                     0f
                 }
@@ -136,6 +156,7 @@ internal fun VideoCardTransitionHostDepthLayer(
                     sourceBounds = sourceBounds,
                     canvasSize = size,
                 )
+<<<<<<< HEAD
                 val weights = if (snapshotHandle.hasSoftBlurStage && fixedBlurRadiusPx > 0.01f) {
                     resolveVideoCardTwoStageBlurWeights(
                         blurAlpha = frame.blurAlpha,
@@ -149,6 +170,8 @@ internal fun VideoCardTransitionHostDepthLayer(
                         heavyAlpha = frozenLayerAlpha * frame.blurAlpha,
                     )
                 }
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 if (shouldDrawVideoCardTransitionScaleGapFill(
                         frame.contentScale,
                         wallpaperBackdropVisible,
@@ -161,6 +184,7 @@ internal fun VideoCardTransitionHostDepthLayer(
                         )
                     )
                 }
+<<<<<<< HEAD
                 snapshotHandle.drawSharpSourceAligned(
                     scope = this,
                     contentScale = frame.contentScale,
@@ -178,6 +202,9 @@ internal fun VideoCardTransitionHostDepthLayer(
                     )
                 }
                 if (weights.heavyAlpha > 0.001f) {
+=======
+                if (effectiveBlurRadiusPx > 0.01f) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     applyVideoCardTransitionSnapshotFrame(
                         contentLayer = contentLayer,
                         snapshotState = snapshotState,
@@ -185,11 +212,26 @@ internal fun VideoCardTransitionHostDepthLayer(
                         canvasSize = size,
                         sourceBounds = sourceBounds,
                         layerAlpha = frozenLayerAlpha,
+<<<<<<< HEAD
                         rasterScale = snapshotHandle.prepareEffectLayer(this, fixedBlurRadiusPx),
                         blurRadiusPxOverride = fixedBlurRadiusPx,
                         contentAlphaOverride = weights.heavyAlpha,
                     )
                     drawLayer(contentLayer)
+=======
+                        rasterScale = snapshotHandle.prepareEffectLayer(this, effectiveBlurRadiusPx),
+                        blurRadiusPxOverride = effectiveBlurRadiusPx,
+                        contentAlphaOverride = frozenLayerAlpha,
+                    )
+                    drawLayer(contentLayer)
+                } else {
+                    snapshotHandle.drawSharpSourceAligned(
+                        scope = this,
+                        contentScale = frame.contentScale,
+                        pivot = blendPivot,
+                        alpha = frozenLayerAlpha,
+                    )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 }
                 VideoCardTransitionDiagnostics.onSourceLayerDrawn()
                 if (frame.scrimAlpha > 0.001f) {

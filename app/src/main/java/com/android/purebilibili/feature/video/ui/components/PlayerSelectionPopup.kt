@@ -30,6 +30,10 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.ui.window.PopupProperties
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.components.AppIcon
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.core.ui.AppSemanticIconFamily
 import com.android.purebilibili.core.ui.currentAppSemanticIconFamily
 import com.android.purebilibili.core.ui.rememberAppPhosphorIconOrNull
@@ -430,7 +434,11 @@ internal fun PlayerNativeDropdownItem(
             },
             enabled = enabled,
             trailingIcon = if (isSelected) {
+<<<<<<< HEAD
                 { Icon(Icons.Default.Check, contentDescription = null) }
+=======
+                { AppIcon(Icons.Default.Check, contentDescription = null) }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             } else null,
             onClick = { selectWithFeedback(index) },
         )

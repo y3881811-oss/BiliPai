@@ -18,7 +18,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import com.android.purebilibili.R
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.adaptive.AppHingePaneLayout
+=======
+import com.android.purebilibili.feature.video.ui.overlay.PlayerHingePaneLayout
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.core.util.AppFoldPosture
 import com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo
 
@@ -67,7 +71,11 @@ internal fun LiveRoomLayout(
         ) {
         // 全屏悬停态（Tabletop）由播放器内部将画面收进上半屏、控制条留于下半屏，避免整屏下黑。
         if (hasObstructingHinge && !tabletopFullscreen) {
+<<<<<<< HEAD
             AppHingePaneLayout(
+=======
+            PlayerHingePaneLayout(
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 modifier = Modifier.fillMaxSize(),
                 primaryContent = {
                     Column(Modifier.fillMaxSize().focusGroup()) {

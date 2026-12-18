@@ -43,8 +43,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.android.purebilibili.core.ui.AppAlertDialog
 import com.android.purebilibili.core.ui.AppDialogAction
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
 import com.android.purebilibili.core.ui.LocalSystemReduceMotion
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.resolveAppContentDialogLayoutPolicy
 import com.android.purebilibili.core.ui.rememberDecorativeAnimationGate
@@ -74,8 +77,16 @@ internal fun LiveSuperChatStrip(
     var selected by remember { mutableStateOf<LiveDanmakuItem?>(null) }
     if (items.isEmpty()) return
 
+<<<<<<< HEAD
     val countdownGate = rememberDecorativeAnimationGate()
     val showProgress = !persistent && LocalComponentMotionEnabled.current && !LocalSystemReduceMotion.current
+=======
+    val countdownGate = rememberDecorativeAnimationGate(
+        respectComponentMotion = false,
+        respectSystemReduceMotion = false,
+    )
+    val showProgress = !persistent
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val ticking = countdownEnabled && showProgress && countdownGate.active
     val nowEpochSeconds = remember { mutableLongStateOf(System.currentTimeMillis() / 1_000L) }
     LaunchedEffect(ticking) {
@@ -98,7 +109,14 @@ internal fun LiveSuperChatStrip(
             itemsIndexed(items, key = { index, item ->
                 if (item.superChatId > 0L) item.superChatId else "unidentified:$index"
             }) { _, item ->
+<<<<<<< HEAD
                 val duration = resolveLiveSuperChatDurationSec(item.superChatDuration).toFloat()
+=======
+                val duration = resolveLiveSuperChatDurationSec(
+                    item.superChatDuration,
+                    item.superChatPrice,
+                ).toFloat()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 LiveSuperChatBadge(
                     item = item,
                     opacity = opacity,
@@ -137,6 +155,10 @@ internal fun LiveSuperChatStrip(
                 LiveSuperChatCard(
                     item = item,
                     persistent = persistent,
+<<<<<<< HEAD
+=======
+                    remainingSeconds = remainingSeconds,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     onExpired = dismiss,
                     onUserClick = {
                         dismiss()

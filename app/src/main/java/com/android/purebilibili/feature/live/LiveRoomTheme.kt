@@ -1,6 +1,10 @@
 package com.android.purebilibili.feature.live
 
 import androidx.compose.material3.MaterialTheme
+<<<<<<< HEAD
+=======
+import androidx.compose.material3.ColorScheme
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -18,7 +22,11 @@ import com.android.purebilibili.core.ui.components.LocalAppGlassMenuBackdrop
 import top.yukonga.miuix.kmp.blur.Backdrop
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
+<<<<<<< HEAD
 /** 直播间保留深色播放配色，菜单材质跟随用户液态玻璃开关。 */
+=======
+/** 直播间保留深色播放配色与用户主色，菜单材质跟随用户液态玻璃开关。 */
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 internal fun liveRoomThemeConfig(appConfig: AppThemeConfig): AppThemeConfig = appConfig.copy(
     liquidControlsUseThemeColor = false,
     nativeMiuixPopupsEnabled = false,
@@ -28,6 +36,27 @@ internal fun liveRoomThemeConfig(appConfig: AppThemeConfig): AppThemeConfig = ap
     progressiveTopFadeEnabled = false,
 )
 
+<<<<<<< HEAD
+=======
+internal fun liveRoomColorScheme(hostScheme: ColorScheme): ColorScheme = darkColorScheme().copy(
+    primary = hostScheme.primary,
+    onPrimary = hostScheme.onPrimary,
+    primaryContainer = hostScheme.primaryContainer,
+    onPrimaryContainer = hostScheme.onPrimaryContainer,
+    primaryFixed = hostScheme.primaryFixed,
+    onPrimaryFixed = hostScheme.onPrimaryFixed,
+    secondary = hostScheme.secondary,
+    onSecondary = hostScheme.onSecondary,
+    secondaryContainer = hostScheme.secondaryContainer,
+    onSecondaryContainer = hostScheme.onSecondaryContainer,
+    tertiary = hostScheme.tertiary,
+    onTertiary = hostScheme.onTertiary,
+    tertiaryContainer = hostScheme.tertiaryContainer,
+    onTertiaryContainer = hostScheme.onTertiaryContainer,
+    surfaceTint = hostScheme.surfaceTint,
+)
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 @Composable
 internal fun LiveRoomTheme(
     uiStyle: AppUiStyle = AppUiStyle.MATERIAL3,
@@ -35,6 +64,7 @@ internal fun LiveRoomTheme(
     popupBackdrop: Backdrop? = LocalAppGlassMenuBackdrop.current,
     content: @Composable () -> Unit,
 ) {
+<<<<<<< HEAD
     val accent = MaterialTheme.colorScheme
     val roomColors = remember(accent.primary, accent.onPrimary, accent.secondary, accent.tertiary) {
         darkColorScheme(
@@ -44,6 +74,10 @@ internal fun LiveRoomTheme(
             tertiary = accent.tertiary,
         )
     }
+=======
+    val hostColorScheme = MaterialTheme.colorScheme
+    val roomColors = remember(hostColorScheme) { liveRoomColorScheme(hostColorScheme) }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val config = liveRoomThemeConfig(LocalAppThemeConfig.current)
     // 原生弹幕菜单跟随弹窗材质，独立于播放器按钮的玻璃开关。
     val sceneConfig = if (uiStyle == AppUiStyle.MIUIX) config.copy(liquidGlassEnabled = false) else config

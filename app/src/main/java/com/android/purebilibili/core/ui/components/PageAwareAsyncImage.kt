@@ -33,9 +33,17 @@ import coil3.imageLoader
 import coil3.memory.MemoryCache
 import coil3.request.ImageRequest
 import com.android.purebilibili.core.store.DataSaverState
+<<<<<<< HEAD
 import com.android.purebilibili.core.util.withBiliImageQuality
 import com.android.purebilibili.feature.home.LocalHomeCardCoverLoadingAllowed
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCardScrolling
+=======
+import com.android.purebilibili.core.util.BiliImageQualityPolicy
+import com.android.purebilibili.core.util.withBiliImageQuality
+import com.android.purebilibili.feature.home.LocalHomeCardCoverLoadingAllowed
+import com.android.purebilibili.feature.home.components.cards.LocalHomeCardScrolling
+import com.android.purebilibili.feature.home.components.cards.LocalHomeCardTransitionRunning
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 /** 页面覆盖、滚动及返回时频繁切换，只使实际读取加载许可的组件失效。 */
 internal val LocalPageImageLoadingAllowed = compositionLocalOf { true }
@@ -102,19 +110,48 @@ private fun PageAwareAsyncImageContent(
     val context = LocalContext.current
     val resolvedImageLoader = imageLoader ?: context.imageLoader
     val imageSettings = LocalContentImageSettings.current
+<<<<<<< HEAD
     val imageFilter = colorFilter ?: rememberContentImageDimFilter(dimInDarkTheme)
     // 请求和暂停时的缓存回放使用同一质量身份，避免返回列表时丢失封面占位。
     val dataSaver by remember(context) { DataSaverState.get(context).active }
+=======
+    val imageFilter = colorFilter ?: rememberContentImageDimFilter(enabled = true)
+    // 请求和暂停时的缓存回放使用同一质量身份，避免返回列表时丢失封面占位。
+    val dataSaver by remember(context) { DataSaverState.get(context).active }
+    val dataSaverCoverCap = dataSaver &&
+        imageSettings.preferLowQualityCoverInDataSaver &&
+        (dimInDarkTheme || colorFilter != null || contentScale == ContentScale.Crop)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     // 首页淡入由实际网络结果与可见性控制，不把滚动/动画许可作为请求 key。
     // 关闭 Coil 淡入，避免缓存回放重播；其他列表继续使用各自的淡入配置。
     val homeFeedImage = LocalHomeCardCoverLoadingAllowed.current != null
     val homeCardScrolling = if (homeFeedImage) LocalHomeCardScrolling.current else null
+<<<<<<< HEAD
     val request = remember(model, dataSaver, imageSettings.listQuality, homeFeedImage, context) {
+=======
+    val homeTransition = if (homeFeedImage) LocalHomeCardTransitionRunning.current else null
+    val request = remember(
+        model,
+        dataSaver,
+        dataSaverCoverCap,
+        imageSettings.listQuality,
+        homeFeedImage,
+        context,
+    ) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         val source = model as? ImageRequest
             ?: if (model != null) ImageRequest.Builder(context).data(model).build() else null
         source?.withBiliImageQuality(
             dataSaver = dataSaver,
             listQuality = imageSettings.listQuality,
+<<<<<<< HEAD
+=======
+            maxWidthPx = if (dataSaverCoverCap) {
+                BiliImageQualityPolicy.DATA_SAVER_COVER_MAX_WIDTH_PX
+            } else {
+                null
+            },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             disableCrossfade = homeFeedImage,
         )
     }
@@ -141,11 +178,19 @@ private fun PageAwareAsyncImageContent(
             LocalWindowInfo.current.isWindowFocused &&
             com.android.purebilibili.core.ui.rememberVisualWorkActive() &&
             LocalLifecycleOwner.current.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+<<<<<<< HEAD
             homeCardScrolling?.value != true
         LaunchedEffect(reveal, revealAllowed) {
             reveal.finish(revealAllowed)
         }
         Modifier.graphicsLayer { this.alpha = reveal.alpha }
+=======
+            homeCardScrolling?.value != true && homeTransition?.value != true
+        LaunchedEffect(reveal, revealAllowed) {
+            reveal.finish(revealAllowed)
+        }
+        if (revealAllowed) Modifier.graphicsLayer { this.alpha = reveal.alpha } else Modifier
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     } else Modifier
     val retainedImage = slot.retained
     // A cached placeholder can already be visible before onSuccess, or this slot
@@ -153,9 +198,15 @@ private fun PageAwareAsyncImageContent(
     // identity; pausing must not discard a decoded cover or start another request.
     val cachedImage = remember(
         imageKey, request?.memoryCacheKey, request?.memoryCacheKeyExtras, request?.memoryCachePolicy,
+<<<<<<< HEAD
         resolvedImageLoader, loadingAllowed, slot,
     ) {
         if (!loadingAllowed && request?.memoryCachePolicy?.readEnabled == true) {
+=======
+        resolvedImageLoader, loadingAllowed, slot, retainedImage,
+    ) {
+        if (!loadingAllowed && retainedImage == null && request?.memoryCachePolicy?.readEnabled == true) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             val lookupKey = resolvedMemoryCacheKey[0]
                 ?: request.memoryCacheKey?.let { MemoryCache.Key(it, request.memoryCacheKeyExtras) }
             lookupKey?.let { key ->
@@ -212,9 +263,18 @@ private fun PageAwareAsyncImageContent(
                         val resource = state.result.image as ReleasablePageImage
                         resolvedMemoryCacheKey[0] = state.result.memoryCacheKey
                         resource.image?.let { image ->
+<<<<<<< HEAD
                             val allowRevealAtSuccess = loadingAllowed &&
                                 Snapshot.withoutReadObservation { homeCardScrolling?.value != true }
                             reveal?.onSuccess(state.result.dataSource, allowRevealAtSuccess)
+=======
+                            reveal?.onSuccess(
+                                state.result.dataSource,
+                                motionAllowed = loadingAllowed && Snapshot.withoutReadObservation {
+                                    homeCardScrolling?.value != true && homeTransition?.value != true
+                                },
+                            )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             slot.retain(resource)
                             onSuccess?.invoke(state.copy(result = state.result.copy(image = image)))
                         }

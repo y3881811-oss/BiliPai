@@ -23,6 +23,13 @@ import coil3.request.crossfade
 import coil3.request.crossfadeMillis
 import com.android.purebilibili.feature.home.LocalHomeCardCoverLoadingAllowed
 import java.util.concurrent.atomic.AtomicInteger
+<<<<<<< HEAD
+=======
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Rule
@@ -32,6 +39,30 @@ class PageAwareAsyncImageTest {
     @get:Rule val composeRule = createComposeRule()
 
     @Test
+<<<<<<< HEAD
+=======
+    fun releaseCancelsPreloadsAndRejectsLateWorkAfterResume() = runBlocking {
+        val memory = PageImageMemory()
+        val original = memory.generation
+        var starts = 0
+        val preload = launch(start = CoroutineStart.UNDISPATCHED) {
+            memory.runPreload(original) {
+                starts++
+                awaitCancellation()
+            }
+        }
+        assertEquals(1, starts)
+        memory.release()
+        kotlinx.coroutines.withTimeout(2_000L) { preload.join() }
+        assertEquals(true, preload.isCancelled)
+        memory.resume()
+        memory.runPreload(original) { starts++ }
+        memory.runPreload(memory.generation) { starts++ }
+        assertEquals(2, starts)
+    }
+
+    @Test
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun backgroundReleaseDropsImageAndPainterWithoutWaitingForRecomposition() {
         val memory = PageImageMemory()
         val slot = PageImageSlot(memory)

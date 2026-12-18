@@ -234,11 +234,20 @@ internal fun shouldApplyStatusBarPaddingToVideoPlayerChrome(
 
 internal fun shouldRestoreSystemBarsDuringVideoDetailExitTransition(
     isExitTransitionInProgress: Boolean,
+<<<<<<< HEAD
     isActuallyLeaving: Boolean
 ): Boolean {
     if (!isExitTransitionInProgress) return false
     if (isActuallyLeaving) return false
     return true
+=======
+    isActuallyLeaving: Boolean,
+    isCommittedCardReturn: Boolean = false,
+): Boolean {
+    if (!isExitTransitionInProgress) return false
+    if (isActuallyLeaving) return false
+    return isCommittedCardReturn
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 }
 
 /**
@@ -388,6 +397,24 @@ internal fun toggleVideoDetailFullscreen(
         activity = activity,
         displayContext = displayContext,
     )
+<<<<<<< HEAD
+=======
+    if (isInMultiWindowMode && !isCompactDevice) {
+        // 大屏/折叠屏分屏与自由小窗内一律走窗口内全屏：不向系统请求横竖屏轴旋转，
+        // 避免右侧播放页点全屏时把整块物理屏幕（连同左侧动态等窗口）一起旋转或锁死方向。
+        val nextFullscreen = !isFullscreenMode
+        onFullscreenRequestChange(
+            if (nextFullscreen) VideoDetailFullscreenRequest.Default
+            else VideoDetailFullscreenRequest.None
+        )
+        onManualPortraitHoldActiveChange(false)
+        activity.applyPlayerRequestedOrientation(
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED,
+            displayContext = displayContext,
+        )
+        return
+    }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     if (isOrientationDrivenFullscreen && isInMultiWindowMode && isFullscreenMode) {
         onFullscreenRequestChange(VideoDetailFullscreenRequest.None)
         if (appOrientationPolicy == com.android.purebilibili.core.store.AppOrientationPolicy.FOLLOW_SYSTEM) {
@@ -513,10 +540,14 @@ internal fun resolveIsPlayerCollapsed(
     collapseTolerancePx: Float = 10f
 ): Boolean {
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (!swipeHidePlayerEnabled) return false
 =======
     if (!swipeHidePlayerEnabled || videoHeightPx <= collapseTolerancePx) return false
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    if (!swipeHidePlayerEnabled || videoHeightPx <= collapseTolerancePx) return false
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     return playerHeightOffsetPx <= (-videoHeightPx + collapseTolerancePx)
 }
 
@@ -604,6 +635,15 @@ internal fun resolveVideoDetailFullscreenMode(
     return isLandscape
 }
 
+<<<<<<< HEAD
+=======
+internal fun shouldProvideFullscreenCommentPanel(
+    isFullscreenMode: Boolean,
+    isPipMode: Boolean,
+    isPortraitFullscreen: Boolean,
+): Boolean = isFullscreenMode && !isPipMode && !isPortraitFullscreen
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 internal fun resolvePhoneFullscreenEnterOrientation(
     fullscreenMode: com.android.purebilibili.core.store.FullscreenMode,
     isVerticalVideo: Boolean,

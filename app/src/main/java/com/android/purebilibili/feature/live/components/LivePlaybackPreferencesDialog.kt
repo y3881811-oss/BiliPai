@@ -21,6 +21,10 @@ import kotlinx.coroutines.launch
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 @Composable
 internal fun LivePlaybackPreferencesDialog(onDismiss: () -> Unit, onQualityChanged: () -> Unit) {
@@ -67,7 +71,11 @@ internal fun LivePlaybackPreferencesDialog(onDismiss: () -> Unit, onQualityChang
                 }
             },
             confirmButton = {
+<<<<<<< HEAD
                 AppTextButton(enabled = !saving, onClick = {
+=======
+                AppDialogAction(enabled = !saving, onClick = {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     normalizeLiveCdnHost(hostDraft).onSuccess { host ->
                         save {
                             SettingsManager.setLiveCdnHost(context, host)
@@ -77,7 +85,11 @@ internal fun LivePlaybackPreferencesDialog(onDismiss: () -> Unit, onQualityChang
                     }.onFailure { hostError = it.message }
                 }) { AppText(stringResource(R.string.w12_save)) }
             },
+<<<<<<< HEAD
             dismissButton = { AppTextButton(enabled = !saving, onClick = { editingHost = false }) { AppText(stringResource(R.string.w12_cancel)) } },
+=======
+            dismissButton = { AppDialogAction(enabled = !saving, onClick = { editingHost = false }) { AppText(stringResource(R.string.w12_cancel)) } },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         )
         return
     }
@@ -128,7 +140,11 @@ internal fun LivePlaybackPreferencesDialog(onDismiss: () -> Unit, onQualityChang
                 )
             }
         },
+<<<<<<< HEAD
         confirmButton = { AppTextButton(enabled = !saving, onClick = onDismiss) { AppText(stringResource(R.string.w12_done)) } },
+=======
+        confirmButton = { AppDialogAction(enabled = !saving, onClick = onDismiss) { AppText(stringResource(R.string.w12_done)) } },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     )
 }
 

@@ -258,6 +258,7 @@ fun LoginBackground() {
         )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         Box(
             modifier = Modifier
                 // lambda 版 offset 在放置阶段求值，drift 变化不再触发重组与重新测量
@@ -291,6 +292,8 @@ fun LoginBackground() {
                 .background(palette.accentGlow, CircleShape)
         )
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         val lowBlurBudgetForced = com.android.purebilibili.core.ui.performance.isLowBlurBudgetForced()
         if (!lowBlurBudgetForced) {
             Box(
@@ -326,7 +329,10 @@ fun LoginBackground() {
                     .background(palette.accentGlow, CircleShape)
             )
         }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 }
 

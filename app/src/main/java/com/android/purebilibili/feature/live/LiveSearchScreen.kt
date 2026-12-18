@@ -7,7 +7,10 @@ import com.android.purebilibili.core.util.animateScrollToTop
 import com.android.purebilibili.navigation.tabSelectedPage
 import com.android.purebilibili.navigation.tabIndicatorPosition
 import com.android.purebilibili.core.ui.AppContentColors
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.animation.LocalLiquidIndicatorDynamicLengthEnabled
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.ui.focus.focusRequester
@@ -26,6 +29,10 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
+<<<<<<< HEAD
+=======
+import androidx.lifecycle.viewModelScope
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,6 +65,17 @@ import kotlinx.coroutines.launch
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 
+<<<<<<< HEAD
+=======
+internal class LiveSearchViewModel : androidx.lifecycle.ViewModel() {
+    val rooms = LiveSearchResults<LiveAppSearchRoom>()
+    val users = LiveSearchResults<LiveAppSearchUser>()
+    var submittedKeyword = ""
+}
+
+private val LiveAppSearchUser.searchKey: Long get() = uid.takeIf { it > 0 } ?: -roomid
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 @Composable
 fun LiveSearchScreen(
     onBack: () -> Unit,
@@ -80,24 +98,42 @@ fun LiveSearchScreen(
     var query by rememberSaveable { mutableStateOf("") }
     var keyword by rememberSaveable { mutableStateOf("") }
     val submitted = keyword.isNotEmpty()
+<<<<<<< HEAD
     val roomResults = remember { LiveSearchResults<LiveAppSearchRoom>() }
     val userResults = remember { LiveSearchResults<LiveAppSearchUser>() }
 
     fun loadRooms(reset: Boolean) = roomResults.load(scope, keyword, reset, LiveAppSearchRoom::roomid) { term, page ->
+=======
+    val model = androidx.lifecycle.viewmodel.compose.viewModel<LiveSearchViewModel>()
+    val roomResults = model.rooms
+    val userResults = model.users
+
+    fun loadRooms(reset: Boolean) = roomResults.load(model.viewModelScope, keyword, reset, LiveAppSearchRoom::roomid) { term, page ->
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         LiveRepository.searchLive(term, page, LiveSearchType.ROOM).map {
             it.room?.list.orEmpty() to it.room?.total
         }
     }
 
+<<<<<<< HEAD
     fun loadUsers(reset: Boolean) = userResults.load(scope, keyword, reset, LiveAppSearchUser::roomid) { term, page ->
         LiveRepository.searchLive(term, page, LiveSearchType.USER).map {
             it.user?.list.orEmpty() to it.user?.total
+=======
+    fun loadUsers(reset: Boolean) = userResults.load(model.viewModelScope, keyword, reset, LiveAppSearchUser::searchKey) { term, page ->
+        LiveRepository.searchLive(term, page, LiveSearchType.USER).map {
+            it.user?.list.orEmpty().filter { user -> user.uid > 0 || user.roomid > 0 } to it.user?.total
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         }
     }
 
     fun clear() {
         query = ""
         keyword = ""
+<<<<<<< HEAD
+=======
+        model.submittedKeyword = ""
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         roomResults.clear()
         userResults.clear()
     }
@@ -107,10 +143,14 @@ fun LiveSearchScreen(
         if (value.isEmpty()) return
         keyboard?.hide()
         focusManager.clearFocus(force = true)
+<<<<<<< HEAD
         value.takeIf { it.all(Char::isDigit) }?.toLongOrNull()?.takeIf { it > 0 }?.let {
             onLiveClick(it, "", "")
             return
         }
+=======
+        model.submittedKeyword = value
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         roomResults.clear()
         userResults.clear()
         keyword = value
@@ -120,10 +160,18 @@ fun LiveSearchScreen(
         scope.launch { userList.scrollToItem(0) }
     }
     LaunchedEffect(Unit) {
+<<<<<<< HEAD
         if (submitted) {
             loadRooms(true)
             loadUsers(true)
         } else {
+=======
+        if (submitted && model.submittedKeyword != keyword) {
+            model.submittedKeyword = keyword
+            loadRooms(true)
+            loadUsers(true)
+        } else if (!submitted) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             focusRequester.requestFocus()
         }
     }
@@ -185,6 +233,7 @@ fun LiveSearchScreen(
                     }
                 }
                 if (submitted) {
+<<<<<<< HEAD
                     CompositionLocalProvider(LocalLiquidIndicatorDynamicLengthEnabled provides false) {
                         AppThemeAdaptiveTabRow(
                             // 固定槽位保证加载前、实际为零和长计数下的指示器几何一致。
@@ -206,6 +255,32 @@ fun LiveSearchScreen(
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
+=======
+                    keyword.takeIf { it.all(Char::isDigit) }?.toLongOrNull()?.takeIf { it > 0L }?.let { id ->
+                        AppTextButton(onClick = { onLiveClick(id, "", "") }) {
+                            AppText(stringResource(R.string.live_open_room_number, id))
+                        }
+                    }
+                    AppThemeAdaptiveTabRow(
+                        // 固定槽位保证加载前、实际为零和长计数下的指示器几何一致。
+                        scrollable = glass,
+                        forceEqualWidth = !glass,
+                        liquidGlassAdaptIndicatorToLabel = false,
+                        role = AppTabRowRole.SECONDARY,
+                        options = tabs,
+                        selectedValue = pager.tabSelectedPage,
+                        onSelectionChange = { target ->
+                            scope.launch {
+                                if (pager.settledPage == target && !pager.isScrollInProgress) {
+                                    scrollResultsToTop(target)
+                                } else animatePagerSelection(pager, target)
+                            }
+                        },
+                        indicatorPositionProvider = { pager.tabIndicatorPosition },
+                        isScrollInProgressProvider = { pager.isScrollInProgress },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 }
             }
         },
@@ -261,6 +336,7 @@ fun LiveSearchScreen(
                             verticalArrangement = Arrangement.spacedBy(if (page == 0) spec.homeMetrics.cardSpaceDp.dp else 0.dp),
                         ) {
                             if (page == 0) {
+<<<<<<< HEAD
                                 gridItems(roomResults.items, key = { it.roomid }) { room ->
                                     val card = LiveRoomCardUiModel(
                                         roomId = room.roomid,
@@ -275,10 +351,30 @@ fun LiveSearchScreen(
                                         model = card,
                                         onClick = { onLiveClick(card.roomId, card.title, card.hostName) },
                                         onLongPress = { coverToSave = card },
+=======
+                                gridItems(roomResults.items, key = { it.roomid }, contentType = { "room" }) { room ->
+                                    val card = remember(room) {
+                                        LiveRoomCardUiModel(
+                                            roomId = room.roomid,
+                                            title = cleanSearchText(room.title),
+                                            coverUrl = normalizeSearchImageUrl(room.cover.ifBlank { room.face }),
+                                            hostName = cleanSearchText(room.name),
+                                            viewerCount = null,
+                                            areaName = "",
+                                            viewerText = room.watchedShow?.textLarge.orEmpty(),
+                                        )
+                                    }
+                                    LiveRoomCard(
+                                        model = card,
+                                        enableSharedCoverTransition = true,
+                                        onClick = { onLiveClick(card.roomId, card.title, card.hostName) },
+                                        onLongPress = { _ -> coverToSave = card },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                                         searchResult = true,
                                     )
                                 }
                             } else {
+<<<<<<< HEAD
                                 gridItems(userResults.items, key = { it.roomid }) { user ->
                                     LiveSearchUserCard(user, pageActive = active) {
                                         onLiveClick(user.roomid, "", cleanSearchText(user.name))
@@ -287,6 +383,21 @@ fun LiveSearchScreen(
                             }
                             if (results.hasMore || results.moreError != null) {
                                 item(key = LIVE_GRID_LOAD_MORE_KEY, span = { GridItemSpan(maxLineSpan) }) {
+=======
+                                gridItems(userResults.items, key = { it.searchKey }, contentType = { "host" }) { user ->
+                                    LiveSearchUserCard(
+                                        user, pageActive = active,
+                                        onClick = {
+                                            if (user.uid > 0) onUserClick(user.uid)
+                                            else onLiveClick(user.roomid, "", cleanSearchText(user.name))
+                                        },
+                                        onLiveClick = { onLiveClick(user.roomid, "", cleanSearchText(user.name)) },
+                                    )
+                                }
+                            }
+                            if (results.hasMore || results.moreError != null) {
+                                item(key = LIVE_GRID_LOAD_MORE_KEY, contentType = "live_grid_footer", span = { GridItemSpan(maxLineSpan) }) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                                     LiveHomeLoadMoreFooter(results.loadingMore, results.items.size, results.hasMore, results.moreError, autoLoad = false, onLoadMore = loadMore)
                                 }
                             }
@@ -315,8 +426,13 @@ private fun LiveSearchState(message: String, modifier: Modifier = Modifier.fillM
 }
 
 @Composable
+<<<<<<< HEAD
 private fun LiveSearchUserCard(item: LiveAppSearchUser, pageActive: Boolean, onClick: () -> Unit) {
     AppSurface(onClick = onClick, enabled = item.roomid > 0, color = MaterialTheme.colorScheme.background) {
+=======
+private fun LiveSearchUserCard(item: LiveAppSearchUser, pageActive: Boolean, onClick: () -> Unit, onLiveClick: () -> Unit) {
+    AppSurface(onClick = onClick, enabled = item.uid > 0 || item.roomid > 0, color = MaterialTheme.colorScheme.background) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         Row(Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) {
             PageAwareAsyncImage(
                 model = normalizeSearchImageUrl(item.face),
@@ -328,7 +444,12 @@ private fun LiveSearchUserCard(item: LiveAppSearchUser, pageActive: Boolean, onC
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     AppText(cleanSearchText(item.name), modifier = Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+<<<<<<< HEAD
                     if (item.liveStatus == 1) {
+=======
+                    if (item.liveStatus == 1 && item.roomid > 0) {
+                        AppTextButton(onClick = onLiveClick) { AppText(stringResource(R.string.w12_live_status_on_air)) }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         PlaybackBarsIndicator(
                             isPlaying = pageActive,
                             contentDescription = stringResource(R.string.w12_live_status_on_air),
