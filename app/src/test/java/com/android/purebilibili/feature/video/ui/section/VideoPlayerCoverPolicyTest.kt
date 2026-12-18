@@ -8,6 +8,21 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class VideoPlayerCoverPolicyTest {
+<<<<<<< HEAD
+=======
+    @Test
+    fun failedRequestKeepsThePreviewAndOnlyHandsOffToADrawnButtonWhenMissing() {
+        assertTrue(OpeningCoverLoad.Failed.keepPreview(1f))
+        assertFalse(OpeningCoverLoad.Failed.usePlayButtonAsFallback(hasRequest = true, hasPreview = true))
+        assertTrue(OpeningCoverLoad.Failed.usePlayButtonAsFallback(hasRequest = true, hasPreview = false))
+        assertFalse(OpeningCoverLoad.Loading.usePlayButtonAsFallback(hasRequest = true, hasPreview = false))
+        assertTrue(OpeningCoverLoad.Loading.usePlayButtonAsFallback(hasRequest = false, hasPreview = false))
+        assertTrue(OpeningCoverLoad.Decoded.keepPreview(0.99f))
+        assertFalse(OpeningCoverLoad.Decoded.keepPreview(1f))
+        assertFalse(OpeningCoverLoad.Decoded.usePlayButtonAsFallback(hasRequest = true, hasPreview = false))
+    }
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
     @Test
     fun firstFrameReveal_usesShortFadeAndStartsHidden() {

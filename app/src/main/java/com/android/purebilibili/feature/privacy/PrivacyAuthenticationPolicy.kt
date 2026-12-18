@@ -9,6 +9,7 @@ data class PrivacyNavigationTarget(
 
 enum class PrivacyAuthenticationReason(
 <<<<<<< HEAD
+<<<<<<< HEAD
     val title: String,
     val subtitle: String
 ) {
@@ -17,6 +18,8 @@ enum class PrivacyAuthenticationReason(
         subtitle = localizedString(R.string.w15_priv_sub, "使用指纹、人脸或锁屏密码继续")
     )
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     private val titleRes: Int,
     private val defaultTitle: String,
     private val subtitleRes: Int,
@@ -37,7 +40,10 @@ enum class PrivacyAuthenticationReason(
 
     val title: String get() = localizedString(titleRes, defaultTitle)
     val subtitle: String get() = localizedString(subtitleRes, defaultSubtitle)
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 }
 
 data class PrivacyAuthenticationRequest(

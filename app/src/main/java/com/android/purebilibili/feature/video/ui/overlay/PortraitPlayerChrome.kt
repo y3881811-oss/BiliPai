@@ -42,6 +42,10 @@ internal fun PortraitPlayerMetadata(
     title: String,
     authorName: String,
     authorFace: String,
+<<<<<<< HEAD
+=======
+    authorMid: Long = 0L,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     isFollowing: Boolean,
     followStatusKnown: Boolean,
     onFollowClick: () -> Unit,
@@ -51,6 +55,10 @@ internal fun PortraitPlayerMetadata(
     onCollectionClick: () -> Unit,
     modifier: Modifier = Modifier,
     onAuthorClick: (() -> Unit)? = null,
+<<<<<<< HEAD
+=======
+    onOpenLiveRoom: ((String) -> Unit)? = null,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     onOpenDetails: (() -> Unit)? = null,
 ) {
     var expanded by remember(bvid, title) { mutableStateOf(false) }
@@ -61,11 +69,19 @@ internal fun PortraitPlayerMetadata(
                 authorKey = bvid,
                 authorName = authorName,
                 authorFace = authorFace,
+<<<<<<< HEAD
+=======
+                authorMid = authorMid,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 isFollowing = isFollowing,
                 followStatusKnown = followStatusKnown,
                 onFollowClick = onFollowClick,
                 modifier = Modifier.fillMaxWidth(),
                 onAuthorClick = onAuthorClick,
+<<<<<<< HEAD
+=======
+                onOpenLiveRoom = onOpenLiveRoom,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             )
         }
         if (title.isNotBlank()) {
@@ -96,7 +112,11 @@ internal fun PortraitPlayerMetadata(
             episodeLabel?.let { it to onEpisodeClick },
             collectionLabel?.let { it to onCollectionClick },
         ).forEach { (label, onClick) ->
+<<<<<<< HEAD
             // 只有玻璃开启时添加外壳；原生信息区直接显示选集入口。
+=======
+            // 玻璃模式保留分组按压反馈。
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             PlayerControlGlassGroup(enabled = LocalPlayerControlGlassEnabled.current) {
                 Row(
                     modifier = Modifier

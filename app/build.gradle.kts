@@ -158,12 +158,17 @@ android {
         // 版本名按发行计划确定；versionCode 每次发布单调 +1
         // 规范：docs/wiki/VERSIONING.md · 更新日志：CHANGELOG.md
 <<<<<<< HEAD
+<<<<<<< HEAD
         versionCode = 664
         versionName = "0.13.0"
 =======
         versionCode = 666
         versionName = "0.13.2"
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        versionCode = 685
+        versionName = "0.14.4"
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

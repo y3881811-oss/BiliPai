@@ -15,6 +15,10 @@ class SettingsItemSearchPolicyTest {
             "页面切换动画" to "animation.page_transition_style",
             "返回预览幅度" to "animation.back_preview_progress",
             "缩放退出方向" to "animation.back_exit_direction",
+<<<<<<< HEAD
+=======
+            "跟手旋转" to "animation.video_free_drag_return_enabled",
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             "磨砂强度" to "animation.blur_intensity",
         )
         entries.forEach { (query, settingId) ->
@@ -40,7 +44,11 @@ class SettingsItemSearchPolicyTest {
         assertEquals("animation.global_text_tap_copy_enabled", result.settingId)
         assertEquals(SettingsSearchTarget.APPEARANCE, result.target)
         assertEquals("appearance_text_size", result.focusId)
+<<<<<<< HEAD
         assertEquals("设置 / 界面外观 / 文字与大小", result.path)
+=======
+        assertEquals("设置 / 界面外观 / 字体与显示大小", result.path)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         assertEquals(BiliPaiNavKey.AppearanceSettings, resolveSettingsSearchNavigation(result))
     }
 
@@ -48,13 +56,20 @@ class SettingsItemSearchPolicyTest {
     fun liquidGlassSearchOpensTheIndependentAnimationPage() {
         val result = resolveSettingsSearchResults("液态玻璃").first()
         assertEquals("appearance.effective_liquid_glass_enabled", result.settingId)
+<<<<<<< HEAD
         assertEquals("设置 / 动效与反馈 / 液态玻璃与磨砂", result.path)
+=======
+        assertEquals("设置 / 动效与反馈", result.path)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         assertEquals(BiliPaiNavKey.AnimationSettings, resolveSettingsSearchNavigation(result))
     }
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun searchLocatesStyleChaptersAndFocusViewingInTheirSections() {
         val style = resolveSettingsSearchResults("界面风格").first()
         assertEquals("appearance.ui_style", style.settingId)
@@ -68,7 +83,10 @@ class SettingsItemSearchPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun directoryIdsAreUniqueAndHaveConcreteDestinations() {
         assertEquals(playbackSettingDirectory.size, playbackSettingDirectory.map { it.settingId }.toSet().size)
         playbackSettingDirectory.forEach { item ->

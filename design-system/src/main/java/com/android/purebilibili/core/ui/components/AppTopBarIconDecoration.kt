@@ -9,10 +9,23 @@ import top.yukonga.miuix.kmp.blur.Backdrop
 interface AppTopBarIconDecorator {
     @Composable
     fun Render(modifier: Modifier, enabled: Boolean, content: @Composable (Modifier) -> Unit)
+<<<<<<< HEAD
+=======
+
+    @Composable
+    fun RenderCapsule(modifier: Modifier, enabled: Boolean, content: @Composable (Modifier) -> Unit) {
+        content(modifier)
+    }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 }
 
 val LocalAppTopBarIconDecorator = staticCompositionLocalOf<AppTopBarIconDecorator?> { null }
 val LocalAppTopBarIconDecorationEnabled = staticCompositionLocalOf { false }
+<<<<<<< HEAD
+=======
+/** 仅在 `AppTopBar` 的 `navigationIcon` 槽位内为 true，供单图标返回钮自动升级为带父页标签的液态返回胶囊。 */
+val LocalAppTopBarNavBackAutoCapsuleActive = staticCompositionLocalOf { false }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 /** 图标下方实际顶栏容器的遮色，独立于底层内容录制。 */
 val LocalAppTopBarSurfaceColor = staticCompositionLocalOf { androidx.compose.ui.graphics.Color.Transparent }
 

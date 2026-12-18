@@ -29,6 +29,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.layout.onVisibilityChanged
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
@@ -60,10 +64,17 @@ internal fun ProgressiveBlurComparisonPreviewEntry(
     advancedSettings: LiquidGlassAdvancedSettings,
     modifier: Modifier = Modifier,
 ) {
+<<<<<<< HEAD
     var open by rememberSaveable { mutableStateOf(false) }
     val description = stringResource(R.string.preview_blur_compare_title)
     AppIconButton(
         onClick = { open = true },
+=======
+    var comparisonVisible by rememberSaveable { mutableStateOf(false) }
+    val description = stringResource(R.string.preview_blur_compare_title)
+    AppIconButton(
+        onClick = { comparisonVisible = true },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         modifier = modifier
             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             .semantics { contentDescription = description },
@@ -75,19 +86,35 @@ internal fun ProgressiveBlurComparisonPreviewEntry(
             modifier = Modifier.size(20.dp),
         )
     }
+<<<<<<< HEAD
     if (open) {
         ProgressiveBlurComparisonDialog(advancedSettings, onDismiss = { open = false })
+=======
+    if (comparisonVisible) {
+        ProgressiveBlurComparisonDialog(advancedSettings, onDismiss = { comparisonVisible = false })
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 }
 
 @Composable
+<<<<<<< HEAD
 private fun ProgressiveBlurComparisonDialog(
+=======
+internal fun ProgressiveBlurComparisonDialog(
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     advancedSettings: LiquidGlassAdvancedSettings,
     onDismiss: () -> Unit,
 ) {
     val scrollPosition = remember { mutableFloatStateOf(0.35f) }
     val positionProvider = remember { { scrollPosition.floatValue } }
+<<<<<<< HEAD
     val tuning = remember(advancedSettings) { resolveLiquidGlassTuning(0.5f, advancedSettings) }
+=======
+    var strength by rememberSaveable { mutableFloatStateOf(0.5f) }
+    val tuning = remember(advancedSettings, strength) {
+        resolveLiquidGlassTuning(0.5f, advancedSettings.copy(progressiveBlurRadius = strength))
+    }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val gradient = remember(tuning) {
         ProgressiveBlur.Top.copy(
             startFraction = tuning.progressiveBlurStartFraction,
@@ -108,10 +135,25 @@ private fun ProgressiveBlurComparisonDialog(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 AppText(stringResource(R.string.preview_blur_compare_summary), color = AppContentColors.secondaryText())
+<<<<<<< HEAD
+=======
+                val strengthLabel = stringResource(R.string.blur_sample_strength)
+                AppText(strengthLabel, style = MaterialTheme.typography.labelMedium)
+                AppSegmentedControl(
+                    options = listOf(0f, 0.5f, 1f).map {
+                        com.android.purebilibili.core.ui.components.AppSegmentOption(it, "${(it * 100).toInt()}%")
+                    },
+                    selectedValue = strength,
+                    onSelectionChange = { strength = it },
+                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = strengthLabel },
+                )
+                val radius = tuning.progressiveBlurRadius
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
                     if (maxWidth >= 480.dp) {
                         val panelWidth = (maxWidth - 12.dp) / 2
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+<<<<<<< HEAD
                             ProgressiveBlurComparisonPanel(false, tuning.progressiveBlurRadius, gradient, positionProvider, Modifier.width(panelWidth))
                             ProgressiveBlurComparisonPanel(true, tuning.progressiveBlurRadius, gradient, positionProvider, Modifier.width(panelWidth))
                         }
@@ -119,6 +161,15 @@ private fun ProgressiveBlurComparisonDialog(
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             ProgressiveBlurComparisonPanel(false, tuning.progressiveBlurRadius, gradient, positionProvider, Modifier.fillMaxWidth())
                             ProgressiveBlurComparisonPanel(true, tuning.progressiveBlurRadius, gradient, positionProvider, Modifier.fillMaxWidth())
+=======
+                            ProgressiveBlurComparisonPanel(false, radius, gradient, positionProvider, Modifier.width(panelWidth))
+                            ProgressiveBlurComparisonPanel(true, radius, gradient, positionProvider, Modifier.width(panelWidth))
+                        }
+                    } else {
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            ProgressiveBlurComparisonPanel(false, radius, gradient, positionProvider, Modifier.fillMaxWidth())
+                            ProgressiveBlurComparisonPanel(true, radius, gradient, positionProvider, Modifier.fillMaxWidth())
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         }
                     }
                 }
@@ -153,11 +204,24 @@ private fun ProgressiveBlurComparisonPanel(
     progress: () -> Float,
     modifier: Modifier = Modifier,
 ) {
+<<<<<<< HEAD
     val source = if (!official) rememberChromeBackdropSource() else null
     val supported = if (official) isOfficialProgressiveBlurSupported() else Build.VERSION.SDK_INT >= 33
     val platformVersionTooLow = official && (Build.VERSION.SDK_INT < 36 ||
         Build.VERSION.SDK_INT_FULL < OFFICIAL_BACKDROP_MIN_FULL_SDK)
     val effect = when {
+=======
+    val supported = if (official) isOfficialProgressiveBlurSupported() else Build.VERSION.SDK_INT >= 33
+    val platformVersionTooLow = official && (Build.VERSION.SDK_INT < 36 ||
+        Build.VERSION.SDK_INT_FULL < OFFICIAL_BACKDROP_MIN_FULL_SDK)
+    var visible by remember { mutableStateOf(true) }
+    val active = visible && com.android.purebilibili.core.ui.rememberVisualWorkActive() &&
+        com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current &&
+        !com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
+    val source = if (!official && supported && active && radius > 0.001f) rememberChromeBackdropSource() else null
+    val effect = when {
+        !active -> null
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         !supported -> null
         radius <= 0.001f -> Modifier
         official -> rememberOfficialProgressiveTopBlur(RectangleShape, radius, gradient)
@@ -178,6 +242,10 @@ private fun ProgressiveBlurComparisonPanel(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(174.dp)
+<<<<<<< HEAD
+=======
+                .onVisibilityChanged(minFractionVisible = 0f) { visible = it }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 .clip(RoundedCornerShape(16.dp))
                 .background(MaterialTheme.colorScheme.surfaceVariant)
                 .semantics { contentDescription = label },
@@ -205,7 +273,11 @@ private fun ProgressiveBlurComparisonPanel(
                 )
             } else {
                 AppText(
+<<<<<<< HEAD
                     if (platformVersionTooLow) {
+=======
+                    if (!active) stringResource(R.string.settings_preview_paused) else if (platformVersionTooLow) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         val currentApi = if (Build.VERSION.SDK_INT >= 36) {
                             val full = Build.VERSION.SDK_INT_FULL
                             "${full / 100_000}.${full % 100_000}"

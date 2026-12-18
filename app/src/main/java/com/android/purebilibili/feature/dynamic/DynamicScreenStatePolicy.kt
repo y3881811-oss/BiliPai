@@ -158,18 +158,35 @@ internal const val DYNAMIC_UP_PANEL_ALL_UID = -1L
 internal fun resolveDynamicUpPanelUsers(
     users: List<SidebarUser>,
     selfUid: Long,
+<<<<<<< HEAD
     selfFace: String
+=======
+    selfFace: String,
+    hiddenUserIds: Set<Long>,
+    showHidden: Boolean,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 ): List<SidebarUser> {
     val allItem = SidebarUser(
         uid = DYNAMIC_UP_PANEL_ALL_UID,
         name = w11DynStr(R.string.w11_all_dynamics, "全部动态"),
         face = ""
     )
+<<<<<<< HEAD
     val selfItem = selfUid.takeIf { it > 0L }?.let { uid ->
         SidebarUser(
             uid = uid,
             name = w11DynStr(R.string.w11_me, "我"),
             face = selfFace
+=======
+    // “我”在关注列表过滤后单独插入，仍需遵守当前账号的隐藏设置。
+    val selfHidden = selfUid in hiddenUserIds
+    val selfItem = selfUid.takeIf { it > 0L && (showHidden || !selfHidden) }?.let { uid ->
+        SidebarUser(
+            uid = uid,
+            name = w11DynStr(R.string.w11_me, "我"),
+            face = selfFace,
+            isHidden = selfHidden,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         )
     }
     val rest = users.filterNot { user ->
@@ -226,6 +243,21 @@ internal fun isDynamicUpPanelShortcut(uid: Long, selfUid: Long): Boolean {
     return uid == DYNAMIC_UP_PANEL_ALL_UID || (selfUid > 0L && uid == selfUid)
 }
 
+<<<<<<< HEAD
+=======
+internal enum class DynamicUpPanelMenu(val canHide: Boolean, val canPin: Boolean) {
+    NONE(canHide = false, canPin = false),
+    HIDE_ONLY(canHide = true, canPin = false),
+    PIN_AND_HIDE(canHide = true, canPin = true),
+}
+
+internal fun resolveDynamicUpPanelMenu(uid: Long, selfUid: Long): DynamicUpPanelMenu = when {
+    isDynamicUpPanelAllShortcut(uid) -> DynamicUpPanelMenu.NONE
+    isDynamicUpPanelShortcut(uid, selfUid) -> DynamicUpPanelMenu.HIDE_ONLY
+    else -> DynamicUpPanelMenu.PIN_AND_HIDE
+}
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 internal fun isDynamicUpPanelItemSelected(
     selectedUserId: Long?,
     itemUid: Long
@@ -831,6 +863,7 @@ internal fun resolveDynamicFeedStateAfterFailure(
     )
 }
 
+<<<<<<< HEAD
 /**
  * 合并服务端未读 UP 集合与本会话已读集合：
  * - 已读 UP 在服务端仍返回未读且无更新动态时继续隐藏红点，避免下拉刷新后红点复现；
@@ -855,3 +888,108 @@ internal fun reconcileDynamicUplistUpdateMids(
     val visibleMids = (effectiveServerMids - retainedDismissed) - setOfNotNull(selectedUserId)
     return visibleMids to retainedDismissed
 }
+=======
+internal data class DynamicPostMark(val id: String, val pubTs: Long) {
+    fun isNewerThan(other: DynamicPostMark): Boolean {
+        if (id == other.id) return false
+        if (pubTs > 0 && other.pubTs > 0 && pubTs != other.pubTs) return pubTs > other.pubTs
+        // 同秒发布或缺少时间时只比较可排序的数字 ID，不能把不同的 ID 一律当成更新。
+        val currentId = id.toULongOrNull() ?: return false
+        val previousId = other.id.toULongOrNull() ?: return false
+        return currentId > previousId
+    }
+}
+
+// 作者页可能先返回置顶旧帖，各分类也可能只包含该作者较早的动态。
+internal fun DynamicUiState.latestDynamicPosts(mids: Set<Long>): Map<Long, DynamicPostMark> {
+    if (mids.isEmpty()) return emptyMap()
+    val latest = mutableMapOf<Long, DynamicPostMark>()
+    fun collect(posts: List<DynamicItem>) {
+        for (item in posts) {
+            val author = item.modules.module_author ?: continue
+            if (author.mid !in mids || item.id_str.isBlank()) continue
+            val candidate = DynamicPostMark(item.id_str, author.pub_ts)
+            val previous = latest[author.mid]
+            if (previous == null || candidate.isNewerThan(previous)) {
+                latest[author.mid] = candidate
+            }
+        }
+    }
+    collect(userItems)
+    collect(items)
+    for ((type, page) in timelinePages) {
+        if (type != timelineRequestType && !page.isCachePlaceholder) collect(page.items)
+    }
+    return latest
+}
+
+internal const val DYNAMIC_UPLIST_SEEN_POSTS_MAX = 2000
+
+/** 已读标记持久化格式：`<mid>:<动态id>:<pub_ts>`；动态 id 自身只含数字，不含分隔符。 */
+internal fun encodeDynamicUplistSeenPosts(seenPosts: Map<Long, DynamicPostMark>): Set<String> =
+    seenPosts.entries
+        .sortedBy { it.key }
+        .mapNotNull { (mid, mark) ->
+            val id = mark.id.trim()
+            if (mid <= 0L || id.isEmpty() || id.contains(':')) return@mapNotNull null
+            "$mid:$id:${mark.pubTs.coerceAtLeast(0L)}"
+        }
+        .toSet()
+
+internal fun decodeDynamicUplistSeenPosts(raw: Set<String>?): Map<Long, DynamicPostMark> {
+    if (raw.isNullOrEmpty()) return emptyMap()
+    val decoded = LinkedHashMap<Long, DynamicPostMark>()
+    for (entry in raw) {
+        val parts = entry.split(':')
+        if (parts.size != 3) continue
+        val mid = parts[0].toLongOrNull() ?: continue
+        val id = parts[1].trim()
+        val pubTs = parts[2].toLongOrNull() ?: continue
+        if (mid <= 0L || id.isEmpty()) continue
+        val candidate = DynamicPostMark(id, pubTs.coerceAtLeast(0L))
+        val previous = decoded[mid]
+        if (previous == null || candidate.isNewerThan(previous)) decoded[mid] = candidate
+    }
+    if (decoded.size <= DYNAMIC_UPLIST_SEEN_POSTS_MAX) return decoded
+    // 超限时丢弃最旧的已读记录，保留 pubTs 最新的作者，避免 SharedPreferences 无限增长。
+    return decoded.entries
+        .sortedWith(compareByDescending<Map.Entry<Long, DynamicPostMark>> { it.value.pubTs }.thenBy { it.key })
+        .take(DYNAMIC_UPLIST_SEEN_POSTS_MAX)
+        .associate { it.key to it.value }
+}
+
+internal fun reconcileDynamicUplistUpdateMids(
+    serverUpdates: Map<Long, Boolean>,
+    dismissedMids: Set<Long>,
+    seenPosts: Map<Long, DynamicPostMark> = emptyMap(),
+    latestPosts: Map<Long, DynamicPostMark> = emptyMap(),
+    selectedUserId: Long? = null,
+): Pair<Set<Long>, Set<Long>> {
+    // 最近更新列表可能只返回部分作者。缺席不等于服务端已明确清零。
+    val retained = dismissedMids.filterTo(mutableSetOf()) { serverUpdates[it] != false }
+    val visible = serverUpdates.filterValues { it }.keys.toMutableSet()
+    visible.removeAll(retained)
+    for ((mid, seen) in seenPosts) {
+        val latest = latestPosts[mid]
+        if (latest == null) {
+            // 本地还没有该作者的最新帖时，不能把“未知”当成“没有更新”；
+            // 保留服务端提示，待时间线恢复后再由下方严格比较决定是否熄灭。
+            continue
+        }
+        if (latest.isNewerThan(seen)) {
+            visible.add(mid)
+            retained.remove(mid)
+        } else {
+            // 本地已读就是权威已读：只有本地观察到严格更新的帖子才重新亮。
+            visible.remove(mid)
+        }
+    }
+    if (selectedUserId != null) visible.remove(selectedUserId)
+    return visible to retained
+}
+
+internal fun resolveDisplayedDynamicUplistUpdateMids(
+    updateMids: Set<Long>,
+    redDotVisible: Boolean,
+): Set<Long> = if (redDotVisible) updateMids else emptySet()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527

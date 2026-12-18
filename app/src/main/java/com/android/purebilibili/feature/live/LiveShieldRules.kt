@@ -2,13 +2,20 @@ package com.android.purebilibili.feature.live
 
 import com.android.purebilibili.data.repository.LiveShieldInfo
 
+<<<<<<< HEAD
 internal enum class LiveShieldRule(val apiType: String) {
+=======
+internal enum class LiveShieldRule(val localLabel: String) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     LEVEL("level"),
     RANK("rank"),
     VERIFY("verify");
 
+<<<<<<< HEAD
     val isCloudSynced: Boolean get() = this != LEVEL
 
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun valueIn(info: LiveShieldInfo): Int = when (this) {
         LEVEL -> info.level
         RANK -> info.rank
@@ -27,11 +34,18 @@ internal data class LiveShieldRuleUpdate(
     val firstFailure: Throwable?,
     val refreshed: LiveShieldInfo?,
 ) {
+<<<<<<< HEAD
     val confirmed: Boolean
         get() = saved.all { (rule, value) ->
             !rule.isCloudSynced || refreshed?.let(rule::valueIn) == value
         }
 
+=======
+    /** 所有规则均已本地持久化；只要有成功写入即视为确认。 */
+    val confirmed: Boolean get() = saved.isNotEmpty()
+
+    /** 云端回读只用于补充关键词/用户列表；规则值以本地写入为准。 */
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun mergeWith(previous: LiveShieldInfo?): LiveShieldInfo =
         saved.entries.fold(refreshed ?: previous ?: LiveShieldInfo()) { info, (rule, value) ->
             rule.update(info, value)
@@ -51,6 +65,11 @@ internal suspend fun saveLiveShieldRules(
             onFailure = { if (firstFailure == null) firstFailure = it },
         )
     }
+<<<<<<< HEAD
     val refreshed = if (saved.keys.any { it.isCloudSynced }) read().getOrNull() else null
+=======
+    // 等级阈值完全本地化；rank/verify 变更后仍读取一次云端以刷新关键词和屏蔽用户列表。
+    val refreshed = if (saved.keys.any { it != LiveShieldRule.LEVEL }) read().getOrNull() else null
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     return LiveShieldRuleUpdate(saved, firstFailure, refreshed)
 }

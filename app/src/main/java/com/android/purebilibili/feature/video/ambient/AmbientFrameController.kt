@@ -14,6 +14,10 @@ import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.runtime.getValue
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.mutableIntStateOf
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
@@ -100,6 +104,10 @@ internal class AmbientPresentation {
     var inlineBoundsInWindow by mutableStateOf<androidx.compose.ui.geometry.Rect?>(null)
     var visibilityGate: () -> Boolean by mutableStateOf({ true })
     var videoBoundsInWindow: () -> androidx.compose.ui.geometry.Rect? by mutableStateOf({ null })
+<<<<<<< HEAD
+=======
+    var videoBoundsRevision by mutableIntStateOf(0)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     var opacity by mutableStateOf(0.30f)
     var aspectRatio by mutableStateOf(16f / 9f)
     var failureFadeAt by mutableStateOf<Long?>(null)
@@ -126,6 +134,11 @@ internal data class AmbientRunPolicy(
     val saving: Boolean,
     val refreshGeneration: Int,
     val diagnosticLogging: Boolean,
+<<<<<<< HEAD
+=======
+    val glass: Boolean = false,
+    val interactionRateHz: Float? = null,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 )
 
 /** A stopped sampler owns no timer; only a new observable policy can wake it. */
@@ -154,8 +167,15 @@ internal class AmbientFrameController(
         val session = ++generation
         sessionMutex.withLock {
             val analyzer = AmbientFrameAnalyzer()
+<<<<<<< HEAD
             val (w, h) = ambientSampleSize(width, height)
             val pixels = IntArray(w * h)
+=======
+            var edge = 0
+            var w = 0
+            var h = 0
+            var pixels = IntArray(0)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             var failures = 0
             var lastRefresh = -1
             var frames = 0
@@ -167,6 +187,17 @@ internal class AmbientFrameController(
                     }
                     // snapshotFlow waits without a timer while hidden or paused on the final frame.
                     val config = awaitAmbientSamplePolicy(lastRefresh, policy)
+<<<<<<< HEAD
+=======
+                    val nextEdge = ambientSampleEdge(config.glass, config.glow, config.saving)
+                    if (edge != nextEdge) {
+                        edge = nextEdge
+                        val size = ambientSampleSize(width, height, edge)
+                        w = size.first
+                        h = size.second
+                        pixels = IntArray(w * h)
+                    }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     val started = clock()
                     val capturedBounds = source.boundsInWindow()
                     val sample = try { source.capture(w, h) }
@@ -274,7 +305,14 @@ internal class AmbientFrameController(
                         android.util.Log.d("VideoAmbient", "fps=${frames * 1000f / (now - reportAt)} sample_ms=${now - started} saving=${config.saving} static=${analyzer.static}")
                         frames = 0; reportAt = now
                     }
+<<<<<<< HEAD
                     val dueAt = started + ambientIntervalMs(config.glow, config.saving, analyzer.static)
+=======
+                    val dueAt = started + ambientIntervalMs(
+                        config.glow, config.saving, analyzer.static, config.glass,
+                        interactionRateHz = config.interactionRateHz, sampleCostMs = now - started,
+                    )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     // Seek/resume/foreground events interrupt the interval, not an in-flight
                     // PixelCopy. Its callback still owns the destination until completion.
                     val remaining = (dueAt - clock()).coerceAtLeast(0L)
@@ -282,7 +320,12 @@ internal class AmbientFrameController(
                         withTimeoutOrNull(remaining) {
                             snapshotFlow { policy() }.first { latest ->
                                 latest.active != config.active || latest.refreshGeneration != config.refreshGeneration ||
+<<<<<<< HEAD
                                     latest.playing != config.playing || latest.saving != config.saving || latest.glow != config.glow
+=======
+                                    latest.playing != config.playing || latest.saving != config.saving || latest.glow != config.glow ||
+                                    latest.glass != config.glass || latest.interactionRateHz != config.interactionRateHz
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             }
                         }
                     }

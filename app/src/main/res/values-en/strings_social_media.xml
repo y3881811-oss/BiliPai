@@ -187,6 +187,13 @@
     <string name="sm_bgm_status_followed">Following</string>
     <string name="sm_bgm_synopsis">Synopsis</string>
     <string name="sm_bgm_course_overview">Course Overview</string>
+<<<<<<< HEAD
+=======
+    <string name="sm_bgm_collection">Episodes</string>
+    <string name="sm_bgm_now_playing">Now playing: %1$s</string>
+    <string name="sm_bgm_view_all">View all</string>
+    <string name="sm_bgm_main_episodes">Main</string>
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     <string name="sm_bgm_episodes_count">Episodes (%1$d)</string>
     <string name="sm_bgm_order_desc">Newest</string>
     <string name="sm_bgm_order_asc">Order</string>

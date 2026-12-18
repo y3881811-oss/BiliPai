@@ -95,7 +95,11 @@
     <string name="w16a_cd_bg_refresh_desc">應用程式於背景停留超過設定時間後，返回首頁推薦等支援重新整理的清單時自動重新整理。從影片詳情頁返回時保留瀏覽位置。</string>
     <string name="w16a_cd_spring_desc">調整首頁下拉釋放與底列收合的回彈手感；標準保留預設手感，減少動態效果時優先停用</string>
     <string name="w16a_cd_ctrl_timeout_desc">適用於影片、番劇、直播與小視窗；螢幕閱讀器或鍵盤焦點停留時維持顯示</string>
+<<<<<<< HEAD
     <string name="w16a_cd_danmaku_refresh_desc">彈幕捲動時的螢幕更新率。自動和流暢使用目前解析度的最高更新率，省電固定 60Hz</string>
+=======
+    <string name="w16a_cd_danmaku_refresh_desc">自動依彈幕密度和裝置負載調整，省電將彈幕限制在每秒 60 幀以內，流暢優先使用最高更新率。實際表現受螢幕設定和溫控影響。</string>
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     <string name="w16a_sec_8">8 秒</string>
     <string name="w16a_sec_15">15 秒</string>
     <string name="w16a_never_auto_hide">不自動隱藏</string>
@@ -117,7 +121,11 @@
     <string name="w16a_cd_ctrl_timeout">播放控制項顯示時長</string>
     <string name="w16a_cd_danmaku_refresh">播放時更新率</string>
     <string name="w16a_cd_danmaku_refresh_auto">自動</string>
+<<<<<<< HEAD
     <string name="w16a_cd_danmaku_refresh_power">省電 · 60Hz</string>
+=======
+    <string name="w16a_cd_danmaku_refresh_power">省電 · 60 FPS</string>
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     <string name="w16a_cd_danmaku_refresh_smooth">流暢 · 最高更新率</string>
     <string name="w16a_cd_dyn_vis">發佈後檢查動態可見性</string>
     <string name="w16a_cd_unknown_setting_fmt">未知顯示設定：%1$s</string>
@@ -251,10 +259,15 @@
     <string name="w16a_dir_link_preview">連結即時預覽</string>
     <string name="w16a_dir_incognito">不記錄歷史</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="privacy_lock_change_title">變更隱私驗證設定</string>
     <string name="privacy_lock_setup_required">請先設定系統螢幕鎖定，再變更隱私驗證設定</string>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    <string name="privacy_lock_change_title">變更隱私驗證設定</string>
+    <string name="privacy_lock_setup_required">請先設定系統螢幕鎖定，再變更隱私驗證設定</string>
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     <string name="w16a_dir_privacy_auth">進入隱私內容時驗證</string>
     <string name="w16a_dir_crash_only">僅當機報告</string>
     <string name="w16a_dir_analytics_only">僅使用統計</string>
@@ -299,7 +312,11 @@
     <string name="w16a_sdesc_now_imm">播放中 5 秒無操作時隱藏，點擊底部條恢復；關閉後標題條始終顯示</string>
     <string name="w16a_sdesc_now_audio">點擊底部影片入口時跳轉至聽影片；關閉後跳轉至影片詳情頁（預設）</string>
     <string name="w16a_sdesc_auto_hq">自動選擇帳號與裝置支援的最高畫質；關閉後依下方的 Wi-Fi 與行動網路預設畫質播放</string>
+<<<<<<< HEAD
     <string name="w16a_sdesc_card_trans">優先使用系統轉場動畫，不可用時自動透過 Android 共用元素連續展開與返回</string>
+=======
+    <string name="w16a_sdesc_card_trans">預設使用 Android 共用元素，從來源卡片或按鈕連續展開與返回</string>
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     <string name="w16a_sdesc_skip_oped">番劇提供跳過區間時，播放中自動跳過片頭與片尾；否則完整播放</string>
     <string name="w16a_sdesc_bg_play">離開應用程式或鎖定螢幕後繼續播放；關閉後離開或鎖螢幕時停止播放</string>
     <string name="w16a_sdesc_center_fs">於畫面中央上下滑動進入或退出全螢幕；關閉後中央縱向滑動不再觸發全螢幕切換</string>
@@ -320,8 +337,14 @@
     <string name="w16a_sdesc_swipe_fix">開啟後依設定秒數滑動調整進度；關閉後跳轉幅度隨影片總時長變化</string>
     <string name="w16a_sdesc_dm_tap">點擊畫面中的彈幕可懸停並開啟按讚、複製等操作；關閉後點按交給播放器</string>
     <string name="w16a_sdesc_hide_cmd">隱藏畫面內的追蹤、三連、UP 提示與投票；關閉後照常顯示互動提示</string>
+<<<<<<< HEAD
     <string name="w16a_sdesc_lq_cover">省流量時進一步降低首頁封面解析度；關閉時保留高畫質尺寸</string>
     <string name="w16a_sdesc_fs_swipe">清單與設定頁可從螢幕中間右滑返回；或使用螢幕邊緣的系統返回手勢</string>
+=======
+    <string name="w16a_sdesc_lq_cover">省流量時進一步降低全域封面解析度；關閉時保留高畫質尺寸</string>
+    <string name="w16a_sdesc_fs_swipe">清單與設定頁可從螢幕中間右滑返回；或使用螢幕邊緣的系統返回手勢</string>
+    <string name="w16a_sdesc_video_free_drag">在播放器外橫滑、滑到頂部後下拉或使用系統返回手勢，可向任意方向拖曳影片，放手確認返回時彈回原卡片</string>
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     <string name="w16a_sdesc_img_3d">滑動圖片時使用立體翻頁效果；否則使用平面橫滑瀏覽</string>
     <string name="w16a_sdesc_img_lp">檢視圖片時長按可分享、複製連結或儲存；關閉後不回應長按操作</string>
     <string name="w16a_sdesc_vid_sb">狀態列背景隨畫面模糊（保留系統圖示與手勢條）；否則使用純黑背景</string>
@@ -338,10 +361,14 @@
     <string name="w16a_sdesc_keepsake">追番、合集或多 P 看完最後一集時彈出完結紀念面板；關閉後不再彈出，已儲存紀錄仍可檢視</string>
     <string name="w16a_sdesc_pause_collapse">瀏覽推薦並縮小畫面時暫停，展開後恢復；關閉後縮小播放器仍繼續播放</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w16a_sdesc_pip_dm">需先開啟背景播放並選擇小視窗或子母畫面模式；控制小視窗與子母畫面中是否顯示彈幕</string>
 =======
     <string name="w16a_sdesc_pip_dm">需先開啟背景播放並選擇支援系統子母畫面的模式；控制僅在系統子母畫面中是否隱藏彈幕，應用內小窗始終不顯示彈幕</string>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    <string name="w16a_sdesc_pip_dm">需先開啟背景播放並選擇支援系統子母畫面的模式；控制僅在系統子母畫面中是否隱藏彈幕，應用內小窗始終不顯示彈幕</string>
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     <string name="w16a_sdesc_cdn_pref">新影片優先使用此路線；不可用時切換備用路線</string>
     <string name="w16a_sdesc_comp_beh">分 P 與合集分別處理；外部清單先連播目前分 P 再依清單換片。「自動」受下方開關控制</string>
     <string name="w16a_sdesc_insight">不顯示、控制列開啟時顯示、掉幀/軟解時顯示，或始終顯示編碼與碼率等播放資訊</string>
@@ -405,7 +432,11 @@
     <string name="w16a_sdesc_up_badge">首頁與相關推薦顯示或隱藏 UP 標誌</string>
     <string name="w16a_sdesc_lg_dyn_len">玻璃文字標籤的選取指示器隨內容長度變化；關閉後覆蓋完整槽位</string>
     <string name="w16a_sdesc_wp_effect">選擇首頁背景桌布效果：不使用、輕微模糊、加深模糊或顯示原圖</string>
+<<<<<<< HEAD
     <string name="w16a_sdesc_wp_scope">僅首頁使用此桌布效果，或於首頁、動態、個人頁、設定及訊息等頁面共用</string>
+=======
+    <string name="w16a_sdesc_wp_scope">可選僅首頁、瀏覽頁面（含搜尋與清單）或全域頁面（含正文詳情）。設定頁一律使用主題背景</string>
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     <string name="w16a_sdesc_hdr_collapse">選擇首頁捲動時保留或收合的搜尋欄與分類標籤</string>
     <string name="w16a_sdesc_liq_ctrl_clr">開啟後開關與滑塊使用主題色；關閉維持預設綠色開關與藍色滑塊</string>
     <string name="w16a_sdesc_thumb_mode">選擇開關滑塊跟隨主題、固定深色或固定淺色</string>
@@ -1166,9 +1197,12 @@
     <string name="w16a_wd_server_url">伺服器位址</string>
     <string name="w16a_wd_account_info">帳號資訊</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w16a_wd_enable_auto">啟用自動備份</string>
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     <string name="w16a_wd_dlg_keep_title">雲端自動保留份數</string>
     <string name="w16a_wd_dlg_keep_hint">上傳新備份後自動清理超出上限的舊快照，避免雲端空間持續增長。</string>
     <string name="w16a_wd_keep_all">不限制（始終保留全部）</string>
@@ -1192,10 +1226,15 @@
     <string name="w16a_wd_err_list_fmt">讀取目錄失敗：HTTP %1$d (PROPFIND %2$s)</string>
     <string name="w16a_wd_err_mkdir_fmt">建立遠端目錄失敗：HTTP %1$d (%2$s)</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="webdav_invalid_server_url">請填寫完整的 HTTP 或 HTTPS 伺服器位址，帳號和密碼請單獨填寫</string>
     <string name="webdav_setup_required">請先填寫有效的伺服器位址、使用者名稱和密碼</string>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    <string name="webdav_invalid_server_url">請填寫完整的 HTTP 或 HTTPS 伺服器位址，帳號和密碼請單獨填寫</string>
+    <string name="webdav_setup_required">請先填寫有效的伺服器位址、使用者名稱和密碼</string>
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     <string name="w16a_wd_err_url_empty">請先填寫 WebDAV 伺服器位址</string>
     <string name="w16a_wd_err_user_empty">請先填寫使用者名稱</string>
     <string name="w16a_wd_err_pass_empty">請先填寫密碼</string>

@@ -102,6 +102,7 @@ internal fun resolveProfileIdentityStatsTopPx(
 internal const val PROFILE_TABLET_DYNAMIC_MAX_WIDTH_DP = 640
 internal const val PROFILE_TABLET_DYNAMIC_MEDIA_MAX_WIDTH_DP = 320
 
+<<<<<<< HEAD
 internal data class ProfileDockClearanceDp(
     val leftDp: Float,
     val rightDp: Float,
@@ -124,6 +125,8 @@ internal fun resolveProfileDockClearanceDp(
     }
 }
 
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 internal fun resolveProfileTabletBannerHeightDp(
     topBarInsetDp: Float,
     revealHeightDp: Int,
@@ -142,6 +145,7 @@ internal fun resolveProfileTabletBannerParallaxShiftPx(
 
 internal fun resolveProfileTabletScrollOffsetPx(
     railScrollPx: Int,
+<<<<<<< HEAD
     feedFirstVisibleItemIndex: Int,
     feedFirstVisibleItemScrollOffset: Int,
     approximateRowHeightPx: Float = 180f,
@@ -155,6 +159,24 @@ internal fun resolveProfileTabletScrollOffsetPx(
         feedFirstVisibleItemScrollOffset.toFloat().coerceAtLeast(0f)
     }
     return maxOf(railScrollPx.toFloat().coerceAtLeast(0f), feedScrollPx)
+=======
+    feedScrollPx: Float,
+): Float {
+    return maxOf(
+        railScrollPx.toFloat().coerceAtLeast(0f),
+        feedScrollPx.takeIf { it.isFinite() }?.coerceAtLeast(0f) ?: 0f,
+    )
+}
+
+internal fun resolveProfileTabletFeedScrollOffsetPx(
+    bodyItemOffsetPx: Int?,
+    stickyHeaderHeightPx: Int,
+): Float {
+    if (bodyItemOffsetPx == null || stickyHeaderHeightPx < 0) {
+        return 0f
+    }
+    return (stickyHeaderHeightPx - bodyItemOffsetPx).coerceAtLeast(0).toFloat()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 }
 
 internal fun resolveProfileTabletTopChromeProgress(

@@ -11,6 +11,26 @@ import kotlin.test.assertTrue
 
 class LiveRealtimeMessagePolicyTest {
     @Test
+<<<<<<< HEAD
+=======
+    fun `room statistics coalesce without reordering chats or dropping real zero`() {
+        val gift = LiveRealtimeAction.EmitChat(LiveDanmakuItem(text = "礼物", isSystem = true))
+        val self = LiveRealtimeAction.EmitChat(LiveDanmakuItem(text = "我的消息", isSelf = true))
+        val zero = LiveRealtimeAction.UpdateOnlineRankCount(0)
+        val watched = LiveRealtimeAction.UpdateWatchedText("12")
+        assertFalse(gift.requiresImmediateDelivery())
+        assertTrue(self.requiresImmediateDelivery())
+        assertEquals(
+            listOf(gift, zero, watched, self),
+            coalesceLiveActions(listOf(
+                LiveRealtimeAction.UpdateWatchedText("10"), gift, LiveRealtimeAction.Ignore,
+                LiveRealtimeAction.UpdateOnlineRankCount(5), zero, watched, self,
+            )),
+        )
+    }
+
+    @Test
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun `super chat exposes modern lit medal without legacy duplication`() {
         val action = resolveLiveRealtimeAction(json("""{
             "cmd":"SUPER_CHAT_MESSAGE","data":{"id":10,"uid":42,"message":"内容","time":60,
@@ -244,6 +264,22 @@ class LiveRealtimeMessagePolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun `short price super chat uses five second fallback when timing is missing`() {
+        val action = resolveLiveRealtimeAction(
+            json("""{"cmd":"SUPER_CHAT_MESSAGE","data":{"id":8,"price":2,"message":"短SC"}}"""),
+            nowEpochSeconds = 2_000L,
+        )
+        val item = assertIs<LiveRealtimeAction.EmitSuperChat>(action).item
+
+        assertEquals("¥2", item.superChatPrice)
+        assertEquals(2_005L, item.superChatEndTime)
+        assertEquals(5, remainingLiveSuperChatSeconds(item.superChatEndTime, 2_000L))
+    }
+
+    @Test
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun `super chat RGB is opaque including black and explicit alpha is retained`() {
         for ((raw, expected) in listOf(
             "#000000" to 0xFF000000.toInt(),

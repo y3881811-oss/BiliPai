@@ -100,6 +100,11 @@ class DataManager(
 
     @UiThread
     fun setData(dataList: List<DanmakuData>) {
+<<<<<<< HEAD
+=======
+        // A replacement timeline owns replay, including any locally cached sends.
+        mFakeList.clear()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         mList.clear()
         mMasks.clear()
         for (item in dataList) {

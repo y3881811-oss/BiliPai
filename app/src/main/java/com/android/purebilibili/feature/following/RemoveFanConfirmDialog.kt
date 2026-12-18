@@ -7,6 +7,10 @@ import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.components.AppTextButton
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 @Composable
 internal fun RemoveFanConfirmDialog(
@@ -20,7 +24,12 @@ internal fun RemoveFanConfirmDialog(
         onDismissRequest = onDismiss,
         title = { AppText(stringResource(R.string.w14_remove_fan)) },
         text = { AppText(stringResource(R.string.w14_remove_fan_confirm_fmt, name.ifBlank { stringResource(R.string.w14_that_user) })) },
+<<<<<<< HEAD
         confirmButton = { AppTextButton(onClick = onConfirm) { AppText(stringResource(R.string.w14_remove)) } },
         dismissButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w14_cancel)) } },
+=======
+        confirmButton = { AppDialogAction(onClick = onConfirm) { AppText(stringResource(R.string.w14_remove)) } },
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w14_cancel)) } },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     )
 }

@@ -90,6 +90,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 enum class SkinCatalogFilter(val label: String, @androidx.annotation.StringRes val labelRes: Int) {
     ALL("全部", R.string.w8s_skin_filter_all),
@@ -681,10 +685,17 @@ private fun SkinCatalogPreviewDialog(
         },
         confirmButton = {
             when {
+<<<<<<< HEAD
                 isActive -> AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w8s_skin_active_btn)) }
                 onActivateExisting != null -> AppTextButton(onClick = onActivateExisting) { AppText(stringResource(R.string.w8s_skin_activate_now)) }
                 installed -> AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w8s_skin_done)) }
                 else -> AppTextButton(
+=======
+                isActive -> AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w8s_skin_active_btn)) }
+                onActivateExisting != null -> AppDialogAction(onClick = onActivateExisting) { AppText(stringResource(R.string.w8s_skin_activate_now)) }
+                installed -> AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w8s_skin_done)) }
+                else -> AppDialogAction(
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     onClick = onInstall,
                     enabled = !loading && !installing && previewData != null && error == null,
                 ) {
@@ -694,7 +705,11 @@ private fun SkinCatalogPreviewDialog(
         },
         dismissButton = {
             if (!installing) {
+<<<<<<< HEAD
                 AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w8s_action_close)) }
+=======
+                AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w8s_action_close)) }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             }
         }
     )

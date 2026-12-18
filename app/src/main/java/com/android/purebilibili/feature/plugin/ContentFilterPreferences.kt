@@ -2,6 +2,10 @@ package com.android.purebilibili.feature.plugin
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.*
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.graphics.vector.ImageVector
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -12,9 +16,20 @@ import com.android.purebilibili.core.store.ContentFilterScope
 import com.android.purebilibili.core.store.ContentFilterSnapshot
 import com.android.purebilibili.core.ui.AppAlertDialog
 import com.android.purebilibili.core.ui.components.*
+<<<<<<< HEAD
 import com.android.purebilibili.feature.settings.SettingsIconRole
 import com.android.purebilibili.feature.settings.rememberSettingsSemanticIcon
 import kotlinx.coroutines.launch
+=======
+import com.android.purebilibili.core.store.LiveBlockField
+import com.android.purebilibili.core.store.RecommendationBlockField
+import com.android.purebilibili.feature.home.RecommendationBlockPreference
+import com.android.purebilibili.feature.live.LiveBlockPreference
+import com.android.purebilibili.feature.settings.SettingsIconRole
+import com.android.purebilibili.feature.settings.rememberSettingsSemanticIcon
+import kotlinx.coroutines.launch
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 @Composable
 internal fun SharedContentFilterPreferences() {
@@ -28,6 +43,10 @@ internal fun SharedContentFilterPreferences() {
     var comment by rememberSaveable { mutableStateOf(true) }
     var danmaku by rememberSaveable { mutableStateOf(false) }
     var dynamic by rememberSaveable { mutableStateOf(false) }
+<<<<<<< HEAD
+=======
+    var editor by rememberSaveable { mutableStateOf<String?>(null) }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     AppPreference(
         title = stringResource(R.string.w15_cf_shared_kw),
         subtitle = stringResource(R.string.w15_cf_shared_kw_sub),
@@ -42,7 +61,52 @@ internal fun SharedContentFilterPreferences() {
             editing = true
         } },
     )
+<<<<<<< HEAD
     LegacyContentKeywordEditors(rules)
+=======
+    LegacyPreferenceEntry(
+        title = stringResource(R.string.w15_cf_legacy_ad_kw),
+        subtitle = stringResource(R.string.w15_cf_legacy_ad_desc),
+        value = rules?.adVideoKeywords?.count { it.isNotBlank() },
+        icon = rememberSettingsSemanticIcon(SettingsIconRole.BUILD_SOURCE),
+        enabled = rules != null,
+        onClick = {
+            text = rules!!.adVideoKeywords.joinToString("\n")
+            editor = "ad"
+        },
+    )
+    LegacyPreferenceEntry(
+        title = stringResource(R.string.w15_cf_legacy_dm_kw),
+        subtitle = stringResource(R.string.w15_cf_legacy_dm_desc),
+        value = rules?.legacyDanmakuKeywords?.count { it.isNotBlank() },
+        icon = rememberSettingsSemanticIcon(SettingsIconRole.PIP_DANMAKU),
+        enabled = rules != null,
+        onClick = {
+            text = rules!!.legacyDanmakuKeywords.joinToString("\n")
+            editor = "danmaku"
+        },
+    )
+    LegacyPreferenceEntry(
+        title = stringResource(R.string.w15_cf_legacy_video_regex),
+        subtitle = stringResource(R.string.w15_cf_legacy_video_desc),
+        value = rules?.videoTitlePattern?.lineSequence()?.map(String::trim)?.filter(String::isNotEmpty)?.count(),
+        icon = rememberSettingsSemanticIcon(SettingsIconRole.BUILD_SOURCE),
+        enabled = rules != null,
+        onClick = {
+            text = rules!!.videoTitlePattern
+            editor = "video"
+        },
+    )
+    RecommendationBlockPreference(RecommendationBlockField.UP_NAME)
+    LiveBlockPreference(LiveBlockField.TITLE)
+    LiveBlockPreference(LiveBlockField.UP_NAME)
+    LegacyContentKeywordEditorDialog(
+        editor = editor,
+        text = text,
+        onTextChange = { text = it },
+        onDismiss = { editor = null },
+    )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     if (editing) AppAlertDialog(
         onDismissRequest = { editing = false },
         title = { AppText(stringResource(R.string.w15_cf_shared_kw)) },
@@ -61,7 +125,11 @@ internal fun SharedContentFilterPreferences() {
                     icon = rememberSettingsSemanticIcon(SettingsIconRole.DYNAMIC_PREVIEW_TEXT))
             }
         },
+<<<<<<< HEAD
         confirmButton = { AppTextButton(onClick = {
+=======
+        confirmButton = { AppDialogAction(onClick = {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             scope.launch {
                 ContentFilterRules.save(context, text, buildSet {
                     if (video) add(ContentFilterScope.VIDEO)
@@ -72,7 +140,11 @@ internal fun SharedContentFilterPreferences() {
                 editing = false
             }
         }, enabled = video || comment || danmaku || dynamic || text.isBlank()) { AppText(stringResource(R.string.w15_save)) } },
+<<<<<<< HEAD
         dismissButton = { AppTextButton(onClick = { editing = false }) { AppText(stringResource(R.string.w15_cancel)) } },
+=======
+        dismissButton = { AppDialogAction(onClick = { editing = false }) { AppText(stringResource(R.string.w15_cancel)) } },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     )
 }
 
@@ -122,29 +194,68 @@ internal fun SharedBlockedUsersPreference() {
             AppTextField(value = text, onValueChange = { text = it }, singleLine = false, minLines = 3, maxLines = 8,
                 isError = !valid, supportingText = { if (!valid) AppText(stringResource(R.string.w15_cf_invalid_uid)) })
         } },
+<<<<<<< HEAD
         confirmButton = { AppTextButton(enabled = valid, onClick = {
+=======
+        confirmButton = { AppDialogAction(enabled = valid, onClick = {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             scope.launch {
                 val wanted = lines.map(String::toLong).toSet()
                 repository.replaceLocalBlockedUserIds(wanted)
                 editing = false
             }
         }) { AppText(stringResource(R.string.w15_save)) } },
+<<<<<<< HEAD
         dismissButton = { AppTextButton(onClick = { editing = false }) { AppText(stringResource(R.string.w15_cancel)) } },
+=======
+        dismissButton = { AppDialogAction(onClick = { editing = false }) { AppText(stringResource(R.string.w15_cancel)) } },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     )
 }
 
 @Composable
+<<<<<<< HEAD
 private fun LegacyContentKeywordEditors(rules: ContentFilterSnapshot?) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var editor by rememberSaveable { mutableStateOf<String?>(null) }
     var text by rememberSaveable { mutableStateOf("") }
+=======
+private fun LegacyPreferenceEntry(
+    title: String,
+    subtitle: String,
+    value: Int?,
+    icon: ImageVector,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    AppPreference(
+        title = title,
+        subtitle = subtitle,
+        value = value?.let { stringResource(R.string.w15_ad_count_items_fmt, it) }
+            ?: stringResource(R.string.w15_loading),
+        icon = icon,
+        onClick = onClick.takeIf { enabled },
+    )
+}
+
+@Composable
+private fun LegacyContentKeywordEditorDialog(
+    editor: String?,
+    text: String,
+    onTextChange: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val regexError = remember(text, editor) {
         if (editor != "video") null else try {
             com.android.purebilibili.core.store.compileContentTitlePattern(text)
             null
         } catch (_: IllegalArgumentException) { context.getString(R.string.w15_bad_regex_fix) }
     }
+<<<<<<< HEAD
     AppTextButton(enabled = rules != null, onClick = {
         text = rules!!.videoTitlePattern
         editor = "video"
@@ -159,6 +270,10 @@ private fun LegacyContentKeywordEditors(rules: ContentFilterSnapshot?) {
     }) { AppText(stringResource(R.string.w15_cf_legacy_dm_kw)) }
     if (editor != null) AppAlertDialog(
         onDismissRequest = { editor = null },
+=======
+    if (editor != null) AppAlertDialog(
+        onDismissRequest = onDismiss,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         title = { AppText(when (editor) {
             "video" -> stringResource(R.string.w15_cf_legacy_video_regex)
             "danmaku" -> stringResource(R.string.w15_cf_legacy_dm_kw)
@@ -167,19 +282,34 @@ private fun LegacyContentKeywordEditors(rules: ContentFilterSnapshot?) {
         text = {
             Column {
                 AppText(stringResource(if (editor == "video") R.string.w15_cf_legacy_video_desc else if (editor == "danmaku") R.string.w15_cf_legacy_dm_desc else R.string.w15_cf_legacy_ad_desc))
+<<<<<<< HEAD
                 AppTextField(value = text, onValueChange = { text = it }, singleLine = false,
+=======
+                AppTextField(value = text, onValueChange = onTextChange, singleLine = false,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     minLines = 3, maxLines = 8, isError = regexError != null,
                     supportingText = { regexError?.let { AppText(it) } })
             }
         },
+<<<<<<< HEAD
         confirmButton = { AppTextButton(enabled = regexError == null, onClick = {
+=======
+        confirmButton = { AppDialogAction(enabled = regexError == null, onClick = {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             scope.launch {
                 if (editor == "video") ContentFilterRules.saveVideoPattern(context, text)
                 else if (editor == "danmaku") ContentFilterRules.saveDanmakuKeywords(context, text)
                 else ContentFilterRules.saveAdKeywords(context, text)
+<<<<<<< HEAD
                 editor = null
             }
         }) { AppText(stringResource(R.string.w15_save)) } },
         dismissButton = { AppTextButton(onClick = { editor = null }) { AppText(stringResource(R.string.w15_cancel)) } },
+=======
+                onDismiss()
+            }
+        }) { AppText(stringResource(R.string.w15_save)) } },
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w15_cancel)) } },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     )
 }

@@ -10,6 +10,10 @@ import kotlinx.coroutines.launch
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.ui.AppStatusPillBus
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 @Composable
 internal fun LiveCoverSaveDialog(card: LiveRoomCardUiModel, onDismiss: () -> Unit) {
@@ -20,7 +24,11 @@ internal fun LiveCoverSaveDialog(card: LiveRoomCardUiModel, onDismiss: () -> Uni
         title = { AppText(stringResource(R.string.w12_live_save_cover)) },
         text = { AppText(card.title) },
         confirmButton = {
+<<<<<<< HEAD
             AppTextButton(onClick = {
+=======
+            AppDialogAction(onClick = {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 scope.launch {
                     val saved = DownloadManager.saveImageToGallery(context, card.coverUrl, card.title)
                     AppStatusPillBus.showOrToast(context, context.getString(if (saved) R.string.w12_live_cover_saved else R.string.w12_live_cover_save_failed))
@@ -28,6 +36,10 @@ internal fun LiveCoverSaveDialog(card: LiveRoomCardUiModel, onDismiss: () -> Uni
                 }
             }) { AppText(stringResource(R.string.w12_save)) }
         },
+<<<<<<< HEAD
         dismissButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w12_cancel)) } },
+=======
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w12_cancel)) } },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     )
 }

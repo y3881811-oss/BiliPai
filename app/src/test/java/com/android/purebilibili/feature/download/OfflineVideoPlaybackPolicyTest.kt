@@ -129,11 +129,17 @@ class OfflineVideoPlaybackPolicyTest {
     @Test
     fun offlineDanmakuLayerFollowsUserToggle() {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         assertFalse(shouldShowOfflineDanmakuLayer(2, false, true, inPip = true, hideInPip = true))
         assertTrue(shouldShowOfflineDanmakuLayer(2, false, true, inPip = true, hideInPip = false))
         assertTrue(shouldShowOfflineDanmakuLayer(2, false, true, inPip = false, hideInPip = true))
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        assertFalse(shouldShowOfflineDanmakuLayer(2, false, true, inPip = true, hideInPip = true))
+        assertTrue(shouldShowOfflineDanmakuLayer(2, false, true, inPip = true, hideInPip = false))
+        assertTrue(shouldShowOfflineDanmakuLayer(2, false, true, inPip = false, hideInPip = true))
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         assertTrue(
             shouldShowOfflineDanmakuLayer(
                 localSegmentCount = 2,

@@ -158,6 +158,32 @@ data class SearchEsportsBlock(
     val contest: List<MatchContestInfo> = emptyList()
 )
 
+<<<<<<< HEAD
+=======
+/** 综合搜索 activity 块（仅保留 live.bilibili.com 直播活动，与 PiliPlus 对齐）。 */
+@Serializable
+data class SearchActivityItem(
+    @Serializable(with = FlexibleLongSerializer::class)
+    val id: Long = 0,
+    val title: String = "",
+    val desc: String = "",
+    val cover: String = "",
+    val url: String = "",
+    @Serializable(with = FlexibleIntSerializer::class)
+    val state: Int = 0,
+    @Serializable(with = FlexibleIntSerializer::class)
+    val status: Int = 0,
+    val author: String = "",
+) {
+    fun cleanupFields(): SearchActivityItem = copy(
+        title = cleanSearchText(title),
+        desc = cleanSearchText(desc),
+        cover = normalizeSearchImageUrl(cover),
+        author = cleanSearchText(author),
+    )
+}
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 //  [新增] 分类搜索响应 (search/type API)
 @Serializable
 data class SearchTypeResponse(
@@ -181,19 +207,38 @@ data class SearchVideoItem(
     val type: String = "",
     @Serializable(with = FlexibleLongSerializer::class)
     val id: Long = 0,
+<<<<<<< HEAD
+=======
+    @Serializable(with = FlexibleLongSerializer::class)
+    val aid: Long = 0,
+    @Serializable(with = FlexibleLongSerializer::class)
+    val roomid: Long = 0,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val bvid: String = "",
     val arcurl: String = "",
     val title: String = "",
     val pic: String = "",
     val author: String = "",
+<<<<<<< HEAD
     @Serializable(with = FlexibleIntSerializer::class)
     val play: Int = 0,
     @Serializable(with = FlexibleIntSerializer::class)
+=======
+    val upic: String = "",
+    @Serializable(with = FlexibleIntSerializer::class)
+    val play: Int = 0,
+    @Serializable(with = FlexibleIntSerializer::class)
+    val danmaku: Int = 0,
+    @Serializable(with = FlexibleIntSerializer::class)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val video_review: Int = 0,
     @Serializable(with = FlexibleStringSerializer::class)
     val duration: String = "",
     //  新增：发布时间戳（秒）
+<<<<<<< HEAD
     //  新增：发布时间戳（秒）
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     @Serializable(with = FlexibleLongSerializer::class)
     val pubdate: Long = 0,
     //  [修复] 添加 mid 字段，用于屏蔽过滤
@@ -230,15 +275,41 @@ data class SearchVideoItem(
     val badges: List<VideoContentBadge> = emptyList()
 ) {
     fun toVideoItem(): VideoItem {
+<<<<<<< HEAD
         return VideoItem(
             id = id,
+=======
+        val resolvedId = when {
+            type == "live_room" && roomid > 0L -> roomid
+            id > 0L -> id
+            else -> aid
+        }
+        val resolvedDanmaku = if (danmaku > 0) danmaku else video_review
+        val resolvedBadges = badges.ifEmpty {
+            when {
+                type == "ketang" -> listOf(VideoContentBadge(text = "课堂"))
+                type == "live_room" -> listOf(VideoContentBadge(text = "直播"))
+                isUnionVideo == 1 -> listOf(VideoContentBadge(text = "合作"))
+                else -> emptyList()
+            }
+        }
+        return VideoItem(
+            id = resolvedId,
+            aid = aid.takeIf { it > 0L } ?: id,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             bvid = bvid,
             title = cleanSearchText(title),
             searchHighlightedTitle = title,
 
+<<<<<<< HEAD
             pic = if (pic.startsWith("//")) "https:$pic" else pic,
             owner = Owner(mid = mid, name = author),
             stat = Stat(view = play, danmaku = video_review),
+=======
+            pic = normalizeSearchImageUrl(pic),
+            owner = Owner(mid = mid, name = author, face = normalizeSearchImageUrl(upic)),
+            stat = Stat(view = play, danmaku = resolvedDanmaku),
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             duration = parseSearchDurationSeconds(duration),
             //  传递发布时间
             pubdate = pubdate,
@@ -246,7 +317,11 @@ data class SearchVideoItem(
             navigationUrl = arcurl,
             isUnionVideo = isUnionVideo,
             isSteins = isSteins,
+<<<<<<< HEAD
             isLessonVideo = isLessonVideo,
+=======
+            isLessonVideo = isLessonVideo || type == "ketang",
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             isChargingArc = isChargingArc,
             isUpowerExclusive = isUpowerExclusive,
             isUpowerExclusiveWithQa = isUpowerExclusiveWithQa,
@@ -254,7 +329,11 @@ data class SearchVideoItem(
             rights = rights,
             chargingPay = chargingPay,
             pgcLabel = pgcLabel,
+<<<<<<< HEAD
             badges = badges,
+=======
+            badges = resolvedBadges,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             tid = typeId
         )
     }

@@ -137,6 +137,7 @@ class PlayerLifecyclePlaybackPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun userPauseClearsPendingResumeIntent() {
         assertTrue(
             shouldClearResumeIntentForPlayWhenReadyChange(
@@ -145,6 +146,8 @@ class PlayerLifecyclePlaybackPolicyTest {
             )
         )
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun pausesDuringBufferingCancelTheOldPlaybackRequest() {
         for (reason in listOf(
             Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST,
@@ -165,7 +168,10 @@ class PlayerLifecyclePlaybackPolicyTest {
             playbackState = Player.STATE_READY,
             suppressionReason = Player.PLAYBACK_SUPPRESSION_REASON_TRANSIENT_AUDIO_FOCUS_LOSS,
         ))
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Test

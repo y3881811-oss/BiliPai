@@ -10,6 +10,7 @@ import kotlin.test.assertNull
 
 class SettingsContainerCapturePolicyTest {
     @Test
+<<<<<<< HEAD
     fun cardDepthScalingDoesNotInvalidateTheCapturedOriginButRealScrollingDoes() {
         val captured = Rect(16f, 200f, 384f, 280f)
         val host = IntSize(400, 900)
@@ -21,6 +22,8 @@ class SettingsContainerCapturePolicyTest {
     }
 
     @Test
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun aMeasuredRowSuppliesTheFullExpansionOriginInHostCoordinates() {
         assertEquals(
             Rect(16f, 200f, 384f, 280f),
@@ -56,7 +59,10 @@ class SettingsContainerCapturePolicyTest {
                     allowPartial = true, visibleBoundsInRoot = visible,
                 ),
             )
+<<<<<<< HEAD
             // 同一裁切来源没有完整像素时，不能把局部截图当成整卡。
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             assertNull(resolveSettingsContainerCaptureBounds(
                 full, cardSize, hostOrigin, hostSize,
                 visibleBoundsInRoot = visible,
@@ -82,6 +88,7 @@ class SettingsContainerCapturePolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun partiallyVisibleCardReturnAcceptsDepthScalingButRejectsRealScrolling() {
         val captured = Rect(16f, 860f, 384f, 1020f)
         val host = IntSize(400, 900)
@@ -97,6 +104,8 @@ class SettingsContainerCapturePolicyTest {
     }
 
     @Test
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun nestedNavigationRowsResolveToTheirActualDestination() {
         assertEquals(BiliPaiNavKey.AnimationSettings, resolveSettingsContainerTarget(SettingsSearchTarget.ANIMATION))
         assertEquals(BiliPaiNavKey.BottomBarSettings, resolveSettingsContainerTarget(SettingsSearchTarget.NAVIGATION))

@@ -17,6 +17,10 @@ import com.android.purebilibili.core.ui.components.AppTextButton
 import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
 import androidx.compose.ui.res.stringResource
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 const val OFFICIAL_GITHUB_URL = "https://github.com/jay3-yy/BiliPai/"
 /** 官方 Telegram 频道（公告 / 发布） */
@@ -63,7 +67,11 @@ fun ReleaseChannelDisclaimerDialog(
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss) {
+=======
+            AppDialogAction(onClick = onDismiss) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 AppText(localizedString(R.string.onboarding_acknowledge, "我已知晓"), maxLines = 1, softWrap = false)
             }
         },

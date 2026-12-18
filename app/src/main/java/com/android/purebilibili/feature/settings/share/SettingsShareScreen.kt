@@ -124,9 +124,13 @@ fun SettingsShareScreen(
 
     val bottomContentPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     var pendingRestoreProfile by remember { mutableStateOf<SavedSettingsProfile?>(null) }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    var pendingRestoreProfile by remember { mutableStateOf<SavedSettingsProfile?>(null) }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
     SettingsPageScaffold(
         title = screenTitle,
@@ -140,10 +144,14 @@ fun SettingsShareScreen(
                 state = rememberStatusBarLazyListState(),
                 modifier = Modifier.fillMaxSize(),
 <<<<<<< HEAD
+<<<<<<< HEAD
                 contentPadding = settingsScrollContentPadding(extraBottom = 24.dp),
 =======
                 contentPadding = settingsScrollContentPadding(extraBottom = bottomContentPadding + 24.dp),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                contentPadding = settingsScrollContentPadding(extraBottom = bottomContentPadding + 24.dp),
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             ) {
             item {
                 AppPreferenceSectionTitle(stringResource(R.string.w8s_cf_detail_cur_status))
@@ -210,10 +218,14 @@ fun SettingsShareScreen(
                         },
                         onShare = { viewModel.prepareShare() },
 <<<<<<< HEAD
+<<<<<<< HEAD
                         onImport = { importLauncher.launch(arrayOf("application/json", "text/plain")) },
 =======
                         onImport = { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        onImport = { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         onSave = { profileName = ""; showSaveProfileDialog = true },
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                     )
@@ -227,10 +239,14 @@ fun SettingsShareScreen(
                             stringResource(R.string.w16a_shr_export_file_sub)
                         },
 <<<<<<< HEAD
+<<<<<<< HEAD
                         onClick = {
 =======
                         onClick = if (!uiState.isBusy) ({
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        onClick = if (!uiState.isBusy) ({
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             exportLauncher.launch(
                                 buildSettingsShareFileName(
                                     appVersion = BuildConfig.VERSION_NAME,
@@ -238,10 +254,14 @@ fun SettingsShareScreen(
                                 )
                             )
 <<<<<<< HEAD
+<<<<<<< HEAD
                         },
 =======
                         }) else null,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        }) else null,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         iconTint = AppContentColors.secondaryText()
                     )
                     AppPreferenceDivider(startIndent = 66.dp)
@@ -250,10 +270,14 @@ fun SettingsShareScreen(
                         title = stringResource(R.string.w16a_shr_share_file),
                         subtitle = stringResource(R.string.w16a_shr_share_file_sub),
 <<<<<<< HEAD
+<<<<<<< HEAD
                         onClick = { viewModel.prepareShare() },
 =======
                         onClick = if (!uiState.isBusy) ({ viewModel.prepareShare() }) else null,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        onClick = if (!uiState.isBusy) ({ viewModel.prepareShare() }) else null,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         iconTint = AppContentColors.secondaryText()
                     )
                     AppPreferenceDivider(startIndent = 66.dp)
@@ -262,10 +286,14 @@ fun SettingsShareScreen(
                         title = stringResource(R.string.w15_sub_import_file),
                         subtitle = stringResource(R.string.w16a_shr_import_sub),
 <<<<<<< HEAD
+<<<<<<< HEAD
                         onClick = { importLauncher.launch(arrayOf("application/json", "text/plain")) },
 =======
                         onClick = if (!uiState.isBusy) ({ importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) else null,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                        onClick = if (!uiState.isBusy) ({ importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) else null,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         iconTint = AppContentColors.secondaryText()
                     )
                 }
@@ -280,16 +308,22 @@ fun SettingsShareScreen(
                             title = stringResource(R.string.w16a_shr_save_profile),
                             subtitle = stringResource(R.string.w16a_shr_save_prof_sub),
 <<<<<<< HEAD
+<<<<<<< HEAD
                             onClick = {
                                 profileName = ""
                                 showSaveProfileDialog = true
                             },
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             onClick = if (!uiState.isBusy) ({
                                 profileName = ""
                                 showSaveProfileDialog = true
                             }) else null,
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             iconTint = AppContentColors.secondaryText(),
                         )
                     }
@@ -312,10 +346,14 @@ fun SettingsShareScreen(
                             title = profile.name,
                             subtitle = stringResource(R.string.w16a_shr_tap_restore),
 <<<<<<< HEAD
+<<<<<<< HEAD
                             onClick = if (!uiState.isBusy) ({ viewModel.restoreSavedProfile(profile) }) else null,
 =======
                             onClick = if (!uiState.isBusy) ({ pendingRestoreProfile = profile }) else null,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                            onClick = if (!uiState.isBusy) ({ pendingRestoreProfile = profile }) else null,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             iconTint = AppContentColors.secondaryText(),
                         )
                     }
@@ -365,6 +403,7 @@ fun SettingsShareScreen(
             },
             confirmButton = {
                 AppDialogAction(
+<<<<<<< HEAD
                     onClick = {
 <<<<<<< HEAD
                         viewModel.saveCurrentProfile(profileName)
@@ -384,6 +423,16 @@ fun SettingsShareScreen(
                     )
                 }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    enabled = profileName.isNotBlank(),
+                    onClick = {
+                        viewModel.saveCurrentProfile(profileName)
+                        showSaveProfileDialog = false
+                    },
+                ) {
+                    AppText(stringResource(R.string.w11_save))
+                }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             },
             dismissButton = {
                 AppDialogAction(onClick = { showSaveProfileDialog = false }) {
@@ -393,7 +442,10 @@ fun SettingsShareScreen(
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     pendingRestoreProfile?.let { profile ->
         AppAlertDialog(
             onDismissRequest = { pendingRestoreProfile = null },
@@ -414,7 +466,10 @@ fun SettingsShareScreen(
             },
         )
     }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     if (pendingImportSession != null) {
         var showRawKeys by remember(pendingImportSession) { mutableStateOf(false) }
         AppAlertDialog(

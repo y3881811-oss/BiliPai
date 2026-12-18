@@ -20,6 +20,7 @@ internal suspend fun consumeHomeCoverPreloadWindows(
     for (lane in BackgroundLane.entries) {
         launch {
 <<<<<<< HEAD
+<<<<<<< HEAD
             windowFlow.map { it.rangeFor(lane) }.distinctUntilChanged().collect { range ->
                 if (range == null) return@collect
                 val isCurrent = { windowFlow.value.rangeFor(lane) == range }
@@ -28,6 +29,11 @@ internal suspend fun consumeHomeCoverPreloadWindows(
                 if (range == null) return@collect
                 val isCurrent = { windowFlow.value.orderFor(lane) == range }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+            windowFlow.map { it.orderFor(lane) }.distinctUntilChanged().collect { range ->
+                if (range == null) return@collect
+                val isCurrent = { windowFlow.value.orderFor(lane) == range }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 for (index in range) {
                     if (!isCurrent()) break
                     if (!needsPreload(index)) continue
@@ -41,15 +47,21 @@ internal suspend fun consumeHomeCoverPreloadWindows(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 private fun HomeCoverPreloadWindow.rangeFor(lane: BackgroundLane): IntRange? = when (lane) {
     BackgroundLane.NEAR -> near
     BackgroundLane.FAR -> far
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 private fun HomeCoverPreloadWindow.orderFor(lane: BackgroundLane): IntProgression? {
     val range = when (lane) {
         BackgroundLane.NEAR -> near
         BackgroundLane.FAR -> far
     } ?: return null
     return if (backward) range.reversed() else range
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 }

@@ -143,4 +143,24 @@ class DynamicFeedFetchPolicyTest {
         assertTrue(firstPageBaseline == "newest")
         assertTrue(secondPageBaseline == "newest")
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun `dynamic baseline initializes on entry but advances only after explicit refresh`() {
+        assertTrue(shouldSyncDynamicUpdateBaseline(currentBaseline = "", advanceBaseline = false))
+        assertFalse(
+            shouldSyncDynamicUpdateBaseline(
+                currentBaseline = "existing",
+                advanceBaseline = false,
+            )
+        )
+        assertTrue(
+            shouldSyncDynamicUpdateBaseline(
+                currentBaseline = "existing",
+                advanceBaseline = true,
+            )
+        )
+    }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 }

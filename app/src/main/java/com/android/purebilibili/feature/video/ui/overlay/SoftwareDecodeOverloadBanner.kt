@@ -285,6 +285,7 @@ internal fun PlayerDegradePromptBanner(
         }
     }
 
+<<<<<<< HEAD
     val controlBackdrop = currentPlayerControlBackdrop()
     val resolvedBackdrop = controlBackdrop ?: LocalPlayerPageBackdrop.current
     if (useGlass && resolvedBackdrop != null) {
@@ -306,6 +307,17 @@ internal fun PlayerDegradePromptBanner(
                     content()
                 }
             }
+=======
+    val resolvedBackdrop = LocalPlayerPageBackdrop.current
+    if (useGlass && resolvedBackdrop != null) {
+        PlayerControlGlassDock(
+            enabled = true,
+            shape = shape,
+            feedbackBackdrop = resolvedBackdrop,
+            minimumReadabilityScrimAlpha = 0.45f,
+        ) {
+            content()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         }
     } else {
         AppSurface(

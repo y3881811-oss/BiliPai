@@ -5,6 +5,10 @@ import com.android.purebilibili.core.ui.AppContentColors
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+<<<<<<< HEAD
+=======
+import androidx.compose.foundation.systemGestureExclusion
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.core.ui.components.appCombinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,10 +27,25 @@ import androidx.compose.material3.MaterialTheme
 import com.android.purebilibili.core.ui.components.AppSurface
 import com.android.purebilibili.core.ui.components.AppText
 import androidx.compose.runtime.Composable
+<<<<<<< HEAD
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+=======
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.core.ui.adaptive.onSecondaryClick
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -56,6 +75,12 @@ import com.android.purebilibili.core.ui.rememberAppTopChromePolicy
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 
+<<<<<<< HEAD
+=======
+private val liveCoverGradient = Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.54f)))
+
+@androidx.compose.runtime.Immutable
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 internal data class LiveRoomCardUiModel(
     val roomId: Long,
     val title: String,
@@ -72,14 +97,23 @@ internal data class LiveRoomCardUiModel(
 internal fun LiveRoomCard(
     model: LiveRoomCardUiModel,
     onClick: () -> Unit,
+<<<<<<< HEAD
     onLongPress: (() -> Unit)? = null,
+=======
+    onLongPress: ((androidx.compose.ui.geometry.Rect) -> Unit)? = null,
+    onBoundsChanged: ((androidx.compose.ui.geometry.Rect) -> Unit)? = null,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     enableSharedCoverTransition: Boolean = false,
     modifier: Modifier = Modifier,
     onFeedback: ((com.android.purebilibili.core.ui.components.AppGlassMenuSource) -> Unit)? = null,
     searchResult: Boolean = false,
 ) {
     val topChromePolicy = rememberAppTopChromePolicy()
+<<<<<<< HEAD
     val visualSpec = resolveLiveVisualSpec(topChromePolicy.tabPresentation)
+=======
+    val visualSpec = androidx.compose.runtime.remember(topChromePolicy.tabPresentation) { resolveLiveVisualSpec(topChromePolicy.tabPresentation) }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val metrics = visualSpec.homeMetrics
     val sharedTransitionScope = LocalSharedTransitionScope.current
     val animatedVisibilityScope = LocalAnimatedVisibilityScope.current
@@ -102,14 +136,33 @@ internal fun LiveRoomCard(
         enabled = enableSharedCoverTransition,
     )
 
+<<<<<<< HEAD
+=======
+    val boundsCallback by rememberUpdatedState(onBoundsChanged)
+    val cardBounds = remember { mutableStateOf<Rect?>(null) }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     Box(
         modifier = modifier
             .fillMaxWidth()
             .then(containerTransition.modifier)
+<<<<<<< HEAD
             .onSecondaryClick(onLongPress?.let { callback -> { _: Offset -> callback() } })
             .appCombinedClickable(
                 onClick = containerTransition.onClick,
                 onLongClick = onLongPress,
+=======
+            .onGloballyPositioned { coordinates ->
+                val bounds = coordinates.boundsInWindow()
+                cardBounds.value = bounds
+                boundsCallback?.invoke(bounds)
+            }
+            .onSecondaryClick(onLongPress?.let { callback -> { _: Offset ->
+                cardBounds.value?.let(callback)
+            } })
+            .appCombinedClickable(
+                onClick = containerTransition.onClick,
+                onLongClick = { cardBounds.value?.let { bounds -> onLongPress?.invoke(bounds) } },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 role = Role.Button
             )
     ) {
@@ -154,7 +207,11 @@ internal fun LiveRoomCard(
                         .align(Alignment.BottomCenter)
                         .fillMaxWidth()
                         .heightIn(min = 50.dp)
+<<<<<<< HEAD
                         .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.54f)))),
+=======
+                        .background(liveCoverGradient),
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 )
                 Row(
                     modifier = Modifier
@@ -175,8 +232,21 @@ internal fun LiveRoomCard(
                         modifier = Modifier.weight(1f),
                     )
                     val lfmtLiveCtx = androidx.compose.ui.platform.LocalContext.current
+<<<<<<< HEAD
                     val viewerLabel = model.viewerText.ifBlank {
                         model.viewerCount?.let { stringResource(R.string.w12_live_watched_fmt, formatLiveViewerCount(it) { v -> com.android.purebilibili.core.util.LocalizedFormatUtils.formatStat(lfmtLiveCtx, v) }) }.orEmpty()
+=======
+                    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+                    val viewerLabel = androidx.compose.runtime.remember(model.viewerText, model.viewerCount, configuration, lfmtLiveCtx) {
+                        model.viewerText.ifBlank {
+                            model.viewerCount?.let { count ->
+                                val formatted = formatLiveViewerCount(count) { value ->
+                                    com.android.purebilibili.core.util.LocalizedFormatUtils.formatStat(lfmtLiveCtx, value)
+                                }
+                                lfmtLiveCtx.getString(R.string.w12_live_watched_fmt, formatted)
+                            }.orEmpty()
+                        }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     }
                     if (viewerLabel.isNotEmpty()) {
                         Spacer(Modifier.width(AppSpacingTokens.Small))
@@ -198,7 +268,11 @@ internal fun LiveRoomCard(
                     .fillMaxWidth()
                     .heightIn(min = ((if (searchResult) 60 else visualSpec.roomCardDetailsMinHeightDp) * LocalDensity.current.fontScale).dp)
                     .then(infoBackground)
+<<<<<<< HEAD
                     .padding(start = 5.dp, top = 8.dp, end = 5.dp, bottom = 4.dp),
+=======
+                    .padding(start = 5.dp, top = 8.dp, end = if (model.feedback.isNotEmpty() && onFeedback != null) 48.dp else 5.dp, bottom = 4.dp),
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
                 AppText(
@@ -228,7 +302,12 @@ internal fun LiveRoomCard(
             onClick = { onFeedback(feedbackSource) },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
+<<<<<<< HEAD
                 .size(29.dp)
+=======
+                .size(48.dp)
+                .systemGestureExclusion()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 .appGlassMenuSource(feedbackSource, onOpen = { onFeedback(feedbackSource) }),
         ) {
             com.android.purebilibili.core.ui.components.AppIcon(

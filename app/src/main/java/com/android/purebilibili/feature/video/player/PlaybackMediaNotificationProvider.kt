@@ -17,6 +17,10 @@ import com.google.common.collect.ImmutableList
 /** 复用标准媒体通知及动作，只保留应用外观和原有的下一曲、播放、上一曲顺序。 */
 internal class PlaybackMediaNotificationProvider(
     context: Context,
+<<<<<<< HEAD
+=======
+    private val onNotificationCreated: (MediaSession) -> Unit,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     private val decorateAppearance: (Notification) -> Notification,
 ) : MediaNotification.Provider {
     private val delegate = object : DefaultMediaNotificationProvider(
@@ -52,7 +56,11 @@ internal class PlaybackMediaNotificationProvider(
     ): MediaNotification = decorate(delegate.createNotification(
         mediaSession, mediaButtonPreferences, actionFactory,
         { updated -> onNotificationChangedCallback.onNotificationChanged(decorate(updated)) },
+<<<<<<< HEAD
     ))
+=======
+    )).also { onNotificationCreated(mediaSession) }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
     private fun decorate(notification: MediaNotification): MediaNotification =
         MediaNotification(notification.notificationId, decorateAppearance(notification.notification))

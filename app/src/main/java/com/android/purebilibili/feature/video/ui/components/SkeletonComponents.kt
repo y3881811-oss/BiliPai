@@ -1,12 +1,15 @@
 package com.android.purebilibili.feature.video.ui.components
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.videoCardTitleMaxLines
 import com.android.purebilibili.feature.home.HomeFeedCardLayout
 import com.android.purebilibili.core.ui.AppContentColors
 
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -15,21 +18,28 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.clearAndSetSemantics
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.luminance
+<<<<<<< HEAD
 <<<<<<< HEAD
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -47,6 +57,8 @@ import com.android.purebilibili.R
 
 internal val LocalVideoDetailLoadingTitle = staticCompositionLocalOf { "" }
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -100,7 +112,10 @@ internal fun VideoDetailSkeletonLayer(loading: Boolean, content: @Composable () 
         CompositionLocalProvider(LocalDetailSkeletonFill provides fill, content = content)
     }
 }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 // 骨架方块
 @Composable
@@ -134,6 +149,7 @@ fun VideoDetailSkeleton(
             .background(MaterialTheme.colorScheme.background)
     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         VideoDetailTabBarSkeleton(height = phoneVideoDetailTabBarMinHeight)
         Column(
             modifier = Modifier
@@ -148,6 +164,10 @@ fun VideoDetailSkeleton(
         VideoDetailTabBarSkeleton(tablet = false, showDanmakuActions = true)
         VideoDetailHeaderSkeleton(tablet = false)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        VideoDetailTabBarSkeleton(tablet = false, showDanmakuActions = true)
+        VideoDetailHeaderSkeleton(tablet = false)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         if (showRelatedSkeleton) {
             repeat(RELATED_VIDEO_SKELETON_ROW_COUNT) {
                 RelatedVideoGridRowSkeleton()
@@ -160,6 +180,7 @@ fun VideoDetailSkeleton(
 @Composable
 internal fun VideoDetailInfoPaneSkeleton(modifier: Modifier = Modifier) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     LazyColumn(modifier = modifier.fillMaxSize()) {
         item {
             VideoDetailUpInfoSkeleton()
@@ -167,6 +188,8 @@ internal fun VideoDetailInfoPaneSkeleton(modifier: Modifier = Modifier) {
             VideoDetailActionButtonsSkeleton()
         }
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     LazyColumn(modifier = modifier.fillMaxSize(), userScrollEnabled = false) {
         item { VideoDetailHeaderSkeleton(tablet = true) }
     }
@@ -184,13 +207,17 @@ private fun VideoDetailHeaderSkeleton(tablet: Boolean) {
         VideoDetailUpInfoSkeleton(horizontalPadding = if (tablet) 0.dp else inset)
         VideoDetailTitleInfoSkeleton(horizontalPadding = inset, verticalPadding = if (md3) 4.dp else 3.dp)
         VideoDetailActionButtonsSkeleton()
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 }
 
 @Composable
 internal fun VideoDetailSecondaryPaneSkeleton(
     showComments: Boolean,
+<<<<<<< HEAD
 <<<<<<< HEAD
     modifier: Modifier = Modifier,
     showIntro: Boolean = false,
@@ -204,6 +231,8 @@ internal fun VideoDetailSecondaryPaneSkeleton(
                 VideoDetailActionButtonsSkeleton()
             }
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     showDanmakuActions: Boolean,
     modifier: Modifier = Modifier,
     showIntro: Boolean = false,
@@ -216,23 +245,32 @@ internal fun VideoDetailSecondaryPaneSkeleton(
         item { VideoDetailTabBarSkeleton(tablet = true, showDanmakuActions = showDanmakuActions) }
         if (showIntro) {
             item { VideoDetailHeaderSkeleton(tablet = true) }
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         } else items(
             count = if (showComments) 6 else RELATED_VIDEO_SKELETON_ROW_COUNT,
             key = { index -> if (showComments) "comment_skeleton_$index" else "related_skeleton_$index" },
             contentType = { if (showComments) "comment_skeleton" else "related_skeleton" },
 <<<<<<< HEAD
+<<<<<<< HEAD
         ) {
             if (showComments) {
                 com.android.purebilibili.core.ui.skeleton.CommentListItemSkeleton()
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         ) { index ->
             if (showComments) {
                 com.android.purebilibili.core.ui.skeleton.CommentListItemSkeleton(
                     slotIndex = index,
                     blockColorProvider = LocalDetailSkeletonFill.current,
                 )
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             } else {
                 RelatedVideoGridRowSkeleton()
             }
@@ -241,6 +279,7 @@ internal fun VideoDetailSecondaryPaneSkeleton(
 }
 
 @Composable
+<<<<<<< HEAD
 <<<<<<< HEAD
 private fun VideoDetailTabBarSkeleton(height: Dp = 46.dp) {
     Row(
@@ -335,6 +374,8 @@ private fun VideoDetailTitleInfoSkeleton() {
         }
         Spacer(Modifier.height(4.dp))
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 private fun VideoDetailTabBarSkeleton(tablet: Boolean, showDanmakuActions: Boolean) {
     val width = LocalConfiguration.current.screenWidthDp
     val context = LocalContext.current
@@ -409,7 +450,10 @@ private fun VideoDetailTitleInfoSkeleton(horizontalPadding: Dp, verticalPadding:
             maxLines = 2,
         )
         Spacer(Modifier.height(verticalPadding))
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         Row(verticalAlignment = Alignment.CenterVertically) {
             SkeletonBox(modifier = Modifier.width(56.dp), height = 11.dp, cornerRadius = 6.dp)
             Spacer(Modifier.width(10.dp))
@@ -427,6 +471,7 @@ private fun VideoDetailTitleInfoSkeleton(horizontalPadding: Dp, verticalPadding:
 @Composable
 private fun VideoDetailActionButtonsSkeleton() {
 <<<<<<< HEAD
+<<<<<<< HEAD
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -441,6 +486,8 @@ private fun VideoDetailActionButtonsSkeleton() {
                     .heightIn(min = 56.dp)
                     .padding(horizontal = 4.dp, vertical = 2.dp),
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val count = VIDEO_DETAIL_BASE_ACTION_COUNT
     Row(
         modifier = Modifier
@@ -455,7 +502,10 @@ private fun VideoDetailActionButtonsSkeleton() {
                     .weight(1f)
                     .heightIn(min = 48.dp)
                     .padding(horizontal = resolveVideoDetailActionButtonHorizontalPadding(count), vertical = 2.dp),
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
@@ -488,7 +538,11 @@ internal fun RelatedVideoGridRowSkeleton(
         val stacked = presentation == RelatedVideoCardLayout.STACKED
         RelatedVideoItemSkeleton(
             modifier = Modifier.fillMaxWidth().padding(vertical = if (stacked) 7.dp else 6.dp),
+<<<<<<< HEAD
             coverAspectRatio = cardLayout.coverAspectRatio.takeIf { stacked },
+=======
+            coverAspectRatio = cardLayout.coverAspectRatio,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             stacked = stacked,
         )
     }
@@ -584,14 +638,20 @@ private fun SkeletonBlock(
     shape: Shape = AppShapes.container(ContainerLevel.Chip)
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     Box(modifier.background(videoSkeletonBlockColor(), shape))
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val fill = LocalDetailSkeletonFill.current
     Box(
         if (fill == null) modifier.background(videoSkeletonBlockColor(), shape)
         else modifier.skeletonBackground(fill, shape),
     )
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 }
 
 @Composable

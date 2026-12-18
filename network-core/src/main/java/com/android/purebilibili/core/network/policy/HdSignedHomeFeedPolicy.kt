@@ -4,7 +4,11 @@ private const val APP_FEED_HOST = "app.bilibili.com"
 private const val APP_FEED_PATH = "/x/v2/feed/index"
 
 /** 使用 HD 签名的手机推荐请求标识。 */
+<<<<<<< HEAD
 const val HD_SIGNED_HOME_FEED_MOBI_APP = "android_i"
+=======
+const val HD_SIGNED_HOME_FEED_MOBI_APP = "android_hd"
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 /** 仅给对应的首页推荐请求注入这套客户端与账号请求头。 */
 fun isHdSignedHomeFeedRequest(

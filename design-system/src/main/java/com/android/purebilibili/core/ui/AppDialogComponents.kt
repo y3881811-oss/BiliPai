@@ -37,10 +37,32 @@ fun AppAlertDialog(
     contentLayout = contentLayout,
 )
 
+<<<<<<< HEAD
+=======
+/** Semantic visual tone for [AppDialogAction]. */
+enum class AppDialogActionTone {
+    DEFAULT,
+    DESTRUCTIVE,
+}
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 /** Style-neutral action slot for [AppAlertDialog]. */
 @Composable
 fun AppDialogAction(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+<<<<<<< HEAD
     content: @Composable () -> Unit,
 ) = AdaptiveDialogAction(onClick = onClick, modifier = modifier, content = content)
+=======
+    enabled: Boolean = true,
+    tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
+    content: @Composable () -> Unit,
+) = AdaptiveDialogAction(
+    onClick = onClick,
+    modifier = modifier,
+    enabled = enabled,
+    tone = tone,
+    content = content,
+)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527

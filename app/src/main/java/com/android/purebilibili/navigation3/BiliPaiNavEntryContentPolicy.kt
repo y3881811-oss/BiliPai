@@ -127,6 +127,10 @@ private fun resolveCoreNavEntryContentRole(key: BiliPaiNavKey): BiliPaiNavEntryC
 }
 
 private fun resolveSettingsNavEntryContentRole(key: BiliPaiNavKey): BiliPaiNavEntryContentRole? = when (key) {
+<<<<<<< HEAD
+=======
+    is BiliPaiNavKey.SettingsSection -> resolveSettingsNavEntryContentRole(key.detail.parent)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     BiliPaiNavKey.AppearanceSettings -> BiliPaiNavEntryContentRole.APPEARANCE_SETTINGS
     BiliPaiNavKey.HomeSettings -> BiliPaiNavEntryContentRole.HOME_SETTINGS
     BiliPaiNavKey.IconSettings -> BiliPaiNavEntryContentRole.ICON_SETTINGS

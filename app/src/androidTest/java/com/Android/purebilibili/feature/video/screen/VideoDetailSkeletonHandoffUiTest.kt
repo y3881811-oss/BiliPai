@@ -20,15 +20,21 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.dp
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.core.ui.AppThemeConfig
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
 import com.android.purebilibili.feature.video.ui.components.LocalDetailSweepAllowed
 import com.android.purebilibili.feature.video.ui.components.SkeletonBox
 import com.android.purebilibili.feature.video.ui.components.VideoDetailSkeletonLayer
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -147,30 +153,45 @@ class VideoDetailSkeletonHandoffUiTest {
         }
         rule.onNodeWithTag("skeleton").assertIsDisplayed()
 <<<<<<< HEAD
+<<<<<<< HEAD
         rule.runOnIdle { detailsReady.value = true }
 =======
         rule.mainClock.autoAdvance = false
         rule.runOnIdle { detailsReady.value = true }
         rule.mainClock.advanceTimeBy(400)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        rule.mainClock.autoAdvance = false
+        rule.runOnIdle { detailsReady.value = true }
+        rule.mainClock.advanceTimeBy(400)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         rule.onNodeWithTag("skeleton").assertIsDisplayed()
         rule.onNodeWithTag("content").assertDoesNotExist()
 
         rule.runOnIdle { entryReady.value = true }
 <<<<<<< HEAD
+<<<<<<< HEAD
         rule.onNodeWithTag("content").assertIsDisplayed()
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         rule.mainClock.advanceTimeBy(64)
         rule.onNodeWithTag("content").assertIsDisplayed()
         rule.onNodeWithTag("skeleton").assertIsDisplayed()
         rule.mainClock.advanceTimeBy(200)
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         rule.onNodeWithTag("skeleton").assertDoesNotExist()
     }
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun sweepOnlyChangesPixelsWhilePageIsActiveAndLoading() {
         val active = mutableStateOf(true)
         val loading = mutableStateOf(true)
@@ -217,7 +238,10 @@ class VideoDetailSkeletonHandoffUiTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun paneBackingDoesNotShowThroughWhileLateContentFadesIn() {
         val ready = mutableStateOf(false)
         rule.setContent {

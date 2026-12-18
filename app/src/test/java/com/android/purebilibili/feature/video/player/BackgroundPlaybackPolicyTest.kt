@@ -15,7 +15,10 @@ class BackgroundPlaybackPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun sessionBackgroundOptInDoesNotOverrideBackNavigationOrPip() {
         fun continueAudio(leaving: Boolean, pip: Boolean) = shouldContinueBackgroundAudioByPolicy(
             backgroundPlaybackEnabled = false,
@@ -38,7 +41,10 @@ class BackgroundPlaybackPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun inAppMiniPlayerShownOnlyWhenEligible() {
         assertTrue(
             shouldShowInAppMiniPlayerByPolicy(
@@ -1207,41 +1213,101 @@ class BackgroundPlaybackPolicyTest {
             MediaControlType.PREVIOUS,
             resolveMediaButtonControlType(
                 keyCode = android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS,
+<<<<<<< HEAD
                 action = android.view.KeyEvent.ACTION_DOWN
+=======
+                action = android.view.KeyEvent.ACTION_UP
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             )
         )
         assertEquals(
             MediaControlType.PLAY_PAUSE,
             resolveMediaButtonControlType(
                 keyCode = android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
+<<<<<<< HEAD
                 action = android.view.KeyEvent.ACTION_DOWN
+=======
+                action = android.view.KeyEvent.ACTION_UP
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             )
         )
         assertEquals(
             MediaControlType.PLAY_PAUSE,
             resolveMediaButtonControlType(
                 keyCode = android.view.KeyEvent.KEYCODE_HEADSETHOOK,
+<<<<<<< HEAD
                 action = android.view.KeyEvent.ACTION_DOWN
+=======
+                action = android.view.KeyEvent.ACTION_UP
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             )
         )
         assertEquals(
             MediaControlType.PAUSE,
             resolveMediaButtonControlType(
                 keyCode = android.view.KeyEvent.KEYCODE_MEDIA_STOP,
+<<<<<<< HEAD
                 action = android.view.KeyEvent.ACTION_DOWN
+=======
+                action = android.view.KeyEvent.ACTION_UP
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             )
         )
         assertEquals(
             MediaControlType.NEXT,
             resolveMediaButtonControlType(
                 keyCode = android.view.KeyEvent.KEYCODE_MEDIA_NEXT,
+<<<<<<< HEAD
                 action = android.view.KeyEvent.ACTION_DOWN
+=======
+                action = android.view.KeyEvent.ACTION_UP
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             )
         )
         assertNull(
             resolveMediaButtonControlType(
                 keyCode = android.view.KeyEvent.KEYCODE_MEDIA_NEXT,
+<<<<<<< HEAD
                 action = android.view.KeyEvent.ACTION_UP
+=======
+                action = android.view.KeyEvent.ACTION_DOWN
+            )
+        )
+    }
+
+    @Test
+    fun mediaButtonOnlyControlsAfterMatchingKeyUp() {
+        val keyCode = android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE
+        val downTime = 42L
+
+        assertTrue(isMediaButtonKeyCode(keyCode))
+        assertFalse(isMediaButtonKeyCode(android.view.KeyEvent.KEYCODE_VOLUME_UP))
+        assertFalse(
+            shouldTriggerMediaButtonControl(
+                keyCode = keyCode,
+                action = android.view.KeyEvent.ACTION_DOWN,
+                downTime = downTime,
+                pendingKeyCode = keyCode,
+                pendingDownTime = downTime
+            )
+        )
+        assertFalse(
+            shouldTriggerMediaButtonControl(
+                keyCode = keyCode,
+                action = android.view.KeyEvent.ACTION_UP,
+                downTime = downTime,
+                pendingKeyCode = null,
+                pendingDownTime = null
+            )
+        )
+        assertTrue(
+            shouldTriggerMediaButtonControl(
+                keyCode = keyCode,
+                action = android.view.KeyEvent.ACTION_UP,
+                downTime = downTime,
+                pendingKeyCode = keyCode,
+                pendingDownTime = downTime
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             )
         )
     }
@@ -1403,6 +1469,18 @@ class BackgroundPlaybackPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun onlyAnEstablishedBackgroundNotificationDelegatesPlaybackChangesToMedia3() {
+        assertTrue(shouldDelegatePlaybackStateNotification(true, true, true, true))
+        assertFalse(shouldDelegatePlaybackStateNotification(false, true, true, true))
+        assertFalse(shouldDelegatePlaybackStateNotification(true, false, true, true))
+        assertFalse(shouldDelegatePlaybackStateNotification(true, true, false, true))
+        assertFalse(shouldDelegatePlaybackStateNotification(true, true, true, false))
+    }
+
+    @Test
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun pausedBackgroundSessionShouldKeepPlaybackNotificationVisible() {
         assertTrue(
             shouldKeepPlaybackNotificationVisible(
@@ -1617,4 +1695,47 @@ class BackgroundPlaybackPolicyTest {
             )
         )
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun foregroundVideoTrackRestorationOnlyDefersForDetachedAudioBar() {
+        assertTrue(
+            shouldRestoreVideoTrackOnEnterForeground(
+                isPageRetained = false,
+                isAudioNowPlayingActive = false,
+                isMiniMode = false,
+                isPipActiveOrPending = false,
+                isLiveMode = true,
+            )
+        )
+        assertTrue(
+            shouldRestoreVideoTrackOnEnterForeground(
+                isPageRetained = true,
+                isAudioNowPlayingActive = true,
+                isMiniMode = false,
+                isPipActiveOrPending = false,
+                isLiveMode = false,
+            )
+        )
+        assertTrue(
+            shouldRestoreVideoTrackOnEnterForeground(
+                isPageRetained = false,
+                isAudioNowPlayingActive = false,
+                isMiniMode = false,
+                isPipActiveOrPending = false,
+                isLiveMode = false,
+            )
+        )
+        assertFalse(
+            shouldRestoreVideoTrackOnEnterForeground(
+                isPageRetained = false,
+                isAudioNowPlayingActive = true,
+                isMiniMode = false,
+                isPipActiveOrPending = false,
+                isLiveMode = false,
+            )
+        )
+    }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 }

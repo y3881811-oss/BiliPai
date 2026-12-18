@@ -60,6 +60,10 @@ internal fun rememberCommentDockBackdrop(
         resolveAndroidNativeBottomBarGlassEnabled(liquidGlassEnabled = true, blurEnabled = true) &&
         (otherConsumerVisible || (contentReady && (visibilityState.targetState || !visibilityState.isIdle))),
     backdropBackground = backdropBackground,
+<<<<<<< HEAD
+=======
+    drawScreenContentDirectly = true,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 )
 
 @Composable

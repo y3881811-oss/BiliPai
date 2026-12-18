@@ -63,6 +63,10 @@ import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+<<<<<<< HEAD
+=======
+import kotlinx.coroutines.flow.collectLatest
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -147,7 +151,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             popularCategoryStates = PopularSubCategory.entries.associateWith { CategoryContent() }.toImmutableMap()
         )
     )
+<<<<<<< HEAD
     val uiState = _uiState.filteredHomeContent(viewModelScope)
+=======
+    val uiState = _uiState.filteredHomeContent(scope = viewModelScope)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     private val _pendingMemoryRecovery = MutableStateFlow<HomeFeedMemorySnapshot?>(null)
     internal val pendingMemoryRecovery = _pendingMemoryRecovery.asStateFlow()
     private val _foregroundAutoRefreshDeadlineElapsedMs = MutableStateFlow<Long?>(null)
@@ -209,7 +217,12 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private var startupVideoPrewarmJob: Job? = null
     private var startupVideoPrewarmHandedOff = false
     private val followFeedSource = HomeFollowFeedSource()
+<<<<<<< HEAD
     /** 当前网格列数，由 UI 同步过来，用来决定每次请求多少条。 */
+=======
+    /** 当前网格列数，由 UI 同步过来，用于请求 column。 */
+    private var feedGridColumns: Int = com.android.purebilibili.data.repository.DEFAULT_HOME_FEED_COLUMNS
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     private var homeRefreshCount: Int = SettingsManager.getHomeRefreshCountSync(application)
     private var incrementalTimelineRefreshEnabled = false
     @Volatile
@@ -232,6 +245,10 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private val blockedUpRepository = com.android.purebilibili.data.repository.BlockedUpRepository(application)
     private var blockedMids: Set<Long> = emptySet()
     private val todayWatchHistory = TodayWatchHistorySource()
+<<<<<<< HEAD
+=======
+    private var todayWatchHistorySession: com.android.purebilibili.core.store.TodayWatchSession? = null
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     private var expandedCandidateCache: TodayWatchExpandedCandidateCache? = null
     private var todayWatchRebuildJob: Job? = null
     private var todayWatchBuildGeneration: Long = 0L
@@ -458,6 +475,16 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             reFilterAllContent()
         }
         viewModelScope.launch {
+<<<<<<< HEAD
+=======
+            PluginManager.awaitPluginReady(BuiltinPluginIds.AD_FILTER)
+            val plugin = PluginManager.getPlugin(AdFilterPlugin::class) ?: return@launch
+            plugin.tagLookupUpdates.collectLatest {
+                reFilterResolvedTagContent()
+            }
+        }
+        viewModelScope.launch {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             // 其它插件的注册或开关不应取消并重建今日推荐；配置变化由下方专属监听处理。
             PluginManager.pluginsFlow.map {
                 PluginManager.getPlugin(TodayWatchControls::class) to
@@ -554,6 +581,46 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+<<<<<<< HEAD
+=======
+    private suspend fun reFilterResolvedTagContent() {
+        if (PluginManager.getEnabledPlugin(AdFilterPlugin::class)?.hasVideoTagRules() != true) return
+        val identity = accountRequests.awaitCurrentIdentity()
+        val snapshot = _uiState.value
+        val videos: List<VideoItem> = buildList {
+            snapshot.categoryStates.values.forEach { addAll(it.videos) }
+            snapshot.popularCategoryStates.values.forEach { addAll(it.videos) }
+        }.distinctBy { it.bvid }
+        if (videos.isEmpty()) return
+        val visible = withContext(Dispatchers.Default) {
+            com.android.purebilibili.feature.plugin.filterVideoTagMatchesFromCache(
+                items = videos,
+                bvid = { it.bvid },
+                asVideoItem = { it },
+            )
+        }
+        if (!accountRequests.isCurrent(identity)) return
+        if (visible.size == videos.size) return
+        val allowed = visible.mapTo(hashSetOf()) { it.bvid }
+        val blocked: Set<String> = videos.asSequence()
+            .filter { it.bvid !in allowed }
+            .mapTo(hashSetOf()) { it.bvid }
+        if (blocked.isEmpty()) return
+        _uiState.update { state ->
+            if (!accountRequests.isCurrent(identity)) return@update state
+            state.mapHomeCategoryContent { _, _, content ->
+                val filtered = content.videos.filterNot { it.bvid in blocked }
+                if (filtered.size == content.videos.size) {
+                    content
+                } else {
+                    content.copy(videos = filtered.toImmutableList())
+                }
+            }
+        }
+        reFilterAllContent()
+    }
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     private fun resolveTodayWatchRuntimeConfig(
         pluginEnabled: Boolean,
         config: TodayWatchPluginConfig
@@ -591,6 +658,10 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         )
         if (!runtime.enabled && clearWhenDisabled) {
             cancelTodayWatchPlanRebuild(clearExpandedCache = true)
+<<<<<<< HEAD
+=======
+            todayWatchHistory.clear()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         }
         _uiState.update { currentState ->
             val nextState = currentState.copy(
@@ -707,7 +778,20 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         if (!runtime.enabled) {
             return
         }
+<<<<<<< HEAD
         syncTodayWatchFeedbackFromStore()
+=======
+        val session = TodayWatchProfileStore.currentSession() ?: return
+        if (todayWatchHistorySession != session) {
+            todayWatchHistory.clear()
+            todayWatchHistorySession = session
+        }
+        fun isCurrentBuild() = shouldApplyTodayWatchBuildResult(generation, todayWatchBuildGeneration) &&
+            session == TodayWatchProfileStore.currentSession()
+        syncTodayWatchFeedbackFromStore()
+        ensureAccountCurrent(identity)
+        if (!isCurrentBuild()) return
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
         val recommendVideos = getRecommendCandidates()
         if (recommendVideos.isEmpty()) {
@@ -726,6 +810,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         val history = todayWatchHistory.load(
             forceReload = forceReloadHistory,
             sampleLimit = runtime.historySampleLimit,
+<<<<<<< HEAD
             ensureCurrent = { ensureAccountCurrent(identity) },
         )
         val historySample = history.videos
@@ -735,6 +820,22 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             context = getApplication(),
             limit = runtime.historySampleLimit / 4
         ).map {
+=======
+            ensureCurrent = {
+                ensureAccountCurrent(identity)
+                if (!isCurrentBuild()) throw CancellationException("Today Watch session ended")
+            },
+        )
+        val historySample = history.videos
+        ensureAccountCurrent(identity)
+        if (!isCurrentBuild()) return
+        val creatorSignals = withContext(Dispatchers.IO) {
+            TodayWatchProfileStore.getCreatorSignals(
+                context = getApplication(),
+                limit = runtime.historySampleLimit / 4,
+            )
+        }.map {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             RecommendationCreatorSignal(
                 mid = it.mid,
                 name = it.name,
@@ -742,6 +843,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 watchCount = it.watchCount
             )
         }
+<<<<<<< HEAD
+=======
+        ensureAccountCurrent(identity)
+        if (!isCurrentBuild()) return
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         val eyeCareNightActive = runtime.linkEyeCareSignal &&
             PluginManager.getPlugin(EyeProtectionPluginApi::class)?.isNightModeActive?.value == true
 
@@ -785,7 +891,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
         val localResult = buildResult(recommendVideos)
         ensureAccountCurrent(identity)
+<<<<<<< HEAD
         if (!shouldApplyTodayWatchBuildResult(generation, todayWatchBuildGeneration)) return
+=======
+        if (!isCurrentBuild()) return
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
         _uiState.update {
             it.copy(
@@ -806,11 +916,19 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             ensureAccountCurrent(identity)
             val mergedCandidates = mergeTodayWatchCandidates(recommendVideos, currentCandidates)
             if (mergedCandidates.size > recommendVideos.size &&
+<<<<<<< HEAD
                 shouldApplyTodayWatchBuildResult(generation, todayWatchBuildGeneration)
             ) {
                 val expandedPlan = buildResult(mergedCandidates)
                 ensureAccountCurrent(identity)
                 if (!shouldApplyTodayWatchBuildResult(generation, todayWatchBuildGeneration)) return
+=======
+                isCurrentBuild()
+            ) {
+                val expandedPlan = buildResult(mergedCandidates)
+                ensureAccountCurrent(identity)
+                if (!isCurrentBuild()) return
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 _uiState.update {
                     it.copy(
                         todayWatchPlan = expandedPlan,
@@ -823,12 +941,20 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
         val expandedResult = VideoRepository.getHomeVideos(refreshIdx + 1)
         ensureAccountCurrent(identity)
+<<<<<<< HEAD
         if (!shouldApplyTodayWatchBuildResult(generation, todayWatchBuildGeneration)) return
+=======
+        if (!isCurrentBuild()) return
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
         expandedResult.onSuccess { rawCandidates ->
             val expandedCandidates = filterTodayWatchExpandedCandidates(rawCandidates)
             ensureAccountCurrent(identity)
+<<<<<<< HEAD
             if (!shouldApplyTodayWatchBuildResult(generation, todayWatchBuildGeneration)) return
+=======
+            if (!isCurrentBuild()) return
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             expandedCandidateCache = TodayWatchExpandedCandidateCache(
                 baseSignature = baseSignature,
                 candidates = rawCandidates,
@@ -836,11 +962,19 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             )
             val mergedCandidates = mergeTodayWatchCandidates(recommendVideos, expandedCandidates)
             if (mergedCandidates.size > recommendVideos.size &&
+<<<<<<< HEAD
                 shouldApplyTodayWatchBuildResult(generation, todayWatchBuildGeneration)
             ) {
                 val expandedPlan = buildResult(mergedCandidates)
                 ensureAccountCurrent(identity)
                 if (!shouldApplyTodayWatchBuildResult(generation, todayWatchBuildGeneration)) return
+=======
+                isCurrentBuild()
+            ) {
+                val expandedPlan = buildResult(mergedCandidates)
+                ensureAccountCurrent(identity)
+                if (!isCurrentBuild()) return
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 _uiState.update {
                     it.copy(
                         todayWatchPlan = expandedPlan,
@@ -850,7 +984,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             }
         }.onFailure { error ->
             if (error is CancellationException) throw error
+<<<<<<< HEAD
             if (shouldApplyTodayWatchBuildResult(generation, todayWatchBuildGeneration)) {
+=======
+            if (isCurrentBuild()) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 _uiState.update {
                     it.copy(todayWatchError = w11HomeStr(R.string.w11_today_watch_expand_fallback, "扩充候选失败，已使用本地候选"))
                 }
@@ -868,7 +1006,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             feedbackFiltered,
             feedKind = FeedKind.HOME_RECOMMEND
         )
+<<<<<<< HEAD
         return com.android.purebilibili.feature.plugin.filterVideoTagMatches(
+=======
+        return com.android.purebilibili.feature.plugin.filterVideoTagMatchesCachedAndPrefetch(
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             com.android.purebilibili.core.plugin.json.JsonPluginManager.filterVideos(builtinFiltered)
                 .distinctBy { it.bvid },
             bvid = { it.bvid },
@@ -1362,6 +1504,35 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+<<<<<<< HEAD
+=======
+    fun blockCreatorLocally(video: VideoItem) {
+        val action = resolveHomeNotInterestedAction(
+            video = video,
+            reason = RecommendationFeedbackReason(
+                name = w11HomeStr(R.string.w11_block_up_title, "屏蔽 UP 主"),
+                localAction = RecommendationFeedbackLocalAction.CREATOR
+            )
+        )
+        if (!action.shouldBlockCreator) {
+            AppStatusPillBus.showOrToast(getApplication(), w11HomeStr(R.string.w11_cannot_get_up_info, "无法获取 UP 主信息"))
+            return
+        }
+        accountRequests.launch {
+            val identity = accountRequests.identity
+            blockedUpRepository.blockUp(
+                mid = action.creatorMid,
+                name = action.creatorName,
+                face = action.creatorFace
+            )
+            ensureAccountCurrent(identity)
+            blockedMids = blockedMids + action.creatorMid
+            reFilterAllContent()
+            AppStatusPillBus.showOrToast(getApplication(), w11HomeStr(R.string.rec_block_local_only_done, "已仅本地屏蔽该 UP 主"))
+        }
+    }
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun blockCreator(video: VideoItem) {
         val action = resolveHomeNotInterestedAction(
             video = video,
@@ -1867,6 +2038,17 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+<<<<<<< HEAD
+=======
+    fun updateFeedGridColumns(columns: Int) {
+        val next = columns.coerceAtLeast(1)
+        if (next != feedGridColumns) {
+            com.android.purebilibili.core.util.Logger.d("HomeFeed", "网格列数变化 $feedGridColumns → $next，请求 column=$next")
+        }
+        feedGridColumns = next
+    }
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     private fun refreshUserInfoInBackground() {
         if (userInfoRefreshJob?.isActive == true) return
         userInfoRefreshJob = accountRequests.launch {
@@ -1950,8 +2132,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         val cached = HomeStartupFeedStore.read(context, key)
         if (cached.isEmpty()) return false
 
+<<<<<<< HEAD
         PluginManager.awaitPluginReady(BuiltinPluginIds.AD_FILTER)
         if (PluginManager.getEnabledPlugin(AdFilterPlugin::class)?.hasVideoTagRules() == true) return false
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         JsonPluginManager.initialize(context)
         val feedback = withContext(Dispatchers.IO) { TodayWatchFeedbackStore.getSnapshot(context) }
         val visible = withContext(Dispatchers.Default) {
@@ -2052,6 +2237,10 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             pageToFetch = pageToFetch,
             recommendRequestIndex = recommendRequestIndex,
             recommendSourceCursors = requestSourceCursors,
+<<<<<<< HEAD
+=======
+            columns = feedGridColumns,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             refreshCount = homeRefreshCount,
             isLoadMore = isLoadMore,
             isManualRefresh = isManualRefresh,
@@ -2074,7 +2263,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             refreshUserInfoInBackground()
         }
 
+<<<<<<< HEAD
         // Keep local rules off the UI dispatcher; opt-in tag rules additionally await archive metadata.
+=======
+        // Keep local rules off the UI dispatcher; tag metadata is resolved after the feed is visible.
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         val preparedHomeFeed = videoResult.getOrNull()?.let { videos ->
             withContext(Dispatchers.Default) {
                 prepareHomeFeedVideos(
@@ -2107,7 +2300,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             if (currentCategory == HomeCategory.RECOMMEND) {
                 val succeededSources = response.getOrNull()?.succeededSources.orEmpty()
                 if (succeededSources.isNotEmpty()) {
+<<<<<<< HEAD
                     recommendSourceCursors = requestSourceCursors.advance(succeededSources)
+=======
+                    recommendSourceCursors = requestSourceCursors.advance(
+                        succeededSources,
+                        response.getOrNull()?.nextSourceCursors.orEmpty(),
+                    )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 }
             }
             
@@ -2144,7 +2344,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                         keySelector = HomeFeedMergePolicy::keyOf,
                         requestVideos = currentCategoryState.videos,
                         filterRetainedVideos = { retained ->
+<<<<<<< HEAD
                             com.android.purebilibili.feature.plugin.filterVideoTagMatches(
+=======
+                            com.android.purebilibili.feature.plugin.filterVideoTagMatchesCachedAndPrefetch(
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                                 retained,
                                 bvid = { it.bvid },
                                 asVideoItem = { it },
@@ -2531,6 +2735,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         ensureAccountCurrent(identity)
         if (identity.mid != mid) return
         val context = getApplication<android.app.Application>()
+<<<<<<< HEAD
         val prefs = context.getSharedPreferences("following_cache", android.content.Context.MODE_PRIVATE)
         val cacheKey = "following_mids_$mid"
         val cacheTimeKey = "following_time_$mid"
@@ -2598,6 +2803,50 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             if (e is CancellationException) throw e
             com.android.purebilibili.core.util.Logger.e("HomeVM", " Error fetching following list", e)
         }
+=======
+        val cacheKey = "following_mids_$mid"
+        // 旧版时间戳可能对应缺页数据，仅复用旧名单作失败时的显示回退。
+        val cacheTimeKey = "following_complete_time_$mid"
+        val immutableMids = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val prefs = context.getSharedPreferences("following_cache", android.content.Context.MODE_PRIVATE)
+            val cached = prefs.getStringSet(cacheKey, null)?.mapNotNull { it.toLongOrNull() }?.toSet()
+            val age = System.currentTimeMillis() - prefs.getLong(cacheTimeKey, 0L)
+            if (cached != null && age in 0L until 3_600_000L) return@withContext cached.toImmutableSet()
+
+            val result = com.android.purebilibili.data.repository.fetchFollowingMidsPaged(
+                ensureSessionValid = { ensureAccountCurrent(identity) },
+                fetchPage = { page ->
+                    try {
+                        val response = com.android.purebilibili.core.network.NetworkModule.api.getFollowings(mid, page, 50)
+                        response.data?.takeIf { response.code == 0 }?.let { data ->
+                            com.android.purebilibili.data.repository.FollowingPageResult(
+                                mids = data.list.orEmpty().map { it.mid },
+                                total = data.total,
+                            )
+                        }
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (error: Exception) {
+                        Logger.e("HomeVM", "Failed to load following page $page", error)
+                        null
+                    }
+                },
+            )
+            if (result.complete) {
+                val stored = result.mids.map { it.toString() }.toSet()
+                ensureAccountCurrent(identity)
+                prefs.edit()
+                    .putStringSet(cacheKey, stored)
+                    .putLong(cacheTimeKey, System.currentTimeMillis())
+                    .apply()
+                result.mids.toImmutableSet()
+            } else {
+                (cached.orEmpty() + result.mids).takeIf { it.isNotEmpty() }?.toImmutableSet()
+            }
+        } ?: return
+        ensureAccountCurrent(identity)
+        _uiState.update { it.copy(followingMids = immutableMids) }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     // [Feature] Preview Video URL logic

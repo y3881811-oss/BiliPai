@@ -305,6 +305,11 @@
     <string name="w12_live_block_user_title">Block user</string>
     <string name="w12_live_block_user_uid_hint">User UID</string>
     <string name="w12_live_confirm_delete_rule">Delete this rule?</string>
+<<<<<<< HEAD
+=======
+    <string name="w12_live_block_image_only_danmaku">Block emoticon-only danmaku</string>
+    <string name="w12_live_block_image_only_danmaku_summary">Hide messages made only of emoticons. Messages with text and emoticons stay visible.</string>
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     <string name="w12_live_global_block">Global Blocking</string>
     <string name="w12_live_block_enabled">Blocking enabled</string>
     <string name="w12_live_block_disabled">Blocking disabled</string>
@@ -652,6 +657,10 @@
     <string name="w12_quality_select">Select quality</string>
     <string name="w12_pgm_followed_prefix_fmt">%1$s ✓</string>
     <string name="w12_pgm_now_playing_fmt">Now playing: %1$s</string>
+<<<<<<< HEAD
+=======
+    <string name="w12_pgm_now_playing_label">Now playing:</string>
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     <string name="w12_pgm_can_preview">Preview</string>
     <string name="w12_pgm_purchased">Purchased</string>
     <string name="w12_pgm_buy_to_watch">Purchase required</string>

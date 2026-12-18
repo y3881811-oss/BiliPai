@@ -40,6 +40,10 @@ import kotlinx.coroutines.withContext
 import com.android.purebilibili.feature.video.ui.pager.PORTRAIT_PLAYBACK_TARGET_QUALITY
 import com.android.purebilibili.feature.video.ui.pager.shouldUsePortraitParallelPlaybackBootstrap
 import kotlinx.coroutines.flow.first
+<<<<<<< HEAD
+=======
+import java.util.concurrent.ConcurrentHashMap
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import okhttp3.CacheControl
 import okhttp3.Request
 import java.io.InputStream
@@ -239,6 +243,10 @@ typealias CreatorCardStats = com.android.purebilibili.data.model.response.Creato
 object VideoRepository {
     private data class InitialPlayUrlKey(
         val accountScope: String,
+<<<<<<< HEAD
+=======
+        val generation: Long,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         val bvid: String,
         val cid: Long,
         val quality: Int,
@@ -253,7 +261,11 @@ object VideoRepository {
         val retainOriginalUrls: Boolean,
         val requestKind: PlayUrlRequestKind,
     )
+<<<<<<< HEAD
     private val initialPlayUrlRequests = OnDemandRequestCache<InitialPlayUrlKey, PlayUrlData?>(
+=======
+    private val initialPlayUrlRequests = OnDemandRequestCache<InitialPlayUrlKey, InitialPlayback?>(
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         maxEntries = 1,
         maxAgeMs = 0L
     )
@@ -303,6 +315,17 @@ object VideoRepository {
     private const val VERTICAL_VIDEO_CACHE_MAX_ENTRIES = 1_024
     private val verticalVideoCache = LruCache<String, Boolean>(VERTICAL_VIDEO_CACHE_MAX_ENTRIES)
 
+<<<<<<< HEAD
+=======
+    // 起播与补查共用同一个请求结果，补查先完成也可以在进度确认后读取。
+    internal class InitialPlayback(
+        val data: PlayUrlData,
+        val supplement: Deferred<PlayUrlData?>? = null,
+    )
+
+    private val pendingInitialPlayback = ConcurrentHashMap<InitialPlayUrlKey, InitialPlayback>()
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     // 横竖屏判定的预取调度：列表加载后后台并发预热，让详情页在转场开始前就能拿到结论。
     private val verticalPrefetchScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -475,6 +498,7 @@ object VideoRepository {
                 try {
                     val feedSources = session.feedSources
 <<<<<<< HEAD
+<<<<<<< HEAD
                     if (shouldPrimeBuvidForHomePreload(feedSources)) {
                         // 移动端推荐流可能依赖 buvid 会话，保留预热。
                         ensurePlaybackBuvid()
@@ -496,6 +520,16 @@ object VideoRepository {
 =======
                         preloading = true,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                    getHomeVideosInternal(
+                        idx = 0,
+                        refreshCount = com.android.purebilibili.core.store.DEFAULT_HOME_REFRESH_COUNT,
+                        columns = DEFAULT_HOME_FEED_COLUMNS,
+                        flush = HOME_FEED_FLUSH_DEFAULT,
+                        wideMobileCovers = wideMobileCovers,
+                        orderedSources = feedSources.toHomeFeedSources(),
+                        preloading = true,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     ).also { result ->
                         com.android.purebilibili.core.util.Logger.d(
                             "VideoRepo",
@@ -523,16 +557,37 @@ object VideoRepository {
         cid: Long,
         targetQuality: Int?,
         audioLang: String? = null
+<<<<<<< HEAD
     ): PlayUrlData? = withContext(Dispatchers.IO) {
+=======
+    ): PlayUrlData? = getInitialPlayback(bvid, cid, targetQuality, audioLang)?.data
+
+    internal suspend fun getInitialPlayback(
+        bvid: String,
+        cid: Long,
+        targetQuality: Int?,
+        audioLang: String?,
+    ): InitialPlayback? = withContext(Dispatchers.IO) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         if (bvid.isBlank() || cid <= 0L) return@withContext null
         TokenManager.awaitRestore()
         val isAutoHighestQuality = targetQuality != null && targetQuality >= 127
         val isVip = isPlaybackVip()
         val startQuality = resolveInitialStartQuality(targetQuality)
         val accountScope = videoPlaybackAccountScope()
+<<<<<<< HEAD
         val key = InitialPlayUrlKey(accountScope, bvid, cid, startQuality, audioLang)
         val result = initialPlayUrlRequests.getOrLoad(key) {
             if (!shouldSkipPlayUrlCache(isAutoHighestQuality, isVip, audioLang)) {
+=======
+        val key = InitialPlayUrlKey(
+            accountScope, TokenManager.accountIdentity.value.generation, bvid, cid, startQuality, audioLang,
+        )
+        val result = initialPlayUrlRequests.getOrLoad(key) {
+            if (!shouldSkipPlayUrlCache(isAutoHighestQuality, isVip, audioLang)) {
+                // 先取补查句柄，再读缓存。若其间补查完成，缓存已包含补齐的轨道。
+                val pending = pendingInitialPlayback[key]
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 val cached = PlayUrlCache.get(
                     bvid = bvid,
                     cid = cid,
@@ -540,7 +595,13 @@ object VideoRepository {
                     audioLang = audioLang,
                     accountScope = accountScope
                 )
+<<<<<<< HEAD
                 if (cached != null) return@getOrLoad cached
+=======
+                if (cached != null) {
+                    return@getOrLoad pending?.takeIf { it.data === cached } ?: InitialPlayback(cached)
+                }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             }
             val fetched = fetchPlaybackUrl(
                 bvid = bvid,
@@ -549,6 +610,7 @@ object VideoRepository {
                 audioLang = audioLang,
                 requestKind = PlayUrlRequestKind.INITIAL
             ) ?: return@getOrLoad null
+<<<<<<< HEAD
             if (accountScope != videoPlaybackAccountScope()) {
                 throw CancellationException("Playback account changed")
             }
@@ -560,6 +622,25 @@ object VideoRepository {
                 fetchPlayUrlWithWbiInternal(bvid, cid, missingQuality, audioLang)
             }
             if (accountScope != videoPlaybackAccountScope()) {
+=======
+            if (!key.isCurrent()) {
+                throw CancellationException("Playback account changed")
+            }
+            val needsBlockingSupplement = startQuality > 32 &&
+                shouldBlockForQualitySupplement(fetched.data, targetQuality)
+            val discoveredData = if (needsBlockingSupplement) {
+                supplementPlaybackQualities(fetched.data) { missingQuality ->
+                    if (!key.isCurrent()) {
+                        throw CancellationException("Playback account changed")
+                    }
+                    // 限时补查实际最高画质之下缺失的一档；失败时保留首次可播放结果。
+                    fetchPlayUrlWithWbiInternal(bvid, cid, missingQuality, audioLang)
+                }
+            } else {
+                fetched.data
+            }
+            if (!key.isCurrent()) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 throw CancellationException("Playback account changed")
             }
             if (shouldCachePlayUrlResult(
@@ -580,14 +661,58 @@ object VideoRepository {
                     accountScope = accountScope
                 )
             }
+<<<<<<< HEAD
             discoveredData
         }
         if (accountScope != videoPlaybackAccountScope()) {
+=======
+            if (!needsBlockingSupplement && startQuality > 32 &&
+                missingPlaybackQualityBelowHighest(discoveredData) != null
+            ) {
+                startQualitySupplement(key, discoveredData)
+            } else {
+                InitialPlayback(discoveredData)
+            }
+        }
+        if (!key.isCurrent()) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             throw CancellationException("Playback account changed")
         }
         result
     }
 
+<<<<<<< HEAD
+=======
+    private fun InitialPlayUrlKey.isCurrent(): Boolean =
+        generation == TokenManager.accountIdentity.value.generation && accountScope == videoPlaybackAccountScope()
+
+    private fun startQualitySupplement(key: InitialPlayUrlKey, initial: PlayUrlData): InitialPlayback {
+        val supplement = verticalPrefetchScope.async(start = CoroutineStart.LAZY) {
+            val enriched = supplementPlaybackQualities(initial) { quality ->
+                if (!key.isCurrent()) throw CancellationException("Playback account changed")
+                fetchPlayUrlWithWbiInternal(key.bvid, key.cid, quality, key.audioLang)
+            }
+            if (!key.isCurrent() || enriched === initial) return@async null
+            // 仅替换仍由本次请求持有的缓存，刷新、清理和禁止缓存的响应均不会被回填。
+            PlayUrlCache.put(
+                bvid = key.bvid,
+                cid = key.cid,
+                data = enriched,
+                quality = key.quality,
+                audioLang = key.audioLang,
+                accountScope = key.accountScope,
+                expectedData = initial,
+            )
+            enriched
+        }
+        val playback = InitialPlayback(initial, supplement)
+        pendingInitialPlayback[key] = playback
+        supplement.invokeOnCompletion { pendingInitialPlayback.remove(key, playback) }
+        supplement.start()
+        return playback
+    }
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     suspend fun getPortraitPlaybackDetails(
         bvid: String,
         aid: Long = 0,
@@ -700,6 +825,10 @@ object VideoRepository {
     internal suspend fun getHomeFeed(
         idx: Int = 0,
         refreshCount: Int = com.android.purebilibili.core.store.DEFAULT_HOME_REFRESH_COUNT,
+<<<<<<< HEAD
+=======
+        columns: Int = DEFAULT_HOME_FEED_COLUMNS,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         flush: Int = HOME_FEED_FLUSH_DEFAULT,
         hdFeedIndex: Int = idx,
         sourceCursors: HomeFeedSourceCursors? = null,
@@ -739,6 +868,10 @@ object VideoRepository {
             result = getHomeVideosInternal(
                 idx = idx,
                 refreshCount = refreshCount,
+<<<<<<< HEAD
+=======
+                columns = columns,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 flush = flush,
                 wideMobileCovers = wideMobileCovers,
                 orderedSources = session.feedSources.toHomeFeedSources(),
@@ -759,15 +892,23 @@ object VideoRepository {
     private suspend fun getHomeVideosInternal(
         idx: Int,
         refreshCount: Int,
+<<<<<<< HEAD
+=======
+        columns: Int,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         flush: Int,
         wideMobileCovers: Boolean,
         orderedSources: List<HomeFeedSource>,
         hdFeedIndex: Int = idx,
         sourceCursors: HomeFeedSourceCursors? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         preloading: Boolean = false,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+        preloading: Boolean = false,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     ): Result<HomeFeedPage> {
         try {
             fun cursorFor(source: HomeFeedSource): Int =
@@ -791,18 +932,41 @@ object VideoRepository {
                     HomeFeedSource.MOBILE -> {
                         val mobileIndex = sourceCursors?.indexFor(HomeFeedSource.MOBILE) ?: hdFeedIndex
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         if (preloading) ensurePlaybackBuvid()
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
                         val mobileResult = fetchMobileFeed(
                             idx = sourceIdx,
+=======
+                        if (preloading) ensurePlaybackBuvid()
+                        val mobileResult = fetchMobileFeed(
+                            idx = sourceIdx,
+                            columns = columns,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             flush = flush,
                             hdFeedIndex = mobileIndex,
                             wideMobileCovers = wideMobileCovers,
                             allowAnonymous = true,
+<<<<<<< HEAD
                         )
                         if (mobileResult.getOrNull()?.isNotEmpty() == true) {
                             Result.success(HomeFeedPage(mobileResult.getOrThrow(), setOf(HomeFeedSource.MOBILE)))
+=======
+                            refreshCount = refreshCount,
+                        )
+                        if (mobileResult.getOrNull()?.isNotEmpty() == true) {
+                            val videos = mobileResult.getOrThrow()
+                            Result.success(
+                                HomeFeedPage(
+                                    videos = videos,
+                                    sources = setOf(HomeFeedSource.MOBILE),
+                                    nextSourceCursors = resolveNextHomeFeedCursor(HomeFeedSource.MOBILE, videos)
+                                        ?.let { mapOf(HomeFeedSource.MOBILE to it) }
+                                        .orEmpty(),
+                                )
+                            )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         } else {
                             fetchWebFeed(idx, refreshCount).map {
                                 HomeFeedPage(
@@ -817,6 +981,7 @@ object VideoRepository {
                 }
             }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
             return coroutineScope {
                 val jobs = orderedSources.map { source ->
@@ -839,6 +1004,8 @@ object VideoRepository {
                 mergeOrderedHomeFeedResults(jobs.map { (source, deferred) -> source to deferred.await() })
             }
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             val results = collectHomeFeeds(orderedSources, initial = idx == 0) { source ->
                 val sourceIdx = cursorFor(source)
                 when (source) {
@@ -849,16 +1016,27 @@ object VideoRepository {
                         if (preloading) ensurePlaybackBuvid()
                         fetchMobileFeed(
                             idx = sourceIdx,
+<<<<<<< HEAD
+=======
+                            columns = columns,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             flush = flush,
                             hdFeedIndex = sourceCursors?.indexFor(source) ?: hdFeedIndex,
                             wideMobileCovers = wideMobileCovers,
                             allowAnonymous = true,
+<<<<<<< HEAD
+=======
+                            refreshCount = refreshCount,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                         )
                     }
                 }
             }
             return mergeOrderedHomeFeedResults(results)
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -931,10 +1109,18 @@ object VideoRepository {
     // 推荐凭证在签名前固定；查询参数与账号身份使用同一会话。
     private suspend fun fetchMobileFeed(
         idx: Int,
+<<<<<<< HEAD
+=======
+        columns: Int,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         flush: Int,
         hdFeedIndex: Int,
         wideMobileCovers: Boolean,
         allowAnonymous: Boolean,
+<<<<<<< HEAD
+=======
+        refreshCount: Int,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     ): Result<List<VideoItem>> {
         TokenManager.awaitRestore()
         val account = try {
@@ -955,13 +1141,21 @@ object VideoRepository {
         }
         if (token == null) {
             return if (allowAnonymous) {
+<<<<<<< HEAD
                 fetchHdMobileFeed(hdFeedIndex, null, session, wideMobileCovers)
+=======
+                fetchHdMobileFeed(hdFeedIndex, null, session, columns, flush)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             } else {
                 Result.failure(IllegalStateException(localizedString(R.string.w17_rec_need_mob_tok, "推荐账号需要移动端登录凭证，可重新登录或使用网页推荐")))
             }
         }
         if (platform == TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID_HD) {
+<<<<<<< HEAD
             return fetchHdMobileFeed(hdFeedIndex, token, session, wideMobileCovers)
+=======
+            return fetchHdMobileFeed(hdFeedIndex, token, session, columns, flush)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         }
         return try {
             var response = api.getMobileFeed(
@@ -969,8 +1163,13 @@ object VideoRepository {
                     idx = idx,
                     accessToken = token,
                     platform = platform,
+<<<<<<< HEAD
                     flush = flush,
                     wideMobileCovers = wideMobileCovers,
+=======
+                    columns = columns,
+                    flush = flush,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 ),
                 session,
             )
@@ -988,8 +1187,13 @@ object VideoRepository {
                                 idx = idx,
                                 accessToken = refreshedToken,
                                 platform = platform,
+<<<<<<< HEAD
                                 flush = flush,
                                 wideMobileCovers = wideMobileCovers,
+=======
+                                columns = columns,
+                                flush = flush,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             ),
                             session,
                         )
@@ -1012,10 +1216,20 @@ object VideoRepository {
         pageIndex: Int,
         accessToken: String?,
         session: AccountCookieSession,
+<<<<<<< HEAD
         wideMobileCovers: Boolean,
     ): Result<List<VideoItem>> {
         try {
             val params = buildSignedHomeHdCredentialFeedParams(pageIndex, accessToken, wideMobileCovers = wideMobileCovers)
+=======
+        columns: Int,
+        flush: Int,
+    ): Result<List<VideoItem>> {
+        try {
+            val params = buildSignedHomeHdCredentialFeedParams(
+                pageIndex, accessToken, columns = columns, flush = flush
+            )
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             val feedResp = api.getMobileFeedEncoded(params, session)
 
             if (feedResp.code != 0) {
@@ -1756,12 +1970,15 @@ object VideoRepository {
             hasAccessToken = !playbackAccessToken().isNullOrEmpty()
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
         val auto1080pEnabled = NetworkModule.appContext?.let { context ->
             runCatching { SettingsManager.getAuto1080p(context).first() }.getOrDefault(true)
         } ?: true
         
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         val params = buildPlayUrlWbiBaseParams(
             bvid = bvid,
             cid = cid,
@@ -1770,10 +1987,14 @@ object VideoRepository {
             tryLook = shouldRequestPlayUrlTryLook(
                 isLoggedIn = isLoggedIn,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 auto1080pEnabled = auto1080pEnabled
 =======
                 auto1080pEnabled = true
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                auto1080pEnabled = true
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             )
         )
 
@@ -1835,16 +2056,22 @@ object VideoRepository {
             // 仅包含手机端推荐流时预热设备激活，避免纯网页/PC 端冷启动阻塞首页请求。
             if (shouldPrimeBuvidForHomePreload(feedSources)) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 runCatching { ensurePlaybackBuvid() }
             }
             // 使用共享 WbiKeyManager（磁盘恢复已在启动任务中完成），避免再走私有 nav 链路。
             runCatching { WbiKeyManager.getWbiKeys() }
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 ensurePlaybackBuvid()
             }
             // 使用共享 WbiKeyManager（磁盘恢复已在启动任务中完成），避免再走私有 nav 链路。
             WbiKeyManager.getWbiKeys()
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         }
     }
 

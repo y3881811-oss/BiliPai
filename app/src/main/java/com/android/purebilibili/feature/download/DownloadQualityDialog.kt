@@ -100,7 +100,11 @@ fun DownloadQualityDialog(
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             AppTextButton(
+=======
+            AppDialogAction(
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 onClick = {
                     scope.launch { preferences.confirm(context, onQualitySelected) }
                 },

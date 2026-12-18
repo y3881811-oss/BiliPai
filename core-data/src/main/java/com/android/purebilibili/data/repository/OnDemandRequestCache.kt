@@ -98,6 +98,17 @@ class OnDemandRequestCache<Key : Any, Value>(
         }
     }
 
+<<<<<<< HEAD
+=======
+    /** 只收紧已完成结果的驻留数量；在途请求与等待者继续共用原任务。 */
+    internal fun limitCompletedEntries(limit: Int) {
+        require(limit > 0)
+        synchronized(lock) {
+            if (limit < cached.maxSize()) cached.resize(limit)
+        }
+    }
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun clearCompleted() {
         synchronized(lock) {
             cached.evictAll()

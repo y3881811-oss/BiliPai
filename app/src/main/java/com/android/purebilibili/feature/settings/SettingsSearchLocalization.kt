@@ -7,6 +7,10 @@ import com.android.purebilibili.R
 internal fun settingsSearchResultTitleResource(settingId: String): Int? = when (settingId) {
     "navigation.phone_dock_placement" -> R.string.navigation_dock_placement_title
     PROCESS_MEMORY_SETTING_ID -> R.string.process_memory_title
+<<<<<<< HEAD
+=======
+    COMMENT_BLOCK_SETTING_ID -> R.string.comment_block_title
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     AI_REPLY_FILTER_SETTING_ID -> R.string.ai_reply_filter_title
     SUB_REPLY_STYLE_SETTING_ID -> R.string.sub_reply_style_title
     "animation.predictive_back_enabled" -> R.string.animation_predictive_back_title
@@ -18,6 +22,10 @@ internal fun settingsSearchResultTitleResource(settingId: String): Int? = when (
     "animation.page_transition_style" -> R.string.animation_back_title
     "animation.back_preview_progress" -> R.string.animation_back_preview_title
     "animation.back_exit_direction" -> R.string.animation_exit_direction_title
+<<<<<<< HEAD
+=======
+    "animation.video_free_drag_return_enabled" -> R.string.animation_title_video_free_drag_return
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     "animation.header_blur_enabled" -> R.string.animation_title_header_blur
     "animation.progressive_top_blur_enabled" -> R.string.animation_title_progressive_blur
     "appearance.splash_icon_animation_enabled" -> R.string.appearance_splash_animation_title
@@ -53,6 +61,10 @@ internal fun settingsSearchResultTitleResource(settingId: String): Int? = when (
 internal fun settingsSearchResultSummaryResource(settingId: String): Int? = when (settingId) {
     "navigation.phone_dock_placement" -> R.string.navigation_dock_placement_summary
     PROCESS_MEMORY_SETTING_ID -> R.string.process_memory_summary
+<<<<<<< HEAD
+=======
+    COMMENT_BLOCK_SETTING_ID -> R.string.comment_block_summary
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     AI_REPLY_FILTER_SETTING_ID -> R.string.ai_reply_filter_description
     SUB_REPLY_STYLE_SETTING_ID -> R.string.sub_reply_style_summary
     CARD_REMOVAL_DISSOLVE_SETTING_ID -> R.string.animation_card_removal_dissolve_summary

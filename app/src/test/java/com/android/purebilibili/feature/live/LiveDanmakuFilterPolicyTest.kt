@@ -15,9 +15,19 @@ class LiveDanmakuFilterPolicyTest {
         userLevelKnown: Boolean = false,
         userRank: Int = 0,
         userRankKnown: Boolean = false,
+<<<<<<< HEAD
     ) = LiveDanmakuItem(
         text = text,
         uid = uid,
+=======
+        inlineEmotes: Map<String, com.android.purebilibili.data.model.response.LiveMessageEmote> = emptyMap(),
+        emoticon: com.android.purebilibili.data.model.response.LiveMessageEmote? = null,
+    ) = LiveDanmakuItem(
+        text = text,
+        uid = uid,
+        inlineEmotes = inlineEmotes,
+        emoticon = emoticon,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         userLevel = userLevel,
         userLevelKnown = userLevelKnown,
         userRank = userRank,
@@ -25,6 +35,78 @@ class LiveDanmakuFilterPolicyTest {
     )
 
     @Test
+<<<<<<< HEAD
+=======
+    fun `image only danmaku blocks only when the switch is enabled`() {
+        val item = item(text = "[热]", inlineEmotes = mapOf(
+            "[热]" to com.android.purebilibili.data.model.response.LiveMessageEmote("https://example.com/hot.png")
+        ))
+        val disabled = LiveDanmakuFilterPolicy()
+        assertFalse(disabled.blocks(item))
+
+        val enabled = LiveDanmakuFilterPolicy(blockImageOnlyDanmaku = true)
+        assertTrue(enabled.blocks(item.copy(text = "[热][热]")))
+        assertTrue(enabled.blocks(item.copy(text = " [热] ")))
+        assertFalse(enabled.blocks(item.copy(text = "看一下[热]")))
+        assertFalse(enabled.blocks(item.copy(text = "赛事", inlineEmotes = emptyMap())))
+        assertTrue(enabled.blocks(item.copy(text = "", emoticon = com.android.purebilibili.data.model.response.LiveMessageEmote("https://example.com/e.png"))))
+    }
+
+    @Test
+    fun `mixed text and emoticons remain visible but unknown square tokens do not block`() {
+        val resources = mapOf(
+            "[热]" to com.android.purebilibili.data.model.response.LiveMessageEmote("https://example.com/hot.png")
+        )
+        val filter = LiveDanmakuFilterPolicy(blockImageOnlyDanmaku = true)
+        assertFalse(filter.blocks(item(text = "热[热]", inlineEmotes = resources)))
+        assertFalse(filter.blocks(item(text = "[未知]", inlineEmotes = resources)))
+    }
+
+    @Test
+    fun `resolved room emote resources do not make ordinary or mixed text image only`() {
+        val hot = com.android.purebilibili.data.model.response.LiveMessageEmote("https://example.com/hot.png")
+        val filter = LiveDanmakuFilterPolicy(blockImageOnlyDanmaku = true)
+
+        // 房间表情解析后，普通文字没有资源，不应被表情屏蔽误杀。
+        assertFalse(filter.blocks(item(text = "普通文字", inlineEmotes = emptyMap())))
+
+        // 混合内容解析出资源后仍保留真实文字，不能按纯表情处理。
+        assertFalse(filter.blocks(item(text = "热[热]", inlineEmotes = mapOf("[热]" to hot))))
+
+        // 房间全局表情解析后的纯表情应被正确屏蔽。
+        assertTrue(filter.blocks(item(text = "[热]", inlineEmotes = mapOf("[热]" to hot))))
+    }
+
+    @Test
+    fun `resolver output feeding the filter keeps fullscreen ordinary danmaku visible`() {
+        // 对应 emitLiveChatItem 的顺序：先 resolve，再 blocks。全屏与聊天共用同一条 resolved 流。
+        val packages = listOf(
+            com.android.purebilibili.data.repository.LiveEmoticonPackage(
+                id = 1,
+                name = "test",
+                items = listOf(
+                    com.android.purebilibili.data.repository.LiveEmoticonItem(
+                        emoji = "[热]",
+                        url = "https://example.com/hot.png",
+                        dmType = 0,
+                        width = 128,
+                        height = 128,
+                    )
+                )
+            )
+        )
+        val resolver = LiveMessageEmoteResolver(packages)
+        val filter = LiveDanmakuFilterPolicy(blockImageOnlyDanmaku = true)
+
+        val ordinary = resolver.resolve(item(text = "普通弹幕"))
+        assertFalse(filter.blocks(ordinary))
+
+        val imageOnly = resolver.resolve(item(text = "[热]"))
+        assertTrue(filter.blocks(imageOnly))
+    }
+
+    @Test
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun `keyword and user rules independently block matching messages`() {
         val filter = LiveDanmakuFilterPolicy(
             LiveShieldInfo(

@@ -158,9 +158,13 @@ fun TopControlBar(
     topShortcut: (@Composable () -> Unit)? = null,
     onTopShortcutCapacityChanged: ((Boolean) -> Unit)? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     showUpperBar: Boolean = true,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    showUpperBar: Boolean = true,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 ) {
     val policy = resolveTopControlBarLayoutPolicy(
         isPortrait = isPortrait,
@@ -231,10 +235,15 @@ fun TopControlBar(
 
     val tabletopUpperHeight = com.android.purebilibili.core.util.LocalTabletopVideoHostHeightDp.current
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val tabletopLowerTop = com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp.current
         ?: tabletopUpperHeight
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val tabletopLowerTop = com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp.current
+        ?: tabletopUpperHeight
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val relocateSecondaryToTabletopLower = isFullscreen && !simplifiedPortrait && tabletopUpperHeight != null
     val showCommentBtn = onCommentClick != null &&
         showTopItem(com.android.purebilibili.core.store.FullscreenTopBarItem.COMMENT)
@@ -565,10 +574,13 @@ fun TopControlBar(
         if (relocateSecondaryToTabletopLower && tabletopUpperHeight != null) {
             Box(modifier = modifier.fillMaxSize()) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 topBarContent(Modifier.align(Alignment.TopCenter))
                 if (hasSecondaryActionRow) {
                     // 悬停全屏将次级互动快捷栏下沉到下半屏顶部，避免压住上半屏视频画面。
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 androidx.compose.animation.AnimatedVisibility(
                     visible = showUpperBar,
                     enter = androidx.compose.animation.fadeIn(OverlayChromeFadeSpec),
@@ -579,16 +591,23 @@ fun TopControlBar(
                 }
                 if (hasSecondaryActionRow) {
                     // 悬停全屏将次级互动快捷栏下沉到铰链下缘以下的常驻操控区，避免压住上半屏画面与物理铰链。
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     Box(
                         modifier = Modifier
                             .align(Alignment.TopCenter)
                             .fillMaxWidth()
 <<<<<<< HEAD
+<<<<<<< HEAD
                             .padding(top = tabletopUpperHeight + 12.dp)
 =======
                             .padding(top = (tabletopLowerTop ?: tabletopUpperHeight) + 12.dp)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+                            .padding(top = (tabletopLowerTop ?: tabletopUpperHeight) + 12.dp)
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                             .windowInsetsPadding(playerControlHorizontalInsets(isFullscreen, isPortrait)),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -608,11 +627,19 @@ internal fun PortraitPlayerAuthorRow(
     authorKey: String,
     authorName: String,
     authorFace: String,
+<<<<<<< HEAD
+=======
+    authorMid: Long = 0L,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     isFollowing: Boolean,
     followStatusKnown: Boolean,
     onFollowClick: () -> Unit,
     modifier: Modifier = Modifier,
     onAuthorClick: (() -> Unit)? = null,
+<<<<<<< HEAD
+=======
+    onOpenLiveRoom: ((String) -> Unit)? = null,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 ) {
     val followAction = rememberFollowActionWithConfirmation(
         targetKey = authorKey,
@@ -663,6 +690,16 @@ internal fun PortraitPlayerAuthorRow(
                 tapToCopyEnabled = false,
             )
         }
+<<<<<<< HEAD
+=======
+        if (authorMid > 0L) {
+            com.android.purebilibili.feature.video.ui.section.VideoOwnerLiveBadge(
+                ownerMid = authorMid,
+                modifier = Modifier.padding(start = 2.dp),
+                onOpenLiveRoom = onOpenLiveRoom,
+            )
+        }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         PlayerControlTextAction(
             text = when {
                 !followStatusKnown -> stringResource(R.string.w9v_follow_pending)

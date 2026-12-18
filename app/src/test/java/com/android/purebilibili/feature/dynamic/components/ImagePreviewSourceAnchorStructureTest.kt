@@ -28,9 +28,12 @@ class ImagePreviewSourceAnchorStructureTest {
         "feature/video/screen/VideoContentSection.kt",
         "feature/video/screen/TabletVideoLayout.kt",
 <<<<<<< HEAD
+<<<<<<< HEAD
         "feature/video/screen/TabletCinemaLayout.kt",
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         "feature/dynamic/DynamicDetailScreen.kt",
         "feature/dynamic/components/DynamicCommentSheet.kt",
         "feature/dynamic/components/DynamicSubReplyPreviewHost.kt",
@@ -87,9 +90,12 @@ class ImagePreviewSourceAnchorStructureTest {
             "feature/video/screen/VideoContentSection.kt",
             "feature/video/screen/TabletVideoLayout.kt",
 <<<<<<< HEAD
+<<<<<<< HEAD
             "feature/video/screen/TabletCinemaLayout.kt",
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             "feature/video/ui/components/VideoCommentSheetHost.kt",
             "feature/dynamic/DynamicDetailScreen.kt",
             "feature/dynamic/components/DynamicCommentSheet.kt",

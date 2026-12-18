@@ -9,6 +9,7 @@ import kotlin.test.assertTrue
 
 class ProgressiveTopChromePolicyTest {
     @Test
+<<<<<<< HEAD
     fun opaqueBackgroundProtectsChromeWithoutAnActiveBlur() {
         assertTrue(shouldUseOpaqueTopChromeBackground(false, false))
         assertFalse(shouldUseOpaqueTopChromeBackground(true, false))
@@ -19,6 +20,29 @@ class ProgressiveTopChromePolicyTest {
         val source = loadSource("feature/home/components/ProgressiveTopChrome.kt")
         assertTrue(source.contains("MaterialTheme.colorScheme.background.copy(alpha = 1f)"))
         assertTrue(source.contains(".then(modifier)"))
+=======
+    fun wallpaperRemainsWhenProgressiveBackdropDropsAndRecovers() {
+        val states = listOf(true, false, true).map { ready ->
+            resolveTopChromeFallback(
+                progressiveBlurActive = shouldUseBiliPaiProgressiveTopBlur(true, ready, sdkInt = 33),
+                headerBlurActive = false,
+                wallpaperVisible = true,
+            )
+        }
+        assertEquals(listOf(TopChromeFallback.NONE, TopChromeFallback.WALLPAPER, TopChromeFallback.NONE), states)
+    }
+
+    @Test
+    fun fallbackOnlyCoversInactiveChrome() {
+        assertEquals(TopChromeFallback.THEME, resolveTopChromeFallback(false, false))
+        assertEquals(TopChromeFallback.WALLPAPER, resolveTopChromeFallback(false, false, wallpaperVisible = true))
+        for (wallpaper in listOf(false, true)) {
+            assertEquals(TopChromeFallback.NONE, resolveTopChromeFallback(true, false, wallpaperVisible = wallpaper))
+            assertEquals(TopChromeFallback.NONE, resolveTopChromeFallback(false, true, wallpaperVisible = wallpaper))
+            assertEquals(TopChromeFallback.NONE, resolveTopChromeFallback(true, true, wallpaperVisible = wallpaper))
+            assertEquals(TopChromeFallback.NONE, resolveTopChromeFallback(false, false, liquidGlassActive = true, wallpaperVisible = wallpaper))
+        }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Test
@@ -63,6 +87,7 @@ class ProgressiveTopChromePolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun homeDynamicAndCommonListReuseTheSharedProgressiveTopBlur() {
         val homeHeader = loadSource("feature/home/components/HomeHeader.kt")
         val dynamicTopBar = loadSource("feature/dynamic/components/DynamicTopBar.kt")
@@ -133,6 +158,8 @@ class ProgressiveTopChromePolicyTest {
     }
 
     @Test
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun includedTabRowDoesNotLeaveProgressiveBlurExtensionBelowDock() {
         assertFalse(
             shouldExtendProgressiveTopBlurBelowTabs(
@@ -157,6 +184,7 @@ class ProgressiveTopChromePolicyTest {
         assertTrue(source.contains("(active || headerBlurActive)"))
     }
 
+<<<<<<< HEAD
     @Test
     fun searchAndWatchLaterCaptureScrollableContentInsteadOfAnEmptyHeader() {
         val search = loadSource("feature/search/SearchScreen.kt")
@@ -176,6 +204,8 @@ class ProgressiveTopChromePolicyTest {
         assertTrue(topicFillIndex > topicBackdropIndex)
     }
 
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     private fun loadSource(relativePath: String): String {
         return listOf(
             File("app/src/main/java/com/android/purebilibili/$relativePath"),

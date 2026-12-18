@@ -83,7 +83,10 @@ class VideoDetailPlayerCollapsePolicyTest {
             )
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
         assertFalse(
             resolveIsPlayerCollapsed(
@@ -93,7 +96,10 @@ class VideoDetailPlayerCollapsePolicyTest {
                 collapseTolerancePx = 10f
             )
         )
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Test

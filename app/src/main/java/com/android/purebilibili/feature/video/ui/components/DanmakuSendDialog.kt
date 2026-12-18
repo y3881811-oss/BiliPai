@@ -43,6 +43,10 @@ import androidx.compose.material.icons.outlined.Send
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 import androidx.compose.ui.platform.LocalContext
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 internal data class DanmakuSendSelectionState(
     val color: Int,
@@ -450,7 +454,11 @@ internal fun DanmakuCustomColorPickerDialog(
             }
         },
         confirmButton = {
+<<<<<<< HEAD
             AppTextButton(
+=======
+            AppDialogAction(
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 enabled = parsedColorArgb != null,
                 onClick = {
                     val confirmedRgb = (parsedColorArgb?.toInt() ?: pickerRgb) and 0xFFFFFF
@@ -461,7 +469,11 @@ internal fun DanmakuCustomColorPickerDialog(
             }
         },
         dismissButton = {
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss) {
+=======
+            AppDialogAction(onClick = onDismiss) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 AppText(stringResource(R.string.w9v_cancel))
             }
         }

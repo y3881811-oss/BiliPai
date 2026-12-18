@@ -2,12 +2,45 @@ package com.android.purebilibili.feature.bangumi
 
 import com.android.purebilibili.data.model.response.BangumiDetail
 import com.android.purebilibili.data.model.response.BangumiEpisode
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.data.model.response.UserStatus
+import com.android.purebilibili.data.model.response.WatchProgress
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class BangumiResumePolicyTest {
+<<<<<<< HEAD
+=======
+    @Test
+    fun `current episode prefers route then progress then first episode`() {
+        val detail = BangumiDetail(
+            episodes = listOf(
+                BangumiEpisode(id = 10L),
+                BangumiEpisode(id = 20L),
+            ),
+            section = listOf(
+                com.android.purebilibili.data.model.response.BangumiSection(
+                    episodes = listOf(BangumiEpisode(id = 30L))
+                )
+            ),
+            userStatus = UserStatus(progress = WatchProgress(lastEpId = 20L)),
+        )
+
+        assertEquals(30L, resolveBangumiCurrentEpisodeId(detail, routeEpisodeId = 30L))
+        assertEquals(20L, resolveBangumiCurrentEpisodeId(detail, routeEpisodeId = 999L))
+        assertEquals(
+            10L,
+            resolveBangumiCurrentEpisodeId(
+                detail.copy(userStatus = UserStatus()),
+                routeEpisodeId = 0L,
+            )
+        )
+    }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
     @Test
     fun `bangumi heartbeat allows initial zero progress while playing`() {

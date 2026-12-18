@@ -198,6 +198,10 @@ data class VideoItem(
     val title: String = "",
     val searchHighlightedTitle: String = "",
     val pic: String = "",
+<<<<<<< HEAD
+=======
+    val pic43: String = "",
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val owner: Owner = Owner(),
     val stat: Stat = Stat(),
     val tid: Int = 0,
@@ -291,6 +295,15 @@ data class RecommendationFeedbackMetadata(
     val param: String = "",
     val reasons: List<RecommendationFeedbackReason> = emptyList(),
     val supportsServerSync: Boolean = false,
+<<<<<<< HEAD
+=======
+    val trackId: String = "",
+    val spmid: String = "tm.recommend.0.0",
+    val creatorMid: Long = 0L,
+    val rid: Long = 0L,
+    val tagId: Long = 0L,
+    val reportData: String = "",
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 )
 
 @Serializable
@@ -389,6 +402,10 @@ data class RecommendItem(
     val goto: String? = null,
     val uri: String? = null,
     val pic: String? = null,
+<<<<<<< HEAD
+=======
+    @SerialName("pic_4_3") val pic43: String? = null,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val title: String? = null,
     val duration: Int? = null,
     val pubdate: Long? = null,
@@ -467,6 +484,10 @@ data class RecommendItem(
             cid = if (type == "av") cid ?: 0L else 0L,
             title = title ?: "",
             pic = pic ?: "",
+<<<<<<< HEAD
+=======
+            pic43 = pic43.orEmpty(),
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             owner = Owner(mid = owner?.mid ?: 0, name = owner?.name ?: "", face = owner?.face ?: ""),
             stat = Stat(
                 view = requestStatConvert(stat?.view),
@@ -532,6 +553,10 @@ data class PopularItem(
     val tid: Int = 0,
     val tname: String = "",
     val pic: String = "",
+<<<<<<< HEAD
+=======
+    @SerialName("cover43") val cover43: String = "",
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val title: String = "",
     val duration: Int = 0,
     val pubdate: Long = 0,
@@ -563,6 +588,10 @@ data class PopularItem(
             cid = cid,
             title = title,
             pic = pic,
+<<<<<<< HEAD
+=======
+            pic43 = cover43,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             owner = owner,
             stat = Stat(
                 view = stat.view,
@@ -699,6 +728,10 @@ data class DynamicRegionItem(
     val tid: Int = 0,
     val tname: String = "",
     val pic: String = "",
+<<<<<<< HEAD
+=======
+    @SerialName("cover43") val cover43: String = "",
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val title: String = "",
     val duration: Int = 0,
     val pubdate: Long = 0,
@@ -729,6 +762,10 @@ data class DynamicRegionItem(
             cid = cid,
             title = title,
             pic = pic,
+<<<<<<< HEAD
+=======
+            pic43 = cover43,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             owner = owner,
             stat = Stat(
                 view = stat.view,
@@ -821,6 +858,10 @@ data class MobileFeedItem(
     val recommendationReason: String = "",
     @SerialName("card_goto") val cardGoto: String = "",
     @SerialName("track_id") val trackId: String = "",
+<<<<<<< HEAD
+=======
+    @SerialName("dislike_report_data") val dislikeReportData: String = "",
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     @SerialName("ad_info") val adInfo: kotlinx.serialization.json.JsonElement? = null,
     /** 广告卡标记，官方 App 用 "cm" 表示商业推广。 */
     @SerialName("card_type") val cardType: String = "",
@@ -938,6 +979,14 @@ data class MobileFeedItem(
                 RecommendationFeedbackMetadata(
                     goto = feedbackGoto,
                     param = feedbackParam,
+<<<<<<< HEAD
+=======
+                    trackId = trackId,
+                    creatorMid = args?.upId ?: 0L,
+                    rid = (args?.rid ?: 0).toLong(),
+                    tagId = (args?.tid ?: 0).toLong(),
+                    reportData = dislikeReportData,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     reasons = threePointV2.flatMap { group ->
                         val type = when (group.type) {
                             "feedback" -> RecommendationFeedbackType.FEEDBACK

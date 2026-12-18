@@ -201,13 +201,22 @@ object TodayWatchFeedbackStore {
         }
     }
 
+<<<<<<< HEAD
     fun clear(context: Context) {
         synchronized(lock) {
+=======
+    fun clear(context: Context): Boolean {
+        return synchronized(lock) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             context
                 .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                 .edit()
                 .remove(KEY_PAYLOAD)
+<<<<<<< HEAD
                 .apply()
+=======
+                .commit()
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         }
     }
 }

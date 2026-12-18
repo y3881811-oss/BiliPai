@@ -29,6 +29,25 @@ internal fun formatDanmakuTimeOffsetLabel(offsetMs: Long): String {
     return String.format(java.util.Locale.US, "%s %.1fs", direction, seconds)
 }
 
+<<<<<<< HEAD
+=======
+internal enum class DanmakuReloadSource { ONLINE, LOCAL }
+
+/** 连续回收时，空时间线可能是上次回收的结果。换视频或重新加载时由会话重置。 */
+internal fun pendingDanmakuReload(
+    previous: DanmakuReloadSource?,
+    cid: Long,
+    local: Boolean,
+    hadDataOrLoad: Boolean,
+): DanmakuReloadSource? = when {
+    cid <= 0L -> null
+    previous != null -> previous
+    !hadDataOrLoad -> null
+    local -> DanmakuReloadSource.LOCAL
+    else -> DanmakuReloadSource.ONLINE
+}
+
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 internal enum class DanmakuSyncAction {
     None,
     PauseOnly,

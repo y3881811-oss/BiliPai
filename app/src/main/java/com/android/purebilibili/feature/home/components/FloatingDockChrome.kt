@@ -144,6 +144,11 @@ internal fun Modifier.biliPaiFloatingDockShell(
         )
 
     if (enabled && samplingBackdrop != null) {
+<<<<<<< HEAD
+=======
+        val glassQualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
+        val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         val gravityGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate()
         val surfaceColor = containerColor.copy(alpha = liquidGlassTuning.surfaceAlpha)
         val readabilityScrimColor = if (readabilitySurfaceColor != Color.Unspecified) {
@@ -183,6 +188,11 @@ internal fun Modifier.biliPaiFloatingDockShell(
             chromaticAberration = liquidGlassTuning.shellChromaticAberrationAmount,
             effectPaddingPx = effectPaddingPx,
             materialBlur = materialBlur,
+<<<<<<< HEAD
+=======
+            glassQualityTier = glassQualityTier,
+            isScrollingState = homeFeedScrolling,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         )
         val drawRim = remember(baseHighlight, highlightAlpha, shapeBlock) {
             val block: DrawScope.() -> Unit = {
@@ -294,6 +304,11 @@ internal fun Modifier.biliPaiFloatingDockCaptureSurface(
     val scrimAlpha = liquidGlassTuning.contentReadabilityScrimAlpha
     val shapeBlock = remember(shape) { { shape } }
     val materialBlur = rememberMaterialBackdropBlur(liquidGlassTuning)
+<<<<<<< HEAD
+=======
+    val glassQualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
+    val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val effects = rememberFloatingDockBackdropEffects(
         blurRadiusPx = blurRadiusPx,
         saturation = liquidGlassTuning.saturation,
@@ -303,6 +318,11 @@ internal fun Modifier.biliPaiFloatingDockCaptureSurface(
         chromaticAberration = liquidGlassTuning.shellChromaticAberrationAmount,
         effectPaddingPx = 0f,
         materialBlur = materialBlur,
+<<<<<<< HEAD
+=======
+        glassQualityTier = glassQualityTier,
+        isScrollingState = homeFeedScrolling,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     )
     val onDrawSurface = remember(surfaceColor, readabilityScrimColor, scrimAlpha) {
         val block: DrawScope.() -> Unit = {
@@ -333,6 +353,11 @@ private fun rememberFloatingDockBackdropEffects(
     chromaticAberration: Float,
     effectPaddingPx: Float,
     materialBlur: BackdropEffectScope.(Float) -> Unit,
+<<<<<<< HEAD
+=======
+    glassQualityTier: State<com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier>? = null,
+    isScrollingState: State<Boolean>? = null,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 ): BackdropEffectScope.() -> Unit = remember(
     blurRadiusPx,
     saturation,
@@ -342,6 +367,11 @@ private fun rememberFloatingDockBackdropEffects(
     chromaticAberration,
     effectPaddingPx,
     materialBlur,
+<<<<<<< HEAD
+=======
+    glassQualityTier,
+    isScrollingState,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 ) {
     {
         if (effectPaddingPx > 0f) {
@@ -353,13 +383,33 @@ private fun rememberFloatingDockBackdropEffects(
         ) {
             padding = maxOf(padding, refractionAmountPx)
         }
+<<<<<<< HEAD
         vibrancy(saturation)
         materialBlur(blurRadiusPx)
+=======
+        val qualityTier = glassQualityTier?.value
+        val isScrolling = isScrollingState?.value == true
+        vibrancy(saturation)
+        materialBlur(blurRadiusPx)
+        val targetDownscale = resolveLiquidGlassScrollDownscaleFactor(
+            blurRadiusPx = blurRadiusPx,
+            isScrolling = isScrolling,
+            qualityTier = qualityTier,
+        )
+        if (targetDownscale > downscaleFactor) {
+            downscaleFactor = targetDownscale
+        }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         if (shouldDrawLens) {
             lens(
                 refractionHeight = refractionHeightPx,
                 refractionAmount = refractionAmountPx,
                 chromaticAberration = chromaticAberration,
+<<<<<<< HEAD
+=======
+                qualityTier = qualityTier,
+                preferFastDispersion = isScrolling,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             )
         }
     }
@@ -378,6 +428,11 @@ internal fun BackdropEffectScope.homeIndicatorLens(
     shellScaleY: Float = 1f,
     chromaticBandHorizontal: Boolean = false,
     gapOnlyDispersion: Boolean = true,
+<<<<<<< HEAD
+=======
+    qualityTier: com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier? = null,
+    preferFastDispersion: Boolean = false,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 ) {
     val gapBandDp = resolveFloatingDockChromaticGapBand(
         indicatorHeight = restHeightDp,
@@ -393,6 +448,11 @@ internal fun BackdropEffectScope.homeIndicatorLens(
         chromaticAberration = resolveLiquidGlassIndicatorChromaticAberration(tuning),
         chromaticEdgeBand = if (gapOnlyDispersion) gapBandDp.dp.toPx() else null,
         chromaticBandHorizontal = chromaticBandHorizontal,
+<<<<<<< HEAD
+=======
+        qualityTier = qualityTier,
+        preferFastDispersion = preferFastDispersion,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     )
 }
 
@@ -436,8 +496,33 @@ internal fun Modifier.floatingDockIndicatorOptics(
     val latestHighlightAlpha = androidx.compose.runtime.rememberUpdatedState(highlightAlphaProvider)
     val latestShellScale = androidx.compose.runtime.rememberUpdatedState(shellScaleProvider)
     val shapeBlock = remember(shape) { { shape } }
+<<<<<<< HEAD
     val effects = remember(thickness, tuning, shellExtent, vertical, gapOnlyDispersion) {
         val block: BackdropEffectScope.() -> Unit = {
+=======
+    val glassQualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
+    val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
+    val effects = remember(
+        thickness,
+        tuning,
+        shellExtent,
+        vertical,
+        gapOnlyDispersion,
+        glassQualityTier,
+        homeFeedScrolling,
+    ) {
+        val block: BackdropEffectScope.() -> Unit = {
+            val isScrolling = homeFeedScrolling.value
+            val qualityTier = glassQualityTier.value
+            val targetDownscale = resolveLiquidGlassScrollDownscaleFactor(
+                blurRadiusPx = tuning.backdropBlurRadius.dp.toPx(),
+                isScrolling = isScrolling,
+                qualityTier = qualityTier,
+            )
+            if (targetDownscale > downscaleFactor) {
+                downscaleFactor = targetDownscale
+            }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             homeIndicatorLens(
                 restHeightDp = thickness.value,
                 progress = latestProgress.value(),
@@ -447,6 +532,11 @@ internal fun Modifier.floatingDockIndicatorOptics(
                 shellScaleY = latestShellScale.value(),
                 chromaticBandHorizontal = vertical,
                 gapOnlyDispersion = gapOnlyDispersion,
+<<<<<<< HEAD
+=======
+                qualityTier = qualityTier,
+                preferFastDispersion = isScrolling,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             )
         }
         block

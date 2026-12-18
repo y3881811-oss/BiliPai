@@ -388,11 +388,17 @@ private fun LiquidValueThumb(
 ) {
     val lensScale = (minOf(thumbSize.width, thumbSize.height) / 24.dp).coerceAtMost(1f)
 <<<<<<< HEAD
+<<<<<<< HEAD
     val surfaceModifier = if (opticsActive) {
 =======
     val lowBlurBudgetForced = com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
     val surfaceModifier = if (opticsActive && !lowBlurBudgetForced) {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+    val qualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current.value
+    val lowBlurBudgetForced = com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
+    val surfaceModifier = if (opticsActive && !lowBlurBudgetForced && qualityTier.allowsRefraction) {
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         Modifier
             .drawBackdrop(
                 backdrop = track,

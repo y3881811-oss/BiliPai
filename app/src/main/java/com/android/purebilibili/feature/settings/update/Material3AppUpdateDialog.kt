@@ -36,6 +36,10 @@ import com.android.purebilibili.core.ui.ContainerLevel
 import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
 import androidx.compose.ui.res.stringResource
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
 /** Material 3 renderer: native AlertDialog hierarchy and standard action buttons. */
 @Composable
@@ -85,7 +89,11 @@ internal fun Material3AppUpdateDialog(
         },
         confirmButton = {
             if (state.showPrimaryAction) {
+<<<<<<< HEAD
                 Button(
+=======
+                AppDialogAction(
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     onClick = actions.onPrimaryAction,
                     enabled = !isDownloading,
                     modifier = Modifier.appElasticPress(enabled = !isDownloading),

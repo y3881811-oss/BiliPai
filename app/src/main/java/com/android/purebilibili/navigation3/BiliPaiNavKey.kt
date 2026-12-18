@@ -1,6 +1,10 @@
 package com.android.purebilibili.navigation3
 
 import androidx.navigation3.runtime.NavKey
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.home.WallpaperPageZone
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.feature.settings.SettingsRootCategory
 import com.android.purebilibili.data.model.response.FavoriteSearchScope
 import kotlinx.serialization.Serializable
@@ -10,25 +14,45 @@ import kotlinx.serialization.json.JsonClassDiscriminator
 @JsonClassDiscriminator("nav_key_class")
 internal sealed interface BiliPaiNavKey : NavKey {
     val routeBase: String
+<<<<<<< HEAD
+=======
+    val wallpaperZone: WallpaperPageZone
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 
     @Serializable
     data object MainHost : BiliPaiNavKey {
         override val routeBase: String = "main_host"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object Home : BiliPaiNavKey {
         override val routeBase: String = "home"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.HOME
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object ListenVideo : BiliPaiNavKey {
         override val routeBase: String = "listen_video"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object Dynamic : BiliPaiNavKey {
         override val routeBase: String = "dynamic"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -37,11 +61,19 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val openId: Long = 0L,
     ) : BiliPaiNavKey {
         override val routeBase: String = "search"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object SearchTrending : BiliPaiNavKey {
         override val routeBase: String = "search_trending"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -49,11 +81,19 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val topicId: Long
     ) : BiliPaiNavKey {
         override val routeBase: String = "topic"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object Settings : BiliPaiNavKey {
         override val routeBase: String = "settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -61,73 +101,141 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val category: SettingsRootCategory,
     ) : BiliPaiNavKey {
         override val routeBase: String = "settings_category"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+    }
+
+    @Serializable
+    data class SettingsSection(
+        val detail: com.android.purebilibili.feature.settings.SettingsDetail,
+    ) : BiliPaiNavKey {
+        override val routeBase: String get() = "settings_section"
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object SettingsSearch : BiliPaiNavKey {
         override val routeBase: String = "settings_search"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object ProcessMemory : BiliPaiNavKey {
         override val routeBase: String = "process_memory"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object PerformanceHistory : BiliPaiNavKey {
         override val routeBase: String = "performance_history"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object OpenSourceLicenses : BiliPaiNavKey {
         override val routeBase: String = "open_source_licenses"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object AppearanceSettings : BiliPaiNavKey {
         override val routeBase: String = "appearance_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object HomeSettings : BiliPaiNavKey {
         override val routeBase: String = "home_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object IconSettings : BiliPaiNavKey {
         override val routeBase: String = "icon_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object AnimationSettings : BiliPaiNavKey {
         override val routeBase: String = "animation_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object PlaybackSettings : BiliPaiNavKey {
         override val routeBase: String = "playback_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object PermissionSettings : BiliPaiNavKey {
         override val routeBase: String = "permission_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
     @Serializable
     data object SpacePrivacySettings : BiliPaiNavKey {
         override val routeBase: String = "space_privacy_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
     @Serializable
     data object LoginActivitySettings : BiliPaiNavKey {
         override val routeBase: String = "login_activity_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
     @Serializable
     data object MessageNotificationSettings : BiliPaiNavKey {
         override val routeBase: String = "message_notification_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object CustomPushSettings : BiliPaiNavKey {
         override val routeBase: String = "custom_push_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -135,26 +243,46 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val importUrl: String? = null
     ) : BiliPaiNavKey {
         override val routeBase: String = "plugins_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data class BuiltinPluginSettings(val pluginId: String) : BiliPaiNavKey {
         override val routeBase: String = "builtin_plugin_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data class JsonPluginEditor(val pluginId: String? = null) : BiliPaiNavKey {
         override val routeBase: String = "json_plugin_editor"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object PluginSkinCatalog : BiliPaiNavKey {
         override val routeBase: String = "plugin_skin_catalog"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object ContentFilterHistory : BiliPaiNavKey {
         override val routeBase: String = "content_filter_history"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -162,6 +290,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val pluginId: String
     ) : BiliPaiNavKey {
         override val routeBase: String = "js_plugin"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -169,81 +301,145 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val launchId: String
     ) : BiliPaiNavKey {
         override val routeBase: String = "external_media"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object BottomBarSettings : BiliPaiNavKey {
         override val routeBase: String = "bottom_bar_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object SettingsShare : BiliPaiNavKey {
         override val routeBase: String = "settings_share"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object WebDavBackup : BiliPaiNavKey {
         override val routeBase: String = "webdav_backup"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object TipsSettings : BiliPaiNavKey {
         override val routeBase: String = "tips_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object KeyboardShortcutsSettings : BiliPaiNavKey {
         override val routeBase: String = "keyboard_shortcuts_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object GamepadControlSettings : BiliPaiNavKey {
         override val routeBase: String = "gamepad_control_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object BlockedListSettings : BiliPaiNavKey {
         override val routeBase: String = "blocked_list_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object CommentFraudHistorySettings : BiliPaiNavKey {
         override val routeBase: String = "comment_fraud_history_settings"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object Login : BiliPaiNavKey {
         override val routeBase: String = "login"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object Profile : BiliPaiNavKey {
         override val routeBase: String = "profile"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.OWNED_HEADER
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object ProfileAccountEdit : BiliPaiNavKey {
         override val routeBase: String = "profile_account_edit"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data class AccountLedger(val kind: com.android.purebilibili.data.model.AccountLedgerKind) : BiliPaiNavKey {
         override val routeBase: String = "account_ledger"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.DETAIL
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data class AicuQuery(val uid: Long = 0L, val category: String = "COMMENT") : BiliPaiNavKey {
         override val routeBase: String = "aicu"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.DETAIL
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object History : BiliPaiNavKey {
         override val routeBase: String = "history"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object PersonalRecap : BiliPaiNavKey {
         override val routeBase: String = "personal_recap"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -252,31 +448,55 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val stats: com.android.purebilibili.feature.list.PersonalVideoRecapStats,
     ) : BiliPaiNavKey {
         override val routeBase: String = "personal_recap_ups"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data class HistorySearch(val query: String = "") : BiliPaiNavKey {
         override val routeBase: String = "history_search"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object Favorite : BiliPaiNavKey {
         override val routeBase: String = "favorite"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data class FavoritePgc(val cinema: Boolean) : BiliPaiNavKey {
         override val routeBase: String = "favorite"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object FavoriteSubscribed : BiliPaiNavKey {
         override val routeBase: String = "favorite_subscribed"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object Subscriptions : BiliPaiNavKey {
         override val routeBase: String = "subscriptions"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -286,6 +506,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val subscribed: Boolean = false,
     ) : BiliPaiNavKey {
         override val routeBase: String = "favorite_search"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -295,21 +519,37 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val isCoinArchive: Boolean = false,
     ) : BiliPaiNavKey {
         override val routeBase: String = "liked_videos"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object WatchLater : BiliPaiNavKey {
         override val routeBase: String = "watch_later"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data class WatchLaterSearch(val query: String = "") : BiliPaiNavKey {
         override val routeBase: String = "watch_later_search"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object Onboarding : BiliPaiNavKey {
         override val routeBase: String = "onboarding"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -318,6 +558,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val fans: Boolean = false,
     ) : BiliPaiNavKey {
         override val routeBase: String = if (fans) "fans" else "following"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -327,8 +571,15 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val count: Long = 0L,
     ) : BiliPaiNavKey {
         override val routeBase: String = "upower_rank"
+<<<<<<< HEAD
         companion object : BiliPaiNavKey {
             override val routeBase: String = "upower_rank"
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+        companion object : BiliPaiNavKey {
+            override val routeBase: String = "upower_rank"
+            override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         }
     }
 
@@ -339,14 +590,25 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val count: Long = 0L,
     ) : BiliPaiNavKey {
         override val routeBase: String = "member_guard"
+<<<<<<< HEAD
         companion object : BiliPaiNavKey {
             override val routeBase: String = "member_guard"
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+        companion object : BiliPaiNavKey {
+            override val routeBase: String = "member_guard"
+            override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         }
     }
 
     @Serializable
     data object DownloadList : BiliPaiNavKey {
         override val routeBase: String = "download_list"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -354,21 +616,37 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val taskId: String
     ) : BiliPaiNavKey {
         override val routeBase: String = "offline_video"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object LiveList : BiliPaiNavKey {
         override val routeBase: String = "live_list"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object LiveSearch : BiliPaiNavKey {
         override val routeBase: String = "live_search"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object LiveArea : BiliPaiNavKey {
         override val routeBase: String = "live_area"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -380,47 +658,83 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val openId: Long = 0L
     ) : BiliPaiNavKey {
         override val routeBase: String = "live_area_detail"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object LiveMatch : BiliPaiNavKey {
         override val routeBase: String = "live_match"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     /** 原生比赛详情页，cid 为比赛 id（x/esports/match/info）。 */
     @Serializable
     data class MatchInfo(val cid: Long) : BiliPaiNavKey {
         override val routeBase: String = "match_info"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object LiveFollowing : BiliPaiNavKey {
         override val routeBase: String = "live_following"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object Inbox : BiliPaiNavKey {
         override val routeBase: String = "inbox"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object ReplyMe : BiliPaiNavKey {
         override val routeBase: String = "message/reply_me"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object AtMe : BiliPaiNavKey {
         override val routeBase: String = "message/at_me"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object LikeMe : BiliPaiNavKey {
         override val routeBase: String = "message/like_me"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object SystemNotice : BiliPaiNavKey {
         override val routeBase: String = "message/system_notice"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -431,11 +745,19 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val userFace: String = ""
     ) : BiliPaiNavKey {
         override val routeBase: String = "chat"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data object Partition : BiliPaiNavKey {
         override val routeBase: String = "partition"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -449,6 +771,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val openId: Long = 0L
     ) : BiliPaiNavKey {
         override val routeBase: String = "story"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -461,6 +787,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val collectionTitle: String = "",
     ) : BiliPaiNavKey {
         override val routeBase: String = "audio_mode"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -473,6 +803,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val sharedElementTransition: Boolean = false
     ) : BiliPaiNavKey {
         override val routeBase: String = "season_series_detail"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -480,6 +814,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val initialType: Int = 1
     ) : BiliPaiNavKey {
         override val routeBase: String = "bangumi"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -492,11 +830,19 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val mediaId: Long = 0L,
     ) : BiliPaiNavKey {
         override val routeBase: String = "bangumi/play"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
     data class WeeklySeries(val number: Int? = null) : BiliPaiNavKey {
         override val routeBase: String = "weekly_series"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -507,6 +853,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val showVideos: Boolean = false,
     ) : BiliPaiNavKey {
         override val routeBase: String = "bgm_detail"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.DETAIL
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -514,6 +864,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val sid: Long
     ) : BiliPaiNavKey {
         override val routeBase: String = "music"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.DETAIL
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -523,6 +877,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val cid: Long
     ) : BiliPaiNavKey {
         override val routeBase: String = "native_music"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -547,6 +905,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val suppressPortraitAutoEnter: Boolean = false,
     ) : BiliPaiNavKey {
         override val routeBase: String = "video"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -556,6 +918,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val currentArticleId: Long = 0L,
     ) : BiliPaiNavKey {
         override val routeBase: String = "article_collection"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.DETAIL
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -566,6 +932,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val commentTargetRpid: Long = 0L,
     ) : BiliPaiNavKey {
         override val routeBase: String = "article"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.DETAIL
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -576,6 +946,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val openComments: Boolean = false,
     ) : BiliPaiNavKey {
         override val routeBase: String = "dynamic_detail"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.DETAIL
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -587,6 +961,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val enterUri: String = ""
     ) : BiliPaiNavKey {
         override val routeBase: String = "comment_detail"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.DETAIL
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -595,6 +973,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val targetBvid: String = "",
     ) : BiliPaiNavKey {
         override val routeBase: String = "space"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.OWNED_HEADER
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -605,6 +987,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val collectionId: Long = 0L,
     ) : BiliPaiNavKey {
         override val routeBase: String = "space_web_videos"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -613,6 +999,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val name: String = ""
     ) : BiliPaiNavKey {
         override val routeBase: String = "category"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.BROWSING
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -623,6 +1013,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val uname: String = ""
     ) : BiliPaiNavKey {
         override val routeBase: String = "live"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -632,6 +1026,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val mediaId: Long = 0L,
     ) : BiliPaiNavKey {
         override val routeBase: String = "bangumi"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.DETAIL
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -640,6 +1038,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val title: String = ""
     ) : BiliPaiNavKey {
         override val routeBase: String = "bangumi_review"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.DETAIL
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -650,6 +1052,10 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val mobileUserAgent: Boolean = false,
     ) : BiliPaiNavKey {
         override val routeBase: String = "web"
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 
     @Serializable
@@ -657,5 +1063,9 @@ internal sealed interface BiliPaiNavKey : NavKey {
         val route: String
     ) : BiliPaiNavKey {
         override val routeBase: String = route.substringBefore("?").substringBefore("/")
+<<<<<<< HEAD
+=======
+        override val wallpaperZone: WallpaperPageZone get() = WallpaperPageZone.EXCLUDED
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     }
 }

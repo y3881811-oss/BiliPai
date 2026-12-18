@@ -2,7 +2,10 @@ package com.android.purebilibili.feature.video.ui.section
 
 import android.content.Context
 import android.content.res.Configuration
+<<<<<<< HEAD
 import android.view.TextureView
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -33,9 +36,13 @@ import com.android.purebilibili.core.util.AppWindowAdaptiveInfo
 import com.android.purebilibili.core.util.FormatUtils
 import com.android.purebilibili.core.util.HapticType
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+import com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 import com.android.purebilibili.core.util.LocalTabletopVideoHostHeightDp
 import com.android.purebilibili.core.util.resolvePlayerTabletopLayoutPolicy
 import com.android.purebilibili.core.util.toUserFriendlyMessage
@@ -84,6 +91,10 @@ import kotlinx.coroutines.withContext
  */
 @Stable
 internal class VideoPlayerSuccessOverlayRuntime(
+<<<<<<< HEAD
+=======
+    val videoPageStoryEnabled: Boolean,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val context: Context,
     val scope: CoroutineScope,
     val settingsScope: CoroutineScope,
@@ -92,6 +103,10 @@ internal class VideoPlayerSuccessOverlayRuntime(
     val adaptiveInfo: AppWindowAdaptiveInfo,
     val playerInsightMode: PlayerSettingsStore.PlayerInsightMode,
     val measuredPlayerViewportSize: MutableState<IntSize>,
+<<<<<<< HEAD
+=======
+    val playerHostSizePx: IntSize,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     val uiLayoutWidthDp: Int,
     val showControls: Boolean,
     val onShowControlsChange: (Boolean) -> Unit,
@@ -181,6 +196,7 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
     )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     val tabletopOverlayHeightDp = if (runtime.tabletopPlayback) {
 =======
     val tabletopPolicy = if (runtime.tabletopPlayback) {
@@ -188,11 +204,18 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
         val hostWidthPx = runtime.measuredPlayerViewportSize.value.width.takeIf { it > 0 }
             ?: with(runtime.localDensity) { runtime.configuration.screenWidthDp.dp.roundToPx() }
         val hostHeightPx = runtime.measuredPlayerViewportSize.value.height.takeIf { it > 0 }
+=======
+    val tabletopPolicy = if (runtime.tabletopPlayback) {
+        val hostWidthPx = runtime.playerHostSizePx.width.takeIf { it > 0 }
+            ?: with(runtime.localDensity) { runtime.configuration.screenWidthDp.dp.roundToPx() }
+        val hostHeightPx = runtime.playerHostSizePx.height.takeIf { it > 0 }
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             ?: with(runtime.localDensity) { runtime.configuration.screenHeightDp.dp.roundToPx() }
         resolvePlayerTabletopLayoutPolicy(
             foldPosture = runtime.adaptiveInfo.posture,
             hingeOrientation = runtime.adaptiveInfo.foldingFeature.hingeOrientation,
             hingeTopPx = runtime.adaptiveInfo.foldingFeature.hingeBounds?.top?.minus(runtime.playerTopInWindowPx),
+<<<<<<< HEAD
 <<<<<<< HEAD
             windowWidthPx = hostWidthPx,
             windowHeightPx = hostHeightPx,
@@ -203,6 +226,8 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
     CompositionLocalProvider(
         LocalTabletopVideoHostHeightDp provides tabletopOverlayHeightDp,
 =======
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             hingeBottomPx = runtime.adaptiveInfo.foldingFeature.hingeBounds?.bottom?.minus(runtime.playerTopInWindowPx),
             windowWidthPx = hostWidthPx,
             windowHeightPx = hostHeightPx,
@@ -215,16 +240,23 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
     CompositionLocalProvider(
         LocalTabletopVideoHostHeightDp provides tabletopOverlayHeightDp,
         LocalTabletopLowerControlTopDp provides tabletopLowerControlTopDp,
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
+=======
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     ) {
         VideoPlayerOverlayHost(
             panelViewport = runtime.panelViewport.takeIf { runtime.panelAvoidanceEnabled },
             levelGestureActive = runtime.shouldShowLevelIndicator,
+<<<<<<< HEAD
             pageBackdropProvider = {
                 runtime.pageBackdropCapture.readyBackdrop.takeIf {
                     runtime.playerViewProvider()?.videoSurfaceView is TextureView
                 }
             },
+=======
+            pageBackdropProvider = { runtime.pageBackdropCapture.readyBackdrop },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
@@ -335,6 +367,10 @@ private fun VideoPlayerOverlayContentBridge(
             !isPortraitFullscreen &&
             runtime.gestureMode == VideoGestureMode.None,
         isFullscreen = isFullscreen,
+<<<<<<< HEAD
+=======
+        singleVideoFullscreen = isFullscreen && !isPortraitFullscreen,
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         currentQualityLabel = uiState.qualityLabels.getOrNull(uiState.qualityIds.indexOf(displayedQualityId)) ?: "自动",
         qualityLabels = uiState.qualityLabels,
         qualityIds = uiState.qualityIds,
@@ -584,7 +620,11 @@ private fun VideoPlayerOverlayContentBridge(
         onSetAbLoopPointA = runtime.abLoopController.setPointA,
         onSetAbLoopPointB = runtime.abLoopController.setPointB,
         onClearAbLoop = runtime.abLoopController.clear,
+<<<<<<< HEAD
         onPortraitFullscreen = actions.onPortraitFullscreen,
+=======
+        onPortraitFullscreen = actions.onPortraitFullscreen.takeIf { runtime.videoPageStoryEnabled },
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         onPipClick = actions.onPipClick,
         onSeekStart = { runtime.danmakuManager.prepareForSeekScrub() },
         onSeekDragStart = { position ->

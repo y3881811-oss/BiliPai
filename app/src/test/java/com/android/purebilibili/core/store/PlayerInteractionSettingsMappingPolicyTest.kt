@@ -17,6 +17,44 @@ import kotlin.test.assertTrue
 class PlayerInteractionSettingsMappingPolicyTest {
 
     @Test
+<<<<<<< HEAD
+=======
+    fun disablingVideoPageFeedPreservesDirectEntryAndIndependentStartupChoice() {
+        val prefs = mutablePreferencesOf(
+            SettingsManager.KEY_AUTO_PORTRAIT_FULLSCREEN to true,
+            booleanPreferencesKey("launch_to_portrait_feed_on_startup") to true
+        )
+        assertTrue(mapPlayerInteractionSettingsFromPreferences(prefs).directPortraitStoryEntry)
+        prefs[SettingsManager.KEY_VIDEO_PAGE_STORY] = false
+        val disabled = mapPlayerInteractionSettingsFromPreferences(prefs)
+        assertFalse(disabled.videoPageStoryEnabled)
+        assertFalse(disabled.directPortraitStoryEntry)
+        assertTrue(disabled.launchToPortraitFeedOnStartup)
+        prefs[SettingsManager.KEY_VIDEO_PAGE_STORY] = true
+        assertTrue(mapPlayerInteractionSettingsFromPreferences(prefs).directPortraitStoryEntry)
+    }
+
+    @Test
+    fun collapseRuleEditsPreserveTheOtherDirectionAndRoundTrip() {
+        for (portrait in PlayerCollapseRule.entries) {
+            for (landscape in PlayerCollapseRule.entries) {
+                val mode = PortraitPlayerCollapseMode.OFF
+                    .withRule(true, portrait)
+                    .withRule(false, landscape)
+                val reversed = PortraitPlayerCollapseMode.BOTH
+                    .withRule(false, landscape)
+                    .withRule(true, portrait)
+                assertEquals(mode, reversed)
+                val restored = SettingsManager.resolvePortraitPlayerCollapseModePreference(mode.value, null)
+                assertEquals(portrait, restored.portrait)
+                assertEquals(landscape, restored.landscape)
+                assertEquals(PlayerCollapseRule.ALWAYS in listOf(portrait, landscape), restored.allowsAutoPause)
+            }
+        }
+    }
+
+    @Test
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     fun populatedPreferences_mapAndNormalizeInteractionSettings() {
         val prefs = mutablePreferencesOf(
             floatPreferencesKey("gesture_sensitivity") to 2.8f,
