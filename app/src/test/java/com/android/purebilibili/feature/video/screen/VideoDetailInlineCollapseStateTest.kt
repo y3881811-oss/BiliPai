@@ -10,7 +10,10 @@ import kotlin.test.assertTrue
 class VideoDetailInlineCollapseStateTest {
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun transientZeroTravelDoesNotLoseProgressOrIssuePlaybackCommands() {
         val state = InlinePortraitPlayerCollapseState(initialOffsetPx = -100f)
         val commands = mutableListOf<Boolean>()
@@ -115,7 +118,10 @@ class VideoDetailInlineCollapseStateTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun switchingBetweenIntroAndCommentsKeepsPartialCollapseAndNextDragContinues() {
         val state = InlinePortraitPlayerCollapseState(initialOffsetPx = -120f)
         // Both tabs share one player. Their different list positions must not reset it.

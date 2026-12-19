@@ -265,9 +265,13 @@ import top.yukonga.miuix.kmp.blur.Backdrop as MiuixBackdrop
 import com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource
 import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 internal enum class MusicGlassMaterialMode {
     LIQUID,
@@ -3255,12 +3259,17 @@ private fun ImmersiveBottomQueueShelf(
             title = { AppText(stringResource(R.string.pm_aud_clear_queue_title)) },
             text = { AppText(stringResource(R.string.pm_aud_clear_queue_msg)) },
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = { onQueueClear(); confirmClear = false }) { AppText(stringResource(R.string.pm_aud_clear_queue)) } },
             dismissButton = { AppTextButton(onClick = { confirmClear = false }) { AppText(stringResource(R.string.common_cancel)) } },
 =======
             confirmButton = { AppDialogAction(onClick = { onQueueClear(); confirmClear = false }) { AppText(stringResource(R.string.pm_aud_clear_queue)) } },
             dismissButton = { AppDialogAction(onClick = { confirmClear = false }) { AppText(stringResource(R.string.common_cancel)) } },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            confirmButton = { AppDialogAction(onClick = { onQueueClear(); confirmClear = false }) { AppText(stringResource(R.string.pm_aud_clear_queue)) } },
+            dismissButton = { AppDialogAction(onClick = { confirmClear = false }) { AppText(stringResource(R.string.common_cancel)) } },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
     }
 }
@@ -3342,10 +3351,14 @@ private fun MusicQueueActionButton(
                 }
             },
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = { expanded = false }) { AppText(stringResource(R.string.common_close)) } },
 =======
             confirmButton = { AppDialogAction(onClick = { expanded = false }) { AppText(stringResource(R.string.common_close)) } },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            confirmButton = { AppDialogAction(onClick = { expanded = false }) { AppText(stringResource(R.string.common_close)) } },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
     }
 }

@@ -4,9 +4,13 @@ import androidx.compose.animation.core.TargetBasedAnimation
 import androidx.compose.animation.core.VectorConverter
 import org.junit.Assert.assertEquals
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import org.junit.Assert.assertFalse
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import org.junit.Assert.assertFalse
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
@@ -48,6 +52,7 @@ class NavigationReturnLandingTest {
     @Test
     fun videoCardLandingResolvesLayoutTravelAndKeepsControlFallback() {
 <<<<<<< HEAD
+<<<<<<< HEAD
         // 视频卡片按布局取与引擎一致的振幅：双列瓦片在 360dp 下是 1.1dp，而非旧固定 3dp。
         assertEquals(
             1.1f,
@@ -56,6 +61,11 @@ class NavigationReturnLandingTest {
         assertEquals(
             1.45f,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        // 视频卡片按布局取与引擎一致的振幅：双列瓦片在 360dp 下是 1.45dp，而非额外放大。
+        assertEquals(
+            1.45f,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             resolveNavigationReturnLandingEdgeTravelDp(
                 NavigationReturnLandingStyle.VIDEO_CARD,
                 longestEdgeDp = 360f,
@@ -66,10 +76,14 @@ class NavigationReturnLandingTest {
         // 未携带布局的系统接口调用回落到样式固定值；CONTROL 永远保持固定行程。
         assertEquals(
 <<<<<<< HEAD
+<<<<<<< HEAD
             3f,
 =======
             2.4f,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            2.4f,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             resolveNavigationReturnLandingEdgeTravelDp(
                 NavigationReturnLandingStyle.VIDEO_CARD,
                 longestEdgeDp = 360f,
@@ -79,10 +93,14 @@ class NavigationReturnLandingTest {
         )
         assertEquals(
 <<<<<<< HEAD
+<<<<<<< HEAD
             1.5f,
 =======
             2.6f,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            2.6f,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             resolveNavigationReturnLandingEdgeTravelDp(
                 NavigationReturnLandingStyle.CONTROL,
                 longestEdgeDp = 360f,
@@ -91,7 +109,10 @@ class NavigationReturnLandingTest {
             0.0001f,
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         assertEquals(
             1.8f,
             resolveNavigationReturnLandingEdgeTravelDp(
@@ -203,7 +224,10 @@ class NavigationReturnLandingTest {
         assertEquals(1f, resolveNavigationLandingVelocityScale(Float.NaN), 0.001f)
         assertTrue(resolveNavigationLandingVelocityScale(2.5f) > 1.2f)
         assertEquals(1.38f, resolveNavigationLandingVelocityScale(10f), 0.001f)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     @Test
@@ -220,7 +244,10 @@ class NavigationReturnLandingTest {
         assertNull(landing.event)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun immediateReturnLandingPlaysWhileReturningParentIsStillCoveredNearTop() {
@@ -276,5 +303,8 @@ class NavigationReturnLandingTest {
             ),
         )
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

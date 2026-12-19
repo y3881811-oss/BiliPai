@@ -8,6 +8,7 @@ class PlaybackHeartbeatPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun `heartbeat fields use official web form shape`() {
         val fields = buildPlaybackHeartbeatFields(
             bvid = "BV1test",
@@ -37,6 +38,8 @@ class PlaybackHeartbeatPolicyTest {
         assertEquals("csrf-token", fields["csrf"])
         assertFalse(fields.containsKey("csrf_token"))
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun `heartbeat fields use official mobile form shape`() {
         val fields = buildPlaybackHeartbeatFields(
             aid = 123L,
@@ -76,12 +79,16 @@ class PlaybackHeartbeatPolicyTest {
         assertFalse(fields.containsKey("real_played_time"))
         assertFalse(fields.containsKey("realtime"))
         assertFalse(fields.containsKey("bvid"))
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     @Test
     fun `initial heartbeat resolves initial play type and omits unknown ids`() {
         val fields = buildPlaybackHeartbeatFields(
+<<<<<<< HEAD
 <<<<<<< HEAD
             bvid = "BV1test",
             aid = 0L,
@@ -94,6 +101,8 @@ class PlaybackHeartbeatPolicyTest {
             startTsSec = -1L,
             csrf = ""
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             aid = 0L,
             cid = 456L,
             mid = null,
@@ -101,12 +110,16 @@ class PlaybackHeartbeatPolicyTest {
             actualPlayedSec = -1L,
             startTsSec = -1L,
             csrf = "",
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
 
         assertFalse(fields.containsKey("aid"))
         assertFalse(fields.containsKey("mid"))
         assertFalse(fields.containsKey("csrf"))
+<<<<<<< HEAD
 <<<<<<< HEAD
         assertEquals("0", fields["played_time"])
         assertEquals("0", fields["real_played_time"])
@@ -114,17 +127,23 @@ class PlaybackHeartbeatPolicyTest {
         assertEquals("0", fields["start_ts"])
         assertEquals("1", fields["play_type"])
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         assertFalse(fields.containsKey("track_id"))
         assertEquals("0", fields["played_time"])
         assertEquals("0", fields["actual_played_time"])
         assertEquals("1", fields["play_type"])
         assertEquals("0", fields["start_ts"])
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     @Test
     fun `bangumi heartbeat fields use pgc identifiers and video type`() {
         val fields = buildPlaybackHeartbeatFields(
+<<<<<<< HEAD
 <<<<<<< HEAD
             bvid = "BV1pgc",
             aid = 123L,
@@ -139,6 +158,8 @@ class PlaybackHeartbeatPolicyTest {
             videoType = 4,
             subType = 1
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             aid = 123L,
             cid = 456L,
             mid = 654L,
@@ -150,7 +171,10 @@ class PlaybackHeartbeatPolicyTest {
             videoType = 4,
             subType = 1,
             isAudioPlay = true,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
 
         assertEquals("789", fields["epid"])
@@ -158,8 +182,12 @@ class PlaybackHeartbeatPolicyTest {
         assertEquals("4", fields["type"])
         assertEquals("1", fields["sub_type"])
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         assertEquals("1", fields["is_audio_play"])
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        assertEquals("1", fields["is_audio_play"])
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 }

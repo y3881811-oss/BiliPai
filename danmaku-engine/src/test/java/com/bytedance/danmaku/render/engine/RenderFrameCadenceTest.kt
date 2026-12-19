@@ -63,6 +63,7 @@ class RenderFrameCadenceTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun `non-divisor target on 90Hz panel keeps native cadence instead of degrading to 45fps`() {
         assertFalse(isHarmonicFrameRateDivisor(displayRefreshRateHz = 90f, targetFrameRateHz = 60f))
         assertFalse(isHarmonicFrameRateDivisor(displayRefreshRateHz = 144f, targetFrameRateHz = 60f))
@@ -80,6 +81,8 @@ class RenderFrameCadenceTest {
         }
         assertEquals(90 * 3, rendered)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun `non-divisor panels average 60 fps with bounded gaps`() {
         for (hz in listOf(90, 144)) {
             val cadence = RenderFrameCadence().apply { updateCadence(60f, hz.toFloat()) }
@@ -110,6 +113,9 @@ class RenderFrameCadenceTest {
         assertFalse(cadence.shouldRender(2_008_333_333L))
         cadence.updateCadence(0f, 120f)
         assertTrue(cadence.shouldRender(2_008_333_333L))
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 }

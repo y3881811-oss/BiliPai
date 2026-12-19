@@ -8,9 +8,13 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import androidx.compose.runtime.BroadcastFrameClock
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.snapshots.Snapshot
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.runtime.snapshots.Snapshot
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.geometry.Offset
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -244,9 +248,13 @@ class DampedDragAnimationTargetTest {
                 testScheduler.runCurrent()
                 clock.sendFrame((frame + 90) * 16_000_000L)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                Snapshot.sendApplyNotifications()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 testScheduler.runCurrent()
                 assertTrue(animation.scaleX >= 1f)
                 assertTrue(animation.scaleY >= 1f)
@@ -268,9 +276,13 @@ class DampedDragAnimationTargetTest {
                 testScheduler.runCurrent()
                 clock.sendFrame(frame * 16_000_000L)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                Snapshot.sendApplyNotifications()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 testScheduler.runCurrent()
                 peak = maxOf(peak, animation.scaleX)
             }
@@ -301,9 +313,13 @@ class DampedDragAnimationTargetTest {
                 testScheduler.runCurrent()
                 clock.sendFrame(frame * 16_000_000L)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                Snapshot.sendApplyNotifications()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 testScheduler.runCurrent()
             }
             assertEquals(1f, animation.value, 0.001f)
@@ -324,9 +340,13 @@ class DampedDragAnimationTargetTest {
                 testScheduler.runCurrent()
                 clock.sendFrame(frame * 16_000_000L)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                Snapshot.sendApplyNotifications()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 testScheduler.runCurrent()
                 peak = maxOf(peak, animation.scaleX)
             }
@@ -446,7 +466,10 @@ class DampedDragAnimationTargetTest {
         assertEquals(1f, animation.targetValue)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun `horizontal dock drag ignores tap jitter and cancels on vertical-dominant movement`() {
@@ -540,5 +563,8 @@ class DampedDragAnimationTargetTest {
         assertEquals(Offset(32f, 6f), highlight.offset)
         assertEquals(Offset(42f, 26f), highlight.currentPosition)
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

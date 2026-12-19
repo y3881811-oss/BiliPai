@@ -48,9 +48,13 @@ internal enum class SettingsIconRole(
     DARK_IMAGE_DIM(R.drawable.ic_settings_dark_image_dim_24),
     PREVIEW_IMAGE_ROTATE(R.drawable.ic_settings_rotation_sensitivity_24),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     PROFILE_SPACE_PULL_EXPAND_FULL_IMAGE(R.drawable.ms_open_in_full_24, R.drawable.ph_arrows_out_24),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    PROFILE_SPACE_PULL_EXPAND_FULL_IMAGE(R.drawable.ms_open_in_full_24, R.drawable.ph_arrows_out_24),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     SCROLL_FEEDBACK(R.drawable.ic_settings_scroll_feedback_24),
     PLAYER_CONTROLS_TIMEOUT(R.drawable.ic_settings_player_controls_timeout_24),
     REFRESH_LOCATOR_BUTTON(R.drawable.ph_crosshair_simple_24),
@@ -99,10 +103,15 @@ internal enum class SettingsIconRole(
     DYNAMIC_UP_LIST(R.drawable.ic_settings_dynamic_up_list_24),
     DYNAMIC_UP_LIST_SORT(R.drawable.ms_swap_vert_24),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     DYNAMIC_UP_UPDATE_RED_DOT(R.drawable.ms_notifications_24, R.drawable.ph_bell_24),
     DYNAMIC_RETURN_AUTO_REFRESH(R.drawable.ms_replay_24, R.drawable.ph_clock_clockwise_24),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    DYNAMIC_UP_UPDATE_RED_DOT(R.drawable.ms_notifications_24, R.drawable.ph_bell_24),
+    DYNAMIC_RETURN_AUTO_REFRESH(R.drawable.ms_replay_24, R.drawable.ph_clock_clockwise_24),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     EASTER_EGG(R.drawable.ms_auto_awesome_24, R.drawable.ph_sparkle_24),
     AUTO_CHECK_UPDATE(R.drawable.ms_update_24, R.drawable.ph_clock_countdown_24),
     BUILD_SOURCE(R.drawable.ms_tag_24, R.drawable.ph_tag_24),
@@ -179,12 +188,16 @@ internal enum class SettingsIconRole(
     LIST_SCOPED_SEARCH(R.drawable.ms_find_in_page_24, R.drawable.ph_list_magnifying_glass_24),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     FOREGROUND_NOTIFICATION(R.drawable.ms_dialogs_24, R.drawable.ph_app_window_24),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
     FOREGROUND_NOTIFICATION(R.drawable.ms_dialogs_24, R.drawable.ph_app_window_24),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    FOREGROUND_NOTIFICATION(R.drawable.ms_dialogs_24, R.drawable.ph_app_window_24),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     NOTIFICATION_DELIVERY_MODE(R.drawable.ms_notification_settings_24, R.drawable.ph_bell_simple_ringing_24),
     HOME_UP_AVATAR(R.drawable.ms_account_circle_24, R.drawable.ph_user_circle_24),
     FULL_VIDEO_CARD_CONTENT(R.drawable.ms_notes_24, R.drawable.ph_article_24),
@@ -195,9 +208,13 @@ internal enum class SettingsIconRole(
     CARD_TRANSITION_ANIMATION(R.drawable.ic_settings_card_transition_24),
     CARD_TRANSITION_METHOD(R.drawable.ic_settings_transition_method_24, R.drawable.ic_settings_transition_method_24),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     VIDEO_FREE_DRAG_RETURN(R.drawable.ic_settings_video_free_drag_24, R.drawable.ic_settings_video_free_drag_24),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    VIDEO_FREE_DRAG_RETURN(R.drawable.ic_settings_video_free_drag_24, R.drawable.ic_settings_video_free_drag_24),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     CARD_TRANSITION_MOTION(R.drawable.ic_settings_transition_curve_24, R.drawable.ic_settings_transition_curve_24),
     CARD_REMOVAL_DISSOLVE(R.drawable.ic_settings_card_removal_dissolve_24, R.drawable.ic_settings_card_removal_dissolve_24),
     LIVE_SURFACE_TRANSITION(R.drawable.ms_movie_24, R.drawable.ph_film_slate_24),
@@ -359,6 +376,7 @@ internal enum class SettingsIconRole(
     LONG_PRESS_SPEED_SLIDE(R.drawable.ms_swap_horiz_24, R.drawable.ph_sliders_24),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     TWO_FINGER_VERTICAL_SPEED(R.drawable.ms_swap_vert_24, R.drawable.ph_arrows_vertical_24),
     TWO_FINGER_HORIZONTAL_SPEED(R.drawable.ms_compare_arrows_24, R.drawable.ph_arrows_left_right_24),
@@ -367,6 +385,10 @@ internal enum class SettingsIconRole(
     TWO_FINGER_VERTICAL_SPEED(R.drawable.ms_swap_vert_24, R.drawable.ph_arrows_vertical_24),
     TWO_FINGER_HORIZONTAL_SPEED(R.drawable.ms_compare_arrows_24, R.drawable.ph_arrows_left_right_24),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    TWO_FINGER_VERTICAL_SPEED(R.drawable.ms_swap_vert_24, R.drawable.ph_arrows_vertical_24),
+    TWO_FINGER_HORIZONTAL_SPEED(R.drawable.ms_compare_arrows_24, R.drawable.ph_arrows_left_right_24),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     DOUBLE_TAP_JUMP_AHEAD(R.drawable.ms_skip_next_24, R.drawable.ph_skip_forward_24),
     FULLSCREEN_SWIPE_UP_MORE(R.drawable.ms_video_library_24, R.drawable.ph_file_video_24),
     PINCH_ZOOM_SNAP_BADGE(R.drawable.ms_zoom_out_map_24, R.drawable.ph_arrows_out_24),

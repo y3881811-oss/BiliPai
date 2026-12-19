@@ -107,6 +107,24 @@ class PortraitVideoPagerPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun reenteringPortraitUsesThePlayingVideoAspectEvenWithoutAnotherSizeEvent() {
+        assertEquals(
+            9f / 16f,
+            resolvePortraitInitialVideoAspectRatio(
+                itemBvid = "BV_CURRENT",
+                currentPlayingBvid = "BV_CURRENT",
+                playerVideoWidth = 1440,
+                playerVideoHeight = 1920,
+                pixelWidthHeightRatio = 0.75f,
+                knownVideoAspectRatio = 0.55f,
+            )
+        )
+    }
+
+    @Test
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun runtimeAspectRatio_keepsKnownPortraitAspectWhenPlayerReportsRotatedLandscapeSize() {
         assertEquals(
             9f / 16f,

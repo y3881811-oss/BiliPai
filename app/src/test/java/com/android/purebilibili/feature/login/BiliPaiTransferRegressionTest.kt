@@ -91,12 +91,27 @@ class BiliPaiTransferRegressionTest {
                 BiliPaiJsPluginManifest("transfer.unapproved", "未授权插件", permissions = setOf(PluginCapability.NETWORK)),
                 script = "should not be installed", grantedCapabilities = setOf(PluginCapability.NETWORK), enabled = true,
             )),
+<<<<<<< HEAD
             kotlinPlugins = listOf(BiliPaiTransferredPackage("未授权包", "invalid package")),
+=======
+            bpxExtensions = listOf(
+                BiliPaiTransferredBpxExtension(
+                    id = "community.transfer.unapproved",
+                    name = "未授权 BPX",
+                    source = """{"bpxVersion":2,"id":"community.transfer.unapproved","name":"未授权 BPX","author":{"name":"T"},"mounts":[{"slot":"feed.pipe"}]}""",
+                    enabled = true,
+                )
+            ),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
         val report = BiliPaiTransferContent.apply(context, payload)
         assertEquals(2, report.items.size)
         assertTrue(report.items.all { !it.success && it.message == "未授权，已跳过" })
         assertFalse(java.io.File(context.filesDir, "bilipai_js_plugins/packages/transfer.unapproved/plugin.js").exists())
+<<<<<<< HEAD
+=======
+        assertFalse(java.io.File(context.filesDir, "bpx_extensions/community.transfer.unapproved.meta.json").exists())
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     @Test
@@ -171,7 +186,12 @@ class BiliPaiTransferRegressionTest {
         )
         val envelope = BiliPaiTransferCrypto.encryptPayload(sender, "sender", request, payload)
         val encodedQrs = BiliPaiTransferCodec.encodeEnvelopeQrs(envelope)
+<<<<<<< HEAD
         assertTrue("Expected GZIP compression to keep chunk count compact, got ${encodedQrs.size}", encodedQrs.size <= 8)
+=======
+        // With PREFERRED_CHUNK_DATA = 760, GZIP still keeps ~12KB JSON settings compact (~10 chunks vs ~30+ uncompressed)
+        assertTrue("Expected GZIP compression to keep chunk count compact, got ${encodedQrs.size}", encodedQrs.size <= 12)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val decrypted = BiliPaiTransferCrypto.decryptPayload(receiver.private, request, envelope)
         assertEquals(payload, decrypted)
     }

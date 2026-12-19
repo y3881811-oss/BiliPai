@@ -334,7 +334,10 @@ class LiquidGlassTuningTest {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     @Test
     fun `near anchor chromatic slider snaps invisible shell dispersion to zero while higher sliders keep it`() {
         val nearAnchor = resolveLiquidGlassTuning(
@@ -365,5 +368,8 @@ class LiquidGlassTuningTest {
         assertEquals(4f, resolveLiquidGlassScrollDownscaleFactor(blurRadiusPx = 0f, isScrolling = false, qualityTier = t1), 0.0001f)
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

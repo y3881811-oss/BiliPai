@@ -37,11 +37,17 @@ private const val NATIVE_CARD_RECORD_WAIT_MILLIS = 64L
 private class NativeVideoCardCaptureRequest {
     var started = false
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     var pendingOwner: VideoCardPixelOwner? = null
     var pendingClick: (() -> Unit)? = null
     var recordingJob: kotlinx.coroutines.Job? = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    var pendingOwner: VideoCardPixelOwner? = null
+    var pendingClick: (() -> Unit)? = null
+    var recordingJob: kotlinx.coroutines.Job? = null
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     var recorded: CompletableDeferred<Unit>? = null
 }
 
@@ -366,10 +372,14 @@ internal fun rememberNativeVideoCardSnapshotController(
     val freezeState = remember(key) { mutableStateOf(false) }
     val recordingState = remember(key) { mutableStateOf(false) }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val captureRequest = remember(key) { NativeVideoCardCaptureRequest() }
 =======
     val captureRequest = remember(key, graphicsContext) { NativeVideoCardCaptureRequest() }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val captureRequest = remember(key, graphicsContext) { NativeVideoCardCaptureRequest() }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val bvid = (key as? String).orEmpty()
     val sourceRoute = LocalVideoCardSharedElementSourceRoute.current
 
@@ -384,13 +394,19 @@ internal fun rememberNativeVideoCardSnapshotController(
 
     DisposableEffect(key, graphicsContext) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         onDispose { releaseCardLayers() }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         onDispose {
             captureRequest.recordingJob?.cancel()
             releaseCardLayers()
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     val activeLayer = layerState.value
@@ -413,6 +429,7 @@ internal fun rememberNativeVideoCardSnapshotController(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun startWholeCardReturnCapture(layer: GraphicsLayer) {
         val expectedSourceKey = CardPositionManager.lastClickedVideoSourceKey
         val owner = CardPositionManager.videoCardPixelOwnerFor(expectedSourceKey)
@@ -423,6 +440,10 @@ internal fun rememberNativeVideoCardSnapshotController(
     fun startWholeCardReturnCapture(layer: GraphicsLayer, owner: VideoCardPixelOwner) {
         if (CardPositionManager.lastClickedVideoSourceChromeSnapshot?.isNowPlayingBar != true) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    fun startWholeCardReturnCapture(layer: GraphicsLayer, owner: VideoCardPixelOwner) {
+        if (CardPositionManager.lastClickedVideoSourceChromeSnapshot?.isNowPlayingBar != true) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             captureScope.launch {
                 captureVideoCardPixelsAfterEntry(
                     phaseProvider = backgroundState.phaseProvider,
@@ -444,7 +465,10 @@ internal fun rememberNativeVideoCardSnapshotController(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun finishCapture() {
         captureRequest.started = false
         captureRequest.recorded = null
@@ -475,7 +499,10 @@ internal fun rememberNativeVideoCardSnapshotController(
         click()
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     return NativeVideoCardSnapshotController(
         modifier = Modifier
             .pointerInput(key, graphicsContext) {
@@ -543,6 +570,7 @@ internal fun rememberNativeVideoCardSnapshotController(
             }
         },
 <<<<<<< HEAD
+<<<<<<< HEAD
         captureAndContinue = { onClick ->
             if (!captureRequest.started) {
                 val prearmedLayer = layerState.value?.takeIf {
@@ -606,6 +634,8 @@ internal fun rememberNativeVideoCardSnapshotController(
                             }
                         }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         captureAndContinue = capture@{ onClick ->
             val owner = CardPositionManager.lastClickedVideoPixelOwner
             if (owner == null) {
@@ -644,7 +674,10 @@ internal fun rememberNativeVideoCardSnapshotController(
                         handOffCard(layer, cover)
                     } finally {
                         finishCapture()
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     }
                 }
             }

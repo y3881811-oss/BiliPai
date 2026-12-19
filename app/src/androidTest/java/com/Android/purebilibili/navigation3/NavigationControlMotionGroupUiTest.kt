@@ -32,10 +32,14 @@ class NavigationControlMotionGroupUiTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun systemCompletionNotifiesSourceAndDistantGroupMemberOnceWithoutMovingAnotherGroup() {
 =======
     fun systemCompletionDoesNotTriggerGroupLandingReboundOnAdjacentOrUnrelatedPeers() {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    fun systemCompletionDoesNotTriggerGroupLandingReboundOnAdjacentOrUnrelatedPeers() {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         lateinit var source: SystemWindowCardSource
         lateinit var peer: SystemWindowCardSource
         lateinit var unrelated: SystemWindowCardSource
@@ -79,6 +83,7 @@ class NavigationControlMotionGroupUiTest {
         rule.waitForIdle()
         rule.runOnIdle {
 <<<<<<< HEAD
+<<<<<<< HEAD
             val sourceEvent = source.neighbor.groupLanding.event
             val peerEvent = peer.neighbor.groupLanding.event
             assertNotNull(sourceEvent)
@@ -88,11 +93,16 @@ class NavigationControlMotionGroupUiTest {
             assertSame(sourceEvent, source.neighbor.groupLanding.event)
             assertSame(peerEvent, peer.neighbor.groupLanding.event)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             // 相邻控件落位不再追加回弹冲量；返回完成后应平滑归位且不产生二次波纹。
             assertNull(source.neighbor.groupLanding.event)
             assertNull(peer.neighbor.groupLanding.event)
             assertNull(unrelated.neighbor.groupLanding.event)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             CardPositionManager.clear()
         }
     }
@@ -107,6 +117,10 @@ class NavigationControlMotionGroupUiTest {
             override val isTop: Boolean get() = top.value
             override val isRunning: Boolean get() = running.value
             override val isRemoving = false
+<<<<<<< HEAD
+=======
+            override val gestureActive = false
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             override val relativeDepth: Float get() = if (top.value) 0f else 1f
         }
         rule.setContent {

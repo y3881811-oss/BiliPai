@@ -4,7 +4,10 @@ import com.android.purebilibili.navigation3.BiliPaiNavKey
 
 internal fun resolveSettingsSearchNavigation(result: SettingsSearchResult): BiliPaiNavKey? {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val parent = resolveSettingsSearchParent(result) ?: return null
     val focus = result.focusId ?: resolveSettingsSceneDetailFocus(result.target)?.focusId ?: return parent
     val id = result.settingId.takeUnless { it.startsWith("legacy.") }
@@ -13,7 +16,10 @@ internal fun resolveSettingsSearchNavigation(result: SettingsSearchResult): Bili
 }
 
 private fun resolveSettingsSearchParent(result: SettingsSearchResult): BiliPaiNavKey? {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     if (result.settingId == PROCESS_MEMORY_SETTING_ID) return BiliPaiNavKey.ProcessMemory
     if (result.settingId == com.android.purebilibili.core.performance.PERFORMANCE_HISTORY_SETTING_ID) {
         return BiliPaiNavKey.PerformanceHistory

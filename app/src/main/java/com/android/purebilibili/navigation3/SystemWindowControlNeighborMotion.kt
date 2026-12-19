@@ -19,16 +19,22 @@ import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
 import com.android.purebilibili.core.ui.LocalSystemReduceMotion
 import com.android.purebilibili.core.ui.rememberVisualWorkActive
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.transition.VideoCardSourceAnchor
 import com.android.purebilibili.core.ui.transition.NavigationReturnLanding
 import java.lang.ref.WeakReference
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.transition.NavigationReturnLanding
 import com.android.purebilibili.core.ui.transition.VideoCardSourceAnchor
 import com.android.purebilibili.feature.settings.SettingsSharedContainerOrigin
 import java.lang.ref.WeakReference
 import java.util.WeakHashMap
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlin.math.max
 import kotlin.math.min
 
@@ -64,16 +70,22 @@ internal class SystemWindowControlNeighbor(
     class Motion(val phase: SystemWindowMotionPhase, val direction: Offset)
     class SharedMotion(
 <<<<<<< HEAD
+<<<<<<< HEAD
         val origin: com.android.purebilibili.feature.settings.SettingsSharedContainerOrigin,
         val direction: Offset,
     )
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val origin: SettingsSharedContainerOrigin,
         val direction: Offset,
         val maxTravelDp: Float = 6f,
     )
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     var coordinates: LayoutCoordinates? = null
     var motion by mutableStateOf<Motion?>(null)
     var sharedMotion by mutableStateOf<SharedMotion?>(null)
@@ -89,6 +101,7 @@ internal class SystemWindowControlNeighbor(
 
     // 仅变换绘制层，不改变槽位、原生组件尺寸和系统窗口的来源落点。
     val modifier: Modifier = Modifier.graphicsLayer {
+<<<<<<< HEAD
 <<<<<<< HEAD
         val event = motion
         val shared = sharedMotion
@@ -106,6 +119,8 @@ internal class SystemWindowControlNeighbor(
 internal object SystemWindowControlNeighbors {
     private val controls = mutableSetOf<SystemWindowControlNeighbor>()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val shared = sharedMotion
         val event = motion
         val bounds = shared?.origin?.sharedBounds
@@ -135,16 +150,23 @@ private class SharedNeighborLink(
 internal object SystemWindowControlNeighbors {
     private val controls = mutableSetOf<SystemWindowControlNeighbor>()
     private val sharedLinks = WeakHashMap<SettingsSharedContainerOrigin, List<SharedNeighborLink>>()
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     fun attach(control: SystemWindowControlNeighbor) { controls.add(control) }
     fun detach(control: SystemWindowControlNeighbor) {
         controls.remove(control)
         control.coordinates = null
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         control.sharedMotion = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        control.sharedMotion = null
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         control.groupLanding.clear()
     }
 
@@ -170,6 +192,7 @@ internal object SystemWindowControlNeighbors {
 
     fun beginGroupNavigation(source: SystemWindowControlNeighbor) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         val group = source.motionGroup as? NavigationControlMotionGroupState ?: return
         group.sharedReturn = null
         group.systemReturn = null
@@ -178,6 +201,8 @@ internal object SystemWindowControlNeighbors {
             it.motion = null
             it.sharedMotion = null
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val group = source.motionGroup as? NavigationControlMotionGroupState
         if (group != null) {
             group.sharedReturn = null
@@ -191,7 +216,10 @@ internal object SystemWindowControlNeighbors {
             source.groupLanding.clear()
             source.motion = null
             source.sharedMotion = null
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
     }
 
@@ -200,6 +228,7 @@ internal object SystemWindowControlNeighbors {
             !it.pressure.isRunning && it.motion?.phase?.running != true
         }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     private fun captureGroupLanding(
         source: SystemWindowControlNeighbor,
@@ -251,6 +280,8 @@ internal object SystemWindowControlNeighbors {
         candidates.forEach { (neighbor, direction) ->
             neighbor.sharedMotion = SystemWindowControlNeighbor.SharedMotion(origin, direction)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private fun selectCandidates(
         source: SystemWindowControlNeighbor,
         sourceBounds: Rect,
@@ -313,7 +344,10 @@ internal object SystemWindowControlNeighbors {
         links.forEach { link ->
             val neighbor = link.neighbor.get() ?: return@forEach
             if (neighbor.sharedMotion?.origin === origin) neighbor.sharedMotion = null
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
     }
 
@@ -321,6 +355,7 @@ internal object SystemWindowControlNeighbors {
         val source = controls.firstOrNull { anchor.hasCoordinates(it.coordinates) } ?: return null
         if (!source.eligible) return null
         val bounds = source.visibleBounds() ?: return null
+<<<<<<< HEAD
 <<<<<<< HEAD
         val candidates = controls.mapNotNull { candidate ->
             val direction = direction(source, bounds, candidate) ?: return@mapNotNull null
@@ -348,6 +383,8 @@ internal object SystemWindowControlNeighbors {
                     val neighborPhase = if (groupLanding != null && phase.returning) SystemWindowMotionPhase.OPENED else phase
                     neighbor.motion = SystemWindowControlNeighbor.Motion(neighborPhase, direction)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val group = source.motionGroup as? NavigationControlMotionGroupState
         val selected = selectCandidates(source, bounds, landAdjacentOnly = group?.landAdjacentOnly == true)
         if (selected.isEmpty()) return null
@@ -368,7 +405,10 @@ internal object SystemWindowControlNeighbors {
                     if (phase.returning && neighbor.returnHandledByOwner) return@forEach
                     neighbor.sharedMotion = null
                     neighbor.motion = SystemWindowControlNeighbor.Motion(phase, link.direction)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
             }
         }
@@ -410,11 +450,15 @@ internal fun ObserveSystemWindowControlNeighbor(
             return@LaunchedEffect
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
         // 只对真实阶段切换响应：开始时牵引，结束/取消时从当前位置释放。
         // 没有进度回调，不使用延时模拟系统窗口的持续时间。
 =======
         // 只对真实阶段切换响应：开始时牵引，结束/取消时临界阻尼平滑归位，不产生邻项回弹。
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        // 只对真实阶段切换响应：开始时牵引，结束/取消时临界阻尼平滑归位，不产生邻项回弹。
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         control.pressure.animateTo(
             if (event.phase.running) 1f else 0f,
             controlNeighborPressureSpring(loading = event.phase.running),
@@ -423,17 +467,23 @@ internal fun ObserveSystemWindowControlNeighbor(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun navigationSharedNeighborPressure(open: Float): Float {
     val fraction = open.coerceIn(0f, 1f)
     // 两端不仅回到零，速度也回到零；取消手势按同一路径退回，避免尾端被截断。
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /**
  * 两端不仅回到零，速度也回到零；取消手势按同一路径退回，落位后不补弹相邻组件。
  */
 internal fun navigationSharedNeighborPressure(open: Float): Float {
     if (!open.isFinite()) return 0f
     val fraction = open.coerceIn(0f, 1f)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val envelope = 4f * fraction * (1f - fraction)
     return envelope * envelope
 }

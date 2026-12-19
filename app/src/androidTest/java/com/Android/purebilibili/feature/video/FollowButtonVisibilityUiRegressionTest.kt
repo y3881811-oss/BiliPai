@@ -11,12 +11,18 @@ import com.android.purebilibili.data.model.response.Owner
 import com.android.purebilibili.data.model.response.ViewInfo
 import com.android.purebilibili.feature.video.ui.section.UpInfoSection
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.store.VideoDetailSettingsCache
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeout
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Rule
@@ -34,23 +40,33 @@ class FollowButtonVisibilityUiRegressionTest {
     @Test
     fun hidingFollowButton_keepsOwnerIdentityAndHomeEntry() {
 <<<<<<< HEAD
+<<<<<<< HEAD
         runBlocking { SettingsManager.setShowVideoFollowButton(context, false) }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val settings = runBlocking {
             SettingsManager.setShowVideoFollowButton(context, false)
             withTimeout(5_000) {
                 VideoDetailSettingsCache.get(context).header.filterNotNull().first { !it.showFollowButton }
             }
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
         composeTestRule.setContent {
             MaterialTheme {
                 UpInfoSection(
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     showFollowButton = settings.showFollowButton,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    showFollowButton = settings.showFollowButton,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     info = ViewInfo(
                         bvid = "BV_TEST",
                         owner = Owner(mid = 1L, name = "测试UP主")

@@ -382,6 +382,10 @@ fun VideoCommentSheetHost(
     threadListModifier: Modifier = Modifier,
     pullToRefreshFromTopOnly: Boolean = false,
     preferEndSideSheet: Boolean = false,
+<<<<<<< HEAD
+=======
+    bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ) {
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
@@ -1052,6 +1056,10 @@ fun VideoCommentSheetHost(
             onDraftChange = { text, images, sync ->
                 commentViewModel.updateCommentDraft(composerSessionId, composerReplyRpid, text, images, sync)
             },
+<<<<<<< HEAD
+=======
+            bpxVideoContextProvider = bpxVideoContextProvider,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
     }
 }
@@ -1088,12 +1096,18 @@ internal fun VideoCommentMainList(
     val commentGlassEnabled = com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled
     val commentChromeBackdropSource = if (commentGlassEnabled) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource()
 =======
         com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource(
             drawScreenContentDirectly = true,
         )
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource(
+            drawScreenContentDirectly = true,
+        )
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     } else null
     val commentChromeBackdrop = commentChromeBackdropSource?.backdrop
     // 首屏骨架按视口高度铺够槽位：少铺会让列表在数据到达时被撑长、整体跳一下。

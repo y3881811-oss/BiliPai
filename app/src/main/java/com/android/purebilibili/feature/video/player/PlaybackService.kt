@@ -41,7 +41,10 @@ internal fun resolvePlaybackServiceFallbackIconRes(iconKey: String): Int {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal const val MEDIA3_SELF_INTENT_UID_KEY = "androidx.media3.session.intent.uid"
 internal const val PLAYBACK_SERVICE_RESTORE_WINDOW_MS = 3_000L
 internal const val MAX_PLAYBACK_SERVICE_RESTORES_PER_WINDOW = 2
@@ -143,7 +146,10 @@ internal fun resolvePlaybackServiceRestoreDelayMs(
     return maxOf(minDelayMs, remainingDebounce)
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 媒体服务负责会话通知的状态、动作和前台生命周期，启动阶段保留准备通知。 */
 class PlaybackService : MediaSessionService() {
 
@@ -155,6 +161,7 @@ class PlaybackService : MediaSessionService() {
         const val ACTION_MEDIA_CONTROL = "com.android.purebilibili.action.MEDIA_CONTROL"
         const val NOTIFICATION_ID = 1002 // 必须与 MiniPlayerManager 中的 ID 一致
 <<<<<<< HEAD
+<<<<<<< HEAD
         @Volatile private var isForegroundStarted = false
         @Volatile private var latestHandledStartId = 0
     }
@@ -164,6 +171,8 @@ class PlaybackService : MediaSessionService() {
         bindCurrentSession()
         triggerNotificationUpdate()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     private var isForegroundStarted = false
@@ -176,7 +185,10 @@ class PlaybackService : MediaSessionService() {
         if (!isStoppingForStaleSelfIntent) {
             refreshCurrentSession()
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     override fun onCreate() {
@@ -196,11 +208,14 @@ class PlaybackService : MediaSessionService() {
         if (owner != null) {
             owner.onNotificationRefreshRequested = refreshNotification
 <<<<<<< HEAD
+<<<<<<< HEAD
             setMediaNotificationProvider(PlaybackMediaNotificationProvider(this, owner::decoratePlaybackNotification))
         }
     }
 
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             setMediaNotificationProvider(
                 PlaybackMediaNotificationProvider(
                     context = this,
@@ -222,18 +237,24 @@ class PlaybackService : MediaSessionService() {
         sessions.forEach(::removeSession)
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private fun bindCurrentSession() {
         // 播放器管理器释放后可重新创建，存活的服务不能继续绑定旧实例。
         bindNotificationOwner(MiniPlayerManager.getInstanceOrNull())
         val current = notificationOwner?.mediaSession
         sessions.filter { it !== current }.forEach(::removeSession)
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (current != null && !isSessionAdded(current)) addSession(current)
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         if (current == null || !isSessionAdded(current)) {
             notificationReadySession = null
             if (current != null) addSession(current)
@@ -250,13 +271,19 @@ class PlaybackService : MediaSessionService() {
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? {
         if (isStoppingForStaleSelfIntent) return null
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         bindCurrentSession()
         return notificationOwner?.mediaSession
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private fun promoteForeground(
         action: String,
         intent: Intent?,
@@ -294,7 +321,10 @@ class PlaybackService : MediaSessionService() {
         }
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val action = intent?.action
         latestHandledStartId = maxOf(latestHandledStartId, startId)
@@ -303,6 +333,7 @@ class PlaybackService : MediaSessionService() {
         when (action) {
             ACTION_START_FOREGROUND, ACTION_MEDIA_CONTROL -> {
                 if (shouldRefreshPlaybackServiceForeground(action, isForegroundStarted)) {
+<<<<<<< HEAD
 <<<<<<< HEAD
                     try {
                         // 启动时复用最近的媒体通知；尚未生成时使用带 MediaStyle 的准备通知。
@@ -336,6 +367,8 @@ class PlaybackService : MediaSessionService() {
                 Logger.d(TAG, "Stopping foreground service")
                 isForegroundStarted = false
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     // 若当前实例已被 Media3 标记停机，仅满足前台时限并在 onDestroy 移交新实例，
                     // 不再绑定会话触发新的自启动 Intent。
                     promoteForeground(
@@ -355,7 +388,10 @@ class PlaybackService : MediaSessionService() {
                 isForegroundStarted = false
                 detachAllSessions()
                 bindNotificationOwner(null)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 stopForeground(STOP_FOREGROUND_REMOVE)
                 val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                 notificationManager.cancel(NOTIFICATION_ID)
@@ -363,11 +399,14 @@ class PlaybackService : MediaSessionService() {
                     stopSelfResult(startId)
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
             }
         }
 
         return super.onStartCommand(intent, flags, startId)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 return START_NOT_STICKY
             }
         }
@@ -398,31 +437,43 @@ class PlaybackService : MediaSessionService() {
                 super.onStartCommand(intent, flags, startId)
             }
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     override fun onTaskRemoved(rootIntent: Intent?) {
         // 切后台继续播放；只有从最近任务移除时才关闭当前播放会话。
 <<<<<<< HEAD
+<<<<<<< HEAD
         MiniPlayerManager.getInstanceOrNull()?.dismissForTaskRemoval()
         isForegroundStarted = false
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         isForegroundStarted = false
         detachAllSessions()
         bindNotificationOwner(null)
         MiniPlayerManager.getInstanceOrNull()?.dismissForTaskRemoval()
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
 
     override fun onDestroy() {
 <<<<<<< HEAD
+<<<<<<< HEAD
         bindNotificationOwner(null)
         super.onDestroy()
         isForegroundStarted = false
         latestHandledStartId = 0
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         // 通知服务可能晚于页面恢复播放才销毁，只有任务移除才应清空播放会话。
         val owner = notificationOwner?.takeIf {
             isForegroundStarted && it.onNotificationRefreshRequested === refreshNotification
@@ -434,7 +485,10 @@ class PlaybackService : MediaSessionService() {
         isStoppingForStaleSelfIntent = false
         latestHandledStartId = 0
         owner?.onPlaybackServiceDestroyed()
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         Logger.d(TAG, "onDestroy")
     }
 
@@ -458,7 +512,11 @@ class PlaybackService : MediaSessionService() {
         val text = owner?.currentOwner?.takeIf { it.isNotBlank() }
             ?: getString(com.android.purebilibili.R.string.w10b_preparing_playback_controls)
         val builder = NotificationCompat.Builder(this, CHANNEL_ID)
+<<<<<<< HEAD
             .setSmallIcon(resolveNotificationIconRes(SettingsManager.getAppIconSync(this)))
+=======
+            .setSmallIcon(resolveNotificationIconRes(SettingsManager.getEffectiveAppIconSync(this)))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .setContentTitle(title)
             .setContentText(text)
             .setOnlyAlertOnce(true)

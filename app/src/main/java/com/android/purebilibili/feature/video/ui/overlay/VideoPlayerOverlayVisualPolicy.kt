@@ -141,7 +141,10 @@ fun resolveVideoPlayerOverlayVisualPolicy(
     )
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 internal const val PORTRAIT_FULLSCREEN_CHROME_MIN_HEIGHT_DP = 600
 
@@ -186,4 +189,7 @@ internal fun shouldShowBottomFullscreenToggle(
     viewportIsLandscape: Boolean,
     portraitFullscreenChrome: Boolean,
 ): Boolean = !isFullscreen || viewportIsLandscape || !portraitFullscreenChrome
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

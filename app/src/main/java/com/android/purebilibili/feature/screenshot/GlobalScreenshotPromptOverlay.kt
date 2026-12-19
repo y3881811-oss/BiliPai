@@ -28,6 +28,10 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+<<<<<<< HEAD
+=======
+import androidx.compose.foundation.shape.CircleShape
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -36,6 +40,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -134,8 +143,13 @@ fun GlobalScreenshotPromptOverlay(
                         .padding(start = 12.dp, top = 12.dp, bottom = 12.dp, end = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+<<<<<<< HEAD
                     // 缩略图 + 顶部品牌水印示意条
                     Column(
+=======
+                    // 缩略图 + 顶部灵动岛胶囊水印示意
+                    Box(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         modifier = Modifier
                             .width(48.dp)
                             .height(68.dp)
@@ -143,11 +157,39 @@ fun GlobalScreenshotPromptOverlay(
                             .border(0.75.dp, outlineColor, RoundedCornerShape(10.dp))
                             .background(MaterialTheme.colorScheme.surface),
                     ) {
+<<<<<<< HEAD
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(14.dp)
                                 .background(MaterialTheme.colorScheme.surfaceContainerLowest),
+=======
+                        Image(
+                            bitmap = imageBitmap,
+                            contentDescription = stringResource(R.string.w15_scr_preview_cd),
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                        Row(
+                            modifier = Modifier
+                                .align(Alignment.TopCenter)
+                                .padding(top = 4.dp)
+                                .height(11.dp)
+                                .clip(CircleShape)
+                                .background(Color(0xF2080C14))
+                                .border(
+                                    width = 0.75.dp,
+                                    brush = Brush.horizontalGradient(
+                                        colors = listOf(
+                                            Color(0xFF38BDF8),
+                                            Color(0xFF2563EB),
+                                            Color(0xFF60A5FA),
+                                        ),
+                                    ),
+                                    shape = CircleShape,
+                                )
+                                .padding(horizontal = 4.dp),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             horizontalArrangement = Arrangement.Center,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -156,7 +198,11 @@ fun GlobalScreenshotPromptOverlay(
                                     bitmap = appIconImageBitmap,
                                     contentDescription = null,
                                     modifier = Modifier
+<<<<<<< HEAD
                                         .size(9.dp)
+=======
+                                        .size(7.dp)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                         .clip(RoundedCornerShape(2.dp)),
                                 )
                                 Spacer(modifier = Modifier.width(2.dp))
@@ -164,6 +210,7 @@ fun GlobalScreenshotPromptOverlay(
                             AppText(
                                 text = "BiliPai",
                                 style = MaterialTheme.typography.labelSmall.copy(
+<<<<<<< HEAD
                                     fontSize = 7.sp,
                                     lineHeight = 9.sp,
                                     fontWeight = FontWeight.Bold,
@@ -180,6 +227,16 @@ fun GlobalScreenshotPromptOverlay(
                                 .fillMaxWidth()
                                 .weight(1f),
                         )
+=======
+                                    fontSize = 6.sp,
+                                    lineHeight = 7.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                ),
+                                color = Color(0xFFF1F5F9),
+                                maxLines = 1,
+                            )
+                        }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     }
 
                     Spacer(modifier = Modifier.width(12.dp))

@@ -20,16 +20,22 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.media3.ui.AspectRatioFrameLayout
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.res.stringResource
 import androidx.media3.ui.AspectRatioFrameLayout
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.android.purebilibili.R
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.AppContentColors
 import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
@@ -38,10 +44,14 @@ import com.android.purebilibili.core.ui.motion.continuityTween
 import com.android.purebilibili.core.util.FormatUtils
 import com.android.purebilibili.feature.video.ui.components.VideoAspectRatio
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.video.ui.overlay.BiliTvAnimatedBufferingIndicator
 =======
 import com.android.purebilibili.feature.video.ui.overlay.PlayerLoadingIndicator
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.feature.video.ui.overlay.PlayerLoadingIndicator
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.video.ui.section.resolveVideoPlayerRevealMotionSpec
 import kotlin.math.roundToInt
 
@@ -72,9 +82,13 @@ internal fun PortraitVideoCoverLayer(
     videoHeight: Int,
     showBuffering: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     networkSpeedBytesPerSecond: Long? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    networkSpeedBytesPerSecond: Long? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     modifier: Modifier = Modifier,
 ) {
     AnimatedVisibility(
@@ -134,16 +148,22 @@ internal fun PortraitVideoCoverLayer(
             }
             if (showBuffering) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 BiliTvAnimatedBufferingIndicator(
                     modifier = Modifier.align(Alignment.Center),
                     tint = AppContentColors.accent(),
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 PlayerLoadingIndicator(
                     label = stringResource(R.string.w9v_loading_dots),
                     modifier = Modifier.align(Alignment.Center),
                     tint = AppContentColors.accent(),
                     networkSpeedBytesPerSecond = networkSpeedBytesPerSecond,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 )
             }
         }

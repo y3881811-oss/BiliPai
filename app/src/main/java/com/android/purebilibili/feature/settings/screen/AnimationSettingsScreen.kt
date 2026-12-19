@@ -25,9 +25,12 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.background
 import com.android.purebilibili.core.ui.components.AppLazyColumn as LazyColumn
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.lazy.rememberLazyListState
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -98,9 +101,13 @@ private fun localizedAnimationSettingTitle(settingId: String): String {
             "animation.app_navigation_settings.miuix_transition_blur_enabled" -> R.string.animation_title_back_blur
             "animation.full_screen_swipe_back_enabled" -> R.string.animation_title_fullscreen_swipe_back
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             "animation.video_free_drag_return_enabled" -> R.string.animation_title_video_free_drag_return
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            "animation.video_free_drag_return_enabled" -> R.string.animation_title_video_free_drag_return
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             "animation.skeleton_breathing_enabled" -> R.string.animation_title_skeleton
             "animation.header_blur_enabled" -> R.string.animation_title_header_blur
             "animation.progressive_top_blur_enabled" -> R.string.animation_title_progressive_blur
@@ -129,10 +136,13 @@ fun AnimationSettingsScreen(
     val bottomContentPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     SettingsPageScaffold(
         title = screenTitle,
         onBack = onBack,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val foldableUnfoldAdaptiveInfo = LocalAppWindowAdaptiveInfo.current
     val foldableUnfoldEffectSupported = com.android.purebilibili.core.ui.foldable.rememberFoldableUnfoldEffectSupported(
         adaptiveInfo = foldableUnfoldAdaptiveInfo,
@@ -153,7 +163,10 @@ fun AnimationSettingsScreen(
     SettingsPageScaffold(
         title = if (advancedOnly) screenTitle else navigation.page?.let { stringResource(it.title) } ?: screenTitle,
         onBack = navigation.back,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         backContentDescription = backLabel,
         bottomContentPadding = bottomContentPadding,
         scrollHost = SettingsPageScrollHost.External,
@@ -165,10 +178,14 @@ fun AnimationSettingsScreen(
                 state = state,
                 viewModel = viewModel,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 advancedOnly = advancedOnly,
 =======
                 navigation = navigation,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                navigation = navigation,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
         }
     }
@@ -176,18 +193,24 @@ fun AnimationSettingsScreen(
 
 @Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 fun AnimationSettingsContent(
     modifier: Modifier = Modifier,
     state: SettingsUiState,
     viewModel: SettingsViewModel,
     advancedOnly: Boolean = false,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private fun AnimationSettingsContent(
     navigation: DetailNavigation,
     modifier: Modifier = Modifier,
     state: SettingsUiState,
     viewModel: SettingsViewModel,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -198,6 +221,7 @@ private fun AnimationSettingsContent(
         mutableStateOf<SettingsShareImportSession?>(null)
     }
     var isLiquidGlassImporting by remember { mutableStateOf(false) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     val liquidGlassPreviewImagePicker = rememberLauncherForActivityResult(
@@ -216,6 +240,9 @@ private fun AnimationSettingsContent(
 =======
     val pickPreviewImage = rememberGlassPreviewImagePicker(viewModel)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val pickPreviewImage = rememberGlassPreviewImagePicker(viewModel)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val liquidGlassImportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
     ) { uri ->
@@ -237,20 +264,29 @@ private fun AnimationSettingsContent(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val listState = rememberLazyListState()
 =======
     val listState = navigation.list
     val page = navigation.page
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val listState = navigation.list
+    val page = navigation.page
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     StatusBarScrollableContent(listState)
     val focusRequest by SettingsSearchFocusController.request.collectAsStateWithLifecycle()
     LaunchedEffect(focusRequest?.token, state.hapticFeedbackEnabled) {
         val request = focusRequest ?: return@LaunchedEffect
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (!state.hapticFeedbackEnabled && (request.settingId == HAPTIC_SCENES_SETTING_ID ||
 =======
         if (request.target == SettingsSearchTarget.ANIMATION && !state.hapticFeedbackEnabled && (request.settingId == HAPTIC_SCENES_SETTING_ID ||
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        if (request.target == SettingsSearchTarget.ANIMATION && !state.hapticFeedbackEnabled && (request.settingId == HAPTIC_SCENES_SETTING_ID ||
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 request.settingId == HAPTIC_TEXTURE_SETTING_ID ||
                 request.settingId?.startsWith("animation.haptic_scene.") == true)) {
             SettingsSearchFocusController.submit(
@@ -294,12 +330,15 @@ private fun AnimationSettingsContent(
     val uiEntranceAnimationEnabled by remember(context) { SettingsManager.getUiEntranceAnimationEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = themeConfiguration.uiEntranceAnimationEnabled)
 <<<<<<< HEAD
+<<<<<<< HEAD
     val foldableUnfoldAdaptiveInfo = LocalAppWindowAdaptiveInfo.current
     val foldableUnfoldEffectSupported = com.android.purebilibili.core.ui.foldable.rememberFoldableUnfoldEffectSupported(
         adaptiveInfo = foldableUnfoldAdaptiveInfo,
     )
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val foldableUnfoldEffectEnabled by remember(context) { SettingsManager.getFoldableUnfoldEffectEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = true)
     val foldableUnfoldEffectIntensity by remember(context) { SettingsManager.getFoldableUnfoldEffectIntensity(context) }
@@ -313,6 +352,7 @@ private fun AnimationSettingsContent(
     var showFoldableDiagnosticsSheet by remember { mutableStateOf(false) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     var showCardTransitionMotionDialog by remember { mutableStateOf(false) }
 =======
     var showCardTransitionMotionDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
@@ -320,6 +360,9 @@ private fun AnimationSettingsContent(
 =======
     var showCardTransitionMotionDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    var showCardTransitionMotionDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val globalDragFeedbackEnabled by remember(context) { SettingsManager.getGlobalDragFeedbackEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = themeConfiguration.globalDragFeedbackEnabled)
     val externalDragShareEnabled by remember(context) { SettingsManager.getExternalDragShareEnabled(context) }
@@ -339,6 +382,7 @@ private fun AnimationSettingsContent(
     val cardTransitionMotionConfig = homeConfiguration.cardTransitionMotionConfig
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val cardTransitionCustomDraft by remember(context) {
         SettingsManager.getCardTransitionCustomDraft(context)
@@ -349,6 +393,11 @@ private fun AnimationSettingsContent(
         SettingsManager.getCardTransitionCustomDraft(context)
     }.collectAsStateWithLifecycle(initialValue = null)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val cardTransitionCustomDraft by remember(context) {
+        SettingsManager.getCardTransitionCustomDraft(context)
+    }.collectAsStateWithLifecycle(initialValue = null)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val videoTransitionCapability = remember(context, transitionWindowConfiguration, transitionMethod, state.cardTransitionEnabled) {
         SystemVideoCardTransition.deviceCapability(context.findHostActivity(), transitionMethod)
     }
@@ -391,10 +440,15 @@ private fun AnimationSettingsContent(
     val fullScreenSwipeBackEnabled by remember(context) { SettingsManager.getFullScreenSwipeBackEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = false)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val videoFreeDragReturnEnabled by remember(context) { SettingsManager.getVideoFreeDragReturnEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = false)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val videoFreeDragReturnEnabled by remember(context) { SettingsManager.getVideoFreeDragReturnEnabled(context) }
+        .collectAsStateWithLifecycle(initialValue = false)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val effectiveEntranceSpec = rememberEffectiveEntranceMotionSpec()
     // 开关开着、但有效参数被降级为不动画 → 系统减弱动效在生效。
     val entranceDowngradedBySystem = uiEntranceAnimationEnabled && !effectiveEntranceSpec.animate
@@ -410,14 +464,20 @@ private fun AnimationSettingsContent(
     )
     val predictiveBackStyleOptions = listOf(
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.NONE, stringResource(R.string.animation_back_style_none)),
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             AppSegmentOption(
                 value = BiliPaiPredictiveBackAnimationStyle.NONE,
                 label = stringResource(R.string.animation_back_style_none),
                 description = stringResource(R.string.animation_back_style_none_summary),
             ),
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.AOSP, "AOSP"),
             AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.MIUIX, "Miuix"),
             AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.SCALE, stringResource(R.string.animation_back_style_scale)),
@@ -436,14 +496,20 @@ private fun AnimationSettingsContent(
             AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.SIZE, stringResource(R.string.animation_page_size)),
             AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.SHARED_AXIS, stringResource(R.string.animation_page_shared_axis)),
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.NO_TRANSITION, stringResource(R.string.animation_page_instant)),
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             AppSegmentOption(
                 value = BiliPaiPredictiveBackAnimationStyle.NO_TRANSITION,
                 label = stringResource(R.string.animation_page_instant),
                 description = stringResource(R.string.animation_page_instant_summary),
             ),
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     )
     val predictiveBackExitDirection = remember(appNavigationSettings.predictiveBackExitDirection) {
         BiliPaiPredictiveBackExitDirection.fromStorageValue(
@@ -459,6 +525,7 @@ private fun AnimationSettingsContent(
         listState = listState,
         target = SettingsSearchTarget.ANIMATION,
 <<<<<<< HEAD
+<<<<<<< HEAD
         sectionKeys = animationSettingsScrollItemKeys(advancedOnly),
         legacyKeys = mapOf(
             SettingsSearchFocusIds.ANIMATION_START to "animation_page_title",
@@ -467,6 +534,9 @@ private fun AnimationSettingsContent(
 =======
         sectionKeys = page?.keys ?: listOf("animation_glass_title", "animation_switches", "animation_links"),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        sectionKeys = page?.keys ?: listOf("animation_glass_title", "animation_switches", "animation_links"),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     )
 
     EntranceGroup {
@@ -479,6 +549,7 @@ private fun AnimationSettingsContent(
         )
     ) {
 
+<<<<<<< HEAD
 <<<<<<< HEAD
             item(key = "animation_glass_title") {
                 Box(modifier = Modifier.entrance()) {
@@ -493,6 +564,8 @@ private fun AnimationSettingsContent(
                 var liquidGlassSwitchAnchorCenter by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Unspecified) }
                 AppPreferenceGroup(segment = AppPreferenceGroupSegment.FIRST) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         if (page == null) {
             item(key = "animation_glass_title") {
                 Box(modifier = Modifier.entrance()) {
@@ -503,7 +576,10 @@ private fun AnimationSettingsContent(
                 AppPreferenceGroup {
                     val themeSwitchTransitionController = com.android.purebilibili.core.theme.LocalThemeSwitchTransitionController.current
                     var liquidGlassSwitchAnchorCenter by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Unspecified) }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     // 液态玻璃总开关唯一入口：独立于 Material 3 / Miuix 底层风格。
                     SettingsItemAnchor("appearance.effective_liquid_glass_enabled") {
                         Box(
@@ -538,6 +614,7 @@ private fun AnimationSettingsContent(
                     }
                     AppPreferenceDivider()
 <<<<<<< HEAD
+<<<<<<< HEAD
                     com.android.purebilibili.feature.settings.LiquidGlassScenePreference(
                         enabled = state.androidNativeLiquidGlassEnabled && isLiquidGlassAvailable,
 <<<<<<< HEAD
@@ -545,6 +622,8 @@ private fun AnimationSettingsContent(
                         supported = isLiquidGlassAvailable,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     SettingsItemAnchor("animation.haptic_feedback_enabled") {
                         AppSwitchPreference(
                             icon = rememberSettingsSemanticIcon(SettingsIconRole.HAPTIC_FEEDBACK),
@@ -581,7 +660,10 @@ private fun AnimationSettingsContent(
                     com.android.purebilibili.feature.settings.LiquidGlassScenePreference(
                         enabled = state.androidNativeLiquidGlassEnabled && isLiquidGlassAvailable,
                         supported = isLiquidGlassAvailable,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     )
                     AppPreferenceDivider()
                     SettingsItemAnchor("appearance.liquid_controls_use_theme_color") {
@@ -626,6 +708,7 @@ private fun AnimationSettingsContent(
                     }
                     AppPreferenceDivider()
 <<<<<<< HEAD
+<<<<<<< HEAD
                     SettingsItemAnchor("animation.app_navigation_settings.liquid_indicator_dynamic_length_enabled") {
                         AppSwitchPreference(
                             icon = rememberSettingsSemanticIcon(SettingsIconRole.LIQUID_INDICATOR_DYNAMIC_LENGTH),
@@ -642,6 +725,8 @@ private fun AnimationSettingsContent(
                     AppPreferenceDivider()
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     SettingsItemAnchor("animation.app_navigation_settings.liquid_indicator_wobble_enabled") {
                         AppSwitchPreference(
                             icon = rememberSettingsSemanticIcon(SettingsIconRole.LIQUID_INDICATOR_WOBBLE),
@@ -657,6 +742,7 @@ private fun AnimationSettingsContent(
                     }
                 }
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             item(key = ANIMATION_GLASS_PREVIEW, contentType = "settings_preference_group") {
@@ -925,6 +1011,8 @@ private fun AnimationSettingsContent(
                 }
             //  过渡动画
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             if (isLiquidGlassAvailable) {
                 item(key = ANIMATION_GLASS_PREVIEW, contentType = "settings_preference_group") {
                     val previewBottomBarItems = remember(
@@ -1177,7 +1265,10 @@ private fun AnimationSettingsContent(
             }
         }
         if (page == SettingsDetail.Transition) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             item(key = "animation_card_title") {
                 Box(modifier = Modifier.entrance()) {
                     SettingsCardPreviewGroupHeader(
@@ -1234,12 +1325,16 @@ private fun AnimationSettingsContent(
                                 selectedValue = transitionMethod,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 enabled = state.cardTransitionEnabled,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
                                 enabled = state.cardTransitionEnabled,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                enabled = state.cardTransitionEnabled,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 onSelectionChange = { method ->
                                     scope.launch { SettingsManager.setCardTransitionMethod(context, method) }
                                 },
@@ -1274,6 +1369,7 @@ private fun AnimationSettingsContent(
                                 },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 selectedValue = rememberSettingsHomeConfiguration().cardRemovalDissolveMode,
 =======
                                 selectedValue = homeConfiguration.cardRemovalDissolveMode,
@@ -1281,6 +1377,9 @@ private fun AnimationSettingsContent(
 =======
                                 selectedValue = homeConfiguration.cardRemovalDissolveMode,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                selectedValue = homeConfiguration.cardRemovalDissolveMode,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 onSelectionChange = { mode ->
                                     scope.launch {
                                         SettingsManager.setCardRemovalDissolveMode(context, mode)
@@ -1290,6 +1389,7 @@ private fun AnimationSettingsContent(
                             )
                         }
                         AppPreferenceDivider()
+<<<<<<< HEAD
 <<<<<<< HEAD
 
                         SettingsItemAnchor("animation.app_navigation_settings.settings_container_morph_enabled") {
@@ -1431,6 +1531,8 @@ private fun AnimationSettingsContent(
                         AppPreferenceDivider()
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -1465,9 +1567,12 @@ private fun AnimationSettingsContent(
                 }
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 
             //  界面动效（全 App 入场）
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
         if (page == SettingsDetail.Return) {
             item(key = "animation_return", contentType = "settings_preference_group") {
@@ -1635,7 +1740,10 @@ private fun AnimationSettingsContent(
             }
         }
         if (page == SettingsDetail.Motion) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             item(key = "animation_page_title") {
                 Box(modifier = Modifier.entrance()) {
                     AppPreferenceSectionTitle(stringResource(R.string.animation_section_page))
@@ -1660,6 +1768,7 @@ private fun AnimationSettingsContent(
                                 iconTint = AppContentColors.secondaryText()
                             )
                         }
+<<<<<<< HEAD
 <<<<<<< HEAD
                         if (foldableUnfoldEffectSupported) {
                             AppPreferenceDivider()
@@ -1783,6 +1892,8 @@ private fun AnimationSettingsContent(
                         }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         AppPreferenceDivider()
                         SettingsItemAnchor("animation.global_drag_feedback_enabled") {
                             AppSwitchPreference(
@@ -1884,6 +1995,7 @@ private fun AnimationSettingsContent(
                             )
                         }
 <<<<<<< HEAD
+<<<<<<< HEAD
                         AppPreferenceDivider()
                         SettingsItemAnchor("animation.haptic_feedback_enabled") {
                             AppSwitchPreference(
@@ -1928,6 +2040,8 @@ private fun AnimationSettingsContent(
                         }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         // 「点按文字复制」唯一入口位于「界面外观 -> 文字与显示大小」。
                         // 加载占位动画不是玻璃/模糊效果,归入页面动效分组。
                         AppPreferenceDivider()
@@ -1964,12 +2078,15 @@ private fun AnimationSettingsContent(
                 }
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 
             }
 
             //  提示
             if (!advancedOnly) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
         if (page == SettingsDetail.Fold) {
             item(key = "animation_fold", contentType = "settings_preference_group") {
@@ -2130,7 +2247,10 @@ private fun AnimationSettingsContent(
         }
             //  提示
             if (page == SettingsDetail.Blur || page == SettingsDetail.Motion) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             item {
                 Box(modifier = Modifier.entrance()) {
                     AppSurface(
@@ -2251,6 +2371,7 @@ private fun AnimationSettingsContent(
             initialConfig = cardTransitionMotionConfig,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             usesSystemWindow = videoTransitionCapability.usesSystemWindow,
             onDismiss = { showCardTransitionMotionDialog = false },
             onConfirm = { updated ->
@@ -2261,6 +2382,8 @@ private fun AnimationSettingsContent(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             initialCustomConfig = cardTransitionCustomDraft,
             usesSystemWindow = videoTransitionCapability.usesSystemWindow,
             onDismiss = { showCardTransitionMotionDialog = false },
@@ -2268,18 +2391,24 @@ private fun AnimationSettingsContent(
                 SettingsManager.setCardTransitionMotionConfig(context, updated)
                 showCardTransitionMotionDialog = false
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             },
         )
     }
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 @Composable
 private fun rememberGlassPreviewImagePicker(viewModel: SettingsViewModel): () -> Unit {
@@ -2301,6 +2430,9 @@ private fun rememberGlassPreviewImagePicker(viewModel: SettingsViewModel): () ->
     return { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

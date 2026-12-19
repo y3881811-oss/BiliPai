@@ -21,9 +21,13 @@ import com.android.purebilibili.core.ui.components.AppLazyColumn as LazyColumn
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 @Composable
 internal fun LiveMatchGradeDialog(
@@ -139,10 +143,14 @@ private fun LiveMatchGradeContent(
             }
         },
 <<<<<<< HEAD
+<<<<<<< HEAD
         confirmButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w12_close)) } },
 =======
         confirmButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w12_close)) } },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        confirmButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w12_close)) } },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     )
 }
 

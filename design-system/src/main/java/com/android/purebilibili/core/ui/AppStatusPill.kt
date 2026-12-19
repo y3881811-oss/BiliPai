@@ -197,7 +197,10 @@ object AppStatusPillBus {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     internal fun promoteHost(hostId: Long) {
         synchronized(hostStackLock) {
             if (hostStack.remove(hostId)) {
@@ -206,7 +209,10 @@ object AppStatusPillBus {
         }
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     internal fun isTopHost(hostId: Long): Boolean = synchronized(hostStackLock) {
         hostStack.lastOrNull() == hostId
     }
@@ -346,9 +352,13 @@ private fun rememberAppStatusPillHostState(
 ): AppStatusPillHostState {
     val lifecycleOwner = LocalLifecycleOwner.current
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val windowInfo = androidx.compose.ui.platform.LocalWindowInfo.current
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val windowInfo = androidx.compose.ui.platform.LocalWindowInfo.current
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val effectiveEnabled = enabled && LocalAppThemeConfig.current.statusPillEnabled
     val latestUiStyle by rememberUpdatedState(LocalAppUiStyle.current)
     val latestReducedMotion by rememberUpdatedState(
@@ -356,7 +366,10 @@ private fun rememberAppStatusPillHostState(
     )
     val state = remember { AppStatusPillHostState() }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     var activeHostId by remember { mutableStateOf<Long?>(null) }
 
     LaunchedEffect(activeHostId, windowInfo.isWindowFocused) {
@@ -365,7 +378,10 @@ private fun rememberAppStatusPillHostState(
             AppStatusPillBus.promoteHost(hostId)
         }
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     LaunchedEffect(lifecycleOwner, effectiveEnabled) {
         if (!effectiveEnabled) {
@@ -377,12 +393,18 @@ private fun rememberAppStatusPillHostState(
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             val hostId = AppStatusPillBus.registerHost()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             activeHostId = hostId
             if (windowInfo.isWindowFocused) {
                 AppStatusPillBus.promoteHost(hostId)
             }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             try {
                 AppStatusPillBus.signals.collectLatest { signal ->
                     when (signal) {
@@ -437,9 +459,13 @@ private fun rememberAppStatusPillHostState(
                 }
             } finally {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 if (activeHostId == hostId) activeHostId = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                if (activeHostId == hostId) activeHostId = null
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 AppStatusPillBus.unregisterHost(hostId)
                 state.activeEvent = null
                 withContext(NonCancellable) {

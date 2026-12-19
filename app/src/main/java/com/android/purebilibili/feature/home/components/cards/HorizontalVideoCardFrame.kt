@@ -58,6 +58,7 @@ internal fun HorizontalVideoCardFrame(
         AppShapes.mediaCover()
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val requestedAspectRatio = coverAspectRatio ?: if (stacked) {
         com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
     } else {
@@ -68,12 +69,17 @@ internal fun HorizontalVideoCardFrame(
     }
         ?: HORIZONTAL_VIDEO_CARD_COVER_ASPECT_RATIO
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val effectiveAspectRatio = resolveHorizontalVideoCardAspectRatio(
         explicitAspectRatio = coverAspectRatio,
         globalAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio(),
         allowPortraitCover = allowPortraitCover,
     )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val infoPadding = if (plainRow) 0.dp else if (compactPartition) 4.dp else HORIZONTAL_VIDEO_CARD_INFO_PADDING_DP.dp
 
     Box(modifier = modifier) {
@@ -156,16 +162,22 @@ internal fun HorizontalVideoCardFrame(
                     )
                 } else if (plainRow) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     resolvePlainHorizontalVideoCoverWidthDp(widthDp)
                         .dp.toPx().toInt().coerceAtMost(width - gap)
                 } else {
                     resolveHorizontalVideoCoverWidthDp(widthDp)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     resolvePlainHorizontalVideoCoverWidthDp(widthDp, effectiveAspectRatio)
                         .dp.toPx().toInt().coerceAtMost(width - gap)
                 } else {
                     resolveHorizontalVideoCoverWidthDp(widthDp, effectiveAspectRatio)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         .dp.roundToPx().coerceAtMost(width - gap)
                 }
                 // 入口可进一步收窄横卡封面；竖排卡片不经过此处。

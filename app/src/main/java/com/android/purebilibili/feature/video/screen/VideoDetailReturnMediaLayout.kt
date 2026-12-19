@@ -629,8 +629,11 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
     } else miuixLandingState.sourceChromeSnapshot?.coverPresentation
         ?.cornerRadiusDp?.dp ?: AppShapes.mediaCoverCornerDp()
 <<<<<<< HEAD
+<<<<<<< HEAD
     val returnMediaInverseScaleProvider: () -> MiuixVideoCardInverseScale = {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val returnMediaInverseScaleProvider: () -> MiuixVideoCardInverseScale = provider@{
         if (!isCommittedCardReturn &&
             (videoCardDepthBackgroundState.isReturnGestureInProgressProvider() ||
@@ -638,7 +641,10 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
         ) {
             return@provider MiuixVideoCardInverseScale(1f, 1f)
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val landing = landingLayoutForMedia
         val frozenX = landing?.sourceScale ?: 1f
         if (!entryOwnsMiuixCardTransition || !miuixLandingState.enabled) {
@@ -670,8 +676,11 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val flyingSourceChromeAlphaProvider: () -> Float = {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val flyingSourceChromeAlphaProvider: () -> Float = provider@{
         if (!isCommittedCardReturn &&
             (videoCardDepthBackgroundState.isReturnGestureInProgressProvider() ||
@@ -679,7 +688,10 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
         ) {
             return@provider 0f
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         resolveVideoDetailFlyingSourceChromeAlpha(
             morphDepthProgress = miuixLandingState.progressProvider(),
             phase = videoCardDepthBackgroundState.phaseProvider(),
@@ -700,8 +712,11 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val returnMediaHandoffProgressProvider: () -> Float = {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val returnMediaHandoffProgressProvider: () -> Float = provider@{
         if (!isCommittedCardReturn &&
             (videoCardDepthBackgroundState.isReturnGestureInProgressProvider() ||
@@ -709,7 +724,10 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
         ) {
             return@provider 0f
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         if (!entryOwnsMiuixCardTransition || !miuixLandingState.enabled) {
             0f
         } else if (isCommittedCardReturn &&

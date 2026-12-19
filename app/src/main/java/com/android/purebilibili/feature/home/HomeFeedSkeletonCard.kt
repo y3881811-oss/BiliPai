@@ -73,9 +73,13 @@ internal fun HomeFeedSkeletonCard(
             pulse = pulse,
             showPublishTime = showPublishTime,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             coverAspectRatio = coverAspectRatio,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            coverAspectRatio = coverAspectRatio,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             modifier = modifier,
         )
         return
@@ -276,9 +280,13 @@ private fun HomeHorizontalFeedSkeletonCard(
     pulse: () -> Float,
     showPublishTime: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     coverAspectRatio: Float = com.android.purebilibili.core.ui.videoCardCoverAspectRatio(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    coverAspectRatio: Float = com.android.purebilibili.core.ui.videoCardCoverAspectRatio(),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     modifier: Modifier = Modifier,
 ) {
     val isDarkCardTheme = AppSurfaceTokens.chromeBackground().luminance() < 0.5f
@@ -289,9 +297,13 @@ private fun HomeHorizontalFeedSkeletonCard(
         plainHorizontal = true,
         fillInfoHeight = true,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         coverAspectRatio = coverAspectRatio,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        coverAspectRatio = coverAspectRatio,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         modifier = modifier.padding(vertical = HORIZONTAL_VIDEO_CARD_VERTICAL_PADDING_DP.dp),
         trailingContent = { Spacer(Modifier.size(29.dp)) },
         coverContent = {

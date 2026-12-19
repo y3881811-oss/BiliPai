@@ -5,6 +5,7 @@ internal const val WEBDAV_AUTO_BACKUP_FLEX_HOURS = 2L
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun shouldScheduleWebDavAutoBackup(config: WebDavBackupConfig): Boolean {
     return config.enabled &&
         normalizeWebDavBaseUrl(config.baseUrl).isNotBlank() &&
@@ -14,12 +15,17 @@ internal fun shouldScheduleWebDavAutoBackup(config: WebDavBackupConfig): Boolean
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun WebDavBackupConfig.isComplete(): Boolean =
     validWebDavBaseUrl(baseUrl) && username.isNotBlank() && password.isNotBlank()
 
 internal fun shouldScheduleWebDavAutoBackup(config: WebDavBackupConfig): Boolean =
     config.enabled && config.isComplete()
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

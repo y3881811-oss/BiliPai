@@ -33,6 +33,7 @@ private fun settingsCategoryIconColor(category: SettingsRootCategory): Color =
 /** Shared names from the directory keep page, search and tablet colors in sync. */
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private val settingsFunctionIconColors: Map<String, Color> by lazy {
 =======
 private fun buildSettingsFunctionIconColors(): Map<String, Color> =
@@ -40,6 +41,9 @@ private fun buildSettingsFunctionIconColors(): Map<String, Color> =
 =======
 private fun buildSettingsFunctionIconColors(): Map<String, Color> =
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+private fun buildSettingsFunctionIconColors(): Map<String, Color> =
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     buildMap {
         settingsItemDirectory.forEach { item ->
             // Functional names keep semantic colors stable across page and search.
@@ -54,6 +58,7 @@ private fun buildSettingsFunctionIconColors(): Map<String, Color> =
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 }
 =======
 
@@ -63,6 +68,10 @@ private val settingsFunctionIconColors = LocalizedSettingsCache(::buildSettingsF
 
 private val settingsFunctionIconColors = LocalizedSettingsCache(::buildSettingsFunctionIconColors)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+
+private val settingsFunctionIconColors = LocalizedSettingsCache(::buildSettingsFunctionIconColors)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 @Composable
 internal fun settingsIconColors(): Map<String, Color>? =
@@ -73,6 +82,7 @@ internal fun settingsIconColors(): Map<String, Color>? =
         )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     ) settingsFunctionIconColors else null
 =======
     ) settingsFunctionIconColors() else null
@@ -80,6 +90,9 @@ internal fun settingsIconColors(): Map<String, Color>? =
 =======
     ) settingsFunctionIconColors() else null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    ) settingsFunctionIconColors() else null
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 /** Also works for dialogs composed beside the page scaffold and the tablet sidebar. */
 @Composable

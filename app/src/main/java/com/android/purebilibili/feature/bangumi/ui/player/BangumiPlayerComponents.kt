@@ -15,7 +15,10 @@ import com.android.purebilibili.feature.video.usecase.playPlayerFromUserAction
 import com.android.purebilibili.feature.video.usecase.togglePlayerPlaybackFromUserAction
 import com.android.purebilibili.core.ui.components.AppIcon
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.components.AppIconButton
 import com.android.purebilibili.core.ui.components.suppressGlobalImagePlaceholder
 import coil3.request.crossfade
@@ -23,7 +26,10 @@ import com.android.purebilibili.core.ui.rememberAppBackIcon
 import com.android.purebilibili.feature.bangumi.shouldShowBangumiPlayerControls
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.unit.Dp
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.components.AppHorizontalDivider
 
@@ -79,9 +85,13 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.zIndex
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.ui.zIndex
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
@@ -113,9 +123,13 @@ import com.android.purebilibili.core.ui.components.AppSurface
 import com.android.purebilibili.feature.video.ui.components.AnimatedGesturePercentText
 import com.android.purebilibili.feature.video.ui.components.SponsorSkipButton
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.ui.components.TwoFingerSpeedFeedbackOverlay
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.feature.video.ui.components.TwoFingerSpeedFeedbackOverlay
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.video.ui.components.VideoAspectRatio
 import com.android.purebilibili.feature.video.ui.components.resolveVideoViewportLayout
 import com.android.purebilibili.feature.video.ui.components.toAnime4KDisplayScaleMode
@@ -125,12 +139,18 @@ import com.android.purebilibili.core.util.AppFoldPosture
 import com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo
 import com.android.purebilibili.core.util.tabletopUpperViewportLayout
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.video.ui.gesture.detectEdgeSafeDragGestures
 =======
 import com.android.purebilibili.feature.video.ui.overlay.LocalTabletopDetailControls
 import com.android.purebilibili.feature.video.ui.gesture.detectEdgeSafeDragGestures
 import com.android.purebilibili.feature.video.ui.gesture.detectPlayerTapGestures
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.feature.video.ui.overlay.LocalTabletopDetailControls
+import com.android.purebilibili.feature.video.ui.gesture.detectEdgeSafeDragGestures
+import com.android.purebilibili.feature.video.ui.gesture.detectPlayerTapGestures
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.video.ui.gesture.resolveGestureLevelKind
 import com.android.purebilibili.feature.video.ui.gesture.resolveGestureLevelOverlaySpec
 import com.android.purebilibili.feature.video.ui.gesture.rememberGestureLevelOverlayStyle
@@ -138,6 +158,7 @@ import com.android.purebilibili.feature.video.ui.overlay.InlineStatusBarImage
 import com.android.purebilibili.feature.video.ui.overlay.InlineVideoStatusBarState
 import com.android.purebilibili.feature.video.ui.overlay.PlaybackDebugInfo
 import com.android.purebilibili.feature.video.ui.overlay.LocalPlayerPageBackdrop
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -151,6 +172,8 @@ import com.android.purebilibili.feature.video.ui.section.PlayerPageBackdropCaptu
 import com.android.purebilibili.feature.video.ui.section.VideoDanmakuRenderSurface
 import com.android.purebilibili.feature.video.ui.section.rememberDanmakuRenderWorkActive
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.video.ui.section.withBasicDesktopPlayerPointerInteractions
 import com.android.purebilibili.feature.video.playback.audio.AudioQualityOption
 import com.android.purebilibili.feature.video.ui.section.FULLSCREEN_PLAYER_BOTTOM_GESTURE_EXCLUSION_DP
@@ -163,11 +186,15 @@ import com.android.purebilibili.feature.video.ui.section.VideoDanmakuRenderSurfa
 import com.android.purebilibili.feature.video.ui.section.rememberDanmakuRenderWorkActive
 import com.android.purebilibili.core.ui.LocalVideoDetailNavigationTransitionScope
 import com.android.purebilibili.core.ui.shouldKeepPlayerDanmakuWorkForReturn
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.video.ui.section.FULLSCREEN_PLAYER_EDGE_GESTURE_EXCLUSION_DP
 import com.android.purebilibili.feature.video.ui.section.INLINE_PLAYER_BOTTOM_GESTURE_EXCLUSION_DP
 import com.android.purebilibili.feature.video.ui.section.INLINE_PLAYER_TOP_GESTURE_EXCLUSION_DP
 import com.android.purebilibili.feature.video.ui.section.resolveLongPressPlaybackParameters
+<<<<<<< HEAD
 <<<<<<< HEAD
 import com.android.purebilibili.feature.video.ui.section.ManualStartCoverPlayButton
 =======
@@ -175,6 +202,11 @@ import com.android.purebilibili.feature.video.ui.section.videoPlayerMultiTouchGe
 import com.android.purebilibili.feature.video.ui.section.ManualStartCoverPlayButton
 import com.android.purebilibili.feature.video.ui.section.resolveVideoPlayerCoverLayerZIndex
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.feature.video.ui.section.videoPlayerMultiTouchGestures
+import com.android.purebilibili.feature.video.ui.section.ManualStartCoverPlayButton
+import com.android.purebilibili.feature.video.ui.section.resolveVideoPlayerCoverLayerZIndex
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.video.ui.section.resolveVideoPlayerRevealMotionSpec
 import com.android.purebilibili.feature.video.ui.section.VideoOutputRouter
 import com.android.purebilibili.feature.video.ui.section.VideoGestureMode
@@ -224,11 +256,17 @@ internal fun BangumiPlayerView(
     coverUrl: String = "",
     waitingForManualStart: Boolean = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     manualStartPending: Boolean = false,
     mediaReady: Boolean = true,
     onManualStartPlay: (() -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    manualStartPending: Boolean = false,
+    mediaReady: Boolean = true,
+    onManualStartPlay: (() -> Unit)? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     statusBarBackdrop: InlineVideoStatusBarState? = null,
     currentVideoUrl: String = "",
     currentAudioUrl: String = "",
@@ -285,10 +323,15 @@ internal fun BangumiPlayerView(
     val keepPlaybackAwake = com.android.purebilibili.feature.video.screen.rememberVideoPlaybackKeepAwake(exoPlayer)
     val sharedSurfaceVisible = com.android.purebilibili.navigation3.LocalNavigationSharedSurfaceVisible.current
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val sharedTextureSurfaceVisible =
         com.android.purebilibili.navigation3.LocalNavigationSharedTextureSurfaceVisible.current
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val sharedTextureSurfaceVisible =
+        com.android.purebilibili.navigation3.LocalNavigationSharedTextureSurfaceVisible.current
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val context = LocalContext.current
     val playerInteractionSettings by SettingsManager.getPlayerInteractionSettings(context)
         .collectAsStateWithLifecycle(
@@ -316,6 +359,7 @@ internal fun BangumiPlayerView(
     var isScreenLocked by rememberSaveable { mutableStateOf(false) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val latestOnScreenLockChanged by rememberUpdatedState(onScreenLockChanged)
     LaunchedEffect(isScreenLocked) {
         latestOnScreenLockChanged(isScreenLocked)
@@ -329,6 +373,9 @@ internal fun BangumiPlayerView(
 =======
     ReportBangumiScreenLock(isScreenLocked, onScreenLockChanged)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    ReportBangumiScreenLock(isScreenLocked, onScreenLockChanged)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     var currentAspectRatio by remember { mutableStateOf(VideoAspectRatio.FIT) }
     var playerViewRef by remember { mutableStateOf<PlayerView?>(null) }
     val scope = rememberCoroutineScope()
@@ -399,6 +446,7 @@ internal fun BangumiPlayerView(
         pip = features.isInPipMode,
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
     var hasUsedPageGlassTexture by remember(exoPlayer) { mutableStateOf(false) }
     LaunchedEffect(pageGlassSupported) {
         if (pageGlassSupported) hasUsedPageGlassTexture = true
@@ -410,16 +458,24 @@ internal fun BangumiPlayerView(
     val bangumiFreeDragDestination = com.android.purebilibili.navigation3.LocalVideoFreeDragRegionState.current != null
     val useTextureSurface = com.android.purebilibili.feature.video.ui.section.shouldUsePlayerPageTexture(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val bangumiFreeDragDestination = com.android.purebilibili.navigation3.LocalVideoFreeDragRegionState.current != null
+    val useTextureSurface = com.android.purebilibili.feature.video.ui.section.shouldUsePlayerPageTexture(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         hdr = requiresHdrSurface,
         existingTextureRequest = com.android.purebilibili.feature.video.ui.section.shouldUseTextureSurfaceForFlip(
             isFlippedHorizontal = features.isFlippedHorizontal,
             isFlippedVertical = features.isFlippedVertical,
             requiresHdrSurfaceOutput = requiresHdrSurface,
 <<<<<<< HEAD
+<<<<<<< HEAD
         ),
 =======
         ) || (bangumiFreeDragDestination && !isFullscreen && !features.isInPipMode && !features.isAudioOnly),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        ) || (bangumiFreeDragDestination && !isFullscreen && !features.isInPipMode && !features.isAudioOnly),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     )
     val shouldRenderAnime4kPipeline = shouldUseAnime4kPipeline &&
         videoSizeState.first > 0 &&
@@ -432,8 +488,11 @@ internal fun BangumiPlayerView(
     var firstFrameReady by remember(exoPlayer, epId, cid, useTextureSurface) { mutableStateOf(false) }
     val outputFrameReady = if (shouldRenderAnime4kPipeline) anime4kFrameVisible else firstFrameReady
 <<<<<<< HEAD
+<<<<<<< HEAD
     val videoFrameVisible = sharedSurfaceVisible && !waitingForManualStart && outputFrameReady
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val effectiveSharedSurfaceVisible =
         com.android.purebilibili.navigation3.resolveEffectiveSharedSurfaceVisible(
             sharedSurfaceVisible = sharedSurfaceVisible,
@@ -462,7 +521,10 @@ internal fun BangumiPlayerView(
     }
     val pageBackdropCapture = remember { PlayerPageBackdropCapture() }
     val videoFrameVisible = effectiveSharedSurfaceVisible && !waitingForManualStart && outputFrameReady
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     com.android.purebilibili.feature.video.ambient.BindPlayerAmbient(
         player = exoPlayer,
         playerView = playerViewRef,
@@ -472,18 +534,25 @@ internal fun BangumiPlayerView(
         height = videoSizeState.second,
         foreground = hostLifecycleStarted,
 <<<<<<< HEAD
+<<<<<<< HEAD
         excluded = isFullscreen || features.isInPipMode || features.isAudioOnly,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         excluded = features.isInPipMode || features.isAudioOnly,
         allowGlow = !isFullscreen,
         glassFrame = pageBackdropCapture.surfaceFrame,
         glassFeedbackVisible = pageBackdropCapture.feedbackVisible,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         hdr = com.android.purebilibili.feature.video.ui.section.requiresHdrSurfaceOutput(
             currentQualityId = currentQuality,
             colorTransfer = videoInputFormat?.colorInfo?.colorTransfer ?: 0,
         ),
         anime4k = shouldUseAnime4kPipeline,
+<<<<<<< HEAD
 <<<<<<< HEAD
         transitioning = !sharedSurfaceVisible,
         firstFrameReady = videoFrameVisible,
@@ -493,12 +562,18 @@ internal fun BangumiPlayerView(
         firstFrameReady = videoFrameVisible,
         statusBar = !isFullscreen && statusBarBackdrop?.enabled == true && statusBarBackdrop.targetCid == cid &&
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        transitioning = !effectiveSharedSurfaceVisible,
+        firstFrameReady = videoFrameVisible,
+        statusBar = !isFullscreen && statusBarBackdrop?.enabled == true && statusBarBackdrop.targetCid == cid &&
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             LocalChromeBackdropRecordingAllowed.current,
         diagnosticLogging = false,
         statusBarCollapseProgress = statusBarBackdrop?.collapseProgress,
         statusBarFrame = statusBarBackdrop?.ambientFrame,
     )
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     DisposableEffect(exoPlayer, epId, cid, useTextureSurface) {
@@ -527,6 +602,8 @@ internal fun BangumiPlayerView(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     BindBangumiVideoOutput(
         exoPlayer, epId, cid, useTextureSurface,
         onFormat = { videoInputFormat = it },
@@ -534,9 +611,12 @@ internal fun BangumiPlayerView(
         onSize = { videoSizeState = it },
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     DisposableEffect(videoOutputRouter) {
         onDispose { videoOutputRouter.release() }
@@ -568,11 +648,14 @@ internal fun BangumiPlayerView(
     val seekHaptic = rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.PLAYER_SEEK)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val playerGestureHaptic = rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.PLAYER_GESTURES)
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val latestSeekHaptic by rememberUpdatedState(seekHaptic)
     val seekHaptics = remember(exoPlayer, epId, cid) { SeekTickHapticPolicy() }
 
@@ -580,6 +663,7 @@ internal fun BangumiPlayerView(
     var gestureMode by remember { mutableStateOf(BangumiGestureMode.None) }
     var gestureValue by remember { mutableFloatStateOf(0f) }
     var startVolumeStep by remember { mutableIntStateOf(0) }
+<<<<<<< HEAD
 <<<<<<< HEAD
     var totalVolumeDragDistanceY by remember { mutableFloatStateOf(0f) }
     var seekPreviewPosition by remember { mutableLongStateOf(0L) }
@@ -607,6 +691,8 @@ internal fun BangumiPlayerView(
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
         )
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     var lastAppliedVolumeStep by remember { mutableIntStateOf(-1) }
     var lastAppliedBrightness by remember { mutableFloatStateOf(-1f) }
     var seekPreviewPosition by remember { mutableLongStateOf(0L) }
@@ -628,7 +714,10 @@ internal fun BangumiPlayerView(
             kotlinx.coroutines.delay(900L)
             twoFingerSpeedFeedbackVisible = false
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     // 播放器状态
@@ -647,8 +736,11 @@ internal fun BangumiPlayerView(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     val pageBackdropCapture = remember { PlayerPageBackdropCapture() }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val longPressSpeedState = rememberBangumiLongPressSpeedState(
         exoPlayer = exoPlayer,
         playbackIdentity = epId to cid,
@@ -662,12 +754,16 @@ internal fun BangumiPlayerView(
     val latestVideoSize by rememberUpdatedState(videoSizeState)
     val latestOnShowMessage by rememberUpdatedState(onShowMessage)
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     PlayerPageBackdropCaptureEffect(
         capture = pageBackdropCapture,
         glassSupported = pageGlassSupported,
         visualWorkActive = rememberVisualWorkActive(),
         miniMode = false,
+<<<<<<< HEAD
 <<<<<<< HEAD
         overlaysSuppressed = !sharedSurfaceVisible,
         requestCapture = { showControls || !isPlaying || gestureMode != BangumiGestureMode.None },
@@ -714,6 +810,8 @@ internal fun BangumiPlayerView(
     val tapGestures = rememberBangumiTapGestures(
         exoPlayer, isScreenLocked, requestedAudioQuality,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         overlaysSuppressed = !effectiveSharedSurfaceVisible,
         requestCapture = {
             showControls || !isPlaying || gestureMode != BangumiGestureMode.None ||
@@ -797,7 +895,10 @@ internal fun BangumiPlayerView(
         playerInteractionSettings = playerInteractionSettings,
         enabled = !waitingForManualStart,
         onShowMessage = { latestOnShowMessage(it) },
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         onTap = { showControls = !showControls },
     )
     val bangumiDesktopPointerState =
@@ -813,6 +914,7 @@ internal fun BangumiPlayerView(
                 isInPipMode = features.isInPipMode,
                 controlsVisible = showControls,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 allowSeek = true,
                 onShowControls = { showControls = true },
                 onSeekCommitted = { target -> danmakuManager.seekTo(target) },
@@ -824,6 +926,8 @@ internal fun BangumiPlayerView(
                     val screenWidth = size.width.toFloat()
                     val screenHeight = size.height.toFloat()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 allowSeek = !waitingForManualStart,
                 onShowControls = { if (!waitingForManualStart) showControls = true },
                 onSeekCommitted = { target -> danmakuManager.seekTo(target) },
@@ -832,7 +936,10 @@ internal fun BangumiPlayerView(
             .then(
                 Modifier.pointerInput(isFullscreen, isScreenLocked, waitingForManualStart, playerInteractionSettings, exoPlayer) {
                     if (waitingForManualStart) return@pointerInput
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     val minDragThreshold = 20.dp.toPx()
                     val boundaryPadding = 16.dp.toPx()
                     var dragStartX = 0f
@@ -842,15 +949,21 @@ internal fun BangumiPlayerView(
                     detectEdgeSafeDragGestures(
                         shouldIgnoreStart = { downOffset ->
 <<<<<<< HEAD
+<<<<<<< HEAD
                             val exclusions = resolveVideoPlayerGestureVerticalExclusions(
                                 containerHeightPx = screenHeight,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             if (latestLongPressingSpeed || latestMultiTouchActive) return@detectEdgeSafeDragGestures true
                             val containerWidth = size.width.toFloat()
                             val containerHeight = size.height.toFloat()
                             val exclusions = resolveVideoPlayerGestureVerticalExclusions(
                                 containerHeightPx = containerHeight,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 isFullscreen = isFullscreen,
                                 controlsVisible = showControls,
                                 requestedBottomControlsExclusionPx = 0f,
@@ -862,24 +975,33 @@ internal fun BangumiPlayerView(
                             shouldIgnoreVideoPlayerDragStart(
                                 offsetY = downOffset.y,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 containerHeightPx = screenHeight,
 =======
                                 containerHeightPx = containerHeight,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                containerHeightPx = containerHeight,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 topGestureExclusionPx = exclusions.topPx,
                                 bottomGestureExclusionPx = exclusions.bottomPx,
                             ) || shouldIgnoreVideoPlayerHorizontalEdgeDragStart(
                                 offsetX = downOffset.x,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 containerWidthPx = screenWidth,
 =======
                                 containerWidthPx = containerWidth,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                containerWidthPx = containerWidth,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 isFullscreen = isFullscreen,
                                 edgeGestureExclusionPx = FULLSCREEN_PLAYER_EDGE_GESTURE_EXCLUSION_DP.dp.toPx(),
                             )
                         },
                         onDragStart = { position ->
+<<<<<<< HEAD
 <<<<<<< HEAD
                             showControls = true
                             dragStartX = position.x
@@ -887,11 +1009,16 @@ internal fun BangumiPlayerView(
                             totalDragDistanceY = 0f
                             totalVolumeDragDistanceY = 0f
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             if (latestLongPressingSpeed || latestMultiTouchActive) return@detectEdgeSafeDragGestures
                             dragStartX = position.x
                             totalDragDistanceX = 0f
                             totalDragDistanceY = 0f
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             seekPreviewPosition = exoPlayer.currentPosition
                             seekGestureStartPosition = seekPreviewPosition
                             gestureMode = BangumiGestureMode.None
@@ -899,8 +1026,11 @@ internal fun BangumiPlayerView(
                         onDragEnd = {
                             seekHaptics.finish()
 <<<<<<< HEAD
+<<<<<<< HEAD
                             if (gestureMode == BangumiGestureMode.Seek) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             if (
                                 gestureMode == BangumiGestureMode.Brightness &&
                                 playerInteractionSettings.setSystemBrightnessEnabled
@@ -918,7 +1048,10 @@ internal fun BangumiPlayerView(
                                     targetPositionMs = seekPreviewPosition,
                                 )
                             ) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 com.android.purebilibili.feature.video.usecase.seekPlayerFromUserAction(
                                     exoPlayer, seekPreviewPosition
                                 )
@@ -943,12 +1076,18 @@ internal fun BangumiPlayerView(
                         onDrag = { change, dragAmount ->
                             change.consume()
 <<<<<<< HEAD
+<<<<<<< HEAD
                             if (isScreenLocked) return@detectEdgeSafeDragGestures
 =======
                             if (isScreenLocked || latestLongPressingSpeed || latestMultiTouchActive) return@detectEdgeSafeDragGestures
                             val containerWidth = size.width.toFloat()
                             val containerHeight = size.height.toFloat()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                            if (isScreenLocked || latestLongPressingSpeed || latestMultiTouchActive) return@detectEdgeSafeDragGestures
+                            val containerWidth = size.width.toFloat()
+                            val containerHeight = size.height.toFloat()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             totalDragDistanceX += dragAmount.x
                             totalDragDistanceY += dragAmount.y
 
@@ -957,19 +1096,26 @@ internal fun BangumiPlayerView(
                                     return@detectEdgeSafeDragGestures
                                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 gestureMode = if (kotlin.math.abs(totalDragDistanceX) > kotlin.math.abs(totalDragDistanceY)) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 gestureMode = if (
                                     com.android.purebilibili.feature.video.ui.section.shouldEngageHorizontalPlayerSeek(
                                         totalDragDistanceX = totalDragDistanceX,
                                         totalDragDistanceY = totalDragDistanceY,
                                     )
                                 ) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                     if (seekHaptics.start(seekGestureStartPosition, duration, SystemClock.uptimeMillis())) {
                                         latestSeekHaptic(HapticType.LIGHT)
                                     }
                                     BangumiGestureMode.Seek
+<<<<<<< HEAD
 <<<<<<< HEAD
                                 } else if (kotlin.math.abs(totalDragDistanceY) > kotlin.math.abs(totalDragDistanceX)) {
                                     when (resolveVerticalGestureMode(
@@ -985,6 +1131,8 @@ internal fun BangumiPlayerView(
                                         VideoGestureMode.Brightness -> {
                                             gestureValue = currentBrightness
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 } else {
                                     when (resolveVerticalGestureMode(
                                         isFullscreen = isFullscreen,
@@ -1008,26 +1156,36 @@ internal fun BangumiPlayerView(
                                             currentBrightness = initialBrightness
                                             gestureValue = initialBrightness
                                             lastAppliedBrightness = initialBrightness
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                             BangumiGestureMode.Brightness
                                         }
                                         VideoGestureMode.Volume -> {
                                             startVolumeStep = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
 <<<<<<< HEAD
+<<<<<<< HEAD
                                             gestureValue = if (maxVolume > 0) startVolumeStep.toFloat() / maxVolume.toFloat() else 0f
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                             lastAppliedVolumeStep = startVolumeStep
                                             gestureValue = if (maxVolume > 0) {
                                                 (startVolumeStep.toFloat() / maxVolume.toFloat()).coerceIn(0f, 1f)
                                             } else {
                                                 0f
                                             }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                             BangumiGestureMode.Volume
                                         }
                                         VideoGestureMode.SwipeToFullscreen -> BangumiGestureMode.SwipeToFullscreen
                                         else -> BangumiGestureMode.None
                                     }
+<<<<<<< HEAD
 <<<<<<< HEAD
                                 } else {
                                     BangumiGestureMode.None
@@ -1063,6 +1221,8 @@ internal fun BangumiPlayerView(
                                     } else {
                                         0f
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 }
                                 if (gestureMode == BangumiGestureMode.Brightness || gestureMode == BangumiGestureMode.Volume) {
                                     return@detectEdgeSafeDragGestures
@@ -1117,7 +1277,10 @@ internal fun BangumiPlayerView(
                                             0
                                         )
                                         lastAppliedVolumeStep = newVolumeStep
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                     }
                                 }
                                 BangumiGestureMode.Seek -> {
@@ -1126,16 +1289,22 @@ internal fun BangumiPlayerView(
                                         .resolveHorizontalSeekDeltaMs(
                                             totalDragDistanceX = totalDragDistanceX,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                             containerWidthPx = screenWidth,
                                             gestureSensitivity = playerInteractionSettings.gestureSensitivity,
                                             durationMs = duration,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                             containerWidthPx = containerWidth,
                                             gestureSensitivity = playerInteractionSettings.gestureSensitivity,
                                             durationMs = duration,
                                             fixedSeekEnabled = playerInteractionSettings.fullscreenSwipeSeekEnabled,
                                             fixedSeekSeconds = playerInteractionSettings.swipeSeekSeconds,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                         )
                                     if (seekDelta != null) {
                                         seekPreviewPosition = (seekGestureStartPosition + seekDelta).coerceIn(0L, duration)
@@ -1151,9 +1320,13 @@ internal fun BangumiPlayerView(
                 }
             )
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             .then(tapGestures)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            .then(tapGestures)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     ) {
         val bangumiAdaptiveInfo = LocalAppWindowAdaptiveInfo.current
         val bangumiTabletopFullscreen = isFullscreen && !features.isInPipMode &&
@@ -1173,9 +1346,13 @@ internal fun BangumiPlayerView(
         ) {
             val density = LocalDensity.current
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             PlayerSurfaceGlassLayer(pageBackdropCapture)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            PlayerSurfaceGlassLayer(pageBackdropCapture)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val playerFrameViewport = remember(
                 maxWidth,
                 maxHeight,
@@ -1206,12 +1383,16 @@ internal fun BangumiPlayerView(
                         baseView.apply {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             if (!useTextureSurface) setEnableComposeSurfaceSyncWorkaround(true)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
                             if (!useTextureSurface) setEnableComposeSurfaceSyncWorkaround(true)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                            if (!useTextureSurface) setEnableComposeSurfaceSyncWorkaround(true)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             playerViewRef = this
                             // 普通直出必须显式绑定 player，否则未启用 Anime4K 时无视频输出
                             //（只有音频）。Anime4K 启用后由 VideoOutputRouter 主动解除本绑定并接管 surface。
@@ -1228,15 +1409,21 @@ internal fun BangumiPlayerView(
                         view.keepScreenOn = keepPlaybackAwake
                         view.resizeMode = currentAspectRatio.playerResizeMode
 <<<<<<< HEAD
+<<<<<<< HEAD
                         view.visibility = if (anime4kFrameVisible || !sharedSurfaceVisible) View.INVISIBLE else View.VISIBLE
                         view.alpha = if (sharedSurfaceVisible) 1f else 0f
                         view.videoSurfaceView?.alpha = if (sharedSurfaceVisible) 1f else 0f
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         val surfaceVisible = effectiveSharedSurfaceVisible && (!waitingForManualStart || useTextureSurface)
                         view.visibility = if (anime4kFrameVisible || !surfaceVisible) View.INVISIBLE else View.VISIBLE
                         view.alpha = if (surfaceVisible) 1f else 0f
                         view.videoSurfaceView?.alpha = if (surfaceVisible) 1f else 0f
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         // MediaSource/Player 变化后确保直出绑定仍与播放器同步；
                         // Anime4K 接管期间不抢回绑定，避免与路由争抢 Surface。
                         if (view.player !== exoPlayer && !shouldRenderAnime4kPipeline) {
@@ -1249,15 +1436,21 @@ internal fun BangumiPlayerView(
                             height = playerFrameViewport.height.toDp()
                         ).graphicsLayer {
 <<<<<<< HEAD
+<<<<<<< HEAD
                             scaleX = if (useTextureSurface && features.isFlippedHorizontal) -1f else 1f
                             scaleY = if (useTextureSurface && features.isFlippedVertical) -1f else 1f
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             val zoomScale = zoomController.scaleState.floatValue
                             scaleX = zoomScale * (if (useTextureSurface && features.isFlippedHorizontal) -1f else 1f)
                             scaleY = zoomScale * (if (useTextureSurface && features.isFlippedVertical) -1f else 1f)
                             translationX = zoomController.panXState.floatValue
                             translationY = zoomController.panYState.floatValue
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         }
                     }
                 )
@@ -1306,6 +1499,7 @@ internal fun BangumiPlayerView(
                         surfaceView.updateFlip(features.isFlippedHorizontal, features.isFlippedVertical)
                         surfaceView.updateDisplayScaleMode(currentAspectRatio.toAnime4KDisplayScaleMode())
 <<<<<<< HEAD
+<<<<<<< HEAD
                         surfaceView.visibility = if (sharedSurfaceVisible) View.VISIBLE else View.INVISIBLE
                         surfaceView.alpha = if (sharedSurfaceVisible) 1f else 0f
 =======
@@ -1313,14 +1507,22 @@ internal fun BangumiPlayerView(
                         surfaceView.visibility = if (anime4kSurfaceVisible) View.VISIBLE else View.INVISIBLE
                         surfaceView.alpha = if (anime4kSurfaceVisible) 1f else 0f
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        val anime4kSurfaceVisible = effectiveSharedSurfaceVisible && !waitingForManualStart
+                        surfaceView.visibility = if (anime4kSurfaceVisible) View.VISIBLE else View.INVISIBLE
+                        surfaceView.alpha = if (anime4kSurfaceVisible) 1f else 0f
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     },
                     modifier = with(density) {
                         Modifier.requiredSize(
                             width = playerFrameViewport.width.toDp(),
                             height = playerFrameViewport.height.toDp()
 <<<<<<< HEAD
+<<<<<<< HEAD
                         )
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         ).graphicsLayer {
                             val zoomScale = zoomController.scaleState.floatValue
                             scaleX = zoomScale
@@ -1328,30 +1530,42 @@ internal fun BangumiPlayerView(
                             translationX = zoomController.panXState.floatValue
                             translationY = zoomController.panYState.floatValue
                         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     }
                 )
             }
         }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val coverLayerZIndex = resolveVideoPlayerCoverLayerZIndex(
             forceCoverDuringReturnAnimation = !videoFrameVisible,
             shouldKeepCoverForManualStart = waitingForManualStart,
         )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         BangumiPlaybackCover(
             coverUrl = coverUrl,
             visible = !features.isInPipMode && (features.isAudioOnly || !videoFrameVisible),
             fadeOnReveal = useTextureSurface && videoFrameVisible && !features.isAudioOnly,
             isFullscreen = isFullscreen,
 <<<<<<< HEAD
+<<<<<<< HEAD
             showPlayButton = waitingForManualStart && sharedSurfaceVisible && !features.isInPipMode,
             onPlay = { playPlayerFromUserAction(exoPlayer) },
             statusBarBackdrop = statusBarBackdrop?.takeIf { it.enabled && it.targetCid == cid },
             modifier = bangumiTabletopUpperModifier.fillMaxSize().then(pageBackdropCapture.coverModifier),
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             showPlayButton = waitingForManualStart && !manualStartPending &&
                 effectiveSharedSurfaceVisible && !features.isInPipMode,
             showBackButton = waitingForManualStart && effectiveSharedSurfaceVisible && !features.isInPipMode,
@@ -1363,7 +1577,10 @@ internal fun BangumiPlayerView(
                 .fillMaxSize()
                 .then(pageBackdropCapture.coverModifier)
                 .zIndex(coverLayerZIndex),
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
         if (danmakuEnabled && !features.isAudioOnly && !features.isInPipMode) {
             BangumiDanmakuLayer(
@@ -1386,11 +1603,14 @@ internal fun BangumiPlayerView(
         // 详情页与全屏都显示当前手势反馈；悬停态锚定在上半屏避免压在水平折痕上。
         val showGestureIndicator = gestureMode != BangumiGestureMode.None
 <<<<<<< HEAD
+<<<<<<< HEAD
         val readyPageBackdrop = if (playerViewRef?.videoSurfaceView is TextureView) {
             pageBackdropCapture.readyBackdrop
         } else {
             null
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val readyPageBackdrop = pageBackdropCapture.readyBackdrop
         val bangumiGestureMotionSpec = remember {
             com.android.purebilibili.feature.video.ui.section.resolveVideoGestureMotionSpec()
@@ -1400,12 +1620,16 @@ internal fun BangumiPlayerView(
                 widthDp = maxWidth.value.toInt(),
                 windowHeightDp = maxHeight.value.toInt(),
             )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
         Box(modifier = bangumiTabletopUpperModifier.fillMaxSize()) {
             GestureLevelOverlayHost(
                 visible = gestureMode == BangumiGestureMode.Brightness || gestureMode == BangumiGestureMode.Volume,
                 mode = if (gestureMode == BangumiGestureMode.Brightness) VideoGestureMode.Brightness else VideoGestureMode.Volume,
+<<<<<<< HEAD
 <<<<<<< HEAD
                 percent = if (gestureMode == BangumiGestureMode.Brightness) currentBrightness else gestureValue,
                 compact = !isFullscreen || bangumiTabletopFullscreen,
@@ -1436,6 +1660,8 @@ internal fun BangumiPlayerView(
                     modifier = Modifier.align(Alignment.Center),
                 )
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 percentProvider = {
                     if (gestureMode == BangumiGestureMode.Brightness) {
                         currentBrightness.coerceIn(0f, 1f)
@@ -1539,7 +1765,10 @@ internal fun BangumiPlayerView(
                         modifier = Modifier.align(Alignment.Center),
                     )
                 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         }
 
@@ -1575,6 +1804,7 @@ internal fun BangumiPlayerView(
         val bangumiDensity = LocalDensity.current
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val bangumiTabletopOverlayHeightDp = if (bangumiTabletopFullscreen) {
 =======
         val bangumiTabletopPolicy = if (bangumiTabletopFullscreen) {
@@ -1582,10 +1812,14 @@ internal fun BangumiPlayerView(
 =======
         val bangumiTabletopPolicy = if (bangumiTabletopFullscreen) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        val bangumiTabletopPolicy = if (bangumiTabletopFullscreen) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             com.android.purebilibili.core.util.resolvePlayerTabletopLayoutPolicy(
                 foldPosture = bangumiAdaptiveInfo.posture,
                 hingeOrientation = bangumiAdaptiveInfo.foldingFeature.hingeOrientation,
                 hingeTopPx = bangumiAdaptiveInfo.foldingFeature.hingeBounds?.top,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 windowWidthPx = constraints.maxWidth,
@@ -1598,6 +1832,8 @@ internal fun BangumiPlayerView(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 hingeBottomPx = bangumiAdaptiveInfo.foldingFeature.hingeBounds?.bottom,
                 windowWidthPx = constraints.maxWidth,
                 windowHeightPx = constraints.maxHeight,
@@ -1610,6 +1846,7 @@ internal fun BangumiPlayerView(
             com.android.purebilibili.core.util.LocalTabletopVideoHostHeightDp provides bangumiTabletopOverlayHeightDp,
             com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp provides bangumiTabletopLowerControlTopDp,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
             com.android.purebilibili.feature.video.ui.overlay.LocalPlayerLevelGestureActive provides
                 (gestureMode == BangumiGestureMode.Brightness || gestureMode == BangumiGestureMode.Volume),
@@ -1619,6 +1856,8 @@ internal fun BangumiPlayerView(
 <<<<<<< HEAD
 =======
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             com.android.purebilibili.feature.video.ui.overlay.LocalPlayerLevelGestureActive provides
                 (gestureMode == BangumiGestureMode.Brightness || gestureMode == BangumiGestureMode.Volume),
             LocalPlayerFeedbackCapture provides pageBackdropCapture,
@@ -1628,7 +1867,10 @@ internal fun BangumiPlayerView(
             },
         ) {
         val captureAndShareScreenshot = com.android.purebilibili.feature.video.ui.components.rememberVideoScreenshotAction()
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         com.android.purebilibili.feature.video.ui.section.BasicDesktopPlayerContextMenu(
             pointerState = bangumiDesktopPointerState,
             isPlaying = isPlaying,
@@ -1666,9 +1908,12 @@ internal fun BangumiPlayerView(
             onCopyLinkFeedback = onShowMessage,
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         BangumiPlayerOverlayHost(
             gestureSeekPositionProvider = {
                 seekPreviewPosition.takeIf { gestureMode == BangumiGestureMode.Seek }
@@ -1701,9 +1946,12 @@ internal fun BangumiPlayerView(
             currentAudioUrl = currentAudioUrl,
             debugInfo = debugInfo,
 <<<<<<< HEAD
+<<<<<<< HEAD
             isVisible = showControls && !waitingForManualStart &&
                 gestureMode == BangumiGestureMode.None && !features.isInPipMode,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             isVisible = shouldShowBangumiPlayerControls(
                 showControls = showControls,
                 waitingForManualStart = waitingForManualStart,
@@ -1711,7 +1959,10 @@ internal fun BangumiPlayerView(
                 gestureActive = gestureMode != BangumiGestureMode.None,
                 isInPipMode = features.isInPipMode,
             ),
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             onToggleVisible = { showControls = !showControls },
             isFullscreen = isFullscreen,
             isScreenLocked = isScreenLocked,
@@ -1727,13 +1978,19 @@ internal fun BangumiPlayerView(
             availableAudioQualities = availableAudioQualities,
             onAudioQualityChange = onAudioQualityChange,
 <<<<<<< HEAD
+<<<<<<< HEAD
             onPlaybackSpeedChange = onSpeedChange,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             onPlaybackSpeedChange = { speed ->
                 longPressSpeedState.unlockWithoutRestore()
                 onSpeedChange(speed)
             },
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             onBack = onBack,
             onToggleFullscreen = onToggleFullscreen,
             danmakuEnabled = danmakuEnabled,
@@ -1877,19 +2134,29 @@ private fun BangumiPlaybackCover(
     isFullscreen: Boolean,
     showPlayButton: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     showBackButton: Boolean,
     topControlsPaddingTop: Dp,
     onBack: () -> Unit,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    showBackButton: Boolean,
+    topControlsPaddingTop: Dp,
+    onBack: () -> Unit,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     onPlay: () -> Unit,
     statusBarBackdrop: InlineVideoStatusBarState?,
     modifier: Modifier = Modifier,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val context = LocalContext.current
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val context = LocalContext.current
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val reducedMotion = !LocalComponentMotionEnabled.current ||
         com.android.purebilibili.core.ui.LocalSystemReduceMotion.current
     val revealDuration = resolveVideoPlayerRevealMotionSpec(reducedMotion).surfaceRevealDurationMillis
@@ -1898,6 +2165,7 @@ private fun BangumiPlaybackCover(
         animationSpec = if (!visible && fadeOnReveal) continuityTween(revealDuration) else snap(),
         label = "bangumiCoverAlpha",
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
     Box(modifier.graphicsLayer { alpha = coverAlpha.value }) {
         // 保留已加载的封面，返回手势再次隐藏播放面时可以立即显示。
@@ -1918,6 +2186,8 @@ private fun BangumiPlaybackCover(
             ManualStartCoverPlayButton(onPlay = onPlay)
         }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val resolvedCoverUrl = remember(coverUrl) {
         if (coverUrl.isBlank()) "" else FormatUtils.resolveVideoCoverUrl(coverUrl, useLowQuality = false)
     }
@@ -1973,7 +2243,10 @@ private fun BangumiPlaybackCover(
                 )
             }
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 }
 
@@ -1991,38 +2264,54 @@ private fun BangumiDanmakuLayer(
     modifier: Modifier = Modifier,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     val renderWorkActive = rememberDanmakuRenderWorkActive(isInPipMode = false)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val navigationTransitionScope = LocalVideoDetailNavigationTransitionScope.current
     val keepDanmakuForReturn = navigationTransitionScope?.let {
         shouldKeepPlayerDanmakuWorkForReturn(it.gestureActive, it.isRemoving)
     } == true
     val renderWorkActive = rememberDanmakuRenderWorkActive(isInPipMode = false) || keepDanmakuForReturn
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val renderingPaused = !surfaceVisible || !renderWorkActive
     val useIndependentSurface = shouldUseIndependentDanmakuSurface(
         useTextureVideoSurface = useTextureVideoSurface,
         anime4kActive = anime4kActive,
+<<<<<<< HEAD
 <<<<<<< HEAD
         capturePlayerPage = pageGlassSupported,
         isInPipMode = false,
     )
     val targetFrameRateHz = rememberPlayerDanmakuTargetFrameRateHz(
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         isInPipMode = false,
     )
     val targetFrameRateHz = rememberPlayerDanmakuTargetFrameRateHz(
         danmakuRenderLoad = manager.danmakuRenderLoad,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         player = player,
         isPlaying = isPlaying && !renderingPaused,
         videoSurfaceView = videoSurfaceView,
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
     val viewportModifier = if (pageGlassSupported) modifier.graphicsLayer() else modifier
 =======
     val viewportModifier = if (pageGlassSupported && useTextureVideoSurface) modifier.graphicsLayer() else modifier
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val viewportModifier = if (pageGlassSupported && useTextureVideoSurface) modifier.graphicsLayer() else modifier
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     DanmakuViewportHost(viewportModifier) { viewport ->
         VideoDanmakuRenderSurface(
             manager = manager,
@@ -2030,9 +2319,13 @@ private fun BangumiDanmakuLayer(
             useFullscreenTextSize = isFullscreen,
             renderingPaused = renderingPaused,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             preserveFrameOnPause = surfaceVisible,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            preserveFrameOnPause = surfaceVisible,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             useIndependentSurface = useIndependentSurface,
             surfaceVisible = surfaceVisible,
             targetFrameRateHz = targetFrameRateHz,
@@ -2311,9 +2604,12 @@ fun BangumiSlimProgressBar(
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
@@ -2352,12 +2648,15 @@ private fun BindBangumiVideoOutput(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 @Composable
 private fun rememberBangumiTapGestures(
     exoPlayer: ExoPlayer,
     isScreenLocked: Boolean,
     requestedAudioQuality: Int,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 @Stable
 private class BangumiLongPressSpeedState(
     private val exoPlayer: ExoPlayer,
@@ -2504,11 +2803,15 @@ private fun rememberBangumiTapGestures(
     playerInteractionSettings: com.android.purebilibili.core.store.PlayerInteractionSettings,
     enabled: Boolean = true,
     onShowMessage: (String) -> Unit = {},
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     onTap: () -> Unit,
 ): Modifier {
     val context = LocalContext.current
     val latestTap by rememberUpdatedState(onTap)
+<<<<<<< HEAD
 <<<<<<< HEAD
     val playerGestureHaptic = rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.PLAYER_GESTURES)
     val longPressSpeed by remember(context) { SettingsManager.getLongPressSpeed(context) }
@@ -2552,6 +2855,8 @@ private fun rememberBangumiTapGestures(
                     playerGestureHaptic(HapticType.LIGHT)
                 }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val latestOnShowMessage by rememberUpdatedState(onShowMessage)
     val playerGestureHaptic = rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.PLAYER_GESTURES)
     val seekHaptic = rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.PLAYER_SEEK)
@@ -2759,7 +3064,10 @@ private fun rememberBangumiTapGestures(
                         }
                     }
                 },
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
         }
 }
@@ -2775,6 +3083,9 @@ private fun ReportBangumiScreenLock(isScreenLocked: Boolean, onScreenLockChanged
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

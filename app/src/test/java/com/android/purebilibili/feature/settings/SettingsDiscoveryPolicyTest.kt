@@ -3,12 +3,16 @@ package com.android.purebilibili.feature.settings
 import android.os.Build
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.store.PlaybackCompletionBehavior
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -104,6 +108,7 @@ class SettingsDiscoveryPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun `collectCustomizedAppearanceAndPlaybackSettings only returns non-default items`() {
         assertTrue(
 =======
@@ -114,12 +119,17 @@ class SettingsDiscoveryPolicyTest {
     fun appearanceSummaryUsesLightweightDefaultsAndReportsScheduleAndRetoning() {
         fun summary(glass: Boolean, schedule: Boolean, source: Md3ColorSource) =
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    fun appearanceSummaryUsesLightweightDefaultsAndReportsScheduleAndRetoning() {
+        fun summary(glass: Boolean, schedule: Boolean, source: Md3ColorSource) =
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             collectCustomizedAppearanceSettings(
                 uiStyleLabel = "Material 3",
                 isDefaultUiStyle = true,
                 themeModeLabel = "跟随系统",
                 isFollowSystemTheme = true,
                 amoledDarkEnabled = false,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 liquidGlassEnabled = true,
@@ -153,6 +163,8 @@ class SettingsDiscoveryPolicyTest {
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 liquidGlassEnabled = glass,
                 colorSource = source,
                 focusViewingHideStatsEnabled = false,
@@ -187,8 +199,11 @@ class SettingsDiscoveryPolicyTest {
         assertTrue(changes.any { it.title == "视频播完后" && it.defaultValue == "播完暂停" })
         assertTrue(changes.any { it.title == "渐弱淡出时长" && it.currentValue == "25 秒" })
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 }

@@ -4,6 +4,7 @@ import com.android.purebilibili.core.util.FormatUtils
 import com.android.purebilibili.data.model.response.VideoItem
 import com.android.purebilibili.feature.home.components.cards.resolveVideoCardCoverCacheKey
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
@@ -16,6 +17,8 @@ internal data class HomeCoverRequestSpec(
     // Keep the source image proportional. The card owns fitting or cropping to its frame.
     fun resolveUrl(url: String?): String = FormatUtils.buildSizedImageUrl(url, width = widthPx)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.roundToInt
@@ -37,7 +40,10 @@ internal data class HomeCoverRequestSpec(
     // 让 CDN 按卡片框比例裁切（_1c）。
     fun resolveUrl(url: String?): String =
         FormatUtils.buildSizedImageUrl(url, width = widthPx, height = heightPx, crop = true)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }
 
 /** Shared identity for the visible cover and its ahead-of-scroll preload. */
@@ -48,12 +54,15 @@ internal fun resolveHomeCoverImageSource(
     useLowQualityCover: Boolean,
     requestSpec: HomeCoverRequestSpec? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): HomeCoverImageSource = HomeCoverImageSource(
     url = requestSpec?.resolveUrl(video.pic)
         ?: FormatUtils.resolveVideoCoverUrl(video.pic, useLowQuality = useLowQualityCover),
     cacheKey = resolveVideoCardCoverCacheKey(video, useLowQualityCover, requestSpec),
 )
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     coverAspectRatio: Float? = null,
 ): HomeCoverImageSource {
     val preferOfficial43 = requestSpec?.preferOfficial43Cover
@@ -70,7 +79,10 @@ internal fun resolveHomeCoverImageSource(
         ),
     )
 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 internal fun resolveHomeCoverRequestSpec(
     cardWidthDp: Float,
@@ -89,8 +101,12 @@ internal fun resolveHomeCoverRequestSpec(
         widthPx = widthPx,
         heightPx = (widthPx / coverAspectRatio).roundToInt(),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         preferOfficial43Cover = isOfficialFourByThreeCoverRatio(coverAspectRatio),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        preferOfficial43Cover = isOfficialFourByThreeCoverRatio(coverAspectRatio),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     )
 }

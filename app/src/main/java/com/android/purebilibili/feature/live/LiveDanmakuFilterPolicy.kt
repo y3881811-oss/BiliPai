@@ -1,14 +1,19 @@
 package com.android.purebilibili.feature.live
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.model.response.splitLiveMessageEmotes
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.data.model.response.splitLiveMessageEmotes
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.data.repository.LiveShieldInfo
 
 private const val FORMAL_MEMBER_RANK = 10_000
 
 /** Applies the live shield rules that can be evaluated from each incoming message. */
+<<<<<<< HEAD
 <<<<<<< HEAD
 internal class LiveDanmakuFilterPolicy(info: LiveShieldInfo = LiveShieldInfo()) {
     private val keywords = info.keywords.map { it.keyword }.filter { it.isNotBlank() }
@@ -28,6 +33,8 @@ internal class LiveDanmakuFilterPolicy(info: LiveShieldInfo = LiveShieldInfo()) 
         return false
     }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal class LiveDanmakuFilterPolicy(
     info: LiveShieldInfo = LiveShieldInfo(),
     blockImageOnlyDanmaku: Boolean = false,
@@ -86,5 +93,8 @@ internal fun isImageOnlyLiveDanmaku(item: LiveDanmakuItem): Boolean {
         if (nonEmoteText.isNotEmpty()) return false
     }
     return true
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

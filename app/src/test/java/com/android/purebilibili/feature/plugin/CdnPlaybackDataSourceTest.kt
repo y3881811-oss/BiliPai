@@ -463,19 +463,25 @@ class CdnPlaybackDataSourceTest {
         val uri = Uri.parse(portableUrl)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val client = mockk<OkHttpClient>()
         every { client.newCall(any()) } answers {
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val probes = AtomicInteger()
         val client = mockk<OkHttpClient>()
         every { client.newCall(any()) } answers {
             probes.incrementAndGet()
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val request = firstArg<Request>()
             FakeCall(request, { response(request, 200, "", ByteArray(0)) })
         }
@@ -497,18 +503,24 @@ class CdnPlaybackDataSourceTest {
             )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             assertContentEquals(bytes.copyOfRange(200, bytes.size), readAll(source))
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val initialProbes = probes.get()
             assertTrue(initialProbes > 0)
             assertContentEquals(bytes.copyOfRange(200, bytes.size), readAll(source))
             assertEquals(initialProbes, probes.get())
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             assertEquals(1, upstream.opens)
             assertEquals(200L, upstream.openPosition)
             assertEquals(8, CdnTransferRuntime.permits.availablePermits())

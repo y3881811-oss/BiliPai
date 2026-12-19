@@ -56,9 +56,13 @@ import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.core.ui.AdaptiveLoadingIndicator
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 private enum class BlockedListTab { LOCAL, BILIBILI }
 
@@ -246,10 +250,14 @@ fun BlockedListContent(
             },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     onClick = {
                         onImportBlockedList(importText)
                         showImportDialog = false
@@ -262,10 +270,14 @@ fun BlockedListContent(
             },
             dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { showImportDialog = false }) {
 =======
                 AppDialogAction(onClick = { showImportDialog = false }) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(onClick = { showImportDialog = false }) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     AppText(stringResource(R.string.w8s_action_cancel))
                 }
             }
@@ -389,10 +401,14 @@ private fun BlockedListActions(
             .fillMaxWidth()
             .clip(AppShapes.container(ContainerLevel.Card))
 <<<<<<< HEAD
+<<<<<<< HEAD
             .background(AppSurfaceTokens.cardContainer())
 =======
             .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .padding(12.dp)
     ) {
         AppButton(
@@ -505,10 +521,14 @@ private fun BlockedUpItem(
             .fillMaxWidth()
             .clip(AppShapes.container(ContainerLevel.Card))
 <<<<<<< HEAD
+<<<<<<< HEAD
             .background(AppSurfaceTokens.cardContainer())
 =======
             .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

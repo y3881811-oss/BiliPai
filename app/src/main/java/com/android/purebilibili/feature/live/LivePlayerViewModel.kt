@@ -37,9 +37,13 @@ import com.android.purebilibili.data.repository.DanmakuRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.toUserFriendlyMessage
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.util.toUserFriendlyMessage
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.Job
@@ -47,9 +51,13 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.NonCancellable
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import kotlinx.coroutines.NonCancellable
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -77,9 +85,12 @@ data class LiveDanmakuItem(
     // [新增] 视觉优化字段
     val medal: com.android.purebilibili.data.model.response.LiveMessageMedal? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
     val rawMessage: kotlinx.serialization.json.JsonObject? = null,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val medalName: String = "",
     val medalLevel: Int = 0,
     val medalColor: Int = 0,
@@ -201,7 +212,10 @@ sealed interface LivePlayerEvent {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal data class LiveShieldLocalFlags(
     val rank: Boolean?,
     val verify: Boolean?,
@@ -219,7 +233,10 @@ internal fun LiveShieldLocalFlags?.resolveVerify(cloudVerify: Int): Int = when {
     else -> maxOf(cloudVerify, 1)
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /**
  * 直播播放器 ViewModel - 增强版
  */
@@ -256,10 +273,14 @@ class LivePlayerViewModel : ViewModel() {
     private val recentChatMessages = ArrayDeque<LiveChatMessage>(MAX_CHAT_HISTORY_ITEMS)
     private var nextChatSequence = 0L
 <<<<<<< HEAD
+<<<<<<< HEAD
     private var chatHistoryPublishJob: Job? = null
 =======
     private var applyingChatBatch = false
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    private var applyingChatBatch = false
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     private val _superChatItems = MutableStateFlow<List<LiveDanmakuItem>>(emptyList())
     val superChatItems = _superChatItems.asStateFlow()
@@ -285,9 +306,13 @@ class LivePlayerViewModel : ViewModel() {
     private val _shieldInfo = MutableStateFlow<LiveShieldInfo?>(null)
     val shieldInfo = _shieldInfo.asStateFlow()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private var blockImageOnlyDanmaku = false
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    private var blockImageOnlyDanmaku = false
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private var danmakuFilter = LiveDanmakuFilterPolicy()
     private val shieldInfoMutex = Mutex()
     private var shieldRoomGeneration = 0L
@@ -339,10 +364,14 @@ class LivePlayerViewModel : ViewModel() {
                 shieldAccount = account
                 _shieldInfo.value = null
 <<<<<<< HEAD
+<<<<<<< HEAD
                 danmakuFilter = LiveDanmakuFilterPolicy()
 =======
                 danmakuFilter = LiveDanmakuFilterPolicy(blockImageOnlyDanmaku = blockImageOnlyDanmaku)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                danmakuFilter = LiveDanmakuFilterPolicy(blockImageOnlyDanmaku = blockImageOnlyDanmaku)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 if (currentRoomId > 0L) refreshLiveShieldInfo(currentRoomId)
             }
         }
@@ -462,10 +491,14 @@ class LivePlayerViewModel : ViewModel() {
             currentCoroutineContext().ensureActive()
             val playData = playUrlResult.getOrElse { error ->
 <<<<<<< HEAD
+<<<<<<< HEAD
                 handleLoadFailure(error.message ?: localizedString(R.string.w12_load_failed, "加载失败"))
 =======
                 handleLoadFailure(error.toUserFriendlyMessage(localizedString(R.string.w12_load_failed, "加载失败")))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                handleLoadFailure(error.toUserFriendlyMessage(localizedString(R.string.w12_load_failed, "加载失败")))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 CrashReporter.markLivePlaybackStage("load_stream_failed")
                 CrashReporter.reportLiveError(roomId, "load_stream_failed", error.message ?: "load failed", error)
                 return@launch
@@ -730,6 +763,7 @@ class LivePlayerViewModel : ViewModel() {
         val roomId = currentRoomId
         val uid = currentUid
 <<<<<<< HEAD
+<<<<<<< HEAD
         followJob = viewModelScope.launch {
             try {
                 val api = NetworkModule.api
@@ -741,6 +775,8 @@ class LivePlayerViewModel : ViewModel() {
                 if (response.code == 0) {
                     if (currentRoomId != roomId || currentUid != uid) return@launch
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val account = TokenManager.accountIdentity.value
         fun followFailed() {
             if (currentRoomId == roomId && currentUid == uid && account == TokenManager.accountIdentity.value) {
@@ -764,7 +800,10 @@ class LivePlayerViewModel : ViewModel() {
                 
                 if (currentRoomId != roomId || currentUid != uid) return@launch
                 if (response.code == 0) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     followingMutationVersion++
                     _uiState.update { state ->
                         val latest = state as? LivePlayerState.Success ?: return@update state
@@ -779,14 +818,19 @@ class LivePlayerViewModel : ViewModel() {
                     }
                     com.android.purebilibili.core.events.BrandSuccessEvents.followChanged(!currentState.isFollowing)
 <<<<<<< HEAD
+<<<<<<< HEAD
                 }
 =======
                 } else followFailed()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                } else followFailed()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
+<<<<<<< HEAD
 <<<<<<< HEAD
                 e.printStackTrace()
             }
@@ -801,11 +845,16 @@ class LivePlayerViewModel : ViewModel() {
         _superChatItems.update { items -> items.filterNot { it.superChatId == superChatId } }
     }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 followFailed()
             }
         }
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     fun changeQuality(qn: Int) {
         if (_uiState.value !is LivePlayerState.Success) return
@@ -843,9 +892,13 @@ class LivePlayerViewModel : ViewModel() {
                     CrashReporter.markLivePlaybackStage("quality_changed_$qn")
                 } else {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     _events.tryEmit(LivePlayerEvent.Toast(localizedString(R.string.live_quality_failed, "画质切换失败，请重试")))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    _events.tryEmit(LivePlayerEvent.Toast(localizedString(R.string.live_quality_failed, "画质切换失败，请重试")))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     android.util.Log.e("LivePlayer", " changeQuality: No URL found")
                     CrashReporter.reportLiveError(
                         roomId = currentRoomId,
@@ -856,9 +909,13 @@ class LivePlayerViewModel : ViewModel() {
             }.onFailure { e ->
                 if (e is CancellationException) throw e
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 _events.tryEmit(LivePlayerEvent.Toast(localizedString(R.string.live_quality_failed, "画质切换失败，请重试")))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                _events.tryEmit(LivePlayerEvent.Toast(localizedString(R.string.live_quality_failed, "画质切换失败，请重试")))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 android.util.Log.e("LivePlayer", " changeQuality failed: ${e.message}")
                 CrashReporter.reportLiveError(
                     roomId = currentRoomId,
@@ -880,7 +937,10 @@ class LivePlayerViewModel : ViewModel() {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun setBlockImageOnlyDanmaku(enabled: Boolean) {
         blockImageOnlyDanmaku = enabled
         danmakuFilter = when (val info = _shieldInfo.value) {
@@ -891,7 +951,10 @@ class LivePlayerViewModel : ViewModel() {
         if (removed) publishChatHistory()
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun setDanmakuEnabled(enabled: Boolean) {
         _uiState.update { state ->
             val currentState = state as? LivePlayerState.Success ?: return@update state
@@ -1199,12 +1262,15 @@ class LivePlayerViewModel : ViewModel() {
         
         danmakuConnectJob = viewModelScope.launch {
 <<<<<<< HEAD
+<<<<<<< HEAD
             refreshLiveShieldInfo(roomId)
             if (preloadHistory) preloadLiveRoomMessages(roomId)
             val result = DanmakuRepository.startLiveDanmaku(viewModelScope, roomId)
             result.onSuccess { client ->
                 if (!isActive) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val account = TokenManager.accountIdentity.value
             val shield = async { refreshLiveShieldInfo(roomId) }
             val history = async {
@@ -1213,13 +1279,17 @@ class LivePlayerViewModel : ViewModel() {
             val result = DanmakuRepository.startLiveDanmaku(viewModelScope, roomId)
             result.onSuccess { client ->
                 if (!isActive || currentRoomId != roomId || account != TokenManager.accountIdentity.value) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     client.disconnect()
                     return@onSuccess
                 }
                 danmakuClient = client
                 CrashReporter.markLivePlaybackStage("danmaku_connected")
                 
+<<<<<<< HEAD
 <<<<<<< HEAD
                 // 监听弹幕消息
                 danmakuCollectJob = viewModelScope.launch {
@@ -1228,6 +1298,8 @@ class LivePlayerViewModel : ViewModel() {
                         if (currentRoomId != roomId) return@collect
                         handleDanmakuPacket(packet)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 danmakuCollectJob = viewModelScope.launch(Dispatchers.Default) {
                     val actions = kotlinx.coroutines.channels.Channel<Pair<AccountSessionIdentity, LiveRealtimeAction>>(256)
                     launch {
@@ -1261,7 +1333,10 @@ class LivePlayerViewModel : ViewModel() {
                                 }
                             }
                         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     }
                 }
             }.onFailure { e ->
@@ -1277,12 +1352,15 @@ class LivePlayerViewModel : ViewModel() {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     private suspend fun preloadLiveRoomMessages(roomId: Long) {
         clearChatHistory()
         val prefetchedSuperChats = mutableListOf<LiveDanmakuItem>()
         val myMid = TokenManager.accountIdentity.value.mid
         LiveRepository.getLiveDanmakuHistory(roomId).onSuccess { items ->
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private suspend fun preloadLiveRoomMessages(
         roomId: Long,
         account: AccountSessionIdentity,
@@ -1297,7 +1375,10 @@ class LivePlayerViewModel : ViewModel() {
         val prefetchedSuperChats = mutableListOf<LiveDanmakuItem>()
         val myMid = TokenManager.accountIdentity.value.mid
         messages.onSuccess { items ->
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             items.filter { shouldRenderLiveDanmaku(it.text, it.emoticonUrl) }.forEach { seed ->
                 currentCoroutineContext().ensureActive()
                 val item = LiveDanmakuItem(
@@ -1310,9 +1391,12 @@ class LivePlayerViewModel : ViewModel() {
                     inlineEmotes = seed.inlineEmotes,
                     medal = seed.medal,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     rawMessage = seed.rawMessage,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     medalName = seed.medalName,
                     medalLevel = seed.medalLevel,
                     medalColor = seed.medalColor,
@@ -1328,17 +1412,24 @@ class LivePlayerViewModel : ViewModel() {
                     reportSign = seed.reportSign
                 )
 <<<<<<< HEAD
+<<<<<<< HEAD
                 if (danmakuFilter.blocks(item)) return@forEach
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 if (danmakuFilter.blocks(item)) {
                     recordLiveDanmakuFilterHit(item, danmakuFilter.matchedRule(item), account)
                     return@forEach
                 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 recordChatHistory(item)
             }
             publishChatHistory()
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
         if (!superChatEnabled) return
         LiveRepository.getLiveSuperChatMessages(roomId).onSuccess { items ->
@@ -1348,6 +1439,8 @@ class LivePlayerViewModel : ViewModel() {
                 val nowSeconds = System.currentTimeMillis() / 1000L
                 val endTime = resolveLiveSuperChatEndTime(seed.endTime, seed.startTime, seed.duration, nowSeconds)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         if (!superChatEnabled) return@coroutineScope
         superChats?.await()?.onSuccess { items ->
             if (!superChatEnabled || TokenManager.accountIdentity.value != account || roomId != currentRoomId) return@coroutineScope
@@ -1361,7 +1454,10 @@ class LivePlayerViewModel : ViewModel() {
                     nowSeconds,
                     seed.price,
                 )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 val item = LiveDanmakuItem(
                     text = seed.message,
                     uid = seed.uid,
@@ -1473,12 +1569,17 @@ class LivePlayerViewModel : ViewModel() {
                 val nextEnd = _superChatItems.value.filterNot { superChatMenuPauses.isPaused(it.superChatId) }
                     .minOfOrNull { it.superChatEndTime } ?: break
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val now = System.currentTimeMillis() / 1000L
                 if (nextEnd > now) delay((nextEnd - now) * 1000L)
 =======
                 val nowMs = System.currentTimeMillis()
                 if (nextEnd > nowMs / 1_000L) delay((nextEnd - nowMs / 1_000L) * 1_000L - nowMs % 1_000L)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                val nowMs = System.currentTimeMillis()
+                if (nextEnd > nowMs / 1_000L) delay((nextEnd - nowMs / 1_000L) * 1_000L - nowMs % 1_000L)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 val cutoff = System.currentTimeMillis() / 1000L
                 _superChatItems.update { items ->
                     items.filterNot { !superChatMenuPauses.isPaused(it.superChatId) && shouldExpireLiveSuperChat(it.superChatEndTime, cutoff) }
@@ -1564,10 +1665,14 @@ class LivePlayerViewModel : ViewModel() {
                     if (currentRoomId != roomId) return@onFailure
                     android.util.Log.e("LivePlayer", "Send danmaku failed: ${e.message}")
 <<<<<<< HEAD
+<<<<<<< HEAD
                     _events.tryEmit(LivePlayerEvent.Toast(e.message ?: localizedString(R.string.w12_live_dm_send_failed, "弹幕发送失败")))
 =======
                     _events.tryEmit(LivePlayerEvent.Toast(e.toUserFriendlyMessage(localizedString(R.string.w12_live_dm_send_failed, "弹幕发送失败"))))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    _events.tryEmit(LivePlayerEvent.Toast(e.toUserFriendlyMessage(localizedString(R.string.w12_live_dm_send_failed, "弹幕发送失败"))))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
             } finally {
                 if (currentRoomId == roomId) _isSending.value = false
@@ -1583,10 +1688,14 @@ class LivePlayerViewModel : ViewModel() {
             roomId, item, reply?.uid ?: 0L, reply?.idStr.orEmpty()
         ).getOrElse {
 <<<<<<< HEAD
+<<<<<<< HEAD
             _events.tryEmit(LivePlayerEvent.Toast(it.message ?: localizedString(R.string.w12_live_emote_cannot_send, "表情无法发送")))
 =======
             _events.tryEmit(LivePlayerEvent.Toast(it.toUserFriendlyMessage(localizedString(R.string.w12_live_emote_cannot_send, "表情无法发送"))))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            _events.tryEmit(LivePlayerEvent.Toast(it.toUserFriendlyMessage(localizedString(R.string.w12_live_emote_cannot_send, "表情无法发送"))))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             return
         }
         _isSending.value = true
@@ -1620,10 +1729,14 @@ class LivePlayerViewModel : ViewModel() {
                     if (e is CancellationException) throw e
                     if (currentRoomId != roomId) return@onFailure
 <<<<<<< HEAD
+<<<<<<< HEAD
                     _events.tryEmit(LivePlayerEvent.Toast(e.message ?: localizedString(R.string.w12_live_emote_send_failed, "表情发送失败")))
 =======
                     _events.tryEmit(LivePlayerEvent.Toast(e.toUserFriendlyMessage(localizedString(R.string.w12_live_emote_send_failed, "表情发送失败"))))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    _events.tryEmit(LivePlayerEvent.Toast(e.toUserFriendlyMessage(localizedString(R.string.w12_live_emote_send_failed, "表情发送失败"))))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
             } finally {
                 if (currentRoomId == roomId) _isSending.value = false
@@ -1660,10 +1773,14 @@ class LivePlayerViewModel : ViewModel() {
                 val message = result.fold(
                     onSuccess = { localizedString(R.string.w12_like_success, "点赞成功") },
 <<<<<<< HEAD
+<<<<<<< HEAD
                     onFailure = { it.message ?: localizedString(R.string.w12_like_failed, "点赞失败") },
 =======
                     onFailure = { it.toUserFriendlyMessage(localizedString(R.string.w12_like_failed, "点赞失败")) },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    onFailure = { it.toUserFriendlyMessage(localizedString(R.string.w12_like_failed, "点赞失败")) },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 )
                 _events.tryEmit(LivePlayerEvent.LikeFeedback(message))
             }
@@ -1682,10 +1799,14 @@ class LivePlayerViewModel : ViewModel() {
                 loadLiveShieldInfo()
             }.onFailure { e ->
 <<<<<<< HEAD
+<<<<<<< HEAD
                 _events.tryEmit(LivePlayerEvent.Toast(e.message ?: localizedString(R.string.w12_live_block_failed, "屏蔽失败")))
 =======
                 _events.tryEmit(LivePlayerEvent.Toast(e.toUserFriendlyMessage(localizedString(R.string.w12_live_block_failed, "屏蔽失败"))))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                _events.tryEmit(LivePlayerEvent.Toast(e.toUserFriendlyMessage(localizedString(R.string.w12_live_block_failed, "屏蔽失败"))))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         }
     }
@@ -1702,10 +1823,14 @@ class LivePlayerViewModel : ViewModel() {
                 loadLiveShieldInfo()
             }.onFailure { e ->
 <<<<<<< HEAD
+<<<<<<< HEAD
                 _events.tryEmit(LivePlayerEvent.Toast(e.message ?: localizedString(R.string.w12_live_unblock_failed, "解除屏蔽失败")))
 =======
                 _events.tryEmit(LivePlayerEvent.Toast(e.toUserFriendlyMessage(localizedString(R.string.w12_live_unblock_failed, "解除屏蔽失败"))))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                _events.tryEmit(LivePlayerEvent.Toast(e.toUserFriendlyMessage(localizedString(R.string.w12_live_unblock_failed, "解除屏蔽失败"))))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         }
     }
@@ -1721,11 +1846,14 @@ class LivePlayerViewModel : ViewModel() {
         shieldInfoMutex.withLock {
             val localLevel = readLiveShieldLevel(account.mid)
 <<<<<<< HEAD
+<<<<<<< HEAD
             if (!isCurrentShieldTarget(roomId, generation, account)) return@withLock
             if (localLevel != null) {
                 val previous = _shieldInfo.value.takeIf { shieldAccount == account } ?: LiveShieldInfo()
                 applyLiveShieldInfo(previous.copy(level = localLevel), account)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val localFlags = readLiveShieldLocalFlags(account.mid)
             if (!isCurrentShieldTarget(roomId, generation, account)) return@withLock
             if (localLevel != null || localFlags != null) {
@@ -1738,14 +1866,20 @@ class LivePlayerViewModel : ViewModel() {
                     ),
                     account,
                 )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
             LiveRepository.getLiveShieldInfo(roomId, account).onSuccess { info ->
                 currentCoroutineContext().ensureActive()
                 if (isCurrentShieldTarget(roomId, generation, account)) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     applyLiveShieldInfo(info.copy(level = localLevel ?: info.level), account)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     applyLiveShieldInfo(
                         info.copy(
                             level = localLevel ?: info.level,
@@ -1755,7 +1889,10 @@ class LivePlayerViewModel : ViewModel() {
                         ),
                         account,
                     )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
             }
         }
@@ -1770,8 +1907,11 @@ class LivePlayerViewModel : ViewModel() {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     private suspend fun writeLiveShieldLevel(mid: Long?, level: Int): Result<Unit> {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private suspend fun readLiveShieldLocalFlags(mid: Long?): LiveShieldLocalFlags? {
         val context = NetworkModule.appContext ?: return null
         if (mid == null || mid <= 0L) return null
@@ -1787,15 +1927,21 @@ class LivePlayerViewModel : ViewModel() {
         rule: LiveShieldRule,
         value: Int,
     ): Result<Unit> {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val context = NetworkModule.appContext
         if (context == null || mid == null || mid <= 0L) {
             return Result.failure(IllegalStateException(localizedString(R.string.w12_live_block_rules_failed, "屏蔽规则设置失败")))
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
         return try {
             SettingsManager.setLiveDanmakuBlockLevel(context, mid, level)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val enabled = value > 0
         return try {
             // rank/verify 云端接口已经不可靠回读；两个开关改为本地持久化，避免重启被云端 0 覆盖。
@@ -1810,7 +1956,10 @@ class LivePlayerViewModel : ViewModel() {
                     LiveShieldRule.VERIFY -> SettingsManager.setLiveDanmakuBlockVerify(context, mid, enabled)
                 }
             }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             Result.success(Unit)
         } catch (e: Exception) {
             if (e is CancellationException) throw e
@@ -1822,10 +1971,13 @@ class LivePlayerViewModel : ViewModel() {
         shieldAccount = account
         _shieldInfo.value = info
 <<<<<<< HEAD
+<<<<<<< HEAD
         danmakuFilter = LiveDanmakuFilterPolicy(info)
         val removed = recentChatMessages.removeAll { danmakuFilter.blocks(it.item) }
         if (removed || chatHistoryPublishJob != null) publishChatHistory()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         danmakuFilter = LiveDanmakuFilterPolicy(info, blockImageOnlyDanmaku)
         val removed = recentChatMessages.removeAll { message ->
             val item = message.item
@@ -1864,7 +2016,10 @@ class LivePlayerViewModel : ViewModel() {
             ),
             session = account,
         )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     fun addShieldKeyword(keyword: String) {
@@ -1874,10 +2029,14 @@ class LivePlayerViewModel : ViewModel() {
                 loadLiveShieldInfo()
             }.onFailure { e ->
 <<<<<<< HEAD
+<<<<<<< HEAD
                 _events.tryEmit(LivePlayerEvent.Toast(e.message ?: localizedString(R.string.w12_live_keyword_add_failed, "添加屏蔽词失败")))
 =======
                 _events.tryEmit(LivePlayerEvent.Toast(e.toUserFriendlyMessage(localizedString(R.string.w12_live_keyword_add_failed, "添加屏蔽词失败"))))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                _events.tryEmit(LivePlayerEvent.Toast(e.toUserFriendlyMessage(localizedString(R.string.w12_live_keyword_add_failed, "添加屏蔽词失败"))))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         }
     }
@@ -1889,10 +2048,14 @@ class LivePlayerViewModel : ViewModel() {
                 loadLiveShieldInfo()
             }.onFailure { e ->
 <<<<<<< HEAD
+<<<<<<< HEAD
                 _events.tryEmit(LivePlayerEvent.Toast(e.message ?: localizedString(R.string.w12_live_keyword_delete_failed, "删除屏蔽词失败")))
 =======
                 _events.tryEmit(LivePlayerEvent.Toast(e.toUserFriendlyMessage(localizedString(R.string.w12_live_keyword_delete_failed, "删除屏蔽词失败"))))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                _events.tryEmit(LivePlayerEvent.Toast(e.toUserFriendlyMessage(localizedString(R.string.w12_live_keyword_delete_failed, "删除屏蔽词失败"))))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         }
     }
@@ -1903,17 +2066,23 @@ class LivePlayerViewModel : ViewModel() {
 
     fun setGlobalShieldEnabled(enabled: Boolean) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         val changes = if (enabled) {
             mapOf(LiveShieldRule.RANK to 1, LiveShieldRule.VERIFY to 1)
         } else {
             LiveShieldRule.entries.associateWith { 0 }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         // 全局开关聚合“非正式会员/未绑定用户”两个本地规则；等级阈值保持独立。
         val changes = if (enabled) {
             mapOf(LiveShieldRule.RANK to 1, LiveShieldRule.VERIFY to 1)
         } else {
             mapOf(LiveShieldRule.RANK to 0, LiveShieldRule.VERIFY to 0)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
         updateSilentRules(changes)
     }
@@ -1931,6 +2100,7 @@ class LivePlayerViewModel : ViewModel() {
                         write = { rule, value ->
                             if (!isCurrentShieldTarget(roomId, generation, account)) throw CancellationException()
 <<<<<<< HEAD
+<<<<<<< HEAD
                             if (rule.isCloudSynced) {
                                 LiveRepository.setLiveSilentRule(rule.apiType, value, account)
                             } else {
@@ -1940,15 +2110,22 @@ class LivePlayerViewModel : ViewModel() {
                             // rank/verify 不再交给不可靠云端；全部规则本地持久化。
                             writeLiveShieldLocalFlag(account.mid, rule, value)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                            // rank/verify 不再交给不可靠云端；全部规则本地持久化。
+                            writeLiveShieldLocalFlag(account.mid, rule, value)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         },
                         read = {
                             if (!isCurrentShieldTarget(roomId, generation, account)) throw CancellationException()
                             val localLevel = readLiveShieldLevel(account.mid)
 <<<<<<< HEAD
+<<<<<<< HEAD
                             if (!isCurrentShieldTarget(roomId, generation, account)) throw CancellationException()
                             LiveRepository.getLiveShieldInfo(roomId, account).map { info ->
                                 info.copy(level = localLevel ?: info.level)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             val localFlags = readLiveShieldLocalFlags(account.mid)
                             if (!isCurrentShieldTarget(roomId, generation, account)) throw CancellationException()
                             LiveRepository.getLiveShieldInfo(roomId, account).map { info ->
@@ -1957,7 +2134,10 @@ class LivePlayerViewModel : ViewModel() {
                                     rank = localFlags.resolveRank(info.rank),
                                     verify = localFlags.resolveVerify(info.verify),
                                 )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             }
                         },
                     )
@@ -1975,6 +2155,7 @@ class LivePlayerViewModel : ViewModel() {
                             R.string.w12_live_block_rules_partial,
                             "部分屏蔽规则已更新：%1\$s",
 <<<<<<< HEAD
+<<<<<<< HEAD
                             failure.message ?: localizedString(R.string.w12_live_block_rules_failed, "屏蔽规则设置失败"),
                         )
                         !update.confirmed -> localizedString(
@@ -1983,6 +2164,9 @@ class LivePlayerViewModel : ViewModel() {
 =======
                             failure.toUserFriendlyMessage(localizedString(R.string.w12_live_block_rules_failed, "屏蔽规则设置失败")),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                            failure.toUserFriendlyMessage(localizedString(R.string.w12_live_block_rules_failed, "屏蔽规则设置失败")),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         )
                         else -> localizedString(R.string.w12_live_block_rules_updated, "屏蔽规则已更新")
                     }
@@ -2029,14 +2213,19 @@ class LivePlayerViewModel : ViewModel() {
                 _events.tryEmit(LivePlayerEvent.Toast(localizedString(R.string.w12_report_submitted, "举报已提交")))
             }.onFailure { e ->
 <<<<<<< HEAD
+<<<<<<< HEAD
                 _events.tryEmit(LivePlayerEvent.Toast(e.message ?: localizedString(R.string.w12_report_failed, "举报失败")))
 =======
                 _events.tryEmit(LivePlayerEvent.Toast(e.toUserFriendlyMessage(localizedString(R.string.w12_report_failed, "举报失败"))))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                _events.tryEmit(LivePlayerEvent.Toast(e.toUserFriendlyMessage(localizedString(R.string.w12_report_failed, "举报失败"))))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     /** 在后台解析消息，回到收集协程按接收顺序更新房间状态。 */
     private suspend fun handleDanmakuPacket(packet: DanmakuProtocol.Packet) {
@@ -2055,6 +2244,8 @@ class LivePlayerViewModel : ViewModel() {
         }
         if (action != null && TokenManager.accountIdentity.value == account) applyLiveRealtimeAction(action)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private fun parseDanmakuPacket(packet: DanmakuProtocol.Packet, account: AccountSessionIdentity): LiveRealtimeAction {
         if (packet.operation != DanmakuProtocol.OP_MESSAGE) return LiveRealtimeAction.Ignore
         return try {
@@ -2065,7 +2256,10 @@ class LivePlayerViewModel : ViewModel() {
             android.util.Log.e("LivePlayer", "Danmaku parse error", error)
             LiveRealtimeAction.Ignore
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     private fun applyLiveRealtimeAction(action: LiveRealtimeAction) {
@@ -2194,6 +2388,7 @@ class LivePlayerViewModel : ViewModel() {
 
     private fun emitLiveChatItem(item: LiveDanmakuItem) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (danmakuFilter.blocks(item)) return
         val myMid = com.android.purebilibili.core.store.TokenManager.midCache ?: 0L
         val isRecentlyMySent = item.uid == myMid
@@ -2206,6 +2401,8 @@ class LivePlayerViewModel : ViewModel() {
         }
         val resolved = messageEmoteResolver.resolve(item).copy(originRoomId = currentRoomId)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         // 先补齐房间表情资源，再执行过滤；否则房间全局表情尚未异步加载完成时，
         // 纯表情和带表情的弹幕会以不同状态进入过滤器，甚至被误判成普通文字。
         val resolved = messageEmoteResolver.resolve(item).copy(originRoomId = currentRoomId)
@@ -2223,13 +2420,17 @@ class LivePlayerViewModel : ViewModel() {
             android.util.Log.d("LivePlayer", "🔄 Skipped duplicate self-sent danmaku: ${resolved.text}")
             return
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         appendChatHistory(resolved)
         if (!resolved.isSuperChat) _danmakuFlow.tryEmit(resolved)
     }
 
     private fun appendChatHistory(item: LiveDanmakuItem) {
         recordChatHistory(item)
+<<<<<<< HEAD
 <<<<<<< HEAD
         if (item.isSelf || item.isSuperChat || item.isSystem) {
             publishChatHistory()
@@ -2243,6 +2444,9 @@ class LivePlayerViewModel : ViewModel() {
 =======
         if (!applyingChatBatch) publishChatHistory()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        if (!applyingChatBatch) publishChatHistory()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     private fun recordChatHistory(item: LiveDanmakuItem) {
@@ -2252,10 +2456,13 @@ class LivePlayerViewModel : ViewModel() {
 
     private fun publishChatHistory() {
 <<<<<<< HEAD
+<<<<<<< HEAD
         chatHistoryPublishJob?.cancel()
         chatHistoryPublishJob = null
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         _chatHistory.value = recentChatMessages.toList()
     }
 

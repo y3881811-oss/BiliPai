@@ -3,11 +3,17 @@ package com.android.purebilibili.feature.message
 
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.transition.AppTopBarBackCapsule
 import com.android.purebilibili.core.ui.transition.LocalNavBackButtonAutoLabel
 import com.android.purebilibili.core.ui.transition.NavBackButtonLabelSpec
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.transition.AppTopBarBackCapsule
+import com.android.purebilibili.core.ui.transition.LocalNavBackButtonAutoLabel
+import com.android.purebilibili.core.ui.transition.NavBackButtonLabelSpec
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.transition.NavigationReturnLandingStyle
 import com.android.purebilibili.core.ui.AppContentColors
 import android.os.Build
@@ -23,9 +29,13 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.interaction.MutableInteractionSource
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.foundation.interaction.MutableInteractionSource
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.components.appCombinedClickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
@@ -99,14 +109,20 @@ import androidx.compose.ui.platform.LocalDensity
 import com.android.purebilibili.core.util.CardPositionManager
 import com.android.purebilibili.core.ui.transition.LocalVideoCardSharedElementSourceRoute
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 import com.android.purebilibili.navigation3.ChatSpaceBackBoundsRef
 import com.android.purebilibili.navigation3.chatSpaceAvatarSourceVisibility
 import com.android.purebilibili.navigation3.chatSpaceBackButtonSource
 import com.android.purebilibili.navigation3.navigationSharedContainerSourceModifier
 import com.android.purebilibili.navigation3.rememberChatSpaceSource
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.transition.VideoCardSourceLayout
 import com.android.purebilibili.core.ui.transition.VideoCardSourceChromeSnapshot
 import com.android.purebilibili.core.ui.transition.VideoCardSourceCoverPresentation
@@ -171,9 +187,13 @@ import top.yukonga.miuix.kmp.blur.LayerBackdrop
 import top.yukonga.miuix.kmp.blur.layerBackdrop
 import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 private const val MESSAGE_LARGE_VIDEO_COVER_ASPECT_RATIO = 4f / 3f
 private val CHAT_INPUT_DOCK_HEIGHT = AppSpacingTokens.TripleExtraLarge + AppSpacingTokens.Small
@@ -361,7 +381,10 @@ fun ChatScreen(
         wallpaperBackdropSource = chatWallpaperBackdropSource,
     ) { wallpaperContent ->
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val peerName = if (sessionType == 1) uiState.userInfo?.name?.takeIf { it.isNotBlank() } ?: userName else userName
     val face = uiState.userInfo?.face?.takeIf { it.isNotBlank() } ?: userFace
     val foregroundMessageSnapshot by ForegroundMessageSync.snapshot.collectAsStateWithLifecycle()
@@ -407,7 +430,10 @@ fun ChatScreen(
         }
     }
     val openPeerProfileLabel = stringResource(R.string.pm_msg_peer_profile)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     AppScaffold(
         containerColor = Color.Transparent,
         topBarSurfaceColor = AppSurfaceTokens.chromeBackground(),
@@ -417,6 +443,7 @@ fun ChatScreen(
         blurContentReady = !uiState.isLoading,
         topBar = {
             AppTopBar(
+<<<<<<< HEAD
 <<<<<<< HEAD
                 title = if (sessionType == 1) uiState.userInfo?.name?.takeIf { it.isNotBlank() } ?: userName else userName,
                 modifier = if (sessionType == 1) Modifier.clickable { onOpenBilibiliLink("bilibili://space/$talkerId") } else Modifier,
@@ -438,6 +465,8 @@ fun ChatScreen(
                                 if (face.isBlank()) AppIcon(Icons.Default.Person, stringResource(R.string.pm_msg_peer_profile))
                                 else PageAwareAsyncImage(model = face, contentDescription = stringResource(R.string.pm_msg_peer_avatar), modifier = Modifier.size(32.dp).clip(CircleShape), contentScale = ContentScale.Crop)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 title = peerName,
                 modifier = if (canOpenPeerSpace) {
                     Modifier.clickable(
@@ -515,7 +544,10 @@ fun ChatScreen(
                                         }
                                     }
                                 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             }
                         }
                     }
@@ -819,10 +851,14 @@ fun ChatScreen(
             text = { AppText(stringResource(R.string.pm_msg_intercept_msg)) },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     onClick = {
                         viewModel.toggleIntercept()
                         showInterceptConfirm = false
@@ -833,10 +869,14 @@ fun ChatScreen(
             },
             dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { showInterceptConfirm = false }) {
 =======
                 AppDialogAction(onClick = { showInterceptConfirm = false }) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(onClick = { showInterceptConfirm = false }) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     AppText(stringResource(R.string.common_cancel))
                 }
             }
@@ -1506,15 +1546,21 @@ private fun MessageLargeVideoCard(
         modifier = modifier
             .onPlaced { cardCoordinates.value = it }
 <<<<<<< HEAD
+<<<<<<< HEAD
             .videoCardSourceAnchor(preview.bvid, cardShape, landingStyle = NavigationReturnLandingStyle.VIDEO_CARD)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .videoCardSourceAnchor(
                 preview.bvid,
                 cardShape,
                 landingStyle = NavigationReturnLandingStyle.VIDEO_CARD,
                 sourceLayout = VideoCardSourceLayout.STACKED,
             )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .then(nativeSnapshot.modifier)
             .clip(cardShape)
             .messageGlassContainer(
@@ -2023,7 +2069,10 @@ private fun formatMessageTime(timestamp: Long): String {
     return chatDateTimeFormatter.format(Date(timestamp * 1000))
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 /**
  * 聊天页返回胶囊未读数展示策略（如 `< 12` / `< 1219` / `< 9999+`）：
@@ -2041,4 +2090,7 @@ internal fun resolveChatBackUnreadLabel(
     val formatted = if (count > 9999) "9999+" else count.toString()
     return NavBackButtonLabelSpec(text = formatted, isNumericBadge = true)
 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

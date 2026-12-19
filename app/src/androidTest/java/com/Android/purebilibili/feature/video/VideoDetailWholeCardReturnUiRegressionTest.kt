@@ -5,9 +5,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.Row
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,11 +31,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.ImageBitmap
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.scale
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.graphics.toPixelMap
@@ -46,9 +52,13 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.android.purebilibili.feature.video.screen.videoDetailWholeCardReturnLayer
 import com.android.purebilibili.feature.video.screen.rememberVideoDetailWholeCardReturn
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.screen.releaseBackgroundReturnCards
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.feature.video.screen.releaseBackgroundReturnCards
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.video.screen.VideoDetailReturnCoverImage
 import com.android.purebilibili.feature.video.screen.resolveVideoDetailReturnMediaFrame
 import com.android.purebilibili.core.ui.transition.VideoCardSourceLayout
@@ -78,10 +88,14 @@ class VideoDetailWholeCardReturnUiRegressionTest {
         rule.setContent {
             Box(Modifier.size(120.dp).background(Color.Black)
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .videoDetailWholeCardReturnLayer(snapshot) { alpha.floatValue }
 =======
                 .videoDetailWholeCardReturnLayer({ snapshot }) { alpha.floatValue }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                .videoDetailWholeCardReturnLayer({ snapshot }) { alpha.floatValue }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 .drawWithContent {
                     draws.incrementAndGet()
                     drawRect(color.value)
@@ -113,10 +127,14 @@ class VideoDetailWholeCardReturnUiRegressionTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun directSnapshotAlphaMatchesGroupBlendWithTransparentEdgesAndOverlappingContent() {
 =======
     fun transparentEdgesRevealTheBackingAndOpaquePixelsKeepTheirCombinedBrightness() {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    fun transparentEdgesRevealTheBackingAndOpaquePixelsKeepTheirCombinedBrightness() {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val alpha = mutableFloatStateOf(0f)
         val bitmap = Bitmap.createBitmap(40, 40, Bitmap.Config.ARGB_8888).apply {
             eraseColor(android.graphics.Color.TRANSPARENT)
@@ -125,6 +143,7 @@ class VideoDetailWholeCardReturnUiRegressionTest {
             }
         }.asImageBitmap()
         rule.setContent {
+<<<<<<< HEAD
 <<<<<<< HEAD
             Row {
                 for (reference in listOf(false, true)) {
@@ -158,17 +177,23 @@ class VideoDetailWholeCardReturnUiRegressionTest {
                 }
             }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             Box(Modifier.size(80.dp).background(Color.Black)
                 .videoDetailWholeCardReturnLayer({ bitmap }) { alpha.floatValue }
                 .drawWithContent {
                     drawRect(Color.Red)
                     drawRect(Color.Blue, topLeft = Offset(size.width / 4f, 0f))
                 }.testTag("direct-bitmap"))
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
         for (opacity in listOf(0f, 0.25f, 0.5f, 1f, 0.5f, 0f)) {
             rule.runOnIdle { alpha.floatValue = opacity }
             val actual = rule.onNodeWithTag("direct-bitmap").captureToImage().toPixelMap()
+<<<<<<< HEAD
 <<<<<<< HEAD
             val expected = rule.onNodeWithTag("group-reference").captureToImage().toPixelMap()
             for (fraction in listOf(0.1f, 0.35f, 0.75f)) {
@@ -178,21 +203,29 @@ class VideoDetailWholeCardReturnUiRegressionTest {
                 assertEquals("green at opacity=$opacity x=$fraction", e.green, a.green, 0.02f)
                 assertEquals("blue at opacity=$opacity x=$fraction", e.blue, a.blue, 0.02f)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             for (fraction in listOf(0.1f, 0.35f, 0.75f)) {
                 val a = actual[(actual.width * fraction).toInt(), actual.height / 2]
                 val expectedLive = 1f - opacity
                 assertEquals(if (fraction < 0.25f) expectedLive else 0f, a.red, 0.02f)
                 assertEquals(if (fraction < 0.5f) opacity * 0.5f else 0f, a.green, 0.02f)
                 assertEquals(if (fraction >= 0.25f) expectedLive else 0f, a.blue, 0.02f)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         }
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     @Test
     fun quickPredictiveReturnKeepsResidentCoverUntilSnapshotAndRestoresItOnCancel() {
         val depth = mutableFloatStateOf(0.9f)
@@ -252,11 +285,15 @@ class VideoDetailWholeCardReturnUiRegressionTest {
                 val cover = pixels[pixels.width / 2, (pixels.height * 50 / 240)]
                 val info = pixels[pixels.width / 2, (pixels.height * 150 / 240)]
 <<<<<<< HEAD
+<<<<<<< HEAD
                 // Both groups use source-over blending above a black player backing.
                 val liveWeight = (1f - snapshotWeight) * (1f - snapshotWeight)
 =======
                 val liveWeight = 1f - snapshotWeight
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                val liveWeight = 1f - snapshotWeight
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 assertTrue("Cover disappeared at depth=${depth.floatValue}",
                     kotlin.math.abs(cover.blue - liveWeight) < 0.04f &&
                         kotlin.math.abs(cover.green - snapshotWeight) < 0.04f && cover.red < 0.04f)
@@ -409,13 +446,19 @@ class VideoDetailWholeCardReturnUiRegressionTest {
             }
             assertColor("parent-return", Color.Red)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             rule.runOnIdle {
                 CardPositionManager.clear()
                 releaseBackgroundReturnCards()
             }
             assertColor("parent-return", Color.Blue)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         } finally {
             rule.runOnIdle { CardPositionManager.clear() }
         }
@@ -507,10 +550,14 @@ class VideoDetailWholeCardReturnUiRegressionTest {
                 }
                 Box(Modifier.size(240.dp, 280.dp).background(Color.Magenta)
 <<<<<<< HEAD
+<<<<<<< HEAD
                     .videoDetailWholeCardReturnLayer(bitmap = frozen.value) { alpha.floatValue }.testTag("native-return")) {
 =======
                     .videoDetailWholeCardReturnLayer({ frozen.value }) { alpha.floatValue }.testTag("native-return")) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    .videoDetailWholeCardReturnLayer({ frozen.value }) { alpha.floatValue }.testTag("native-return")) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     Box(Modifier.fillMaxSize().background(Color.Red))
                 }
             }

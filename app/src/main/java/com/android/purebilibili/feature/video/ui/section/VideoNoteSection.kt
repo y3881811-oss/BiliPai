@@ -95,9 +95,13 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 @Composable
 fun VideoNoteCard(
@@ -888,19 +892,27 @@ fun VideoNoteDeleteConfirmDialog(
         text = { AppText(stringResource(R.string.w10v_delete_note_confirm)) },
         confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(onClick = onConfirm, enabled = !deleting) {
 =======
             AppDialogAction(onClick = onConfirm, enabled = !deleting) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            AppDialogAction(onClick = onConfirm, enabled = !deleting) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 AppText(stringResource(if (deleting) R.string.w10v_deleting else R.string.w10v_delete))
             }
         },
         dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss, enabled = !deleting) {
 =======
             AppDialogAction(onClick = onDismiss, enabled = !deleting) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            AppDialogAction(onClick = onDismiss, enabled = !deleting) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 AppText(stringResource(R.string.w10v_cancel))
             }
         }

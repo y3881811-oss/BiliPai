@@ -42,6 +42,7 @@ internal class PlaybackCoordinator(
         playNextFromPlaylistLoop: (ignoreSavedProgress: Boolean, autoPlay: Boolean) -> Boolean,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         autoContinue: (ignoreSavedProgress: Boolean, autoPlay: Boolean) -> Unit
 =======
         autoContinue: (ignoreSavedProgress: Boolean, autoPlay: Boolean) -> Boolean
@@ -49,6 +50,9 @@ internal class PlaybackCoordinator(
 =======
         autoContinue: (ignoreSavedProgress: Boolean, autoPlay: Boolean) -> Boolean
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        autoContinue: (ignoreSavedProgress: Boolean, autoPlay: Boolean) -> Boolean
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     ): Boolean {
         return when (action) {
             PlaybackEndAction.STOP -> false
@@ -58,6 +62,7 @@ internal class PlaybackCoordinator(
             }
             PlaybackEndAction.PLAY_NEXT_IN_PLAYLIST -> playNextInOrder(true, true)
             PlaybackEndAction.PLAY_NEXT_IN_PLAYLIST_LOOP -> playNextFromPlaylistLoop(true, true)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             PlaybackEndAction.AUTO_CONTINUE -> {
@@ -70,6 +75,9 @@ internal class PlaybackCoordinator(
 =======
             PlaybackEndAction.AUTO_CONTINUE -> autoContinue(true, true)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            PlaybackEndAction.AUTO_CONTINUE -> autoContinue(true, true)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
     }
 

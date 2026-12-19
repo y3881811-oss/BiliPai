@@ -1,5 +1,11 @@
 package com.android.purebilibili.feature.video.ui.components
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.plugin.bpx.BpxActionTarget
+import com.android.purebilibili.feature.plugin.bpx.rememberBpxMenu
+import com.android.purebilibili.core.plugin.bpx.commentActionContext
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.comment.rememberCommentLikeFeedback
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import com.android.purebilibili.core.plugin.skin.assetPath
@@ -100,11 +106,17 @@ import com.android.purebilibili.core.ui.components.rememberContentImageDimFilter
 import com.android.purebilibili.core.util.withBiliImageQuality
 import com.android.purebilibili.core.store.ContentFilterRules
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.CommentBlockRuleType
 import com.android.purebilibili.feature.settings.CommentBlockRuleEditor
 import com.android.purebilibili.feature.settings.addCommentBlockRuleWithUndo
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.store.CommentBlockRuleType
+import com.android.purebilibili.feature.settings.CommentBlockRuleEditor
+import com.android.purebilibili.feature.settings.addCommentBlockRuleWithUndo
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.store.TokenManager
 import com.android.purebilibili.core.ui.LocalDetailedCommentTimeEnabled
 import com.android.purebilibili.core.theme.calculateContrastRatio
@@ -680,7 +692,10 @@ internal fun shouldOpenReplyThreadFromRootClick(item: ReplyItem): Boolean {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal enum class ReplyPrimaryTapTarget {
     Reply,
     Thread,
@@ -696,7 +711,10 @@ internal fun resolveReplyPrimaryTapTarget(
     else -> ReplyPrimaryTapTarget.Default
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun resolveSubReplyPreviewSummaryLabel(
     replyCount: Int,
     hasUpReply: Boolean,
@@ -808,10 +826,15 @@ internal enum class ReplyActionSheetAction {
     AI_FEEDBACK,
     BLOCK_USER,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     BLOCK_COMMENT_KEYWORD,
     BLOCK_COMMENT_NICKNAME,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    BLOCK_COMMENT_KEYWORD,
+    BLOCK_COMMENT_NICKNAME,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     REPORT,
     CHECK_FRAUD,
     TOGGLE_TOP
@@ -819,6 +842,7 @@ internal enum class ReplyActionSheetAction {
 
 /**
  * 长按评论正文只保留与评论内容本身直接相关的操作。
+<<<<<<< HEAD
 <<<<<<< HEAD
  * 查询作者历史 / 时间样式 / 隐藏回复按钮 / 分享 / 回复仅从右上角三点入口提供。
  */
@@ -828,20 +852,31 @@ private val LONG_PRESS_MENU_ACTIONS: Set<ReplyActionSheetAction> = setOf(
  */
 internal val LONG_PRESS_MENU_ACTIONS: Set<ReplyActionSheetAction> = setOf(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+ * 查询作者历史 / 时间样式 / 隐藏回复按钮 / 分享仅从右上角三点入口提供。
+ */
+internal val LONG_PRESS_MENU_ACTIONS: Set<ReplyActionSheetAction> = setOf(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     ReplyActionSheetAction.COPY_ALL,
     ReplyActionSheetAction.FREE_COPY,
     ReplyActionSheetAction.COPY_USERNAME,
     ReplyActionSheetAction.SAVE,
 <<<<<<< HEAD
+<<<<<<< HEAD
     ReplyActionSheetAction.AI_FEEDBACK,
     ReplyActionSheetAction.BLOCK_USER,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     ReplyActionSheetAction.REPLY,
     ReplyActionSheetAction.AI_FEEDBACK,
     ReplyActionSheetAction.BLOCK_USER,
     ReplyActionSheetAction.BLOCK_COMMENT_KEYWORD,
     ReplyActionSheetAction.BLOCK_COMMENT_NICKNAME,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     ReplyActionSheetAction.REPORT,
     ReplyActionSheetAction.CHECK_FRAUD,
     ReplyActionSheetAction.TOGGLE_TOP,
@@ -858,10 +893,15 @@ internal fun buildReplyActionSheetActions(
     canToggleReplyPreview: Boolean = false,
     canMarkAi: Boolean = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     canBlockCommentKeyword: Boolean = false,
     canBlockCommentNickname: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    canBlockCommentKeyword: Boolean = false,
+    canBlockCommentNickname: Boolean = false,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ): List<ReplyActionSheetAction> {
     return buildList {
         add(ReplyActionSheetAction.COPY_ALL)
@@ -881,10 +921,15 @@ internal fun buildReplyActionSheetActions(
         add(ReplyActionSheetAction.REPLY)
         if (canMarkAi) add(ReplyActionSheetAction.AI_FEEDBACK)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         if (canBlockCommentKeyword) add(ReplyActionSheetAction.BLOCK_COMMENT_KEYWORD)
         if (canBlockCommentNickname) add(ReplyActionSheetAction.BLOCK_COMMENT_NICKNAME)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        if (canBlockCommentKeyword) add(ReplyActionSheetAction.BLOCK_COMMENT_KEYWORD)
+        if (canBlockCommentNickname) add(ReplyActionSheetAction.BLOCK_COMMENT_NICKNAME)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         if (canBlockUser) {
             add(ReplyActionSheetAction.BLOCK_USER)
         }
@@ -921,10 +966,15 @@ private fun resolveReplyActionSheetLabel(
         )
         ReplyActionSheetAction.BLOCK_USER -> stringResource(R.string.vp_cmt_act_block_user)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         ReplyActionSheetAction.BLOCK_COMMENT_KEYWORD -> stringResource(R.string.comment_block_add_keyword)
         ReplyActionSheetAction.BLOCK_COMMENT_NICKNAME -> stringResource(R.string.comment_block_add_nickname)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        ReplyActionSheetAction.BLOCK_COMMENT_KEYWORD -> stringResource(R.string.comment_block_add_keyword)
+        ReplyActionSheetAction.BLOCK_COMMENT_NICKNAME -> stringResource(R.string.comment_block_add_nickname)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         ReplyActionSheetAction.REPORT -> stringResource(R.string.vp_cmt_act_report)
         ReplyActionSheetAction.CHECK_FRAUD -> stringResource(R.string.vp_cmt_act_check_fraud)
         ReplyActionSheetAction.TOGGLE_TOP -> topActionLabel.orEmpty()
@@ -1683,7 +1733,10 @@ fun ReplyItemView(
     onAvatarClick: (String) -> Unit
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     if (item.localCommentBlocked) {
         AppText(
             text = stringResource(R.string.comment_block_hidden),
@@ -1693,7 +1746,10 @@ fun ReplyItemView(
         )
         return
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val lfmtContext = androidx.compose.ui.platform.LocalContext.current
     val replyShareContext = com.android.purebilibili.feature.share.LocalReplyShareContext.current
     var showImagePreview by remember(item.oid, item.rpid) { mutableStateOf(false) }
@@ -1895,7 +1951,10 @@ fun ReplyItemView(
         !hideSubPreview && shouldOpenReplyThreadFromRootClick(previewRoot)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val primaryTapTarget = resolveReplyPrimaryTapTarget(
         hasReplyAction = onReplyClick != null,
         hasThread = openThreadFromRootClick,
@@ -1907,7 +1966,10 @@ fun ReplyItemView(
             ReplyPrimaryTapTarget.Default -> onClick()
         }
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val copyToClipboard = rememberClipboardCopyHandler()
     val blockedUpRepository = remember { BlockedUpRepository.getInstance(context) }
     var showActionSheet by remember(item.rpid) { mutableStateOf(false) }
@@ -1939,6 +2001,7 @@ fun ReplyItemView(
         showActionSheet = true
     })
 <<<<<<< HEAD
+<<<<<<< HEAD
     // 正文单击（AI 标记模式）与长按一样不属于三点入口，只弹出精简菜单。
     val openBodyTapActions = {
         actionSheetFromLongPress = true
@@ -1950,6 +2013,8 @@ fun ReplyItemView(
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     var showFreeCopyDialog by remember(item.rpid) { mutableStateOf(false) }
     var showReportDialog by remember(item.rpid) { mutableStateOf(false) }
     // [新增] 评论翻译状态：结果由会话级 ReplyTranslationViewModel 缓存，开关只切换显示不重复请求。
@@ -2034,16 +2099,25 @@ fun ReplyItemView(
 
     var confirmBlockUser by remember(item.rpid) { mutableStateOf(false) }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     var editingBlockKeyword by remember(item.rpid) { mutableStateOf(false) }
     var editingBlockNickname by remember(item.rpid) { mutableStateOf(false) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    var editingBlockKeyword by remember(item.rpid) { mutableStateOf(false) }
+    var editingBlockNickname by remember(item.rpid) { mutableStateOf(false) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     if (showActionSheet) {
         val accountIdentity by TokenManager.accountIdentity.collectAsStateWithLifecycle()
         val canMarkAi = enableAiFeedback && replyMemberMid > 0L &&
             replyMemberMid != upMid && replyMemberMid != accountIdentity.mid
         ReplyActionSheet(
+<<<<<<< HEAD
+=======
+            actionReply = item,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             source = actionSource,
             carriedPress = actionCarriedPress,
             anchorBounds = actionAnchor,
@@ -2080,10 +2154,15 @@ fun ReplyItemView(
                 confirmBlockUser = true
             },
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             onBlockCommentKeyword = if (item.content.message.isNotBlank()) {{ editingBlockKeyword = true }} else null,
             onBlockCommentNickname = if (item.member.uname.isNotBlank()) {{ editingBlockNickname = true }} else null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            onBlockCommentKeyword = if (item.content.message.isNotBlank()) {{ editingBlockKeyword = true }} else null,
+            onBlockCommentNickname = if (item.member.uname.isNotBlank()) {{ editingBlockNickname = true }} else null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             onAiFeedback = if (canMarkAi) { confirmed ->
                 val appContext = context.applicationContext
                 com.android.purebilibili.core.coroutines.AppScope.mainScope.launch {
@@ -2105,7 +2184,10 @@ fun ReplyItemView(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     if (editingBlockKeyword) {
         CommentBlockRuleEditor(
             type = CommentBlockRuleType.KEYWORD,
@@ -2134,7 +2216,10 @@ fun ReplyItemView(
         )
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     if (showFreeCopyDialog) {
         TextSelectionBottomSheet(
             text = copyText,
@@ -2159,12 +2244,15 @@ fun ReplyItemView(
             text = { AppText(stringResource(R.string.vp_cmt_block_dialog_msg, item.member.uname)) },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 com.android.purebilibili.core.ui.AppDialogAction(onClick = {
                     confirmBlockUser = false
                     hatePromptHandled = true
                     blockReplyUser()
                 }) { AppText(stringResource(R.string.vp_cmt_confirm_block)) }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 com.android.purebilibili.core.ui.AppDialogAction(
                     onClick = {
                         confirmBlockUser = false
@@ -2173,7 +2261,10 @@ fun ReplyItemView(
                     },
                     tone = com.android.purebilibili.core.ui.AppDialogActionTone.DESTRUCTIVE,
                 ) { AppText(stringResource(R.string.vp_cmt_confirm_block)) }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             },
             dismissButton = {
                 com.android.purebilibili.core.ui.AppDialogAction(onClick = { confirmBlockUser = false }) { AppText(stringResource(R.string.common_cancel)) }
@@ -2244,6 +2335,7 @@ fun ReplyItemView(
             )
             .appCombinedClickable(
 <<<<<<< HEAD
+<<<<<<< HEAD
                 onClick = appActionWithFeedback {
                     if (enableAiFeedback) {
                         openBodyTapActions()
@@ -2258,6 +2350,9 @@ fun ReplyItemView(
 =======
                 onClick = primaryTap,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                onClick = primaryTap,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 onLongClick = openLongPressActions
             )
     ) {
@@ -2475,6 +2570,7 @@ fun ReplyItemView(
                         noteCvidStr = item.noteCvidStr,
                         prefix = contentPrefix,
 <<<<<<< HEAD
+<<<<<<< HEAD
                         onLongPress = openLongPressActions,
                         onPlainTextClick = when {
                             enableAiFeedback -> appActionWithFeedback(openBodyTapActions)
@@ -2484,6 +2580,9 @@ fun ReplyItemView(
 =======
                         onLongPress = openLongPressActions
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        onLongPress = openLongPressActions
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     )
 
                     // Images
@@ -2694,6 +2793,7 @@ fun ReplyItemView(
                             .clip(AppShapes.container(ContainerLevel.Chip))
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             .background(appearance.composerHintBackgroundColor)
                             .padding(start = 8.dp, top = 8.dp, end = 8.dp),
 =======
@@ -2704,6 +2804,10 @@ fun ReplyItemView(
                             .background(appearance.subReplyPreviewBackgroundColor)
                             .padding(start = 8.dp, top = 6.dp, end = 8.dp),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                            .background(appearance.subReplyPreviewBackgroundColor)
+                            .padding(start = 8.dp, top = 6.dp, end = 8.dp),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     ) {
                         previewReplies.forEachIndexed { index, subReply ->
                             key(subReply.rpid) {
@@ -3952,6 +4056,10 @@ internal fun ReplyTextAction(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ReplyActionSheet(
+<<<<<<< HEAD
+=======
+    actionReply: ReplyItem? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     queryAuthorUid: Long = 0L,
     canCheckFraud: Boolean,
     canReport: Boolean,
@@ -3970,10 +4078,15 @@ internal fun ReplyActionSheet(
     onReply: () -> Unit,
     onBlockUser: () -> Unit = {},
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onBlockCommentKeyword: (() -> Unit)? = null,
     onBlockCommentNickname: (() -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    onBlockCommentKeyword: (() -> Unit)? = null,
+    onBlockCommentNickname: (() -> Unit)? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     onAiFeedback: ((Boolean) -> Unit)? = null,
     onReport: () -> Unit,
     onCheckFraud: () -> Unit = {},
@@ -4009,10 +4122,15 @@ internal fun ReplyActionSheet(
         canCopyUsername,
         canToggleReplyPreview,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         onBlockCommentKeyword != null,
         onBlockCommentNickname != null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        onBlockCommentKeyword != null,
+        onBlockCommentNickname != null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         topActionLabel,
         allowedActions,
     ) {
@@ -4027,12 +4145,25 @@ internal fun ReplyActionSheet(
             canToggleReplyPreview = canToggleReplyPreview,
             canMarkAi = canMarkAi,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             canBlockCommentKeyword = onBlockCommentKeyword != null,
             canBlockCommentNickname = onBlockCommentNickname != null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         ).filter { action -> allowedActions == null || action in allowedActions }
     }
+=======
+            canBlockCommentKeyword = onBlockCommentKeyword != null,
+            canBlockCommentNickname = onBlockCommentNickname != null,
+        ).filter { action -> allowedActions == null || action in allowedActions }
+    }
+    val extensions = if (actionReply != null && actionReply.rpid > 0 && actionReply.content.message.isNotBlank()) {
+        rememberBpxMenu(BpxActionTarget.COMMENT, actionReply.oid to actionReply.rpid, onDismiss) {
+            actionReply.commentActionContext()
+        }
+    } else null
+    if (extensions?.showing == true) return
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val actionItems: @Composable () -> Unit = {
         actions.forEach { action ->
             ReplyActionSheetItem(
@@ -4075,10 +4206,15 @@ internal fun ReplyActionSheet(
                         ReplyActionSheetAction.AI_FEEDBACK -> onAiFeedback?.invoke(aiConfirmed != true)
                         ReplyActionSheetAction.BLOCK_USER -> onBlockUser()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         ReplyActionSheetAction.BLOCK_COMMENT_KEYWORD -> onBlockCommentKeyword?.invoke()
                         ReplyActionSheetAction.BLOCK_COMMENT_NICKNAME -> onBlockCommentNickname?.invoke()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        ReplyActionSheetAction.BLOCK_COMMENT_KEYWORD -> onBlockCommentKeyword?.invoke()
+                        ReplyActionSheetAction.BLOCK_COMMENT_NICKNAME -> onBlockCommentNickname?.invoke()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         ReplyActionSheetAction.REPORT -> onReport()
                         ReplyActionSheetAction.CHECK_FRAUD -> onCheckFraud()
                         ReplyActionSheetAction.TOGGLE_TOP -> onToggleTop()
@@ -4086,6 +4222,12 @@ internal fun ReplyActionSheet(
                     onDismiss()
                 }
             )
+<<<<<<< HEAD
+=======
+            if (action == ReplyActionSheetAction.COPY_ALL && extensions != null) {
+                ReplyActionSheetItem(label = stringResource(R.string.bpx_actions), dismissOnClick = false, onClick = extensions.showPicker)
+            }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
     }
     if (com.android.purebilibili.core.ui.components.AppGlassMenu(
@@ -4107,11 +4249,19 @@ internal fun ReplyActionSheet(
 @Composable
 private fun ReplyActionSheetItem(
     label: String,
+<<<<<<< HEAD
+=======
+    dismissOnClick: Boolean = true,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     isDestructive: Boolean = false,
     onClick: () -> Unit
 ) {
     if (com.android.purebilibili.core.ui.components.LocalAppGlassMenuScope.current != null) {
         com.android.purebilibili.core.ui.components.AppDropdownMenuItem(
+<<<<<<< HEAD
+=======
+            dismissOnClick = dismissOnClick,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             text = { AppText(label, color = if (isDestructive) AppContentColors.error() else AppContentColors.primaryText()) },
             onClick = onClick,
         )

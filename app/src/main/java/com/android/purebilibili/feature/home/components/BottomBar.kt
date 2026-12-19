@@ -1198,14 +1198,19 @@ internal fun Modifier.biliPaiMiuixFloatingDockSurface(
     // Keep optical callbacks stable when navigation or unrelated rim animation
     // recomposes chrome. Each callback is keyed only by the inputs it draws.
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val qualityTierState = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val qualityTierState = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val backdropShape = remember(shape) { { shape } }
     val backdropEffects = remember(
         materialBlur, renderGlassEffects, blurEnabled, blurRadius, drawShellLens, inheritShellOptics,
         effectiveShellLensIntensity, materialSpec.vibrancy, materialSpec.blurRadiusDp,
         materialSpec.shellRefractionHeightDp, materialSpec.shellRefractionAmountDp,
+<<<<<<< HEAD
 <<<<<<< HEAD
         materialSpec.shellChromaticAberration, liquidGlassTuning.saturation,
     ) {
@@ -1250,6 +1255,8 @@ internal fun Modifier.biliPaiMiuixFloatingDockSurface(
                         chromaticAberration = materialSpec.shellChromaticAberration
                     )
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         materialSpec.shellChromaticAberration, liquidGlassTuning.saturation, qualityTierState,
     ) {
         val block: top.yukonga.miuix.kmp.blur.BackdropEffectScope.() -> Unit = {
@@ -1304,7 +1311,10 @@ internal fun Modifier.biliPaiMiuixFloatingDockSurface(
                             } else 0f,
                         )
                     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
             } else if (blurEnabled) {
                 val resolvedBlurRadius = maxOf(blurRadius, 25.dp)
@@ -5360,10 +5370,13 @@ internal fun BoxScope.BiliPaiMiuixBottomBarIndicatorLayer(
     val latestOpticalProgress = rememberUpdatedState(opticalProgressProvider)
     val highlightActive = if (glassEnabled) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         remember {
             derivedStateOf { latestOpticalProgress.value() > 0.001f }
         }.value
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         if (swapMotionAxes) {
             effectivePressProgress > 0.001f
         } else {
@@ -5371,16 +5384,23 @@ internal fun BoxScope.BiliPaiMiuixBottomBarIndicatorLayer(
                 derivedStateOf { latestOpticalProgress.value() > 0.001f }
             }.value
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     } else false
     val pillHighlight = if (glassEnabled) {
         rememberBiliPaiGravityHighlight(
             iosIndicatorSpecular,
 <<<<<<< HEAD
+<<<<<<< HEAD
             extraDegrees = if (swapMotionAxes) 0f else 90f,
 =======
             extraDegrees = 90f,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            extraDegrees = 90f,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             width = resolveDockPillHighlightWidthDp(
                 indicatorWidthDp = if (swapMotionAxes) indicatorHeight.value else indicatorWidth.value,
                 indicatorHeightDp = if (swapMotionAxes) indicatorWidth.value else indicatorHeight.value,
@@ -5436,15 +5456,21 @@ internal fun BoxScope.BiliPaiMiuixBottomBarIndicatorLayer(
                         highlightProvider = { pillHighlight?.value },
                         highlightAlphaProvider = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                             if (glassEnabled) opticalProgressProvider() else if (isDragging) opticalProgress else 0f
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             when {
                                 swapMotionAxes -> effectivePressProgress.coerceIn(0f, 1f)
                                 glassEnabled -> opticalProgressProvider()
                                 isDragging -> opticalProgress
                                 else -> 0f
                             }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         },
                         idleColor = indicatorIdleSurfaceColor,
                     )

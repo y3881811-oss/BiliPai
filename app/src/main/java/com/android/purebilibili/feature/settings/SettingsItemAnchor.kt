@@ -16,11 +16,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.saveable.rememberSaveable
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
@@ -55,6 +58,7 @@ internal fun SettingsItemAnchor(
     var highlighted by remember { mutableStateOf(false) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     var searchQuery by rememberSaveable(settingId) { mutableStateOf("") }
 =======
     var searchQuery by remember(settingId) { mutableStateOf("") }
@@ -62,6 +66,9 @@ internal fun SettingsItemAnchor(
 =======
     var searchQuery by remember(settingId) { mutableStateOf("") }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    var searchQuery by remember(settingId) { mutableStateOf("") }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     LaunchedEffect(request?.token, settingId) {
         val current = request ?: return@LaunchedEffect
         if (current.settingId != settingId || !SettingsSearchFocusController.claim(current.token)) return@LaunchedEffect
@@ -88,12 +95,15 @@ internal fun SettingsItemAnchor(
             highlighted = true
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             view.announceForAccessibility(localizedString(R.string.w16a_a11y_located_fmt, "已定位到${settingsItemDirectory.firstOrNull { it.settingId == settingId }?.title.orEmpty()}", settingsItemDirectory.firstOrNull { it.settingId == settingId }?.title.orEmpty()))
             delay(SettingsSearchHighlightTiming.HOLD_MILLIS)
         } finally {
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             settingsItemById(settingId)?.title?.let { title ->
                 view.announceForAccessibility(localizedString(R.string.w16a_a11y_located_fmt, "已定位到$title", title))
             }
@@ -101,9 +111,12 @@ internal fun SettingsItemAnchor(
         } finally {
             searchQuery = ""
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             highlighted = false
             SettingsSearchFocusController.clear(current.token)
         }

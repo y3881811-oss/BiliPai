@@ -6,12 +6,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.remember
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 import androidx.compose.runtime.remember
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.runtime.remember
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -36,6 +40,7 @@ internal fun <T> SettingsSingleChoicePreference(
 ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     AppSingleChoicePreference(
         title = title.substringBefore("："),
         selectedValue = selectedValue,
@@ -48,6 +53,10 @@ internal fun <T> SettingsSingleChoicePreference(
     val mappedOptions = remember(options) {
         options.map { option ->
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val mappedOptions = remember(options) {
+        options.map { option ->
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             AppChoiceOption(
                 value = option.value,
                 label = option.label,
@@ -55,10 +64,13 @@ internal fun <T> SettingsSingleChoicePreference(
             )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         },
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
     }
     AppSingleChoicePreference(
@@ -66,9 +78,12 @@ internal fun <T> SettingsSingleChoicePreference(
         selectedValue = selectedValue,
         options = mappedOptions,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         onValueChange = onSelectionChange,
         modifier = modifier,
         icon = icon,

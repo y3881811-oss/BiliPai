@@ -26,10 +26,15 @@ import com.android.purebilibili.core.ui.components.AppIcon
 import androidx.compose.material3.MaterialTheme
 import com.android.purebilibili.core.ui.components.AppText
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.asyncListItemMotion
 import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.components.asyncListItemMotion
+import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
@@ -280,13 +285,19 @@ fun ReplyMeScreen(
                 modifier = Modifier.fillMaxSize()
             ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 val listMotionPhase = rememberAsyncListMotionPhase(
                     scopeKey = Unit,
                     showSkeleton = uiState.isLoading,
                     contentAvailable = uiState.items.isNotEmpty(),
                 )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 LazyColumn(
                     state = rememberStatusBarLazyListState(),
                     modifier = Modifier.fillMaxSize().responsiveContentWidth(),
@@ -303,10 +314,14 @@ fun ReplyMeScreen(
                                 MessageFeedCardSkeleton(
                                     slotIndex = index,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     modifier = Modifier.animateItem(),
 =======
                                     modifier = asyncListItemMotion(listMotionPhase),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                    modifier = asyncListItemMotion(listMotionPhase),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 )
                             }
                         }
@@ -342,10 +357,14 @@ fun ReplyMeScreen(
                             ) { item ->
                                 ReplyMeCard(
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     modifier = Modifier.animateItem(),
 =======
                                     modifier = asyncListItemMotion(listMotionPhase),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                    modifier = asyncListItemMotion(listMotionPhase),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                     item = item,
                                     onClick = {
                                         item.item?.let { content ->

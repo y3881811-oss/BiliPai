@@ -159,12 +159,18 @@ internal fun resolveDynamicUpPanelUsers(
     users: List<SidebarUser>,
     selfUid: Long,
 <<<<<<< HEAD
+<<<<<<< HEAD
     selfFace: String
 =======
     selfFace: String,
     hiddenUserIds: Set<Long>,
     showHidden: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    selfFace: String,
+    hiddenUserIds: Set<Long>,
+    showHidden: Boolean,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ): List<SidebarUser> {
     val allItem = SidebarUser(
         uid = DYNAMIC_UP_PANEL_ALL_UID,
@@ -172,12 +178,15 @@ internal fun resolveDynamicUpPanelUsers(
         face = ""
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
     val selfItem = selfUid.takeIf { it > 0L }?.let { uid ->
         SidebarUser(
             uid = uid,
             name = w11DynStr(R.string.w11_me, "我"),
             face = selfFace
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // “我”在关注列表过滤后单独插入，仍需遵守当前账号的隐藏设置。
     val selfHidden = selfUid in hiddenUserIds
     val selfItem = selfUid.takeIf { it > 0L && (showHidden || !selfHidden) }?.let { uid ->
@@ -186,7 +195,10 @@ internal fun resolveDynamicUpPanelUsers(
             name = w11DynStr(R.string.w11_me, "我"),
             face = selfFace,
             isHidden = selfHidden,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
     }
     val rest = users.filterNot { user ->
@@ -244,7 +256,10 @@ internal fun isDynamicUpPanelShortcut(uid: Long, selfUid: Long): Boolean {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal enum class DynamicUpPanelMenu(val canHide: Boolean, val canPin: Boolean) {
     NONE(canHide = false, canPin = false),
     HIDE_ONLY(canHide = true, canPin = false),
@@ -257,7 +272,10 @@ internal fun resolveDynamicUpPanelMenu(uid: Long, selfUid: Long): DynamicUpPanel
     else -> DynamicUpPanelMenu.PIN_AND_HIDE
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun isDynamicUpPanelItemSelected(
     selectedUserId: Long?,
     itemUid: Long
@@ -864,6 +882,7 @@ internal fun resolveDynamicFeedStateAfterFailure(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /**
  * 合并服务端未读 UP 集合与本会话已读集合：
  * - 已读 UP 在服务端仍返回未读且无更新动态时继续隐藏红点，避免下拉刷新后红点复现；
@@ -889,6 +908,8 @@ internal fun reconcileDynamicUplistUpdateMids(
     return visibleMids to retainedDismissed
 }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal data class DynamicPostMark(val id: String, val pubTs: Long) {
     fun isNewerThan(other: DynamicPostMark): Boolean {
         if (id == other.id) return false
@@ -992,4 +1013,7 @@ internal fun resolveDisplayedDynamicUplistUpdateMids(
     updateMids: Set<Long>,
     redDotVisible: Boolean,
 ): Set<Long> = if (redDotVisible) updateMids else emptySet()
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

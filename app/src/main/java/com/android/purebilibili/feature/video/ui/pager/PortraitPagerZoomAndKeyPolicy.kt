@@ -2,6 +2,7 @@ package com.android.purebilibili.feature.video.ui.pager
 
 import androidx.compose.animation.AnimatedVisibility
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
@@ -10,6 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.RepeatMode
@@ -40,12 +43,16 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.MaterialTheme
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+<<<<<<< HEAD
 <<<<<<< HEAD
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -56,6 +63,8 @@ import com.android.purebilibili.core.ui.components.AppText
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -85,7 +94,10 @@ import com.android.purebilibili.feature.video.ui.section.formatLongPressSpeedLab
 import com.android.purebilibili.feature.video.ui.section.formatPinchZoomRestoreLabel
 import com.android.purebilibili.feature.video.ui.section.shouldShowLongPressSpeedHintCloseButton
 import top.yukonga.miuix.kmp.blur.Backdrop
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 internal const val PORTRAIT_MAX_CACHED_PAGE_METADATA = 160
 
@@ -157,9 +169,13 @@ internal fun PortraitZoomResetPill(
     onReset: () -> Unit,
     modifier: Modifier = Modifier,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     showScaleBadge: Boolean = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    showScaleBadge: Boolean = true,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ) {
     AnimatedVisibility(
         visible = visible,
@@ -171,10 +187,13 @@ internal fun PortraitZoomResetPill(
     ) {
         val currentScale by rememberUpdatedState(scale)
 <<<<<<< HEAD
+<<<<<<< HEAD
         val percent by remember { derivedStateOf { (currentScale() * 100f).toInt().coerceAtLeast(100) } }
         AppText(
             text = stringResource(R.string.w10v_zoom_reset_pct_fmt, percent),
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val context = LocalContext.current
         val label by remember(showScaleBadge, context) {
             derivedStateOf {
@@ -187,7 +206,10 @@ internal fun PortraitZoomResetPill(
         }
         AppText(
             text = label,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             color = Color.White,
             fontSize = 12.sp,
             modifier = Modifier
@@ -199,7 +221,10 @@ internal fun PortraitZoomResetPill(
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 /**
  * 竖屏流长按倍速顶部胶囊（支持液态玻璃/原生两条路径及横滑调速刻度尺）。
@@ -389,4 +414,7 @@ internal fun PortraitLongPressSpeedFeedback(
         }
     }
 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

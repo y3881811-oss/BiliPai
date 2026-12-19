@@ -10,9 +10,12 @@ import androidx.compose.foundation.gestures.calculateCentroidSize
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -20,15 +23,20 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.unit.dp
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.ui.unit.dp
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.exoplayer.ExoPlayer
 import com.android.purebilibili.core.player.SeekTickHapticPolicy
 import com.android.purebilibili.core.store.PlayerInteractionSettings
 import com.android.purebilibili.core.util.HapticType
 import com.android.purebilibili.feature.video.danmaku.DanmakuManager
+<<<<<<< HEAD
 <<<<<<< HEAD
 import com.android.purebilibili.feature.video.ui.gesture.detectPlayerTapGestures
 import com.android.purebilibili.feature.video.ui.overlay.FullscreenDoubleTapAction
@@ -39,6 +47,8 @@ import com.android.purebilibili.feature.video.ui.section.resolveLongPressPlaybac
 import com.android.purebilibili.feature.video.ui.section.resolvePlayerPinchPan
 import com.android.purebilibili.feature.video.ui.section.resolveRelativeSeekTargetPosition
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.video.ui.gesture.detectEdgeSafeHorizontalDragGestures
 import com.android.purebilibili.feature.video.ui.gesture.detectPlayerTapGestures
 import com.android.purebilibili.feature.video.ui.overlay.FullscreenDoubleTapAction
@@ -56,7 +66,10 @@ import com.android.purebilibili.feature.video.ui.section.resolveRelativeSeekTarg
 import com.android.purebilibili.feature.video.ui.section.shouldCommitGestureSeek
 import com.android.purebilibili.feature.video.ui.section.shouldIgnoreVideoPlayerDragStart
 import com.android.purebilibili.feature.video.ui.section.shouldIgnoreVideoPlayerHorizontalEdgeDragStart
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.video.usecase.seekPlayerFromUserAction
 import com.android.purebilibili.feature.video.usecase.togglePlayerPlaybackFromUserAction
 import kotlin.math.abs
@@ -71,8 +84,11 @@ internal data class PortraitPageGestureCallbacks(
     val isLongPressing: () -> Boolean,
     val onCancelLongPress: () -> Unit,
 <<<<<<< HEAD
+<<<<<<< HEAD
     val onStartLongPress: (origin: PlaybackParameters, applied: PlaybackParameters) -> Unit,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val onStartLongPress: (origin: PlaybackParameters, applied: PlaybackParameters, startOffset: Offset) -> Unit,
     val onLongPressDrag: (
         position: Offset,
@@ -83,7 +99,10 @@ internal data class PortraitPageGestureCallbacks(
     val onZoomSnappedToFill: () -> Unit = {},
     val onCancelZoomSettle: () -> Unit = {},
     val onAnimateZoomRelease: ((targetScale: Float, targetPanX: Float, targetPanY: Float) -> Unit)? = null,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val onToggleOverlay: (Boolean) -> Unit,
     val onExitCleanScreen: () -> Unit,
     val onSeekCommitted: (Long) -> Unit,
@@ -125,6 +144,7 @@ internal fun Modifier.portraitPageGestures(
 ): Modifier = this
     .pointerInput(isCurrentPage, bvid, playerGesturesEnabled) {
         if (!isCurrentPage || !playerGesturesEnabled) return@pointerInput
+<<<<<<< HEAD
 <<<<<<< HEAD
 
         awaitEachGesture {
@@ -188,6 +208,8 @@ internal fun Modifier.portraitPageGestures(
                 callbacks.setPanX(nextX)
                 callbacks.setPanY(nextY)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         try {
             awaitEachGesture {
                 awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
@@ -317,7 +339,10 @@ internal fun Modifier.portraitPageGestures(
                     callbacks.setPanX(0f)
                     callbacks.setPanY(0f)
                 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         }
     }
@@ -393,10 +418,14 @@ internal fun Modifier.portraitPageGestures(
                 }
             },
 <<<<<<< HEAD
+<<<<<<< HEAD
             onLongPress = {
 =======
             onLongPress = { offset ->
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            onLongPress = { offset ->
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 if (!playerGesturesEnabled || !isCurrentPage) return@detectPlayerTapGestures
                 val origin = exoPlayer.playbackParameters
                 val applied = resolveLongPressPlaybackParameters(
@@ -404,8 +433,11 @@ internal fun Modifier.portraitPageGestures(
                     currentAudioQuality = currentAudioQualityState.value,
                 )
 <<<<<<< HEAD
+<<<<<<< HEAD
                 callbacks.onStartLongPress(origin, applied)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 callbacks.onStartLongPress(origin, applied, offset)
             },
             onLongPressDrag = { position, delta ->
@@ -420,7 +452,10 @@ internal fun Modifier.portraitPageGestures(
                         size.height.toFloat(),
                     )
                 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             },
         )
     }
@@ -429,11 +464,14 @@ internal fun Modifier.portraitPageGestures(
         var totalDragDistanceX = 0f
         try {
 <<<<<<< HEAD
+<<<<<<< HEAD
             detectHorizontalDragGestures(
                 onDragStart = {
                     callbacks.setSeekGestureActive(false)
                     totalDragDistanceX = 0f
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             detectEdgeSafeHorizontalDragGestures(
                 shouldIgnoreStart = { downOffset ->
                     if (callbacks.isLongPressing()) return@detectEdgeSafeHorizontalDragGestures true
@@ -460,7 +498,10 @@ internal fun Modifier.portraitPageGestures(
                     callbacks.setSeekGestureActive(false)
                     totalDragDistanceX = 0f
                     if (callbacks.isLongPressing()) return@detectEdgeSafeHorizontalDragGestures
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     val duration = progressDurationState.value
                     if (
                         isCurrentPage &&
@@ -482,14 +523,20 @@ internal fun Modifier.portraitPageGestures(
                         if (isCurrentPage && callbacks.isSeekGestureActive()) {
                             val targetPos = callbacks.getSeekTargetPosition()
 <<<<<<< HEAD
+<<<<<<< HEAD
                             seekPlayerFromUserAction(exoPlayer, targetPos)
                             danmakuManager.seekTo(targetPos)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             if (shouldCommitGestureSeek(callbacks.getSeekStartPosition(), targetPos)) {
                                 seekPlayerFromUserAction(exoPlayer, targetPos)
                                 danmakuManager.seekTo(targetPos)
                             }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         }
                     } finally {
                         callbacks.setSeekGestureActive(false)
@@ -504,7 +551,10 @@ internal fun Modifier.portraitPageGestures(
                 },
                 onHorizontalDrag = { _, dragAmount ->
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     if (callbacks.isLongPressing()) {
                         if (callbacks.isSeekGestureActive()) {
                             callbacks.setSeekGestureActive(false)
@@ -513,7 +563,10 @@ internal fun Modifier.portraitPageGestures(
                         }
                         return@detectEdgeSafeHorizontalDragGestures
                     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     val duration = progressDurationState.value
                     val interactionSettings = playerInteractionSettingsState.value
                     if (isCurrentPage && callbacks.isSeekGestureActive() && duration > 0L) {

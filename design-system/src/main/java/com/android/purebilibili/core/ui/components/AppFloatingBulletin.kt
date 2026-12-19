@@ -20,9 +20,13 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.gestures.detectTapGestures
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.foundation.gestures.detectTapGestures
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -110,9 +114,13 @@ data class AppBulletinSpec(
     val durationMs: Long = 3_000L,
     val showUndoProgress: Boolean = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val compact: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val compact: Boolean = false,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 )
 
 /**
@@ -137,9 +145,13 @@ class AppBulletinController {
         durationMs: Long = 3_000L,
         showUndoProgress: Boolean = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         compact: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        compact: Boolean = false,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     ): Long {
         val previous = current
         val id = nextId++
@@ -155,9 +167,13 @@ class AppBulletinController {
             durationMs = durationMs,
             showUndoProgress = showUndoProgress,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             compact = compact,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            compact = compact,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
         previous?.onDismiss?.invoke()
         return id
@@ -193,9 +209,13 @@ fun AppBulletinController?.showOrToast(
     onAction: (() -> Unit)? = null,
     durationMs: Long = 3_000L,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     compact: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    compact: Boolean = false,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ) {
     if (this != null) {
         show(
@@ -205,9 +225,13 @@ fun AppBulletinController?.showOrToast(
             onAction = onAction,
             durationMs = durationMs,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             compact = compact,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            compact = compact,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
     } else {
         com.android.purebilibili.core.ui.AppStatusPillBus.showOrToast(context, message)
@@ -304,7 +328,10 @@ private fun AppFloatingBulletinCard(
     val dragX = remember(spec.id) { Animatable(0f) }
     val dragY = remember(spec.id) { Animatable(0f) }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val compactModifier = if (spec.compact) {
         Modifier
             .widthIn(min = 0.dp, max = 220.dp)
@@ -315,7 +342,10 @@ private fun AppFloatingBulletinCard(
         Modifier
             .widthIn(min = 180.dp, max = 460.dp)
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val progressActive = spec.showUndoProgress &&
@@ -351,10 +381,14 @@ private fun AppFloatingBulletinCard(
     }
     val containerModifier = Modifier
 <<<<<<< HEAD
+<<<<<<< HEAD
         .widthIn(min = 180.dp, max = 460.dp)
 =======
         .then(compactModifier)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        .then(compactModifier)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         .graphicsLayer {
             val offsetX = dragX.value
             val offsetY = dragY.value
@@ -493,6 +527,7 @@ private fun AppFloatingBulletinCard(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (glassEnabled && backdrop != null) {
 =======
     val lowBlurBudgetForced = com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
@@ -502,6 +537,10 @@ private fun AppFloatingBulletinCard(
     val lowBlurBudgetForced = com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
     if (glassEnabled && backdrop != null && !lowBlurBudgetForced) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val lowBlurBudgetForced = com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
+    if (glassEnabled && backdrop != null && !lowBlurBudgetForced) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val blurPx = with(density) { 12.dp.toPx() }
         Box(
             modifier = containerModifier

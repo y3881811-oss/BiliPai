@@ -1,13 +1,17 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 // File: feature/video/controller/PlaybackProgressManager.kt
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 package com.android.purebilibili.core.player
 
 import android.content.Context
 import android.content.SharedPreferences
 import com.android.purebilibili.core.network.CoreDataLog as Logger
 import com.android.purebilibili.core.store.AccountPurpose
+<<<<<<< HEAD
 <<<<<<< HEAD
 import com.android.purebilibili.core.store.AccountSessionStore
 import com.android.purebilibili.core.store.TokenManager
@@ -29,6 +33,8 @@ class PlaybackProgressManager internal constructor(
     constructor() : this(accountMidProvider = null)
     
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.store.AccountSessionIdentity
 import com.android.purebilibili.core.store.AccountSessionStore
 import com.android.purebilibili.core.store.TokenManager
@@ -43,11 +49,15 @@ class PlaybackProgressManager internal constructor(
 ) {
     constructor() : this(accountMidProvider = null)
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     companion object {
         private const val TAG = "PlaybackProgressManager"
         private const val PREFS_NAME = "video_progress"
         private const val GUEST_SCOPE_PREFIX = "guest:"
+<<<<<<< HEAD
 <<<<<<< HEAD
         private const val MIN_PROGRESS_TO_SAVE = 5000L // 5秒以上才保存
         // 有界化上限：每看一个视频最多写 2 个 key（cid 级 + bvid 级），4096 条覆盖极长的
@@ -55,6 +65,9 @@ class PlaybackProgressManager internal constructor(
 =======
         private const val MIN_PROGRESS_TO_SAVE = 5_000L
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        private const val MIN_PROGRESS_TO_SAVE = 5_000L
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         private const val MAX_CACHED_PROGRESS_ENTRIES = 4096
 
         @Volatile
@@ -69,20 +82,27 @@ class PlaybackProgressManager internal constructor(
             }
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
     }
 
     // savedAtMs 仅用于内存淘汰排序，不落盘；loadFromPrefs 里按加载顺序编号。
     private data class ProgressEntry(val positionMs: Long, val savedAtMs: Long)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
         suspend fun awaitInstance(context: Context): PlaybackProgressManager =
             instance ?: withContext(Dispatchers.IO) { getInstance(context) }
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     private var appContext: Context? = null
     private var prefs: SharedPreferences? = null
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     // [性能优化] 使用 ConcurrentHashMap 保障主线程在滑动渲染热路径上的无锁极速读取（O(1) Lock-free）
     private val memoryCache = java.util.concurrent.ConcurrentHashMap<String, ProgressEntry>()
@@ -95,6 +115,8 @@ class PlaybackProgressManager internal constructor(
         } else {
             null
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // 列表无锁读取，读取不改变淘汰顺序。写方法串行维护索引并一次提交偏好变更。
     private val memoryCache = ConcurrentHashMap<String, Long>()
     private val writeOrder = LinkedHashSet<String>()
@@ -103,17 +125,23 @@ class PlaybackProgressManager internal constructor(
         accountMidProvider?.let { return it().coerceAtLeast(0L) }
         val purposeMid = appContext?.let {
             AccountSessionStore.getPurposeAccountMid(it, AccountPurpose.WATCH_HISTORY)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
         return (purposeMid ?: TokenManager.accountIdentity.value.mid ?: TokenManager.midCache ?: 0L)
             .coerceAtLeast(0L)
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     private fun buildLegacyProgressKey(bvid: String, cid: Long): String {
         return if (cid > 0L) "$bvid#$cid" else bvid
     }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     /** 跨后台交接或延迟回收时同时校验主会话和观看历史用途账号。 */
     class WriteScope internal constructor(
         val session: AccountSessionIdentity,
@@ -125,12 +153,16 @@ class PlaybackProgressManager internal constructor(
 
     private fun buildLegacyProgressKey(bvid: String, cid: Long): String =
         if (cid > 0L) "$bvid#$cid" else bvid
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     private fun buildScopedProgressKey(accountMid: Long, bvid: String, cid: Long): String {
         val prefix = if (accountMid > 0L) "$accountMid:" else GUEST_SCOPE_PREFIX
         return "$prefix${buildLegacyProgressKey(bvid, cid)}"
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
     
     /**
@@ -301,6 +333,8 @@ class PlaybackProgressManager internal constructor(
         editor?.apply()
         Logger.d(TAG, "Evicted ${evicted.size} oldest progress entries")
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Synchronized
     fun init(context: Context) {
@@ -432,6 +466,9 @@ class PlaybackProgressManager internal constructor(
         while (writeOrder.size > MAX_CACHED_PROGRESS_ENTRIES) {
             removePosition(writeOrder.first(), editor)
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 }

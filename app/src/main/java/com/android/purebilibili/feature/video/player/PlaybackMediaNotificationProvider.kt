@@ -18,9 +18,13 @@ import com.google.common.collect.ImmutableList
 internal class PlaybackMediaNotificationProvider(
     context: Context,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val onNotificationCreated: (MediaSession) -> Unit,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    private val onNotificationCreated: (MediaSession) -> Unit,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private val decorateAppearance: (Notification) -> Notification,
 ) : MediaNotification.Provider {
     private val delegate = object : DefaultMediaNotificationProvider(
@@ -57,10 +61,14 @@ internal class PlaybackMediaNotificationProvider(
         mediaSession, mediaButtonPreferences, actionFactory,
         { updated -> onNotificationChangedCallback.onNotificationChanged(decorate(updated)) },
 <<<<<<< HEAD
+<<<<<<< HEAD
     ))
 =======
     )).also { onNotificationCreated(mediaSession) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    )).also { onNotificationCreated(mediaSession) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     private fun decorate(notification: MediaNotification): MediaNotification =
         MediaNotification(notification.notificationId, decorateAppearance(notification.notification))

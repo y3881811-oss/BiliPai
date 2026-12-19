@@ -3,10 +3,13 @@ package com.android.purebilibili.data.repository
 import org.junit.Assert.*
 import org.junit.Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 class FollowedLivePaginationPolicyTest {
     @Test
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.data.model.response.LiveRoom
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.yield
@@ -42,7 +45,10 @@ class FollowedLivePaginationPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun `ten returned rooms without metadata do not end pagination`() {
         assertTrue(hasMoreFollowedLivePages(1, 10, 0))
         assertTrue(hasMoreFollowedLivePages(2, 3, 0))

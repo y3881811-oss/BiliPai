@@ -62,6 +62,7 @@ internal fun rememberLiveRoomMedalControl(
     userId: Long,
     anchorId: Long,
 <<<<<<< HEAD
+<<<<<<< HEAD
     onUserClick: (Long) -> Unit,
 ): (@Composable () -> Unit)? {
     val context = LocalContext.current
@@ -73,6 +74,8 @@ internal fun rememberLiveRoomMedalControl(
         val autoWear = SettingsManager.getLiveAutoWearMedal(context).first()
         LiveRepository.getLiveRoomMedal(userId, anchorId).onSuccess { current ->
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     panelVisibleState: androidx.compose.runtime.MutableState<Boolean>,
     onUserClick: (Long) -> Unit,
 ): @Composable () -> Unit {
@@ -86,7 +89,10 @@ internal fun rememberLiveRoomMedalControl(
         val autoWear = SettingsManager.getLiveAutoWearMedal(context).first()
         LiveRepository.getLiveRoomMedal(userId, anchorId).onSuccess { current ->
             if (identity.value != account || account.mid != userId) return@onSuccess
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val medalId = current.roomMedalId
             status = if (autoWear && medalId != null && medalId != current.wearingMedalId &&
                 LiveRepository.updateLiveMedalWearing(medalId).isSuccess
@@ -97,6 +103,7 @@ internal fun rememberLiveRoomMedalControl(
             }
         }
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
     if (panelVisible) {
         LiveRoomMedalPanel(
@@ -130,6 +137,8 @@ internal fun rememberLiveRoomMedalControl(
                 .widthIn(max = 82.dp)
                 .height(34.dp)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     LiveRoomMedalDialog(panelVisibleState, userId, anchorId, onUserClick, onStatus = { status = it })
     return medalButton@{
         val current = status ?: return@medalButton
@@ -138,7 +147,10 @@ internal fun rememberLiveRoomMedalControl(
             modifier = Modifier
                 .widthIn(min = 48.dp, max = 82.dp)
                 .height(48.dp)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 .clickable(onClickLabel = stringResource(R.string.w12_live_my_medals)) { panelVisible = true },
             contentAlignment = Alignment.Center,
         ) {
@@ -387,7 +399,10 @@ private fun LiveMedalVisibilitySettings(onBack: () -> Unit) {
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 @Composable
 private fun LiveRoomMedalDialog(
@@ -432,4 +447,7 @@ private fun LiveRoomMedalDialog(
         )
     }
 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

@@ -57,9 +57,13 @@ import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.util.localizedString
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 private const val TAG = "Anime4KPlugin"
 
@@ -257,10 +261,14 @@ class Anime4KPlugin : BuiltinPlugin, VideoEnhancementPluginApi {
                 },
                 confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(
 =======
                     AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         onClick = {
                             setRememberAcrossVideos(
                                 enabled = true,
@@ -274,10 +282,14 @@ class Anime4KPlugin : BuiltinPlugin, VideoEnhancementPluginApi {
                 },
                 dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(onClick = { showRememberWarning = false }) {
 =======
                     AppDialogAction(onClick = { showRememberWarning = false }) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(onClick = { showRememberWarning = false }) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         AppText(stringResource(R.string.w15_cancel))
                     }
                 }

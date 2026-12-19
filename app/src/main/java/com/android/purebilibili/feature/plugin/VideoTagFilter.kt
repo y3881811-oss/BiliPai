@@ -2,6 +2,7 @@ package com.android.purebilibili.feature.plugin
 
 import kotlinx.coroutines.CancellationException
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -10,6 +11,8 @@ import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
 
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -36,7 +39,10 @@ internal class VideoTagLookupException(
             code == -412 || code == -429 || code in 500..599
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** Looks up actual archive tags only when the user has configured tag keywords. */
 internal class VideoTagFilter(
     private val loadTags: suspend (String) -> List<String>,
@@ -46,12 +52,15 @@ internal class VideoTagFilter(
     private val cacheTtlMs: Long = 30 * 60 * 1000L,
     private val batchTimeoutMs: Long = 4_000L,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ) {
     private data class Entry(val tags: List<String>, val loadedAtMs: Long)
 
     private val cache = LinkedHashMap<String, Entry>(16, 0.75f, true)
     private val requests = Semaphore(4)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private val maxConcurrentRequests: Int = 2,
     private val requestIntervalMs: Long = 250L,
     private val failureBaseCooldownMs: Long = 30_000L,
@@ -87,7 +96,10 @@ internal class VideoTagFilter(
     private var nextRequestAtMs = 0L
     private var circuitOpenUntilMs = 0L
     private var consecutiveRateLimits = 0
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     suspend fun <T> filter(
         items: List<T>,
@@ -109,10 +121,14 @@ internal class VideoTagFilter(
                         val id = bvid(item)
                         if (id.isNotBlank()) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                             val tags = tagsFor(id)
 =======
                             val tags = tagsFor(id) ?: return@async
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                            val tags = tagsFor(id) ?: return@async
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             matches[index] = normalizedKeywords.firstOrNull { keyword ->
                                 tags.any { tag -> tag.contains(keyword, ignoreCase = true) }
                             }
@@ -129,6 +145,7 @@ internal class VideoTagFilter(
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     private fun cachedTags(bvid: String): List<String>? = synchronized(cache) {
         val entry = cache[bvid] ?: return@synchronized null
@@ -155,6 +172,8 @@ internal class VideoTagFilter(
                 cache[bvid] = Entry(tags, nowMs())
                 while (cache.size > maxCacheEntries) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     suspend fun <T> filterCached(
         items: List<T>,
         keywords: List<String>,
@@ -321,17 +340,23 @@ internal class VideoTagFilter(
                 val now = nowMs()
                 cache[bvid] = CacheEntry(tags, now)
                 while (cache.size > maxCacheEntries.coerceAtLeast(1)) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     val oldest = cache.entries.iterator()
                     oldest.next()
                     oldest.remove()
                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
             }
             tags
         }
     }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 failures.remove(bvid)
                 if (now >= circuitOpenUntilMs) {
                     consecutiveRateLimits = 0
@@ -405,5 +430,8 @@ internal class VideoTagFilter(
     private companion object {
         const val MAX_FAILURE_ENTRIES = 256
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

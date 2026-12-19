@@ -137,6 +137,7 @@ internal class CdnPlaybackDataSource(
             } else {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 // 本次打开已试过首段，不能在直连读到首批字节后再次阻塞于同一次探测。
                 parallelUpgradeBlocked = true
@@ -145,6 +146,10 @@ internal class CdnPlaybackDataSource(
                 // 本次打开已试过首段，不能在直连读到首批字节后再次阻塞于同一次探测。
                 parallelUpgradeBlocked = true
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                // 本次打开已试过首段，不能在直连读到首批字节后再次阻塞于同一次探测。
+                parallelUpgradeBlocked = true
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 parallel = false
                 resolvedLength = openDelegate(dataSpec)
             }
@@ -486,6 +491,7 @@ internal class CdnPlaybackDataSource(
     private fun probeOpenEndedHead(dataSpec: DataSpec): HeadProbeResult? {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val ranked = CdnTransferRuntime.rank(candidates)
             .filter { CdnTransferRuntime.allowsUrl(it) }
             .ifEmpty { candidates }
@@ -495,6 +501,9 @@ internal class CdnPlaybackDataSource(
 =======
         val ranked = CdnTransferRuntime.rankForDispatch(candidates)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        val ranked = CdnTransferRuntime.rankForDispatch(candidates)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .distinctBy(::hostFromCdnUrl)
             .take(2)
         if (ranked.isEmpty()) return null
@@ -515,6 +524,7 @@ internal class CdnPlaybackDataSource(
         if (attempts.isEmpty()) return null
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val deadlineNs = System.nanoTime() + TimeUnit.SECONDS.toNanos(6)
         var winner: Attempt? = null
         try {
@@ -528,6 +538,8 @@ internal class CdnPlaybackDataSource(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val startNs = System.nanoTime()
         val medianMs = CdnTransferRuntime.medianFirstByteMs()
         var winner: Attempt? = null
@@ -545,9 +557,12 @@ internal class CdnPlaybackDataSource(
                 if (waitMs == 0L) break
                 awaitSignal(attempts.map { it.result }.filterNot { it.isCompletedExceptionally }, minOf(100L, waitMs))
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         } finally {
             attempts.filter { it !== winner }.forEach { it.call?.cancel() }
@@ -668,6 +683,7 @@ internal class CdnPlaybackDataSource(
             } else {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 CdnTransferRuntime.rank(urls)
 =======
                 CdnTransferRuntime.rankForDispatch(urls)
@@ -675,12 +691,16 @@ internal class CdnPlaybackDataSource(
 =======
                 CdnTransferRuntime.rankForDispatch(urls)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                CdnTransferRuntime.rankForDispatch(urls)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
             val assigned = assignPieceUrlsBySpeed(
                 pieceCount = ranges.size,
                 candidates = dispatchPool.ifEmpty { urls },
                 speedOf = { CdnTransferRuntime.nodeSpeedBps(hostFromCdnUrl(it)) },
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             pieces = ranges.mapIndexed { index, range ->
@@ -693,14 +713,19 @@ internal class CdnPlaybackDataSource(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val preferred = CdnTransferRuntime.state.value.preferredHost
             val pinned = preferred?.let { host -> dispatchPool.firstOrNull { hostFromCdnUrl(it) == host } }
             pieces = ranges.mapIndexed { index, range ->
                 PieceSlot(index = index, range = range, primaryUrl = pinned ?: assigned[index])
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
             inFlightLimit = if (background) {
                 1
@@ -795,6 +820,7 @@ internal class CdnPlaybackDataSource(
             val primaryHost = hostFromCdnUrl(slot.primaryUrl)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val racerUrl = candidatePool().firstOrNull { url ->
 =======
             val racerUrl = CdnTransferRuntime.rankForDispatch(candidates).firstOrNull { url ->
@@ -802,6 +828,9 @@ internal class CdnPlaybackDataSource(
 =======
             val racerUrl = CdnTransferRuntime.rankForDispatch(candidates).firstOrNull { url ->
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            val racerUrl = CdnTransferRuntime.rankForDispatch(candidates).firstOrNull { url ->
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 hostFromCdnUrl(url) != primaryHost && url !in slot.triedUrls
             } ?: return
             val pool = CdnTransferRuntime.permits
@@ -1065,6 +1094,7 @@ internal class CdnPlaybackDataSource(
                         attempt.rangeValidated = true
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         val body = it.body ?: throw IOException("CDN empty body")
 =======
                         val body = it.body
@@ -1072,6 +1102,9 @@ internal class CdnPlaybackDataSource(
 =======
                         val body = it.body
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        val body = it.body
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         body.byteStream().use { input ->
                             var firstByteRecorded = false
                             while (attempt.received < expectedAttemptTotal) {

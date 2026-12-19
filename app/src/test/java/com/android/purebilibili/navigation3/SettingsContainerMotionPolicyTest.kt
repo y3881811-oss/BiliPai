@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.settings.SettingsSharedContainerOrigin
 =======
 import com.android.purebilibili.core.ui.transition.VideoCardSharedIdentity
@@ -24,6 +25,8 @@ import com.android.purebilibili.feature.settings.SettingsSharedContainerSources
 import com.android.purebilibili.feature.settings.isSettingsSharedContainerAvailableInHost
 import com.android.purebilibili.feature.settings.resolveValidatedSharedSourceRectInHost
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.adaptive.MotionTier
 import com.android.purebilibili.core.ui.transition.VideoCardSharedIdentity
 import com.android.purebilibili.core.ui.transition.VideoCardSourceLayout
@@ -35,7 +38,10 @@ import com.android.purebilibili.feature.settings.resolveSourceBiasedDepthPivot
 import com.android.purebilibili.feature.settings.resolveValidatedSharedSourceRectInHost
 import com.android.purebilibili.feature.settings.restingSharedSourceRect
 import com.android.purebilibili.feature.settings.pressedSharedSourceRect
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import top.yukonga.miuix.kmp.nav.runtime.NavChange
 import top.yukonga.miuix.kmp.nav.transition.NavGesture
 import top.yukonga.miuix.kmp.nav.transition.NavRole
@@ -51,7 +57,10 @@ import kotlin.test.assertTrue
 
 class SettingsContainerMotionPolicyTest {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     @Test
     fun glassBackingThinsOnlyNearSourceAndRecoversBeforeHandoff() {
         fun opacity(p: Float) = sharedContainerBackingOpacity(p, true, false, MotionTier.Normal)
@@ -78,7 +87,10 @@ class SettingsContainerMotionPolicyTest {
         assertEquals(1f, topBarActionClarity(1f))
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private val source = Rect(16f, 220f, 384f, 300f)
     private val page = Rect(0f, 0f, 400f, 900f)
 
@@ -104,11 +116,16 @@ class SettingsContainerMotionPolicyTest {
         open.floatValue = 0.5f
         val halfway = radii(LayoutDirection.Ltr)
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(listOf(36f, 40f, 20f, 16f), halfway)
 =======
         // 顶部有 12dp 起始圆角走线性插值；底部 0dp 起始在离组浮起后迅速圆化到悬浮圆角（受目标角上限约束）。
         assertEquals(listOf(36f, 40f, 36f, 32f), halfway)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        // 顶部有 12dp 起始圆角走线性插值；底部 0dp 起始在离组浮起后迅速圆化到悬浮圆角（受目标角上限约束）。
+        assertEquals(listOf(36f, 40f, 36f, 32f), halfway)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         open.floatValue = 1f
         assertEquals(listOf(48f, 56f, 40f, 32f), radii(LayoutDirection.Rtl))
         open.floatValue = 0.5f
@@ -239,9 +256,13 @@ class SettingsContainerMotionPolicyTest {
         assertEquals(1f, beforeCapture.contentAlpha)
         assertEquals(beforeCapture, afterCapture)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         assertFalse(afterCapture.useSourceSnapshot)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        assertFalse(afterCapture.useSourceSnapshot)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
         bounds.resolveAlphas(expanded, 1f, sourceOverlayAvailable = true)
         val duringReturn = bounds.resolveAlphas(returning, 0.33f, sourceOverlayAvailable = true)
@@ -250,9 +271,12 @@ class SettingsContainerMotionPolicyTest {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private fun openedBounds(origin: SettingsSharedContainerOrigin): SettingsSharedContainerBounds {
         val expanded = containerScope(IntSize(400, 900), 0f, phase = null, gestureActive = false)
         return SettingsSharedContainerBounds(
@@ -269,7 +293,10 @@ class SettingsContainerMotionPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun layeredCoverDoesNotReappearAfterMissingItsEarlierHandoff() {
         val origin = SettingsSharedContainerOrigin(BiliPaiNavKey.MainHost, Color.Black)
         origin.coverFractionInSource = Rect(0f, 0f, 1f, 0.7f)
@@ -312,7 +339,10 @@ class SettingsContainerMotionPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun lateReturnSnapshotWaitsForTheNextGestureAfterCancellation() {
         val size = IntSize(400, 900)
         val bounds = openedBounds(SettingsSharedContainerOrigin(BiliPaiNavKey.MainHost, Color.Black))
@@ -408,9 +438,12 @@ class SettingsContainerMotionPolicyTest {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     @Test
     fun shopWebContainerRequiresItsCapturedOwnerAndExactProduct() {
         val owner = BiliPaiNavKey.Space(123L)
@@ -504,6 +537,7 @@ class SettingsContainerMotionPolicyTest {
     @Test
     fun pushAndReturnUseDistinctContentFadeStages() {
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(0f, resolveSettingsContainerFrame(source, page, -0.8f, false).contentAlpha, 0.0001f)
         assertEquals(0.5f, resolveSettingsContainerFrame(source, page, -0.7f, false).contentAlpha, 0.0001f)
         assertEquals(1f, resolveSettingsContainerFrame(source, page, -0.6f, false).contentAlpha, 0.0001f)
@@ -511,6 +545,8 @@ class SettingsContainerMotionPolicyTest {
         assertEquals(0.5f, resolveSettingsContainerFrame(source, page, -0.3f, true).contentAlpha, 0.0001f)
         assertEquals(1f, resolveSettingsContainerFrame(source, page, -0.2f, true).contentAlpha, 0.0001f)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         // 展开 0.22..0.50 平滑切入（中点 open=0.36 即 depth=-0.64）；
         // 返回 0.45..0.75 平滑切出（中点 open=0.60 即 depth=-0.40）。
         assertEquals(0f, resolveSettingsContainerFrame(source, page, -0.78f, false).contentAlpha, 0.0001f)
@@ -519,7 +555,10 @@ class SettingsContainerMotionPolicyTest {
         assertEquals(0f, resolveSettingsContainerFrame(source, page, -0.55f, true).contentAlpha, 0.0001f)
         assertEquals(0.5f, resolveSettingsContainerFrame(source, page, -0.40f, true).contentAlpha, 0.0001f)
         assertEquals(1f, resolveSettingsContainerFrame(source, page, -0.25f, true).contentAlpha, 0.0001f)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     @Test
@@ -689,7 +728,10 @@ class SettingsContainerMotionPolicyTest {
         assertFalse(
             isDeterministicSharedContainerMorphing(
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 relativeDepth = 0.25f, isRunning = true, isRemoving = true, gestureActive = true,
             ),
         )
@@ -700,7 +742,10 @@ class SettingsContainerMotionPolicyTest {
         )
         assertFalse(
             isDeterministicSharedContainerMorphing(
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 relativeDepth = 0.4f,
                 isRunning = true,
                 isRemoving = false,
@@ -850,7 +895,10 @@ class SettingsContainerMotionPolicyTest {
         assertEquals(500f, resolveScaledContainerSpringStiffness(500f, Float.NaN), 0.001f)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun landingImpulseDispatchesOnceOnCommittedReturnNearSlotAndNeverOnCancelOrUnavailableSource() {
@@ -1795,5 +1843,8 @@ class SettingsContainerMotionPolicyTest {
         assertTrue(settingsTransition.scaleDestinationToWidth)
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

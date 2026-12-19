@@ -3,6 +3,7 @@ package com.android.purebilibili.feature.live
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -12,16 +13,22 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
+<<<<<<< HEAD
 <<<<<<< HEAD
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.layer.drawLayer
@@ -43,6 +50,8 @@ import kotlinx.coroutines.flow.first
 internal val LocalLiveCardContainerSources = staticCompositionLocalOf<SettingsContainerSources?> { null }
 internal val LocalLiveCardContainerOwner = staticCompositionLocalOf<BiliPaiNavKey?> { null }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -56,7 +65,10 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal val LocalLiveCardContainerActive = staticCompositionLocalOf { false }
 
 internal data class LiveCardContainerTransition(
@@ -68,6 +80,7 @@ internal data class LiveCardContainerTransition(
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 private class LiveAvatarCompanionCapture(val layer: GraphicsLayer) {
     val anchor = SettingsContainerAnchor()
 
@@ -78,6 +91,8 @@ private class LiveAvatarCompanionCapture(val layer: GraphicsLayer) {
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private fun clearLiveTransitionLayer(layer: GraphicsLayer) {
     if (layer.isReleased) return
     if (layer.size.width <= 1 && layer.size.height <= 1) return
@@ -88,6 +103,7 @@ private fun clearLiveTransitionLayer(layer: GraphicsLayer) {
     ) {}
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 @Composable
 private fun rememberLiveAvatarCompanionCapture(): LiveAvatarCompanionCapture {
@@ -116,16 +132,22 @@ private fun LiveAvatarCompanionCapture.sourceModifier(hidden: () -> Boolean): Mo
 
 /** 每个实际入口持有自己的快照；同一房间的头像与卡片不会共用落点。 */
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /**
  * 路线 A：直播/番剧/动态/专栏等非视频卡片统一登记 `videoCardSourceAnchor` 与系统窗口来源，
  * 由 `SettingsSharedContainerTransition` 或系统窗口转场接管，不再维护旧版 `SettingsContainerTransition` 分支。
  */
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 @Composable
 internal fun rememberLiveCardContainerTransition(
     roomId: Long,
     title: String,
     hostName: String,
+<<<<<<< HEAD
 <<<<<<< HEAD
     color: Color,
     cornerRadius: Dp,
@@ -259,6 +281,8 @@ internal fun rememberLiveCardContainerTransition(
             selected && navigationScope?.let { it.relativeDepth > 0f || it.isRunning } == true
         } ?: Modifier,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     @Suppress("UNUSED_PARAMETER") color: Color,
     cornerRadius: Dp,
     onClick: () -> Unit,
@@ -343,6 +367,9 @@ internal fun rememberLiveCardContainerTransition(
                 }
             }
         },
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     )
 }

@@ -8,7 +8,10 @@ import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 动态卡片与点击分发共用链接判定，普通网页不能认领收藏夹的返回位置。 */
 internal fun resolveDynamicCollectionTarget(
     mediaId: Long,
@@ -22,7 +25,10 @@ internal fun resolveDynamicCollectionTarget(
     else -> null
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun resolveNavigation3SaveableStateKey(key: BiliPaiNavKey): String {
     // 带 openId 的媒体详情按进入会话隔离，避免同视频再进复用已退出页面的播放器状态。
     return when (key) {
@@ -78,9 +84,13 @@ private fun BiliPaiNavKey.toCoreLegacyRoute(): String? = when (this) {
     BiliPaiNavKey.Settings -> ScreenRoutes.Settings.route
     is BiliPaiNavKey.SettingsCategory -> "settings_category/${category.name}"
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     is BiliPaiNavKey.SettingsSection -> "settings_section/${detail.name}"
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    is BiliPaiNavKey.SettingsSection -> "settings_section/${detail.name}"
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     BiliPaiNavKey.SettingsSearch -> "settings_search"
     BiliPaiNavKey.ProcessMemory -> "process_memory"
     BiliPaiNavKey.PerformanceHistory -> "performance_history"
@@ -255,11 +265,17 @@ internal fun legacyRouteToBiliPaiNavKey(route: String?): BiliPaiNavKey {
             BiliPaiNavKey.SettingsCategory(category = category)
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         segments.firstOrNull() == "settings_section" && segments.size == 2 ->
             com.android.purebilibili.feature.settings.SettingsDetail.entries.firstOrNull { it.name == segments[1] }
                 ?.let { BiliPaiNavKey.SettingsSection(it) } ?: BiliPaiNavKey.Unknown(normalized)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        segments.firstOrNull() == "settings_section" && segments.size == 2 ->
+            com.android.purebilibili.feature.settings.SettingsDetail.entries.firstOrNull { it.name == segments[1] }
+                ?.let { BiliPaiNavKey.SettingsSection(it) } ?: BiliPaiNavKey.Unknown(normalized)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         normalized == "settings_search" -> BiliPaiNavKey.SettingsSearch
         normalized == "process_memory" -> BiliPaiNavKey.ProcessMemory
         normalized == "performance_history" -> BiliPaiNavKey.PerformanceHistory

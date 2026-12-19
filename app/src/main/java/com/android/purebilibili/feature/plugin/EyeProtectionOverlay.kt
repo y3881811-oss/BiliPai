@@ -9,9 +9,13 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.layout.Arrangement
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.foundation.layout.Arrangement
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -210,6 +214,7 @@ private fun RestReminderDialog(
         },
         confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppButton(
                 onClick = onRest,
                 colors = ButtonDefaults.buttonColors(containerColor = accent),
@@ -219,6 +224,9 @@ private fun RestReminderDialog(
 =======
             com.android.purebilibili.core.ui.AppDialogAction(onClick = onRest) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            com.android.purebilibili.core.ui.AppDialogAction(onClick = onRest) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 AppText(stringResource(R.string.w15_eye_rested), fontWeight = FontWeight.Medium)
             }
         },
@@ -227,20 +235,27 @@ private fun RestReminderDialog(
                 Row(
                     modifier = Modifier.fillMaxWidth(),
 <<<<<<< HEAD
+<<<<<<< HEAD
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     AppTextButton(
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     com.android.purebilibili.core.ui.AppDialogAction(
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         onClick = onSnooze,
                         modifier = Modifier.weight(1f)
                     ) {
                         AppText(stringResource(R.string.w15_eye_snooze_fmt, snoozeMinutes))
                     }
+<<<<<<< HEAD
 <<<<<<< HEAD
                     Spacer(modifier = Modifier.width(4.dp))
                     AppTextButton(
@@ -257,6 +272,8 @@ private fun RestReminderDialog(
                 Column(modifier = Modifier.fillMaxWidth()) {
                     AppTextButton(
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     com.android.purebilibili.core.ui.AppDialogAction(
                         onClick = onDismiss,
                         modifier = Modifier.weight(1f)
@@ -270,12 +287,16 @@ private fun RestReminderDialog(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     com.android.purebilibili.core.ui.AppDialogAction(
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         onClick = onSnooze,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         AppText(stringResource(R.string.w15_eye_snooze_fmt, snoozeMinutes))
                     }
+<<<<<<< HEAD
 <<<<<<< HEAD
                     AppTextButton(
                         onClick = onDismiss,
@@ -286,12 +307,17 @@ private fun RestReminderDialog(
                             color = AppSurfaceTokens.onSurfaceVariantActions()
                         )
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     com.android.purebilibili.core.ui.AppDialogAction(
                         onClick = onDismiss,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         AppText(stringResource(R.string.w15_eye_keep_watching))
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     }
                 }
             }

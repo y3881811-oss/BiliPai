@@ -17,7 +17,10 @@ import top.yukonga.miuix.kmp.nav.transition.NavSwipeEdge
 class NavPredictiveBackDriverTest {
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun reservedDepthPreservesDecisionTravelAndRegrabAnchor() = runTest {
         val driver = Animatable(0.8f)
         val decision = mutableListOf<Float>()
@@ -39,7 +42,10 @@ class NavPredictiveBackDriverTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun regrabInterruptsCancelWithoutResettingToRest() = runTest {
         val driver = Animatable(0.65f)
         val restore = launch(BroadcastFrameClock(), start = CoroutineStart.UNDISPATCHED) {

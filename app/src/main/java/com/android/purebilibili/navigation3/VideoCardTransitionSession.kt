@@ -5,10 +5,15 @@ import androidx.compose.ui.geometry.Rect
 import com.android.purebilibili.core.ui.transition.VideoCardSourceChromeSnapshot
 import com.android.purebilibili.core.ui.transition.VideoCardSourceLayout
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.HomeCoverReturnPrefetchEntry
 import com.android.purebilibili.core.util.resolveHomeCoverReturnPrefetchCandidates
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.util.HomeCoverReturnPrefetchEntry
+import com.android.purebilibili.core.util.resolveHomeCoverReturnPrefetchCandidates
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.util.VideoCardPixelOwner
 
 private const val MAX_RETURN_ASPECT_DRIFT_RATIO = 1.35f
@@ -85,9 +90,13 @@ internal data class VideoCardTransitionSession(
     val sourceAnchor: com.android.purebilibili.core.ui.transition.VideoCardSourceAnchor? = null,
     val hasCompleteSourcePixels: Boolean = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val returnCovers: List<HomeCoverReturnPrefetchEntry> = emptyList(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val returnCovers: List<HomeCoverReturnPrefetchEntry> = emptyList(),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // Keep the measured proportions when the source is temporarily outside the resized viewport.
     private val recordedGeometry: VideoCardSourceGeometry =
         VideoCardSourceGeometry(cardBounds, coverBounds, infoBounds),
@@ -150,9 +159,13 @@ internal data class VideoCardTransitionSession(
             sourceAnchor: com.android.purebilibili.core.ui.transition.VideoCardSourceAnchor? = null,
             hasCompleteSourcePixels: Boolean = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             visibleCovers: List<HomeCoverReturnPrefetchEntry> = emptyList(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            visibleCovers: List<HomeCoverReturnPrefetchEntry> = emptyList(),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         ): VideoCardTransitionSession {
             val normalizedBvid = bvid.trim()
             val sourceBvid = source.key
@@ -162,14 +175,20 @@ internal data class VideoCardTransitionSession(
                 sourceBvid == normalizedBvid &&
                 source.key != null && source.key == recordedSourceKey
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val chrome = sourceChromeSnapshot.takeIf { ownsRecordedGeometry }
             val clickedCover = chrome?.let {
                 HomeCoverReturnPrefetchEntry(
                     normalizedBvid, it.coverUrl, it.coverCacheKey, it.coverDecodeWidthPx, it.coverDecodeHeightPx,
                 )
             }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             return VideoCardTransitionSession(
                 bvid = normalizedBvid,
                 sourceAnchor = sourceAnchor,
@@ -195,15 +214,21 @@ internal data class VideoCardTransitionSession(
                 isSingleColumnCard = isSingleColumnCard,
                 sourceLayout = sourceLayout,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 sourceChromeSnapshot = sourceChromeSnapshot.takeIf { ownsRecordedGeometry },
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 sourceChromeSnapshot = chrome,
                 returnCovers = resolveHomeCoverReturnPrefetchCandidates(
                     visibleEntries = visibleCovers,
                     sourceBvid = normalizedBvid,
                     clickedCover = clickedCover,
                 ),
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 hostOriginInRoot = hostOriginInRoot,
                 sourcePixelOwner = sourcePixelOwner.takeIf {
                     ownsRecordedGeometry && it?.sourceKey == source.key

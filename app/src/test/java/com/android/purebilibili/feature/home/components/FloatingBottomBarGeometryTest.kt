@@ -301,10 +301,14 @@ class FloatingBottomBarGeometryTest {
             assertTrue(slot / height >= 1.6f)
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(36f, resolveFloatingDockIndicatorHeightDp(
 =======
         assertEquals(30f, resolveFloatingDockIndicatorHeightDp(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        assertEquals(30f, resolveFloatingDockIndicatorHeightDp(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             30f, 48f, FloatingBottomBarGeometryMode.Segmented, 40f,
         ), 0.001f)
         // Dock 模式也留静止边距（56dp 壳 → 56 × 4/64 = 3.5dp/侧 → 49dp 指示器）。
@@ -684,10 +688,14 @@ class FloatingBottomBarGeometryTest {
         val fittedHeight = resolveFloatingDockIndicatorHeightDp(
             requestedHeightDp = 39f,
 <<<<<<< HEAD
+<<<<<<< HEAD
             tabWidthDp = 42f,
 =======
             tabWidthDp = 36f,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            tabWidthDp = 36f,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
         val geometry = com.android.purebilibili.core.ui.resolveMatchedLiquidIndicatorGeometry(
             dockHeightDp = 44f,
@@ -813,7 +821,10 @@ class FloatingBottomBarGeometryTest {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     @Test
     fun `scroll edge fade width is zero at content edge and ramps smoothly to cap`() {
         assertEquals(0f, resolveFloatingDockScrollEdgeFadeWidthPx(0f, 16f), 0.001f)
@@ -939,5 +950,8 @@ class FloatingBottomBarGeometryTest {
         assertEquals(0f, rtlClamped.translationShiftPx, 0.01f)
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

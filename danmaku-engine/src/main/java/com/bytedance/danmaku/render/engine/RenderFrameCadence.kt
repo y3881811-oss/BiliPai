@@ -1,6 +1,7 @@
 package com.bytedance.danmaku.render.engine
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -62,6 +63,8 @@ internal class RenderFrameCadence {
     fun reset() {
         lastFrameNs = null
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 以目标时间线选取 VSync。保留小数余量，90Hz 上的 60fps 不会退成每两帧一次。 */
 internal class RenderFrameCadence {
     private var lastFrameNs = Long.MIN_VALUE
@@ -96,6 +99,9 @@ internal class RenderFrameCadence {
     fun reset() {
         lastFrameNs = Long.MIN_VALUE
         nextFrameNs = Long.MIN_VALUE
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 }

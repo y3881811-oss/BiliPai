@@ -353,7 +353,10 @@ internal object SponsorBlockInsightStore {
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     suspend fun clearRecords(context: Context) {
         writeMutex.withLock {
@@ -365,5 +368,8 @@ internal object SponsorBlockInsightStore {
             )
         }
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

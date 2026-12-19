@@ -314,7 +314,10 @@ internal fun AppNavigationBottomBarDock(
                             { audioModifier, dockMergeProgress, iconOnlyProgress,
                                 compactClick, layoutStable, hostInteractive ->
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 // 联动播放条退场时仍会保留上一帧的内容，直到槽位真正移除。
                                 if (nowPlayingGlassEnabled && !bottomBarHomeSettings.bottomDockGlassEnabled &&
                                     !isBottomBarBlurEnabled && bottomBarBackdrop != null
@@ -327,7 +330,10 @@ internal fun AppNavigationBottomBarDock(
                                         }
                                     }
                                 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 val playbackManager = miniPlayerManager ?: MiniPlayerManager.getInstance(context)
                                 AudioNowPlayingBar(
                                     state = AudioNowPlayingBarState(

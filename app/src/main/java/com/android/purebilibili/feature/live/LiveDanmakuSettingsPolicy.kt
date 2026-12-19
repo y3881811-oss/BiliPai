@@ -5,10 +5,14 @@ import kotlin.math.roundToInt
 
 internal enum class LiveDanmakuStyleOption {
 <<<<<<< HEAD
+<<<<<<< HEAD
     NormalFontScale, FullscreenFontScale, Opacity, Speed,
 =======
     NormalFontScale, FullscreenFontScale, Opacity, Speed, DisplayArea,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    NormalFontScale, FullscreenFontScale, Opacity, Speed, DisplayArea,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     FontWeight, StrokeWidth, LineHeight, ScrollDuration, StaticDuration,
     SuperChatWidth, SuperChatOpacity, SuperChatScale,
 }
@@ -33,9 +37,13 @@ internal fun applyLiveDanmakuStylePreview(
 ): DanmakuSettings = saved.copy(
     fontScale = preview[if (isFullscreen) LiveDanmakuStyleOption.FullscreenFontScale else LiveDanmakuStyleOption.NormalFontScale] ?: saved.fontScale,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     displayArea = preview[LiveDanmakuStyleOption.DisplayArea] ?: saved.displayArea,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    displayArea = preview[LiveDanmakuStyleOption.DisplayArea] ?: saved.displayArea,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     opacity = preview[LiveDanmakuStyleOption.Opacity] ?: saved.opacity,
     speed = preview[LiveDanmakuStyleOption.Speed] ?: saved.speed,
     fontWeight = preview[LiveDanmakuStyleOption.FontWeight]?.roundToInt() ?: saved.fontWeight,
@@ -59,9 +67,13 @@ internal fun savedLiveDanmakuStyleValue(
         LiveDanmakuStyleOption.NormalFontScale -> normal.fontScale
         LiveDanmakuStyleOption.FullscreenFontScale -> fullscreen.fontScale
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         LiveDanmakuStyleOption.DisplayArea -> window.displayArea
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        LiveDanmakuStyleOption.DisplayArea -> window.displayArea
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         LiveDanmakuStyleOption.Opacity -> window.opacity
         LiveDanmakuStyleOption.Speed -> window.speed
         LiveDanmakuStyleOption.FontWeight -> window.fontWeight.toFloat()

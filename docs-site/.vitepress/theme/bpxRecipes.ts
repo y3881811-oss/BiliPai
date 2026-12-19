@@ -1,4 +1,21 @@
+<<<<<<< HEAD
 export type BpxSlotId =
+=======
+import declickbaitSource from '../../../plugins/bpx-cookbook/declickbait.bpx.json?raw'
+import aisummarySource from '../../../plugins/bpx-cookbook/ai-summary.bpx.js?raw'
+import externaldanmakuSource from '../../../plugins/bpx-cookbook/external-danmaku.bpx.js?raw'
+import hiddengemslensSource from '../../../plugins/bpx-cookbook/hidden-gems-lens.bpx.js?raw'
+import commentrepSource from '../../../plugins/bpx-cookbook/comment-rep.bpx.js?raw'
+import threematerialskinSource from '../../../plugins/bpx-cookbook/three-material-skin.bpx.json?raw'
+import menuSource from '../../../plugins/bpx-cookbook/menu-notes.bpx.js?raw'
+import composerSource from '../../../plugins/bpx-cookbook/comment-formatter.bpx.js?raw'
+
+const lineCount = (source: string) => source.trim().split('\n').length
+
+export type BpxSlotId =
+  | 'action.menu'
+  | 'comment.composer'
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
   | 'feed.pipe'
   | 'detail.companion'
   | 'player.track'
@@ -24,11 +41,28 @@ export const SLOT_META: Record<
   BpxSlotId,
   { label: string; mountLocation: string; contractHint: string }
 > = {
+<<<<<<< HEAD
+=======
+  'action.menu': {
+    label: '快捷菜单 (action.menu)',
+    mountLocation: '详情、卡片、相关视频、评论、播放器更多菜单',
+    contractHint: 'onAction 返回 toast、copyText、openUri 或 sheet。复制需 clipboardWrite，外链需 openExternalLink。'
+  },
+  'comment.composer': {
+    label: '评论输入 (comment.composer)',
+    mountLocation: '评论输入面板的扩展键盘',
+    contractHint: '声明 composer.tabs。脚本按键指定 entry，读取草稿需 draftRead。返回 insertText、replaceText、choices 或 toast。'
+  },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
   'feed.pipe': {
     label: '推荐流净化与角标 (feed.pipe)',
     mountLocation: '首页推荐 / 热门 / 搜索卡片管线',
     contractHint:
+<<<<<<< HEAD
       '可使用纯 JSON 声明 rules（动作支持 hide / fold / badge / rewriteTitle），或编写批处理函数 transformFeed(cards, settings)（预算 ≤ 16ms）。'
+=======
+      '在 rules 中声明 hide、fold、badge 或 rewriteTitle。只支持声明式规则。'
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
   },
   'detail.companion': {
     label: '详情页 AI 与伴侣面板 (detail.companion)',
@@ -40,6 +74,7 @@ export const SLOT_META: Record<
     label: '播放器时间轴与外挂轨 (player.track)',
     mountLocation: '播放器进度条区间层 / 弹幕混流层 / 字幕菜单',
     contractHint:
+<<<<<<< HEAD
       '导出 async loadTracks(ctx, settings)，返回 { segments?, danmaku?, subtitles? } 纯数据轨道，不直接操作播放器实例。'
   },
   'home.lens': {
@@ -53,6 +88,21 @@ export const SLOT_META: Record<
     mountLocation: '评论区顶部置顶摘要卡 / 刷屏折叠层',
     contractHint:
       '导出 enhanceComments(snapshot, settings)，返回 { pinnedCard?: { title, timestamps?, summary? }, foldRpids?: number[] }。'
+=======
+      '导出 async loadTracks(ctx, settings)，返回 { markers?, danmaku?, subtitles? } 纯数据轨道，不直接操作播放器实例。'
+  },
+  'home.lens': {
+    label: '首页推荐重排 (home.lens)',
+    mountLocation: '首页已有候选视频',
+    contractHint:
+      'mode="rerank" 导出 rerankCandidates(req, settings) 返回重排分数与推荐签。'
+  },
+  'community.craft': {
+    label: '评论提炼与折叠 (community.craft)',
+    mountLocation: '评论区顶部置顶摘要卡 / 刷屏折叠层',
+    contractHint:
+      '导出 enhanceComments(snapshot, settings)，返回 { pinnedCard?: { title, timestamps?, summary? }, foldRpids?: (string | number)[] }。'
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
   },
   'theme.skin': {
     label: '三材质光学主题装扮 (theme.skin)',
@@ -68,6 +118,7 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     title: '去标题党与热点刷屏折叠',
     slot: 'feed.pipe',
     slotLabel: 'FeedPipe · 规则快路径',
+<<<<<<< HEAD
     mountPreview: '首页推荐卡片标题与右上角毛玻璃角标',
     format: 'json',
     lines: 34,
@@ -116,6 +167,15 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     }
   ]
 }`
+=======
+    mountPreview: '首页推荐卡片标题与推荐理由',
+    format: 'json',
+    lines: lineCount(declickbaitSource),
+    summary: '正则剥离「震惊！」「家人们谁懂」等夸张前缀，温和折叠低赞超短视频，并为 30 分钟以上长视频打上「深度长片」角标。',
+    highlights: ['使用原生规则引擎', '支持一键改词扫码直装'],
+    docLink: '/cookbook/declickbait',
+    code: declickbaitSource
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
   },
   {
     id: 'ai-summary',
@@ -124,6 +184,7 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     slotLabel: 'DetailSheet · 流式玻璃面板',
     mountPreview: '视频简介下方「省流课代表」胶囊 → 半屏玻璃弹窗',
     format: 'js',
+<<<<<<< HEAD
     lines: 62,
     summary: '读取当前视频 CC 字幕，通过用户自配的 DeepSeek 接口流式输出核心要点，点击 [秒数] 芯片直接跳转播放器对应画面。',
     highlights: ['BYOK 自带密钥本地加密保存', 'SSE 逐字流式渲染 + 时间戳直跳'],
@@ -211,12 +272,20 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     }
   }
 };`
+=======
+    lines: lineCount(aisummarySource),
+    summary: '读取当前视频 CC 字幕，通过用户自配的 DeepSeek 接口流式输出核心要点，点击 [秒数] 芯片直接跳转播放器对应画面。',
+    highlights: ['BYOK 自带密钥本地加密保存', 'SSE 逐字流式渲染 + 时间戳直跳'],
+    docLink: '/cookbook/ai-summary',
+    code: aisummarySource
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
   },
   {
     id: 'external-danmaku',
     title: '弹弹Play 外挂弹幕混流',
     slot: 'player.track',
     slotLabel: 'PlayerTrack · 外挂轨道混流',
+<<<<<<< HEAD
     mountPreview: '播放器弹幕层 & 更多菜单轨道开关',
     format: 'js',
     lines: 48,
@@ -279,12 +348,22 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     }
   }
 };`
+=======
+    mountPreview: '播放器弹幕层',
+    format: 'js',
+    lines: lineCount(externaldanmakuSource),
+    summary: '观看港澳台番剧或冷门生肉时，按视频标题与时长自动匹配第三方公开弹幕池，与原生弹幕轨无缝合流渲染。',
+    highlights: ['精确域名白名单隔离', '不触碰 ExoPlayer 线程安全'],
+    docLink: '/cookbook/external-danmaku',
+    code: externaldanmakuSource
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
   },
   {
     id: 'hidden-gems-lens',
     title: '「冷门宝藏」推荐流透镜',
     slot: 'home.lens',
     slotLabel: 'HomeLens · 算法重排透镜',
+<<<<<<< HEAD
     mountPreview: '首页顶栏「透镜切换器」与推荐理由小标签',
     format: 'js',
     lines: 44,
@@ -337,6 +416,15 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     }
   }
 };`
+=======
+    mountPreview: '首页推荐流与推荐理由',
+    format: 'js',
+    lines: lineCount(hiddengemslensSource),
+    summary: '打破信息茧房：自动压低超大体量常看号权重，挖掘点赞/播放比极高的中小 UP 主精品长视频并附上推荐理由。',
+    highlights: ['0 网络请求纯本地计算', '可调整播放量偏好'],
+    docLink: '/cookbook/hidden-gems-lens',
+    code: hiddengemslensSource
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
   },
   {
     id: 'comment-rep',
@@ -345,6 +433,7 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     slotLabel: 'CommunityCraft · 社区精炼',
     mountPreview: '评论区首屏顶栏「指路速览卡」+ 刷屏折叠',
     format: 'js',
+<<<<<<< HEAD
     lines: 43,
     summary: '自动识别热评中的时间轴指路（如 02:15 正片开始）并提炼为评论顶栏可跳转卡片，同时温和折叠重复刷屏的抽奖评论。',
     highlights: ['评论指路秒变可点章节', '纯本地毫秒级扫描'],
@@ -397,6 +486,13 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     }
   }
 };`
+=======
+    lines: lineCount(commentrepSource),
+    summary: '自动识别热评中的时间轴指路（如 02:15 正片开始）并提炼为评论顶栏可跳转卡片，同时温和折叠重复刷屏的抽奖评论。',
+    highlights: ['评论指路秒变可点章节', '本地处理热评快照'],
+    docLink: '/cookbook/comment-rep',
+    code: commentrepSource
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
   },
   {
     id: 'three-material-skin',
@@ -405,6 +501,7 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     slotLabel: 'ThemeSkin · 三材质自适应',
     mountPreview: '首页顶底栏氛围 + 液态玻璃折射染色 + 进度条游标',
     format: 'json',
+<<<<<<< HEAD
     lines: 40,
     summary: '严格遵循 MD3 / Miuix / 液态玻璃正交分工：亮暗双色语义适配，开启液态玻璃时自动退让为 0.22 透光折射染色。',
     highlights: ['0 代码纯数据安全包', '液态玻璃实时折射不糊底'],
@@ -449,6 +546,28 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     }
   }
 }`
+=======
+    lines: lineCount(threematerialskinSource),
+    summary: '严格遵循 MD3 / Miuix / 液态玻璃正交分工：亮暗双色语义适配，开启液态玻璃时自动退让为 0.22 透光折射染色。',
+    highlights: ['0 代码纯数据安全包', '液态玻璃实时折射不糊底'],
+    docLink: '/cookbook/three-material-skin',
+    code: threematerialskinSource
+  },
+  {
+    id: 'menu-notes', title: '随手摘录', slot: 'action.menu', slotLabel: '快捷菜单',
+    mountPreview: '视频卡片、相关推荐、评论、播放器更多菜单', format: 'js',
+    lines: lineCount(menuSource), code: menuSource,
+    summary: '从不同菜单复制当前选中的视频、评论或时间点。',
+    highlights: ['按入口选择上下文', '订阅启用与更新事件'],
+    docLink: '/guides/slots#menu'
+  },
+  {
+    id: 'comment-formatter', title: '评论排版与防剧透助手', slot: 'comment.composer', slotLabel: '评论输入',
+    mountPreview: '评论扩展键盘', format: 'js', lines: lineCount(composerSource), code: composerSource,
+    summary: '把草稿中的时间点整理为目录，确认后再替换。',
+    highlights: ['按键单独指定处理函数', '仅在用户触发时读取草稿'],
+    docLink: '/guides/slots#composer'
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
   }
 ]
 
@@ -458,21 +577,35 @@ export function buildCapsuleAiPrompt(slot: BpxSlotId, userGoal: string): string 
   const goalText =
     userGoal.trim() || '请在下方样板基础上帮我设计一个实用、简洁且符合规范的扩展'
 
+<<<<<<< HEAD
   return `你现在是 BiliPai 扩展系统 2.0 (.bpx v1) 专家开发者。请根据我的需求，输出一份**可直接粘贴进 BiliPai 在线校验台**的单文件扩展代码（不要省略任何字段，不要输出多余解释）。
+=======
+  return `你现在是 BiliPai 扩展系统 2.0 (BPX v2) 专家开发者。请根据我的需求，输出一份**可直接粘贴进 BiliPai 在线校验台**的单文件扩展代码（不要省略任何字段，不要输出多余解释）。
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 ## 我的创作需求
 - 目标挂载插槽：${meta.label}（挂载位置：${meta.mountLocation}）
 - 具体功能想法：${goalText}
 
 ## 必须严格遵守的硬性契约（违反任意一条将被校验器拦截）
+<<<<<<< HEAD
 1. 输出格式：纯规则或主题装扮输出单个 JSON 代码块（.bpx.json）；含动态逻辑输出单个 JS 代码块（使用 \`globalThis.BPX = { manifest: {...}, handlers: {...} }\`）。
 2. 清单字段：\`bpxVersion\` 固定为 \`1\`；\`id\` 必须匹配 \`^[a-z0-9]+(\\.[a-z0-9_]+){1,4}$\`；\`version\` 为语义化版本（如 \`1.0.0\`）；包含 \`author: { name, biliMid }\` 与 \`licenseNote\`。
 3. 严禁浏览器全局对象：代码运行在独立 QuickJS 沙盒，**禁止使用 \`window\`、\`document\`、\`fetch\`、\`XMLHttpRequest\`、\`localStorage\`、\`eval\`**。所有网络/解析/存储必须调用 \`BiliPai.http.{get,post,streamSse}\`、\`BiliPai.ws\`、\`BiliPai.html.parse\`、\`BiliPai.crypto\`、\`BiliPai.storage\`。
+=======
+1. 输出格式：纯规则、静态键盘或主题装扮输出单个 JSON 代码块（.bpx.json）；含动态逻辑输出单个 JS 代码块（使用 \`globalThis.BPX = { manifest: {...}, handlers: {...} }\`）。
+2. 清单字段：\`bpxVersion\` 固定为 \`2\`；\`id\` 必须匹配 \`^[a-z0-9]+(\\.[a-z0-9_]+){1,4}$\`；\`version\` 为语义化版本（如 \`1.0.0\`）；包含 \`author: { name }\`，主题须有 \`licenseNote\`。
+3. 严禁浏览器全局对象：代码运行在独立 QuickJS 沙盒，**禁止使用 \`window\`、\`document\`、\`fetch\`、\`XMLHttpRequest\`、\`localStorage\`、\`eval\`**。所有网络/解析/存储必须调用 \`BiliPai.http.{get,post,streamSse}\`、\`BiliPai.html.parse\`、\`BiliPai.crypto\`、\`BiliPai.storage\`。
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 4. 精确域名白名单：代码中访问的每一个外部域名，必须精确写入 \`manifest.permissions.networkDomains\`（禁止 \`*\` 通配符）。
 5. 宿主垄断 UI：禁止返回 HTML 界面，必须按插槽契约返回结构化数据块（宿主会自动按 Material 3 / Miuix / 液态玻璃三材质渲染）。
 6. 插槽专属提示：${meta.contractHint}
 
+<<<<<<< HEAD
 ## 该插槽官方标准参考样板
+=======
+## 该插槽官方标准参考样板（若样板为 v1，请按上面的 v2 规范迁移）
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 \`\`\`${sample.format}
 ${sample.code}
 \`\`\`

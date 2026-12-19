@@ -7,6 +7,7 @@ import androidx.compose.runtime.rememberUpdatedState
 internal class HomeFeedNavigationCallbacks(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val onVideoClick: (HomeVideoClickRequest) -> Unit,
 =======
     val onVideoClick: (HomeVideoClickRequest, onNavigationCommitted: (() -> Unit)?) -> Unit,
@@ -14,6 +15,9 @@ internal class HomeFeedNavigationCallbacks(
 =======
     val onVideoClick: (HomeVideoClickRequest, onNavigationCommitted: (() -> Unit)?) -> Unit,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val onVideoClick: (HomeVideoClickRequest, onNavigationCommitted: (() -> Unit)?) -> Unit,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val onUpClick: (Long) -> Unit,
     val onLiveClick: (Long, String, String) -> Unit,
 )
@@ -23,6 +27,7 @@ internal class HomeFeedNavigationCallbacks(
 internal fun rememberHomeFeedNavigationCallbacks(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onVideoClick: (HomeVideoClickRequest) -> Unit,
 =======
     onVideoClick: (HomeVideoClickRequest, onNavigationCommitted: (() -> Unit)?) -> Unit,
@@ -30,6 +35,9 @@ internal fun rememberHomeFeedNavigationCallbacks(
 =======
     onVideoClick: (HomeVideoClickRequest, onNavigationCommitted: (() -> Unit)?) -> Unit,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    onVideoClick: (HomeVideoClickRequest, onNavigationCommitted: (() -> Unit)?) -> Unit,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     onUpClick: (Long) -> Unit,
     onLiveClick: (Long, String, String) -> Unit,
 ): HomeFeedNavigationCallbacks {
@@ -40,6 +48,7 @@ internal fun rememberHomeFeedNavigationCallbacks(
         HomeFeedNavigationCallbacks(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             onVideoClick = { request -> video.value(request) },
 =======
             onVideoClick = { request, onNavigationCommitted -> video.value(request, onNavigationCommitted) },
@@ -47,6 +56,9 @@ internal fun rememberHomeFeedNavigationCallbacks(
 =======
             onVideoClick = { request, onNavigationCommitted -> video.value(request, onNavigationCommitted) },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            onVideoClick = { request, onNavigationCommitted -> video.value(request, onNavigationCommitted) },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             onUpClick = { mid -> up.value(mid) },
             onLiveClick = { roomId, title, uname -> live.value(roomId, title, uname) },
         )

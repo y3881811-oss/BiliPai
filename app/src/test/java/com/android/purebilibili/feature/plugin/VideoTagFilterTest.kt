@@ -1,9 +1,12 @@
 package com.android.purebilibili.feature.plugin
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
@@ -11,16 +14,22 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlin.test.fail
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 class VideoTagFilterTest {
     private data class Video(val bvid: String, val title: String)
@@ -31,6 +40,7 @@ class VideoTagFilterTest {
         val second = Video("visible", "广告标题但标签无关")
         val third = Video("also-visible", "普通视频")
 <<<<<<< HEAD
+<<<<<<< HEAD
         val filter = VideoTagFilter(loadTags = { id ->
             when (id) {
                 "hidden" -> listOf("生活", "Sponsored Content")
@@ -38,6 +48,8 @@ class VideoTagFilterTest {
             }
         })
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val filter = VideoTagFilter(
             loadTags = { id ->
                 when (id) {
@@ -48,7 +60,10 @@ class VideoTagFilterTest {
             requestScope = backgroundScope,
             requestIntervalMs = 0L,
         )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val blocked = mutableListOf<Pair<Video, String>>()
         val result = filter.filter(listOf(first, second, third), listOf("  sponsored  "), Video::bvid) { video, word ->
             blocked += video to word
@@ -61,14 +76,20 @@ class VideoTagFilterTest {
     fun emptyRulesDoNotFetchAndChangingRulesUsesCachedTags() = runTest {
         var calls = 0
 <<<<<<< HEAD
+<<<<<<< HEAD
         val filter = VideoTagFilter(loadTags = { calls++; listOf("猫咪", "宠物") })
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val filter = VideoTagFilter(
             loadTags = { calls++; listOf("猫咪", "宠物") },
             requestScope = backgroundScope,
             requestIntervalMs = 0L,
         )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val items = listOf(Video("cat", "今天"))
         assertSame(items, filter.filter(items, listOf(" "), Video::bvid))
         assertEquals(0, calls)
@@ -80,21 +101,29 @@ class VideoTagFilterTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun failedLookupKeepsVideoAndDoesNotCacheFailure() = runTest {
 =======
     fun failedLookupKeepsVideoAndWaitsForPerVideoBackoff() = runTest {
         var clock = 0L
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    fun failedLookupKeepsVideoAndWaitsForPerVideoBackoff() = runTest {
+        var clock = 0L
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         var calls = 0
         val failures = mutableListOf<String>()
         val filter = VideoTagFilter(
             loadTags = { if (++calls == 1) error("offline") else listOf("剧透") },
             onFailure = { id, _ -> failures += id },
 <<<<<<< HEAD
+<<<<<<< HEAD
         )
         val items = listOf(Video("movie", "无关标题"))
         assertEquals(items, filter.filter(items, listOf("剧透"), Video::bvid))
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             nowMs = { clock },
             failureBaseCooldownMs = 100L,
             failureMaxCooldownMs = 100L,
@@ -107,7 +136,10 @@ class VideoTagFilterTest {
         assertEquals(items, filter.filter(items, listOf("剧透"), Video::bvid))
         assertEquals(1, calls)
         clock = 100L
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         assertEquals(emptyList(), filter.filter(items, listOf("剧透"), Video::bvid))
         assertEquals(listOf("movie"), failures)
         assertEquals(2, calls)
@@ -117,14 +149,20 @@ class VideoTagFilterTest {
     fun cachesSuccessfulEmptyTagsButNeverRequestsMissingIdentity() = runTest {
         val calls = mutableListOf<String>()
 <<<<<<< HEAD
+<<<<<<< HEAD
         val filter = VideoTagFilter(loadTags = { calls += it; emptyList() })
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val filter = VideoTagFilter(
             loadTags = { calls += it; emptyList() },
             requestScope = backgroundScope,
             requestIntervalMs = 0L,
         )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val items = listOf(Video("empty", "无标签"), Video("", "不是视频"))
         repeat(2) { assertEquals(items, filter.filter(items, listOf("游戏"), Video::bvid)) }
         assertEquals(listOf("empty"), calls)
@@ -132,7 +170,10 @@ class VideoTagFilterTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun cachedFilterRemovesCompletedMatchesWithoutStartingNewLookups() = runTest {
         var calls = 0
         val updates = mutableListOf<String>()
@@ -158,7 +199,10 @@ class VideoTagFilterTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun expiresTagsAndEvictsLeastRecentlyUsedVideo() = runTest {
         var clock = 0L
         val calls = mutableListOf<String>()
@@ -168,10 +212,15 @@ class VideoTagFilterTest {
             maxCacheEntries = 2,
             cacheTtlMs = 100,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             requestScope = backgroundScope,
             requestIntervalMs = 0L,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            requestScope = backgroundScope,
+            requestIntervalMs = 0L,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
         suspend fun visit(id: String) {
             filter.filter(listOf(Video(id, id)), listOf("不匹配"), Video::bvid)
@@ -184,6 +233,7 @@ class VideoTagFilterTest {
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
     fun cancellationPropagatesWithoutCachingAnEmptySuccess() = runTest {
         var cancelled = true
@@ -229,6 +279,8 @@ class VideoTagFilterTest {
             },
             batchTimeoutMs = 50L,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun concurrentLookupsForTheSameVideoShareOneRequest() = runTest {
         val gate = CompletableDeferred<Unit>()
         var calls = 0
@@ -346,13 +398,19 @@ class VideoTagFilterTest {
             batchTimeoutMs = 50L,
             requestScope = backgroundScope,
             requestIntervalMs = 0L,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
         val videos = listOf(Video("fast", "普通标题"), Video("slow", "另一条"))
         assertEquals(listOf(videos[1]), filter.filter(videos, listOf("剧透"), Video::bvid))
         assertEquals(50L, testScheduler.currentTime)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         gate.complete(Unit)
         advanceUntilIdle()
         assertEquals(emptyList(), filter.filter(videos, listOf("剧透"), Video::bvid))
@@ -389,6 +447,9 @@ class VideoTagFilterTest {
 
         assertEquals(emptyList(), filter.filterCached(videos, listOf("屏蔽"), Video::bvid))
         assertEquals(setOf("first", "second"), updates.toSet())
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 }

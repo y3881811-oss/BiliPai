@@ -852,10 +852,14 @@ private fun GamepadKeyCaptureDialog(
         },
         confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(
 =======
             com.android.purebilibili.core.ui.AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            com.android.purebilibili.core.ui.AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 enabled = capturedKeyCode != null,
                 onClick = { capturedKeyCode?.let(onSave) },
             ) {
@@ -864,10 +868,13 @@ private fun GamepadKeyCaptureDialog(
         },
         dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (slot.allowUnbind && currentKeyCode != GamepadKeyCodes.UNBOUND) {
                     AppTextButton(onClick = onUnbindSlot) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -877,11 +884,15 @@ private fun GamepadKeyCaptureDialog(
                         onClick = onUnbindSlot,
                         modifier = Modifier.weight(1f),
                     ) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         AppText(stringResource(R.string.w8s_gp_unbind))
                     }
                 }
                 if (isCustomized) {
+<<<<<<< HEAD
 <<<<<<< HEAD
                     AppTextButton(onClick = onResetSlot) {
                         AppText(stringResource(R.string.w8s_gp_default_btn))
@@ -889,6 +900,8 @@ private fun GamepadKeyCaptureDialog(
                 }
                 AppTextButton(onClick = onDismiss) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     com.android.purebilibili.core.ui.AppDialogAction(
                         onClick = onResetSlot,
                         modifier = Modifier.weight(1f),
@@ -900,7 +913,10 @@ private fun GamepadKeyCaptureDialog(
                     onClick = onDismiss,
                     modifier = Modifier.weight(1f),
                 ) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     AppText(stringResource(R.string.w8s_action_cancel))
                 }
             }

@@ -36,9 +36,13 @@ import com.android.purebilibili.core.util.FormatUtils
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 @androidx.compose.runtime.Immutable
 data class SpaceProfileNotice(
@@ -149,10 +153,14 @@ internal fun SpaceProfileDialogs(
                 }
             },
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = onDismissFollowedUsers) { AppText(stringResource(R.string.w14_close)) } },
 =======
             confirmButton = { AppDialogAction(onClick = onDismissFollowedUsers) { AppText(stringResource(R.string.w14_close)) } },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            confirmButton = { AppDialogAction(onClick = onDismissFollowedUsers) { AppText(stringResource(R.string.w14_close)) } },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
     }
     if (showReservations) {
@@ -190,10 +198,14 @@ internal fun SpaceProfileDialogs(
                 }
             },
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = onDismissReservations) { AppText(stringResource(R.string.w14_close)) } },
 =======
             confirmButton = { AppDialogAction(onClick = onDismissReservations) { AppText(stringResource(R.string.w14_close)) } },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            confirmButton = { AppDialogAction(onClick = onDismissReservations) { AppText(stringResource(R.string.w14_close)) } },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
     }
     state.medalWall?.let { wall ->
@@ -267,18 +279,26 @@ internal fun SpaceProfileDialogs(
                 }
             },
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = onDismissMedals) { AppText(stringResource(R.string.w14_close)) } },
 =======
             confirmButton = { AppDialogAction(onClick = onDismissMedals) { AppText(stringResource(R.string.w14_close)) } },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            confirmButton = { AppDialogAction(onClick = onDismissMedals) { AppText(stringResource(R.string.w14_close)) } },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
     }
     state.profileNotice?.let { notice ->
         AppAlertDialog(onDismissRequest = { onDismissNotice(notice.id) }, title = { AppText(notice.title) },
 <<<<<<< HEAD
+<<<<<<< HEAD
             text = { AppText(notice.text) }, confirmButton = { AppTextButton(onClick = { onDismissNotice(notice.id) }) { AppText(stringResource(R.string.w14_close)) } })
 =======
             text = { AppText(notice.text) }, confirmButton = { AppDialogAction(onClick = { onDismissNotice(notice.id) }) { AppText(stringResource(R.string.w14_close)) } })
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            text = { AppText(notice.text) }, confirmButton = { AppDialogAction(onClick = { onDismissNotice(notice.id) }) { AppText(stringResource(R.string.w14_close)) } })
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 }

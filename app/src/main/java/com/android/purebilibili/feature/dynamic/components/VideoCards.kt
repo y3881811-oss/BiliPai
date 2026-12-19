@@ -43,9 +43,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.saveable.rememberSaveable
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.runtime.saveable.rememberSaveable
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -106,10 +110,14 @@ fun VideoCardLarge(
     isCollection: Boolean = false,
     collectionTitle: String = "",
 <<<<<<< HEAD
+<<<<<<< HEAD
     cornerBadgeText: String? = null,
 =======
     cornerBadgeText: String? = resolveDynamicArchiveBadgeLabel(archive),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    cornerBadgeText: String? = resolveDynamicArchiveBadgeLabel(archive),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     sharedElementKey: Any? = null,
     sourceIdentity: String = archive.bvid,
 ) {
@@ -117,12 +125,18 @@ fun VideoCardLarge(
     val coverUrl = remember(archive.cover) { normalizeDynamicCoverUrl(archive.cover) }
     val sponsorBadge = rememberSponsorFeedBadgeLabel(archive.bvid)
 <<<<<<< HEAD
+<<<<<<< HEAD
     val resolvedCornerBadgeText = listOfNotNull(cornerBadgeText, sponsorBadge)
 =======
     val collectionBadge = if (isCollection) stringResource(R.string.w11_collection) else null
     val resolvedCornerBadgeText = listOfNotNull(cornerBadgeText, collectionBadge, sponsorBadge)
         .distinct()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val collectionBadge = if (isCollection) stringResource(R.string.w11_collection) else null
+    val resolvedCornerBadgeText = listOfNotNull(cornerBadgeText, collectionBadge, sponsorBadge)
+        .distinct()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         .joinToString("/")
         .takeIf { it.isNotBlank() }
     val configuration = LocalConfiguration.current
@@ -138,11 +152,17 @@ fun VideoCardLarge(
     val coverBoundsRef = remember { object { var value: LayoutCoordinates? = null } }
     val infoBoundsRef = remember { object { var value: LayoutCoordinates? = null } }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val sharedSourceInstanceId = rememberSaveable(sourceIdentity) {
         CardPositionManager.newVideoCardSourceInstanceId()
     }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val sharedSourceInstanceId = rememberSaveable(sourceIdentity) {
+        CardPositionManager.newVideoCardSourceInstanceId()
+    }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val nativeCardSnapshot = rememberNativeVideoCardSnapshotController(sourceIdentity)
     val stationaryCoverRequest = remember(context, coverUrl) {
         ImageRequest.Builder(context)
@@ -202,9 +222,13 @@ fun VideoCardLarge(
                 coverCacheKey = coverUrl,
             ).withMeasuredCoverDecodeSize(sourceCoverBounds),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             sourceInstanceId = sharedSourceInstanceId,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            sourceInstanceId = sharedSourceInstanceId,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
         nativeCardSnapshot.captureThen(onClick)
     }
@@ -264,8 +288,11 @@ fun VideoCardLarge(
     Column(
         modifier = modifier
 <<<<<<< HEAD
+<<<<<<< HEAD
             .videoCardSourceAnchor(sourceIdentity, coverShape, landingStyle = NavigationReturnLandingStyle.VIDEO_CARD)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .videoCardSourceAnchor(
                 bvid = sourceIdentity,
                 shape = coverShape,
@@ -273,7 +300,10 @@ fun VideoCardLarge(
                 sourceLayout = VideoCardSourceLayout.STACKED,
                 sourceInstanceId = sharedSourceInstanceId,
             )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .then(nativeCardSnapshot.modifier)
             .onGloballyPositioned { coordinates ->
                 cardBoundsRef.value = coordinates
@@ -284,9 +314,12 @@ fun VideoCardLarge(
             coverUrl = coverUrl,
             coverRequest = stationaryCoverRequest,
 <<<<<<< HEAD
+<<<<<<< HEAD
             isCollection = isCollection,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             cornerBadgeText = resolvedCornerBadgeText,
             coverShape = coverShape,
             overlayModifier = nativeCardSnapshot.coverOverlayModifier,
@@ -325,26 +358,35 @@ private fun VideoCardLargeCover(
     coverUrl: String,
     coverRequest: ImageRequest,
 <<<<<<< HEAD
+<<<<<<< HEAD
     isCollection: Boolean,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     cornerBadgeText: String?,
     coverShape: androidx.compose.ui.graphics.Shape,
     overlayModifier: Modifier = Modifier,
     modifier: Modifier = Modifier
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     Box(
         modifier = modifier
             .fillMaxWidth()
             .aspectRatio(16f / 10f)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
     Box(
         modifier = modifier
             .fillMaxWidth()
             .aspectRatio(coverAspectRatio)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .clip(coverShape)
             .background(MaterialTheme.colorScheme.surfaceVariant)
     ) {
@@ -357,20 +399,28 @@ private fun VideoCardLargeCover(
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize(),
 <<<<<<< HEAD
+<<<<<<< HEAD
                 contentScale = ContentScale.Crop
 =======
                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
         }
 
         Box(modifier = Modifier.fillMaxSize().then(overlayModifier)) {
+<<<<<<< HEAD
 <<<<<<< HEAD
         val badgeText = cornerBadgeText ?: if (isCollection) stringResource(R.string.w11_collection) else null
         if (!badgeText.isNullOrBlank()) {
 =======
         if (!cornerBadgeText.isNullOrBlank()) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        if (!cornerBadgeText.isNullOrBlank()) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             Box(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
@@ -380,10 +430,14 @@ private fun VideoCardLargeCover(
             ) {
                 AppText(
 <<<<<<< HEAD
+<<<<<<< HEAD
                     text = badgeText,
 =======
                     text = cornerBadgeText,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    text = cornerBadgeText,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     fontSize = MaterialTheme.typography.labelSmall.fontSize,
                     fontWeight = FontWeight.Bold,
                     color = AppContentColors.onAccent()

@@ -8,9 +8,13 @@ enum class PlayerErrorRecoveryAction {
     RETRY_NETWORK,
     RETRY_DECODER_FALLBACK,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     RETRY_PLAYER_TIMEOUT,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    RETRY_PLAYER_TIMEOUT,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     RETRY_NON_NETWORK,
     GIVE_UP
 }
@@ -24,17 +28,25 @@ fun decidePlayerErrorRecovery(
     maxCdnSwitches: Int,
     isDecoderLikeFailure: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
     isPremiumAudioFailure: Boolean = false
 =======
     isPremiumAudioFailure: Boolean = false,
     isPlayerTimeoutFailure: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    isPremiumAudioFailure: Boolean = false,
+    isPlayerTimeoutFailure: Boolean = false,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ): PlayerErrorRecoveryAction {
     if (isPremiumAudioFailure) {
         return PlayerErrorRecoveryAction.FALLBACK_PREMIUM_AUDIO
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     if (isPlayerTimeoutFailure || errorCode == PlaybackException.ERROR_CODE_TIMEOUT) {
         return if (retryCount < 1) {
             PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT
@@ -42,7 +54,10 @@ fun decidePlayerErrorRecovery(
             PlayerErrorRecoveryAction.GIVE_UP
         }
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     return if (isNetworkPlaybackError(errorCode)) {
         when {
             hasCdnAlternatives && cdnSwitchCount < maxCdnSwitches -> PlayerErrorRecoveryAction.SWITCH_CDN
@@ -95,7 +110,10 @@ fun isDecoderLikeFailure(
         cause.contains("renderer")
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 fun isPlayerTimeoutFailure(
     errorMessage: String?,
@@ -115,4 +133,7 @@ fun isPlayerTimeoutFailure(
         message.contains("player release timed out") ||
         cause.contains("player release timed out")
 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

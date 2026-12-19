@@ -777,6 +777,7 @@ internal fun formatQualitySwitchCooldownMessage(
     val waitHint = if (minutes > 0L) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         w10bStr(R.string.w10b_wait_min_sec_fmt, w10bStr(R.string.w10b_wait_min_sec_fmt, w10bStr(R.string.w10b_wait_min_sec_fmt, "大约 ${minutes} 分 ${seconds} 秒后", minutes, seconds), minutes, seconds), minutes, seconds)
     } else {
         w10bStr(R.string.w10b_wait_sec_fmt, w10bStr(R.string.w10b_wait_sec_fmt, w10bStr(R.string.w10b_wait_sec_fmt, "大约 ${seconds} 秒后", seconds), seconds), seconds)
@@ -790,6 +791,11 @@ internal fun formatQualitySwitchCooldownMessage(
     } else {
         w10bStr(R.string.w10b_wait_sec_fmt, "大约 ${seconds} 秒后", seconds)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        w10bStr(R.string.w10b_wait_min_sec_fmt, "大约 ${minutes} 分 ${seconds} 秒后", minutes, seconds)
+    } else {
+        w10bStr(R.string.w10b_wait_sec_fmt, "大约 ${seconds} 秒后", seconds)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
     return w10bStr(R.string.w10b_q_fail_risk_fmt, "$requestedQualityLabel 当前受接口风控影响，暂时拿不到可切换轨道。请 $waitHint 再试，或切换网络后重试。", requestedQualityLabel, waitHint)
 }
@@ -808,6 +814,7 @@ internal fun resolveQualitySwitchFailureMessage(
             InitialQualityUnavailableReason.DATA_SAVER ->
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 w10bStr(R.string.w10b_q_fail_data_saver_fmt, w10bStr(R.string.w10b_q_fail_data_saver_fmt, w10bStr(R.string.w10b_q_fail_data_saver_fmt, "本次加载受省流量模式限制，已按 480P 请求。关闭应用内的省流量模式后，可在播放器中重新选择 $requestedQualityLabel。", requestedQualityLabel), requestedQualityLabel), requestedQualityLabel)
             InitialQualityUnavailableReason.LOGIN_REQUIRED ->
                 w10bStr(R.string.w10b_q_fail_auth_cookie_fmt, w10bStr(R.string.w10b_q_fail_auth_cookie_fmt, w10bStr(R.string.w10b_q_fail_auth_cookie_fmt, "$requestedQualityLabel 需要有效登录 Cookie，当前取流接口没有通过登录鉴权，所以服务端只返回了低画质。", requestedQualityLabel), requestedQualityLabel), requestedQualityLabel)
@@ -818,6 +825,8 @@ internal fun resolveQualitySwitchFailureMessage(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 w10bStr(R.string.w10b_q_fail_data_saver_fmt, "本次加载受省流量模式限制，已按 480P 请求。关闭应用内的省流量模式后，可在播放器中重新选择 $requestedQualityLabel。", requestedQualityLabel)
             InitialQualityUnavailableReason.LOGIN_REQUIRED ->
                 w10bStr(R.string.w10b_q_fail_auth_cookie_fmt, "$requestedQualityLabel 需要有效登录 Cookie，当前取流接口没有通过登录鉴权，所以服务端只返回了低画质。", requestedQualityLabel)
@@ -826,9 +835,12 @@ internal fun resolveQualitySwitchFailureMessage(
             InitialQualityUnavailableReason.SERVER_DOWNGRADED ->
                 w10bStr(R.string.w10b_q_fail_no_track_server_fmt, "服务端没有返回 $requestedQualityLabel 的可播放轨道，可能是该分P不支持、接口临时降档或当前 Cookie 已失效。", requestedQualityLabel)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
     }
 
@@ -884,6 +896,7 @@ internal fun buildQualitySwitchFailureDialogState(
         title = if (initialUnavailableReason != null) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             w10bStr(R.string.w10b_q_fail_unable_title_fmt, w10bStr(R.string.w10b_q_fail_unable_title_fmt, w10bStr(R.string.w10b_q_fail_unable_title_fmt, "未能使用 $requestedQualityLabel", requestedQualityLabel), requestedQualityLabel), requestedQualityLabel)
         } else {
             w10bStr(R.string.w10b_q_fail_switch_title_fmt, w10bStr(R.string.w10b_q_fail_switch_title_fmt, w10bStr(R.string.w10b_q_fail_switch_title_fmt, "切换到 $requestedQualityLabel 失败", requestedQualityLabel), requestedQualityLabel), requestedQualityLabel)
@@ -897,6 +910,11 @@ internal fun buildQualitySwitchFailureDialogState(
         } else {
             w10bStr(R.string.w10b_q_fail_switch_title_fmt, "切换到 $requestedQualityLabel 失败", requestedQualityLabel)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            w10bStr(R.string.w10b_q_fail_unable_title_fmt, "未能使用 $requestedQualityLabel", requestedQualityLabel)
+        } else {
+            w10bStr(R.string.w10b_q_fail_switch_title_fmt, "切换到 $requestedQualityLabel 失败", requestedQualityLabel)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         },
         message = resolveQualitySwitchFailureMessage(
             requestedQualityLabel = requestedQualityLabel,

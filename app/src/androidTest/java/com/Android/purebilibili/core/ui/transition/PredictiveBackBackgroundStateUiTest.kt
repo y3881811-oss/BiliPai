@@ -1,11 +1,14 @@
 package com.android.purebilibili.core.ui.transition
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.junit4.createComposeRule
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -22,16 +25,24 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.adaptive.MotionTier
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import org.junit.Rule
 import org.junit.Test
 
@@ -40,7 +51,10 @@ class PredictiveBackBackgroundStateUiTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun oddSizedLivePageKeepsItsEdgesAndUpdatesContentDuringBlurAndCancellation() {
         assumeTrue(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
         val radius = mutableFloatStateOf(0f)
@@ -74,7 +88,10 @@ class PredictiveBackBackgroundStateUiTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun retainedBackgroundUsesLatestTargetProgressAndAppearanceWithoutReplacingProviders() {
         val target = mutableStateOf<BiliPaiNavKey?>(BiliPaiNavKey.MainHost)
         val progress = mutableFloatStateOf(0.2f)

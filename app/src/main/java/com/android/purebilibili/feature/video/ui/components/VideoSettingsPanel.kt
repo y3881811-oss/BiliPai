@@ -390,6 +390,10 @@ internal fun VideoSettingsPanel(
     bottomControlOverflowEntries: Set<FullscreenMoreMenuEntry> = emptySet(),
     onOpenMovedQualityMenu: (() -> Unit)? = null,
     onOpenMovedSpeedMenu: (() -> Unit)? = null,
+<<<<<<< HEAD
+=======
+    onBpxActions: (() -> Unit)? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // 关闭面板
     onDismiss: () -> Unit
 ) {
@@ -456,6 +460,7 @@ internal fun VideoSettingsPanel(
         )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val twoFingerVerticalSpeedEnabled by com.android.purebilibili.core.store.SettingsManager
         .getTwoFingerVerticalSpeedEnabled(context)
         .collectAsStateWithLifecycle(initialValue = false
@@ -468,6 +473,8 @@ internal fun VideoSettingsPanel(
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val defaultPlaybackSpeed by com.android.purebilibili.core.store.SettingsManager
         .getDefaultPlaybackSpeed(context)
         .collectAsStateWithLifecycle(initialValue = 1.0f
@@ -775,6 +782,14 @@ internal fun VideoSettingsPanel(
                         PlayerSettingsRow(stringResource(R.string.w9v_gesture_guide_title), stringResource(R.string.w9v_gesture_guide_subtitle)) { page = "gestureGuide" }
                     }
                 }
+<<<<<<< HEAD
+=======
+                if (onBpxActions != null) {
+                    item(key = "bpx_actions", contentType = "bpx_actions") {
+                        PlayerSettingsRow(stringResource(R.string.bpx_actions), onClick = onBpxActions)
+                    }
+                }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             } else if (page == "playbackSettings") {
                 item {
                     PlayerSettingsRow(stringResource(R.string.w9v_back)) { page = "main" }
@@ -1576,6 +1591,7 @@ internal fun VideoSettingsPanel(
             groups.item {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 Column(modifier = Modifier.fillMaxWidth()) {
                     VideoSettingsSwitchRow(
                         icon = flipVerticalIcon,
@@ -1609,6 +1625,9 @@ internal fun VideoSettingsPanel(
 =======
                 PlayerTwoFingerSpeedRows(context, scope, flipVerticalIcon, flipHorizontalIcon)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                PlayerTwoFingerSpeedRows(context, scope, flipVerticalIcon, flipHorizontalIcon)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 SettingsDivider()
             }
 
@@ -1814,9 +1833,12 @@ private fun SeekSecondsOptions(
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 @Composable
 private fun PlayerTwoFingerSpeedRows(
@@ -1860,6 +1882,9 @@ private fun PlayerTwoFingerSpeedRows(
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

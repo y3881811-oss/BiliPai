@@ -5,6 +5,7 @@ import androidx.compose.ui.input.key.KeyEvent
 import org.junit.Assert.assertEquals
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import org.junit.Assert.assertNull
 =======
 import org.junit.Assert.assertFalse
@@ -16,6 +17,11 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import org.junit.Test
 
 class PlayerKeyboardPolicyTest {
@@ -299,9 +305,12 @@ class PlayerKeyboardPolicyTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun twoPaneFallbackAllowsMediaShortcutsWhilePreservingListNavigationKeys() {
@@ -325,7 +334,10 @@ class PlayerKeyboardPolicyTest {
         assertFalse(isSafeTwoPaneFallbackPlayerKeyAction(enter, PlayerKeyAction.ToggleFullscreen))
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

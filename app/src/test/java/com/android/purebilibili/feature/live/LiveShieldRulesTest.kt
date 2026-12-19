@@ -5,9 +5,12 @@ import com.android.purebilibili.data.repository.LiveShieldKeyword
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 <<<<<<< HEAD
+<<<<<<< HEAD
 import org.junit.Assert.assertFalse
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -20,10 +23,14 @@ class LiveShieldRulesTest {
             linkedMapOf(LiveShieldRule.RANK to 1, LiveShieldRule.VERIFY to 1),
             write = { rule, value ->
 <<<<<<< HEAD
+<<<<<<< HEAD
                 calls += "${rule.apiType}=$value"
 =======
                 calls += "${rule.localLabel}=$value"
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                calls += "${rule.localLabel}=$value"
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 Result.success(Unit)
             },
             read = {
@@ -35,10 +42,14 @@ class LiveShieldRulesTest {
         assertEquals(listOf("rank=1", "verify=1", "read"), calls)
         assertNull(update.firstFailure)
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertFalse(update.confirmed)
 =======
         assertTrue(update.confirmed)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        assertTrue(update.confirmed)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         assertEquals(
             LiveShieldInfo(rank = 1, verify = 1, keywords = listOf(LiveShieldKeyword(keyword = "广告"))),
             update.mergeWith(null),
@@ -58,14 +69,19 @@ class LiveShieldRulesTest {
 
         assertEquals(failure, update.firstFailure)
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertFalse(update.confirmed)
 =======
         assertTrue(update.confirmed)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        assertTrue(update.confirmed)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         assertEquals(LiveShieldInfo(level = 12, verify = 1), update.mergeWith(LiveShieldInfo(level = 12, rank = 1, verify = 1)))
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
     fun `matched readback confirms the successful changes`() = runBlocking {
         val update = saveLiveShieldRules(
@@ -73,12 +89,17 @@ class LiveShieldRulesTest {
             write = { _, _ -> Result.success(Unit) },
             read = { Result.success(LiveShieldInfo(rank = 1)) },
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun `local persistence treats successful writes as confirmed`() = runBlocking {
         val update = saveLiveShieldRules(
             mapOf(LiveShieldRule.RANK to 1),
             write = { _, _ -> Result.success(Unit) },
             read = { Result.success(LiveShieldInfo(rank = 0)) },
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
 
         assertTrue(update.confirmed)
@@ -100,7 +121,10 @@ class LiveShieldRulesTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun `turning global shield off keeps independent user level threshold`() = runBlocking {
         val calls = mutableListOf<String>()
         val update = saveLiveShieldRules(
@@ -119,7 +143,10 @@ class LiveShieldRulesTest {
         assertEquals(12, update.mergeWith(LiveShieldInfo(level = 12, rank = 1, verify = 1)).level)
     }
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun `a failed batch does not read back or change any rules`() = runBlocking {
         val failure = IllegalStateException("write failed")
         val update = saveLiveShieldRules(
@@ -132,7 +159,10 @@ class LiveShieldRulesTest {
         assertEquals(failure, update.firstFailure)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun `explicit local off overrides cloud rank and verify`() {
@@ -150,5 +180,8 @@ class LiveShieldRulesTest {
         assertEquals(3, (null as LiveShieldLocalFlags?).resolveRank(cloudRank = 3))
         assertEquals(2, (null as LiveShieldLocalFlags?).resolveVerify(cloudVerify = 2))
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

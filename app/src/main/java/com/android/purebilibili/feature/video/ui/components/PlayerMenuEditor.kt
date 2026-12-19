@@ -37,9 +37,13 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 internal const val PLAYER_MENU_EDITOR_TITLE = "自定义菜单"
 
@@ -171,16 +175,22 @@ internal fun <Entry : PlayerMenuEntry> PlayerMenuEditor(
             title = { AppText(stringResource(R.string.w9v_menu_discard_title)) },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { exitGuard.resolve(discard = true) }) { AppText(stringResource(R.string.w9v_menu_discard)) }
             },
             dismissButton = {
                 AppTextButton(onClick = { exitGuard.resolve(discard = false) }) { AppText(stringResource(R.string.w9v_menu_continue_editing)) }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 AppDialogAction(onClick = { exitGuard.resolve(discard = true) }) { AppText(stringResource(R.string.w9v_menu_discard)) }
             },
             dismissButton = {
                 AppDialogAction(onClick = { exitGuard.resolve(discard = false) }) { AppText(stringResource(R.string.w9v_menu_continue_editing)) }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             },
         )
     }
@@ -369,10 +379,14 @@ internal fun <Entry : PlayerMenuEntry> PlayerMenuEditor(
                 text = { AppText(stringResource(R.string.w9v_menu_save_failed_body)) },
                 confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(onClick = { saveFailed = false }) { AppText(stringResource(R.string.w9v_got_it)) }
 =======
                     AppDialogAction(onClick = { saveFailed = false }) { AppText(stringResource(R.string.w9v_got_it)) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(onClick = { saveFailed = false }) { AppText(stringResource(R.string.w9v_got_it)) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 },
             )
         }

@@ -146,10 +146,14 @@
     <string name="w15_ff_sec_keywords">關鍵字過濾</string>
     <string name="w15_ff_zone_kw_title">分區關鍵字</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w15_ff_zone_kw_sub">依視訊分區名(tname)過濾，每行一個，支援正則</string>
 =======
     <string name="w15_ff_zone_kw_sub">依影片分區名(tname)過濾，如「手機遊戲」「單機遊戲」；不是標題或標籤。每行一個，支援正則</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="w15_ff_zone_kw_sub">依影片分區名(tname)過濾，如「手機遊戲」「單機遊戲」；不是標題或標籤。每行一個，支援正則</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_ff_sec_users">封鎖使用者 / 白名單</string>
     <string name="w15_ff_whitelist_title">白名單使用者</string>
     <string name="w15_ff_whitelist_sub">每行一個 UID，白名單使用者完全豁免過濾</string>
@@ -625,6 +629,7 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_feed_badge_sub">動態、UP 主頁、首頁推薦、稍後再看等列表中，為標記了業配片段的視訊顯示角標</string>
     <string name="w15_sb_sec_privacy">社群與隱私</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w15_sb_sec_privacy_sub">投稿與跳過貢獻預設關閉，提交片段需逐次確認</string>
     <string name="w15_sb_upload_skip">上傳跳過貢獻</string>
     <string name="w15_sb_upload_skip_sub">僅於實際跳過遠端片段時上傳匿名 UUID；不上傳本機片段或觀看軌跡</string>
@@ -633,6 +638,8 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_user_id">社群使用者 ID</string>
     <string name="w15_sb_user_id_sub_fmt">%1$s… · 用於歸屬你的片段貢獻</string>
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_sb_sec_privacy_sub">貢獻預設關閉，每次提交片段前皆會確認</string>
     <string name="w15_sb_upload_skip">上傳跳過貢獻</string>
     <string name="w15_sb_upload_skip_sub">僅在跳過遠端片段時回報匿名 UUID，不上傳觀看記錄</string>
@@ -649,7 +656,10 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_user_stat_saved">已節省</string>
     <string name="w15_sb_user_stat_minutes_fmt">%1$d 分鐘</string>
     <string name="w15_sb_user_regen_hint">重新產生將更換本機匿名 ID，舊 ID 下的貢獻與年度回顧不會遷移，建議先複製備份。</string>
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_sb_user_read_err">無法讀取社群使用者資訊</string>
     <string name="w15_sb_about_sec">關於</string>
     <string name="w15_sb_local_lib_dialog">本機空降庫</string>
@@ -695,7 +705,10 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_server_custom">自訂伺服器</string>
     <string name="w15_sb_server_check">測試連線</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_sb_server_speedtest_all">全部測速</string>
     <string name="w15_sb_server_speedtest_stop">停止測速</string>
     <string name="w15_sb_server_speedtest_progress_fmt">測速中（%1$d/%2$d）…</string>
@@ -744,7 +757,10 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_server_latency_ms_fmt">%1$d ms</string>
     <string name="w15_sb_server_ref_latency_fmt">參考 %1$d ms</string>
     <string name="w15_sb_server_testing_short">測速中…</string>
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_sb_server_backup_available">可切換備用</string>
     <string name="w15_sb_server_primary_failed">%1$s。可選擇備用伺服器後儲存。</string>
     <string name="w15_sb_server_fallback_note">主伺服器發生連線或服務故障時，片段查詢會嘗試備用伺服器。</string>
@@ -766,7 +782,10 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_color_reset_ok">已復原預設顏色</string>
     <string name="w15_sb_share_stats_img">分享統計圖片</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_sb_share_short">分享</string>
     <string name="w15_sb_clear_history">清空記錄</string>
     <string name="w15_sb_clear_history_q">清空本機跳過統計？</string>
@@ -776,7 +795,10 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_copy_bvid">複製 BVID</string>
     <string name="w15_sb_bvid_copied">已複製 BVID</string>
     <string name="w15_sb_tap_for_detail">點擊條目可檢視詳情</string>
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_sb_today_saved">今日節省</string>
     <string name="w15_sb_total_saved">累計節省</string>
     <string name="w15_sb_skip_count_title">次數</string>
@@ -895,6 +917,7 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_tw_privacy_note">所有設定僅於本機生效，不上傳你的歷史記錄。</string>
     <string name="w15_tw_clear_dialog_title">清空推薦畫像</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w15_tw_clear_dialog_desc">確定清空本機推薦畫像與不感興趣回饋嗎？此操作不可復原。</string>
     <string name="w15_tw_cleared_msg">已清空，本機推薦將重新學習</string>
 =======
@@ -902,6 +925,11 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_tw_learning_disabled">外掛已關閉，已停止學習觀看偏好。已有資料會保留，仍可在下方清空。</string>
     <string name="w15_tw_cleared_msg">已清空本機推薦畫像與回饋</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="w15_tw_clear_dialog_desc">確定清空目前觀看帳號的推薦畫像、舊版共用畫像及首頁共用的不感興趣回饋嗎？此操作無法復原。</string>
+    <string name="w15_tw_learning_disabled">外掛已關閉，已停止學習觀看偏好。已有資料會保留，仍可在下方清空。</string>
+    <string name="w15_tw_cleared_msg">已清空本機推薦畫像與回饋</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_tw_mode_relax">今晚輕鬆看</string>
     <string name="w15_tw_mode_learn">深度學習看</string>
     <string name="w15_tw_basis">推薦依據</string>
@@ -919,6 +947,10 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_tw_relax_summary">優先短時長、低刺激、近期更新與輕鬆主題；降低硬核學習與高刺激內容。</string>
     <string name="w15_tw_learn_summary">優先教學、科普、技術、復盤與中長時長內容；降低短平快娛樂內容。</string>
     <string name="w15_bpx_exec_err">擴充執行失敗</string>
+<<<<<<< HEAD
+=======
+    <string name="w15_bpx_callback_limit_fmt">已達到單次互動輪次上限（%1$d）</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_bpx_sandbox_fmt">%1$s · Beta 擴充沙盒</string>
     <string name="w15_bpx_copied_fmt">已複製：%1$s</string>
     <string name="w15_bpx_extract_title">擴充提煉</string>
@@ -1416,6 +1448,7 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_ob_preset_rec_sub">MD3 跟隨系統、原生底欄、五個純文字頂部標籤，預設輕量動效</string>
     <string name="w15_ob_preset_smooth">流暢優先</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w15_ob_preset_smooth_sub">原生材質與底欄，關閉卡片展開與載入佔位動效</string>
     <string name="w15_ob_preset_saver">省流量</string>
     <string name="w15_ob_preset_saver_sub">行動網路自動省流量，首頁封面更克制</string>
@@ -1425,6 +1458,8 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_ob_s_nomotion">關閉卡片展開、直播即時畫面過渡與載入佔位動效</string>
     <string name="w15_ob_s_lowres">省流量時首頁封面使用低清晰度</string>
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_ob_preset_smooth_sub">原生材質與底欄，開啟一鏡到底，關閉載入佔位動效</string>
     <string name="w15_ob_preset_saver">省流量</string>
     <string name="w15_ob_preset_saver_sub">行動網路自動省流量，封面更克制</string>
@@ -1433,7 +1468,10 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_ob_s_tabs">首頁頂部標籤純文字顯示 5 個</string>
     <string name="w15_ob_s_nomotion">開啟一鏡到底，關閉直播即時畫面過渡與載入佔位動效</string>
     <string name="w15_ob_s_lowres">省流量時封面使用低清晰度</string>
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_ua_title1">開源免費</string>
     <string name="w15_ua_body1">本應用程式為開源免費專案，僅供學習與交流，不提供商業服務，亦與嗶哩嗶哩官方無關。</string>
     <string name="w15_ua_title2">禁止國內平台宣傳</string>
@@ -1492,7 +1530,11 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_scr_preview_cd">截圖預覽</string>
     <string name="w15_scr_watermark_share">帶 BiliPai 浮水印分享</string>
     <string name="w15_scr_attach_fmt">附帶：%1$s</string>
+<<<<<<< HEAD
     <string name="w15_scr_auto_header">自動拼接頂部用戶端識別</string>
+=======
+    <string name="w15_scr_auto_header">自動疊加頂部靈動島品牌膠囊</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_generating_dots">產生中...</string>
     <string name="w15_wgt_quote_1">慢慢看，喜歡的作品值得留一點安靜的時間。</string>
     <string name="w15_wgt_quote_2">挑一支下飯視訊，或接著聽完昨晚沒聽完的那一集。</string>

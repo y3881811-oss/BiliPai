@@ -61,9 +61,13 @@ internal fun rememberCommentDockBackdrop(
         (otherConsumerVisible || (contentReady && (visibilityState.targetState || !visibilityState.isIdle))),
     backdropBackground = backdropBackground,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     drawScreenContentDirectly = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    drawScreenContentDirectly = true,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 )
 
 @Composable

@@ -32,9 +32,13 @@ internal fun ImageRequest.withBiliImageQuality(
     listQuality: Int = com.android.purebilibili.core.store.ContentDisplayPreferences.imageSnapshot.listQuality,
     targetWidthPx: Int? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     maxWidthPx: Int? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    maxWidthPx: Int? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     disableCrossfade: Boolean = false,
 ): ImageRequest {
     if (extras[OriginalBiliImage] == true) {
@@ -47,9 +51,13 @@ internal fun ImageRequest.withBiliImageQuality(
         selectedQuality = selectedQuality,
         targetWidthPx = targetWidthPx,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         maxWidthPx = maxWidthPx,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        maxWidthPx = maxWidthPx,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         disableCrossfade = disableCrossfade,
     )
 }
@@ -58,9 +66,13 @@ private fun ImageRequest.applyBiliImageQualityTransform(
     selectedQuality: Int,
     targetWidthPx: Int?,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     maxWidthPx: Int? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    maxWidthPx: Int? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     disableCrossfade: Boolean = false,
 ): ImageRequest {
     val url = when (val value = data) {
@@ -69,15 +81,21 @@ private fun ImageRequest.applyBiliImageQualityTransform(
         else -> return if (disableCrossfade) newBuilder().crossfade(false).build() else this
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val resolution = BiliImageQualityPolicy.resolveUrlWithMetadata(url, selectedQuality, targetWidthPx)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val resolution = BiliImageQualityPolicy.resolveUrlWithMetadata(
         url = url,
         quality = selectedQuality,
         targetWidthPx = targetWidthPx,
         maxWidthPx = maxWidthPx,
     )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val resolved = resolution.url
     val quality = selectedQuality.toString()
     // 仅当本次 URL 变换实际追加了宽度桶（或请求上一次已记录该宽度桶）时才写入宽度缓存维度；

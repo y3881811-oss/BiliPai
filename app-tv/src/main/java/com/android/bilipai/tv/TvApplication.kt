@@ -1,9 +1,12 @@
 package com.android.bilipai.tv
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import android.app.Application
 import android.content.Context
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import android.app.ActivityManager
 import android.app.Application
 import android.content.Context
@@ -18,17 +21,24 @@ import coil3.request.allowRgb565
 import coil3.request.crossfade
 import coil3.request.maxBitmapSize
 import coil3.size.Size
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.network.CoreNetworkConfig
 import com.android.purebilibili.core.network.NetworkModule
 import com.android.purebilibili.core.network.WbiKeyManager
 import com.android.purebilibili.core.store.TokenManager
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 class TvApplication : Application() {
 =======
 class TvApplication : Application(), SingletonImageLoader.Factory {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+class TvApplication : Application(), SingletonImageLoader.Factory {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(TvLocaleHelper.wrapContext(base))
     }
@@ -40,7 +50,10 @@ class TvApplication : Application(), SingletonImageLoader.Factory {
         WbiKeyManager.restoreFromStorage(this)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     override fun newImageLoader(context: Context): ImageLoader {
         val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
@@ -68,5 +81,8 @@ class TvApplication : Application(), SingletonImageLoader.Factory {
             .crossfade(true)
             .build()
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

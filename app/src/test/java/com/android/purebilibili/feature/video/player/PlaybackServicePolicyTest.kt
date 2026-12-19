@@ -52,6 +52,7 @@ class PlaybackServicePolicyTest {
     @Test
     fun `fallback notification icon should follow selected app icon`() {
         assertEquals(
+<<<<<<< HEAD
             R.mipmap.ic_launcher_3d,
             resolvePlaybackServiceFallbackIconRes("icon_3d")
         )
@@ -62,6 +63,16 @@ class PlaybackServicePolicyTest {
     }
 <<<<<<< HEAD
 =======
+=======
+            R.drawable.ic_notif_play_window,
+            resolvePlaybackServiceFallbackIconRes("icon_3d")
+        )
+        assertEquals(
+            R.drawable.ic_notif_blue_snow_maid,
+            resolvePlaybackServiceFallbackIconRes("unknown")
+        )
+    }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun `service loss restores only ongoing local playback with a pending request`() {
@@ -221,5 +232,8 @@ class PlaybackServicePolicyTest {
             )
         )
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

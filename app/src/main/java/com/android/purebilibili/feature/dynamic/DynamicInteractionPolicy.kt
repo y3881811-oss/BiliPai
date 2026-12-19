@@ -78,7 +78,10 @@ internal fun shouldIncludeDynamicItemInArticleTab(item: DynamicItem): Boolean {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun isDynamicCommentSupported(item: DynamicItem): Boolean {
     if (item.type.trim() == "DYNAMIC_TYPE_FORWARD") return true
     if (resolveCommentTargetFromBasic(item.basic) != null) return true
@@ -90,7 +93,10 @@ internal fun isDynamicCommentSupported(item: DynamicItem): Boolean {
     return true
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun resolveDynamicCommentTarget(item: DynamicItem): DynamicCommentTarget? {
     if (item.type.trim() == "DYNAMIC_TYPE_FORWARD") {
         item.id_str.toPositiveLongOrNull()?.let {
@@ -126,12 +132,18 @@ internal fun resolveDynamicCommentTarget(item: DynamicItem): DynamicCommentTarge
             return DynamicCommentTarget(oid = drawId, type = 11)
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
     }
 =======
         "MAJOR_TYPE_LIVE" -> return null
     }
     if (major?.live != null) return null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        "MAJOR_TYPE_LIVE" -> return null
+    }
+    if (major?.live != null) return null
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     return when (item.type.trim()) {
         "DYNAMIC_TYPE_AV",
@@ -162,11 +174,17 @@ internal fun resolveDynamicCommentTarget(item: DynamicItem): DynamicCommentTarge
             DynamicCommentTarget(oid = oid, type = 17)
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         "DYNAMIC_TYPE_LIVE" -> {
             return null
         }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        "DYNAMIC_TYPE_LIVE" -> {
+            return null
+        }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         "DYNAMIC_TYPE_ARTICLE" -> {
             return null
         }
@@ -184,6 +202,18 @@ internal fun resolveDynamicCommentTarget(item: DynamicItem): DynamicCommentTarge
     }
 }
 
+<<<<<<< HEAD
+=======
+internal fun resolveRepostCommentTarget(
+    dynamicId: String,
+    sourceItem: DynamicItem?,
+    lookup: (String) -> DynamicItem?,
+): DynamicCommentTarget? {
+    val source = sourceItem?.takeIf { it.id_str == dynamicId } ?: lookup(dynamicId) ?: return null
+    return resolveDynamicCommentTargets(source).firstOrNull()
+}
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun resolveDynamicCommentTargets(item: DynamicItem): List<DynamicCommentTarget> {
     val targets = linkedSetOf<DynamicCommentTarget>()
 

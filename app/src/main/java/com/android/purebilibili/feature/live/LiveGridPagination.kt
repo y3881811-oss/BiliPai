@@ -22,6 +22,7 @@ internal fun LiveGridPagination(
         snapshotFlow {
             val layout = grid.layoutInfo
 <<<<<<< HEAD
+<<<<<<< HEAD
             layout.visibleItemsInfo.any {
                 it.key == LIVE_GRID_LOAD_MORE_KEY &&
                     it.offset.y < layout.viewportEndOffset &&
@@ -31,6 +32,10 @@ internal fun LiveGridPagination(
             val last = layout.visibleItemsInfo.lastOrNull { it.offset.y < layout.viewportEndOffset }
             last != null && last.index >= layout.totalItemsCount - 4
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            val last = layout.visibleItemsInfo.lastOrNull { it.offset.y < layout.viewportEndOffset }
+            last != null && last.index >= layout.totalItemsCount - 4
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }.collect { visible ->
             if (visible) loadMore()
         }

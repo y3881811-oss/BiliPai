@@ -9,17 +9,23 @@ import com.android.purebilibili.core.util.localizedString
 // State-dependent descriptions use every supported state so search doesn't depend on a toggle.
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private val settingsDynamicDescriptionIndex = mapOf(
 =======
 private fun dynamicDescriptions() = mapOf(
     "content.focus_viewing_hide_stats" to localizedString(R.string.w16b_cd_focus_watch_sub, "隐藏互动数字"),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private fun dynamicDescriptions() = mapOf(
     "playback.video_page_story" to localizedString(R.string.pb_video_page_story_desc, "关闭后隐藏“竖屏”按钮，上滑全屏只看当前视频。启动刷视频不受影响。"),
     "playback.listen_video_auto_resume" to localizedString(R.string.pb_listen_video_auto_resume_desc, "应用启动后首次进入听视频时，自动播放上次的曲目。关闭后停留在列表，可自行选曲。"),
     "content.focus_viewing_hide_stats" to localizedString(R.string.w16b_cd_focus_watch_sub, "隐藏互动数字"),
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     "appearance.theme_role_overrides.enabled" to listOf(
         resolveAdvancedPaletteSubtitle(com.android.purebilibili.core.theme.AppUiStyle.MATERIAL3),
         resolveAdvancedPaletteSubtitle(com.android.purebilibili.core.theme.AppUiStyle.MIUIX),
@@ -31,8 +37,11 @@ private fun dynamicDescriptions() = mapOf(
     "playback.data_saver_mode" to SettingsManager.DataSaverMode.entries.joinToString("；") { it.description },
     "playback.subtitle_auto_preference" to localizedString(R.string.w16a_ddesc_sub, "默认关闭字幕；自动开启可用字幕；自动启用一条非 AI 字幕；静音时可自动启用 AI 字幕；只开启中文字幕（含 AI 中文），没有中文字幕时不开启"),
 <<<<<<< HEAD
+<<<<<<< HEAD
     "playback.portrait_player_collapse_mode" to PortraitPlayerCollapseMode.entries.joinToString("；") { it.description },
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     "playback.portrait_player_collapse_mode" to listOf(
         localizedString(R.string.pb_collapse_portrait, "竖屏、方形及 4:3"),
         localizedString(R.string.pb_collapse_landscape, "16:9 及更宽画面"),
@@ -40,7 +49,10 @@ private fun dynamicDescriptions() = mapOf(
         localizedString(R.string.pb_collapse_hint, "上滑简介或评论时，较高画面缩至 16:9。手动暂停后上滑可收至播放栏"),
         localizedString(R.string.pb_collapse_paused_hint, "仅在视频暂停后，上滑简介或评论才会收起画面"),
     ).plus(PlayerCollapseRule.entries.map { it.label }).joinToString("；"),
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     "playback.auto_rotate_enabled" to localizedString(R.string.w16a_ddesc_rot, "跟随设备方向旋转播放页，并保留平板/展开态折叠屏分栏布局；跟随设备方向自动进入/退出全屏，不受系统旋转锁影响"),
     "playback.horizontal_adaptation_enabled" to localizedString(R.string.w16a_ddesc_ls_adapt, "横屏时使用大屏布局，适合平板和折叠屏；主要适用于平板和折叠屏"),
     "playback.fullscreen_mode" to FullscreenMode.entries.joinToString("；") { it.description } + localizedString(R.string.w16a_ddesc_ls_hold_suf, "；自动横竖屏仅旋转播放页，手动全屏时使用此方向；已开启自动横竖屏，将跟随设备方向自动进退全屏"),
@@ -63,6 +75,7 @@ private fun dynamicDescriptions() = mapOf(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun settingSearchDescription(settingId: String): String = listOfNotNull(
     settingsStaticDescriptionIndex[settingId],
     settingsDynamicDescriptionIndex[settingId],
@@ -70,6 +83,8 @@ internal fun settingSearchDescription(settingId: String): String = listOfNotNull
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private class SearchDescriptions {
     val fixed = settingsStaticDescriptionIndex
     val variants = dynamicDescriptions()
@@ -82,6 +97,9 @@ internal fun settingSearchDescription(settingId: String): String {
     return listOfNotNull(descriptions.fixed[settingId], descriptions.variants[settingId]).joinToString("；")
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

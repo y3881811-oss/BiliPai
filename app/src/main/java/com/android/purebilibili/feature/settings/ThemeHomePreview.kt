@@ -54,6 +54,7 @@ private val THEME_PREVIEW_BOTTOM_ITEMS = listOf(
 /** 预览里的示意文案：写成真实内容而不是占位色条，观感接近渲染完成的首页。 */
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private val THEME_PREVIEW_TITLES = listOf(localizedString(R.string.w16b_prev_video_1, "城市的另一面"), localizedString(R.string.w16b_prev_video_2, "听见生活的节奏"))
 =======
 private val THEME_PREVIEW_TITLES: List<String>
@@ -63,6 +64,10 @@ private val THEME_PREVIEW_TITLES: List<String>
 private val THEME_PREVIEW_TITLES: List<String>
     get() = listOf(localizedString(R.string.w16b_prev_video_1, "城市的另一面"), localizedString(R.string.w16b_prev_video_2, "听见生活的节奏"))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+private val THEME_PREVIEW_TITLES: List<String>
+    get() = listOf(localizedString(R.string.w16b_prev_video_1, "城市的另一面"), localizedString(R.string.w16b_prev_video_2, "听见生活的节奏"))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private val THEME_PREVIEW_META: String get() = localizedString(R.string.w16b_prev_video_meta, "UP主 · 12.3万播放")
 private val THEME_PREVIEW_SEARCH_HINT: String get() = localizedString(R.string.w16b_lg_prev_srch_hint, "搜索感兴趣的视频")
 
@@ -166,10 +171,14 @@ private fun ThemePreviewCard(coverVariant: Int, modifier: Modifier = Modifier, e
             modifier = Modifier
                 .fillMaxWidth()
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .aspectRatio(16f / 10f)
 =======
                 .aspectRatio(com.android.purebilibili.core.ui.videoCardCoverAspectRatio())
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                .aspectRatio(com.android.purebilibili.core.ui.videoCardCoverAspectRatio())
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 .clip(coverShape)
                 .background(AppSurfaceTokens.primaryContainer())
                 .border(AppSurfaceTokens.OutlineWidth, AppSurfaceTokens.divider(), coverShape),

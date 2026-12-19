@@ -25,9 +25,13 @@ import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNotSame
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlin.test.assertNull
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import kotlin.test.assertNull
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlin.test.assertTrue
 
 class DynamicInteractionPolicyTest {
@@ -115,6 +119,22 @@ class DynamicInteractionPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun `repost sync uses the space card without requiring a timeline entry`() {
+        val card = DynamicItem(
+            id_str = "801",
+            type = "DYNAMIC_TYPE_AV",
+            basic = DynamicBasic(comment_id_str = "92", comment_type = 1, rid_str = "0"),
+        )
+        val expected = DynamicCommentTarget(oid = 92L, type = 1)
+        assertEquals(expected, resolveRepostCommentTarget("801", card) { null })
+        assertNull(resolveRepostCommentTarget("802", card) { null })
+        assertEquals(expected, resolveRepostCommentTarget("801", null) { card })
+    }
+
+    @Test
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun `resolve dynamic delete action uses three point params`() {
         val item = DynamicItem(
             id_str = "fallback-id",
@@ -464,7 +484,10 @@ class DynamicInteractionPolicyTest {
         assertEquals(8, updated.first().modules.module_stat?.like?.count)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun `live room dynamic without basic comment subject is treated as comment unsupported`() {
@@ -538,7 +561,10 @@ class DynamicInteractionPolicyTest {
             resolveDynamicCommentTarget(liveItem),
         )
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }
 
 private fun buildDynamicItem(id: String) = DynamicItem(id_str = id)

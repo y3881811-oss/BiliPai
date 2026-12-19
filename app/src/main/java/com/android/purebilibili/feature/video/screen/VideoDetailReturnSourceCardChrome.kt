@@ -113,15 +113,21 @@ internal fun resolveVideoDetailNativeInfoCrop(
     recordedInfoBounds: Rect?,
 ): Rect {
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (recordedInfoBounds != null) return recordedInfoBounds
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     if (recordedInfoBounds != null && recordedInfoBounds.width > 1f && recordedInfoBounds.height > 1f) {
         return recordedInfoBounds
     }
     if (sourceCardSize.width <= 1f || sourceCardSize.height <= 1f || layerSize.width <= 1 || layerSize.height <= 1) {
         return Rect.Zero
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val scaleX = layerSize.width / sourceCardSize.width
     val scaleY = layerSize.height / sourceCardSize.height
     return Rect(
@@ -498,12 +504,18 @@ internal fun BoxScope.VideoDetailReturnSourceCardChrome(
                 )
             }.drawWithContent {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 if (CardPositionManager.nativeVideoCardLayerFor(sourceChromeSnapshot) !== nativeCardLayer) {
 =======
                 if (CardPositionManager.nativeVideoCardLayerFor(sourceChromeSnapshot) !== nativeCardLayer ||
                     crop.width <= 1f || crop.height <= 1f
                 ) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                if (CardPositionManager.nativeVideoCardLayerFor(sourceChromeSnapshot) !== nativeCardLayer ||
+                    crop.width <= 1f || crop.height <= 1f
+                ) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     return@drawWithContent
                 }
                 clipRect(left = horizontalInfoClipLeftPx().coerceAtMost(size.width)) {
@@ -863,9 +875,13 @@ private fun BoxScope.LandingCoverChrome(
     if (presentation.usePersonalCoverMetadata) {
         PersonalVideoCardCoverMetadata(
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             keepStatsAtBottom = presentation.keepStatsAtBottom,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            keepStatsAtBottom = presentation.keepStatsAtBottom,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             playText = model.viewText.takeIf { presentation.showStatsOnCover }.orEmpty(),
             danmakuText = model.danmakuText.takeIf { presentation.showStatsOnCover }.orEmpty(),
             textStyle = feedContentTypography().coverBadge.merge(overlayStyle),
@@ -1197,17 +1213,23 @@ internal fun VideoDetailPhoneReturnCoverChrome(
     videoCardDepthBackgroundState: VideoCardTransitionBackgroundState,
     phoneReturnGeometry: VideoDetailPhoneReturnGeometry,
 <<<<<<< HEAD
+<<<<<<< HEAD
     modifier: Modifier,
 ) {
     if (
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     isCommittedCardReturn: Boolean,
     modifier: Modifier,
 ) {
     val phase = videoCardDepthBackgroundState.phaseProvider()
     if (
         (phase == VideoCardTransitionBackgroundPhase.OPENING || isCommittedCardReturn) &&
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         miuixVisualAssetsActive &&
         shouldDrawFlyingReconstructedSourceChrome(
             phase = videoCardDepthBackgroundState.phaseProvider(),
@@ -1280,13 +1302,19 @@ internal fun BoxScope.VideoDetailPhoneReturnSourceCardChrome(
         // outgoing child owns this session; the retained parent must not draw
         // the child's frozen cover/chrome over its related-video list.
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         (
             videoCardDepthBackgroundState.phaseProvider() ==
                 VideoCardTransitionBackgroundPhase.OPENING ||
                 isCommittedCardReturn
             ) &&
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         miuixVisualAssetsActive &&
         miuixCardTransitionState.enabled &&
         !suppressPhoneDetailBodyForDirectPortrait &&

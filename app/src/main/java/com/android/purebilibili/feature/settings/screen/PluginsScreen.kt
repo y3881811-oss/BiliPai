@@ -23,14 +23,22 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import com.android.purebilibili.core.ui.components.appVerticalScroll as verticalScroll
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.shape.CircleShape
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.foundation.shape.CircleShape
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.saveable.rememberSaveable
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -44,15 +52,40 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.android.purebilibili.R
+<<<<<<< HEAD
 import com.android.purebilibili.core.plugin.js.BiliPaiJsPluginInstallStore
 import com.android.purebilibili.core.plugin.js.BiliPaiJsPluginManifest
+=======
+import com.android.purebilibili.core.plugin.bpx.BpxDevServer
+import com.android.purebilibili.core.plugin.web.PluginSafety
+import com.android.purebilibili.BuildConfig
+import kotlinx.coroutines.sync.withLock
+import com.android.purebilibili.core.plugin.bpx.BpxInstaller
+import com.android.purebilibili.core.plugin.bpx.BpxOfflineCodec
+import com.android.purebilibili.core.plugin.bpx.BpxRegistryManager
+import com.android.purebilibili.core.plugin.bpx.BpxRuntimeLogStore
+import com.android.purebilibili.core.plugin.bpx.BpxTrustStatus
+import com.android.purebilibili.core.plugin.js.BiliPaiJsPluginInstallStore
+import com.android.purebilibili.core.plugin.js.BiliPaiJsPluginManifest
+import com.android.purebilibili.feature.plugin.bpx.BpxDiagnosticsSheet
+import com.android.purebilibili.feature.plugin.bpx.BpxInstallAuditSheet
+import com.android.purebilibili.feature.plugin.bpx.BpxInstalledExtensionsCard
+import com.android.purebilibili.feature.plugin.bpx.BpxPasteImportDialog
+import com.android.purebilibili.feature.plugin.bpx.BpxRegistryCatalogSection
+import com.android.purebilibili.feature.plugin.bpx.BpxSafeModeBanner
+import com.android.purebilibili.feature.plugin.bpx.BpxSettingsModalSheet
+import com.android.purebilibili.feature.plugin.bpx.BpxSourceAuditSheet
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.plugin.js.BiliPaiJsRuntime
 import com.android.purebilibili.core.plugin.js.BiliPaiJsLayouts
 import com.android.purebilibili.feature.plugin.js.BiliPaiJsLayoutPresetStore
 import com.android.purebilibili.core.plugin.js.InstalledBiliPaiJsPlugin
 import com.android.purebilibili.core.plugin.js.isPlayable
 import com.android.purebilibili.core.plugin.js.resolveBiliPaiJsPluginCapabilities
+<<<<<<< HEAD
 import com.android.purebilibili.core.plugin.kotlinpkg.ExternalKotlinPluginInstallStore
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.network.NetworkModule
 import com.android.purebilibili.core.plugin.skin.UiSkinImportPackageResolver
 import com.android.purebilibili.core.plugin.skin.UiSkinImportMode
@@ -85,8 +118,21 @@ import com.android.purebilibili.core.ui.LocalBottomBarContentPadding
 import com.android.purebilibili.core.ui.adaptiveSquircleBackground
 import com.android.purebilibili.core.ui.components.AppAdaptiveSwitch
 import com.android.purebilibili.core.ui.components.AppCircularProgressIndicator
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.AppSegmentOption
 import com.android.purebilibili.core.ui.components.AppThemeAdaptiveTabRow
+=======
+import com.android.purebilibili.core.ui.components.AppHorizontalPager
+import com.android.purebilibili.core.ui.components.AppSegmentOption
+import com.android.purebilibili.core.ui.components.AppThemeAdaptiveTabRow
+import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
+import com.android.purebilibili.core.ui.LocalSystemReduceMotion
+import com.android.purebilibili.navigation.animatePagerSelection
+import com.android.purebilibili.navigation.isTabSelectionInProgress
+import com.android.purebilibili.navigation.tabIndicatorPosition
+import com.android.purebilibili.navigation.tabSelectedPage
+import androidx.compose.foundation.pager.rememberPagerState
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.components.AppIconButton
 import com.android.purebilibili.core.ui.components.AppSurface
 import com.android.purebilibili.core.ui.components.AppPreference
@@ -119,10 +165,15 @@ import com.android.purebilibili.core.ui.ContainerLevel
 import com.android.purebilibili.core.util.localizedString
 import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 import com.android.purebilibili.core.ui.AppDialogActionTone
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+import com.android.purebilibili.core.ui.AppDialogActionTone
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 internal fun downloadUiSkinRemotePackage(url: String): ByteArray {
     val request = Request.Builder()
@@ -168,6 +219,7 @@ internal fun downloadJsRemotePlugin(url: String, context: android.content.Contex
         .url(url)
         .header("User-Agent", "BiliPai")
         .build()
+<<<<<<< HEAD
     NetworkModule.okHttpClient.newCall(request).execute().use { response ->
         if (!response.isSuccessful) {
             val msg = context?.getString(R.string.plug_js_download_failed_http, response.code)
@@ -175,6 +227,21 @@ internal fun downloadJsRemotePlugin(url: String, context: android.content.Contex
             throw IllegalArgumentException(msg)
         }
         return response.body.string()
+=======
+    return BpxRegistryManager.downloadSource(request) { code ->
+        context?.getString(R.string.plug_js_download_failed_http, code) ?: "JS plugin download failed: HTTP $code"
+    }
+}
+
+private fun java.io.InputStream.readPluginSource(limit: Int): String {
+    val bytes = java.io.ByteArrayOutputStream()
+    val chunk = ByteArray(8192)
+    while (true) {
+        val read = read(chunk)
+        if (read < 0) return bytes.toString("UTF-8")
+        require(bytes.size() + read <= limit) { "插件文件超过 ${limit / 1024} KiB" }
+        bytes.write(chunk, 0, read)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 }
 
@@ -184,8 +251,13 @@ private data class BiliPaiJsPluginPreview(
     val sourceUrl: String?
 )
 
+<<<<<<< HEAD
 // 扩展工坊仍在开发阶段，暂时隐藏订阅源浏览和管理入口。
 private const val SHOW_BPX_WORKSHOP = false
+=======
+// BPX v2 QuickJS 扩展工坊：启用多源仓库浏览、源码审计与原生设置中心。
+private const val SHOW_BPX_WORKSHOP = true
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 // 常用入口按功能固定排序，不随开关或安装时间变化。
 private val pluginCenterCommonOrder = listOf(
@@ -197,6 +269,7 @@ private val pluginCenterCommonOrder = listOf(
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 private val pluginCenterStarterRecommendedIds = listOf(
     BuiltinPluginIds.SPONSOR_BLOCK,
     BuiltinPluginIds.AD_FILTER,
@@ -205,6 +278,8 @@ private val pluginCenterStarterRecommendedIds = listOf(
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 @Composable
 private fun PluginCenterSectionTitle(title: String, modifier: Modifier = Modifier) {
     AppText(
@@ -215,6 +290,133 @@ private fun PluginCenterSectionTitle(title: String, modifier: Modifier = Modifie
     )
 }
 
+<<<<<<< HEAD
+=======
+@Composable
+private fun BuiltinPluginsPage(
+    listState: androidx.compose.foundation.lazy.LazyListState,
+    allPlugins: List<PluginInfo>,
+    commonPlugins: List<PluginInfo>,
+    otherPlugins: List<PluginInfo>,
+    effectMatchHintsEnabled: Boolean,
+    bottomContentPadding: androidx.compose.ui.unit.Dp,
+    onTogglePlugin: (String, Boolean) -> Unit,
+    onOpenBuiltInPlugin: (String) -> Unit,
+    onToggleEffectMatchHints: (Boolean) -> Unit,
+) {
+    val commonTitle = stringResource(R.string.plug_section_common)
+    val moreTitle = stringResource(R.string.plug_section_more_builtin)
+    LazyColumn(
+        state = listState,
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = settingsScrollContentPadding(
+            extraTop = 0.dp,
+            extraBottom = bottomContentPadding,
+        ),
+    ) {
+        if (commonPlugins.isNotEmpty()) {
+            item(key = "builtin-common-heading") { PluginCenterSectionTitle(commonTitle) }
+            item(key = "builtin-common-list") {
+                BuiltinPluginSectionCard(
+                    allPlugins = allPlugins,
+                    entries = commonPlugins,
+                    onTogglePlugin = onTogglePlugin,
+                    onOpenBuiltInPlugin = onOpenBuiltInPlugin,
+                )
+            }
+        }
+        if (otherPlugins.isNotEmpty()) {
+            item(key = "builtin-more-heading") { PluginCenterSectionTitle(moreTitle) }
+            item(key = "builtin-more-list") {
+                BuiltinPluginSectionCard(
+                    allPlugins = allPlugins,
+                    entries = otherPlugins,
+                    onTogglePlugin = onTogglePlugin,
+                    onOpenBuiltInPlugin = onOpenBuiltInPlugin,
+                )
+            }
+        }
+        item(key = "notifications-heading") { PluginCenterSectionTitle(stringResource(R.string.plug_section_notifications)) }
+        item(key = "effect-match-hints") {
+            AppSurface(
+                modifier = Modifier
+                    .padding(horizontal = 16.dp)
+                    .clip(AppShapes.container(ContainerLevel.Card)),
+                color = MaterialTheme.colorScheme.surface,
+                tonalElevation = 1.dp,
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onToggleEffectMatchHints(!effectMatchHintsEnabled) }
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        AppText(
+                            text = stringResource(R.string.plug_show_effect_toast),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = AppContentColors.primaryText(),
+                        )
+                        AppText(
+                            text = stringResource(R.string.plug_show_effect_toast_sub),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = AppContentColors.secondaryText(),
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(12.dp))
+                    AppAdaptiveSwitch(
+                        checked = effectMatchHintsEnabled,
+                        onCheckedChange = onToggleEffectMatchHints,
+                    )
+                }
+            }
+        }
+        item(key = "builtin-bottom-spacer") { Spacer(modifier = Modifier.height(16.dp)) }
+    }
+}
+
+@Composable
+private fun BuiltinPluginSectionCard(
+    allPlugins: List<PluginInfo>,
+    entries: List<PluginInfo>,
+    onTogglePlugin: (String, Boolean) -> Unit,
+    onOpenBuiltInPlugin: (String) -> Unit,
+) {
+    AppSurface(
+        modifier = Modifier
+            .padding(horizontal = 16.dp)
+            .clip(AppShapes.container(ContainerLevel.Card)),
+        color = MaterialTheme.colorScheme.surface,
+        tonalElevation = 1.dp,
+    ) {
+        Column {
+            entries.forEachIndexed { index, pluginInfo ->
+                key(pluginInfo.plugin.id) {
+                    val pluginId = pluginInfo.plugin.id
+                    SettingsNavigationContainerOrigin(
+                        target = BiliPaiNavKey.BuiltinPluginSettings(pluginId),
+                        first = index == 0,
+                        last = index == entries.lastIndex,
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        onClick = { onOpenBuiltInPlugin(pluginId) },
+                    ) { contentModifier, open ->
+                        PluginItem(
+                            pluginInfo = pluginInfo,
+                            iconTint = rememberPluginEntryIconTint(allPlugins.indexOf(pluginInfo)),
+                            onToggle = { enabled -> onTogglePlugin(pluginId, enabled) },
+                            onOpen = open,
+                            contentModifier = contentModifier,
+                        )
+                    }
+                }
+                if (index < entries.lastIndex) AppPreferenceDivider()
+            }
+        }
+    }
+}
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /**
  *  插件中心页面
  *
@@ -282,6 +484,7 @@ fun PluginsContent(
     LaunchedEffect(context) {
         com.android.purebilibili.core.plugin.json.JsonPluginManager.initialize(context)
         com.android.purebilibili.core.plugin.bpx.BpxInstaller.ensureLoaded(context)
+<<<<<<< HEAD
     }
     val installedBpxExtensions by com.android.purebilibili.core.plugin.bpx.BpxInstaller.extensionsFlow
         .collectAsStateWithLifecycle()
@@ -291,16 +494,63 @@ fun PluginsContent(
     var isLoadingBpxRegistries by remember { mutableStateOf(false) }
     var downloadingRegistryExtensionId by remember { mutableStateOf<String?>(null) }
     var showBpxRegistrySourceDialog by remember { mutableStateOf(false) }
+=======
+        com.android.purebilibili.core.plugin.bpx.BpxRegistryManager.ensureLoaded(context)
+    }
+    val installedBpxExtensions by com.android.purebilibili.core.plugin.bpx.BpxInstaller.extensionsFlow
+        .collectAsStateWithLifecycle()
+    val loadedBpxRegistries by com.android.purebilibili.core.plugin.bpx.BpxRegistryManager.loadedRegistriesFlow
+        .collectAsStateWithLifecycle()
+    val subscribedRegistryUrls by com.android.purebilibili.core.plugin.bpx.BpxRegistryManager.subscribedUrlsFlow
+        .collectAsStateWithLifecycle()
+    val isLoadingBpxRegistries by com.android.purebilibili.core.plugin.bpx.BpxRegistryManager.isSyncingFlow
+        .collectAsStateWithLifecycle()
+    var downloadingRegistryExtensionId by remember { mutableStateOf<String?>(null) }
+    var showBpxRegistrySourceDialog by remember { mutableStateOf(false) }
+    var showBpxPasteImportDialog by remember { mutableStateOf(false) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     var customRegistryUrlInput by remember { mutableStateOf("") }
     var customRegistryError by remember { mutableStateOf<String?>(null) }
     var bpxSettingsTarget by remember {
         mutableStateOf<com.android.purebilibili.core.plugin.bpx.InstalledBpxRecord?>(null)
     }
+<<<<<<< HEAD
+=======
+    var bpxDiagnosticsTarget by remember {
+        mutableStateOf<com.android.purebilibili.core.plugin.bpx.InstalledBpxRecord?>(null)
+    }
+    var bpxSourceAuditTarget by remember {
+        mutableStateOf<Triple<String, String, String>?>(null)
+    }
+    var bpxChannelFeedTarget by remember {
+        mutableStateOf<com.android.purebilibili.core.plugin.bpx.InstalledBpxRecord?>(null)
+    }
+    var bpxSearchSourceTarget by remember {
+        mutableStateOf<com.android.purebilibili.core.plugin.bpx.InstalledBpxRecord?>(null)
+    }
+    val trippedBpxExtensions = remember(installedBpxExtensions) {
+        installedBpxExtensions.filter { it.isTripped }
+    }
+    var showPluginActivity by remember { mutableStateOf(false) }
+    val separateRules = remember(jsonPlugins, installedBpxExtensions) {
+        val managedIds = installedBpxExtensions.filter { extension ->
+            extension.manifest.mounts.any { it.slot == "feed.pipe" }
+        }.mapTo(hashSetOf()) { it.manifest.id }
+        jsonPlugins.filterNot { it.plugin.id in managedIds }
+    }
+    val scriptsPaused by PluginSafety.paused.collectAsStateWithLifecycle()
+    val devToken by BpxDevServer.token.collectAsStateWithLifecycle()
+    val stagedPreview by BpxDevServer.preview.collectAsStateWithLifecycle()
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        onDispose { BpxDevServer.stop() }
+    }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val effectMatchHintsEnabledFlow = remember(context) {
         PluginStore.effectMatchHintsEnabledFlow(context)
     }
     val effectMatchHintsEnabled by effectMatchHintsEnabledFlow
         .collectAsStateWithLifecycle(initialValue = false)
+<<<<<<< HEAD
     val listState = rememberLazyListState()
     StatusBarScrollableContent(listState)
     SettingsBottomBarScrollEffect(listState)
@@ -309,6 +559,42 @@ fun PluginsContent(
     // Statistics
     val totalPlugins = plugins.size + jsonPlugins.size
     val enabledPlugins = plugins.count { it.enabled } + jsonPlugins.count { it.enabled }
+=======
+    val initialTab = remember(initialImportUrl) { resolveInitialPluginCenterTab(initialImportUrl) }
+    val pagerState = rememberPagerState(
+        initialPage = initialTab.ordinal,
+        pageCount = { PluginCenterTab.entries.size },
+    )
+    val builtinListState = rememberLazyListState()
+    val externalListState = rememberLazyListState()
+    val selectedTab = PluginCenterTab.entries.getOrElse(pagerState.tabSelectedPage) { PluginCenterTab.BUILTIN }
+    val activeListState = if (selectedTab == PluginCenterTab.BUILTIN) builtinListState else externalListState
+    StatusBarScrollableContent(activeListState)
+    SettingsBottomBarScrollEffect(activeListState)
+    val dockBackdropSource = rememberPluginCenterDockBackdropSource()
+    val dockHeight = rememberPluginCenterDockHeight()
+    val navBarsBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val hostBottomInset = maxOf(navBarsBottom, LocalBottomBarContentPadding.current)
+    val contentBottomPadding = resolvePluginCenterBottomContentPaddingDp(
+        hostBottomInsetDp = hostBottomInset.value,
+        dockHeightDp = dockHeight.value,
+    ).dp
+    val reduceMotion = LocalSystemReduceMotion.current || !LocalComponentMotionEnabled.current
+
+    fun switchTab(targetTab: PluginCenterTab) {
+        scope.launch {
+            if (reduceMotion) {
+                pagerState.scrollToPage(targetTab.ordinal)
+            } else {
+                animatePagerSelection(pagerState, targetTab.ordinal)
+            }
+        }
+    }
+
+    // Statistics
+    val totalPlugins = plugins.size + separateRules.size + installedBpxExtensions.size
+    val enabledPlugins = plugins.count { it.enabled } + separateRules.count { it.enabled } + installedBpxExtensions.count { it.enabled }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     // Local UI states
     var jsonStatsNotificationEnabled by remember(context) {
@@ -317,6 +603,20 @@ fun PluginsContent(
     fun showToast(message: String) {
         AppStatusPillBus.showOrToast(context, message)
     }
+<<<<<<< HEAD
+=======
+    fun changeExtension(block: suspend () -> Unit) {
+        scope.launch {
+            try {
+                block()
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                showToast(failure.message ?: "扩展操作失败，原设置已保留")
+            }
+        }
+    }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun sendJsonStatsTestNotification() {
         val posted = postJsonPluginStatsTestNotification(context)
         showToast(context.getString(if (posted) R.string.plug_test_notify_sent else R.string.plug_sys_notify_disabled))
@@ -340,16 +640,32 @@ fun PluginsContent(
     var previewSourceUrl by remember { mutableStateOf<String?>(null) }
     var bpxPreview by remember { mutableStateOf<com.android.purebilibili.core.plugin.bpx.BpxPreviewPackage?>(null) }
     var bpxInstalling by remember { mutableStateOf(false) }
+<<<<<<< HEAD
     var initialImportConsumed by remember(initialImportUrl) { mutableStateOf(false) }
     val kotlinPluginStore = remember(context) {
         ExternalKotlinPluginInstallStore.createDefault(context)
     }
+=======
+    LaunchedEffect(stagedPreview, bpxPreview, bpxInstalling) {
+        val next = stagedPreview ?: return@LaunchedEffect
+        if (pagerState.tabSelectedPage != PluginCenterTab.EXTERNAL.ordinal) {
+            if (reduceMotion) {
+                pagerState.scrollToPage(PluginCenterTab.EXTERNAL.ordinal)
+            } else {
+                animatePagerSelection(pagerState, PluginCenterTab.EXTERNAL.ordinal)
+            }
+        }
+        if (bpxPreview == null && !bpxInstalling && BpxDevServer.consume(next)) bpxPreview = next
+    }
+    var initialImportConsumed by remember(initialImportUrl) { mutableStateOf(false) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val jsPluginStore = remember(context) {
         BiliPaiJsPluginInstallStore.createDefault(context)
     }
     val jsRuntime = remember(context) {
         BiliPaiJsRuntime(context)
     }
+<<<<<<< HEAD
     val kotlinPluginEntryState = remember { resolveExternalKotlinPluginEntryUiState() }
     var installedKotlinPackages by remember {
         mutableStateOf(kotlinPluginStore.listInstalledPackages())
@@ -357,6 +673,21 @@ fun PluginsContent(
     var installedJsPlugins by remember {
         mutableStateOf(jsPluginStore.listInstalledPlugins())
     }
+=======
+    var installedJsPlugins by remember { mutableStateOf<List<InstalledBiliPaiJsPlugin>>(emptyList()) }
+    val jsWrites = remember { kotlinx.coroutines.sync.Mutex() }
+    fun updateJsPlugins(operation: () -> Unit) {
+        changeExtension {
+            jsWrites.withLock {
+                installedJsPlugins = withContext(Dispatchers.IO) {
+                    operation()
+                    jsPluginStore.listInstalledPlugins()
+                }
+            }
+        }
+    }
+    LaunchedEffect(jsPluginStore) { updateJsPlugins {} }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     var showJsImportDialog by remember { mutableStateOf(false) }
     var jsImportUrl by remember { mutableStateOf("") }
     var jsImportError by remember { mutableStateOf<String?>(null) }
@@ -419,6 +750,47 @@ fun PluginsContent(
     var testingPluginId by remember { mutableStateOf<String?>(null) }
     var testResult by remember { mutableStateOf<Triple<Int, Int, List<com.android.purebilibili.data.model.response.VideoItem>>?>(null) }
     var testingSampleVideos by remember { mutableStateOf<List<com.android.purebilibili.data.model.response.VideoItem>>(emptyList()) }
+<<<<<<< HEAD
+=======
+    val bpxFilePicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val parsed = withContext(Dispatchers.IO) {
+                runCatching {
+                    val text = context.contentResolver.openInputStream(uri)?.use { stream ->
+                        stream.readPluginSource(192 * 1024)
+                    } ?: throw IllegalArgumentException("无法读取所选扩展文件")
+                    BpxOfflineCodec.parseBpxSource(
+                        rawSource = text,
+                        sourceOrigin = "local_file",
+                        trustStatus = BpxTrustStatus.LOCAL_UNVERIFIED,
+                        sourceFileName = uri.lastPathSegment?.substringAfterLast('/'),
+                    ).getOrThrow()
+                }
+            }
+            parsed.onSuccess { preview ->
+                bpxPreview = preview
+            }.onFailure { err ->
+                showToast(err.message ?: "扩展文件静态校验失败")
+            }
+        }
+    }
+
+    val localStickerZipPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            com.android.purebilibili.core.plugin.bpx.BpxLocalStickerPackImporter
+                .importZipAsPreview(context, uri)
+                .onSuccess { preview -> bpxPreview = preview }
+                .onFailure { err -> showToast(err.message ?: "表情包压缩包导入失败") }
+        }
+    }
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val jsPluginPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri ->
@@ -429,7 +801,11 @@ fun PluginsContent(
             val scriptResult = withContext(Dispatchers.IO) {
                 runCatching {
                     context.contentResolver.openInputStream(uri)?.use { stream ->
+<<<<<<< HEAD
                         stream.readBytes().decodeToString()
+=======
+                        stream.readPluginSource(2 * 1024 * 1024)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     } ?: throw IllegalArgumentException(context.getString(R.string.plug_err_read_js))
                 }
             }
@@ -498,8 +874,13 @@ fun PluginsContent(
     fun requestPreview(rawUrl: String) {
         val normalizedUrl = rawUrl.trim()
         if (com.android.purebilibili.core.plugin.bpx.BpxOfflineCodec.isOfflinePreviewUri(normalizedUrl)) {
+<<<<<<< HEAD
             com.android.purebilibili.core.plugin.bpx.BpxOfflineCodec
                 .decodeOfflinePreviewUri(normalizedUrl)
+=======
+            scope.launch {
+                withContext(Dispatchers.IO) { BpxOfflineCodec.decodeOfflinePreviewUri(normalizedUrl) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 .onSuccess { decoded ->
                     bpxPreview = decoded
                     showImportDialog = false
@@ -509,6 +890,10 @@ fun PluginsContent(
                     importError = error.message ?: context.getString(R.string.plug_err_offline_qr)
                     showImportDialog = true
                 }
+<<<<<<< HEAD
+=======
+            }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             return
         }
         val validationError = validateImportUrlOrError(normalizedUrl)
@@ -525,7 +910,11 @@ fun PluginsContent(
                 val bpxResult = withContext(Dispatchers.IO) {
                     runCatching { downloadJsRemotePlugin(normalizedUrl, context) }
                         .fold(
+<<<<<<< HEAD
                             onSuccess = { text -> com.android.purebilibili.core.plugin.bpx.BpxOfflineCodec.parseBpxSource(text) },
+=======
+                            onSuccess = { text -> BpxOfflineCodec.parseBpxSource(text, sourceOrigin = "url:${Uri.parse(normalizedUrl).host}") },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             onFailure = { err -> Result.failure(err) }
                         )
                 }
@@ -593,11 +982,18 @@ fun PluginsContent(
     LaunchedEffect(initialImportUrl) {
         if (!initialImportConsumed && !initialImportUrl.isNullOrBlank()) {
             initialImportConsumed = true
+<<<<<<< HEAD
+=======
+            if (pagerState.currentPage != PluginCenterTab.EXTERNAL.ordinal) {
+                pagerState.scrollToPage(PluginCenterTab.EXTERNAL.ordinal)
+            }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             importUrl = initialImportUrl.trim()
             requestPreview(importUrl)
         }
     }
 
+<<<<<<< HEAD
     fun androidx.compose.foundation.lazy.LazyListScope.builtInSection(title: String, entries: List<PluginInfo>) {
         if (entries.isNotEmpty()) {
             item(key = title) { PluginCenterSectionTitle(title) }
@@ -703,6 +1099,61 @@ fun PluginsContent(
             builtInSection(context.getString(R.string.plug_section_common), commonPlugins)
 
             if (SHOW_BPX_WORKSHOP) {
+=======
+    Box(modifier = modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .then(dockBackdropSource?.modifier ?: Modifier),
+        ) {
+            AppHorizontalPager(
+                state = pagerState,
+                modifier = Modifier.fillMaxSize(),
+                beyondViewportPageCount = 1,
+                key = { PluginCenterTab.entries[it].name },
+            ) { pageIndex ->
+                when (PluginCenterTab.entries.getOrElse(pageIndex) { PluginCenterTab.BUILTIN }) {
+                    PluginCenterTab.BUILTIN -> {
+                        BuiltinPluginsPage(
+                            listState = builtinListState,
+                            allPlugins = plugins,
+                            commonPlugins = commonPlugins,
+                            otherPlugins = otherPlugins,
+                            effectMatchHintsEnabled = effectMatchHintsEnabled,
+                            bottomContentPadding = contentBottomPadding,
+                            onTogglePlugin = { pluginId, enabled ->
+                                scope.launch { PluginManager.setEnabled(pluginId, enabled) }
+                            },
+                            onOpenBuiltInPlugin = onOpenBuiltInPlugin,
+                            onToggleEffectMatchHints = { enabled ->
+                                scope.launch {
+                                    PluginStore.setEffectMatchHintsEnabled(context, enabled)
+                                }
+                            },
+                        )
+                    }
+
+                    PluginCenterTab.EXTERNAL -> {
+                        LazyColumn(
+                            state = externalListState,
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = settingsScrollContentPadding(
+                                extraTop = 0.dp,
+                                extraBottom = contentBottomPadding,
+                            ),
+                        ) {
+                            if (trippedBpxExtensions.isNotEmpty()) {
+                                item(key = "bpx-safe-mode-banner") {
+                                    BpxSafeModeBanner(
+                                        trippedExtensions = trippedBpxExtensions,
+                                        onInspectExtension = { target ->
+                                            bpxDiagnosticsTarget = target
+                                        },
+                                    )
+                                }
+                            }
+                            if (SHOW_BPX_WORKSHOP) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 item(key = "bpx-workshop-heading") { PluginCenterSectionTitle(stringResource(R.string.plug_section_bpx_workshop)) }
                 item(key = "bpx-workshop-actions") {
                     AppPreferenceGroup(modifier = Modifier.padding(horizontal = 16.dp)) {
@@ -716,30 +1167,180 @@ fun PluginsContent(
                                 stringResource(R.string.plug_bpx_loaded_count, loadedBpxRegistries.size, totalExt)
                             },
                             onClick = if (isLoadingBpxRegistries) null else ({
+<<<<<<< HEAD
                                 isLoadingBpxRegistries = true
                                 scope.launch {
                                     loadedBpxRegistries = com.android.purebilibili.core.plugin.bpx.BpxRegistryManager
                                         .fetchAllSubscribedRegistries(context)
                                     isLoadingBpxRegistries = false
+=======
+                                scope.launch {
+                                    val fetched = BpxRegistryManager.fetchAllSubscribedRegistries(context)
+                                    val revokedIds = fetched.flatMap { it.revokedInstalledIds }.distinct()
+                                    if (revokedIds.isNotEmpty()) {
+                                        showToast("已自动停用被订阅源吊销的扩展：${revokedIds.joinToString("、")}")
+                                    }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 }
                             }),
                         )
                         AppPreferenceDivider()
                         AppPreference(
+<<<<<<< HEAD
                             icon = rememberSettingsVector(R.drawable.ph_link_24, R.drawable.ms_link_24),
                             title = stringResource(R.string.plug_bpx_manage_sources),
                             subtitle = stringResource(R.string.plug_bpx_subscribed_count, com.android.purebilibili.core.plugin.bpx.BpxRegistryManager.getSubscribedUrls(context).size),
+=======
+                            icon = rememberSettingsVector(R.drawable.ph_file_arrow_up_24, R.drawable.ms_upload_file_fill_24),
+                            title = "从本地导入扩展 (.bpx.js / .bpx.json)",
+                            subtitle = "仅做静态检查与源码查看，确认前不运行脚本（QuickJS 沙盒）",
+                            onClick = { bpxFilePicker.launch("*/*") },
+                        )
+                        AppPreferenceDivider()
+                        AppPreference(
+                            icon = rememberSettingsVector(R.drawable.ph_file_arrow_up_24, R.drawable.ms_upload_file_fill_24),
+                            title = "导入本地表情包 (.zip)",
+                            subtitle = "解压 PNG / JPEG / GIF / WebP 到私有目录，评论时可直接作为图片发送",
+                            onClick = { localStickerZipPicker.launch("application/zip") },
+                        )
+                        com.android.purebilibili.core.plugin.bpx.BpxBuiltinCatalog.entries.forEach { builtin ->
+                            val alreadyInstalled = installedBpxExtensions.any { it.manifest.id == builtin.id }
+                            AppPreferenceDivider()
+                            AppPreference(
+                                icon = rememberSettingsVector(R.drawable.ph_compass_24, R.drawable.ms_dashboard_24),
+                                title = "内置示例 · ${builtin.name}",
+                                subtitle = if (alreadyInstalled) "已安装 · 点击可查看或重新装入" else builtin.description,
+                                onClick = {
+                                    scope.launch {
+                                        com.android.purebilibili.core.plugin.bpx.BpxBuiltinCatalog
+                                            .loadPreview(context, builtin)
+                                            .onSuccess { preview -> bpxPreview = preview }
+                                            .onFailure { err -> showToast(err.message ?: "加载内置示例失败") }
+                                    }
+                                },
+                            )
+                        }
+                        AppPreferenceDivider()
+                        AppPreference(
+                            icon = rememberSettingsVector(R.drawable.ph_file_text_24, R.drawable.ms_text_snippet_24),
+                            title = "粘贴源码或预览链接导入",
+                            subtitle = "支持 .bpx 源码、AI 生成代码块或 bilipai://ext/preview 链接",
+                            onClick = { showBpxPasteImportDialog = true },
+                        )
+                        AppPreferenceDivider()
+                        AppPreference(
+                            icon = rememberSettingsVector(R.drawable.ph_link_24, R.drawable.ms_link_24),
+                            title = stringResource(R.string.plug_bpx_manage_sources),
+                            subtitle = stringResource(R.string.plug_bpx_subscribed_count, subscribedRegistryUrls.size),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             onClick = {
                                 customRegistryError = null
                                 showBpxRegistrySourceDialog = true
                             },
                         )
+<<<<<<< HEAD
+=======
+                        AppPreferenceDivider()
+                        AppPreference(
+                            title = if (scriptsPaused) "恢复外部脚本" else "暂停全部外部脚本",
+                            subtitle = if (scriptsPaused) "已暂停所有脚本；可先停用异常扩展，再恢复运行" else "立即停止运行 BPX 和 JS 脚本，保留已安装内容与设置",
+                            onClick = {
+                                changeExtension {
+                                    if (!PluginSafety.setPaused(context, !scriptsPaused)) showToast("无法保存安全模式设置")
+                                }
+                            },
+                        )
+                        AppPreferenceDivider()
+                        AppPreference(
+                            title = stringResource(R.string.bpx_history),
+                            subtitle = stringResource(R.string.bpx_history_desc),
+                            onClick = { showPluginActivity = true },
+                        )
+                        if (BuildConfig.DEBUG) {
+                            AppPreferenceDivider()
+                            AppPreference(
+                                title = if (devToken == null) "开启本地开发推送" else "停止本地开发推送",
+                                subtitle = "仅在插件中心前台可用，10 分钟后失效。每次安装需要确认。",
+                                onClick = {
+                                    changeExtension {
+                                        withContext(Dispatchers.IO) {
+                                            if (devToken != null) BpxDevServer.stop() else BpxDevServer.start(context).getOrThrow()
+                                        }
+                                    }
+                                },
+                            )
+                            devToken?.let { token ->
+                                AppSurface(
+                                    shape = AppShapes.container(ContainerLevel.Field),
+                                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 14.dp),
+                                ) {
+                                    Column(
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                        ) {
+                                            AppText(
+                                                text = "本地配对凭证 · 127.0.0.1:${BpxDevServer.DEFAULT_PORT}",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = AppContentColors.secondaryText(),
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                                modifier = Modifier.weight(1f),
+                                            )
+                                            AppSurface(
+                                                onClick = {
+                                                    val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE)
+                                                        as android.content.ClipboardManager
+                                                    clipboard.setPrimaryClip(
+                                                        android.content.ClipData.newPlainText(
+                                                            "BPX_DEV_TOKEN",
+                                                            "BPX_DEV_TOKEN=$token",
+                                                        )
+                                                    )
+                                                    showToast("已复制配对凭证")
+                                                },
+                                                shape = RoundedCornerShape(999.dp),
+                                                color = MaterialTheme.colorScheme.primaryContainer,
+                                            ) {
+                                                AppText(
+                                                    text = "复制",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontWeight = FontWeight.Medium,
+                                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                                    maxLines = 1,
+                                                    softWrap = false,
+                                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                                )
+                                            }
+                                        }
+                                        androidx.compose.foundation.text.selection.SelectionContainer {
+                                            AppText(
+                                                text = "BPX_DEV_TOKEN=$token",
+                                                style = MaterialTheme.typography.bodySmall.copy(
+                                                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                                                ),
+                                                color = AppContentColors.primaryText(),
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     }
                 }
             }
 
             if (installedBpxExtensions.isNotEmpty()) {
                 item(key = "bpx-installed-list") {
+<<<<<<< HEAD
                     AppSurface(
                         modifier = Modifier
                             .padding(horizontal = 16.dp, vertical = 10.dp)
@@ -827,6 +1428,42 @@ fun PluginsContent(
                             }
                         }
                     }
+=======
+                    BpxInstalledExtensionsCard(
+                        extensions = installedBpxExtensions,
+                        onToggleEnabled = { record, checked ->
+                            changeExtension {
+                                BpxInstaller.setEnabled(context, record.manifest.id, checked)
+                            }
+                        },
+                        onOpenSettings = { record -> bpxSettingsTarget = record },
+                        onInspectSource = { record ->
+                            scope.launch {
+                                val code = withContext(Dispatchers.IO) {
+                                    BpxInstaller.readScriptSource(context, record)
+                                }
+                                if (code != null) {
+                                    bpxSourceAuditTarget = Triple(
+                                        record.manifest.name,
+                                        "${record.sourceFileName} · v${record.manifest.version}",
+                                        code,
+                                    )
+                                } else {
+                                    showToast("未找到该扩展的源码文件")
+                                }
+                            }
+                        },
+                        onOpenDiagnostics = { record -> bpxDiagnosticsTarget = record },
+                        onOpenChannel = { record -> bpxChannelFeedTarget = record },
+                        onOpenSearch = { record -> bpxSearchSourceTarget = record },
+                        onUninstall = { record ->
+                            changeExtension {
+                                BpxInstaller.uninstall(context, record.manifest.id)
+                                showToast(context.getString(R.string.plug_bpx_uninstalled_toast, record.manifest.name))
+                            }
+                        },
+                    )
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
             }
 
@@ -835,6 +1472,7 @@ fun PluginsContent(
                     val installedById = remember(installedBpxExtensions) {
                         installedBpxExtensions.associateBy { it.manifest.id }
                     }
+<<<<<<< HEAD
                     Column(
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -958,6 +1596,30 @@ fun PluginsContent(
                             }
                         }
                     }
+=======
+                    BpxRegistryCatalogSection(
+                        registries = loadedBpxRegistries,
+                        installedById = installedById,
+                        downloadingExtensionId = downloadingRegistryExtensionId,
+                        onDownloadEntry = { loaded, entry ->
+                            downloadingRegistryExtensionId = entry.id
+                            scope.launch {
+                                val res = BpxRegistryManager.downloadExtensionPreview(
+                                    entry = entry,
+                                    registrySourceUrl = loaded.sourceUrl,
+                                    registryPublicKeyPem = loaded.manifest?.publicKeyPem,
+                                    revokedIds = loaded.manifest?.revokedIds.orEmpty().toSet(),
+                                )
+                                downloadingRegistryExtensionId = null
+                                res.onSuccess { preview ->
+                                    bpxPreview = preview
+                                }.onFailure { err ->
+                                    showToast(err.message ?: context.getString(R.string.plug_bpx_verify_failed))
+                                }
+                            }
+                        },
+                    )
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
             }
 
@@ -987,7 +1649,11 @@ fun PluginsContent(
                 }
             }
             //  已安装的 JSON 插件列表
+<<<<<<< HEAD
             if (jsonPlugins.isNotEmpty()) {
+=======
+            if (separateRules.isNotEmpty()) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 item {
                     Spacer(modifier = Modifier.height(12.dp))
                     val filterStats by com.android.purebilibili.core.plugin.json.JsonPluginManager.filterStats.collectAsStateWithLifecycle()
@@ -1000,7 +1666,11 @@ fun PluginsContent(
                         tonalElevation = 1.dp
                     ) {
                         Column {
+<<<<<<< HEAD
                             jsonPlugins.forEachIndexed { index, loadedPlugin ->
+=======
+                            separateRules.forEachIndexed { index, loadedPlugin ->
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 JsonPluginItem(
                                     loaded = loadedPlugin,
                                     filterCount = filterStats[loadedPlugin.plugin.id] ?: 0,
@@ -1059,7 +1729,11 @@ fun PluginsContent(
                                         }
                                     }
                                 )
+<<<<<<< HEAD
                                 if (index < jsonPlugins.lastIndex) {
+=======
+                                if (index < separateRules.lastIndex) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
@@ -1074,8 +1748,11 @@ fun PluginsContent(
                 }
             }
 
+<<<<<<< HEAD
             builtInSection(context.getString(R.string.plug_section_more_builtin), otherPlugins)
 
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             item(key = "extensions-heading") { PluginCenterSectionTitle(stringResource(R.string.plug_section_extensions)) }
             item(key = "media-import") {
                 AppPreferenceGroup(modifier = Modifier.padding(horizontal = 16.dp)) {
@@ -1122,15 +1799,26 @@ fun PluginsContent(
                                     installed = installed,
                                     index = index,
                                     onToggle = { enabled ->
+<<<<<<< HEAD
                                         jsPluginStore.setEnabled(installed.manifest.id, enabled)
                                         installedJsPlugins = jsPluginStore.listInstalledPlugins()
+=======
+                                        updateJsPlugins { jsPluginStore.setEnabled(installed.manifest.id, enabled) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                     },
                                     onOpen = { onOpenJsPlugin(installed.manifest.id) },
                                     onTest = { jsTestTarget = installed },
                                     onDelete = {
+<<<<<<< HEAD
                                         jsPluginStore.removePlugin(installed.manifest.id)
                                         jsRuntime.clearPluginCache(installed.manifest.id)
                                         installedJsPlugins = jsPluginStore.listInstalledPlugins()
+=======
+                                        updateJsPlugins {
+                                            check(jsPluginStore.removePlugin(installed.manifest.id)) { "无法卸载插件" }
+                                            jsRuntime.clearRemovedPlugin(installed.manifest.id)
+                                        }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                     }
                                 )
                                 if (index < installedJsPlugins.lastIndex) {
@@ -1148,6 +1836,7 @@ fun PluginsContent(
                 }
             }
 
+<<<<<<< HEAD
             item(key = "kotlin-import") {
                 Spacer(Modifier.height(12.dp))
                 AppPreferenceGroup(
@@ -1237,6 +1926,8 @@ fun PluginsContent(
                 }
             }
 
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             item(key = "skins-heading") { PluginCenterSectionTitle(stringResource(R.string.plug_section_skins)) }
             item(key = "skin-actions") {
                 AppPreferenceGroup(modifier = Modifier.padding(horizontal = 16.dp)) {
@@ -1317,6 +2008,7 @@ fun PluginsContent(
                 }
             }
 
+<<<<<<< HEAD
             item(key = "notifications-heading") { PluginCenterSectionTitle(stringResource(R.string.plug_section_notifications)) }
             item {
                 AppSurface(
@@ -1389,6 +2081,62 @@ fun PluginsContent(
             item { Spacer(modifier = Modifier.height(32.dp)) }
         }
 
+=======
+                            if (separateRules.isNotEmpty()) {
+                                item(key = "json-stats-notification") {
+                                    Spacer(modifier = Modifier.height(12.dp))
+                                    JsonPluginStatsNotificationSection(
+                                        enabled = jsonStatsNotificationEnabled,
+                                        onEnabledChange = { enabled ->
+                                            jsonStatsNotificationEnabled = enabled
+                                            persistJsonPluginStatsNotificationConfig(
+                                                context,
+                                                JsonPluginStatsNotificationConfig(enabled = enabled)
+                                            )
+                                            scheduleJsonPluginStatsSummary(context, enabled)
+                                        },
+                                        onSendTest = {
+                                            notificationPermission.launchWithPermission {
+                                                sendJsonStatsTestNotification()
+                                            }
+                                        }
+                                    )
+                                }
+                            }
+                            item(key = "external-bottom-spacer") { Spacer(modifier = Modifier.height(16.dp)) }
+                        }
+                    }
+                }
+            }
+        }
+
+        PluginCenterBottomDock(
+            selectedTab = selectedTab,
+            onSelectTab = ::switchTab,
+            onReselectTab = { tab ->
+                val targetList = if (tab == PluginCenterTab.BUILTIN) builtinListState else externalListState
+                scope.launch {
+                    if (reduceMotion) {
+                        targetList.scrollToItem(0)
+                    } else {
+                        targetList.animateScrollToItem(0)
+                    }
+                }
+            },
+            backdropSource = dockBackdropSource,
+            indicatorPositionProvider = { pagerState.tabIndicatorPosition },
+            isScrollInProgressProvider = { pagerState.isScrollInProgress },
+            isPagerDraggingProvider = { pagerState.isScrollInProgress && !pagerState.isTabSelectionInProgress },
+            pagerTargetPositionProvider = { pagerState.targetPage.toFloat() },
+            isPagerNavigatingProvider = { pagerState.isTabSelectionInProgress },
+            externalAlertCount = trippedBpxExtensions.size,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = hostBottomInset + PLUGIN_CENTER_DOCK_BOTTOM_MARGIN_DP.dp),
+        )
+    }
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     layoutImportMessage?.let { message ->
         AppAlertDialog(
             onDismissRequest = { layoutImportMessage = null },
@@ -1396,10 +2144,14 @@ fun PluginsContent(
             text = { AppText(message) },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { layoutImportMessage = null }) {
 =======
                 AppDialogAction(onClick = { layoutImportMessage = null }) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(onClick = { layoutImportMessage = null }) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     AppText(stringResource(R.string.plug_btn_ok))
                 }
             }
@@ -1461,10 +2213,14 @@ fun PluginsContent(
             },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     onClick = { requestJsPreview(jsImportUrl) },
                     enabled = !isJsPreviewLoading
                 ) {
@@ -1473,10 +2229,14 @@ fun PluginsContent(
             },
             dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     onClick = {
                         showJsImportDialog = false
                         jsImportUrl = ""
@@ -1547,6 +2307,7 @@ fun PluginsContent(
             },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -1571,6 +2332,30 @@ fun PluginsContent(
                                 context.getString(R.string.plug_js_installed_toast))
                         }.onFailure { error ->
                             jsImportError = error.message ?: context.getString(R.string.plug_js_install_failed)
+=======
+                AppDialogAction(
+                    enabled = !isJsInstalling,
+                    onClick = {
+                        isJsInstalling = true
+                        changeExtension {
+                            try {
+                                jsWrites.withLock {
+                                    installedJsPlugins = withContext(Dispatchers.IO) {
+                                        jsPluginStore.installPlugin(
+                                            manifest = preview.manifest, script = preview.script,
+                                            sourceUrl = preview.sourceUrl, grantedCapabilities = preview.manifest.permissions,
+                                        ).getOrThrow()
+                                        jsPluginStore.listInstalledPlugins()
+                                    }
+                                }
+                                jsPreview = null
+                                jsImportUrl = ""
+                                jsImportError = null
+                                showToast(context.getString(R.string.plug_js_installed_toast))
+                            } finally {
+                                isJsInstalling = false
+                            }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         }
                     }
                 ) {
@@ -1579,10 +2364,14 @@ fun PluginsContent(
             },
             dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     enabled = !isJsInstalling,
                     onClick = { jsPreview = null }
                 ) {
@@ -1651,10 +2440,14 @@ fun PluginsContent(
             },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     onClick = {
                         requestPreview(importUrl)
                     },
@@ -1665,10 +2458,14 @@ fun PluginsContent(
             },
             dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     onClick = {
                         showImportDialog = false
                         importUrl = ""
@@ -1767,10 +2564,14 @@ fun PluginsContent(
                 },
                 confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(
 =======
                     AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         enabled = !isImporting,
                         onClick = {
                             isImporting = true
@@ -1799,10 +2600,14 @@ fun PluginsContent(
                 },
                 dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(
 =======
                     AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         enabled = !isImporting,
                         onClick = { showPreviewDialog = false }
                     ) {
@@ -1907,6 +2712,7 @@ fun PluginsContent(
             },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
                     onClick = {
                         val bytes = uiSkinPackageBytes ?: return@AppTextButton
@@ -1915,6 +2721,11 @@ fun PluginsContent(
                     onClick = {
                         val bytes = uiSkinPackageBytes ?: return@AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(
+                    onClick = {
+                        val bytes = uiSkinPackageBytes ?: return@AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         val result = runCatching {
                             val packageToInstall = when (uiSkinImportMode) {
                                 UiSkinImportMode.FULL_SKIN -> bytes
@@ -1956,10 +2767,14 @@ fun PluginsContent(
             },
             dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     onClick = {
                         uiSkinPreview = null
                         uiSkinPackageBytes = null
@@ -2132,10 +2947,14 @@ fun PluginsContent(
             },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     onClick = {
                         UiSkinSettingsStore.setSelection(
                             context = context,
@@ -2160,10 +2979,14 @@ fun PluginsContent(
             },
             dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { uiSkinInstalledPreview = null }) {
 =======
                 AppDialogAction(onClick = { uiSkinInstalledPreview = null }) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(onClick = { uiSkinInstalledPreview = null }) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     AppText(stringResource(R.string.common_close))
                 }
             }
@@ -2178,10 +3001,14 @@ fun PluginsContent(
             text = { AppText(stringResource(R.string.plug_skin_delete_confirm, skin.displayName)) },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     onClick = {
                         val wasActive = uiSkinState.enabled &&
                             uiSkinState.activeSkin?.installId == skin.installId
@@ -2206,6 +3033,7 @@ fun PluginsContent(
                         }
                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
                 ) {
                     AppText(stringResource(R.string.common_delete), color = AppContentColors.error())
                 }
@@ -2213,19 +3041,25 @@ fun PluginsContent(
             dismissButton = {
                 AppTextButton(onClick = { uiSkinPendingDelete = null }) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 , tone = AppDialogActionTone.DESTRUCTIVE) {
                     AppText(stringResource(R.string.common_delete))
                 }
             },
             dismissButton = {
                 AppDialogAction(onClick = { uiSkinPendingDelete = null }) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     AppText(stringResource(R.string.common_cancel))
                 }
             }
         )
     }
 
+<<<<<<< HEAD
     bpxPreview?.let { preview ->
         val manifest = preview.manifest
         val requiredSettings = remember(manifest.id, manifest.version) {
@@ -2415,13 +3249,66 @@ fun PluginsContent(
                     AppText(stringResource(R.string.common_cancel))
                 }
             }
+=======
+    if (showPluginActivity) {
+        com.android.purebilibili.feature.plugin.bpx.PluginActivitySheet { showPluginActivity = false }
+    }
+    bpxPreview?.let { preview ->
+        val existingRecord = remember(installedBpxExtensions, preview.manifest.id) {
+            installedBpxExtensions.firstOrNull { it.manifest.id == preview.manifest.id }
+        }
+        BpxInstallAuditSheet(
+            preview = preview,
+            existingRecord = existingRecord,
+            installing = bpxInstalling,
+            onDismiss = { bpxPreview = null },
+            onInspectSource = {
+                bpxSourceAuditTarget = Triple(
+                    preview.manifest.name,
+                    "${preview.sourceFileName ?: preview.manifest.id} · v${preview.manifest.version}",
+                    preview.rawSource,
+                )
+            },
+            onOpenCreatorSpace = onOpenCreatorSpace,
+            onConfirmInstall = { settings, enableAfterInstall ->
+                bpxInstalling = true
+                scope.launch {
+                    val installResult = BpxInstaller.installAndActivate(
+                        context = context,
+                        preview = preview,
+                        approvedPrevious = existingRecord,
+                        settingValues = settings,
+                        enableAfterInstall = enableAfterInstall,
+                    )
+                    bpxInstalling = false
+                    installResult.onSuccess {
+                        installedUiSkins = withContext(Dispatchers.IO) { uiSkinStore.listInstalledPackages() }
+                        bpxPreview = null
+                        showToast(context.getString(R.string.plug_bpx_installed_toast, preview.manifest.name))
+                    }.onFailure { err ->
+                        showToast(err.message ?: context.getString(R.string.plug_bpx_install_failed))
+                    }
+                }
+            },
+        )
+    }
+
+    if (showBpxPasteImportDialog) {
+        BpxPasteImportDialog(
+            onDismiss = { showBpxPasteImportDialog = false },
+            onPreviewParsed = { preview -> bpxPreview = preview },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
     }
 
     if (showBpxRegistrySourceDialog) {
+<<<<<<< HEAD
         val currentUrls = remember(showBpxRegistrySourceDialog, customRegistryUrlInput) {
             com.android.purebilibili.core.plugin.bpx.BpxRegistryManager.getSubscribedUrls(context)
         }
+=======
+        val currentUrls = subscribedRegistryUrls
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         AppAlertDialog(
             onDismissRequest = { showBpxRegistrySourceDialog = false },
             icon = {
@@ -2439,10 +3326,18 @@ fun PluginsContent(
                         color = AppContentColors.secondaryText(),
                     )
                     currentUrls.forEach { url ->
+<<<<<<< HEAD
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
+=======
+                        val hasPin = com.android.purebilibili.core.plugin.bpx.BpxRegistryManager.hasPinnedKey(context, url)
+                        val canRemove = url != com.android.purebilibili.core.plugin.bpx.OFFICIAL_STARTER_REGISTRY_URL
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         ) {
                             AppText(
                                 text = url,
@@ -2450,6 +3345,7 @@ fun PluginsContent(
                                 color = AppContentColors.primaryText(),
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
+<<<<<<< HEAD
                                 modifier = Modifier.weight(1f),
                             )
                             if (url != com.android.purebilibili.core.plugin.bpx.OFFICIAL_STARTER_REGISTRY_URL) {
@@ -2461,6 +3357,54 @@ fun PluginsContent(
                                     }
                                 ) {
                                     AppText(stringResource(R.string.plug_btn_remove), color = AppContentColors.error())
+=======
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                            if (hasPin || canRemove) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.End,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    if (hasPin) {
+                                        AppTextButton(
+                                            onClick = {
+                                                com.android.purebilibili.core.plugin.bpx.BpxRegistryManager
+                                                    .clearPinnedKey(context, url)
+                                                scope.launch {
+                                                    val fetched = com.android.purebilibili.core.plugin.bpx.BpxRegistryManager
+                                                        .fetchAllSubscribedRegistries(context, forceNew = true)
+                                                    val revokedIds = fetched.flatMap { it.revokedInstalledIds }.distinct()
+                                                    if (revokedIds.isNotEmpty()) {
+                                                        showToast("已自动停用被订阅源吊销的扩展：${revokedIds.joinToString("、")}")
+                                                    }
+                                                }
+                                            }
+                                        ) {
+                                            AppText(
+                                                text = stringResource(R.string.plug_bpx_reset_key),
+                                                color = AppContentColors.secondaryText(),
+                                                maxLines = 1,
+                                                softWrap = false,
+                                            )
+                                        }
+                                    }
+                                    if (canRemove) {
+                                        AppTextButton(
+                                            onClick = {
+                                                com.android.purebilibili.core.plugin.bpx.BpxRegistryManager
+                                                    .removeSubscribedUrl(context, url)
+                                            }
+                                        ) {
+                                            AppText(
+                                                text = stringResource(R.string.plug_btn_remove),
+                                                color = AppContentColors.error(),
+                                                maxLines = 1,
+                                                softWrap = false,
+                                            )
+                                        }
+                                    }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 }
                             }
                         }
@@ -2486,29 +3430,45 @@ fun PluginsContent(
             },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
                     onClick = {
                         if (customRegistryUrlInput.isBlank()) {
                             showBpxRegistrySourceDialog = false
                             return@AppTextButton
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 AppDialogAction(
                     onClick = {
                         if (customRegistryUrlInput.isBlank()) {
                             showBpxRegistrySourceDialog = false
                             return@AppDialogAction
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         }
                         com.android.purebilibili.core.plugin.bpx.BpxRegistryManager
                             .addSubscribedUrl(context, customRegistryUrlInput)
                             .onSuccess {
                                 customRegistryUrlInput = ""
                                 showBpxRegistrySourceDialog = false
+<<<<<<< HEAD
                                 isLoadingBpxRegistries = true
                                 scope.launch {
                                     loadedBpxRegistries = com.android.purebilibili.core.plugin.bpx.BpxRegistryManager
                                         .fetchAllSubscribedRegistries(context)
                                     isLoadingBpxRegistries = false
+=======
+                                scope.launch {
+                                    val fetched = com.android.purebilibili.core.plugin.bpx.BpxRegistryManager
+                                        .fetchAllSubscribedRegistries(context, forceNew = true)
+                                    val revokedIds = fetched.flatMap { it.revokedInstalledIds }.distinct()
+                                    if (revokedIds.isNotEmpty()) {
+                                        showToast("已自动停用被订阅源吊销的扩展：${revokedIds.joinToString("、")}")
+                                    }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 }
                             }
                             .onFailure { err ->
@@ -2521,10 +3481,14 @@ fun PluginsContent(
             },
             dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { showBpxRegistrySourceDialog = false }) {
 =======
                 AppDialogAction(onClick = { showBpxRegistrySourceDialog = false }) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(onClick = { showBpxRegistrySourceDialog = false }) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     AppText(stringResource(R.string.common_close))
                 }
             },
@@ -2532,6 +3496,7 @@ fun PluginsContent(
     }
 
     bpxSettingsTarget?.let { target ->
+<<<<<<< HEAD
         val drafts = remember(target.manifest.id, target.settingValues) {
             mutableStateMapOf<String, String>().apply {
                 putAll(target.settingValues)
@@ -2601,10 +3566,119 @@ fun PluginsContent(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                     AppText(stringResource(R.string.common_cancel))
                 }
+=======
+        BpxSettingsModalSheet(
+            record = target,
+            onDismiss = { bpxSettingsTarget = null },
+            onSave = { nextValues ->
+                changeExtension {
+                    BpxInstaller.updateSettings(context, target, nextValues)
+                    bpxSettingsTarget = null
+                    showToast(context.getString(R.string.plug_bpx_config_saved))
+                }
             },
         )
     }
 
+    bpxChannelFeedTarget?.let { target ->
+        val mount = target.manifest.mounts.firstOrNull { it.slot == "channel.feed" }
+        if (mount != null) {
+            com.android.purebilibili.feature.plugin.bpx.BpxChannelFeedSheet(
+                record = target,
+                mount = mount,
+                onDismiss = { bpxChannelFeedTarget = null },
+                onOpenVideo = { bvid ->
+                    bpxChannelFeedTarget = null
+                    runCatching {
+                        context.startActivity(
+                            android.content.Intent(
+                                android.content.Intent.ACTION_VIEW,
+                                android.net.Uri.parse("https://www.bilibili.com/video/$bvid"),
+                            ).setPackage(context.packageName)
+                        )
+                    }.onFailure {
+                        showToast(context.getString(R.string.bpx_link_failed))
+                    }
+                },
+            )
+        }
+    }
+
+    bpxSearchSourceTarget?.let { target ->
+        val mount = target.manifest.mounts.firstOrNull { it.slot == "search.source" }
+        if (mount != null) {
+            com.android.purebilibili.feature.plugin.bpx.BpxSearchSourceSheet(
+                record = target,
+                mount = mount,
+                onDismiss = { bpxSearchSourceTarget = null },
+                onOpenVideo = { bvid ->
+                    bpxSearchSourceTarget = null
+                    runCatching {
+                        context.startActivity(
+                            android.content.Intent(
+                                android.content.Intent.ACTION_VIEW,
+                                android.net.Uri.parse("https://www.bilibili.com/video/$bvid"),
+                            ).setPackage(context.packageName)
+                        )
+                    }.onFailure {
+                        showToast(context.getString(R.string.bpx_link_failed))
+                    }
+                },
+            )
+        }
+    }
+
+    bpxDiagnosticsTarget?.let { target ->
+        val latest = installedBpxExtensions.firstOrNull { it.manifest.id == target.manifest.id } ?: target
+        BpxDiagnosticsSheet(
+            record = latest,
+            onDismiss = { bpxDiagnosticsTarget = null },
+            onInspectSource = {
+                scope.launch {
+                    val code = withContext(Dispatchers.IO) {
+                        BpxInstaller.readScriptSource(context, latest)
+                    }
+                    if (code != null) {
+                        bpxSourceAuditTarget = Triple(
+                            latest.manifest.name,
+                            "${latest.sourceFileName} · v${latest.manifest.version}",
+                            code,
+                        )
+                    } else {
+                        showToast("未找到该扩展的源码文件")
+                    }
+                }
+            },
+            onPreviewPrevious = { previous ->
+                bpxDiagnosticsTarget = null
+                bpxPreview = previous
+            },
+            onResetAndEnable = {
+                changeExtension {
+                    BpxInstaller.setEnabled(context, latest.manifest.id, true)
+                    showToast("已清除熔断并重新启用 ${latest.manifest.name}")
+                }
+            },
+            onClearLogs = {
+                BpxRuntimeLogStore.clear(latest.manifest.id)
+                showToast("已清空运行日志")
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+            },
+        )
+    }
+
+<<<<<<< HEAD
+=======
+    bpxSourceAuditTarget?.let { (title, subtitle, code) ->
+        BpxSourceAuditSheet(
+            title = title,
+            subtitle = subtitle,
+            sourceCode = code,
+            onDismiss = { bpxSourceAuditTarget = null },
+        )
+    }
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     //  测试结果对话框
     testingPluginId?.let { pluginId ->
         testResult?.let { (original, filtered, blockedVideos) ->
@@ -3060,11 +4134,16 @@ private fun InstalledJsPluginItem(
                 target = BiliPaiNavKey.JsPluginContent(installed.manifest.id),
                 onClick = onOpen,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 flatGroup = true,
 =======
                 shape = CircleShape,
                 containerColor = MaterialTheme.colorScheme.surface,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                shape = CircleShape,
+                containerColor = MaterialTheme.colorScheme.surface,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             ) { contentModifier, open ->
                 AppTextButton(onClick = open, enabled = installed.enabled, modifier = contentModifier) {
                     AppText(stringResource(R.string.plug_open_content))
@@ -3108,6 +4187,10 @@ private fun JsPluginTestDialog(
             val result = runtime.loadModuleItems(
                 installed = installed,
                 module = module,
+<<<<<<< HEAD
+=======
+                dryRun = true,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 paramsJson = buildJsTestParamsJson(module)
             )
             val elapsedMillis = System.currentTimeMillis() - startedAt
@@ -3188,10 +4271,14 @@ private fun JsPluginTestDialog(
         },
         confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(
 =======
             AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 onClick = { runTest() },
                 enabled = !isRunning && selectedModule != null
             ) {
@@ -3200,10 +4287,14 @@ private fun JsPluginTestDialog(
         },
         dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss, enabled = !isRunning) {
 =======
             AppDialogAction(onClick = onDismiss, enabled = !isRunning) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            AppDialogAction(onClick = onDismiss, enabled = !isRunning) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 AppText(stringResource(R.string.common_close))
             }
         }
@@ -3545,11 +4636,16 @@ internal fun JsonPluginItem(
                         target = BiliPaiNavKey.JsonPluginEditor(plugin.id),
                         onClick = onEdit,
 <<<<<<< HEAD
+<<<<<<< HEAD
                         flatGroup = true,
 =======
                         shape = CircleShape,
                         containerColor = MaterialTheme.colorScheme.surface,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        shape = CircleShape,
+                        containerColor = MaterialTheme.colorScheme.surface,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     ) { contentModifier, open ->
                         AppTextButton(
                             onClick = open,
@@ -3585,6 +4681,7 @@ internal fun JsonPluginItem(
             text = { AppText(stringResource(R.string.plug_delete_plugin_confirm, plugin.name)) },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = {
                     onDelete()
                     showDeleteDialog = false
@@ -3595,6 +4692,8 @@ internal fun JsonPluginItem(
             dismissButton = {
                 AppTextButton(onClick = { showDeleteDialog = false }) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 AppDialogAction(onClick = {
                     onDelete()
                     showDeleteDialog = false
@@ -3604,7 +4703,10 @@ internal fun JsonPluginItem(
             },
             dismissButton = {
                 AppDialogAction(onClick = { showDeleteDialog = false }) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     AppText(stringResource(R.string.common_cancel))
                 }
             }
@@ -3763,10 +4865,14 @@ private fun TestResultDialog(
         },
         confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss) {
 =======
             AppDialogAction(onClick = onDismiss) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            AppDialogAction(onClick = onDismiss) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 AppText(stringResource(R.string.common_confirm))
             }
         }
@@ -3781,6 +4887,7 @@ private fun formatDuration(seconds: Int): String {
 }
 
 @Composable
+<<<<<<< HEAD
 private fun LockedFeatureBadge(text: String) {
     AppSurface(
         shape = AppShapes.container(ContainerLevel.Tag),
@@ -3808,6 +4915,8 @@ private fun LockedFeatureBadge(text: String) {
 
 
 @Composable
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private fun localizedTonePolicyLabel(
     policy: com.android.purebilibili.core.plugin.skin.UiSkinTonePolicy,
 ): String = when (policy) {

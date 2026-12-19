@@ -24,6 +24,7 @@ internal class HomeCoverPrefetchLedger(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     /**
      * 该 key 是否已经预取完成。
      *
@@ -39,6 +40,10 @@ internal class HomeCoverPrefetchLedger(
     /** 通过 get 更新访问顺序，回滚时刚命中的封面不会被当作最旧条目淘汰。 */
     fun isPrefetched(cacheKey: String): Boolean = entries[cacheKey] != null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    /** 通过 get 更新访问顺序，回滚时刚命中的封面不会被当作最旧条目淘汰。 */
+    fun isPrefetched(cacheKey: String): Boolean = entries[cacheKey] != null
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     /** 记录一次**成功完成**的预取。失败不记录，这样下次窗口命中时还能重试。 */
     fun recordPrefetched(cacheKey: String) {

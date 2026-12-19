@@ -15,9 +15,13 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.runtime.getValue
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.mutableIntStateOf
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.runtime.mutableIntStateOf
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
@@ -105,9 +109,13 @@ internal class AmbientPresentation {
     var visibilityGate: () -> Boolean by mutableStateOf({ true })
     var videoBoundsInWindow: () -> androidx.compose.ui.geometry.Rect? by mutableStateOf({ null })
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     var videoBoundsRevision by mutableIntStateOf(0)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    var videoBoundsRevision by mutableIntStateOf(0)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     var opacity by mutableStateOf(0.30f)
     var aspectRatio by mutableStateOf(16f / 9f)
     var failureFadeAt by mutableStateOf<Long?>(null)
@@ -135,10 +143,15 @@ internal data class AmbientRunPolicy(
     val refreshGeneration: Int,
     val diagnosticLogging: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val glass: Boolean = false,
     val interactionRateHz: Float? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val glass: Boolean = false,
+    val interactionRateHz: Float? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 )
 
 /** A stopped sampler owns no timer; only a new observable policy can wake it. */
@@ -168,14 +181,20 @@ internal class AmbientFrameController(
         sessionMutex.withLock {
             val analyzer = AmbientFrameAnalyzer()
 <<<<<<< HEAD
+<<<<<<< HEAD
             val (w, h) = ambientSampleSize(width, height)
             val pixels = IntArray(w * h)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             var edge = 0
             var w = 0
             var h = 0
             var pixels = IntArray(0)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             var failures = 0
             var lastRefresh = -1
             var frames = 0
@@ -188,7 +207,10 @@ internal class AmbientFrameController(
                     // snapshotFlow waits without a timer while hidden or paused on the final frame.
                     val config = awaitAmbientSamplePolicy(lastRefresh, policy)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     val nextEdge = ambientSampleEdge(config.glass, config.glow, config.saving)
                     if (edge != nextEdge) {
                         edge = nextEdge
@@ -197,7 +219,10 @@ internal class AmbientFrameController(
                         h = size.second
                         pixels = IntArray(w * h)
                     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     val started = clock()
                     val capturedBounds = source.boundsInWindow()
                     val sample = try { source.capture(w, h) }
@@ -306,13 +331,19 @@ internal class AmbientFrameController(
                         frames = 0; reportAt = now
                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
                     val dueAt = started + ambientIntervalMs(config.glow, config.saving, analyzer.static)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     val dueAt = started + ambientIntervalMs(
                         config.glow, config.saving, analyzer.static, config.glass,
                         interactionRateHz = config.interactionRateHz, sampleCostMs = now - started,
                     )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     // Seek/resume/foreground events interrupt the interval, not an in-flight
                     // PixelCopy. Its callback still owns the destination until completion.
                     val remaining = (dueAt - clock()).coerceAtLeast(0L)
@@ -321,11 +352,16 @@ internal class AmbientFrameController(
                             snapshotFlow { policy() }.first { latest ->
                                 latest.active != config.active || latest.refreshGeneration != config.refreshGeneration ||
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     latest.playing != config.playing || latest.saving != config.saving || latest.glow != config.glow
 =======
                                     latest.playing != config.playing || latest.saving != config.saving || latest.glow != config.glow ||
                                     latest.glass != config.glass || latest.interactionRateHz != config.interactionRateHz
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                    latest.playing != config.playing || latest.saving != config.saving || latest.glow != config.glow ||
+                                    latest.glass != config.glass || latest.interactionRateHz != config.interactionRateHz
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             }
                         }
                     }

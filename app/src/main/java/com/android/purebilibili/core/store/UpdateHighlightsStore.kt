@@ -2,10 +2,15 @@ package com.android.purebilibili.core.store
 
 import android.content.Context
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.web.ANNUAL_REPORT_INVITE
 import com.android.purebilibili.feature.web.annualReportAvailable
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.feature.web.ANNUAL_REPORT_INVITE
+import com.android.purebilibili.feature.web.annualReportAvailable
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
@@ -29,8 +34,11 @@ internal object UpdateHighlightsStore {
             val next = prepareUpdateHighlights(old, currentVersion, existingInstall)
             preferences[version] = next.lastVersionCode
 <<<<<<< HEAD
+<<<<<<< HEAD
             preferences[pending] = next.pendingIds
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val invite = existingInstall && currentVersion > old.lastVersionCode &&
                 annualReportAvailable() && ANNUAL_REPORT_INVITE !in next.handledIds
             preferences[pending] = when {
@@ -38,7 +46,10 @@ internal object UpdateHighlightsStore {
                 !annualReportAvailable() -> next.pendingIds - ANNUAL_REPORT_INVITE
                 else -> next.pendingIds
             }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             preferences[handled] = next.handledIds
         }
     }

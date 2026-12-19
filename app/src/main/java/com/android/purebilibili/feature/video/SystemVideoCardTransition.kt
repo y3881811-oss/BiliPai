@@ -132,10 +132,14 @@ internal object SystemVideoCardTransition {
                 motionPhase = phase
                 neighborMotion?.invoke(phase)
 <<<<<<< HEAD
+<<<<<<< HEAD
                 if (phase == SystemWindowMotionPhase.RETURNED) sourceAnchor.requestReturnLanding()
 =======
                 // 系统窗口转场自身已完成连续落位，不在结束回调后追加二次补回弹。
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                // 系统窗口转场自身已完成连续落位，不在结束回调后追加二次补回弹。
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 if (phase.returning) onReturn?.invoke(phase)
             }
             if (Looper.myLooper() == Looper.getMainLooper()) deliver.run()
@@ -302,6 +306,7 @@ internal object SystemVideoCardTransition {
             captureWindowRegion(activity, captureBounds) ?: return rejected("source_pixels_unavailable")
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
         val windowRequest = if (request.initialRoute.isNotBlank()) {
             request
         } else {
@@ -324,6 +329,8 @@ internal object SystemVideoCardTransition {
             anchor.bounds(windowCoordinates, allowPartial = true) ?: return rejected("source_bounds_unavailable")
         } else capturedBounds
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val vertical = request.initialVertical || (request.initialRoute.isBlank() &&
             com.android.purebilibili.data.repository.VideoRepository.getCachedVerticalFlag(request.bvid) == true)
         val windowRequest = if (!vertical || request.initialRoute.isNotBlank() || request.startAudio ||
@@ -342,7 +349,10 @@ internal object SystemVideoCardTransition {
         val bounds = anchor.bounds(windowCoordinates, allowPartial = layer != null)
             ?: return rejected("source_bounds_unavailable")
         if (layer == null && bounds != capturedBounds) return rejected("source_moved_after_capture")
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         if (kotlin.math.abs(thumbnail.width - bounds.width()) > 1 ||
             kotlin.math.abs(thumbnail.height - bounds.height()) > 1) return rejected(
                 "source_size_mismatch bitmap=${thumbnail.width}x${thumbnail.height} bounds=$bounds")

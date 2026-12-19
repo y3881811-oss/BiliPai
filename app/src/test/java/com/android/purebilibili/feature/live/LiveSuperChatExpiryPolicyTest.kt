@@ -16,7 +16,10 @@ class LiveSuperChatExpiryPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun shortPriceSuperChatUsesFiveSecondFallback() {
         assertEquals(SHORT_LIVE_SUPER_CHAT_DURATION_SEC, resolveLiveSuperChatDurationSec(0, "¥2"))
         assertEquals(30, resolveLiveSuperChatDurationSec(30, "¥2"))
@@ -45,7 +48,10 @@ class LiveSuperChatExpiryPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun serverDeadlineWinsOverDurationEvenWhenExpired() {
         assertEquals(
             2_005L,

@@ -34,11 +34,16 @@ class LiveDanmakuClient(
     private val clockMs: () -> Long = { SystemClock.elapsedRealtime() },
     private val webSocketFactory: WebSocket.Factory = NetworkModule.okHttpClient,
 <<<<<<< HEAD
+<<<<<<< HEAD
     private val workerDispatcher: CoroutineDispatcher = Dispatchers.IO
 =======
     private val workerDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val networkAvailable: () -> Boolean = { true },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    private val workerDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val networkAvailable: () -> Boolean = { true },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ) {
     private val TAG = "LiveDanmakuClient"
     // OkHttp callbacks, decoder and UI calls can run on different threads. All lifecycle
@@ -95,10 +100,14 @@ class LiveDanmakuClient(
             put("key", token)
         }.toString()
 <<<<<<< HEAD
+<<<<<<< HEAD
         synchronized(connectionLock) {
 =======
         changeConnection {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        changeConnection {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             generation++
             reconnectAllowed = true
             reconnectJob?.cancel()
@@ -125,10 +134,13 @@ class LiveDanmakuClient(
             .header("Origin", "https://live.bilibili.com")
             .build()
 <<<<<<< HEAD
+<<<<<<< HEAD
         val socket = webSocketFactory.newWebSocket(request, listenerFor(connection))
         // A factory can call its listener before returning; never resurrect a failed attempt.
         if (activeConnection === connection) connection.socket = socket else socket.cancel()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         afterUnlock.add {
             if (synchronized(connectionLock) { activeConnection === connection }) {
                 val socket = webSocketFactory.newWebSocket(request, listenerFor(connection))
@@ -139,22 +151,31 @@ class LiveDanmakuClient(
                 if (stale) socket.cancel()
             }
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     private fun listenerFor(connection: Connection) = object : WebSocketListener() {
         override fun onOpen(webSocket: WebSocket, response: Response) {
+<<<<<<< HEAD
 <<<<<<< HEAD
             synchronized(connectionLock) {
                 if (activeConnection !== connection) {
                     webSocket.cancel()
                     return
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             changeConnection {
                 if (activeConnection !== connection) {
                     afterUnlock.add { webSocket.cancel() }
                     return@changeConnection
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
                 connection.socket = webSocket
                 _isConnected.set(true)
@@ -179,12 +200,17 @@ class LiveDanmakuClient(
 
         override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {
 <<<<<<< HEAD
+<<<<<<< HEAD
             synchronized(connectionLock) {
                 if (activeConnection !== connection) return
 =======
             changeConnection {
                 if (activeConnection !== connection) return@changeConnection
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            changeConnection {
+                if (activeConnection !== connection) return@changeConnection
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 // Reply to the peer's close frame; onClosed alone is never guaranteed.
                 // 1005 denotes a valid empty close frame, but cannot itself be sent on the wire.
                 closeCurrentConnection(if (code == 1005) 1000 else code, reason)
@@ -194,18 +220,6 @@ class LiveDanmakuClient(
 
         override fun onClosed(webSocket: WebSocket, code: Int, reason: String) {
 <<<<<<< HEAD
-            synchronized(connectionLock) {
-                if (activeConnection !== connection) return
-=======
-            changeConnection {
-                if (activeConnection !== connection) return@changeConnection
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-                closeCurrentConnection()
-                scheduleReconnect()
-            }
-        }
-
-        override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
 <<<<<<< HEAD
             synchronized(connectionLock) {
                 if (activeConnection !== connection) return
@@ -213,6 +227,28 @@ class LiveDanmakuClient(
             changeConnection {
                 if (activeConnection !== connection) return@changeConnection
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            changeConnection {
+                if (activeConnection !== connection) return@changeConnection
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+                closeCurrentConnection()
+                scheduleReconnect()
+            }
+        }
+
+        override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
+<<<<<<< HEAD
+<<<<<<< HEAD
+            synchronized(connectionLock) {
+                if (activeConnection !== connection) return
+=======
+            changeConnection {
+                if (activeConnection !== connection) return@changeConnection
+>>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            changeConnection {
+                if (activeConnection !== connection) return@changeConnection
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 Log.w(TAG, "WebSocket failed: ${t.message}")
                 closeCurrentConnection()
                 scheduleReconnect()
@@ -222,10 +258,14 @@ class LiveDanmakuClient(
 
     fun disconnect() {
 <<<<<<< HEAD
+<<<<<<< HEAD
         synchronized(connectionLock) {
 =======
         changeConnection {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        changeConnection {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             generation++
             reconnectAllowed = false
             reconnectJob?.cancel()
@@ -247,10 +287,14 @@ class LiveDanmakuClient(
         healthCheckJob?.cancel()
         healthCheckJob = null
 <<<<<<< HEAD
+<<<<<<< HEAD
         previous?.socket?.close(code, reason)
 =======
         previous?.socket?.let { socket -> afterUnlock.add { socket.close(code, reason) } }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        previous?.socket?.let { socket -> afterUnlock.add { socket.close(code, reason) } }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     private fun startHeartbeat(connection: Connection) {
@@ -258,12 +302,17 @@ class LiveDanmakuClient(
         heartbeatJob = scope.launch(workerDispatcher) {
             while (isActive) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 synchronized(connectionLock) {
                     if (activeConnection !== connection || !connection.authenticated) return@launch
 =======
                 changeConnection {
                     if (activeConnection !== connection || !connection.authenticated) return@changeConnection
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                changeConnection {
+                    if (activeConnection !== connection || !connection.authenticated) return@changeConnection
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     sendPacket(connection, DanmakuProtocol.Packet(
                         version = DanmakuProtocol.PROTO_VER_HEARTBEAT,
                         operation = DanmakuProtocol.OP_HEARTBEAT,
@@ -281,6 +330,7 @@ class LiveDanmakuClient(
             while (isActive) {
                 delay(LIVE_DANMAKU_HEALTH_CHECK_INTERVAL_MS)
 <<<<<<< HEAD
+<<<<<<< HEAD
                 synchronized(connectionLock) {
                     if (activeConnection !== connection) return@launch
                     if (resolveLiveDanmakuHealthAction(connectionHealth, clockMs()) == LiveDanmakuHealthAction.RECONNECT) {
@@ -288,13 +338,18 @@ class LiveDanmakuClient(
                         scheduleReconnect()
                         return@launch
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 changeConnection {
                     if (activeConnection !== connection) return@changeConnection
                     if (resolveLiveDanmakuHealthAction(connectionHealth, clockMs()) == LiveDanmakuHealthAction.RECONNECT) {
                         closeCurrentConnection(4000, "Silent Connection")
                         scheduleReconnect()
                         return@changeConnection
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     }
                 }
             }
@@ -314,6 +369,7 @@ class LiveDanmakuClient(
             val delayMs = min(1000.0 * 2.0.pow(retryCount), MAX_RETRY_DELAY.toDouble()).toLong()
             delay(delayMs)
 <<<<<<< HEAD
+<<<<<<< HEAD
             synchronized(connectionLock) {
                 if (generation != expectedGeneration || !reconnectAllowed) return@launch
 =======
@@ -321,6 +377,11 @@ class LiveDanmakuClient(
             changeConnection {
                 if (generation != expectedGeneration || !reconnectAllowed) return@changeConnection
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            while (isActive && !networkAvailable()) delay(MAX_RETRY_DELAY)
+            changeConnection {
+                if (generation != expectedGeneration || !reconnectAllowed) return@changeConnection
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 // A new attempt may fail immediately; it must be allowed to schedule its own retry.
                 reconnectJob = null
                 retryCount++
@@ -332,6 +393,7 @@ class LiveDanmakuClient(
     private fun sendPacket(connection: Connection, packet: DanmakuProtocol.Packet) {
         if (activeConnection !== connection) return
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (connection.socket?.send(DanmakuProtocol.encode(packet).toByteString()) != true) {
             closeCurrentConnection()
             scheduleReconnect()
@@ -339,6 +401,8 @@ class LiveDanmakuClient(
     }
 
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val socket = connection.socket
         afterUnlock.add {
             if (socket?.send(DanmakuProtocol.encode(packet).toByteString()) != true) {
@@ -363,7 +427,10 @@ class LiveDanmakuClient(
         operations.forEach { it() }
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private fun startDecodeLoop() {
         if (decodeJob?.isActive == true) return
         decodeJob = scope.launch(workerDispatcher) {
@@ -372,11 +439,14 @@ class LiveDanmakuClient(
                 try {
                     val packets = DanmakuProtocol.decode(frame.data)
 <<<<<<< HEAD
+<<<<<<< HEAD
                     synchronized(connectionLock) {
                         for (packet in packets) {
                             if (activeConnection !== frame.connection) break
                             handlePacket(frame.connection, packet)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     for (packet in packets) {
                         if (!isActive) break
                         if (packet.operation == DanmakuProtocol.OP_AUTH_REPLY) {
@@ -391,7 +461,10 @@ class LiveDanmakuClient(
                                 }
                             }
                             if (!current) break
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         }
                     }
                 } catch (cancelled: CancellationException) {

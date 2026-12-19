@@ -54,11 +54,17 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -75,9 +81,13 @@ import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.util.localizedString
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 private const val TAG = "AdFilterPlugin"
 private const val AD_FILTER_CUSTOM_LIST_PREVIEW_LIMIT = 3
@@ -137,7 +147,10 @@ internal suspend fun <T> filterVideoTagMatches(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal suspend fun <T> filterVideoTagMatchesFromCache(
     items: List<T>,
     bvid: (T) -> String,
@@ -160,7 +173,10 @@ internal suspend fun <T> filterVideoTagMatchesCachedAndPrefetch(
         ?.filterVideoTagsCachedAndPrefetch(items, bvid, asVideoItem) ?: items
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /**
  * 🚫 去广告增强插件 v2.0
  *
@@ -197,6 +213,7 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
     private var config: AdFilterConfig = AdFilterConfig()
     private val filteredCount = java.util.concurrent.atomic.AtomicInteger(0)
 <<<<<<< HEAD
+<<<<<<< HEAD
     private val videoTagFilter = VideoTagFilter(
         loadTags = { bvid ->
             val response = NetworkModule.api.getVideoTags(bvid)
@@ -208,6 +225,8 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
 
     internal fun hasVideoTagRules(): Boolean = config.blockedTagKeywords.isNotEmpty()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private val _tagLookupUpdates = MutableSharedFlow<Unit>(
         extraBufferCapacity = 1,
         onBufferOverflow = BufferOverflow.DROP_OLDEST,
@@ -238,7 +257,10 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
     )
 
     internal fun hasVideoTagRules(): Boolean = config.blockedTagKeywords.any(String::isNotBlank)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     internal suspend fun <T> filterVideoTags(
         items: List<T>,
@@ -250,7 +272,10 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     internal suspend fun <T> filterVideoTagsFromCache(
         items: List<T>,
         bvid: (T) -> String,
@@ -273,7 +298,10 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
         recordFilteredItem(asVideoItem(item), AdFilterReasonType.TAG_KEYWORD, keyword)
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     //  配置版本号，用于检测是否需要重载
     @Volatile
     private var configVersion = 0
@@ -316,9 +344,13 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
     override suspend fun onDisable() {
         com.android.purebilibili.core.store.ContentFilterRules.setAdFilteringEnabled(false)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         videoTagFilter.cancelPending()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        videoTagFilter.cancelPending()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         Logger.d(TAG, "🔴 去广告增强已禁用，本次过滤了 ${filteredCount.getAndSet(0)} 条内容")
     }
 
@@ -538,12 +570,15 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
                     // 只有配置真的变了才更新
                     if (newConfig != config) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                         config = newConfig
                         configVersion++
                         Logger.d(TAG, " 配置已重载 v$configVersion: 拉黑UP主=${config.blockedUpNames}")
                     }
                 }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         val tagRulesChanged = newConfig.blockedTagKeywords != config.blockedTagKeywords
                         config = newConfig
                         configVersion++
@@ -555,7 +590,10 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
                 }
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             } catch (_: Exception) {
                 // 静默失败，使用现有配置
             }
@@ -732,10 +770,14 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
                 },
                 confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(
 =======
                     AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         onClick = {
                             if (inputText.isNotBlank()) {
                                 blockedUpNames = blockedUpNames + inputText.trim()
@@ -756,10 +798,14 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
                 },
                 dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(onClick = { showAddUpDialog = false; inputText = "" }) { AppText(stringResource(R.string.w15_cancel)) }
 =======
                     AppDialogAction(onClick = { showAddUpDialog = false; inputText = "" }) { AppText(stringResource(R.string.w15_cancel)) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(onClick = { showAddUpDialog = false; inputText = "" }) { AppText(stringResource(R.string.w15_cancel)) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
             )
         }
@@ -785,10 +831,14 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
                 },
                 confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(
 =======
                     AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         onClick = {
                             if (inputText.isNotBlank()) {
                                 val keyword = inputText.trim()
@@ -803,10 +853,14 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
                 },
                 dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(onClick = ::dismissKeywordDialog) { AppText(stringResource(R.string.w15_cancel)) }
 =======
                     AppDialogAction(onClick = ::dismissKeywordDialog) { AppText(stringResource(R.string.w15_cancel)) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(onClick = ::dismissKeywordDialog) { AppText(stringResource(R.string.w15_cancel)) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
             )
         }
@@ -1195,10 +1249,14 @@ private fun AdFilterRecordDetailDialog(
         },
         confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss) {
 =======
             AppDialogAction(onClick = onDismiss) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            AppDialogAction(onClick = onDismiss) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 AppText(stringResource(R.string.w15_got_it))
             }
         }

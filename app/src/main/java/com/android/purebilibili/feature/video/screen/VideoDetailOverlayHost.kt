@@ -251,9 +251,13 @@ import kotlin.math.roundToInt
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 @Composable
 internal fun VideoDetailFollowGroupDialog(
@@ -336,10 +340,14 @@ internal fun VideoDetailFollowGroupDialog(
         },
         confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppButton(
 =======
             AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 onClick = { viewModel.saveFollowGroupSelection() },
                 enabled = !isFollowGroupsLoading && !isSavingFollowGroups
             ) {
@@ -356,10 +364,14 @@ internal fun VideoDetailFollowGroupDialog(
         },
         dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(
 =======
             AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 onClick = { viewModel.dismissFollowGroupDialog() },
                 enabled = !isSavingFollowGroups
             ) {
@@ -493,10 +505,14 @@ internal fun VideoDetailQualitySwitchFailureDialog(
                 },
                 confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(
 =======
                     AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         onClick = {
                             com.android.purebilibili.core.util.LogCollector.exportAndShare(context)
                             dismissQualitySwitchFailureDialogAfterUserChoice()
@@ -507,10 +523,14 @@ internal fun VideoDetailQualitySwitchFailureDialog(
                 },
                 dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(onClick = { dismissQualitySwitchFailureDialogAfterUserChoice() }) {
 =======
                     AppDialogAction(onClick = { dismissQualitySwitchFailureDialogAfterUserChoice() }) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(onClick = { dismissQualitySwitchFailureDialogAfterUserChoice() }) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         AppText(stringResource(R.string.w10v_close))
                     }
                 }
@@ -1029,6 +1049,25 @@ internal fun DetachedVideoCommentThreadHost(
         onVideoClick = onNavigateToRelatedVideo,
         onSearchKeywordClick = onSearchKeywordClick,
         onOpenBilibiliLink = onOpenBilibiliLink,
+<<<<<<< HEAD
+=======
+        bpxVideoContextProvider = {
+            val info = (viewModel.uiState.value as? VideoPlaybackUiState.Success)?.info
+            if (info != null) {
+                com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext(
+                    bvid = info.bvid,
+                    aid = info.aid,
+                    cid = info.cid,
+                    title = info.title,
+                    desc = info.desc,
+                    ownerName = info.owner.name,
+                    ownerMid = info.owner.mid,
+                    durationSec = info.pages.firstOrNull { it.cid == info.cid }?.duration ?: 0L,
+                    url = if (info.bvid.isNotBlank()) "https://www.bilibili.com/video/${info.bvid}" else "",
+                )
+            } else null
+        },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         screenHeightPx = screenHeightPx,
         topReservedPx = topReservedPx.value,
         onTimestampClick = onTimestampClick,

@@ -87,19 +87,26 @@ fun stabilizeVideoFrameRateHz(previousHz: Float, nextHz: Float): Float {
 const val DANMAKU_REFRESH_FLOOR_HZ = 60f
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 播放时刷新率。自动和流畅使用当前分辨率的最高档；省电固定 60Hz。 */
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** IDLE releases the display request without stopping the renderer or its next wake-up. */
 enum class DanmakuRenderLoad { IDLE, ACTIVE, SPARSE }
 
 /** 播放时刷新率。自动依据负载和弹幕密度调整，流畅优先最高档，省电限制在 60fps。 */
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 enum class DanmakuRefreshPreference {
     AUTO,
     POWER_SAVING,
     SMOOTH,
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 /**
  * 弹幕播放期间的刷新率，不超过屏幕档位。
@@ -117,6 +124,8 @@ fun resolveDanmakuPlaybackRefreshRateHz(
         DanmakuRefreshPreference.AUTO,
         DanmakuRefreshPreference.SMOOTH -> pinnedDisplayRefreshRateHz
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 只在当前分辨率有匹配档位时选 90Hz，避免要求面板合成不存在的模式。 */
 fun resolveDanmakuPlaybackRefreshRateHz(
     pinnedDisplayRefreshRateHz: Float,
@@ -136,7 +145,10 @@ fun resolveDanmakuPlaybackRefreshRateHz(
             sparseDanmaku && supports90Hz -> minOf(peak, 90f)
             else -> peak
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 }
 

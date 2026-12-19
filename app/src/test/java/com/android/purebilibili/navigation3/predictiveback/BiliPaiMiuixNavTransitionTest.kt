@@ -3,10 +3,15 @@ package com.android.purebilibili.navigation3.predictiveback
 import kotlin.test.Test
 import kotlin.test.assertEquals
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
@@ -16,9 +21,13 @@ import top.yukonga.miuix.kmp.nav.transition.NavRole
 import top.yukonga.miuix.kmp.nav.transition.NavSettle
 import top.yukonga.miuix.kmp.nav.transition.NavSettlePhase
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import top.yukonga.miuix.kmp.nav.transition.NavSwipeEdge
 import top.yukonga.miuix.kmp.nav.transition.NavTransitionScope
 import top.yukonga.miuix.kmp.nav.transition.NavTransitions
@@ -94,7 +103,10 @@ class BiliPaiMiuixNavTransitionTest {
         assertEquals(0.5f, wrapped.scrimFraction(scope), 0.0001f)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun pagePresetClippingAvoidsAsymmetricLeadingClipOnVerticalLeftAndFadeStyles() {
@@ -130,5 +142,8 @@ class BiliPaiMiuixNavTransitionTest {
         val commit = transition.motion.commit as NavSettleSpec.Tween
         assertEquals(SCALE_COMMIT_DURATION_MILLIS, commit.durationMillis)
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

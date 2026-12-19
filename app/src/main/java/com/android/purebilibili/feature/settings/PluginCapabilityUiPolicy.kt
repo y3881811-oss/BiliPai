@@ -1,10 +1,14 @@
 package com.android.purebilibili.feature.settings
 
+<<<<<<< HEAD
 import com.android.purebilibili.core.plugin.ExternalPluginInstallDecision
 import com.android.purebilibili.plugin.sdk.PluginCapability
 import com.android.purebilibili.core.plugin.kotlinpkg.ExternalKotlinPluginPayloadEntry
 import com.android.purebilibili.core.plugin.kotlinpkg.ExternalKotlinPluginPayloadType
 import com.android.purebilibili.core.plugin.kotlinpkg.InstalledExternalPluginPackage
+=======
+import com.android.purebilibili.plugin.sdk.PluginCapability
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.plugin.skin.InstalledUiSkinPackage
 import com.android.purebilibili.core.plugin.skin.UiSkinManifest
 import com.android.purebilibili.core.plugin.skin.UiSkinPackagePreview
@@ -19,6 +23,7 @@ data class PluginCapabilityUiModel(
     val requiresExplicitApproval: Boolean
 )
 
+<<<<<<< HEAD
 data class ExternalPluginInstallPreviewUiModel(
     val title: String,
     val subtitle: String,
@@ -53,6 +58,8 @@ data class InstalledExternalPluginPackageUiModel(
     val grantedCapabilityLabels: List<String>
 )
 
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 data class UiSkinPackagePreviewUiModel(
     val title: String,
     val subtitle: String,
@@ -133,6 +140,7 @@ fun resolveJsonRulePluginCapabilities(type: String): Set<PluginCapability> {
     }
 }
 
+<<<<<<< HEAD
 fun buildExternalPluginInstallPreview(
     decision: ExternalPluginInstallDecision
 ): ExternalPluginInstallPreviewUiModel {
@@ -195,6 +203,8 @@ fun buildInstalledExternalPluginUiModels(
         }
 }
 
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 fun buildUiSkinPackagePreview(
     preview: UiSkinPackagePreview
 ): UiSkinPackagePreviewUiModel {

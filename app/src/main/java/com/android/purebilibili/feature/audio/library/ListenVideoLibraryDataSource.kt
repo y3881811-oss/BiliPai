@@ -149,6 +149,7 @@ internal class ListenVideoLibraryLoader(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     suspend fun loadAlbumPreviewCovers(
         albums: List<ListenVideoAlbum>
     ): Map<Long, String> {
@@ -174,13 +175,18 @@ internal class ListenVideoLibraryLoader(
         return coversBySeason
     }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     suspend fun loadAlbumPreviewCover(seasonId: Long, failedUrl: String): Result<String?> =
         requestAlbumPage(seasonId, 1).map { data ->
             (sequenceOf(data.info?.cover.orEmpty()) + data.medias.orEmpty().asSequence().map { it.cover })
                 .map { it.trim() }
                 .firstOrNull { it.isNotEmpty() && it != failedUrl }
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     suspend fun loadPlaylistPreviewCovers(
         folders: List<FavFolder>

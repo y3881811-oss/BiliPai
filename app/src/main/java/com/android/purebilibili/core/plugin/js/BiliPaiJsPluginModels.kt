@@ -192,7 +192,11 @@ fun resolveBiliPaiJsMediaStreams(item: BiliPaiJsMediaItem): List<BiliPaiJsMediaS
 }
 
 fun validateBiliPaiJsPluginManifest(manifest: BiliPaiJsPluginManifest): String? {
+<<<<<<< HEAD
     if (!pluginIdRegex.matches(manifest.id)) {
+=======
+    if (manifest.id == "." || manifest.id == ".." || !pluginIdRegex.matches(manifest.id)) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         return localizedString(R.string.w17_js_bad_id, "JS 插件 ID 格式无效，仅支持字母数字/._-")
     }
     if (manifest.title.isBlank()) {

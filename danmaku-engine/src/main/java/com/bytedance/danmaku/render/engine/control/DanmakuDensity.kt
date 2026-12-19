@@ -12,9 +12,21 @@ internal class DanmakuDensity {
     private var sparseSinceMs = -1L
 
     fun update(visibleCount: Int, renderTimeMs: Long, nextFrameDelayMs: Long = 0L) {
+<<<<<<< HEAD
         // 空场时可能不再有绘制回调。沿用渲染器的唤醒计划，不为判断空闲额外请求帧。
         if (visibleCount == 0 && nextFrameDelayMs != 0L) {
             if (nextFrameDelayMs < 0L || nextFrameDelayMs >= SPARSE_WINDOW_MS) reset()
+=======
+        // 空场时可能不再有绘制回调。沿用渲染器的唤醒计划，不为判断空闲额外请求帧；
+        // 短间隔（< 3s）从 IDLE 提前唤醒到 ACTIVE，避免临近弹幕出现时才切换显示模式。
+        if (visibleCount == 0 && nextFrameDelayMs != 0L) {
+            if (nextFrameDelayMs < 0L || nextFrameDelayMs >= SPARSE_WINDOW_MS) {
+                reset()
+            } else if (load.value == DanmakuRenderLoad.IDLE) {
+                sparseSinceMs = -1L
+                load.value = DanmakuRenderLoad.ACTIVE
+            }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             return
         }
         if (visibleCount >= 6) {

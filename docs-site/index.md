@@ -10,7 +10,11 @@ hero:
       text: "打开在线校验扫码台"
       link: /playground
     - theme: alt
+<<<<<<< HEAD
       text: "浏览六大成品食谱"
+=======
+      text: "浏览八个成品食谱"
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
       link: /cookbook/
     - theme: alt
       text: "获取 AI 上下文 (llms-full)"
@@ -70,7 +74,11 @@ hero:
 
 <section class="bpx-section">
   <div class="bpx-section-eyebrow">Starter Cookbook · 成品样板库</div>
+<<<<<<< HEAD
   <h2 class="bpx-section-heading">六大明星成品食谱</h2>
+=======
+  <h2 class="bpx-section-heading">八个明星成品食谱</h2>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
   <p class="bpx-section-lead">每一道食谱都是完整可运行的 <code>.bpx</code> 实战样板。点开即可在工坊修改参数生成你的专属二维码，或复制 AI 改写模板衍生新玩法。</p>
 
   <CookbookGrid />

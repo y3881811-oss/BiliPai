@@ -3,10 +3,15 @@ package com.android.purebilibili.feature.bangumi
 import com.android.purebilibili.data.model.response.BangumiDetail
 import com.android.purebilibili.data.model.response.BangumiEpisode
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.model.response.UserStatus
 import com.android.purebilibili.data.model.response.WatchProgress
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.data.model.response.UserStatus
+import com.android.purebilibili.data.model.response.WatchProgress
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -14,7 +19,10 @@ import kotlin.test.assertTrue
 
 class BangumiResumePolicyTest {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     @Test
     fun `current episode prefers route then progress then first episode`() {
         val detail = BangumiDetail(
@@ -40,7 +48,10 @@ class BangumiResumePolicyTest {
             )
         )
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun `bangumi heartbeat allows initial zero progress while playing`() {

@@ -69,4 +69,17 @@ class SearchTopBarLayoutPolicyTest {
             )
         )
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun clearButtonEndPadding_centersIconInCapsuleEndCap() {
+        // MD3 / Glass: 40dp capsule, 32dp clear button -> 4dp end padding (center at 20dp).
+        assertEquals(4f, resolveSearchInputClearEndPaddingDp(inputHeightDp = 40, clearButtonSizeDp = 32f))
+        // Miuix: 45dp capsule, 40dp clear button -> 2.5dp end padding (center at 22.5dp).
+        assertEquals(2.5f, resolveSearchInputClearEndPaddingDp(inputHeightDp = 45, clearButtonSizeDp = 40f))
+        // Clamped when button is close to or larger than capsule height.
+        assertEquals(2f, resolveSearchInputClearEndPaddingDp(inputHeightDp = 40, clearButtonSizeDp = 40f))
+    }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

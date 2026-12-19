@@ -15,10 +15,14 @@ class HomeCoverRequestPolicyTest {
         val source = resolveHomeCoverImageSource(video, false, spec)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("${video.pic}@640w.webp", source.url)
 =======
         assertEquals("${video.pic}@640w_400h_1c.webp", source.url)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        assertEquals("${video.pic}@640w_400h_1c.webp", source.url)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         assertEquals(resolveVideoCardCoverCacheKey(video, false, spec), source.cacheKey)
         assertTrue(source.cacheKey.endsWith("source_640x400"))
     }
@@ -91,10 +95,14 @@ class HomeCoverRequestPolicyTest {
             )
             assertEquals(HomeCoverRequestSpec(240, height), spec)
 <<<<<<< HEAD
+<<<<<<< HEAD
             assertEquals("$url@240w.webp", spec.resolveUrl(url))
 =======
             assertEquals("$url@240w_${height}h_1c.webp", spec.resolveUrl(url))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            assertEquals("$url@240w_${height}h_1c.webp", spec.resolveUrl(url))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             spec.cacheKeySuffix
         }
         assertEquals(cases.size, cacheKeys.toSet().size)

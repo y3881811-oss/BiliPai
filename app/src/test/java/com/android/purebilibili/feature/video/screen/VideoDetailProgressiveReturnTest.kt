@@ -31,17 +31,23 @@ class VideoDetailProgressiveReturnTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun commitAndCancelUseTheSameDepthWithoutRestartingTheReveal() {
         for (depth in listOf(1f, 0.9f, 0.6f, 0.2f, 0f)) {
             assertEquals(frame(depth), frame(depth, restoring = true))
         }
         assertEquals(VideoDetailReturnMediaFrame(0f, 1f), frame(1f, restoring = true))
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun uncommittedGestureKeepsTheCurrentMediaUntilReturnCommits() {
         for (depth in listOf(1f, 0.9f, 0.6f, 0.2f, 0f)) {
             assertEquals(VideoDetailReturnMediaFrame(0f, 1f), frame(depth, restoring = true))
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     @Test

@@ -11,15 +11,21 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.PlayCircleOutline
 import androidx.compose.material.icons.outlined.Subtitles
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.TextMeasurer
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -34,11 +40,17 @@ import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.feedContentTypography
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 // 共享空格布局缓存，测量参数仍取卡片所在的字体、密度和书写方向。
 internal val LocalVideoStatTextMeasurer = compositionLocalOf<TextMeasurer?> { null }
 
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+// 共享空格布局缓存，测量参数仍取卡片所在的字体、密度和书写方向。
+internal val LocalVideoStatTextMeasurer = compositionLocalOf<TextMeasurer?> { null }
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /**
  * Shared statistics row for every horizontal video card.
  *
@@ -59,6 +71,7 @@ internal fun HorizontalVideoStatRow(
 ) {
     if (com.android.purebilibili.core.ui.LocalAppThemeConfig.current.focusViewingHideStatsEnabled) return
 <<<<<<< HEAD
+<<<<<<< HEAD
     val textMeasurer = rememberTextMeasurer(cacheSize = 1)
     val spacing = with(LocalDensity.current) {
         textMeasurer.measure(" ", style = textStyle, maxLines = 1).size.width.toDp()
@@ -70,6 +83,8 @@ internal fun HorizontalVideoStatRow(
             }
             if (danmakuText.isNotBlank()) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val hasPlay = playText.isNotBlank()
     val hasDanmaku = danmakuText.isNotBlank()
     val spacing = if (hasPlay && hasDanmaku) {
@@ -93,7 +108,10 @@ internal fun HorizontalVideoStatRow(
                 HorizontalVideoStatItem(playIcon, playText, Modifier.weight(1f, fill = false), contentColor, textStyle, constrainText = true)
             }
             if (hasDanmaku) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 HorizontalVideoStatItem(danmakuIcon, danmakuText, Modifier.weight(1f, fill = false), contentColor, textStyle, constrainText = true)
             }
         }
@@ -106,10 +124,14 @@ internal fun HorizontalVideoStatRow(
         verticalArrangement = Arrangement.spacedBy(HORIZONTAL_VIDEO_STAT_WRAP_SPACING_DP.dp),
     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (playText.isNotBlank()) {
 =======
         if (hasPlay) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        if (hasPlay) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             HorizontalVideoStatItem(
                 icon = playIcon,
                 text = playText,
@@ -118,10 +140,14 @@ internal fun HorizontalVideoStatRow(
             )
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (danmakuText.isNotBlank()) {
 =======
         if (hasDanmaku) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        if (hasDanmaku) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             HorizontalVideoStatItem(
                 icon = danmakuIcon,
                 text = danmakuText,

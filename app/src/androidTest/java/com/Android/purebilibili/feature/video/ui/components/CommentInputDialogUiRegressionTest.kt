@@ -23,6 +23,10 @@ import com.android.purebilibili.data.model.response.EmotePackage
 import com.android.purebilibili.feature.video.viewmodel.CommentComposerDraft
 import com.android.purebilibili.feature.video.viewmodel.CommentComposerDraftState
 import kotlin.math.abs
+<<<<<<< HEAD
+=======
+import org.junit.Assert.assertEquals
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -64,6 +68,47 @@ class CommentInputDialogUiRegressionTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun sendUsesLatestTextAndCurrentTargetAfterSwitchingToReply() {
+        val target = mutableStateOf("root")
+        val sent = mutableListOf<Triple<String, String, Boolean>>()
+        val publish = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
+            .targetContext.getString(com.android.purebilibili.R.string.w10v_publish)
+        composeRule.setContent {
+            val key = target.value
+            MaterialTheme {
+                CommentInputDialog(
+                    visible = true,
+                    draftKey = key,
+                    replyToName = if (key == "root") null else "甲",
+                    initialSyncToDynamic = true,
+                    showSyncToDynamic = key == "root",
+                    onDismiss = {},
+                    onSend = { text, _, sync -> sent.add(Triple(key, text, sync)) },
+                )
+            }
+        }
+        val editor = composeRule.onNodeWithTag("comment_composer_input")
+        composeRule.onNodeWithText(publish).assertIsNotEnabled()
+        editor.performTextReplacement("初稿")
+        editor.performTextReplacement("  评论正文  ")
+        composeRule.onNodeWithText(publish).performTouchInput { click() }
+        composeRule.runOnIdle {
+            assertEquals(Triple("root", "评论正文", true), sent.single())
+            target.value = "reply"
+        }
+        editor.assertTextEquals("")
+        editor.performTextReplacement("回复正文")
+        composeRule.onNodeWithText(publish).performTouchInput { click() }
+        composeRule.runOnIdle {
+            assertEquals(2, sent.size)
+            assertEquals(Triple("reply", "回复正文", false), sent.last())
+        }
+    }
+
+    @Test
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun replySessions_restoreTheirOwnDraftAndClearOnlyThePublishedReply() {
         val drafts = mutableStateOf(CommentComposerDraftState().open())
         val target = mutableStateOf(20L)

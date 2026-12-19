@@ -8,17 +8,25 @@ import android.provider.Settings
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.awaitVerticalTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.drag
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.gestures.horizontalDrag
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.foundation.gestures.horizontalDrag
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.gestures.verticalDrag
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.*
@@ -87,6 +95,7 @@ class PlayerGestureState(
     var currentBrightness by mutableFloatStateOf(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         try {
             Settings.System.getInt(context.contentResolver, Settings.System.SCREEN_BRIGHTNESS) / 255f
         } catch (e: Exception) { 0.5f }
@@ -98,6 +107,10 @@ class PlayerGestureState(
         com.android.purebilibili.core.util.SystemBrightnessController
             .readSystemBrightnessFraction(context)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        com.android.purebilibili.core.util.SystemBrightnessController
+            .readSystemBrightnessFraction(context)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     )
     
     /**
@@ -324,9 +337,13 @@ suspend fun PointerInputScope.detectPlayerTapGestures(
     captureSingleTap: (Offset) -> com.android.purebilibili.danmaku.engine.DanmakuClickCapture? = { null },
     onLongPress: ((Offset) -> Unit)? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onLongPressDrag: ((position: Offset, delta: Offset) -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    onLongPressDrag: ((position: Offset, delta: Offset) -> Unit)? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     onPressEnd: () -> Unit = {},
     detectDoubleTap: Boolean = true,
 ) {
@@ -358,9 +375,12 @@ suspend fun PointerInputScope.detectPlayerTapGestures(
                             onLongPress(down.position)
                             // The speed gesture owns this press until every finger is released.
 <<<<<<< HEAD
+<<<<<<< HEAD
                             do {
                                 val event = awaitPointerEvent()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             var trackedPointerId = down.id
                             do {
                                 val event = awaitPointerEvent()
@@ -374,7 +394,10 @@ suspend fun PointerInputScope.detectPlayerTapGestures(
                                         }
                                     }
                                 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 event.changes.forEach { it.consume() }
                             } while (event.changes.any { it.pressed })
                         } else {
@@ -474,6 +497,7 @@ internal suspend fun PointerInputScope.detectEdgeSafeDragGestures(
         } while (drag != null && !drag.isConsumed)
         if (drag != null) {
 <<<<<<< HEAD
+<<<<<<< HEAD
             onDragStart(down.position)
             onDrag(drag, overSlop)
             if (
@@ -486,6 +510,8 @@ internal suspend fun PointerInputScope.detectEdgeSafeDragGestures(
             } else {
                 onDragCancel()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             var completed = false
             onDragStart(down.position)
             try {
@@ -556,7 +582,10 @@ internal suspend fun PointerInputScope.detectEdgeSafeHorizontalDragGestures(
                 if (!completed) {
                     onDragCancel()
                 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         }
     }
@@ -587,6 +616,7 @@ internal suspend fun PointerInputScope.detectEdgeSafeVerticalDragGestures(
         } while (drag != null && !drag.isConsumed)
         if (drag != null) {
 <<<<<<< HEAD
+<<<<<<< HEAD
             onDragStart(down.position)
             onVerticalDrag(drag, overSlop)
             if (
@@ -599,6 +629,8 @@ internal suspend fun PointerInputScope.detectEdgeSafeVerticalDragGestures(
             } else {
                 onDragCancel()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             var completed = false
             onDragStart(down.position)
             try {
@@ -619,7 +651,10 @@ internal suspend fun PointerInputScope.detectEdgeSafeVerticalDragGestures(
                 if (!completed) {
                     onDragCancel()
                 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         }
     }

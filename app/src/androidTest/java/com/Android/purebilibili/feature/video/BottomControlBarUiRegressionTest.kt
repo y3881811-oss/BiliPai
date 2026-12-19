@@ -20,10 +20,15 @@ import com.android.purebilibili.core.theme.LocalAppUiStyle
 import com.android.purebilibili.core.ui.AppThemeConfig
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.ui.overlay.BindTabletopDetailControls
 import com.android.purebilibili.feature.video.ui.overlay.TabletopDetailControls
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.feature.video.ui.overlay.BindTabletopDetailControls
+import com.android.purebilibili.feature.video.ui.overlay.TabletopDetailControls
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.video.ui.overlay.BottomControlBar
 import com.android.purebilibili.feature.video.ui.overlay.PlayerProgress
 import com.android.purebilibili.feature.video.screen.ContinuousPlayerOrientationRequest
@@ -43,7 +48,10 @@ class BottomControlBarUiRegressionTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun tabletopControlsFollowTheCurrentEpisodeAndDetachWhenLeavingThePane() {
         val host = TabletopDetailControls()
         val episode = mutableStateOf(1)
@@ -77,7 +85,10 @@ class BottomControlBarUiRegressionTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun replacementPlaybackButtonTogglesAndDisappearsWhenCenterControlIsRestored() {
         val playing = mutableStateOf(false)
         val showReplacement = mutableStateOf(true)

@@ -9,7 +9,10 @@ import com.android.purebilibili.core.theme.calculateContrastRatio
 import com.materialkolor.hct.Hct
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private const val WALLPAPER_TONE_CACHE_MAX_ENTRIES = 16
 
 private data class NeutralFrostedCardTintCacheKey(
@@ -69,7 +72,10 @@ private object WallpaperCardToneCache {
     }
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 保留壁纸色相，限制色度，并为当前主题的标题、元数据留出可读明度。 */
 internal fun resolveWallpaperCardTint(
     wallpaperColor: Color,
@@ -130,6 +136,7 @@ internal fun resolveWallpaperCardTint(
     }
     val minimumAlpha = when {
 <<<<<<< HEAD
+<<<<<<< HEAD
         backdropColorBounds != null -> 0.24f
         isDataSaverActive -> 0.76f
         else -> 0.36f
@@ -138,6 +145,11 @@ internal fun resolveWallpaperCardTint(
         isDataSaverActive -> 0.76f
         else -> if (dark) 0.44f else 0.36f
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        backdropColorBounds != null -> if (dark) 0.36f else 0.24f
+        isDataSaverActive -> 0.76f
+        else -> if (dark) 0.44f else 0.36f
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
     if (readableAt(minimumAlpha)) return toned.copy(alpha = minimumAlpha)
     var failingAlpha = minimumAlpha
@@ -156,6 +168,7 @@ internal fun resolveNeutralFrostedCardTint(
     subtitleColor: Color,
     backdropColorBounds: WallpaperBackdropColorBounds? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Color = resolveWallpaperCardTint(
     wallpaperColor = defaultContainerColor,
     defaultContainerColor = defaultContainerColor,
@@ -166,6 +179,8 @@ internal fun resolveNeutralFrostedCardTint(
     backdropColorBounds = backdropColorBounds,
 )
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ): Color = WallpaperCardToneCache.getOrComputeNeutral(
     NeutralFrostedCardTintCacheKey(
         defaultContainerColor = defaultContainerColor,
@@ -184,7 +199,10 @@ internal fun resolveNeutralFrostedCardTint(
         backdropColorBounds = backdropColorBounds,
     )
 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 /** 保留封面色相，限制信息区色度，并为主题文字保留对比度。 */
 internal fun resolveCoverCardTint(
@@ -203,10 +221,14 @@ internal fun resolveCoverCardTint(
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 在壁纸或主题变化时预先调色；滚动绘制只在这些色点之间插值。 */
 =======
 /** 在壁纸或主题变化时预先调色；滚动绘制只在这些色点之间插值，新卡组合直接复用缓存。 */
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+/** 在壁纸或主题变化时预先调色；滚动绘制只在这些色点之间插值，新卡组合直接复用缓存。 */
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun resolveWallpaperCardSurfacePalette(
     palette: WallpaperPalette,
     defaultContainerColor: Color,
@@ -216,8 +238,11 @@ internal fun resolveWallpaperCardSurfacePalette(
     isDataSaverActive: Boolean,
     backdropColorBounds: WallpaperBackdropColorBounds? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): WallpaperPalette {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ): WallpaperPalette = WallpaperCardToneCache.getOrComputeSurfacePalette(
     WallpaperCardSurfacePaletteCacheKey(
         topColor = palette.topColor,
@@ -232,7 +257,10 @@ internal fun resolveWallpaperCardSurfacePalette(
         backdropColorBounds = backdropColorBounds,
     ),
 ) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val colors = mutableMapOf<Color, Color>()
     fun surface(color: Color): Color = colors.getOrPut(color) {
         resolveWallpaperCardTint(
@@ -246,10 +274,14 @@ internal fun resolveWallpaperCardSurfacePalette(
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     return WallpaperPalette(
 =======
     WallpaperPalette(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    WallpaperPalette(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         topColor = surface(palette.topColor),
         bottomColor = surface(palette.bottomColor),
         dominantColor = surface(palette.dominantColor),

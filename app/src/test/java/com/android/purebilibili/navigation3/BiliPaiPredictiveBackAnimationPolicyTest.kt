@@ -11,7 +11,10 @@ import org.junit.Test
 class BiliPaiPredictiveBackAnimationPolicyTest {
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun relatedHorizontalReturnParksCoverBeforeText() {
         // 横排推荐的实况与封面互补；信息区出现前封面已回到左侧。
         for (step in 0..100) {
@@ -57,7 +60,10 @@ class BiliPaiPredictiveBackAnimationPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun `aosp predictive release settles without a long post-gesture tail`() {
         assertTrue(AOSP_PREDICTIVE_COMMIT_DURATION_MILLIS <= 250)
     }

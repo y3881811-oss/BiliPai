@@ -8,9 +8,13 @@ import com.android.purebilibili.data.repository.LIVE_SEARCH_PAGE_SIZE
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.toUserFriendlyMessage
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.util.toUserFriendlyMessage
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.launch
 import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
@@ -70,17 +74,23 @@ internal class LiveSearchResults<T> {
                 .onSuccess { (newItems, count) ->
                     requests.succeed(request)
 <<<<<<< HEAD
+<<<<<<< HEAD
                     items = (if (reset) newItems else items + newItems).distinctBy(itemKey)
                     if (reset || count != null) total = count
                     nextPage = request.page + 1
                     hasMore = newItems.isNotEmpty() && (
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     val previousSize = items.size
                     items = (if (reset) newItems else items + newItems).distinctBy(itemKey)
                     if (reset || count != null) total = count
                     nextPage = request.page + 1
                     hasMore = newItems.isNotEmpty() && (reset || items.size > previousSize) && (
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         total?.let { items.size < it }
                             ?: (newItems.size == LIVE_SEARCH_PAGE_SIZE)
                         )
@@ -88,12 +98,17 @@ internal class LiveSearchResults<T> {
                 .onFailure {
                     requests.fail(request)
 <<<<<<< HEAD
+<<<<<<< HEAD
                     if (reset) error = it.message ?: localizedString(R.string.w12_live_search_failed, "直播搜索失败")
                     else moreError = it.message ?: localizedString(R.string.w12_load_more_failed, "加载更多失败")
 =======
                     if (reset) error = it.toUserFriendlyMessage(localizedString(R.string.w12_live_search_failed, "直播搜索失败"))
                     else moreError = it.toUserFriendlyMessage(localizedString(R.string.w12_load_more_failed, "加载更多失败"))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    if (reset) error = it.toUserFriendlyMessage(localizedString(R.string.w12_live_search_failed, "直播搜索失败"))
+                    else moreError = it.toUserFriendlyMessage(localizedString(R.string.w12_load_more_failed, "加载更多失败"))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
             loading = false
             loadingMore = false

@@ -70,9 +70,13 @@ import com.android.purebilibili.core.util.FormatUtils
 import com.android.purebilibili.core.util.responsiveContentWidth
 import com.android.purebilibili.data.model.response.FavFolder
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.navigation3.rememberSystemWindowNavigationControl
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.navigation3.rememberSystemWindowNavigationControl
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 
@@ -203,28 +207,40 @@ private fun FavoriteFolderCard(
     )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val shape = AppShapes.container(ContainerLevel.Card)
     val control = rememberSystemWindowNavigationControl(
         target = if (transitionEnabled && !selectionMode) favoriteFolderDetailKey(folder) else null,
         shape = shape,
         onClick = onClick,
     )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     androidx.compose.foundation.layout.Row(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 96.dp)
 <<<<<<< HEAD
+<<<<<<< HEAD
             .clip(AppShapes.container(ContainerLevel.Card))
             .semantics { if (selectionMode) this.selected = selected }
             .appCombinedClickable(onClick = appActionWithFeedback(onClick), onLongClick = onLongClick)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .then(control.modifier)
             .clip(shape)
             .semantics { if (selectionMode) this.selected = selected }
             .appCombinedClickable(onClick = appActionWithFeedback(control.onClick), onLongClick = onLongClick)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .padding(vertical = AppSpacingTokens.ExtraSmall),
         horizontalArrangement = Arrangement.Start,
     ) {
@@ -258,17 +274,23 @@ private fun FavoriteFolderCard(
             }
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
         Box(
             modifier = Modifier
                 .width(150.dp)
                 .aspectRatio(16f / 10f)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
         Box(
             modifier = Modifier
                 .width(150.dp)
                 .aspectRatio(coverAspectRatio)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 .clip(AppShapes.mediaCover())
                 .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center,
@@ -279,10 +301,14 @@ private fun FavoriteFolderCard(
                     model = FormatUtils.fixImageUrl(coverUrl),
                     contentDescription = folder.title,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     contentScale = ContentScale.Crop,
 =======
                     contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     modifier = Modifier.fillMaxSize(),
                 )
             } else {

@@ -34,16 +34,22 @@ import coil3.memory.MemoryCache
 import coil3.request.ImageRequest
 import com.android.purebilibili.core.store.DataSaverState
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.util.withBiliImageQuality
 import com.android.purebilibili.feature.home.LocalHomeCardCoverLoadingAllowed
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCardScrolling
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.util.BiliImageQualityPolicy
 import com.android.purebilibili.core.util.withBiliImageQuality
 import com.android.purebilibili.feature.home.LocalHomeCardCoverLoadingAllowed
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCardScrolling
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCardTransitionRunning
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 /** 页面覆盖、滚动及返回时频繁切换，只使实际读取加载许可的组件失效。 */
 internal val LocalPageImageLoadingAllowed = compositionLocalOf { true }
@@ -111,24 +117,33 @@ private fun PageAwareAsyncImageContent(
     val resolvedImageLoader = imageLoader ?: context.imageLoader
     val imageSettings = LocalContentImageSettings.current
 <<<<<<< HEAD
+<<<<<<< HEAD
     val imageFilter = colorFilter ?: rememberContentImageDimFilter(dimInDarkTheme)
     // 请求和暂停时的缓存回放使用同一质量身份，避免返回列表时丢失封面占位。
     val dataSaver by remember(context) { DataSaverState.get(context).active }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val imageFilter = colorFilter ?: rememberContentImageDimFilter(enabled = true)
     // 请求和暂停时的缓存回放使用同一质量身份，避免返回列表时丢失封面占位。
     val dataSaver by remember(context) { DataSaverState.get(context).active }
     val dataSaverCoverCap = dataSaver &&
         imageSettings.preferLowQualityCoverInDataSaver &&
         (dimInDarkTheme || colorFilter != null || contentScale == ContentScale.Crop)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // 首页淡入由实际网络结果与可见性控制，不把滚动/动画许可作为请求 key。
     // 关闭 Coil 淡入，避免缓存回放重播；其他列表继续使用各自的淡入配置。
     val homeFeedImage = LocalHomeCardCoverLoadingAllowed.current != null
     val homeCardScrolling = if (homeFeedImage) LocalHomeCardScrolling.current else null
 <<<<<<< HEAD
+<<<<<<< HEAD
     val request = remember(model, dataSaver, imageSettings.listQuality, homeFeedImage, context) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val homeTransition = if (homeFeedImage) LocalHomeCardTransitionRunning.current else null
     val request = remember(
         model,
@@ -138,20 +153,29 @@ private fun PageAwareAsyncImageContent(
         homeFeedImage,
         context,
     ) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val source = model as? ImageRequest
             ?: if (model != null) ImageRequest.Builder(context).data(model).build() else null
         source?.withBiliImageQuality(
             dataSaver = dataSaver,
             listQuality = imageSettings.listQuality,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             maxWidthPx = if (dataSaverCoverCap) {
                 BiliImageQualityPolicy.DATA_SAVER_COVER_MAX_WIDTH_PX
             } else {
                 null
             },
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             disableCrossfade = homeFeedImage,
         )
     }
@@ -179,18 +203,24 @@ private fun PageAwareAsyncImageContent(
             com.android.purebilibili.core.ui.rememberVisualWorkActive() &&
             LocalLifecycleOwner.current.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
 <<<<<<< HEAD
+<<<<<<< HEAD
             homeCardScrolling?.value != true
         LaunchedEffect(reveal, revealAllowed) {
             reveal.finish(revealAllowed)
         }
         Modifier.graphicsLayer { this.alpha = reveal.alpha }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             homeCardScrolling?.value != true && homeTransition?.value != true
         LaunchedEffect(reveal, revealAllowed) {
             reveal.finish(revealAllowed)
         }
         if (revealAllowed) Modifier.graphicsLayer { this.alpha = reveal.alpha } else Modifier
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     } else Modifier
     val retainedImage = slot.retained
     // A cached placeholder can already be visible before onSuccess, or this slot
@@ -198,6 +228,7 @@ private fun PageAwareAsyncImageContent(
     // identity; pausing must not discard a decoded cover or start another request.
     val cachedImage = remember(
         imageKey, request?.memoryCacheKey, request?.memoryCacheKeyExtras, request?.memoryCachePolicy,
+<<<<<<< HEAD
 <<<<<<< HEAD
         resolvedImageLoader, loadingAllowed, slot,
     ) {
@@ -207,6 +238,11 @@ private fun PageAwareAsyncImageContent(
     ) {
         if (!loadingAllowed && retainedImage == null && request?.memoryCachePolicy?.readEnabled == true) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        resolvedImageLoader, loadingAllowed, slot, retainedImage,
+    ) {
+        if (!loadingAllowed && retainedImage == null && request?.memoryCachePolicy?.readEnabled == true) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val lookupKey = resolvedMemoryCacheKey[0]
                 ?: request.memoryCacheKey?.let { MemoryCache.Key(it, request.memoryCacheKeyExtras) }
             lookupKey?.let { key ->
@@ -264,17 +300,23 @@ private fun PageAwareAsyncImageContent(
                         resolvedMemoryCacheKey[0] = state.result.memoryCacheKey
                         resource.image?.let { image ->
 <<<<<<< HEAD
+<<<<<<< HEAD
                             val allowRevealAtSuccess = loadingAllowed &&
                                 Snapshot.withoutReadObservation { homeCardScrolling?.value != true }
                             reveal?.onSuccess(state.result.dataSource, allowRevealAtSuccess)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             reveal?.onSuccess(
                                 state.result.dataSource,
                                 motionAllowed = loadingAllowed && Snapshot.withoutReadObservation {
                                     homeCardScrolling?.value != true && homeTransition?.value != true
                                 },
                             )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             slot.retain(resource)
                             onSuccess?.invoke(state.copy(result = state.result.copy(image = image)))
                         }
