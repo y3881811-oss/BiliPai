@@ -53,7 +53,10 @@ internal fun resolveSearchEmptyStateCopy(
     )
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 internal fun externalVideoSearchUrl(reason: SearchEmptyStateReason, type: SearchType, query: String): String? {
     if (reason != SearchEmptyStateReason.NO_RESULTS || query.isBlank() ||
@@ -62,4 +65,7 @@ internal fun externalVideoSearchUrl(reason: SearchEmptyStateReason, type: Search
     val encoded = java.net.URLEncoder.encode("site:www.bilibili.com/video/ ${query.trim()}", "UTF-8")
     return "https://www.bing.com/search?q=$encoded"
 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

@@ -14,12 +14,16 @@ import coil3.toBitmap
 import coil3.imageLoader
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import coil3.request.Disposable
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 import coil3.request.Disposable
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import coil3.request.Disposable
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import coil3.request.ImageRequest
 import com.android.purebilibili.danmaku.engine.DanmakuItem
 import com.android.purebilibili.feature.live.components.DanmakuEmoticonMapper
@@ -48,6 +52,7 @@ fun createBitmapDanmaku(
     // Worker rasterization defers image callbacks until the base bitmap is fully painted.
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     deferredImageRequests: MutableList<() -> Unit>? = null,
     onUpdate: () -> Unit
 =======
@@ -60,6 +65,11 @@ fun createBitmapDanmaku(
     onBitmapUpdated: ((DanmakuItem, Bitmap) -> Unit)? = null,
     onUpdate: () -> Unit = {}
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    deferredImageRequests: MutableList<() -> Disposable>? = null,
+    onBitmapUpdated: ((DanmakuItem, Bitmap) -> Unit)? = null,
+    onUpdate: () -> Unit = {}
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ): DanmakuItem {
     // 1. 解析文本
     val segments = parseSegments(text, enableEmoticon, extraEmotes)
@@ -114,10 +124,13 @@ fun createBitmapDanmaku(
     val canvas = Canvas(bitmap)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     // 先创建引擎无关的位图弹幕对象，异步表情到达时用不可变位图副本替换而不是原地改写像素。
     val danmakuItem = DanmakuItem().apply {
@@ -129,9 +142,12 @@ fun createBitmapDanmaku(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // 4. 绘制内容
     try {
         drawContent(
@@ -146,19 +162,25 @@ fun createBitmapDanmaku(
             canvasHeight = heightInt,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             onUpdate = onUpdate,
             targetBitmap = bitmap,
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             danmakuItem = danmakuItem,
             onBitmapUpdated = onBitmapUpdated,
             onUpdate = onUpdate,
             initialBitmap = bitmap,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             deferredImageRequests = deferredImageRequests,
             extraEmotes = extraEmotes,
             emoteWidth = ::emoteWidth,
@@ -166,6 +188,7 @@ fun createBitmapDanmaku(
     } catch (e: Exception) {
         android.util.Log.e("Probe", "❌ Draw content failed: ${e.message}")
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     
@@ -185,6 +208,10 @@ fun createBitmapDanmaku(
 
     return danmakuItem
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+
+    return danmakuItem
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }
 
 private fun parseSegments(text: String, enableEmoticon: Boolean, extraEmotes: Map<String, String>): List<DanmakuContentSegment> =
@@ -202,21 +229,27 @@ private fun drawContent(
     canvasHeight: Int,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onUpdate: () -> Unit,
     targetBitmap: Bitmap, // 用于重绘
     deferredImageRequests: MutableList<() -> Unit>?,
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     danmakuItem: DanmakuItem,
     onBitmapUpdated: ((DanmakuItem, Bitmap) -> Unit)?,
     onUpdate: () -> Unit,
     initialBitmap: Bitmap,
     deferredImageRequests: MutableList<() -> Disposable>?,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     extraEmotes: Map<String, String> = emptyMap(),
     emoteWidth: (String) -> Int,
 ) {
@@ -245,6 +278,7 @@ private fun drawContent(
     val imageLoader = context.imageLoader
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     
 =======
     // Coil .target 回调在主线程串行触发，使用独立副本叠加表情，避免并发改写正在渲染的 Bitmap。
@@ -256,6 +290,11 @@ private fun drawContent(
     var latestBitmap = initialBitmap
 
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    // Coil .target 回调在主线程串行触发，使用独立副本叠加表情，避免并发改写正在渲染的 Bitmap。
+    var latestBitmap = initialBitmap
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     segments.forEach { seg ->
         if (seg.isEmoticon) {
             if (emoticonCount >= maxEmoticonPerDanmaku) {
@@ -274,6 +313,7 @@ private fun drawContent(
                 emoticonCount++
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 
 =======
 
@@ -281,11 +321,15 @@ private fun drawContent(
 =======
 
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 // 加载图片
                 val request = ImageRequest.Builder(context)
                     .data(url)
                     .allowHardware(false)
                     .target { result ->
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                         if (targetBitmap.isRecycled) return@target
@@ -313,6 +357,8 @@ private fun drawContent(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         val base = latestBitmap
                         if (base.isRecycled) return@target
                         val nextBitmap = base.copy(Bitmap.Config.ARGB_8888, true) ?: return@target
@@ -342,9 +388,12 @@ private fun drawContent(
                 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 xOffset += imageWidth + 4
             } else {
                 val fallback = "[${seg.content}]"

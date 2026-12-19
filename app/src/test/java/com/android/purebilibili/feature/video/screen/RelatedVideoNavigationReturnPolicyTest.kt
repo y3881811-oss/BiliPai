@@ -2,20 +2,29 @@ package com.android.purebilibili.feature.video.screen
 
 import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackgroundPhase
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlin.test.Test
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.data.model.response.RelatedVideo
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class RelatedVideoNavigationReturnPolicyTest {
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun uncommittedOrSupersededClickCannotPauseTheParent() {
         val gate = RelatedVideoNavigationCommit()
         val departures = mutableListOf<String>()
@@ -66,7 +75,10 @@ class RelatedVideoNavigationReturnPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun restoredParentHeldSessionAllowsAnotherRecommendation() {
         assertTrue(canReleaseRelatedVideoNavigation(VideoCardTransitionBackgroundPhase.HELD, false, false))
         assertTrue(canReleaseRelatedVideoNavigation(VideoCardTransitionBackgroundPhase.IDLE, false, false))

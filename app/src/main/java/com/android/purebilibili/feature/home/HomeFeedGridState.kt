@@ -11,6 +11,7 @@ import com.android.purebilibili.core.util.animateScrollToTop
 import com.android.purebilibili.core.ui.rememberHomeStaggeredGridState
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /**
  * 一次滚动采样：只有索引，不含任何像素偏移。
  *
@@ -29,6 +30,8 @@ internal data class HomeFeedScrollSample(
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** Each layout retains its own saved viewport; an index is never transferred between layouts. */
 internal class HomeFeedGridState(
     val regular: LazyGridState,
@@ -48,7 +51,10 @@ internal class HomeFeedGridState(
             else waterfall.layoutInfo.visibleItemsInfo.maxOfOrNull { it.index } ?: -1
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private var videoIndex: ((String) -> Int?)? = null
 
     var activeColumns: Int = 0
@@ -74,7 +80,10 @@ internal class HomeFeedGridState(
         return (key as? String)?.takeIf { it.startsWith("home_video_") }
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     /** The leading item's actual position, including when it is visible in the padding. */
     fun remainingScrollToTopPx(): Int? {
         val top = if (regularLayout) {
@@ -97,6 +106,7 @@ internal class HomeFeedGridState(
         waterfall.layoutInfo.visibleItemsInfo.any { predicate(it.key) }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     /**
      * 采样当前视口的行级窗口，供预取泵在 `snapshotFlow` 里以**内容相等**去重。
@@ -122,6 +132,8 @@ internal class HomeFeedGridState(
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val viewportWidthPx: Int
         get() = if (regularLayout) regular.layoutInfo.viewportSize.width else waterfall.layoutInfo.viewportSize.width
 

@@ -47,6 +47,7 @@ internal fun SettingsTabletNavEntryShell(
     content: @Composable () -> Unit,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     SettingsOpaqueSurfaceHost {
         SettingsTabletRouteShell(
             key = key,
@@ -56,6 +57,8 @@ internal fun SettingsTabletNavEntryShell(
             phoneContent = content,
         )
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     androidx.compose.runtime.CompositionLocalProvider(
         com.android.purebilibili.feature.settings.LocalSettingsSectionPush provides onPushKey,
     ) {
@@ -68,7 +71,10 @@ internal fun SettingsTabletNavEntryShell(
                 phoneContent = content,
             )
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 }
 

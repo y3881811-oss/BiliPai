@@ -10,7 +10,10 @@ import androidx.compose.runtime.setValue
 internal enum class CompanionPaneMode { Split, Feed, Video }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal const val COMPANION_COLLAPSE_VIDEO_THRESHOLD = 0.15f
 internal const val COMPANION_COLLAPSE_FEED_THRESHOLD = 0.85f
 internal const val COMPANION_FLING_VELOCITY_THRESHOLD_DP_PER_SEC = 900f
@@ -42,7 +45,10 @@ internal fun resolveCompanionPaneDragReleaseMode(
     }
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 拖动值只供测量读取，松手后才提交列表列数和详情分档使用的宽度。 */
 @Stable
 internal class CompanionPaneState(
@@ -79,6 +85,7 @@ internal class CompanionPaneState(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun endDrag(widthDp: Float) {
         if (!isDragging) return
         when {
@@ -87,6 +94,8 @@ internal class CompanionPaneState(
             else -> {
                 splitFraction = constrainSplit(dragFraction, widthDp)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun dragPreviewZone(): CompanionPaneDragZone? =
         if (isDragging) resolveCompanionPaneDragZone(dragFraction) else null
 
@@ -112,7 +121,10 @@ internal class CompanionPaneState(
                     dragFraction
                 }
                 splitFraction = constrainSplit(targetFraction, widthDp)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 splitCommitRevision++
                 mode = CompanionPaneMode.Split
             }

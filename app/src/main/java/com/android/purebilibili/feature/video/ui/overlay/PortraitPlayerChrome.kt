@@ -43,9 +43,13 @@ internal fun PortraitPlayerMetadata(
     authorName: String,
     authorFace: String,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     authorMid: Long = 0L,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    authorMid: Long = 0L,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     isFollowing: Boolean,
     followStatusKnown: Boolean,
     onFollowClick: () -> Unit,
@@ -56,9 +60,13 @@ internal fun PortraitPlayerMetadata(
     modifier: Modifier = Modifier,
     onAuthorClick: (() -> Unit)? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onOpenLiveRoom: ((String) -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    onOpenLiveRoom: ((String) -> Unit)? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     onOpenDetails: (() -> Unit)? = null,
 ) {
     var expanded by remember(bvid, title) { mutableStateOf(false) }
@@ -70,18 +78,26 @@ internal fun PortraitPlayerMetadata(
                 authorName = authorName,
                 authorFace = authorFace,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 authorMid = authorMid,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                authorMid = authorMid,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 isFollowing = isFollowing,
                 followStatusKnown = followStatusKnown,
                 onFollowClick = onFollowClick,
                 modifier = Modifier.fillMaxWidth(),
                 onAuthorClick = onAuthorClick,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 onOpenLiveRoom = onOpenLiveRoom,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                onOpenLiveRoom = onOpenLiveRoom,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
         }
         if (title.isNotBlank()) {
@@ -113,10 +129,14 @@ internal fun PortraitPlayerMetadata(
             collectionLabel?.let { it to onCollectionClick },
         ).forEach { (label, onClick) ->
 <<<<<<< HEAD
+<<<<<<< HEAD
             // 只有玻璃开启时添加外壳；原生信息区直接显示选集入口。
 =======
             // 玻璃模式保留分组按压反馈。
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            // 玻璃模式保留分组按压反馈。
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             PlayerControlGlassGroup(enabled = LocalPlayerControlGlassEnabled.current) {
                 Row(
                     modifier = Modifier

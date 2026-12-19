@@ -80,10 +80,14 @@ fun BangumiDetailHeader(
         modifier = modifier
             .fillMaxWidth()
 <<<<<<< HEAD
+<<<<<<< HEAD
             .height(320.dp)
 =======
             .heightIn(min = 320.dp)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            .heightIn(min = 320.dp)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     ) {
         // 封面背景（模糊）
         PageAwareAsyncImage(
@@ -91,10 +95,14 @@ fun BangumiDetailHeader(
             model = FormatUtils.fixImageUrl(detail.cover),
             contentDescription = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
             modifier = Modifier.fillMaxSize(),
 =======
             modifier = Modifier.matchParentSize(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            modifier = Modifier.matchParentSize(),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             contentScale = ContentScale.Crop
         )
 
@@ -102,10 +110,14 @@ fun BangumiDetailHeader(
         Box(
             modifier = Modifier
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .fillMaxSize()
 =======
                 .matchParentSize()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                .matchParentSize()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
@@ -120,11 +132,16 @@ fun BangumiDetailHeader(
         Row(
             modifier = Modifier
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .fillMaxSize()
 =======
                 .fillMaxWidth()
                 .heightIn(min = 320.dp)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                .fillMaxWidth()
+                .heightIn(min = 320.dp)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 .padding(paddingValues)
                 .padding(16.dp),
             verticalAlignment = Alignment.Bottom
@@ -151,9 +168,12 @@ fun BangumiDetailHeader(
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     maxLines = 2
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))

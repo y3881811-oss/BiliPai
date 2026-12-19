@@ -18,11 +18,17 @@ internal data class HomeFeedScrollAnchor(
     val headerOffsetPx: Float,
     val regularGrid: Boolean = true,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val firstVisibleVideoKey: String? = null,
     val viewportWidthPx: Int = 0,
     val columns: Int = 0,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val firstVisibleVideoKey: String? = null,
+    val viewportWidthPx: Int = 0,
+    val columns: Int = 0,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 )
 
 internal val HomeFeedScrollAnchorSaver: Saver<HomeFeedScrollAnchor?, Any> = listSaver(
@@ -39,11 +45,17 @@ internal val HomeFeedScrollAnchorSaver: Saver<HomeFeedScrollAnchor?, Any> = list
                 anchor.headerOffsetPx,
                 anchor.regularGrid,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 anchor.firstVisibleVideoKey.orEmpty(),
                 anchor.viewportWidthPx,
                 anchor.columns,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                anchor.firstVisibleVideoKey.orEmpty(),
+                anchor.viewportWidthPx,
+                anchor.columns,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
         }
     },
@@ -60,11 +72,17 @@ internal val HomeFeedScrollAnchorSaver: Saver<HomeFeedScrollAnchor?, Any> = list
                 // Saved anchors from the row-based feed belong to its former index space.
                 regularGrid = values.getOrNull(6) as? Boolean ?: false,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 firstVisibleVideoKey = (values.getOrNull(7) as? String)?.takeIf { it.isNotBlank() },
                 viewportWidthPx = values.getOrNull(8) as? Int ?: 0,
                 columns = values.getOrNull(9) as? Int ?: 0,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                firstVisibleVideoKey = (values.getOrNull(7) as? String)?.takeIf { it.isNotBlank() },
+                viewportWidthPx = values.getOrNull(8) as? Int ?: 0,
+                columns = values.getOrNull(9) as? Int ?: 0,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
         }
     }
@@ -78,11 +96,17 @@ internal fun captureHomeFeedScrollAnchor(
     headerOffsetPx: Float,
     regularGrid: Boolean = true,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     firstVisibleVideoKey: String? = null,
     viewportWidthPx: Int = 0,
     columns: Int = 0,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    firstVisibleVideoKey: String? = null,
+    viewportWidthPx: Int = 0,
+    columns: Int = 0,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ): HomeFeedScrollAnchor {
     return HomeFeedScrollAnchor(
         category = category,
@@ -92,7 +116,10 @@ internal fun captureHomeFeedScrollAnchor(
         headerOffsetPx = headerOffsetPx,
         regularGrid = regularGrid,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         firstVisibleVideoKey = firstVisibleVideoKey,
         viewportWidthPx = viewportWidthPx,
         columns = columns,
@@ -114,7 +141,10 @@ internal fun HomeFeedScrollAnchor.resolveReturnTarget(
         regularGrid = currentRegularGrid,
         firstVisibleItemIndex = currentVideoIndex,
         firstVisibleItemScrollOffset = if (sameLayout) firstVisibleItemScrollOffset else 0,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     )
 }
 

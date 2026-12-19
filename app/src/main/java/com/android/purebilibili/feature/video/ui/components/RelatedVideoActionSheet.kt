@@ -1,5 +1,11 @@
 package com.android.purebilibili.feature.video.ui.components
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.plugin.bpx.BpxActionTarget
+import com.android.purebilibili.feature.plugin.bpx.rememberBpxMenu
+import com.android.purebilibili.core.plugin.bpx.relatedActionContext
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.AppContentColors
 import com.android.purebilibili.core.ui.components.AppHorizontalDivider
 
@@ -55,6 +61,13 @@ fun RelatedVideoActionSheet(
     onDismissRequest: () -> Unit,
     source: AppGlassMenuSource? = null,
 ) {
+<<<<<<< HEAD
+=======
+    val extensions = if (video.bvid.isNotBlank()) {
+        rememberBpxMenu(BpxActionTarget.RELATED, video.bvid to video.cid, onDismissRequest) { video.relatedActionContext() }
+    } else null
+    if (extensions?.showing == true) return
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val lfmtSheetCtx = LocalContext.current
     val model = remember(video.bvid, video.owner.mid, video.owner.name, lfmtSheetCtx) {
         resolveRelatedVideoActionSheetModel(video, lfmtSheetCtx)
@@ -141,6 +154,12 @@ fun RelatedVideoActionSheet(
             AppHorizontalDivider(
                 color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
             )
+<<<<<<< HEAD
+=======
+            if (extensions != null) {
+                SheetActionRow(text = stringResource(R.string.bpx_actions), onClick = extensions.showPicker)
+            }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             SheetSectionHeader(
                 title = stringResource(R.string.w10v_feedback),
                 subtitle = stringResource(R.string.w10v_feedback_sub)

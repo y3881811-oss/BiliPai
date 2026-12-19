@@ -3,12 +3,15 @@ package com.android.purebilibili.core.ui.adaptive
 import android.app.Activity
 import android.content.Context
 <<<<<<< HEAD
+<<<<<<< HEAD
 import android.content.Intent
 import android.os.Build
 import com.android.purebilibili.feature.video.VideoActivity
 import com.android.purebilibili.feature.video.VideoOpenRequest
 
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import android.content.ContextWrapper
 import android.content.Intent
 import android.os.Build
@@ -21,7 +24,10 @@ internal enum class AdjacentWindowHomeAction {
     RETURN_TO_MAIN_HOME,
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /**
  * 平板、折叠屏展开态或多窗口模式下允许以相邻多实例方式打开独立视频窗口。
  */
@@ -32,7 +38,10 @@ internal fun canLaunchAdjacentMultiInstance(
 ): Boolean = sdkInt >= Build.VERSION_CODES.N && (isLargeScreen || isInMultiWindowMode)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 分屏相邻视频窗口中点首页时，若仍在分屏多窗口下只关闭当前副窗，避免劫持并清空另一侧主窗口。 */
 internal fun resolveAdjacentWindowHomeAction(
     isAdjacentWindow: Boolean,
@@ -93,11 +102,15 @@ internal fun shouldTreatChildWindowAsVisible(
     return lifecycleState.isAtLeast(minState)
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun buildAdjacentVideoWindowIntent(
     context: Context,
     bvid: String,
     cid: Long = 0L,
+<<<<<<< HEAD
 <<<<<<< HEAD
     coverUrl: String = "",
 =======
@@ -105,12 +118,18 @@ internal fun buildAdjacentVideoWindowIntent(
     coverUrl: String = "",
     resumePositionMs: Long = 0L,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    title: String = "",
+    coverUrl: String = "",
+    resumePositionMs: Long = 0L,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ): Intent? {
     val cleanBvid = bvid.trim()
     if (cleanBvid.isEmpty()) return null
     val request = VideoOpenRequest(
         bvid = cleanBvid,
         cid = cid.coerceAtLeast(0L),
+<<<<<<< HEAD
 <<<<<<< HEAD
         coverUrl = coverUrl,
     )
@@ -122,18 +141,24 @@ internal fun buildAdjacentVideoWindowIntent(
                 Intent.FLAG_ACTIVITY_MULTIPLE_TASK
         )
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         title = title,
         coverUrl = coverUrl,
         resumePositionMs = resumePositionMs.coerceAtLeast(0L),
     )
     return VideoActivityLauncher.buildAdjacentVideoWindowIntent(context, request)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }
 
 internal fun launchVideoInAdjacentWindow(
     context: Context,
     bvid: String,
     cid: Long = 0L,
+<<<<<<< HEAD
 <<<<<<< HEAD
     coverUrl: String = "",
 ): Boolean {
@@ -154,6 +179,8 @@ internal fun isActivityMultiWindowCompat(context: Context): Boolean {
     return Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && activity.isInMultiWindowMode
 }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     title: String = "",
     coverUrl: String = "",
     resumePositionMs: Long = 0L,
@@ -176,4 +203,7 @@ private tailrec fun unwrapActivity(context: Context): Activity? = when (context)
     is ContextWrapper -> unwrapActivity(context.baseContext)
     else -> null
 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

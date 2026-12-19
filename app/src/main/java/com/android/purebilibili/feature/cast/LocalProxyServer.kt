@@ -30,8 +30,11 @@ class LocalProxyServer(port: Int = 8901) : NanoHTTPD(port) {
     private val client by lazy {
         OkHttpClient.Builder()
 <<<<<<< HEAD
+<<<<<<< HEAD
             .dns(buildAppDns())
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .protocols(com.android.purebilibili.core.network.NetworkModule.resolveSharedNetworkProtocols())
             .fastFallback(true)
             .dns(buildAppDns(allowHardcodedIpFallback = false, isPlaybackMedia = true))
@@ -39,7 +42,10 @@ class LocalProxyServer(port: Int = 8901) : NanoHTTPD(port) {
             .connectTimeout(15, java.util.concurrent.TimeUnit.SECONDS)
             .readTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
             .writeTimeout(15, java.util.concurrent.TimeUnit.SECONDS)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .followRedirects(true)
             .followSslRedirects(true)
             .build()

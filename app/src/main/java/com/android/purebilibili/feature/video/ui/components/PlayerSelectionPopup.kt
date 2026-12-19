@@ -31,9 +31,13 @@ import androidx.compose.ui.window.PopupProperties
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.AppIcon
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.components.AppIcon
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.AppSemanticIconFamily
 import com.android.purebilibili.core.ui.currentAppSemanticIconFamily
 import com.android.purebilibili.core.ui.rememberAppPhosphorIconOrNull
@@ -359,8 +363,15 @@ fun PlayerSelectionItem(
     modifier: Modifier = Modifier,
     index: Int = 0,
     optionCount: Int = 1,
+<<<<<<< HEAD
 ) {
     PlayerNativeDropdownItem(
+=======
+    dismissOnClick: Boolean = true,
+) {
+    PlayerNativeDropdownItem(
+        dismissOnClick = dismissOnClick,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         item = DropdownItem(text = text, summary = summary),
         optionSize = optionCount,
         isSelected = selected,
@@ -378,6 +389,10 @@ internal fun PlayerNativeDropdownItem(
     isSelected: Boolean,
     index: Int,
     enabled: Boolean = item.enabled,
+<<<<<<< HEAD
+=======
+    dismissOnClick: Boolean = true,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     modifier: Modifier = Modifier,
     onSelectedIndexChange: (Int) -> Unit,
 ) {
@@ -388,6 +403,10 @@ internal fun PlayerNativeDropdownItem(
     if (com.android.purebilibili.core.ui.components.LocalAppGlassMenuScope.current != null) {
         com.android.purebilibili.core.ui.components.AppDropdownMenuItem(
             modifier = itemModifier,
+<<<<<<< HEAD
+=======
+            dismissOnClick = dismissOnClick,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             text = {
                 Column {
                     Text(item.text)
@@ -435,10 +454,14 @@ internal fun PlayerNativeDropdownItem(
             enabled = enabled,
             trailingIcon = if (isSelected) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 { Icon(Icons.Default.Check, contentDescription = null) }
 =======
                 { AppIcon(Icons.Default.Check, contentDescription = null) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                { AppIcon(Icons.Default.Check, contentDescription = null) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             } else null,
             onClick = { selectWithFeedback(index) },
         )

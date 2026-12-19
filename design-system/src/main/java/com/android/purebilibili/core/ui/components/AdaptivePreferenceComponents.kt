@@ -322,7 +322,10 @@ fun adaptivePreferenceGroupContainerColor(): Color = resolveAdaptiveGroupContain
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 与实际分组共用圆角（液态玻璃取 `AppGlassTokens.CardCornerRadius`，原生取风格分组圆角）。 */
 @Composable
 fun adaptivePreferenceGroupCornerRadius(): Dp =
@@ -332,7 +335,10 @@ fun adaptivePreferenceGroupCornerRadius(): Dp =
         rememberAdaptiveListVisualCapabilities().componentSpec.groupCornerRadiusDp.dp
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun resolveAdaptiveSearchBarContainerColor(
     uiStyle: AppUiStyle,
     colorScheme: ColorScheme,

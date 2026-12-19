@@ -12,9 +12,13 @@ internal val SETTINGS_SUBTREE_ROUTE_BASES: Set<String> = setOf(
     SETTINGS_CATEGORY_ROUTE_BASE,
     SETTINGS_SEARCH_ROUTE_BASE,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     "settings_section",
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    "settings_section",
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     "appearance_settings",
     "home_settings",
     "icon_settings",
@@ -70,9 +74,13 @@ private val SETTINGS_DEPTH2_ROUTE_BASES: Set<String> = setOf(
 
 private val SETTINGS_DEPTH3_ROUTE_BASES: Set<String> = setOf(
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     "settings_section",
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    "settings_section",
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     "icon_settings",
     "custom_push_settings",
     "builtin_plugin_settings",
@@ -155,12 +163,15 @@ internal fun isSettingsSubtreeRoute(routeBase: String?): Boolean {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun resolveSettingsNavRouteBase(key: BiliPaiNavKey): String = key.routeBase
 
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun resolveSettingsNavDepth(routeBase: String?): Int {
     val normalized = routeBase?.substringBefore("?")?.takeIf { it.isNotBlank() } ?: return -1
     return when (normalized) {
@@ -203,9 +214,13 @@ internal fun resolveSettingsRootCategoryForRoute(routeBase: String?): SettingsRo
 internal fun resolveSettingsRootCategoryForNavKey(key: BiliPaiNavKey): SettingsRootCategory? {
     return when (key) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         is BiliPaiNavKey.SettingsSection -> resolveSettingsRootCategoryForRoute(key.detail.parent.routeBase)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        is BiliPaiNavKey.SettingsSection -> resolveSettingsRootCategoryForRoute(key.detail.parent.routeBase)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         is BiliPaiNavKey.SettingsCategory -> when (key.category) {
             SettingsRootCategory.VIDEO_DECODER -> SettingsRootCategory.PLAYBACK_QUALITY
             SettingsRootCategory.PLAYER_DIAGNOSTICS -> SettingsRootCategory.SYSTEM_ABOUT
@@ -230,12 +245,18 @@ internal fun isSettingsNavHierarchyTransition(
         return true
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     if (normalizedChild == "settings_section") {
         return normalizedParent in SETTINGS_DIRECT_REACH_PARENTS || normalizedParent in SETTINGS_DEPTH2_ROUTE_BASES
     }
     if (normalizedParent == "settings_section" && normalizedChild == "icon_settings") return true
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     if (resolveSettingsNavParentRoute(normalizedChild) == normalizedParent) {
         return true
     }
@@ -299,6 +320,7 @@ internal fun resolveSettingsNavPopTransition(
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 internal fun isSettingsNavPopTransition(
     fromKey: BiliPaiNavKey?,
@@ -315,3 +337,5 @@ internal fun isSettingsNavPopTransition(
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

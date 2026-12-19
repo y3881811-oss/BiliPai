@@ -4,9 +4,13 @@ import com.android.purebilibili.core.network.NetworkModule
 import com.android.purebilibili.data.model.response.ReplyData
 import com.android.purebilibili.data.model.response.ReplyItem
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.model.response.ReplyMember
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.data.model.response.ReplyMember
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.serialization.json.contentOrNull
 import com.android.purebilibili.core.store.ContentFilterRules
 import com.android.purebilibili.core.store.ContentFilterScope
@@ -45,9 +49,13 @@ class ReplyContentFilter(
 ) {
     private val historySession = TokenManager.accountIdentity.value
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val unknownNickname = ReplyMember().uname
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    private val unknownNickname = ReplyMember().uname
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private val aiFilterEnabled = rules.hideAiReplies
     private val exemptAiAuthors = if (aiFilterEnabled) rules.aiReplyAllowedMids + upMid + currentMid else emptySet()
     private val aiAuthors = if (aiFilterEnabled) {
@@ -77,8 +85,11 @@ class ReplyContentFilter(
         isThreadRoot: Boolean = false,
     ): ReplyItem? {
 <<<<<<< HEAD
+<<<<<<< HEAD
         val hardReason = when {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val mid = reply.authorMid()
         val nickname = reply.member.uname.takeUnless { mid <= 0L && it == unknownNickname }.orEmpty()
         val hardReason = when {
@@ -86,7 +97,10 @@ class ReplyContentFilter(
                 (rules.commentBlockRules.enabled && rules.commentBlockRules.pureEmotionOnly &&
                     reply.content.isPureEmoteComment()) ->
                 ContentFilterReason.LOCAL_COMMENT_RULE
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             rules.blocksUser(reply.member.mid.toLongOrNull() ?: 0L) -> ContentFilterReason.BLOCKED_USER
             rules.blocksText(reply.content.message, ContentFilterScope.COMMENT) -> ContentFilterReason.KEYWORD
             rules.blockGoodsReplies && !isThreadRoot && isGoodsReply(reply) -> ContentFilterReason.GOODS
@@ -95,11 +109,14 @@ class ReplyContentFilter(
         if (hardReason != null) {
             record(reply, hardReason)
 <<<<<<< HEAD
+<<<<<<< HEAD
             return null
         }
 
         val mid = reply.authorMid()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             return if (hardReason == ContentFilterReason.LOCAL_COMMENT_RULE && keepThreadContext) {
                 ReplyItem(
                     rpid = reply.rpid,
@@ -116,7 +133,10 @@ class ReplyContentFilter(
             } else null
         }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val aiEligible = aiFilterEnabled && mid !in exemptAiAuthors
         val aiManualMatch = aiEligible && mid in rules.aiReplyConfirmedMids
         // 从已投影的预览进入楼中楼时，手动标记仍以当前设置为准。
@@ -197,6 +217,7 @@ internal fun filterCommentReplies(
 internal suspend fun filterCommentRepliesIfEnabled(data: ReplyData): ReplyData {
     val context = NetworkModule.appContext ?: return data
 <<<<<<< HEAD
+<<<<<<< HEAD
     val rules = ContentFilterRules.snapshot(context)
     return withContext(Dispatchers.Default) {
         val active = rules.blockGoodsReplies || rules.blockedMids.isNotEmpty() || rules.hideAiReplies ||
@@ -205,6 +226,11 @@ internal suspend fun filterCommentRepliesIfEnabled(data: ReplyData): ReplyData {
     return withContext(Dispatchers.Default) {
         val active = rules.commentBlockRules.active || rules.blockGoodsReplies || rules.blockedMids.isNotEmpty() || rules.hideAiReplies ||
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val rules = ContentFilterRules.commentSnapshot(context)
+    return withContext(Dispatchers.Default) {
+        val active = rules.commentBlockRules.active || rules.blockGoodsReplies || rules.blockedMids.isNotEmpty() || rules.hideAiReplies ||
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             (rules.keywordFilteringEnabled && (rules.filterRepeatedReplies ||
                 (ContentFilterScope.COMMENT in rules.scopes && rules.keywords.isNotEmpty())))
         if (!active) return@withContext data

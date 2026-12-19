@@ -29,12 +29,16 @@ object AppDohStore {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Synchronized
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
     @Synchronized
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    @Synchronized
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun init(context: Context) {
         if (initialized) return
         val loaded = load(context.applicationContext)
@@ -45,19 +49,25 @@ object AppDohStore {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun getSync(): AppDohSettings = cached
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     /** 网络工作线程首个请求可能早于后台预热，必须先恢复配置再选路。UI 订阅 settings。 */
     fun getSync(): AppDohSettings {
         if (!initialized) com.android.purebilibili.core.network.NetworkModule.appContext?.let(::init)
         return cached
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     fun getSync(context: Context): AppDohSettings {
         if (!initialized) init(context)
@@ -66,12 +76,16 @@ object AppDohStore {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Synchronized
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
     @Synchronized
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    @Synchronized
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun save(context: Context, settings: AppDohSettings) {
         val normalized = settings.copy(customEndpoint = settings.customEndpoint.trim())
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -83,12 +97,16 @@ object AppDohStore {
         mutableSettings.value = normalized
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         initialized = true
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
         initialized = true
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        initialized = true
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         // 切换 DoH 配置后立即失效旧 DNS 缓存，使新解析器即时生效。
         clearAppDnsCache()
     }

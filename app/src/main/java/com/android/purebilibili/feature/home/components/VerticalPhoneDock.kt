@@ -493,11 +493,14 @@ internal fun VerticalPhoneDock(
         animationSpec = when {
             !animate -> snap()
 <<<<<<< HEAD
+<<<<<<< HEAD
             glassMorph -> glassDockHorizontalMorphSpring(true, dockMotionStyle, expanding = expanded)
             expanded -> expandCollapseSpec
             else -> shrinkCollapseSpec
         },
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             glassMorph -> glassDockHorizontalMorphSpring(
                 true,
                 dockMotionStyle,
@@ -508,7 +511,10 @@ internal fun VerticalPhoneDock(
             else -> shrinkCollapseSpec
         },
         visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         label = "vertical-dock-collapse",
     )
     val playbackPresence = rememberLinkedDockPlaybackPresence(
@@ -527,9 +533,12 @@ internal fun VerticalPhoneDock(
         targetValue = if (expandSearchField) 1f else 0f,
         animationSpec = if (animate) {
 <<<<<<< HEAD
+<<<<<<< HEAD
             glassDockHorizontalMorphSpring(glassMorph, dockMotionStyle, expanding = expandSearchField)
         } else snap(),
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             glassDockHorizontalMorphSpring(
                 glassMorph,
                 dockMotionStyle,
@@ -538,7 +547,10 @@ internal fun VerticalPhoneDock(
             )
         } else snap(),
         visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         label = "vertical-dock-search-width",
     )
     val searchFieldProgress = remember(searchWidthProgress) { { searchWidthProgress.value.coerceIn(0f, 1f) } }
@@ -555,17 +567,23 @@ internal fun VerticalPhoneDock(
     val shellPressProgress = remember { mutableStateOf<(() -> Float)?>(null) }
     val dockScope = rememberCoroutineScope()
 <<<<<<< HEAD
+<<<<<<< HEAD
     val dragHighlight = if (glassBackdrop != null && animate) {
         remember(dockScope) { InteractiveHighlight(dockScope, pressProgressProvider = { 0f }) }
     } else null
     val dragShift = if (dragHighlight != null) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val globalDragFeedbackEnabled = LocalAppThemeConfig.current.globalDragFeedbackEnabled
     val dragHighlight = if (glassBackdrop != null && animate) {
         remember(dockScope) { InteractiveHighlight(dockScope, pressProgressProvider = { 0f }) }
     } else null
     val dragShift = if (dragHighlight != null && globalDragFeedbackEnabled) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         Modifier.graphicsLayer {
             translationX = resolveDockDragTranslationPx(
                 crossAxisExtentPx = dockWidth.toPx(),
@@ -1248,11 +1266,16 @@ private fun VerticalDockEntries(
         respectSystemReduceMotion = false,
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
     val dragActive = interactive && gravityGate.active && selectedIndex >= 0 && entryCount > 1
 =======
     // 功能拖动在可见且页面活跃时保持可用，不因分屏失焦失效；装饰性分页跟随仍遵守窗口焦点。
     val dragActive = interactive && gravityGate.interactiveVisible && selectedIndex >= 0 && entryCount > 1
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    // 功能拖动在可见且页面活跃时保持可用，不因分屏失焦失效；装饰性分页跟随仍遵守窗口焦点。
+    val dragActive = interactive && gravityGate.interactiveVisible && selectedIndex >= 0 && entryCount > 1
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val indicatorDrag = if (dragActive) {
         indicator.verticalModifier
     } else {
@@ -1283,10 +1306,14 @@ private fun VerticalDockEntries(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     val pagerEffectsEnabled = isLiquidGlassMode && animate && dragActive
 =======
     val pagerEffectsEnabled = isLiquidGlassMode && animate && interactive && gravityGate.active && selectedIndex >= 0 && entryCount > 1
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val pagerEffectsEnabled = isLiquidGlassMode && animate && interactive && gravityGate.active && selectedIndex >= 0 && entryCount > 1
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     LaunchedEffect(indicator, lastIndex, pagerEffectsEnabled) {
         var previousPagerPosition: Float? = null
         var pagerBloomActive = false

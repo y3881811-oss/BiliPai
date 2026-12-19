@@ -166,16 +166,24 @@ internal suspend fun prepareHomeFeedVideos(
     feedKind: FeedKind,
     feedbackFilter: (List<VideoItem>) -> List<VideoItem>,
     appContext: android.content.Context? = null,
+<<<<<<< HEAD
+=======
+    consumedBvids: Set<String> = emptySet(),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ): PreparedHomeFeedVideos {
     val validVideos = videos.filter { it.bvid.isNotEmpty() && it.title.isNotEmpty() }
     val blockedFiltered = validVideos.filter { video -> video.owner.mid !in blockedMids }
     val feedbackFiltered = feedbackFilter(blockedFiltered)
     val builtinFiltered = PluginManager.filterFeedItemsBeforeContentProjection(feedbackFiltered, feedKind = feedKind)
 <<<<<<< HEAD
+<<<<<<< HEAD
     val ruleFiltered = com.android.purebilibili.feature.plugin.filterVideoTagMatches(
 =======
     val ruleFiltered = com.android.purebilibili.feature.plugin.filterVideoTagMatchesCachedAndPrefetch(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val ruleFiltered = com.android.purebilibili.feature.plugin.filterVideoTagMatchesCachedAndPrefetch(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         com.android.purebilibili.core.plugin.json.JsonPluginManager.filterVideos(builtinFiltered),
         bvid = { it.bvid },
         asVideoItem = { it },
@@ -184,6 +192,10 @@ internal suspend fun prepareHomeFeedVideos(
         com.android.purebilibili.core.plugin.bpx.BpxSandboxRuntime.applyHomeLensIfEnabled(
             context = appContext,
             videos = ruleFiltered,
+<<<<<<< HEAD
+=======
+            consumedBvids = consumedBvids,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
     } else {
         ruleFiltered

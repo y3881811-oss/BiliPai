@@ -10,10 +10,15 @@ import com.android.purebilibili.navigation.tabIndicatorPosition
 import com.android.purebilibili.core.ui.common.verticalPriorityHorizontalPagerSwipe
 import com.android.purebilibili.core.ui.components.appActionWithFeedback
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.asyncStaggeredItemMotion
 import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.components.asyncStaggeredItemMotion
+import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 import com.android.purebilibili.core.ui.AppContentColors
 
@@ -114,9 +119,12 @@ import com.android.purebilibili.core.ui.AppSurfaceTokens
 import com.android.purebilibili.core.ui.motion.AppMotionTokens
 import com.android.purebilibili.core.ui.LoadingAnimation
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.globalWallpaperAwareBackground
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.rememberBackToTopButtonEnabled
 import com.android.purebilibili.core.ui.rememberAppDynamicIcon
 import com.android.purebilibili.core.store.SettingsManager
@@ -343,6 +351,7 @@ fun DynamicScreen(
     var selectedFollowGroupTagId by remember(selfUid) { mutableStateOf<Long?>(null) }
     val feedFilterState = remember(selectedFollowGroupTagId, persistedFeedTypeFilters) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         DynamicFeedFilterState(
             selectedFollowGroupTagId = selectedFollowGroupTagId,
             hideForward = persistedFeedTypeFilters.hideForward,
@@ -355,6 +364,9 @@ fun DynamicScreen(
 =======
         persistedFeedTypeFilters.toFilterState(selectedFollowGroupTagId)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        persistedFeedTypeFilters.toFilterState(selectedFollowGroupTagId)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
     var followGroups by remember(selfUid) { mutableStateOf<List<com.android.purebilibili.data.model.response.RelationTagItem>>(emptyList()) }
     var followGroupMembersCache by remember(selfUid) { mutableStateOf<Map<Long, Set<Long>>>(emptyMap()) }
@@ -403,6 +415,7 @@ fun DynamicScreen(
             com.android.purebilibili.core.store.home.DynamicSettingsStore.setFeedTypeFilters(
                 context = context,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 filters = com.android.purebilibili.core.store.home.DynamicFeedTypeFilterPreferences(
                     hideForward = next.hideForward,
                     hideLottery = next.hideLottery,
@@ -414,6 +427,9 @@ fun DynamicScreen(
 =======
                 filters = next.toPreferences(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                filters = next.toPreferences(),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
         }
     }
@@ -437,6 +453,7 @@ fun DynamicScreen(
     }
     val selfFace = selfUser?.takeIf { it.uid == selfUid }?.face.orEmpty()
 <<<<<<< HEAD
+<<<<<<< HEAD
     val displayUsers = remember(followedUsers, selfUid, selfFace) {
         resolveDynamicUpPanelUsers(
             users = followedUsers,
@@ -448,6 +465,8 @@ fun DynamicScreen(
     val showHiddenUsers by viewModel.showHiddenUsers.collectAsStateWithLifecycle()
     val hiddenUserIds by viewModel.hiddenUserIds.collectAsStateWithLifecycle()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val showHiddenUsers by viewModel.showHiddenUsers.collectAsStateWithLifecycle()
     val hiddenUserIds by viewModel.hiddenUserIds.collectAsStateWithLifecycle()
     val displayUsers = remember(followedUsers, selfUid, selfFace, hiddenUserIds, showHiddenUsers) {
@@ -460,7 +479,10 @@ fun DynamicScreen(
         )
     }
     val isSidebarExpanded by viewModel.isSidebarExpanded.collectAsStateWithLifecycle()
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val selectedTab by viewModel.selectedTab.collectAsStateWithLifecycle()
     val selectedUserName = remember(displayUsers, selectedUserId) {
         displayUsers.firstOrNull { it.uid == selectedUserId }?.name.orEmpty()
@@ -648,10 +670,13 @@ fun DynamicScreen(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     LaunchedEffect(viewModel, isCurrentPage) {
         viewModel.setPageActive(isCurrentPage)
         if (!isCurrentPage) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
     var isHostStarted by remember(lifecycleOwner) {
         mutableStateOf(
@@ -670,7 +695,10 @@ fun DynamicScreen(
     LaunchedEffect(viewModel, isPageEffectivelyActive) {
         viewModel.setPageActive(isPageEffectivelyActive)
         if (!isPageEffectivelyActive) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             pendingAuthorSearchOpen = false
             authorSearchAwaitingContent = false
             authorSearchOpenAttempt = 0
@@ -965,7 +993,10 @@ fun DynamicScreen(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val latestDisplayedLogicalTab by rememberUpdatedState(displayedLogicalTab)
     LaunchedEffect(viewModel, isPageEffectivelyActive) {
         if (!isPageEffectivelyActive) return@LaunchedEffect
@@ -975,7 +1006,10 @@ fun DynamicScreen(
             }
         }
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     // 瀑布流 lane 会切换首个可见 item，index 不适合判断方向；改用 nested-scroll 增量。
     val globalFeedScrollInProgress = LocalHomeFeedScrollInProgress.current
@@ -1025,13 +1059,19 @@ fun DynamicScreen(
 
     // 与推荐页共用「列表正在滑」信号，驱动底栏搜索胶囊展开/收起。
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     com.android.purebilibili.core.ui.transition.StaggeredGridReturnScrollAnchorEffect(
         isActive = isCurrentPage,
         sessionGeneration = accountIdentity.generation,
         gridStateProvider = { activeListState },
     )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val isListScrollInProgress by remember(activeListState) {
         derivedStateOf { activeListState?.isScrollInProgress == true }
     }
@@ -1084,10 +1124,14 @@ fun DynamicScreen(
                 modifier = Modifier
                     .fillMaxSize()
 <<<<<<< HEAD
+<<<<<<< HEAD
                     .globalWallpaperAwareBackground()
 =======
                     .dynamicPageBackground()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    .dynamicPageBackground()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             ) {
                  // 移除光晕 Canvas，保持纯净背景
             }
@@ -1207,10 +1251,14 @@ fun DynamicScreen(
                                         }
                                     )
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     .globalWallpaperAwareBackground(AppSurfaceTokens.background())
 =======
                                     .dynamicFeedBackground()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                    .dynamicFeedBackground()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             ) {
                             HorizontalPager(
                                 state = pagerState,
@@ -1449,10 +1497,14 @@ fun DynamicScreen(
                                     }
                                 )
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 .globalWallpaperAwareBackground(AppSurfaceTokens.background())
 =======
                                 .dynamicFeedBackground()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                .dynamicFeedBackground()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         ) {
                         HorizontalPager(
                             state = pagerState,
@@ -2029,9 +2081,13 @@ internal fun DynamicList(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val wallpaperCardColor = rememberDynamicWallpaperColor()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val wallpaperCardColor = rememberDynamicWallpaperColor()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val dynamicCard: @Composable (com.android.purebilibili.data.model.response.DynamicItem) -> Unit = { item ->
         val itemKey = "dynamic_${dynamicFeedItemKey(item)}"
         val inViewport by remember(visibleKeys, itemKey) {
@@ -2081,9 +2137,13 @@ internal fun DynamicList(
                 isLiked = likedDynamics.contains(item.id_str),
                 likeOverride = likeOverrides[item.id_str],
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 wallpaperColor = wallpaperCardColor,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                wallpaperColor = wallpaperCardColor,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             ),
         )
         }
@@ -2099,13 +2159,19 @@ internal fun DynamicList(
     // 骨架使用固定色，作者分类跨页查找时沿用同一批占位。
     val skeletonBlockColor = rememberStaticSkeletonBlockColor()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val listMotionPhase = rememberAsyncListMotionPhase(
         scopeKey = logicalTab to selectedUserId,
         showSkeleton = showSkeleton,
         contentAvailable = filteredItems.isNotEmpty(),
     )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     val dynamicHorizontalArrangement = Arrangement.spacedBy(resolveDynamicTimelineHorizontalSpacing())
 
@@ -2161,6 +2227,7 @@ internal fun DynamicList(
             ) { index ->
                 val dynLoadingUserDesc = stringResource(R.string.sm_dyn_loading_user_desc)
 <<<<<<< HEAD
+<<<<<<< HEAD
                 com.android.purebilibili.feature.dynamic.components.DynamicFeedSkeletonCard(
                     modifier = when {
                         !isSelectedUserTabActive -> Modifier.animateItem()
@@ -2168,12 +2235,17 @@ internal fun DynamicList(
                         else -> Modifier
                     },
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 val skeletonMotion = asyncStaggeredItemMotion(listMotionPhase)
                 com.android.purebilibili.feature.dynamic.components.DynamicFeedSkeletonCard(
                     modifier = if (isSelectedUserTabActive && index == 0) {
                         skeletonMotion.semantics { contentDescription = dynLoadingUserDesc }
                     } else skeletonMotion,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     blockColor = skeletonBlockColor,
                 )
             }
@@ -2207,10 +2279,14 @@ internal fun DynamicList(
                 contentType = { index -> "dynamic_card_${filteredItems[index].type}" }
             ) { index ->
 <<<<<<< HEAD
+<<<<<<< HEAD
                 Box(modifier = Modifier.animateItem()) {
 =======
                 Box(modifier = asyncStaggeredItemMotion(listMotionPhase)) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                Box(modifier = asyncStaggeredItemMotion(listMotionPhase)) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     dynamicCard(filteredItems[index])
                 }
             }
@@ -2232,10 +2308,14 @@ internal fun DynamicList(
                 }
             ) { offset ->
 <<<<<<< HEAD
+<<<<<<< HEAD
                 Box(modifier = Modifier.animateItem()) {
 =======
                 Box(modifier = asyncStaggeredItemMotion(listMotionPhase)) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                Box(modifier = asyncStaggeredItemMotion(listMotionPhase)) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     dynamicCard(filteredItems[oldContentDividerIndex + offset])
                 }
             }
@@ -2246,10 +2326,14 @@ internal fun DynamicList(
                 contentType = { index -> "dynamic_card_${filteredItems[index].type}" }
             ) { index ->
 <<<<<<< HEAD
+<<<<<<< HEAD
                 Box(modifier = Modifier.animateItem()) {
 =======
                 Box(modifier = asyncStaggeredItemMotion(listMotionPhase)) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                Box(modifier = asyncStaggeredItemMotion(listMotionPhase)) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     dynamicCard(filteredItems[index])
                 }
             }
@@ -2444,10 +2528,14 @@ private fun HorizontalUserList(
             ) { user ->
                 val isSelected = isDynamicUpPanelItemSelected(selectedUserId, user.uid)
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val isShortcut = isDynamicUpPanelShortcut(user.uid, selfUid)
 =======
                 val menu = resolveDynamicUpPanelMenu(user.uid, selfUid)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                val menu = resolveDynamicUpPanelMenu(user.uid, selfUid)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 var showMenu by remember { mutableStateOf(false) }
                 val glassMenuAvailable = com.android.purebilibili.core.ui.components.appGlassMenuAvailable()
                 val displayName = if (user.isHidden) {
@@ -2468,20 +2556,28 @@ private fun HorizontalUserList(
                 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
                 DynamicUserMenuAnchor(user, enabled = !isShortcut, onOpen = { showMenu = true }) { avatarModifier, menuSource ->
 =======
                 DynamicUserMenuAnchor(user, enabled = menu.canHide, onOpen = { showMenu = true }) { avatarModifier, menuSource ->
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                DynamicUserMenuAnchor(user, enabled = menu.canHide, onOpen = { showMenu = true }) { avatarModifier, menuSource ->
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier
                             .appCombinedClickable(
                                 onClick = appActionWithFeedback { onUserClick(user.uid) },
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 onLongClick = if (glassMenuAvailable) null else ({ if (!isShortcut) showMenu = true })
 =======
                                 onLongClick = if (glassMenuAvailable || !menu.canHide) null else ({ showMenu = true })
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                onLongClick = if (glassMenuAvailable || !menu.canHide) null else ({ showMenu = true })
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             )
                             .padding(AppSpacingTokens.ExtraSmall)
                             .graphicsLayer { alpha = animatedAlpha }
@@ -2525,10 +2621,14 @@ private fun HorizontalUserList(
                                                 CircleShape
                                             )
 <<<<<<< HEAD
+<<<<<<< HEAD
                                             // 直播态保留主题色圆环，未读更新统一由左下角小红点提示。
 =======
                                             // 直播态保留主题色圆环，未读更新统一由右上角小红点提示。
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                            // 直播态保留主题色圆环，未读更新统一由右上角小红点提示。
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                             user.isLive -> Modifier.border(
                                                 2.dp,
                                                 AppContentColors.accent(),
@@ -2559,16 +2659,22 @@ private fun HorizontalUserList(
                                 }
                             }
 <<<<<<< HEAD
+<<<<<<< HEAD
                             // UP 未读更新提示：有新动态时在头像左下角显示带描边小红点
                             if (hasUpdate) {
                                 com.android.purebilibili.feature.dynamic.components.DynamicUpUpdateRedDot(
                                     modifier = Modifier.align(Alignment.BottomStart)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             // UP 未读更新提示：有新动态时在头像右上角显示带描边小红点
                             if (hasUpdate) {
                                 com.android.purebilibili.feature.dynamic.components.DynamicUpUpdateRedDot(
                                     modifier = Modifier.align(Alignment.TopEnd)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 )
                             }
                         }
@@ -2580,6 +2686,7 @@ private fun HorizontalUserList(
                         glassSource = menuSource,
                     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                         AppDropdownMenuItem(
                             text = { AppText(stringResource(if (user.isPinned) R.string.sm_dyn_unpin else R.string.sm_dyn_pin)) },
                             onClick = {
@@ -2588,6 +2695,8 @@ private fun HorizontalUserList(
                             }
                         )
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         if (menu.canPin) {
                             AppDropdownMenuItem(
                                 text = { AppText(stringResource(if (user.isPinned) R.string.sm_dyn_unpin else R.string.sm_dyn_pin)) },
@@ -2597,7 +2706,10 @@ private fun HorizontalUserList(
                                 }
                             )
                         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         AppDropdownMenuItem(
                             text = { AppText(stringResource(if (user.isHidden) R.string.sm_dyn_unhide else R.string.sm_dyn_hide)) },
                             onClick = {

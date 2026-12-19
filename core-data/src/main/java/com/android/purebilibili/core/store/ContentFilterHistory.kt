@@ -8,17 +8,23 @@ enum class ContentFilterReason {
     DURATION, PLAY_COUNT, LIKE_RATIO, CATEGORY, SPONSORED, CLICKBAIT, TAG, PLUGIN,
     DYNAMIC_FORWARD, DYNAMIC_LOTTERY, DYNAMIC_RESERVE, DYNAMIC_ARTICLE, DYNAMIC_LIVE,
 <<<<<<< HEAD
+<<<<<<< HEAD
 }
 
 enum class FilteredContentKind { COMMENT, VIDEO, DYNAMIC }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     DYNAMIC_CHARGING_EXCLUSIVE, LOCAL_COMMENT_RULE,
     LIVE_DANMAKU_KEYWORD, LIVE_DANMAKU_USER,
     RECOMMEND_TITLE, RECOMMEND_UP_NAME, LIVE_TITLE, LIVE_UP_NAME,
 }
 
 enum class FilteredContentKind { COMMENT, VIDEO, DYNAMIC, LIVE }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 data class ContentFilterHit(
     val id: String,
@@ -38,9 +44,13 @@ object ContentFilterHistory {
     private val videos = LinkedHashMap<String, ContentFilterHit>()
     private val dynamics = LinkedHashMap<String, ContentFilterHit>()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val lives = LinkedHashMap<String, ContentFilterHit>()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    private val lives = LinkedHashMap<String, ContentFilterHit>()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private val mutableRevision = MutableStateFlow(0L)
     val revision = mutableRevision.asStateFlow()
     private var account = TokenManager.accountIdentity.value
@@ -58,9 +68,13 @@ object ContentFilterHistory {
             videos.clear()
             dynamics.clear()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             lives.clear()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            lives.clear()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
         val entries = entries(kind)
         if (entries[hit.id] == hit) return
@@ -96,8 +110,12 @@ object ContentFilterHistory {
         FilteredContentKind.VIDEO -> videos
         FilteredContentKind.DYNAMIC -> dynamics
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         FilteredContentKind.LIVE -> lives
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        FilteredContentKind.LIVE -> lives
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 }

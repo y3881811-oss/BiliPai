@@ -10,6 +10,7 @@ data class PrivacyNavigationTarget(
 enum class PrivacyAuthenticationReason(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val title: String,
     val subtitle: String
 ) {
@@ -20,6 +21,8 @@ enum class PrivacyAuthenticationReason(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private val titleRes: Int,
     private val defaultTitle: String,
     private val subtitleRes: Int,
@@ -41,9 +44,12 @@ enum class PrivacyAuthenticationReason(
     val title: String get() = localizedString(titleRes, defaultTitle)
     val subtitle: String get() = localizedString(subtitleRes, defaultSubtitle)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }
 
 data class PrivacyAuthenticationRequest(

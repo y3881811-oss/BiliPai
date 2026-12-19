@@ -482,11 +482,14 @@ class SponsorBlockClientPolicyTest {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     private fun segmentLoader(
         nowMs: () -> Long = { 0L },
         execute: suspend (Request) -> Response,
     ) = SponsorBlockSegmentLoader(PRIMARY, BACKUP, Json { ignoreUnknownKeys = true }, nowMs, execute)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     @Test
     fun parseServerCatalog_ordersPrimaryFirstDeduplicatesAndSkipsInvalidEntries() {
         val raw = """
@@ -827,7 +830,10 @@ class SponsorBlockClientPolicyTest {
         nowMs: () -> Long = { 0L },
         execute: suspend (Request) -> Response,
     ) = SponsorBlockSegmentLoader(PRIMARY, BACKUP, Json { ignoreUnknownKeys = true }, nowMs, execute = execute)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     private fun response(
         request: Request,

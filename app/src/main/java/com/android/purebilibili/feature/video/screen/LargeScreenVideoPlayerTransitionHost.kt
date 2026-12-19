@@ -48,9 +48,13 @@ import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackground
 import com.android.purebilibili.core.util.CardPositionManager
 import com.android.purebilibili.core.util.homeCoverDecodePolicy
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.navigation3.predictiveback.MiuixVideoCardInverseScale
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.navigation3.predictiveback.MiuixVideoCardInverseScale
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.navigation3.predictiveback.resolveMiuixVideoCardInverseScaleForDepth
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -147,9 +151,13 @@ internal fun rememberVideoDetailTabletPlayerContent(
     isCommittedCardReturn: Boolean,
     residentCoverSource: VideoDetailResidentCoverSource?,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isInitialEntryVideo: Boolean = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    isInitialEntryVideo: Boolean = true,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     uiStateHandle: State<VideoPlaybackUiState>,
     autoPlayOnOpen: State<Boolean>,
     playerEntryMediaReady: () -> Boolean,
@@ -164,10 +172,14 @@ internal fun rememberVideoDetailTabletPlayerContent(
         largeScreenGeometry, largeScreenTransition, videoCardDepthBackgroundState,
         returnMediaGeometry, largeScreenInWindowFullscreenMotion, fullscreenMotion,
 <<<<<<< HEAD
+<<<<<<< HEAD
         entryOwnsMiuixCardTransition, isCommittedCardReturn, residentCoverSource,
 =======
         entryOwnsMiuixCardTransition, isCommittedCardReturn, residentCoverSource, isInitialEntryVideo,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        entryOwnsMiuixCardTransition, isCommittedCardReturn, residentCoverSource, isInitialEntryVideo,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         uiState is VideoPlaybackUiState.Loading, playbackFailed, autoPlayOnOpen, playerEntryMediaReady,
         entryFirstFrameReveal, tabletStatusBarBackdrop,
     ) {
@@ -187,6 +199,7 @@ internal fun rememberVideoDetailTabletPlayerContent(
                 coverSource = residentCoverSource,
                 entryCoverAlphaProvider = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     resolveVideoDetailEntryCoverAlpha(
                         autoPlay = autoPlayOnOpen.value,
                         playerMediaReady = playerEntryMediaReady(),
@@ -194,6 +207,8 @@ internal fun rememberVideoDetailTabletPlayerContent(
                         firstFrameReveal = entryFirstFrameReveal.value,
                     )
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     if (isInitialEntryVideo) {
                         resolveVideoDetailEntryCoverAlpha(
                             autoPlay = autoPlayOnOpen.value,
@@ -202,16 +217,24 @@ internal fun rememberVideoDetailTabletPlayerContent(
                             firstFrameReveal = entryFirstFrameReveal.value,
                         )
                     } else 0f
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 },
                 detailContentLoading = uiState is VideoPlaybackUiState.Loading,
                 modifier = playerModifier.largeScreenFullscreenExitLayer(
                     largeScreenInWindowFullscreenMotion,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     inlineBoundsProvider = { largeScreenGeometry.playerBoundsInRoot },
                     windowSizeProvider = { largeScreenGeometry.rootSize },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    inlineBoundsProvider = { largeScreenGeometry.playerBoundsInRoot },
+                    windowSizeProvider = { largeScreenGeometry.rootSize },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 ),
             ) { viewportWidth ->
                 CompositionLocalProvider(
@@ -280,10 +303,14 @@ internal fun LargeScreenVideoPlayerTransitionHost(
         CardPositionManager.nativeVideoCardBitmapFor(transition.sourceChromeSnapshot)
     } else null
 <<<<<<< HEAD
+<<<<<<< HEAD
     val isReturning = { isReturningProvider() }
 =======
     val isReturning = { isReturningProvider() && isCommittedReturn }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val isReturning = { isReturningProvider() && isCommittedReturn }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val sourceChromeAlpha: () -> Float = {
         if (landing == null) 0f else resolveVideoDetailFlyingSourceChromeAlpha(
             morphDepthProgress = transition.progressProvider(),
@@ -308,13 +335,19 @@ internal fun LargeScreenVideoPlayerTransitionHost(
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val inverseScale = {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val inverseScale = provider@{
         if (!isCommittedReturn && isReturningProvider()) {
             return@provider MiuixVideoCardInverseScale(1f, 1f)
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val sourceHeight = transition.sourceBoundsProvider()?.height ?: 1f
         val viewportHeight = transition.layoutHeightProvider().takeIf { it > 1f } ?: fallbackHeightPx
         resolveMiuixVideoCardInverseScaleForDepth(
@@ -358,14 +391,20 @@ internal fun LargeScreenVideoPlayerTransitionHost(
             val windowWidth = transition.layoutWidthProvider().takeIf { it > 1f }?.roundToInt()
                 ?: baseWidth
 <<<<<<< HEAD
+<<<<<<< HEAD
             val isReturning = isReturningProvider() ||
                 phaseProvider() == VideoCardTransitionBackgroundPhase.RETURNING
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val isReturning = isCommittedReturn && (
                 isReturningProvider() ||
                     phaseProvider() == VideoCardTransitionBackgroundPhase.RETURNING
                 )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val revealProgress = if (followsRelatedSidebarDrag && isReturning) {
                 transition.progressProvider()
             } else {

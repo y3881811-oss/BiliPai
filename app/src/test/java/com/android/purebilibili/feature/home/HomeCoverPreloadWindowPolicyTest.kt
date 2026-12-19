@@ -256,6 +256,7 @@ class HomeCoverPreloadWindowPolicyTest {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     // W23
     @Test
     fun scrollDirectionIsDerivedFromPreviousFirstVisibleIndex() {
@@ -279,6 +280,8 @@ class HomeCoverPreloadWindowPolicyTest {
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // W24
     @Test
     fun decodeBudgetIsDerivedFromPerItemBytes() {

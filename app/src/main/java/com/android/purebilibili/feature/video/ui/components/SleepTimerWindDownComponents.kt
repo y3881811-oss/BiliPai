@@ -57,9 +57,13 @@ import kotlinx.coroutines.delay
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 /**
  * 深夜时段在定时关闭面板顶部展示的轻量一键建议。
@@ -216,10 +220,14 @@ internal fun SleepTimerFadePreferenceRow(
             },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     enabled = parsedSec != null,
                     onClick = {
                         parsedSec?.let(onFadeDurationSecChange)
@@ -229,10 +237,14 @@ internal fun SleepTimerFadePreferenceRow(
             },
             dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { showDurationDialog = false }) { AppText(stringResource(R.string.w10v_cancel)) }
 =======
                 AppDialogAction(onClick = { showDurationDialog = false }) { AppText(stringResource(R.string.w10v_cancel)) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(onClick = { showDurationDialog = false }) { AppText(stringResource(R.string.w10v_cancel)) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             },
         )
     }

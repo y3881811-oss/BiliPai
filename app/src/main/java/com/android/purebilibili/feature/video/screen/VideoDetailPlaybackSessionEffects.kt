@@ -46,9 +46,13 @@ internal fun VideoDetailPlaybackEventEffects(
     state: VideoDetailPlaybackEventState,
     isPageVisible: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isPortraitFullscreen: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    isPortraitFullscreen: Boolean,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ) {
     val likeBulletinController by rememberUpdatedState(
         LocalAppBulletinController.current.takeIf { isPageVisible },
@@ -88,10 +92,13 @@ internal fun VideoDetailPlaybackEventEffects(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     LaunchedEffect(viewModel, state.danmakuManager) {
         viewModel.danmakuSentEvent.collect { danmakuData ->
             state.danmakuManager.addLocalDanmaku(
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     if (!isPortraitFullscreen) {
         LocalDanmakuSentEffect(viewModel, state.danmakuManager) { viewModel.subjectSnapshot.value?.cid }
     }
@@ -115,7 +122,10 @@ internal fun LocalDanmakuSentEffect(
                 danmakuData.account != com.android.purebilibili.core.store.TokenManager.accountIdentity.value
             ) return@collect
             manager.addLocalDanmaku(
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 text = danmakuData.text,
                 color = danmakuData.color,
                 mode = danmakuData.mode,
@@ -125,10 +135,13 @@ internal fun LocalDanmakuSentEffect(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     LaunchedEffect(viewModel, context.applicationContext) {
         viewModel.initWithContext(context)
         com.android.purebilibili.core.util.AnalyticsHelper.logScreenView("VideoDetailScreen")
     }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

@@ -1075,12 +1075,18 @@ private fun FavoriteGenericCategoryCard(
                 model = FormatUtils.fixImageUrl(item.cover),
                 contentDescription = item.title,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 contentScale = ContentScale.Crop,
 =======
                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(
                     com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
                 ),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(
+                    com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+                ),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 modifier = Modifier.fillMaxSize(),
             )
         },

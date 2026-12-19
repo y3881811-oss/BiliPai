@@ -5,10 +5,13 @@ import com.android.purebilibili.core.plugin.BuiltinPluginIds
 
 import com.android.purebilibili.core.ui.AppContentColors
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 import coil3.request.crossfade
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.components.AppHorizontalDivider
 
 import com.android.purebilibili.core.ui.components.AppSegmentOption
@@ -22,9 +25,12 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.appCombinedClickable
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -35,9 +41,12 @@ import androidx.compose.material.icons.outlined.*
 import com.android.purebilibili.core.ui.AppAlertDialog
 import com.android.purebilibili.core.ui.AppDialogAction
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.AppButton
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.material3.MaterialTheme
 import com.android.purebilibili.core.ui.components.AppOutlinedTextField
 import com.android.purebilibili.core.ui.components.AppText
@@ -61,9 +70,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.core.content.FileProvider
 <<<<<<< HEAD
+<<<<<<< HEAD
 import coil3.request.ImageRequest
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.plugin.BuiltinPlugin
 import com.android.purebilibili.core.plugin.SponsorBlockSessionApi
 import com.android.purebilibili.plugin.sdk.PlayerPluginApi
@@ -87,11 +99,14 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.encodeToString
 <<<<<<< HEAD
+<<<<<<< HEAD
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import java.io.File
 import java.io.FileOutputStream
 import com.android.purebilibili.core.ui.isMiuixNonGlassEnabled
@@ -104,11 +119,14 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 
 private const val TAG = "SponsorBlockPlugin"
 <<<<<<< HEAD
+<<<<<<< HEAD
 private const val SPONSOR_BLOCK_RECENT_COVER_ASPECT_RATIO = 16f / 10f
 private val PLUGIN_EVENT_TIME_FORMATTER: DateTimeFormatter =
     DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 internal fun normalizeSponsorSegments(
     segments: List<SponsorSegment>
@@ -373,9 +391,13 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
         var feedBadgeEnabled by remember { mutableStateOf(config.feedBadgeEnabled) }
         var savedServer by remember { mutableStateOf(config.serverBaseUrl) }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         var savedFallbackServers by remember { mutableStateOf(config.fallbackServerBaseUrls) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        var savedFallbackServers by remember { mutableStateOf(config.fallbackServerBaseUrls) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         var serverStatus by remember { mutableStateOf<SponsorBlockServerCheck?>(null) }
         var checkingServer by remember { mutableStateOf<String?>(null) }
         var settingsLoaded by remember { mutableStateOf(false) }
@@ -383,17 +405,23 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
         var communityUserInfo by remember { mutableStateOf<SponsorBlockRepository.CommunityUserInfo?>(null) }
         var showServerDialog by remember { mutableStateOf(false) }
 <<<<<<< HEAD
+<<<<<<< HEAD
         var showDurationDialog by remember { mutableStateOf(false) }
         var durationDraft by remember { mutableStateOf(config.minimumSegmentDurationSeconds.toString()) }
         var showCommunityUserDialog by remember { mutableStateOf(false) }
         var showRegenerateUserIdDialog by remember { mutableStateOf(false) }
         var userIdDraft by remember { mutableStateOf(config.userId) }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         var showWrappedDialog by remember { mutableStateOf(false) }
         var showDurationDialog by remember { mutableStateOf(false) }
         var durationDraft by remember { mutableStateOf(config.minimumSegmentDurationSeconds.toString()) }
         var showCommunityUserDialog by remember { mutableStateOf(false) }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         var colorDialogCategory by remember { mutableStateOf<SponsorBlockCategorySetting?>(null) }
         var colorDraft by remember { mutableStateOf("") }
         var insightRecords by remember { mutableStateOf<List<SponsorBlockSkipRecord>>(emptyList()) }
@@ -423,9 +451,13 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
         fun persistConfig(nextConfig: SponsorBlockConfig) {
             config = nextConfig.normalized()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             SponsorBlockRepository.syncFallbackServers(config.fallbackServerBaseUrls)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            SponsorBlockRepository.syncFallbackServers(config.fallbackServerBaseUrls)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             scope.launch {
                 PluginStore.setConfigJson(context, id, Json.encodeToString(config))
                 scheduleSponsorBlockDailySummary(context, config.dailySummaryNotificationEnabled)
@@ -482,12 +514,17 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
             skipToastEnabled = config.skipToastEnabled
             feedBadgeEnabled = config.feedBadgeEnabled
 <<<<<<< HEAD
+<<<<<<< HEAD
             userIdDraft = config.userId
             savedServer = config.serverBaseUrl
 =======
             savedServer = config.serverBaseUrl
             savedFallbackServers = config.fallbackServerBaseUrls
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            savedServer = config.serverBaseUrl
+            savedFallbackServers = config.fallbackServerBaseUrls
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             durationDraft = config.minimumSegmentDurationSeconds.toString()
             settingsLoaded = true
             insightRecords = SponsorBlockInsightStore.readRecords(context)
@@ -537,6 +574,7 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                 if (dataSourceMode != SponsorBlockDataSourceMode.LOCAL_ONLY) {
                     val status = serverStatus?.takeIf { it.url == savedServer }?.status
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppPreference(
                         icon = Icons.Outlined.Dns,
                         title = stringResource(R.string.w15_sb_community_server),
@@ -544,6 +582,8 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                         value = when {
                             status == null -> stringResource(R.string.w15_sb_checking_short)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     val serverSubtitle = formatSponsorBlockServerSubtitle(
                         savedServer = savedServer,
                         catalog = SponsorBlockRepository.cachedCommunityServerCatalog(),
@@ -558,7 +598,10 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                             status == null -> stringResource(R.string.w15_sb_checking_short)
                             status.reachable && status.latencyMs != null ->
                                 stringResource(R.string.w15_sb_server_latency_ms_fmt, status.latencyMs)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             !status.reachable && savedServer == SponsorBlockRepository.DEFAULT_BASE_URL ->
                                 stringResource(R.string.w15_sb_server_backup_available)
                             else -> status.message
@@ -719,8 +762,11 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
             SponsorBlockInsightPanel(
                 summary = insightSummary,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 onShareClick = { shareSponsorBlockInsightImage(context, insightSummary) }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 onShareClick = { shareSponsorBlockInsightImage(context, insightSummary) },
                 onClearHistory = {
                     scope.launch {
@@ -729,7 +775,10 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                         showNotificationToast(context.getString(R.string.w15_sb_clear_history_done))
                     }
                 },
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
 
             SponsorBlockSettingsSection(title = stringResource(R.string.w15_sb_notifications)) {
@@ -793,8 +842,11 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
 
             if (dataSourceMode != SponsorBlockDataSourceMode.LOCAL_ONLY) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 SponsorBlockSettingsSection(title = stringResource(R.string.w15_sb_sec_privacy), subtitle = stringResource(R.string.w15_sb_sec_privacy_sub)) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 val defaultWrappedYear = remember {
                     com.android.purebilibili.data.repository.defaultSponsorBlockWrappedYear()
                 }
@@ -810,7 +862,10 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                     title = stringResource(R.string.w15_sb_sec_privacy),
                     subtitle = stringResource(R.string.w15_sb_sec_privacy_sub),
                 ) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     AppSwitchPreference(
                         icon = Icons.Outlined.BarChart,
                         title = stringResource(R.string.w15_sb_upload_skip),
@@ -823,6 +878,7 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                         iconTint = if (neutralMiuix) preferenceIconColor else MaterialTheme.colorScheme.tertiary,
                     )
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppSwitchPreference(
                         icon = Icons.Outlined.Send,
 =======
@@ -830,6 +886,11 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                     AppSwitchPreference(
                         icon = Icons.Outlined.Cloud,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppHorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                    AppSwitchPreference(
+                        icon = Icons.Outlined.Cloud,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         title = stringResource(R.string.w15_sb_sync_submit),
                         subtitle = stringResource(R.string.w15_sb_sync_submit_sub),
                         checked = communityContributionEnabled,
@@ -839,6 +900,7 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                         },
                         iconTint = if (neutralMiuix) preferenceIconColor else MaterialTheme.colorScheme.tertiary,
                     )
+<<<<<<< HEAD
 <<<<<<< HEAD
                     AppPreference(
                         icon = Icons.Outlined.Person,
@@ -855,6 +917,8 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                             }
                         },
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     AppHorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
                     AppPreference(
                         icon = Icons.Outlined.Person,
@@ -871,7 +935,10 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                         subtitle = stringResource(R.string.w15_sb_wrapped_sub),
                         value = stringResource(R.string.w15_sb_wrapped_year_fmt, defaultWrappedYear),
                         onClick = { if (settingsLoaded) showWrappedDialog = true },
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         iconTint = if (neutralMiuix) preferenceIconColor else MaterialTheme.colorScheme.tertiary,
                     )
                 }
@@ -1011,18 +1078,24 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                 },
                 confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(onClick = { showLocalLibraryDialog = false }) { AppText(stringResource(R.string.w15_close)) }
                 },
                 dismissButton = {
                     if (localLibrary.segments.isNotEmpty() || localLibrary.upRules.isNotEmpty() || localLibrary.suppressed.isNotEmpty()) {
                         AppTextButton(onClick = {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     AppDialogAction(onClick = { showLocalLibraryDialog = false }) { AppText(stringResource(R.string.w15_close)) }
                 },
                 dismissButton = {
                     if (localLibrary.segments.isNotEmpty() || localLibrary.upRules.isNotEmpty() || localLibrary.suppressed.isNotEmpty()) {
                         AppDialogAction(onClick = {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             scope.launch {
                                 LocalSponsorStore.clearAll(context)
                                 LocalSponsorDetector.clearCache()
@@ -1042,10 +1115,14 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                 text = { AppText(stringResource(R.string.w15_sb_remove_backup_desc)) },
                 confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(onClick = {
 =======
                     AppDialogAction(onClick = {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(onClick = {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         confirmRemoveCommunityBackup = false
                         scope.launch {
                             try {
@@ -1061,10 +1138,14 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                 },
                 dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(onClick = { confirmRemoveCommunityBackup = false }) { AppText(stringResource(R.string.w15_cancel)) }
 =======
                     AppDialogAction(onClick = { confirmRemoveCommunityBackup = false }) { AppText(stringResource(R.string.w15_cancel)) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(onClick = { confirmRemoveCommunityBackup = false }) { AppText(stringResource(R.string.w15_cancel)) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 },
             )
         }
@@ -1103,10 +1184,14 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                 },
                 confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(onClick = {
 =======
                     AppDialogAction(onClick = {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(onClick = {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         val mid = upMidDraft.trim().toLongOrNull()
                         val intro = upIntroDraft.trim().toFloatOrNull() ?: 0f
                         val outro = upOutroDraft.trim().toFloatOrNull() ?: 0f
@@ -1133,10 +1218,14 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                 },
                 dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(onClick = { showAddUpRuleDialog = false }) { AppText(stringResource(R.string.w15_cancel)) }
 =======
                     AppDialogAction(onClick = { showAddUpRuleDialog = false }) { AppText(stringResource(R.string.w15_cancel)) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(onClick = { showAddUpRuleDialog = false }) { AppText(stringResource(R.string.w15_cancel)) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 },
             )
         }
@@ -1158,10 +1247,14 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                 },
                 confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(onClick = {
 =======
                     AppDialogAction(onClick = {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(onClick = {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         scope.launch {
                             LocalSponsorStore.importJson(context, importJsonDraft)
                                 .onSuccess { added ->
@@ -1178,10 +1271,14 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                 },
                 dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(onClick = { showImportLocalDialog = false }) { AppText(stringResource(R.string.w15_cancel)) }
 =======
                     AppDialogAction(onClick = { showImportLocalDialog = false }) { AppText(stringResource(R.string.w15_cancel)) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(onClick = { showImportLocalDialog = false }) { AppText(stringResource(R.string.w15_cancel)) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 },
             )
         }
@@ -1200,10 +1297,14 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                 },
                 confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(onClick = {
 =======
                     AppDialogAction(onClick = {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(onClick = {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         val value = durationDraft.toFloatOrNull()
                         if (value == null || value < 0f) {
                             showNotificationToast(context.getString(R.string.w15_sb_enter_ge_zero))
@@ -1214,10 +1315,14 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                     }) { AppText(stringResource(R.string.w15_save)) }
                 },
 <<<<<<< HEAD
+<<<<<<< HEAD
                 dismissButton = { AppTextButton(onClick = { showDurationDialog = false }) { AppText(stringResource(R.string.w15_cancel)) } }
 =======
                 dismissButton = { AppDialogAction(onClick = { showDurationDialog = false }) { AppText(stringResource(R.string.w15_cancel)) } }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                dismissButton = { AppDialogAction(onClick = { showDurationDialog = false }) { AppText(stringResource(R.string.w15_cancel)) } }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
         }
 
@@ -1271,6 +1376,7 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
             SponsorBlockServerDialog(
                 savedServer = savedServer,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 savedCheck = serverStatus,
                 checkingServer = checkingServer,
                 onDismiss = { showServerDialog = false },
@@ -1280,6 +1386,8 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                         savedServer = server
                         persistConfig(config.copy(serverBaseUrl = server))
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 savedFallbackServers = savedFallbackServers,
                 savedCheck = serverStatus,
                 checkingServer = checkingServer,
@@ -1295,13 +1403,17 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                                 fallbackServerBaseUrls = fallbacks,
                             )
                         )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     }
                     showServerDialog = false
                 },
             )
         }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
         if (showCommunityUserDialog) {
             AppAlertDialog(
@@ -1355,6 +1467,8 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                 },
                 dismissButton = { AppTextButton(onClick = { showRegenerateUserIdDialog = false }) { AppText(stringResource(R.string.w15_cancel)) } },
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         if (showWrappedDialog) {
             SponsorBlockWrappedDialog(
                 serverBaseUrl = savedServer,
@@ -1382,7 +1496,10 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                     showNotificationToast(context.getString(R.string.w15_sb_uid_saved))
                 },
                 onDismiss = { showCommunityUserDialog = false },
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
         }
 
@@ -1468,10 +1585,14 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                 },
                 confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(onClick = {
 =======
                     AppDialogAction(onClick = {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppDialogAction(onClick = {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         val normalized = colorDraft.trim().uppercase()
                         if (normalized.isNotBlank() && !Regex("^#[0-9A-F]{6}$").matches(normalized)) {
                             showNotificationToast(context.getString(R.string.w15_sb_color_hex_err))
@@ -1487,10 +1608,14 @@ class SponsorBlockPlugin : BuiltinPlugin, PlayerPluginApi {
                     }, enabled = validDraft) { AppText(stringResource(R.string.w15_confirm)) }
                 },
 <<<<<<< HEAD
+<<<<<<< HEAD
                 dismissButton = { AppTextButton(onClick = { colorDialogCategory = null }) { AppText(stringResource(R.string.w15_cancel)) } },
 =======
                 dismissButton = { AppDialogAction(onClick = { colorDialogCategory = null }) { AppText(stringResource(R.string.w15_cancel)) } },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                dismissButton = { AppDialogAction(onClick = { colorDialogCategory = null }) { AppText(stringResource(R.string.w15_cancel)) } },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
         }
     }
@@ -1594,6 +1719,7 @@ private fun SponsorBlockCategorySettingsSection(
     }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 @Composable
 private fun SponsorBlockInsightPanel(
@@ -2118,6 +2244,8 @@ private fun SponsorBlockChip(text: String) {
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private fun shareSponsorBlockInsightImage(
     context: Context,
     summary: SponsorBlockInsightSummary
@@ -2275,9 +2403,13 @@ data class SponsorBlockConfig(
     val localLowConfidenceManualOnly: Boolean = true,
     val serverBaseUrl: String = SponsorBlockRepository.DEFAULT_BASE_URL,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val fallbackServerBaseUrls: List<String> = emptyList(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val fallbackServerBaseUrls: List<String> = emptyList(),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val userId: String = "",
     val communityTrackingEnabled: Boolean = false,
     val communityContributionEnabled: Boolean = false,
@@ -2322,14 +2454,20 @@ data class SponsorBlockConfig(
             }
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val normalizedServer = resolveSponsorBlockServerUrl(serverBaseUrl)
         val normalizedFallbacks = fallbackServerBaseUrls
             .mapNotNull { normalizeSponsorBlockServerUrl(it)?.let(::resolveSponsorBlockServerUrl) }
             .filter { it != normalizedServer }
             .distinct()
             .take(MAX_FALLBACK_SERVERS)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         return copy(
             markerModeRaw = markerMode.name,
             dataSourceModeRaw = dataSourceMode.name,
@@ -2340,11 +2478,16 @@ data class SponsorBlockConfig(
             }.toMap(),
             minimumSegmentDurationSeconds = minimumSegmentDurationSeconds.coerceAtLeast(0f),
 <<<<<<< HEAD
+<<<<<<< HEAD
             serverBaseUrl = resolveSponsorBlockServerUrl(serverBaseUrl),
 =======
             serverBaseUrl = normalizedServer,
             fallbackServerBaseUrls = normalizedFallbacks,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            serverBaseUrl = normalizedServer,
+            fallbackServerBaseUrls = normalizedFallbacks,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             userId = if (generateUserId) userId.ifBlank(::generateSponsorBlockUserId) else userId,
         )
     }
@@ -2352,9 +2495,13 @@ data class SponsorBlockConfig(
     companion object {
         const val DEFAULT_DAILY_SUMMARY_PREFIX = "今日空降助手已帮你节省"
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         const val MAX_FALLBACK_SERVERS = 8
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        const val MAX_FALLBACK_SERVERS = 8
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
         fun default(): SponsorBlockConfig = SponsorBlockConfig(
             markerModeRaw = SponsorBlockMarkerMode.ALL_SKIPPABLE.name,
@@ -2376,6 +2523,7 @@ private val SponsorBlockMarkerMode.label: String
         SponsorBlockMarkerMode.ALL_SKIPPABLE -> localizedString(R.string.w15_sb_marker_all, "全部可跳过")
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 private fun formatPluginEventTime(timestampMs: Long): String {
     return Instant.ofEpochMilli(timestampMs)
@@ -2384,3 +2532,5 @@ private fun formatPluginEventTime(timestampMs: Long): String {
 }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

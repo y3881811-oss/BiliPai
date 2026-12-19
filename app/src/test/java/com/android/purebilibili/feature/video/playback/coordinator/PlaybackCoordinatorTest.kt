@@ -121,6 +121,7 @@ class PlaybackCoordinatorTest {
             playNextFromPlaylistLoop = { _, _ -> false },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             autoContinue = { _, _ -> }
 =======
             autoContinue = { _, _ -> false }
@@ -128,6 +129,9 @@ class PlaybackCoordinatorTest {
 =======
             autoContinue = { _, _ -> false }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            autoContinue = { _, _ -> false }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
 
         assertTrue(repeated)
@@ -145,6 +149,7 @@ class PlaybackCoordinatorTest {
             playNextFromPlaylistLoop = { _, _ -> true },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             autoContinue = { _, _ -> }
 =======
             autoContinue = { _, _ -> false }
@@ -152,12 +157,16 @@ class PlaybackCoordinatorTest {
 =======
             autoContinue = { _, _ -> false }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            autoContinue = { _, _ -> false }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
 
         assertFalse(continued)
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     fun `executePlaybackEndAction should auto continue and return true`() {
@@ -167,6 +176,9 @@ class PlaybackCoordinatorTest {
 =======
     fun `executePlaybackEndAction should auto continue and reflect real continuation result`() {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    fun `executePlaybackEndAction should auto continue and reflect real continuation result`() {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val coordinator = PlaybackCoordinator(PlaybackSessionStore())
         var autoContinued = false
         var ignoredSavedProgress = false
@@ -183,12 +195,16 @@ class PlaybackCoordinatorTest {
                 startsPlayback = autoPlay
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 true
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
                 true
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                true
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         )
 
@@ -198,9 +214,12 @@ class PlaybackCoordinatorTest {
         assertTrue(continued)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
         val endedAtTail = coordinator.executePlaybackEndAction(
             action = PlaybackEndAction.AUTO_CONTINUE,
@@ -211,9 +230,12 @@ class PlaybackCoordinatorTest {
         )
         assertFalse(endedAtTail)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     @Test

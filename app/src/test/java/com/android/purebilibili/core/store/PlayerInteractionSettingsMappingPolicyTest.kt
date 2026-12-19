@@ -18,7 +18,10 @@ class PlayerInteractionSettingsMappingPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun disablingVideoPageFeedPreservesDirectEntryAndIndependentStartupChoice() {
         val prefs = mutablePreferencesOf(
             SettingsManager.KEY_AUTO_PORTRAIT_FULLSCREEN to true,
@@ -54,7 +57,10 @@ class PlayerInteractionSettingsMappingPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun populatedPreferences_mapAndNormalizeInteractionSettings() {
         val prefs = mutablePreferencesOf(
             floatPreferencesKey("gesture_sensitivity") to 2.8f,

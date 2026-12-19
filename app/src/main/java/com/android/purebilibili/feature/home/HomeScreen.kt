@@ -86,9 +86,12 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.platform.LocalLayoutDirection
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.semantics.testTagsAsResourceId
@@ -251,6 +254,7 @@ internal fun HomeScreen(
     homeTopTabSettings: com.android.purebilibili.core.store.HomeTopTabSettings,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onVideoClick: (HomeVideoClickRequest) -> Unit,
 =======
     onVideoClick: (HomeVideoClickRequest, onNavigationCommitted: (() -> Unit)?) -> Unit,
@@ -258,6 +262,9 @@ internal fun HomeScreen(
 =======
     onVideoClick: (HomeVideoClickRequest, onNavigationCommitted: (() -> Unit)?) -> Unit,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    onVideoClick: (HomeVideoClickRequest, onNavigationCommitted: (() -> Unit)?) -> Unit,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     onCompanionVideoClick: (HomeVideoClickRequest) -> Unit = {},
     availableFeedWidth: Dp? = null,
     companionPaneEnabled: Boolean = true,
@@ -288,6 +295,7 @@ internal fun HomeScreen(
                 sourceRoute = partitionVideoSourceRoute
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             )
 =======
             ),
@@ -297,6 +305,10 @@ internal fun HomeScreen(
             ),
             null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            ),
+            null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
     },
     //  新增：直播点击回调
@@ -708,10 +720,14 @@ internal fun HomeScreen(
     val homeFeedCardStyle by remember(context) {
         SettingsManager.getHomeFeedCardStyle(context)
 <<<<<<< HEAD
+<<<<<<< HEAD
     }.collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.HomeFeedCardStyle.CURRENT,
 =======
     }.collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.HomeFeedCardStyle.DEFAULT,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    }.collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.HomeFeedCardStyle.DEFAULT,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             context = kotlin.coroutines.EmptyCoroutineContext)
     val topChromePolicy = rememberAppTopChromePolicy()
     val pullRefreshProfile = rememberAppPullRefreshProfile()
@@ -997,11 +1013,17 @@ internal fun HomeScreen(
         cardWidthPreset = homeSettings.homeFeedCardWidthPreset,
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     LaunchedEffect(effectiveGridColumns) {
         viewModel.updateFeedGridColumns(effectiveGridColumns)
     }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    LaunchedEffect(effectiveGridColumns) {
+        viewModel.updateFeedGridColumns(effectiveGridColumns)
+    }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val haptic = com.android.purebilibili.core.ui.rememberAppHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.ADJUSTMENT)
 
 
@@ -1364,10 +1386,14 @@ internal fun HomeScreen(
         reuseJustRecordedSourceForHandoff =
             (homeWallpaperUri.isBlank() || homeWallpaperIsStatic) &&
 <<<<<<< HEAD
+<<<<<<< HEAD
                 !homeSettings.homeHeroCarouselAutoplayEnabled,
 =======
                 !(homeSettings.homeHeroCarouselEnabled && homeSettings.homeHeroCarouselAutoplayEnabled),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                !(homeSettings.homeHeroCarouselEnabled && homeSettings.homeHeroCarouselAutoplayEnabled),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     )
     val videoCardClock = LocalVideoCardTransitionClock.current
     val videoCardSettleState = videoCardClock?.settleState
@@ -1535,9 +1561,13 @@ internal fun HomeScreen(
                             baseColor = AppSurfaceTokens.chromeBackground(),
                             isDataSaverActive = isDataSaverActive,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             isStaticWallpaper = homeWallpaperIsStatic,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                            isStaticWallpaper = homeWallpaperIsStatic,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             modifier = (if (usesLocalWallpaperCardBacking) {
                                 Modifier
                                     .onSizeChanged { homeWallpaperViewport = it }
@@ -1554,6 +1584,7 @@ internal fun HomeScreen(
                         com.android.purebilibili.core.ui.adaptive.AppHingeSafeContent(
                             modifier = Modifier.responsiveContentWidth(maxWidth = contentWidth).fillMaxSize(),
                         ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
                             val homeVerticalDockSpace =
                                 com.android.purebilibili.feature.home.components.LocalVerticalPhoneDockSpace.current
@@ -1582,6 +1613,8 @@ internal fun HomeScreen(
                             ) homeVerticalDockInset else 0.dp
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             val requestedGridColumns = effectiveGridColumns
                             val effectiveGridColumns = if (appWindowAdaptiveInfo.shouldAvoidHinge) {
                                 com.android.purebilibili.core.ui.adaptive.resolveHingeSafeFeedColumns(
@@ -1760,12 +1793,17 @@ internal fun HomeScreen(
                                         top = listTopPadding,
                                         bottom = homeListBottomPadding,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         start = AppSpacingTokens.Large + verticalDockStartInset,
                                         end = AppSpacingTokens.Large + verticalDockEndInset,
 =======
                                         start = AppSpacingTokens.Large,
                                         end = AppSpacingTokens.Large,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                        start = AppSpacingTokens.Large,
+                                        end = AppSpacingTokens.Large,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                     ),
                                     onOpenPluginSettings = onPluginsClick,
                                     articleContentPadding = PaddingValues(
@@ -1828,10 +1866,13 @@ internal fun HomeScreen(
                                         top = topPadding,
                                         bottom = homeListBottomPadding,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         start = verticalDockStartInset,
                                         end = verticalDockEndInset,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                     ),
                                     onBangumiClick = onBangumiSeasonClick,
                                     onBangumiEpisodeClick = onBangumiEpisodeClick,
@@ -2659,6 +2700,7 @@ private fun rememberHomeVideoClickHandlers(
             ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 feedNavigation.onVideoClick(request)
 =======
                 feedNavigation.onVideoClick(request, null)
@@ -2666,6 +2708,9 @@ private fun rememberHomeVideoClickHandlers(
 =======
                 feedNavigation.onVideoClick(request, null)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                feedNavigation.onVideoClick(request, null)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 return@homeClick
             }
             if (companionPaneWindowEligible && !request.isVerticalVideo) {
@@ -2686,6 +2731,7 @@ private fun rememberHomeVideoClickHandlers(
                     headerOffsetPx = headerScrollState.offsetPx,
                     regularGrid = gridState.regularLayout,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 )
             }
 <<<<<<< HEAD
@@ -2697,6 +2743,8 @@ private fun rememberHomeVideoClickHandlers(
             }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     firstVisibleVideoKey = gridState.firstVisibleVideoKey(),
                     viewportWidthPx = gridState.viewportWidthPx,
                     columns = gridState.activeColumns,
@@ -2705,7 +2753,10 @@ private fun rememberHomeVideoClickHandlers(
             feedNavigation.onVideoClick(request) {
                 returnState.beginVideoNavigation(anchor)
             }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
     }
     val onTodayWatchVideoClick: (VideoItem) -> Unit = remember(viewModel, wrappedOnVideoClick) {
@@ -2742,9 +2793,13 @@ private fun resolveHomeFeedSnapshotModifier(
     Modifier.videoCardTransitionBackgroundEffect(
         progressProvider = videoCardTransitionBackgroundState.progressProvider,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         blurProgressProvider = videoCardTransitionBackgroundState.blurProgressProvider,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        blurProgressProvider = videoCardTransitionBackgroundState.blurProgressProvider,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         maskProgressProvider = videoCardTransitionBackgroundState.maskProgressProvider,
         phaseProvider = videoCardTransitionBackgroundState.phaseProvider,
         exposureProvider = videoCardTransitionBackgroundState.exposureProvider,
@@ -3177,12 +3232,18 @@ private fun BoxScope.HomeChromeOverlayHost(
                 if (activeHeaderDepthClock != null) {
                     Modifier.videoCardTransitionOverlayDepthEffect(
 <<<<<<< HEAD
+<<<<<<< HEAD
                         progressProvider = { activeHeaderDepthClock.depthProgress() },
 =======
                         progressProvider = videoCardTransitionBackgroundState.progressProvider,
                         blurProgressProvider = { activeHeaderDepthClock.depthProgress() },
                         realtimeBlurEnabledProvider = videoCardTransitionBackgroundState.realtimeBlurEnabledProvider,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        progressProvider = videoCardTransitionBackgroundState.progressProvider,
+                        blurProgressProvider = { activeHeaderDepthClock.depthProgress() },
+                        realtimeBlurEnabledProvider = videoCardTransitionBackgroundState.realtimeBlurEnabledProvider,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         phaseProvider = { activeHeaderDepthClock.phase },
                         motionTierProvider = videoCardTransitionBackgroundState.motionTierProvider,
                         sourceBoundsProvider = videoCardTransitionBackgroundState.sourceBoundsProvider,
@@ -3986,29 +4047,41 @@ private fun rememberHomeWallpaperBackdropState(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val effectiveCardWallpaperPalette = localCardWallpaperPalette ?: wallpaperPalette
     val hasCachedLocalCardBlur = homeWallpaperViewport != IntSize.Zero &&
         effectiveCardWallpaperPalette?.blurredViewport?.viewport == homeWallpaperViewport
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val effectiveCardWallpaperPalette = localCardWallpaperPalette ?: wallpaperPalette
+    val hasCachedLocalCardBlur = homeWallpaperViewport != IntSize.Zero &&
+        effectiveCardWallpaperPalette?.blurredViewport?.viewport == homeWallpaperViewport
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val capturesPopularTabWallpaper =
         homeWallpaperBackdropAppearance.visible && homeWallpaperIsStatic && globalWallpaperBackdrop == null &&
             currentCategory == HomeCategory.POPULAR &&
             com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled &&
             com.android.purebilibili.core.ui.blur.shouldAllowHomeChromeLiquidGlass(Build.VERSION.SDK_INT)
 <<<<<<< HEAD
+<<<<<<< HEAD
     val shouldCaptureHomeWallpaperBackdrop =
         capturesPopularTabWallpaper || (usesLocalWallpaperCardBacking && Build.VERSION.SDK_INT >= 31 && !isDataSaverActive)
     val homeWallpaperBackdropSource = if (shouldCaptureHomeWallpaperBackdrop) {
         key(homeWallpaperUri) { rememberChromeBackdropSource() }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // 卡片已命中缓存模糊底图时不再重复录制整屏本地壁纸源；热门页玻璃仅按需保留。
     val shouldCaptureHomeWallpaperBackdrop = capturesPopularTabWallpaper ||
         (usesLocalWallpaperCardBacking && !hasCachedLocalCardBlur &&
             Build.VERSION.SDK_INT >= 31 && !isDataSaverActive)
     val homeWallpaperBackdropSource = if (shouldCaptureHomeWallpaperBackdrop) {
         key(homeWallpaperUri) { rememberChromeBackdropSource(rasterizeContent = true) }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     } else null
     val readyHomeWallpaperBackdrop =
         (homeWallpaperBackdropSource ?: globalWallpaperBackdrop)?.takeIf { it.isReady }?.backdrop

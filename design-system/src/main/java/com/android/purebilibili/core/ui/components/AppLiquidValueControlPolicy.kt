@@ -2,12 +2,16 @@ package com.android.purebilibili.core.ui.components
 
 import com.android.purebilibili.core.ui.AppChromeSizeTokens
 <<<<<<< HEAD
+<<<<<<< HEAD
 import android.os.Build
 import androidx.compose.runtime.Composable
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 =======
 import androidx.compose.runtime.Composable
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.runtime.Composable
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
@@ -104,9 +108,15 @@ internal fun resolveLiquidSwitchTargetChecked(
 @Composable
 internal fun useAppLiquidValueControls(): Boolean =
 <<<<<<< HEAD
+<<<<<<< HEAD
     LocalAppThemeConfig.current.liquidGlassEnabled && Build.VERSION.SDK_INT >= 33
 =======
     com.android.purebilibili.core.ui.liquidglass.policy.currentLiquidGlassDecision(
         scene = com.android.purebilibili.core.ui.AppLiquidGlassScene.OTHER_COMPONENTS,
     ).useGlassSurface
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    com.android.purebilibili.core.ui.liquidglass.policy.currentLiquidGlassDecision(
+        scene = com.android.purebilibili.core.ui.AppLiquidGlassScene.OTHER_COMPONENTS,
+    ).useGlassSurface
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

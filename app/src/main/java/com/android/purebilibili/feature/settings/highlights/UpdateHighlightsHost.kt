@@ -2,14 +2,20 @@ package com.android.purebilibili.feature.settings.highlights
 
 import android.content.Context
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.store.TokenManager
 import com.android.purebilibili.feature.web.ANNUAL_REPORT_INVITE
 import com.android.purebilibili.feature.web.ANNUAL_REPORT_URL
 import com.android.purebilibili.feature.web.annualReportAvailable
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 import com.android.purebilibili.navigation3.rememberSystemWindowNavigationControl
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
@@ -20,11 +26,22 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+=======
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.drawWithCache
@@ -128,9 +145,13 @@ internal fun UpdateHighlightsHost(
     manualOpen: Boolean = false,
     onManualDismiss: () -> Unit = {},
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onAnnualReport: ((BiliPaiNavKey.Web) -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    onAnnualReport: ((BiliPaiNavKey.Web) -> Unit)? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     onNavigateToHighlight: ((UpdateHighlightAction) -> Unit)? = null,
 ) {
     val context = LocalContext.current
@@ -180,8 +201,11 @@ internal fun UpdateHighlightsHost(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     LaunchedEffect(initialized, canShowAutomatically, pending, manualOpen) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val account by TokenManager.accountIdentity.collectAsStateWithLifecycle()
     var reportHandled by rememberSaveable { mutableStateOf(false) }
     val invite = !manualOpen && onAnnualReport != null && !reportHandled &&
@@ -205,7 +229,10 @@ internal fun UpdateHighlightsHost(
     }
     LaunchedEffect(initialized, canShowAutomatically, pending, manualOpen, invite) {
         if (invite) return@LaunchedEffect
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         if (!initialized || !canShowAutomatically || manualOpen || automaticIds.isNotEmpty() || pending.isEmpty()) {
             return@LaunchedEffect
         }
@@ -213,10 +240,14 @@ internal fun UpdateHighlightsHost(
         // Only record the pending batch locally until the user actually dismisses or acts on the sheet,
         // so a transient pause/route jitter right after reveal cannot permanently swallow the highlights.
 <<<<<<< HEAD
+<<<<<<< HEAD
         pendingBatchIds = history.pendingIds
 =======
         pendingBatchIds = history.pendingIds - ANNUAL_REPORT_INVITE
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        pendingBatchIds = history.pendingIds - ANNUAL_REPORT_INVITE
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         automaticIds = pending.joinToString(",") { it.id }
     }
     // Already enabled features need no invitation if the user later switches away again.
@@ -738,13 +769,17 @@ private fun CmfComparison(settings: AppThemeSettings, glassEnabled: Boolean, mod
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 @Composable
 private fun AnnualReportInvitation(onChoice: (BiliPaiNavKey.Web?) -> Unit) {
     val title = stringResource(R.string.annual_report_title)
     val report = BiliPaiNavKey.Web(ANNUAL_REPORT_URL, title)
     val dismiss = { onChoice(null) }
+<<<<<<< HEAD
     AppAlertDialog(
         onDismissRequest = dismiss,
         icon = { AppIcon(com.android.purebilibili.core.ui.rememberAppTvIcon(), null) },
@@ -764,3 +799,119 @@ private fun AnnualReportInvitation(onChoice: (BiliPaiNavKey.Web?) -> Unit) {
     )
 }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val accent = MaterialTheme.colorScheme.primary
+    val accentContainer = MaterialTheme.colorScheme.primaryContainer
+    val onAccentContainer = MaterialTheme.colorScheme.onPrimaryContainer
+    val motionEnabled = com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current
+    var visible by remember { mutableStateOf(!motionEnabled) }
+    LaunchedEffect(motionEnabled) {
+        if (motionEnabled) visible = true
+    }
+
+    // 非阻塞底部浮条：不遮暗屏幕、不拦截列表滑动，用户可继续浏览或一键进入/关闭。
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 14.dp)
+            .navigationBarsPadding()
+            .padding(bottom = 84.dp),
+        contentAlignment = Alignment.BottomCenter,
+    ) {
+        androidx.compose.animation.AnimatedVisibility(
+            visible = visible,
+            enter = androidx.compose.animation.fadeIn(tween(220)) +
+                androidx.compose.animation.slideInVertically(tween(260)) { it / 2 },
+            exit = androidx.compose.animation.fadeOut(tween(160)),
+        ) {
+            com.android.purebilibili.core.ui.components.AppSurface(
+                shape = AppShapes.container(ContainerLevel.Floating),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                tonalElevation = 4.dp,
+                shadowElevation = 8.dp,
+                border = androidx.compose.foundation.BorderStroke(
+                    width = 1.dp,
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .widthIn(max = 520.dp),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 12.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(AppShapes.container(ContainerLevel.Card))
+                            .background(
+                                Brush.linearGradient(
+                                    colors = listOf(accentContainer, accent.copy(alpha = 0.22f)),
+                                ),
+                            ),
+                    ) {
+                        AppIcon(
+                            imageVector = com.android.purebilibili.core.ui.rememberAppTvIcon(),
+                            contentDescription = null,
+                            tint = onAccentContainer,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        AppText(
+                            text = title,
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = AppContentColors.primaryText(),
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        )
+                        AppText(
+                            text = stringResource(R.string.annual_report_badge),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = AppContentColors.secondaryText(),
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        )
+                    }
+                    val control = rememberSystemWindowNavigationControl(report, AppShapes.container(ContainerLevel.Pill)) {
+                        onChoice(report)
+                    }
+                    AppButton(
+                        onClick = control.onClick,
+                        modifier = control.modifier,
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+                    ) {
+                        AppText(
+                            text = stringResource(R.string.annual_report_view),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            softWrap = false,
+                        )
+                    }
+                    com.android.purebilibili.core.ui.components.AppIconButton(
+                        onClick = dismiss,
+                        modifier = Modifier.size(32.dp),
+                    ) {
+                        AppIcon(
+                            imageVector = com.android.purebilibili.core.ui.rememberAppClearIcon(),
+                            contentDescription = stringResource(R.string.annual_report_skip),
+                            tint = AppContentColors.secondaryText(),
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

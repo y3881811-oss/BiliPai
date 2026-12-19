@@ -31,9 +31,13 @@ internal class VideoCardPixelOwner(
     val sourceKey: String,
     val sourceInstanceId: Long?,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val clickNs: Long = System.nanoTime(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val clickNs: Long = System.nanoTime(),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ) {
     // 每次点击独立等待详情首轮挂载；恢复来源元数据不能替新会话放行。
     var entryWorkReleased by mutableStateOf(false)
@@ -82,13 +86,19 @@ object CardPositionManager {
         nowMillis: Long = System.currentTimeMillis(),
         debounceWindowMillis: Long = 300L,
 <<<<<<< HEAD
+<<<<<<< HEAD
     ): Boolean = nowMillis - lastNavigationGrantedMillis <= debounceWindowMillis
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     ): Boolean {
         val elapsed = nowMillis - lastNavigationGrantedMillis
         return elapsed in 0L..debounceWindowMillis
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     
     /**
@@ -292,9 +302,13 @@ object CardPositionManager {
         sourceInstanceId: Long? = null,
         infoBounds: Rect? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         clickNs: Long = System.nanoTime(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        clickNs: Long = System.nanoTime(),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     ) {
         recordCardPosition(
             bounds = bounds,
@@ -315,10 +329,14 @@ object CardPositionManager {
         lastClickedVideoSourceInstanceId = sourceInstanceId
         lastClickedVideoPixelOwner = lastClickedVideoSourceKey?.let {
 <<<<<<< HEAD
+<<<<<<< HEAD
             VideoCardPixelOwner(it, sourceInstanceId)
 =======
             VideoCardPixelOwner(it, sourceInstanceId, clickNs)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            VideoCardPixelOwner(it, sourceInstanceId, clickNs)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
         activeVideoSourceOwner = lastClickedVideoPixelOwner
         lastClickedVideoSourceCornerDp = sourceCornerDp?.coerceAtLeast(0)

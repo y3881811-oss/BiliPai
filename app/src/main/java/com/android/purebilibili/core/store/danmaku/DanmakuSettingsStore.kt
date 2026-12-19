@@ -6,16 +6,22 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.android.purebilibili.core.coroutines.AppScope
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.store.DanmakuPanelWidthMode
 import com.android.purebilibili.core.store.DanmakuSettings
 import com.android.purebilibili.core.store.DanmakuSettingsScope
@@ -26,6 +32,7 @@ import com.android.purebilibili.core.store.normalizeDanmakuFontScale
 import com.android.purebilibili.core.store.normalizeDanmakuFullscreenPanelWidthMode
 import com.android.purebilibili.core.store.settingsDataStore
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.video.danmaku.DANMAKU_DEFAULT_OPACITY
 import com.android.purebilibili.feature.video.danmaku.normalizeDanmakuOpacity
 import com.android.purebilibili.feature.video.danmaku.parseDanmakuBlockRules
@@ -35,6 +42,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.util.Logger
 import com.android.purebilibili.feature.video.danmaku.DANMAKU_DEFAULT_OPACITY
 import com.android.purebilibili.feature.video.danmaku.normalizeDanmakuOpacity
@@ -49,7 +58,10 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.launch
 
 /**
@@ -59,7 +71,10 @@ import kotlinx.coroutines.launch
 object DanmakuSettingsStore {
     // ==========  弹幕设置 ==========
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private val cachedSettings = ConcurrentHashMap<DanmakuSettingsScope, DanmakuSettings>()
     private var cacheObserver: Job? = null
 
@@ -84,7 +99,10 @@ object DanmakuSettingsStore {
                 }
         }
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     
     private const val DANMAKU_DEFAULTS_VERSION = 6
     private const val DEFAULT_DANMAKU_OPACITY = DANMAKU_DEFAULT_OPACITY
@@ -341,6 +359,7 @@ object DanmakuSettingsStore {
         )
         return DanmakuSettings(
 <<<<<<< HEAD
+<<<<<<< HEAD
             enabled = readSharedDanmakuPreference(
                 preferences = preferences,
                 scopeKey = keyDanmakuEnabled(scope),
@@ -351,6 +370,9 @@ object DanmakuSettingsStore {
 =======
             enabled = readDanmakuEnabled(preferences, scope),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            enabled = readDanmakuEnabled(preferences, scope),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             opacity = readDanmakuOpacity(preferences, scope),
             fontScale = readDanmakuFontScale(preferences, scope),
             speed = readScopedDanmakuPreference(
@@ -518,9 +540,13 @@ object DanmakuSettingsStore {
             .map { preferences -> mapDanmakuSettingsFromPreferences(preferences, scope) }
             .distinctUntilChanged()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             .onEach { settings -> cachedSettings[scope] = settings }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            .onEach { settings -> cachedSettings[scope] = settings }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
     
     // --- 弹幕开关 ---
@@ -528,6 +554,7 @@ object DanmakuSettingsStore {
         context: Context,
         scope: DanmakuSettingsScope = DanmakuSettingsScope.PORTRAIT
     ): Flow<Boolean> = context.settingsDataStore.data
+<<<<<<< HEAD
 <<<<<<< HEAD
         .map { preferences ->
             readSharedDanmakuPreference(
@@ -539,6 +566,8 @@ object DanmakuSettingsStore {
             )
         }.distinctUntilChanged()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         .map { readDanmakuEnabled(it, scope) }.distinctUntilChanged()
 
     internal fun readDanmakuEnabled(preferences: Preferences, scope: DanmakuSettingsScope): Boolean =
@@ -549,7 +578,10 @@ object DanmakuSettingsStore {
             legacyKey = KEY_DANMAKU_ENABLED,
             defaultValue = true,
         )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     suspend fun setDanmakuEnabled(
         context: Context,
@@ -1121,7 +1153,10 @@ object DanmakuSettingsStore {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     internal data class SendPreferences(
         val color: Int = 16_777_215,
         val mode: Int = 1,
@@ -1137,7 +1172,10 @@ object DanmakuSettingsStore {
             )
         }.distinctUntilChanged()
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun getDanmakuSendColor(context: Context): Flow<Int> = context.settingsDataStore.data
         .map { preferences -> preferences[KEY_DANMAKU_SEND_COLOR] ?: 16777215 }.distinctUntilChanged()
 

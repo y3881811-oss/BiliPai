@@ -4,10 +4,13 @@ import android.content.Context
 import android.webkit.CookieManager
 import kotlinx.coroutines.Dispatchers
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -17,11 +20,15 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 private val cookieSyncLock = Mutex()
 
 /** Resolve the current main account at page creation, including after an Activity is restored. */
+<<<<<<< HEAD
 <<<<<<< HEAD
 internal suspend fun syncBilibiliLoginCookies(context: Context) = withContext(Dispatchers.IO) {
     cookieSyncLock.withLock {
@@ -48,6 +55,8 @@ internal suspend fun syncBilibiliLoginCookies(context: Context) = withContext(Di
 }
 
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal suspend fun syncBilibiliLoginCookies(context: Context) {
     cookieSyncLock.withLock {
         val cookies = withContext(Dispatchers.IO) {
@@ -97,7 +106,10 @@ internal suspend fun writeCookiesAndAwait(manager: CookieManager, headers: List<
     } ?: false
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private val WEB_LOGIN_COOKIE_NAMES = setOf(
     "SESSDATA", "bili_jct", "DedeUserID", "DedeUserID__ckMd5", "sid",
     "ac_time_value", "buvid3", "buvid4",

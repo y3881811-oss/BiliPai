@@ -2,20 +2,27 @@ package com.android.purebilibili.feature.settings
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.AppOrientationPolicy
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 import com.android.purebilibili.core.store.AppOrientationPolicy
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.store.AppOrientationPolicy
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.store.FullscreenAspectRatio
 import com.android.purebilibili.core.store.FullscreenMode
 import com.android.purebilibili.core.store.player.DEFAULT_AUDIO_QUALITY_FOLLOW_LAST
 import com.android.purebilibili.core.store.HomeFeedCardWidthPreset
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.store.PortraitPlayerCollapseMode
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.store.TabletCommentPanelWidthPreset
 import com.android.purebilibili.core.store.TabletSecondaryDefaultTab
@@ -23,18 +30,24 @@ import com.android.purebilibili.core.ui.components.AppSegmentOption
 import com.android.purebilibili.core.ui.components.AppTagChipSize
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.util.AppDisplayContext
 import com.android.purebilibili.core.util.AppFoldPosture
 import com.android.purebilibili.core.util.resolveEffectiveAutoRotateSensorEnabled
 import com.android.purebilibili.core.util.resolveEffectiveHorizontalAdaptationEnabled
 import com.android.purebilibili.core.util.shouldUsePhonePlayerOrientation
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.screenshot.AppScreenshotCaptureMode
 import com.android.purebilibili.feature.screenshot.AppScreenshotGestureMode
 import com.android.purebilibili.R
@@ -167,6 +180,7 @@ internal fun resolveFullscreenAspectRatioSegmentOptions(): List<AppSegmentOption
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun resolvePortraitPlayerCollapseModeSegmentOptions(): List<AppSegmentOption<PortraitPlayerCollapseMode>> {
     return listOf(
         AppSegmentOption(PortraitPlayerCollapseMode.OFF, localizedString(R.string.w15_off, "关闭")),
@@ -179,6 +193,8 @@ internal fun resolvePortraitPlayerCollapseModeSegmentOptions(): List<AppSegmentO
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun resolveHomeFeedCardWidthPresetSegmentOptions(): List<AppSegmentOption<HomeFeedCardWidthPreset>> {
     return listOf(
         AppSegmentOption(HomeFeedCardWidthPreset.AUTO, localizedString(R.string.w12_auto, "自动")),
@@ -228,9 +244,12 @@ internal fun resolveAppScreenshotCaptureModeSegmentOptions(): List<AppSegmentOpt
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 internal enum class PlaybackOrientationDisableReason {
     NONE,
@@ -312,6 +331,9 @@ internal fun resolvePlaybackOrientationSettingsState(
     )
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

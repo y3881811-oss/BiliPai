@@ -13,8 +13,16 @@ import android.os.ParcelFileDescriptor
 import android.os.RemoteException
 import android.os.SystemClock
 import androidx.core.os.BundleCompat
+<<<<<<< HEAD
 import com.android.purebilibili.core.plugin.bpx.BpxSandboxRuntime
 import com.android.purebilibili.core.plugin.js.BiliPaiJsRuntime
+=======
+import com.android.purebilibili.core.plugin.bpx.BpxQuickJsEngine
+import com.android.purebilibili.core.plugin.bpx.BpxQuickJsExecutionRequest
+import com.android.purebilibili.core.plugin.js.BiliPaiJsRuntime
+import java.io.File
+import java.io.FileOutputStream
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -27,13 +35,24 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+<<<<<<< HEAD
 import java.io.File
 import java.io.FileOutputStream
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 internal object WebSandboxIpcProtocol {
     const val MSG_RUN_BPX = 1
     const val MSG_RUN_JS_PLUGIN = 2
     const val MSG_CANCEL = 3
+<<<<<<< HEAD
+=======
+    const val MSG_VERIFY = 4
+    const val MSG_LOG = 104
+    const val KEY_SLOT = "slot"
+    const val KEY_NETWORK = "network"
+    const val KEY_STORAGE = "storage"
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     const val MSG_EMIT = 101
     const val MSG_RESULT = 102
     const val MSG_ERROR = 103
@@ -104,8 +123,14 @@ internal object WebSandboxIpcProtocol {
 
 class WebSandboxService : Service() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+<<<<<<< HEAD
     private val runs = mutableMapOf<String, Job>()
     private var releaseWhenIdle = false
+=======
+    private val engine = BpxQuickJsEngine()
+    private val watchdog = Handler(Looper.getMainLooper())
+    private val runs = mutableMapOf<String, Job>()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private var acceptingRequests = true
 
     private val messenger = Messenger(object : Handler(Looper.getMainLooper()) {
@@ -114,6 +139,10 @@ class WebSandboxService : Service() {
             val runId = data.getString(WebSandboxIpcProtocol.KEY_RUN_ID).orEmpty()
             when (msg.what) {
                 WebSandboxIpcProtocol.MSG_CANCEL -> runs[runId]?.cancel()
+<<<<<<< HEAD
+=======
+                WebSandboxIpcProtocol.MSG_VERIFY,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 WebSandboxIpcProtocol.MSG_RUN_BPX,
                 WebSandboxIpcProtocol.MSG_RUN_JS_PLUGIN -> {
                     val replyTo = msg.replyTo
@@ -131,6 +160,7 @@ class WebSandboxService : Service() {
     override fun onBind(intent: Intent?): IBinder = messenger.binder
 
     override fun onUnbind(intent: Intent?): Boolean {
+<<<<<<< HEAD
         releaseWhenIdle = true
         runs.values.toList().forEach { it.cancel() }
         releaseSandboxIfIdle()
@@ -166,6 +196,28 @@ class WebSandboxService : Service() {
     }
 
     private fun startRun(command: Int, runId: String, data: Bundle, replyTo: Messenger) {
+=======
+        runs.values.toList().forEach { it.cancel() }
+        return false
+    }
+
+    override fun onDestroy() {
+        acceptingRequests = false
+        serviceScope.cancel()
+        runs.clear()
+        super.onDestroy()
+    }
+
+    private fun startRun(command: Int, runId: String, data: Bundle, replyTo: Messenger) {
+        // Native evaluation and synchronous host callbacks may outlive cooperative cancellation.
+        val deadline = data.getLong(WebSandboxIpcProtocol.KEY_DEADLINE_MS)
+        val hardStop = Runnable {
+            if (com.android.purebilibili.feature.message.notification.isPluginProcess(this)) {
+                android.os.Process.killProcess(android.os.Process.myPid())
+            }
+        }
+        watchdog.postDelayed(hardStop, (deadline - SystemClock.elapsedRealtime()).coerceAtLeast(0L) + 2_000L)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val job = serviceScope.launch(start = CoroutineStart.LAZY) {
             try {
                 withContext(Dispatchers.IO) {
@@ -174,6 +226,13 @@ class WebSandboxService : Service() {
                         withTimeout(remaining) {
                             when (command) {
                                 WebSandboxIpcProtocol.MSG_RUN_BPX -> runBpx(runId, data, replyTo, remaining)
+<<<<<<< HEAD
+=======
+                                WebSandboxIpcProtocol.MSG_VERIFY -> {
+                                    engine.verifySyntax(WebSandboxIpcProtocol.readText(data, WebSandboxIpcProtocol.KEY_SCRIPT)).getOrThrow()
+                                    "ok"
+                                }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 else -> runJs(data, remaining)
                             }
                         }
@@ -183,6 +242,10 @@ class WebSandboxService : Service() {
                         return@withContext
                     }
                     ensureActive()
+<<<<<<< HEAD
+=======
+                    require(result.length <= 2 * 1024 * 1024) { "扩展返回内容过大" }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     sendReply(replyTo, WebSandboxIpcProtocol.MSG_RESULT, runId, result)
                 }
             } catch (cancelled: CancellationException) {
@@ -193,14 +256,20 @@ class WebSandboxService : Service() {
                 sendError(replyTo, runId, error.message ?: error.javaClass.simpleName)
             } finally {
                 WebSandboxIpcProtocol.closeFiles(data, *WebSandboxIpcProtocol.requestTextKeys)
+<<<<<<< HEAD
                 runs.remove(runId)
                 releaseSandboxIfIdle()
+=======
+                watchdog.removeCallbacks(hardStop)
+                runs.remove(runId)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         }
         runs[runId] = job
         job.start()
     }
 
+<<<<<<< HEAD
     private suspend fun runBpx(runId: String, data: Bundle, replyTo: Messenger, timeoutMs: Long): String =
         with(WebSandboxIpcProtocol) {
             BpxSandboxRuntime.executeLocallyInSandbox(
@@ -208,15 +277,36 @@ class WebSandboxService : Service() {
                 extensionId = data.getString(KEY_EXTENSION_ID).orEmpty(),
                 allowedDomains = data.getStringArrayList(KEY_ALLOWED_DOMAINS).orEmpty().toSet(),
                 storageDir = File(data.getString(KEY_STORAGE_DIR).orEmpty()).also { it.mkdirs() },
+=======
+    private suspend fun runBpx(runId: String, data: Bundle, reply: Messenger, timeout: Long): String =
+        with(WebSandboxIpcProtocol) {
+            var logs = 0
+            var emits = 0
+            engine.execute(BpxQuickJsExecutionRequest(
+                extensionId = data.getString(KEY_EXTENSION_ID).orEmpty(),
+                slot = data.getString(KEY_SLOT).orEmpty(),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 script = readText(data, KEY_SCRIPT),
                 entryFunction = data.getString(KEY_ENTRY_FUNCTION).orEmpty(),
                 arg1Json = readText(data, KEY_ARG1),
                 arg2Json = readText(data, KEY_ARG2),
+<<<<<<< HEAD
                 timeoutMs = timeoutMs,
                 onEmit = if (data.getBoolean(KEY_EMIT)) {
                     { value -> sendReply(replyTo, MSG_EMIT, runId, value) }
                 } else null,
             )
+=======
+                allowedDomains = data.getStringArrayList(KEY_ALLOWED_DOMAINS).orEmpty().toSet(),
+                allowStorage = data.getBoolean(KEY_STORAGE),
+                storageDir = File(requireNotNull(data.getString(KEY_STORAGE_DIR))),
+                timeoutMs = timeout,
+                onLog = { line -> if (++logs <= 32) sendReply(reply, MSG_LOG, runId, line.take(800)) },
+                onEmit = if (!data.getBoolean(KEY_EMIT)) null else { value ->
+                    if (++emits <= 256 && value.length <= 128 * 1024) sendReply(reply, MSG_EMIT, runId, value)
+                },
+            ))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
 
     private suspend fun runJs(data: Bundle, timeoutMs: Long): String = with(WebSandboxIpcProtocol) {
@@ -228,6 +318,11 @@ class WebSandboxService : Service() {
             pluginId = data.getString(KEY_PLUGIN_ID).orEmpty(),
             script = readText(data, KEY_SCRIPT),
             expression = readText(data, KEY_EXPRESSION),
+<<<<<<< HEAD
+=======
+            allowNetwork = data.getBoolean(KEY_NETWORK),
+            allowStorage = data.getBoolean(KEY_STORAGE),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
     }
 

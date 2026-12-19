@@ -3,9 +3,12 @@ package com.android.purebilibili.feature.video.ui.section
 import android.content.Context
 import android.content.res.Configuration
 <<<<<<< HEAD
+<<<<<<< HEAD
 import android.view.TextureView
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -37,12 +40,16 @@ import com.android.purebilibili.core.util.FormatUtils
 import com.android.purebilibili.core.util.HapticType
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 import com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.util.LocalTabletopVideoHostHeightDp
 import com.android.purebilibili.core.util.resolvePlayerTabletopLayoutPolicy
 import com.android.purebilibili.core.util.toUserFriendlyMessage
@@ -92,9 +99,13 @@ import kotlinx.coroutines.withContext
 @Stable
 internal class VideoPlayerSuccessOverlayRuntime(
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val videoPageStoryEnabled: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val videoPageStoryEnabled: Boolean,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val context: Context,
     val scope: CoroutineScope,
     val settingsScope: CoroutineScope,
@@ -104,9 +115,13 @@ internal class VideoPlayerSuccessOverlayRuntime(
     val playerInsightMode: PlayerSettingsStore.PlayerInsightMode,
     val measuredPlayerViewportSize: MutableState<IntSize>,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val playerHostSizePx: IntSize,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val playerHostSizePx: IntSize,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val uiLayoutWidthDp: Int,
     val showControls: Boolean,
     val onShowControlsChange: (Boolean) -> Unit,
@@ -197,6 +212,7 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val tabletopOverlayHeightDp = if (runtime.tabletopPlayback) {
 =======
     val tabletopPolicy = if (runtime.tabletopPlayback) {
@@ -205,16 +221,22 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
             ?: with(runtime.localDensity) { runtime.configuration.screenWidthDp.dp.roundToPx() }
         val hostHeightPx = runtime.measuredPlayerViewportSize.value.height.takeIf { it > 0 }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val tabletopPolicy = if (runtime.tabletopPlayback) {
         val hostWidthPx = runtime.playerHostSizePx.width.takeIf { it > 0 }
             ?: with(runtime.localDensity) { runtime.configuration.screenWidthDp.dp.roundToPx() }
         val hostHeightPx = runtime.playerHostSizePx.height.takeIf { it > 0 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             ?: with(runtime.localDensity) { runtime.configuration.screenHeightDp.dp.roundToPx() }
         resolvePlayerTabletopLayoutPolicy(
             foldPosture = runtime.adaptiveInfo.posture,
             hingeOrientation = runtime.adaptiveInfo.foldingFeature.hingeOrientation,
             hingeTopPx = runtime.adaptiveInfo.foldingFeature.hingeBounds?.top?.minus(runtime.playerTopInWindowPx),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             windowWidthPx = hostWidthPx,
@@ -228,6 +250,8 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             hingeBottomPx = runtime.adaptiveInfo.foldingFeature.hingeBounds?.bottom?.minus(runtime.playerTopInWindowPx),
             windowWidthPx = hostWidthPx,
             windowHeightPx = hostHeightPx,
@@ -241,13 +265,17 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
         LocalTabletopVideoHostHeightDp provides tabletopOverlayHeightDp,
         LocalTabletopLowerControlTopDp provides tabletopLowerControlTopDp,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     ) {
         VideoPlayerOverlayHost(
             panelViewport = runtime.panelViewport.takeIf { runtime.panelAvoidanceEnabled },
             levelGestureActive = runtime.shouldShowLevelIndicator,
+<<<<<<< HEAD
 <<<<<<< HEAD
             pageBackdropProvider = {
                 runtime.pageBackdropCapture.readyBackdrop.takeIf {
@@ -257,6 +285,9 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
 =======
             pageBackdropProvider = { runtime.pageBackdropCapture.readyBackdrop },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            pageBackdropProvider = { runtime.pageBackdropCapture.readyBackdrop },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
@@ -368,9 +399,13 @@ private fun VideoPlayerOverlayContentBridge(
             runtime.gestureMode == VideoGestureMode.None,
         isFullscreen = isFullscreen,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         singleVideoFullscreen = isFullscreen && !isPortraitFullscreen,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        singleVideoFullscreen = isFullscreen && !isPortraitFullscreen,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         currentQualityLabel = uiState.qualityLabels.getOrNull(uiState.qualityIds.indexOf(displayedQualityId)) ?: "自动",
         qualityLabels = uiState.qualityLabels,
         qualityIds = uiState.qualityIds,
@@ -621,10 +656,14 @@ private fun VideoPlayerOverlayContentBridge(
         onSetAbLoopPointB = runtime.abLoopController.setPointB,
         onClearAbLoop = runtime.abLoopController.clear,
 <<<<<<< HEAD
+<<<<<<< HEAD
         onPortraitFullscreen = actions.onPortraitFullscreen,
 =======
         onPortraitFullscreen = actions.onPortraitFullscreen.takeIf { runtime.videoPageStoryEnabled },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        onPortraitFullscreen = actions.onPortraitFullscreen.takeIf { runtime.videoPageStoryEnabled },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         onPipClick = actions.onPipClick,
         onSeekStart = { runtime.danmakuManager.prepareForSeekScrub() },
         onSeekDragStart = { position ->

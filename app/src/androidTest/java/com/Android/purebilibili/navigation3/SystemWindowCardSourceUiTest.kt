@@ -23,6 +23,7 @@ import com.android.purebilibili.core.ui.transition.VideoCardSourceInstances
 import com.android.purebilibili.core.ui.transition.videoCardSourceAnchor
 import com.android.purebilibili.core.util.CardPositionManager
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.live.LocalLiveCardContainerOwner
 import com.android.purebilibili.feature.live.LocalLiveCardContainerSources
 import com.android.purebilibili.feature.live.rememberLiveCardContainerTransition
@@ -30,6 +31,9 @@ import com.android.purebilibili.feature.settings.SettingsContainerSources
 =======
 import com.android.purebilibili.feature.live.rememberLiveCardContainerTransition
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.feature.live.rememberLiveCardContainerTransition
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNotSame
@@ -122,19 +126,25 @@ class SystemWindowCardSourceUiTest {
         val enabled = mutableStateOf(false)
         val identity = requireNotNull(resolveSystemWindowCardIdentity(target))
 <<<<<<< HEAD
+<<<<<<< HEAD
         val sources = SettingsContainerSources()
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         var clicks = 0
         rule.setContent {
             CompositionLocalProvider(
                 LocalVideoCardSourceTrackingEnabled provides true,
                 LocalVideoCardSharedElementSourceRoute provides "source",
 <<<<<<< HEAD
+<<<<<<< HEAD
                 LocalLiveCardContainerOwner provides BiliPaiNavKey.LiveList,
                 LocalLiveCardContainerSources provides sources,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             ) {
                 val transition = rememberLiveCardContainerTransition(
                     roomId = 0L, title = "", hostName = "", color = Color.Black,
@@ -144,12 +154,15 @@ class SystemWindowCardSourceUiTest {
                 Box(Modifier.size(if (partiallyClipped) 80.dp else 120.dp)
                     .clipToBounds()
 <<<<<<< HEAD
+<<<<<<< HEAD
                     .onGloballyPositioned {
                         sources.hostOrigin = it.boundsInRoot().topLeft
                         sources.hostSize = it.size
                     }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 ) {
                     Box(
                         Modifier.requiredSize(120.dp)
@@ -196,6 +209,7 @@ class SystemWindowCardSourceUiTest {
                         .refreshedForReturn().cardBounds)
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
                 if (containerEnabled) {
                     val captured = requireNotNull(sources.sources[target])
                     assertEquals(
@@ -205,6 +219,8 @@ class SystemWindowCardSourceUiTest {
                 }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         }
         rule.runOnIdle { assertEquals(2, clicks) }

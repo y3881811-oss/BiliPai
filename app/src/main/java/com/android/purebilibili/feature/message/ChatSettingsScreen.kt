@@ -40,27 +40,39 @@ internal fun ChatSettingsScreen(
     val webThemeQuery = if (com.android.purebilibili.core.ui.AppSurfaceTokens.surface().luminance() < 0.5f) "native.theme=2&night=1" else "native.theme=1&night=0"
     val enabled = !state.isSessionControlUpdating && !state.isSessionControlLoading
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val canOpenPeerSpace = canOpenChatPeerSpace(
         sessionType = 1,
         talkerId = talkerId,
         hasSpaceProfile = state.userInfo?.hasSpaceProfile,
     )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     MessageAppScaffold(topBar = { AppTopBar(title = stringResource(R.string.w14_msg_chat_settings), navigationIcon = { AppIconButton(onClick = onBack) { AppIcon(rememberAppBackIcon(), stringResource(R.string.w14_back)) } }) }) { padding ->
         val scrollState = rememberScrollState()
         StatusBarScrollableContent(scrollState, enabled = !confirmBlock && !confirmIntercept)
         Column(Modifier.fillMaxSize().responsiveContentWidth().padding(padding).verticalScroll(scrollState)) {
 <<<<<<< HEAD
+<<<<<<< HEAD
             MessageSettingRow(state.userInfo?.name ?: userName, "UID: $talkerId", onClick = { onOpenLink("bilibili://space/$talkerId") }) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             MessageSettingRow(
                 title = state.userInfo?.name ?: userName,
                 subtitle = if (canOpenPeerSpace) "UID: $talkerId" else "",
                 enabled = canOpenPeerSpace,
                 onClick = { if (canOpenPeerSpace) onOpenLink("bilibili://space/$talkerId") },
             ) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 PageAwareAsyncImage(
                     model = state.userInfo?.face,
                     contentDescription = stringResource(R.string.w14_avatar_cd),

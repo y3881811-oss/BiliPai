@@ -46,9 +46,13 @@ class NavBackEvent(
     val touchY: Float,
     val frameTimeMillis: Long = 0,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val touchX: Float = Float.NaN,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val touchX: Float = Float.NaN,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 )
 
 /**
@@ -233,7 +237,11 @@ private fun NavigationEvent.toNavBackEvent(): NavBackEvent = NavBackEvent(
     touchY = touchY,
     frameTimeMillis = frameTimeMillis,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     touchX = touchX,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    touchX = touchX,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 )

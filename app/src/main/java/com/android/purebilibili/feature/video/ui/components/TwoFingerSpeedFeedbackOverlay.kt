@@ -80,10 +80,13 @@ fun BoxScope.TwoFingerSpeedFeedbackOverlay(
     ) {
         // 没有背景采样的播放器也需要在亮画面上保持文字对比度。
 <<<<<<< HEAD
+<<<<<<< HEAD
         val blurModifier = if (hazeState != null) Modifier.unifiedBlur(hazeState) else Modifier
         AppSurface(
             color = if (hazeState != null) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val glass = playerFeedbackGlassEnabled()
         val blurModifier = when {
             glass -> Modifier.playerFeedbackSurface(shape, Color.Black.copy(alpha = 0.72f))
@@ -92,7 +95,10 @@ fun BoxScope.TwoFingerSpeedFeedbackOverlay(
         }
         AppSurface(
             color = if (glass) Color.Transparent else if (hazeState != null) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 MaterialTheme.colorScheme.surface.copy(alpha = 0.06f)
             } else {
                 Color.Black.copy(alpha = 0.72f)
@@ -114,10 +120,14 @@ fun BoxScope.TwoFingerSpeedFeedbackOverlay(
             Box(
                 modifier = Modifier
 <<<<<<< HEAD
+<<<<<<< HEAD
                     .background(Brush.horizontalGradient(gradientColors))
 =======
                     .then(if (glass) Modifier else Modifier.background(Brush.horizontalGradient(gradientColors)))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    .then(if (glass) Modifier else Modifier.background(Brush.horizontalGradient(gradientColors)))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     .padding(horizontal = 18.dp, vertical = 12.dp)
             ) {
                 Column(
@@ -143,12 +153,18 @@ fun BoxScope.TwoFingerSpeedFeedbackOverlay(
                         )
                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppText(
 =======
                     if (glass) {
                         GlassSpeedNumber(speed, MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
                     } else AppText(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    if (glass) {
+                        GlassSpeedNumber(speed, MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
+                    } else AppText(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         text = PlaybackSpeed.formatSpeedFull(speed),
                         color = Color.White.copy(alpha = 0.98f),
                         style = MaterialTheme.typography.titleLarge,

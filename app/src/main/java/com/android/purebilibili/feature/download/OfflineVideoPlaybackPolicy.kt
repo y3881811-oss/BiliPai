@@ -108,21 +108,27 @@ internal fun shouldShowOfflineDanmakuLayer(
     isAudioOnly: Boolean,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     danmakuEnabled: Boolean
 ): Boolean {
     return danmakuEnabled && shouldShowOfflineDanmakuControl(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     danmakuEnabled: Boolean,
     inPip: Boolean = false,
     hideInPip: Boolean = false,
 ): Boolean {
     return danmakuEnabled && !(inPip && hideInPip) && shouldShowOfflineDanmakuControl(
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         localSegmentCount = localSegmentCount,
         isAudioOnly = isAudioOnly
     )

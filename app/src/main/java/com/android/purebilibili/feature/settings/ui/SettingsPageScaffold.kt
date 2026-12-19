@@ -50,12 +50,18 @@ import com.android.purebilibili.feature.home.components.shouldUseBiliPaiProgress
 import com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed
 import com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.platform.LocalDensity
 =======
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -82,15 +88,21 @@ import com.android.purebilibili.core.ui.rememberAppTopBarCollapseBehavior
 import com.android.purebilibili.R
 import com.android.purebilibili.feature.settings.rememberSettingsVector
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.AppIconButton
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.transition.AppTopBarBackCapsule
 import com.android.purebilibili.core.ui.transition.LocalNavBackButtonAutoLabel
 import com.android.purebilibili.core.ui.transition.NavBackButtonLabelSpec
 import com.android.purebilibili.feature.settings.LocalSettingsContainerOwner
 import com.android.purebilibili.feature.settings.screen.settingsHasPersistentPanes
 import com.android.purebilibili.navigation3.BiliPaiNavKey
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.components.AppPreferenceIconTreatment
 import com.android.purebilibili.core.ui.components.AppPreferenceGroupPresentation
 import com.android.purebilibili.core.ui.components.LocalAppPreferenceIconTreatment
@@ -156,12 +168,15 @@ internal fun SettingsBottomBarScrollEffect(listState: LazyListState) {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     DisposableEffect(setBottomBarVisible) {
         onDispose { setBottomBarVisible(true) }
     }
 }
 
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val feedScrollInProgress = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
     LaunchedEffect(listState, feedScrollInProgress) {
         snapshotFlow { listState.isScrollInProgress }
@@ -188,7 +203,10 @@ internal fun resolveSettingsSubpageBackLabel(
     @Suppress("UNUSED_PARAMETER") currentPageTitle: String = "",
 ): NavBackButtonLabelSpec? = null
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SettingsPageScaffold(
@@ -205,9 +223,13 @@ internal fun SettingsPageScaffold(
     // 显式整页背景可延伸到系统栏；未提供时保留 MD3 / Miuix 原生及玻璃默认底色。
     pageBackgroundModifier: Modifier? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     backLabel: NavBackButtonLabelSpec? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    backLabel: NavBackButtonLabelSpec? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     actions: @Composable RowScope.() -> Unit = {},
     header: (@Composable () -> Unit)? = null,
     glassSearchHeader: (@Composable (Backdrop?) -> Unit)? = null,
@@ -276,16 +298,22 @@ internal fun SettingsPageScaffold(
         AppUiStyle.MATERIAL3 -> AppSurfaceTokens.groupedListContainer()
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val miuixWallpaperPage = LocalAppUiStyle.current == AppUiStyle.MIUIX &&
         LocalGlobalWallpaperBackdropVisible.current && pageBackgroundModifier == null
     val showsRootMovingWallpaper = LocalGlobalWallpaperBackdropVisible.current && LocalRootOwnsMovingWallpaper.current
     val usesTransparentChrome = pageBackgroundModifier != null || miuixWallpaperPage
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val wallpaperPage = LocalGlobalWallpaperBackdropVisible.current && pageBackgroundModifier == null
     val miuixWallpaperPage = LocalAppUiStyle.current == AppUiStyle.MIUIX && wallpaperPage
     val showsRootMovingWallpaper = LocalGlobalWallpaperBackdropVisible.current && LocalRootOwnsMovingWallpaper.current
     val usesTransparentChrome = pageBackgroundModifier != null || wallpaperPage
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val headerMaterial = if (hazeState != null) {
         Modifier
             .unifiedBlur(hazeState = hazeState, surfaceType = BlurSurfaceType.HEADER)
@@ -301,10 +329,14 @@ internal fun SettingsPageScaffold(
         com.android.purebilibili.core.ui.components.LocalAppPreferenceIconColors provides
             com.android.purebilibili.feature.settings.settingsIconColors(),
 <<<<<<< HEAD
+<<<<<<< HEAD
         LocalAppPreferenceGroupPresentation provides if (LocalAppUiStyle.current == AppUiStyle.MIUIX) {
 =======
         LocalAppPreferenceGroupPresentation provides if (LocalAppUiStyle.current == AppUiStyle.MIUIX || wallpaperPage) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        LocalAppPreferenceGroupPresentation provides if (LocalAppUiStyle.current == AppUiStyle.MIUIX || wallpaperPage) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             AppPreferenceGroupPresentation.CARD
         } else {
             AppPreferenceGroupPresentation.FLAT
@@ -322,10 +354,14 @@ internal fun SettingsPageScaffold(
                     headerBlurActive = hazeReady,
                     surfaceColor = if (pageBackgroundModifier == null) pageContainerColor else Color.Transparent,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     fadeEnabled = (fadeActive && pageBackgroundModifier == null) || miuixWallpaperPage,
 =======
                     fadeEnabled = (fadeActive && pageBackgroundModifier == null) || wallpaperPage,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    fadeEnabled = (fadeActive && pageBackgroundModifier == null) || wallpaperPage,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     opaqueBackgroundFallback = !usesTransparentChrome,
                 ) {
                     AppTopBar(
@@ -336,8 +372,11 @@ internal fun SettingsPageScaffold(
                         } else headerMaterial,
                         navigationIcon = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                             // 设置页自行提供导航边距；不修改共用顶栏默认值，玻璃与原生路径共用。
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             val currentOwner = LocalSettingsContainerOwner.current
                             val hasPersistentPanes = settingsHasPersistentPanes()
                             val screenWidthDp = LocalConfiguration.current.screenWidthDp
@@ -355,12 +394,16 @@ internal fun SettingsPageScaffold(
                                 )
                             val backIcon = rememberSettingsVector(R.drawable.ph_arrow_left_24) { rememberAppBackIcon() }
                             // 设置页自行提供导航边距；显式胶囊锚点直接落在按钮本体，避免将 start padding 误算进胶囊宽度。
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             Box(modifier = Modifier.padding(start = navigationStartInset)) {
                                 AdaptivePlainTooltipBox(
                                     text = backContentDescription,
                                     enabled = true,
                                 ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
                                     AppIconButton(onClick = onBack) {
                                         AppIcon(
@@ -369,13 +412,18 @@ internal fun SettingsPageScaffold(
                                         )
                                     }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                     AppTopBarBackCapsule(
                                         onClick = onBack,
                                         contentDescription = backContentDescription,
                                         label = resolvedBackLabel,
                                         icon = backIcon,
                                     )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 }
                             }
                         },

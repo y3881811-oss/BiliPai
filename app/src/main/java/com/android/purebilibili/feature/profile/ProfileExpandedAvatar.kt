@@ -24,11 +24,14 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.CompositingStrategy
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
@@ -36,9 +39,12 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -67,6 +73,7 @@ internal fun ProfileExpandedAvatar(
     onCollapse: () -> Unit,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     photoScrollConnection: NestedScrollConnection? = null,
     avatarSourceRect: androidx.compose.runtime.MutableState<androidx.compose.ui.geometry.Rect?>? = null,
@@ -75,6 +82,10 @@ internal fun ProfileExpandedAvatar(
     photoScrollConnection: NestedScrollConnection? = null,
     avatarSourceRect: androidx.compose.runtime.MutableState<androidx.compose.ui.geometry.Rect?>? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    photoScrollConnection: NestedScrollConnection? = null,
+    avatarSourceRect: androidx.compose.runtime.MutableState<androidx.compose.ui.geometry.Rect?>? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -88,17 +99,23 @@ internal fun ProfileExpandedAvatar(
     val visible by remember(fractionProvider) { derivedStateOf { fractionProvider() > 0f } }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val previewSourceHidden = com.android.purebilibili.feature.dynamic.components.isImagePreviewSourceHidden(
         bounds = avatarSourceRect?.value,
         sourceKey = "profile_avatar_${user.mid}",
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val blurCache = remember { com.android.purebilibili.core.ui.transition.BlurRenderEffectCache() }
     val blurEnabled = com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current &&
         !com.android.purebilibili.core.ui.motion.rememberSystemReduceMotion() &&
@@ -118,6 +135,7 @@ internal fun ProfileExpandedAvatar(
                         val circularSize = circularSizeDp(progress)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         alpha = if (progress > 0f) 1f else 0f
 =======
                         alpha = if (progress > 0f && !previewSourceHidden) 1f else 0f
@@ -125,6 +143,9 @@ internal fun ProfileExpandedAvatar(
 =======
                         alpha = if (progress > 0f && !previewSourceHidden) 1f else 0f
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        alpha = if (progress > 0f && !previewSourceHidden) 1f else 0f
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         shadowElevation = 16.dp.toPx() * progress * (1f - progress)
                         shape = RoundedCornerShape((circularSize / 2f * (1f - progress)).dp)
                         clip = true
@@ -157,9 +178,12 @@ internal fun ProfileExpandedAvatar(
                         if (visible) Modifier
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             .then(
                                 if (avatarSourceRect != null) {
                                     Modifier.onGloballyPositioned { coords ->
@@ -171,9 +195,12 @@ internal fun ProfileExpandedAvatar(
                             )
                             .then(photoScrollConnection?.let { Modifier.nestedScroll(it) } ?: Modifier)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             .appScrollBoundaryHaptics(listState)
                             .scrollable(listState, Orientation.Vertical, reverseDirection = true, flingBehavior = flingBehavior)
                             .clickable(onClick = onCollapse)

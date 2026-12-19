@@ -14,6 +14,7 @@ import java.net.InetSocketAddress
 import java.net.Proxy
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 仅在请求失败时输出连接过程；不记录路径、查询参数、请求头或正文。 */
 internal class NetworkFailureEventListener : EventListener() {
     private val startedAt = System.nanoTime()
@@ -31,6 +32,8 @@ internal class NetworkFailureEventListener : EventListener() {
     override fun dnsEnd(call: Call, domainName: String, inetAddressList: List<InetAddress>) =
         record("dnsEnd $domainName addresses=${inetAddressList.size}")
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 仅在请求失败时输出连接过程；正常路径不拼接字符串，不记录路径、查询参数、请求头或正文。 */
 internal class NetworkFailureEventListener : EventListener() {
     private val startedAt = System.nanoTime()
@@ -65,12 +68,16 @@ internal class NetworkFailureEventListener : EventListener() {
 
     override fun dnsEnd(call: Call, domainName: String, inetAddressList: List<InetAddress>) =
         record(KIND_DNS_END, first = domainName, second = inetAddressList.size)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     override fun connectStart(call: Call, inetSocketAddress: InetSocketAddress, proxy: Proxy) {
         call.request().tag(PlaybackTransportTrace::class.java)?.onRoute(
             proxy.type().name, null, inetSocketAddress.address.playbackAddressFamily(),
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
         record("connectStart ${inetSocketAddress.address?.hostAddress}:${inetSocketAddress.port} proxy=${proxy.type()}")
     }
@@ -79,13 +86,18 @@ internal class NetworkFailureEventListener : EventListener() {
 
     override fun secureConnectEnd(call: Call, handshake: Handshake?) = record("tlsEnd")
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         record(KIND_CONNECT_START, first = inetSocketAddress, third = proxy.type())
     }
 
     override fun secureConnectStart(call: Call) = record(KIND_TLS_START)
 
     override fun secureConnectEnd(call: Call, handshake: Handshake?) = record(KIND_TLS_END)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     override fun connectFailed(
         call: Call,
@@ -94,10 +106,14 @@ internal class NetworkFailureEventListener : EventListener() {
         protocol: Protocol?,
         ioe: IOException,
 <<<<<<< HEAD
+<<<<<<< HEAD
     ) = record("connectFailed ${inetSocketAddress.address?.hostAddress} ${ioe.javaClass.simpleName}")
 =======
     ) = record(KIND_CONNECT_FAILED, first = inetSocketAddress, third = ioe.javaClass.simpleName)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    ) = record(KIND_CONNECT_FAILED, first = inetSocketAddress, third = ioe.javaClass.simpleName)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     override fun connectionAcquired(call: Call, connection: Connection) {
         call.request().tag(PlaybackTransportTrace::class.java)?.onRoute(
@@ -105,22 +121,29 @@ internal class NetworkFailureEventListener : EventListener() {
             connection.route().socketAddress.address.playbackAddressFamily(),
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
         record("connectionAcquired ${connection.protocol()}")
     }
 
     override fun requestHeadersEnd(call: Call, request: okhttp3.Request) = record("requestHeadersEnd")
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         record(KIND_CONNECTION_ACQUIRED, first = connection.protocol())
     }
 
     override fun requestHeadersEnd(call: Call, request: okhttp3.Request) =
         record(KIND_REQUEST_HEADERS_END)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     override fun responseHeadersEnd(call: Call, response: Response) {
         call.request().tag(PlaybackTransportTrace::class.java)?.onResponse(
             response.request.url.host, response.protocol.toString(), response.code,
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
         record("responseHeadersEnd status=${response.code}")
     }
@@ -134,6 +157,8 @@ internal class NetworkFailureEventListener : EventListener() {
         CoreDataLog.w("NetworkFailure", "host=${call.request().url.host}; $trace")
     }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         record(KIND_RESPONSE_HEADERS_END, second = response.code)
     }
 
@@ -197,7 +222,10 @@ internal class NetworkFailureEventListener : EventListener() {
         const val KIND_RESPONSE_BODY_START: Byte = 10
         const val KIND_CALL_FAILED: Byte = 11
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }
 
 private fun InetAddress?.playbackAddressFamily(): String? = when (this) {

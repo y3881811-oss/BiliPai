@@ -11,17 +11,25 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.geometry.Rect
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.ui.geometry.Rect
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.ui.transition.recordNativeVideoCardLayer
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.CardPositionManager
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.util.CardPositionManager
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.home.components.cards.VideoCardCaptureState
 import com.android.purebilibili.feature.home.components.cards.VideoCardPreparedClickEffect
 import com.android.purebilibili.feature.home.components.cards.VideoCardSourceInteraction
@@ -72,7 +80,10 @@ class VideoCardPreparedClickTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun laterRecordedSourceSupersedesAnEarlierGridTap() {
         rule.setContent { Source(allowed = true, recordOverlay = true) }
         try {
@@ -94,7 +105,10 @@ class VideoCardPreparedClickTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun replacingContentWhileWaitingDoesNotNavigateToThePreviousVideo() {
         var identity by mutableStateOf("first")
         var overlay by mutableStateOf(false)

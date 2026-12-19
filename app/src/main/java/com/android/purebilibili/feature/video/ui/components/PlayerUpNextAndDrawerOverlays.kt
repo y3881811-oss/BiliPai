@@ -449,17 +449,23 @@ internal fun FullscreenSwipeUpRelatedDrawer(
                                     }
                             ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .aspectRatio(16f / 9f)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .aspectRatio(coverAspectRatio)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                         .clip(RoundedCornerShape(10.dp))
                                         .background(Color.White.copy(alpha = 0.08f))
                                         .then(
@@ -474,10 +480,14 @@ internal fun FullscreenSwipeUpRelatedDrawer(
                                         model = FormatUtils.fixImageUrl(item.cover),
                                         contentDescription = item.title,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         contentScale = ContentScale.Crop,
 =======
                                         contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                        contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                     if (isCurrent) {
@@ -577,17 +587,23 @@ internal fun FullscreenSwipeUpRelatedDrawer(
                                     }
                             ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .aspectRatio(16f / 9f)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .aspectRatio(coverAspectRatio)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                         .clip(RoundedCornerShape(10.dp))
                                         .background(Color.White.copy(alpha = 0.08f))
                                 ) {
@@ -595,10 +611,14 @@ internal fun FullscreenSwipeUpRelatedDrawer(
                                         model = FormatUtils.fixImageUrl(video.pic),
                                         contentDescription = video.title,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         contentScale = ContentScale.Crop,
 =======
                                         contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                        contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                     com.android.purebilibili.core.ui.components.VideoStatusBadges(
@@ -713,17 +733,23 @@ internal fun EndScreenUpNextCountdownCard(
                         horizontalArrangement = Arrangement.spacedBy(rowSpacing),
                     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                         Box(
                             modifier = Modifier
                                 .width(thumbWidth)
                                 .aspectRatio(16f / 9f)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
                         Box(
                             modifier = Modifier
                                 .width(thumbWidth)
                                 .aspectRatio(coverAspectRatio)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 .clip(thumbShape)
                                 .background(Color.White.copy(alpha = 0.08f))
                         ) {
@@ -731,10 +757,14 @@ internal fun EndScreenUpNextCountdownCard(
                                 model = FormatUtils.fixImageUrl(nextVideo.pic),
                                 contentDescription = nextVideo.title,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 contentScale = ContentScale.Crop,
 =======
                                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 modifier = Modifier.fillMaxSize(),
                             )
                             if (!compact) {

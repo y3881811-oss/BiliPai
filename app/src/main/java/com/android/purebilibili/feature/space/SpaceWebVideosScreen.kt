@@ -6,21 +6,31 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material.icons.outlined.Sort
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.PlayCircleOutline
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.StarBorder
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.graphics.vector.ImageVector
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.ui.graphics.vector.ImageVector
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -35,7 +45,10 @@ import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private fun resolveSpaceWebSortIcon(order: String): ImageVector = when (order) {
     "pubdate", "desc" -> Icons.Outlined.Schedule
     "asc" -> Icons.Outlined.History
@@ -44,7 +57,10 @@ private fun resolveSpaceWebSortIcon(order: String): ImageVector = when (order) {
     else -> Icons.Outlined.Schedule
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 @Composable
 internal fun SpaceWebVideosScreen(
     mid: Long,
@@ -92,9 +108,12 @@ internal fun SpaceWebVideosScreen(
                 actions = {
                     AppWindowActionMenu(groups = listOf(orders.map { (order, label) ->
 <<<<<<< HEAD
+<<<<<<< HEAD
                         AppWindowAction(label = label, selected = state.order == order, onClick = { viewModel.sort(order) })
                     })) { AppIcon(Icons.Outlined.Sort, stringResource(R.string.w14_sort)) }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         AppWindowAction(
                             label = label,
                             icon = resolveSpaceWebSortIcon(order),
@@ -107,7 +126,10 @@ internal fun SpaceWebVideosScreen(
                             stringResource(R.string.w14_sort),
                         )
                     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 },
             )
         },
@@ -200,10 +222,14 @@ internal fun SpaceWebVideosScreen(
             },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { viewModel.jump(checkNotNull(page)); showJump = false }, enabled = valid) { AppText(stringResource(R.string.w14_jump)) }
 =======
                 AppDialogAction(onClick = { viewModel.jump(checkNotNull(page)); showJump = false }, enabled = valid) { AppText(stringResource(R.string.w14_jump)) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(onClick = { viewModel.jump(checkNotNull(page)); showJump = false }, enabled = valid) { AppText(stringResource(R.string.w14_jump)) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             },
             dismissButton = { AppDialogAction(onClick = { showJump = false }) { AppText(stringResource(R.string.w14_cancel)) } },
         )

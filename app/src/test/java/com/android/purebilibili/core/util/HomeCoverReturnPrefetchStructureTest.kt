@@ -1,6 +1,7 @@
 package com.android.purebilibili.core.util
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertFalse
@@ -25,6 +26,8 @@ class HomeCoverReturnPrefetchStructureTest {
         File("src/main/java/com/android/purebilibili/navigation/AppNavigation.kt")
     ).first { it.exists() }.readText()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.test.runCurrent
@@ -62,5 +65,8 @@ class HomeCoverReturnPrefetchStructureTest {
         runCurrent()
         assertEquals("back button", events.last())
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

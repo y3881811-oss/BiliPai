@@ -10,6 +10,7 @@ import kotlin.test.assertTrue
 class ProgressiveTopChromePolicyTest {
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun opaqueBackgroundProtectsChromeWithoutAnActiveBlur() {
         assertTrue(shouldUseOpaqueTopChromeBackground(false, false))
         assertFalse(shouldUseOpaqueTopChromeBackground(true, false))
@@ -21,6 +22,8 @@ class ProgressiveTopChromePolicyTest {
         assertTrue(source.contains("MaterialTheme.colorScheme.background.copy(alpha = 1f)"))
         assertTrue(source.contains(".then(modifier)"))
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun wallpaperRemainsWhenProgressiveBackdropDropsAndRecovers() {
         val states = listOf(true, false, true).map { ready ->
             resolveTopChromeFallback(
@@ -42,7 +45,10 @@ class ProgressiveTopChromePolicyTest {
             assertEquals(TopChromeFallback.NONE, resolveTopChromeFallback(true, true, wallpaperVisible = wallpaper))
             assertEquals(TopChromeFallback.NONE, resolveTopChromeFallback(false, false, liquidGlassActive = true, wallpaperVisible = wallpaper))
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     @Test
@@ -87,6 +93,7 @@ class ProgressiveTopChromePolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
     fun homeDynamicAndCommonListReuseTheSharedProgressiveTopBlur() {
         val homeHeader = loadSource("feature/home/components/HomeHeader.kt")
@@ -160,6 +167,8 @@ class ProgressiveTopChromePolicyTest {
     @Test
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun includedTabRowDoesNotLeaveProgressiveBlurExtensionBelowDock() {
         assertFalse(
             shouldExtendProgressiveTopBlurBelowTabs(
@@ -185,6 +194,7 @@ class ProgressiveTopChromePolicyTest {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     @Test
     fun searchAndWatchLaterCaptureScrollableContentInsteadOfAnEmptyHeader() {
         val search = loadSource("feature/search/SearchScreen.kt")
@@ -206,6 +216,8 @@ class ProgressiveTopChromePolicyTest {
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private fun loadSource(relativePath: String): String {
         return listOf(
             File("app/src/main/java/com/android/purebilibili/$relativePath"),

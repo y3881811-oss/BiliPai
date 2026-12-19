@@ -4,7 +4,11 @@ import androidx.compose.runtime.compositionLocalOf
 
 /** 仅玻璃文字标签使用内容长度；关闭后指示器覆盖完整槽位。 */
 <<<<<<< HEAD
+<<<<<<< HEAD
 val LocalLiquidIndicatorDynamicLengthEnabled = compositionLocalOf { true }
 =======
 val LocalLiquidIndicatorDynamicLengthEnabled = compositionLocalOf { false }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+val LocalLiquidIndicatorDynamicLengthEnabled = compositionLocalOf { false }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

@@ -74,9 +74,13 @@ import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 private const val MAX_DECODE_DIMENSION_PX = 2560
 
@@ -195,10 +199,14 @@ internal fun FavoriteFolderEditorDialog(
         },
         confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(
 =======
             AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 enabled = !isSaving && title.isNotBlank(),
                 onClick = {
                     if (!isSaving && title.isNotBlank()) {
@@ -212,10 +220,14 @@ internal fun FavoriteFolderEditorDialog(
         },
         dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(enabled = !isSaving, onClick = onDismiss) {
 =======
             AppDialogAction(enabled = !isSaving, onClick = onDismiss) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            AppDialogAction(enabled = !isSaving, onClick = onDismiss) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 AppText(stringResource(R.string.w13_cancel))
             }
         },
@@ -382,18 +394,24 @@ private fun FavoriteCoverCropDialog(
         },
         confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(
                 enabled = !isCropping && decodedBitmap != null && viewportSize.width > 0 && viewportSize.height > 0,
                 onClick = {
                     val bmp = decodedBitmap ?: return@AppTextButton
                     if (isCropping) return@AppTextButton
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             AppDialogAction(
                 enabled = !isCropping && decodedBitmap != null && viewportSize.width > 0 && viewportSize.height > 0,
                 onClick = {
                     val bmp = decodedBitmap ?: return@AppDialogAction
                     if (isCropping) return@AppDialogAction
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     isCropping = true
                     scope.launch {
                         try {
@@ -423,10 +441,14 @@ private fun FavoriteCoverCropDialog(
         },
         dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(enabled = !isCropping, onClick = onDismiss) {
 =======
             AppDialogAction(enabled = !isCropping, onClick = onDismiss) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            AppDialogAction(enabled = !isCropping, onClick = onDismiss) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 AppText(stringResource(R.string.common_cancel))
             }
         },

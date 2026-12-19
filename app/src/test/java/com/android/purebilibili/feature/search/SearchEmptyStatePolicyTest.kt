@@ -6,7 +6,10 @@ import kotlin.test.assertEquals
 
 class SearchEmptyStatePolicyTest {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     @Test
     fun externalSearchRequiresEmptyVideoResultsAndEncodesTheWholeQuery() {
         val reason = SearchEmptyStateReason.NO_RESULTS
@@ -22,7 +25,10 @@ class SearchEmptyStatePolicyTest {
             java.net.URLDecoder.decode(uri.rawQuery.removePrefix("q="), "UTF-8"))
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun `resolveSearchEmptyStateReason returns no results when server list is empty`() {

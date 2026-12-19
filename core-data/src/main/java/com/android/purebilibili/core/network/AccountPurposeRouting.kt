@@ -21,10 +21,14 @@ private val recommendationPaths = setOf(
     "/x/v2/search/trending", "/x/v2/search/recommend",
 )
 <<<<<<< HEAD
+<<<<<<< HEAD
 private val historyReportPaths = setOf("/x/click-interface/web/heartbeat", "/x/v2/history/report")
 =======
 private val historyReportPaths = setOf("/x/report/heartbeat/mobile", "/x/click-interface/web/heartbeat", "/x/v2/history/report")
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+private val historyReportPaths = setOf("/x/report/heartbeat/mobile", "/x/click-interface/web/heartbeat", "/x/v2/history/report")
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 internal fun resolveRequestAccountPurpose(host: String, path: String, method: String): AccountPurpose? = when {
     host !in setOf("api.bilibili.com", "app.bilibili.com") -> null

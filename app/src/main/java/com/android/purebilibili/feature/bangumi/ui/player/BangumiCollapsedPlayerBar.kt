@@ -19,9 +19,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material.icons.filled.PlayArrow
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -36,9 +39,13 @@ import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppIconButton
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.AppMorphingPlayPauseIcon
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.components.AppMorphingPlayPauseIcon
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
@@ -123,12 +130,17 @@ fun BangumiCollapsedPlayerBar(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppIcon(
                         imageVector = Icons.Filled.PlayArrow,
 =======
                     AppMorphingPlayPauseIcon(
                         isPlaying = isPlaying && !isCompleted,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    AppMorphingPlayPauseIcon(
+                        isPlaying = isPlaying && !isCompleted,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         contentDescription = null,
                         tint = AppContentColors.accent(),
                         modifier = Modifier.size(22.dp)

@@ -1,9 +1,13 @@
 package com.android.purebilibili.feature.settings
 
+<<<<<<< HEAD
 import com.android.purebilibili.core.plugin.ExternalPluginInstallDecision
 import com.android.purebilibili.plugin.sdk.PluginCapability
 import com.android.purebilibili.plugin.sdk.PluginCapabilityManifest
 import com.android.purebilibili.core.plugin.kotlinpkg.InstalledExternalPluginPackage
+=======
+import com.android.purebilibili.plugin.sdk.PluginCapability
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.plugin.skin.InstalledUiSkinPackage
 import com.android.purebilibili.core.plugin.skin.UiSkinAssets
 import com.android.purebilibili.core.plugin.skin.UiSkinManifest
@@ -33,6 +37,7 @@ class PluginsScreenPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun externalInstallPreview_preservesManifestTitle() {
         val manifest = PluginCapabilityManifest(
             pluginId = "dev.example.cloud",
@@ -55,6 +60,8 @@ class PluginsScreenPolicyTest {
     }
 
     @Test
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun jsonRulePluginType_mapsToHostCapabilities() {
         assertEquals(
             setOf(PluginCapability.RECOMMENDATION_CANDIDATES),
@@ -66,6 +73,7 @@ class PluginsScreenPolicyTest {
         )
     }
 
+<<<<<<< HEAD
 
     @Test
     fun installedExternalPackageUi_preservesManifestTitle() {
@@ -106,6 +114,8 @@ class PluginsScreenPolicyTest {
         assertTrue(state.subtitle.contains("锁定"))
     }
 
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     @Test
     fun uiSkinInstallPreview_preservesManifestTitle() {
         val preview = UiSkinPackagePreview(
@@ -196,4 +206,38 @@ class PluginsScreenPolicyTest {
         assertEquals(listOf(false, false, true, false, false), models.map { it.isVideo })
     }
 
+<<<<<<< HEAD
+=======
+    @Test
+    fun resolveInitialPluginCenterTab_defaultsToBuiltinAndRoutesImportLinksToExternal() {
+        assertEquals(PluginCenterTab.BUILTIN, resolveInitialPluginCenterTab(null))
+        assertEquals(PluginCenterTab.BUILTIN, resolveInitialPluginCenterTab("   "))
+        assertEquals(
+            PluginCenterTab.EXTERNAL,
+            resolveInitialPluginCenterTab("https://example.com/rules.json"),
+        )
+    }
+
+    @Test
+    fun resolvePluginCenterBottomDockWidthDp_scalesForFontAndClampsToNarrowAndWideContainers() {
+        assertEquals(236f, resolvePluginCenterBottomDockWidthDp(containerWidthDp = 412f, fontScale = 1f))
+        assertEquals(236f, resolvePluginCenterBottomDockWidthDp(containerWidthDp = 840f, fontScale = 1f))
+        assertEquals(208f, resolvePluginCenterBottomDockWidthDp(containerWidthDp = 240f, fontScale = 1f))
+        assertEquals(150f, resolvePluginCenterBottomDockWidthDp(containerWidthDp = 170f, fontScale = 1f))
+        assertTrue(
+            resolvePluginCenterBottomDockWidthDp(containerWidthDp = 412f, fontScale = 1.3f) >
+                resolvePluginCenterBottomDockWidthDp(containerWidthDp = 412f, fontScale = 1f),
+        )
+    }
+
+    @Test
+    fun resolvePluginCenterBottomContentPaddingDp_clearsHostInsetAndFloatingDock() {
+        val standalone = resolvePluginCenterBottomContentPaddingDp(hostBottomInsetDp = 24f, dockHeightDp = 56f)
+        val hosted = resolvePluginCenterBottomContentPaddingDp(hostBottomInsetDp = 88f, dockHeightDp = 56f)
+        assertEquals(120f, standalone)
+        assertEquals(184f, hosted)
+        assertTrue(hosted > standalone)
+    }
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

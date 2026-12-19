@@ -12,10 +12,14 @@ import kotlin.test.assertTrue
 class VideoDetailLayoutModePolicyTest {
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun inheritedFullscreenUsesTargetVideoOrientationForAllFourDirectionPairs() {
 =======
     fun inheritedFullscreenFollowsTargetVideoForAllFourDirectionPairsInAutoMode() {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    fun inheritedFullscreenFollowsTargetVideoForAllFourDirectionPairsInAutoMode() {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         for (sourceVertical in listOf(false, true)) {
             for (targetVertical in listOf(false, true)) {
                 assertEquals(
@@ -1353,10 +1357,14 @@ class VideoDetailLayoutModePolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun phoneEnterOrientationPolicy_autoMode_usesVideoDirection() {
 =======
     fun phoneEnterOrientationPolicy_autoMode_followsVideoOrientation() {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    fun phoneEnterOrientationPolicy_autoMode_followsVideoOrientation() {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         assertEquals(
             ActivityInfo.SCREEN_ORIENTATION_PORTRAIT,
             resolvePhoneFullscreenEnterOrientation(

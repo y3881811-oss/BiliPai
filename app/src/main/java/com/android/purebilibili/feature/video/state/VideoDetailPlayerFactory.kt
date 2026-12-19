@@ -26,11 +26,14 @@ import kotlinx.coroutines.withContext
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 构造与页面接管分开；播放器操作及事件仍绑定主线程 Looper。 */
 internal fun createVideoDetailPlayer(context: Context): ExoPlayer {
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 统一应用媒体音频焦点、拔耳机自动暂停、快速 Seek 与唤醒锁策略，避免各播放器路径配置漂移。 */
 internal fun ExoPlayer.Builder.applyAppPlaybackDefaults(
     context: Context,
@@ -67,26 +70,37 @@ private data class BuiltVideoDetailPlayer(
     val player: ExoPlayer,
     val preferHardware: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val playbackSpeed: Float,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val playbackSpeed: Float,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 )
 
 /** 构造与页面接管分开；播放器操作及事件仍绑定主线程 Looper。 */
 internal fun createVideoDetailPlayer(context: Context): ExoPlayer {
     val built = buildVideoDetailPlayerRaw(context)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     built.player.setPlaybackSpeed(built.playbackSpeed)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    built.player.setPlaybackSpeed(built.playbackSpeed)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     return VideoDecoderDiagnostics.attach(built.player, built.preferHardware, context)
 }
 
 private fun buildVideoDetailPlayerRaw(context: Context): BuiltVideoDetailPlayer {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val headers = mapOf(
         "Referer" to "https://www.bilibili.com",
         "User-Agent" to "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
@@ -97,6 +111,7 @@ private fun buildVideoDetailPlayerRaw(context: Context): BuiltVideoDetailPlayer 
     val dataSourceFactory: DataSource.Factory =
         PlaybackMediaCache.buildCachedDataSourceFactory(context, upstreamFactory)
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     val audioAttributes = AudioAttributes.Builder()
@@ -113,6 +128,8 @@ private fun buildVideoDetailPlayerRaw(context: Context): BuiltVideoDetailPlayer 
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val bufferPolicy = resolvePlayerBufferPolicy(
         isOnWifi = DataSaverState.get(context).isOnWifi,
         resilient = SettingsManager.getResilientVideoBufferSync(context),
@@ -132,6 +149,7 @@ private fun buildVideoDetailPlayerRaw(context: Context): BuiltVideoDetailPlayer 
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     return ExoPlayer.Builder(context)
 =======
     val player = ExoPlayer.Builder(context)
@@ -140,6 +158,10 @@ private fun buildVideoDetailPlayerRaw(context: Context): BuiltVideoDetailPlayer 
     val playbackSpeed = SettingsManager.getPreferredPlaybackSpeedSync(context)
     val player = ExoPlayer.Builder(context)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val playbackSpeed = SettingsManager.getPreferredPlaybackSpeedSync(context)
+    val player = ExoPlayer.Builder(context)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         .setLooper(android.os.Looper.getMainLooper())
         .setRenderersFactory(renderersFactory)
         .setMediaSourceFactory(DefaultMediaSourceFactory(dataSourceFactory))
@@ -148,6 +170,7 @@ private fun buildVideoDetailPlayerRaw(context: Context): BuiltVideoDetailPlayer 
         .setLoadControl(
             createVideoLoadControl(bufferPolicy)
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         //  [性能优化] 快速 Seek：跳转到最近的关键帧而非精确位置
@@ -181,10 +204,16 @@ private fun buildVideoDetailPlayerRaw(context: Context): BuiltVideoDetailPlayer 
         .build()
     return BuiltVideoDetailPlayer(player = player, preferHardware = preferHardware, playbackSpeed = playbackSpeed)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        .applyAppPlaybackDefaults(context)
+        .build()
+    return BuiltVideoDetailPlayer(player = player, preferHardware = preferHardware, playbackSpeed = playbackSpeed)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }
 
 /** 调用方持有未交接资源；取消创建也等待构造结束并在主线程释放。 */
 internal suspend fun prepareVideoDetailPlayer(context: Context): PendingResource<ExoPlayer> {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     var created: ExoPlayer? = null
@@ -196,10 +225,15 @@ internal suspend fun prepareVideoDetailPlayer(context: Context): PendingResource
     val appContext = context.applicationContext
     var created: BuiltVideoDetailPlayer? = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val appContext = context.applicationContext
+    var created: BuiltVideoDetailPlayer? = null
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     var handedOff = false
     try {
         withContext(Dispatchers.Default) {
             created = com.android.purebilibili.core.ui.transition.VideoCardTransitionDiagnostics
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 .measureWork("player_construct") { createVideoDetailPlayer(context.applicationContext) }
@@ -209,25 +243,34 @@ internal suspend fun prepareVideoDetailPlayer(context: Context): PendingResource
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 .measureWork("player_construct") { buildVideoDetailPlayerRaw(appContext) }
         }
         val built = requireNotNull(created)
         withContext(Dispatchers.Main.immediate) {
+<<<<<<< HEAD
 <<<<<<< HEAD
             VideoDecoderDiagnostics.attach(built.player, built.preferHardware, appContext)
         }
         val pending = PendingResource(built.player) { it.release() }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             built.player.setPlaybackSpeed(built.playbackSpeed)
             VideoDecoderDiagnostics.attach(built.player, built.preferHardware, appContext)
         }
         val pending = PendingResource(built.player) { it.release() }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         handedOff = true
         return pending
     } finally {
         if (!handedOff) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             withContext(NonCancellable + Dispatchers.Main.immediate) { created?.release() }
@@ -237,6 +280,9 @@ internal suspend fun prepareVideoDetailPlayer(context: Context): PendingResource
 =======
             withContext(NonCancellable + Dispatchers.Main.immediate) { created?.player?.release() }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            withContext(NonCancellable + Dispatchers.Main.immediate) { created?.player?.release() }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
     }
 }

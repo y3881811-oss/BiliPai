@@ -16,9 +16,12 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.collectAsState
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import android.animation.TimeInterpolator
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import android.animation.ValueAnimator
 import android.app.PictureInPictureParams
 import android.app.SearchManager
@@ -31,16 +34,20 @@ import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.graphics.Bitmap
 <<<<<<< HEAD
+<<<<<<< HEAD
 import android.graphics.Outline
 import android.graphics.RenderEffect
 import android.graphics.Shader
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.util.Rational
+<<<<<<< HEAD
 <<<<<<< HEAD
 import android.view.Gravity
 import android.view.Menu
@@ -52,15 +59,22 @@ import android.widget.ImageView
 import android.view.Menu
 import android.widget.FrameLayout
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import android.view.Menu
+import android.widget.FrameLayout
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.OptIn
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.appcompat.content.res.AppCompatResources
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.performance.bindPerformanceCapture
 import com.android.purebilibili.core.performance.PerformanceCapture
 import com.android.purebilibili.core.util.applyPlayerRequestedOrientation
@@ -91,12 +105,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.core.animation.doOnEnd
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.doOnPreDraw
 =======
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.ui.BiasAlignment
@@ -133,9 +151,12 @@ import com.android.purebilibili.core.theme.LocalDisplayMetricsSnapshot
 import com.android.purebilibili.core.theme.PureBiliBiliTheme
 import com.android.purebilibili.core.ui.blur.rememberRecoverableHazeState
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.motion.AppMotionEasing
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.motion.emphasizedEnterTween
 import com.android.purebilibili.core.ui.performance.AppRuntimeVisualGuardTracker
 import com.android.purebilibili.core.ui.performance.applyPreferredDisplayMode
@@ -148,11 +169,17 @@ import com.android.purebilibili.core.util.BilibiliNavigationTargetParser
 import com.android.purebilibili.core.util.WindowWidthSizeClass
 import com.android.purebilibili.core.util.Logger
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.home.components.cards.LocalVideoStatTextMeasurer
 import com.android.purebilibili.feature.plugin.LocalSponsorFeedBadgeGate
 import com.android.purebilibili.feature.plugin.rememberSponsorFeedBadgeGate
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.feature.home.components.cards.LocalVideoStatTextMeasurer
+import com.android.purebilibili.feature.plugin.LocalSponsorFeedBadgeGate
+import com.android.purebilibili.feature.plugin.rememberSponsorFeedBadgeGate
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.plugin.EyeProtectionOverlay
 import com.android.purebilibili.feature.plugin.PluginEffectHintHost
 import com.android.purebilibili.app.StartupRecovery
@@ -220,6 +247,10 @@ import com.android.purebilibili.feature.screenshot.captureAndSaveAppScreenshotIm
 import com.android.purebilibili.feature.screenshot.captureCurrentAppWindow
 import com.android.purebilibili.feature.screenshot.composeAppScreenshotWithTopWatermark
 import com.android.purebilibili.feature.screenshot.cropAppScreenshotBitmap
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.screenshot.resolveCurrentWindowStatusBarTopPx
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.screenshot.saveAppScreenshotBitmapToGalleryUri
 import com.android.purebilibili.feature.screenshot.shareAppScreenshot
 import com.android.purebilibili.feature.screenshot.shouldOfferAppScreenshotShare
@@ -264,11 +295,14 @@ import java.net.URLEncoder
 import java.net.URLDecoder
 import java.nio.charset.StandardCharsets
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlin.math.max
 import kotlin.math.pow
 import kotlin.math.roundToInt
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.ContainerLevel
@@ -635,6 +669,7 @@ internal fun shouldClearPendingCrashLogAfterAction(
 ): Boolean = action != CrashLogPromptAction.IGNORE
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun shouldUseRealtimeSplashBlur(
     sdkInt: Int,
     manufacturer: String = ""
@@ -649,6 +684,8 @@ internal fun shouldUseRealtimeSplashBlur(
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun resolveSplashIconResIdForComponentClassName(className: String?): Int {
     val simpleName = className?.substringAfterLast('.')
     val themePrefix = when {
@@ -805,6 +842,7 @@ internal fun shouldEnableSplashFlyoutAnimation(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun shouldApplySplashRealtimeBlur(
     useRealtimeBlur: Boolean,
     progress: Float
@@ -812,6 +850,8 @@ internal fun shouldApplySplashRealtimeBlur(
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun isExplicitNavigationEntry(
     action: String?,
     hasViewData: Boolean,
@@ -825,6 +865,7 @@ internal fun isExplicitNavigationEntry(
 internal fun shouldRunColdStartSplash(savedInstanceStatePresent: Boolean): Boolean = !savedInstanceStatePresent
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun splashExitDurationMs(): Long = 300L
 internal fun splashExitTranslateYDp(): Float = 220f
 internal fun splashExitScaleEnd(): Float = 1.12f
@@ -832,6 +873,8 @@ internal fun splashExitBlurRadiusEnd(): Float = 24f
 internal fun splashExitWaitTimeoutMs(): Long = splashExitDurationMs() + 500L
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun customSplashFadeDurationMs(): Int = 250
 
 internal fun customSplashShouldRender(
@@ -839,6 +882,7 @@ internal fun customSplashShouldRender(
     overlayAlpha: Float
 ): Boolean = showSplash || overlayAlpha > 0.01f
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 internal fun splashExitTravelDistancePx(
     iconCenterYPx: Float,
@@ -996,6 +1040,8 @@ internal fun resolveSplashFlyoutTargetType(
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun shouldLogWarmResume(
     hasCompletedInitialResume: Boolean,
     isChangingConfigurations: Boolean
@@ -1271,6 +1317,7 @@ class MainActivity : AppCompatActivity() {
         }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (splashFlyoutEnabled) {
             Logger.d(TAG, "🚀 Splash flyout exit listener registered")
             splashScreen.setOnExitAnimationListener { splashScreenViewProvider ->
@@ -1453,6 +1500,8 @@ class MainActivity : AppCompatActivity() {
                 systemSplashExited = true
             }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         splashScreen.setOnExitAnimationListener { provider ->
             splashExitCallbackTriggered = true
             exitSplash(
@@ -1462,7 +1511,10 @@ class MainActivity : AppCompatActivity() {
                 onBackgroundFade = { splashWallpaperExitStarted = true },
                 onRemoved = { systemSplashExited = true },
             )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
 
         //  [新增] 处理 deep link 或分享意图
@@ -1762,10 +1814,15 @@ class MainActivity : AppCompatActivity() {
                         com.android.purebilibili.core.ui.components.LocalScrollFeedbackPreset provides scrollFeedbackPreset,
                         LocalDensity provides effectiveDensity,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         LocalSponsorFeedBadgeGate provides rememberSponsorFeedBadgeGate(),
                         LocalVideoStatTextMeasurer provides androidx.compose.ui.text.rememberTextMeasurer(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        LocalSponsorFeedBadgeGate provides rememberSponsorFeedBadgeGate(),
+                        LocalVideoStatTextMeasurer provides androidx.compose.ui.text.rememberTextMeasurer(),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         com.android.purebilibili.feature.video.viewmodel.LocalReplyPreviewReactions provides replyPreviewReactions,
                         com.android.purebilibili.feature.video.viewmodel.LocalReplyTranslation provides replyTranslations,
                         LocalWindowSizeClass provides windowSizeClass,
@@ -1791,6 +1848,10 @@ class MainActivity : AppCompatActivity() {
                     var appScreenshotRegionBitmap by remember { mutableStateOf<Bitmap?>(null) }
                     var globalScreenshotPromptBitmap by remember { mutableStateOf<Bitmap?>(null) }
                     var globalScreenshotPromptContext by remember { mutableStateOf<AppScreenshotWatermarkContext?>(null) }
+<<<<<<< HEAD
+=======
+                    var globalScreenshotPromptStatusBarHeightPx by remember { mutableStateOf(0) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     var isGlobalScreenshotPromptBusy by remember { mutableStateOf(false) }
                     var lastGlobalScreenshotPromptAtMs by remember { mutableStateOf(0L) }
                     val latestGlobalScreenshotOverlayEnabled by rememberUpdatedState(globalScreenshotShareOverlayEnabled)
@@ -1837,6 +1898,10 @@ class MainActivity : AppCompatActivity() {
                             }
                             lastGlobalScreenshotPromptAtMs = capturedAtMs
                             val capturedContext = resolveActiveScreenshotWatermarkContext()
+<<<<<<< HEAD
+=======
+                            val capturedStatusBarHeightPx = resolveCurrentWindowStatusBarTopPx(this@MainActivity)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             val captured = runCatching {
                                 captureCurrentAppWindow(this@MainActivity)
                             }.getOrElse {
@@ -1846,6 +1911,10 @@ class MainActivity : AppCompatActivity() {
                             globalScreenshotPromptBitmap?.recycle()
                             globalScreenshotPromptBitmap = captured
                             globalScreenshotPromptContext = capturedContext
+<<<<<<< HEAD
+=======
+                            globalScreenshotPromptStatusBarHeightPx = capturedStatusBarHeightPx
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             AnalyticsHelper.logFeatureAction("screenshot_watermark", "prompt_shown")
                         }
                     }
@@ -2511,6 +2580,10 @@ class MainActivity : AppCompatActivity() {
                                                             source = cropped,
                                                             isDarkTheme = useDarkTheme,
                                                             watermarkContext = resolveActiveScreenshotWatermarkContext(),
+<<<<<<< HEAD
+=======
+                                                            statusBarHeightPx = 0,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                                         ).also { watermarked = it }
                                                     } else {
                                                         cropped
@@ -2547,6 +2620,10 @@ class MainActivity : AppCompatActivity() {
                         onShare = {
                             val sourceBitmap = globalScreenshotPromptBitmap ?: return@GlobalScreenshotPromptOverlay
                             val activeWatermarkContext = globalScreenshotPromptContext
+<<<<<<< HEAD
+=======
+                            val capturedStatusBarHeightPx = globalScreenshotPromptStatusBarHeightPx
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             if (isGlobalScreenshotPromptBusy) return@GlobalScreenshotPromptOverlay
                             scope.launch {
                                 isGlobalScreenshotPromptBusy = true
@@ -2556,6 +2633,10 @@ class MainActivity : AppCompatActivity() {
                                         source = sourceBitmap,
                                         isDarkTheme = useDarkTheme,
                                         watermarkContext = activeWatermarkContext,
+<<<<<<< HEAD
+=======
+                                        statusBarHeightPx = capturedStatusBarHeightPx,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                     )
                                     val shareUri = try {
                                         cacheWatermarkedScreenshotForShare(context, watermarked)
@@ -2582,6 +2663,10 @@ class MainActivity : AppCompatActivity() {
                         onSave = {
                             val sourceBitmap = globalScreenshotPromptBitmap ?: return@GlobalScreenshotPromptOverlay
                             val activeWatermarkContext = globalScreenshotPromptContext
+<<<<<<< HEAD
+=======
+                            val capturedStatusBarHeightPx = globalScreenshotPromptStatusBarHeightPx
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             if (isGlobalScreenshotPromptBusy) return@GlobalScreenshotPromptOverlay
                             scope.launch {
                                 isGlobalScreenshotPromptBusy = true
@@ -2591,6 +2676,10 @@ class MainActivity : AppCompatActivity() {
                                         source = sourceBitmap,
                                         isDarkTheme = useDarkTheme,
                                         watermarkContext = activeWatermarkContext,
+<<<<<<< HEAD
+=======
+                                        statusBarHeightPx = capturedStatusBarHeightPx,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                     )
                                     val savedUri = try {
                                         saveAppScreenshotBitmapToGalleryUri(context, watermarked)
@@ -2624,6 +2713,10 @@ class MainActivity : AppCompatActivity() {
                                 globalScreenshotPromptBitmap?.recycle()
                                 globalScreenshotPromptBitmap = null
                                 globalScreenshotPromptContext = null
+<<<<<<< HEAD
+=======
+                                globalScreenshotPromptStatusBarHeightPx = 0
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             }
                         },
                     )
@@ -3119,6 +3212,7 @@ class MainActivity : AppCompatActivity() {
                 .apply {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     if (miniPlayerManager.isMiniMode) {
                         miniPlayerManager.miniPlayerSourceBoundsPx?.let { setSourceRectHint(it) }
                     }
@@ -3128,6 +3222,9 @@ class MainActivity : AppCompatActivity() {
 =======
                     miniPlayerManager.resolvePipSourceBoundsPx()?.let(::setSourceRectHint)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    miniPlayerManager.resolvePipSourceBoundsPx()?.let(::setSourceRectHint)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                         setAutoEnterEnabled(
                             (!isInAudioModeRoute || audioModeAutoPipEnabled) && miniPlayerManager.player?.isPlaying == true

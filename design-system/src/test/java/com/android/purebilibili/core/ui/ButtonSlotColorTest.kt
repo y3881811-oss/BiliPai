@@ -6,10 +6,15 @@ import androidx.compose.ui.graphics.Color
 import com.android.purebilibili.core.theme.ACCESSIBLE_TEXT_MIN_CONTRAST
 import com.android.purebilibili.core.theme.calculateContrastRatio
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.theme.opaqueCompositeOver
 import com.android.purebilibili.core.ui.renderer.glass.resolveGlassDialogActionContentColor
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.theme.opaqueCompositeOver
+import com.android.purebilibili.core.ui.renderer.glass.resolveGlassDialogActionContentColor
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -19,7 +24,10 @@ class ButtonSlotColorTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun glassConfirmLabelStaysReadableEvenWhenThePageRequestsItsOwnAccent() {
         for (theme in listOf(scheme, lightColorScheme())) {
             for (accent in listOf(Color(0xFFB9C7EF), Color(0xFF314568))) {
@@ -44,7 +52,10 @@ class ButtonSlotColorTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun transparentButtonPreservesCallerForegroundForItsActualBackdrop() {
         val requested = Color(0xFF222222)
         val palette = AppButtonSlotPalette(Color.Transparent, Color.White, true)

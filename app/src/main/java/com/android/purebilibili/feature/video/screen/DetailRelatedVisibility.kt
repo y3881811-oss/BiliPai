@@ -2,18 +2,24 @@ package com.android.purebilibili.feature.video.screen
 
 import androidx.compose.runtime.Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.core.store.SettingsManager
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.core.store.VideoDetailSettingsCache
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 internal enum class DetailRelatedVisibility {
     WAITING_FOR_PREFERENCE,
@@ -36,14 +42,20 @@ internal fun resolveDetailRelatedVisibility(showPreference: Boolean?): DetailRel
 internal fun rememberDetailRelatedVisibility(): DetailRelatedVisibility {
     val context = LocalContext.current
 <<<<<<< HEAD
+<<<<<<< HEAD
     val showDetailRelatedVideos by remember(context) { SettingsManager.getShowDetailRelatedVideos(context) }
         .collectAsStateWithLifecycle(initialValue = null)
     return resolveDetailRelatedVisibility(showDetailRelatedVideos)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val header = remember(context) { VideoDetailSettingsCache.get(context).header }
         .collectAsStateWithLifecycle()
     return remember(header) {
         derivedStateOf { resolveDetailRelatedVisibility(header.value?.showRelatedVideos) }
     }.value
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

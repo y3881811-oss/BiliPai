@@ -23,9 +23,13 @@ import com.android.purebilibili.core.ui.adaptive.MotionTier
 internal class VideoCardTransitionBackgroundFrameCache {
     private var lastProgress = Float.NaN
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private var lastBlurProgress = Float.NaN
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    private var lastBlurProgress = Float.NaN
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private var lastMaskProgress = Float.NaN
     private var lastPhase: VideoCardTransitionBackgroundPhase? = null
     private var lastMotionTier: MotionTier? = null
@@ -52,16 +56,22 @@ internal class VideoCardTransitionBackgroundFrameCache {
         scaleReduction: Float,
         maskProgress: Float = progress,
 <<<<<<< HEAD
+<<<<<<< HEAD
     ): VideoCardTransitionBackgroundFrame {
         if (
             progress != lastProgress ||
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         blurProgress: Float = progress,
     ): VideoCardTransitionBackgroundFrame {
         if (
             progress != lastProgress ||
             blurProgress != lastBlurProgress ||
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             maskProgress != lastMaskProgress ||
             phase != lastPhase ||
             motionTier != lastMotionTier ||
@@ -73,9 +83,13 @@ internal class VideoCardTransitionBackgroundFrameCache {
         ) {
             lastProgress = progress
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             lastBlurProgress = blurProgress
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            lastBlurProgress = blurProgress
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             lastMaskProgress = maskProgress
             lastPhase = phase
             lastMotionTier = motionTier
@@ -95,9 +109,13 @@ internal class VideoCardTransitionBackgroundFrameCache {
                 scaleReduction = scaleReduction,
                 maskProgress = maskProgress,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 blurProgress = blurProgress,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                blurProgress = blurProgress,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
         }
         return cached
@@ -141,7 +159,10 @@ internal class VideoCardTransitionSnapshotLayerState {
         blurEffects.resolve(radiusPx, sdkInt)
     val frameCache = VideoCardTransitionBackgroundFrameCache()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // 未展开完就返回时，从最后实际绘制的景深交接，避免直接套完整返回曲线而突然变清晰。
     private var openingDepth = 1f
 
@@ -159,7 +180,10 @@ internal class VideoCardTransitionSnapshotLayerState {
         return resolveVideoCardTransitionFrozenLayerAlpha(exposure, handoffDepth)
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     var freezeRecording: Boolean = false
     var hasRecordedContent: Boolean = false
     /**
@@ -180,9 +204,13 @@ internal class VideoCardTransitionSnapshotLayerState {
 
     fun invalidateRecordedContent() {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         openingDepth = 1f
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        openingDepth = 1f
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         blurEffects.clear()
         freezeRecording = false
         hasRecordedContent = false

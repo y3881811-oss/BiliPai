@@ -2,9 +2,13 @@ package com.android.purebilibili.danmaku.engine
 
 import android.content.Context
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.hardware.display.DisplayManager
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import android.hardware.display.DisplayManager
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import android.util.AttributeSet
 import android.view.View
 import android.widget.FrameLayout
@@ -30,10 +34,15 @@ class DanmakuRenderView @JvmOverloads constructor(
     private val rendererView: View = rendererHost.asView()
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val danmakuRenderLoad = rendererHost.controller.densityTracker.renderLoad
 
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val danmakuRenderLoad = rendererHost.controller.densityTracker.renderLoad
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val engine: DanmakuEngine = ByteDanceDanmakuEngine(rendererHost)
 
     init {
@@ -46,7 +55,10 @@ class DanmakuRenderView @JvmOverloads constructor(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private var observedRefreshRate = 0f
     private var observedModeId = -1
     private val displayListener = object : DisplayManager.DisplayListener {
@@ -76,7 +88,10 @@ class DanmakuRenderView @JvmOverloads constructor(
         super.onDetachedFromWindow()
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun setRendererTouchable(touchable: Boolean) {
         rendererView.isClickable = touchable
         rendererView.isLongClickable = touchable

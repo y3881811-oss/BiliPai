@@ -2,9 +2,13 @@ package com.android.purebilibili.feature.video.viewmodel
 
 import com.android.purebilibili.data.model.response.ReplyItem
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.model.response.ReplyData
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.data.model.response.ReplyData
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -12,7 +16,10 @@ import kotlin.test.assertTrue
 
 class VideoCommentLoadPolicyTest {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     @Test
     fun delayedPageCannotRepopulateTrimmedCacheOrReplaceANewerPage() {
         val cache = VideoCommentCache()
@@ -45,7 +52,10 @@ class VideoCommentLoadPolicyTest {
         assertNull(next.pinned)
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun `comment skeleton slot count fills the viewport within sane bounds`() {

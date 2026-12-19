@@ -12,13 +12,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.State
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
 import com.android.purebilibili.core.store.danmaku.DanmakuSettingsStore
 import com.android.purebilibili.feature.video.viewmodel.VideoComposerDraftState
 import com.android.purebilibili.feature.video.viewmodel.VideoPlaybackUiState
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -30,6 +36,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.data.model.response.EmotePackage
 import com.android.purebilibili.data.model.response.MentionSearchUser
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.video.ui.components.CommentInputDialog
 import com.android.purebilibili.feature.video.ui.components.DanmakuSendDialog
 import com.android.purebilibili.feature.video.ui.components.shouldUseInlineDanmakuComposer
@@ -89,10 +99,13 @@ private data class CommentInputActions(
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun VideoDetailInputOverlayAdapter(
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal class DetailInputState(
     val showDanmaku: State<Boolean>,
     val sendingDanmaku: State<Boolean>,
@@ -121,7 +134,10 @@ internal fun rememberDetailInputState(
 @Composable
 internal fun VideoDetailInputOverlayAdapter(
     inputState: DetailInputState,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     context: Context,
     configuration: Configuration,
     viewModel: VideoPlaybackViewModel,
@@ -134,6 +150,7 @@ internal fun VideoDetailInputOverlayAdapter(
     hideStatusBars: Boolean,
     currentVideoPositionMsProvider: () -> Long,
 ): VideoDetailInputOverlayLayoutInfo {
+<<<<<<< HEAD
 <<<<<<< HEAD
     val showDanmakuDialog by viewModel.showDanmakuDialog.collectAsStateWithLifecycle()
     val isSendingDanmaku by viewModel.isSendingDanmaku.collectAsStateWithLifecycle()
@@ -148,6 +165,8 @@ internal fun VideoDetailInputOverlayAdapter(
     val preferenceScope = rememberCoroutineScope()
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val visibleStatusBarHeightDp = WindowInsets.statusBars.asPaddingValues().calculateTopPadding().value
     val statusBarIgnoringVisibilityHeightDp = WindowInsets.statusBarsIgnoringVisibility
         .asPaddingValues().calculateTopPadding().value
@@ -183,6 +202,7 @@ internal fun VideoDetailInputOverlayAdapter(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     VideoDetailDanmakuInputOverlayContent(
         snapshot = DanmakuInputSnapshot(
             visible = showDanmakuDialog && !shouldUseInlineDanmakuComposer(isFullscreenMode),
@@ -192,6 +212,8 @@ internal fun VideoDetailInputOverlayAdapter(
             initialMode = rememberedDanmakuSendMode,
             initialFontSize = rememberedDanmakuSendFontSize,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     DetailDanmakuInputHost(context, viewModel, inputState, isFullscreenMode, topReservedPx)
     DetailCommentInputHost(
         viewModel, inputState, commentStateHandle, showCommentInput && !isPortraitFullscreen,
@@ -227,7 +249,10 @@ private fun DetailDanmakuInputHost(
             initialColor = preferences.color,
             initialMode = preferences.mode,
             initialFontSize = preferences.fontSize,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             initialText = composerDrafts.danmaku.text,
             initialAttentionCommand = composerDrafts.danmaku.attentionCommand,
         ),
@@ -246,8 +271,11 @@ private fun DetailDanmakuInputHost(
         topReservedPx = topReservedPx,
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }
 
 @Composable
@@ -262,7 +290,10 @@ private fun DetailCommentInputHost(
     if (!visible && !mounted.value) return
     if (visible) SideEffect { mounted.value = true }
     val composerDrafts by inputState.drafts
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val isSendingComment by viewModel.isSendingComment.collectAsStateWithLifecycle()
     val replyingToComment by viewModel.replyingToComment.collectAsStateWithLifecycle()
     val emotePackages by viewModel.emotePackages.collectAsStateWithLifecycle()
@@ -283,6 +314,7 @@ private fun DetailCommentInputHost(
         }
     }
     val (commentInputHint, canInputComment) = commentInputAvailability
+<<<<<<< HEAD
     VideoDetailCommentInputOverlayContent(
         snapshot = CommentInputSnapshot(
             // 竖屏全屏由当前 Pager 页持有输入框，底层详情不能同时弹出并争抢键盘焦点。
@@ -291,6 +323,29 @@ private fun DetailCommentInputHost(
 =======
             visible = visible,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val bpxVideoContextProvider = remember(viewModel) {
+        {
+            val info = (viewModel.uiState.value as? VideoPlaybackUiState.Success)?.info
+            if (info == null) null
+            else BpxComposerVideoContext(
+                bvid = info.bvid,
+                aid = info.aid,
+                cid = info.cid,
+                title = info.title,
+                desc = info.desc,
+                ownerName = info.owner.name,
+                ownerMid = info.owner.mid,
+                durationSec = info.pages.firstOrNull { it.cid == info.cid }?.duration ?: 0L,
+                url = if (info.bvid.isNotBlank()) "https://www.bilibili.com/video/${info.bvid}" else "",
+            )
+        }
+    }
+    VideoDetailCommentInputOverlayContent(
+        snapshot = CommentInputSnapshot(
+            // 竖屏全屏由当前 Pager 页持有输入框，底层详情不能同时弹出并争抢键盘焦点。
+            visible = visible,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             draftKey = draftKey,
             isSending = isSendingComment,
             replyToName = replyingToComment?.member?.uname,
@@ -324,12 +379,17 @@ private fun DetailCommentInputHost(
             },
         ),
         currentVideoPositionMsProvider = currentVideoPositionMsProvider,
+<<<<<<< HEAD
     )
 <<<<<<< HEAD
     val screenHeightPx = with(LocalDensity.current) { configuration.screenHeightDp.dp.roundToPx() }
     return VideoDetailInputOverlayLayoutInfo(screenHeightPx, topReservedPx)
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        bpxVideoContextProvider = bpxVideoContextProvider,
+    )
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }
 
 @Composable
@@ -360,6 +420,10 @@ private fun VideoDetailCommentInputOverlayContent(
     snapshot: CommentInputSnapshot,
     actions: CommentInputActions,
     currentVideoPositionMsProvider: () -> Long,
+<<<<<<< HEAD
+=======
+    bpxVideoContextProvider: () -> BpxComposerVideoContext?,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ) {
     CommentInputDialog(
         visible = snapshot.visible,
@@ -379,6 +443,10 @@ private fun VideoDetailCommentInputOverlayContent(
         initialSyncToDynamic = snapshot.draft.syncToDynamic,
         onDraftChange = actions.updateDraft,
         currentVideoPositionMsProvider = currentVideoPositionMsProvider,
+<<<<<<< HEAD
+=======
+        bpxVideoContextProvider = bpxVideoContextProvider,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         onSend = actions.send,
     )
 }

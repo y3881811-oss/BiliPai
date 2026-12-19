@@ -24,7 +24,10 @@ fun rememberVisualWorkActive(): Boolean {
     )
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 /** 仅供导航已提交、可见的落位交接使用。手势收尾期间来源页仍为 STARTED。 */
 @Composable
@@ -33,4 +36,7 @@ fun rememberNavigationLandingAllowed(): Boolean {
     return lifecycle.isAtLeast(Lifecycle.State.STARTED) && LocalWindowInfo.current.isWindowFocused &&
         LocalComponentMotionEnabled.current && !LocalSystemReduceMotion.current
 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

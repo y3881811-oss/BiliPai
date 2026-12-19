@@ -17,20 +17,29 @@ internal fun ambientSampleSize(width: Int, height: Int, longEdge: Int = 96): Pai
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 // 动态模糊与光晕保持相同采样节奏；静态和省电时降低频率，避免模糊条半秒才跟随画面。
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 // 光晕核与黑边分析按原尺寸工作，单独采集玻璃时提高底图分辨率。
 internal fun ambientSampleEdge(glass: Boolean, glow: Boolean, saving: Boolean): Int =
     if (glass && !glow && !saving) 160 else 96
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun ambientIntervalMs(
     glow: Boolean,
     saving: Boolean,
     static: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Long = when {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     glass: Boolean = false,
     interactionRateHz: Float? = null,
     sampleCostMs: Long = 0L,
@@ -43,7 +52,10 @@ internal fun ambientIntervalMs(
         }
         maxOf(target, sampleCostMs * 2)
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     !glow -> if (saving || static) 250L else 125L
     static -> if (saving) 500L else 250L
     saving -> 250L

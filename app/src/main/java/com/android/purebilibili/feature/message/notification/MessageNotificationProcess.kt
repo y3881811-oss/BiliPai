@@ -15,12 +15,21 @@ internal const val WEB_PROCESS_SUFFIX = ":web"
 internal fun isMessageNotificationProcess(context: Context): Boolean =
     isPrivateAppProcess(context, MESSAGE_PROCESS_SUFFIX)
 
+<<<<<<< HEAD
+=======
+internal fun isPluginProcess(context: Context): Boolean = isPrivateAppProcess(context, ":plugins")
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun isWebProcess(context: Context): Boolean =
     isPrivateAppProcess(context, WEB_PROCESS_SUFFIX)
 
 internal fun isLightweightServiceProcess(context: Context): Boolean =
     isMessageNotificationProcess(context) ||
         isPrivateAppProcess(context, ":playback") ||
+<<<<<<< HEAD
+=======
+        isPluginProcess(context) ||
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         isWebProcess(context)
 
 private fun isPrivateAppProcess(context: Context, suffix: String): Boolean {

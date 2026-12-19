@@ -89,9 +89,12 @@ class ProfileAvatarExpansionTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun `over pulling expanded avatar past threshold triggers full preview eligibility`() {
@@ -103,8 +106,11 @@ class ProfileAvatarExpansionTest {
         assertTrue(shouldOpenProfileAvatarFullPreview(isPulledDown = true, overPullPx = threshold + 15f, rangePx = range))
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun `single continuous pull overflows seamlessly into overPull and holds stretch for preview handoff`() {
@@ -134,5 +140,8 @@ class ProfileAvatarExpansionTest {
         assertTrue(resolveProfileAvatarReleaseExpanded(false, fraction = 0.40f, velocityYPxPerSecond = 0f, density = 1f))
         assertFalse(resolveProfileAvatarReleaseExpanded(false, fraction = 0.20f, velocityYPxPerSecond = 0f, density = 1f))
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

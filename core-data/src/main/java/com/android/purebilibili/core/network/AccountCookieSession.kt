@@ -14,7 +14,10 @@ import okhttp3.Response
 import java.security.MessageDigest
 import java.util.UUID
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import java.util.concurrent.ConcurrentHashMap
 
 private val HEX_DIGITS = charArrayOf(
@@ -45,7 +48,10 @@ internal fun computeSessionStorageKey(sessData: String): String {
     sessionStorageKeyCache.putIfAbsent(sessData, computed)
     return computed
 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 /** 请求发送时固定会话；迟到的响应只能更新该会话的 Cookie。 */
 data class AccountCookieSession(
@@ -54,6 +60,7 @@ data class AccountCookieSession(
     val explicitCookie: Boolean = false,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     val storageKey: String = MessageDigest.getInstance("SHA-256")
         .digest(sessData.toByteArray()).joinToString("") { "%02x".format(it) }
 =======
@@ -61,6 +68,11 @@ data class AccountCookieSession(
         computeSessionStorageKey(sessData)
     }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val storageKey: String by lazy(LazyThreadSafetyMode.PUBLICATION) {
+        computeSessionStorageKey(sessData)
+    }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     companion object {
         fun main(): AccountCookieSession {
@@ -138,9 +150,13 @@ object AccountCookieStore {
         removedSessions.add(session.storageKey)
         cache.remove(session.storageKey)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         sessionStorageKeyCache.remove(session.sessData)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        sessionStorageKeyCache.remove(session.sessData)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         context?.getSharedPreferences(STORE, Context.MODE_PRIVATE)?.edit()
             ?.remove(session.storageKey)?.apply()
     }
@@ -166,11 +182,15 @@ class AccountCookieInterceptor : Interceptor {
         val request = chain.request()
         val url = request.url
 <<<<<<< HEAD
+<<<<<<< HEAD
         val isBiliHost = url.host == "bilibili.com" || url.host.endsWith(".bilibili.com")
         if (!isBiliHost) return chain.proceed(request)
 =======
         if (!isBilibiliAccountHost(url.host)) return chain.proceed(request)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        if (!isBilibiliAccountHost(url.host)) return chain.proceed(request)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val session = request.tag(AccountCookieSession::class.java) ?: AccountCookieSession.main()
         if (session.explicitCookie || request.header(FORCE_COOKIE_HEADER) != null) {
             return chain.proceed(applyForcedCookieHeader(request))
@@ -203,7 +223,10 @@ class AccountCookieInterceptor : Interceptor {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 仅对 B 站域名固定请求会话，非 B 站域名（图片 CDN / 第三方接口）直接跳过账号锁与会话构造。 */
 internal fun bindBilibiliAccountSession(
     originalRequest: okhttp3.Request,
@@ -229,7 +252,10 @@ internal fun bindBilibiliAccountSession(
     }
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 独立播放账号覆盖主账号绑定，显式导入校验请求仍保留自身 Cookie。 */
 internal fun bindPlaybackAccountCookieSession(
     request: okhttp3.Request,

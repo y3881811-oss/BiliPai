@@ -7,11 +7,14 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Recomposer
 import androidx.compose.runtime.snapshots.Snapshot
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.feature.video.policy.VideoDetailScrollUpdate
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -21,7 +24,10 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.feature.video.policy.reduceVideoDetailPostScroll
 import com.android.purebilibili.feature.video.policy.reduceVideoDetailPreScroll
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
@@ -34,7 +40,10 @@ import org.junit.Test
 class VideoDetailInlineCollapseMotionTest {
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun reversalAndDetachedTabCannotPauseOrMoveTheNewPlayer() = runTest {
         val state = InlinePortraitPlayerCollapseState()
         val commands = mutableListOf<Boolean>()
@@ -113,7 +122,10 @@ class VideoDetailInlineCollapseMotionTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun dragUpdatesViewportImmediatelyWithoutWaitingForAnimationFrame() = runTest {
         withMotion { state, motion, _ ->
             state.updateOffset(-120f)
@@ -143,24 +155,34 @@ class VideoDetailInlineCollapseMotionTest {
             assertTrue(motion.viewportHeight.value < 300.dp)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
             state.consumeScroll(VideoDetailScrollUpdate(nextOffsetPx = -48f, consumedDeltaPx = -48f))
             assertEquals(252.dp, motion.viewportHeight.value)
             assertEquals(0.2f, motion.progress.value, 0.001f)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val before = motion.viewportHeight.value.value
             val update = reduceVideoDetailPreScroll(state.dragStartOffset(), -8f, -240f, true, false)
             assertEquals(-8f, state.consumeScroll(update), 0.001f)
             assertEquals(before - 8f, motion.viewportHeight.value.value, 0.001f)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             Snapshot.sendApplyNotifications()
             runCurrent()
             clock.sendFrame(400_000_000L)
             runCurrent()
 <<<<<<< HEAD
+<<<<<<< HEAD
             assertEquals(252.dp, motion.viewportHeight.value)
 =======
             assertEquals(before - 8f, motion.viewportHeight.value.value, 0.001f)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            assertEquals(before - 8f, motion.viewportHeight.value.value, 0.001f)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
     }
 

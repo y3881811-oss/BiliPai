@@ -30,17 +30,21 @@ private val DNS_MESSAGE_MEDIA_TYPE = "application/dns-message".toMediaType()
 private const val DOH_QUERY_TIMEOUT_MS = 2_500L
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private const val DOH_AAAA_GRACE_MS = 200L
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private const val DOH_FAILURE_BREAKER_THRESHOLD = 3
 private const val DOH_FAILURE_COOLDOWN_MS = 30_000L
 
 /**
  * 轻量 RFC 8484 二进制 DoH 解析器：
  * - 独立连接池 + 直连 `Proxy.NO_PROXY` + 预设服务商引导 IP，防止 DNS 递归与污染；
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
  * - 并行发 A / AAAA 共享单一 2.5s 总截止时间，A 返回后最多额外等待 200ms 合并 IPv6，超时立刻取消在途连接；
@@ -50,6 +54,9 @@ private const val DOH_FAILURE_COOLDOWN_MS = 30_000L
 =======
  * - 并行发 A / AAAA 共享单一 2.5s 总截止时间，任一地址族可用后最多额外等待 200ms 合并另一族，超时立刻取消在途连接；
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+ * - 并行发 A / AAAA 共享单一 2.5s 总截止时间，任一地址族可用后最多额外等待 200ms 合并另一族，超时立刻取消在途连接；
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
  * - 连续失败 3 次触发 30s 短路退回系统 DNS（切网或修改设置立即重置），避免 DoH 不可达时拖慢全部请求。
  */
 internal object AppDohResolver {
@@ -111,6 +118,7 @@ internal object AppDohResolver {
         return try {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val ipv4 = awaitWithRemainingMs(aQuery.future, remainingMs(deadlineNs))
             val aaaaWaitMs = if (ipv4.isNotEmpty()) {
                 minOf(DOH_AAAA_GRACE_MS, remainingMs(deadlineNs))
@@ -125,6 +133,9 @@ internal object AppDohResolver {
 =======
             val merged = awaitDohAddresses(aQuery.future, aaaaQuery.future, deadlineNs)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            val merged = awaitDohAddresses(aQuery.future, aaaaQuery.future, deadlineNs)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             if (merged.isNotEmpty()) {
                 resetCircuitBreaker()
                 merged
@@ -141,6 +152,7 @@ internal object AppDohResolver {
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     private fun remainingMs(deadlineNs: Long): Long =
@@ -167,6 +179,8 @@ internal object AppDohResolver {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private fun recordDohFailure() {
         if (consecutiveFailures.incrementAndGet() >= DOH_FAILURE_BREAKER_THRESHOLD) {
             circuitOpenUntilMs.set(SystemClock.elapsedRealtime() + DOH_FAILURE_COOLDOWN_MS)
@@ -196,6 +210,7 @@ internal object AppDohResolver {
             override fun onResponse(call: Call, response: Response) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val resolved = response.use { res ->
                     if (!res.isSuccessful) return@use emptyList()
                     val bodyBytes = res.body?.bytes() ?: return@use emptyList()
@@ -206,6 +221,8 @@ internal object AppDohResolver {
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 val resolved = try {
                     response.use { res ->
                         if (!res.isSuccessful) return@use emptyList()
@@ -215,9 +232,12 @@ internal object AppDohResolver {
                 } catch (_: IOException) {
                     emptyList()
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
                 future.complete(resolved)
             }

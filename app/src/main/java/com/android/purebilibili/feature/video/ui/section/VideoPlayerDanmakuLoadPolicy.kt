@@ -1,11 +1,17 @@
 package com.android.purebilibili.feature.video.ui.section
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 internal const val DANMAKU_DURATION_READY_WAIT_MAX_MS = 600L
 internal const val DANMAKU_DURATION_READY_WAIT_INTERVAL_MS = 100L
 
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+internal const val DANMAKU_DURATION_READY_WAIT_MAX_MS = 600L
+internal const val DANMAKU_DURATION_READY_WAIT_INTERVAL_MS = 100L
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 data class VideoPlayerDanmakuLoadPolicy(
     val shouldEnable: Boolean,
     val shouldLoadImmediately: Boolean,
@@ -28,7 +34,10 @@ fun resolveVideoPlayerDanmakuLoadPolicy(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun resolveDanmakuDurationHintMs(
     playerDurationMs: Long,
     metadataDurationMs: Long,
@@ -42,7 +51,10 @@ internal fun shouldWaitForDanmakuDuration(
     durationHintMs: Long,
 ): Boolean = cid > 0L && danmakuEnabled && !hasCachedData && durationHintMs <= 0L
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 enum class VideoPlayerDanmakuEngineSyncAction {
     Enable,
     KeepCurrent,

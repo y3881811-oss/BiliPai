@@ -4,11 +4,16 @@ package com.android.purebilibili.feature.plugin
 import android.content.Context
 import androidx.compose.runtime.Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.getValue
 =======
 import androidx.compose.runtime.State
 import androidx.compose.runtime.compositionLocalOf
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.runtime.State
+import androidx.compose.runtime.compositionLocalOf
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.key
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -165,10 +170,13 @@ internal object SponsorFeedBadgeStore {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /**
  * 动态与 UP 主页列表卡的恰饭角标状态：未知与真实非恰饭都返回 null（不显示），
  * 状态随 bvid 重置；空降助手禁用或列表标记开关关闭时立即清空且零协程开销。
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 // 宿主只传递 State，开关变动仅通知读取它的卡片。
 internal val LocalSponsorFeedBadgeGate =
     compositionLocalOf<State<SponsorFeedBadgeStore.ActiveGateConfig?>?> { null }
@@ -182,11 +190,15 @@ internal fun rememberSponsorFeedBadgeGate(): State<SponsorFeedBadgeStore.ActiveG
 
 /**
  * 视频卡片按 bvid 获取角标。关闭空降助手或列表标记时，不启动卡片级查询。
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
  */
 @Composable
 internal fun rememberSponsorFeedBadgeLabel(bvid: String): String? {
     if (!bvid.startsWith("BV")) return null
+<<<<<<< HEAD
 <<<<<<< HEAD
     val context = LocalContext.current
     val activeGate by remember(context) { SponsorFeedBadgeStore.observeActiveGate(context) }
@@ -197,6 +209,11 @@ internal fun rememberSponsorFeedBadgeLabel(bvid: String): String? {
     val gate = gateState.value ?: return null
     val context = LocalContext.current
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val gateState = LocalSponsorFeedBadgeGate.current ?: rememberSponsorFeedBadgeGate()
+    val gate = gateState.value ?: return null
+    val context = LocalContext.current
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val cachedRemote = remember(bvid, gate) {
         SponsorFeedBadgeStore.peekCachedRemoteBadge(bvid, gate.config)
     }

@@ -4,6 +4,7 @@ import com.android.purebilibili.data.model.response.ArchiveMajor
 
 internal fun resolveDynamicArchiveBadgeLabel(archive: ArchiveMajor): String? {
 <<<<<<< HEAD
+<<<<<<< HEAD
     archive.badge?.text?.trim()
         ?.takeIf { it.isNotBlank() && it != "投稿视频" }
         ?.let { return it }
@@ -20,9 +21,14 @@ internal fun resolveDynamicArchiveBadgeLabel(archive: ArchiveMajor): String? {
         null
     }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     if (archive.isChargingExclusive) {
         return com.android.purebilibili.feature.dynamic.w11DynStr(com.android.purebilibili.R.string.w11_badge_charge_exclusive, "充电专属")
     }
     return archive.badge?.text?.trim()?.takeIf { it.isNotBlank() && it != "投稿视频" }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

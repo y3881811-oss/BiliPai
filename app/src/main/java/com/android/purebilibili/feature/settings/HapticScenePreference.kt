@@ -87,6 +87,7 @@ internal fun HapticScenePreference(enabled: Boolean) {
         AppPreference(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             icon = com.android.purebilibili.feature.settings.rememberSettingsSemanticIcon(com.android.purebilibili.feature.settings.SettingsIconRole.HAPTIC_FEEDBACK),
 =======
             icon = com.android.purebilibili.feature.settings.rememberSettingsSemanticIcon(com.android.purebilibili.feature.settings.SettingsIconRole.HAPTIC_SCENE_MENUS),
@@ -94,6 +95,9 @@ internal fun HapticScenePreference(enabled: Boolean) {
 =======
             icon = com.android.purebilibili.feature.settings.rememberSettingsSemanticIcon(com.android.purebilibili.feature.settings.SettingsIconRole.HAPTIC_SCENE_MENUS),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            icon = com.android.purebilibili.feature.settings.rememberSettingsSemanticIcon(com.android.purebilibili.feature.settings.SettingsIconRole.HAPTIC_SCENE_MENUS),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             title = HAPTIC_SCENES_TITLE,
             subtitle = stringResource(R.string.w16b_hap_scenes_sub),
             value = countLabel.takeUnless { glassAvailable },
@@ -222,6 +226,7 @@ private data class HapticPreviewSample(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private val HapticPreviewSamples = listOf(
     HapticPreviewSample(localizedString(R.string.w16b_hap_tick, "轻点刻度"), AppRichHapticPattern.NAVIGATION_TAP),
     HapticPreviewSample(localizedString(R.string.w16b_hap_detent, "确认卡扣"), AppRichHapticPattern.ACTION_CONFIRM),
@@ -230,6 +235,8 @@ private val HapticPreviewSamples = listOf(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private val HapticPreviewSamples: List<HapticPreviewSample>
     get() = listOf(
         HapticPreviewSample(localizedString(R.string.w16b_hap_tick, "轻点刻度"), AppRichHapticPattern.NAVIGATION_TAP),
@@ -237,9 +244,12 @@ private val HapticPreviewSamples: List<HapticPreviewSample>
         HapticPreviewSample(localizedString(R.string.w16b_hap_double_pulse, "倍速双脉冲"), AppRichHapticPattern.SPEED_LOCK),
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

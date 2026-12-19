@@ -19,9 +19,12 @@ import androidx.compose.foundation.layout.*
 import com.android.purebilibili.core.ui.components.AppLazyColumn as LazyColumn
 import androidx.compose.foundation.lazy.items
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.lazy.rememberLazyListState
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress // [New]
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.ContainerLevel
@@ -79,9 +82,13 @@ import com.android.purebilibili.core.ui.animation.entrance
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 /**
  *  底栏项目配置
@@ -169,42 +176,60 @@ fun BottomBarSettingsScreen(
 ) {
     val androidLiquidGlassEnabled = rememberSettingsHomeConfiguration().bottomDockGlassEnabled
 <<<<<<< HEAD
+<<<<<<< HEAD
     val screenTitle = stringResource(R.string.bottom_bar_management_title)
 =======
     val navigation = rememberDetailNavigation(SettingsSearchTarget.BOTTOM_BAR, onBack, navigationDetails)
     val screenTitle = stringResource(navigation.page?.title ?: R.string.bottom_bar_management_title)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val navigation = rememberDetailNavigation(SettingsSearchTarget.BOTTOM_BAR, onBack, navigationDetails)
+    val screenTitle = stringResource(navigation.page?.title ?: R.string.bottom_bar_management_title)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val backLabel = stringResource(R.string.common_back)
     val bottomContentPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     SettingsPageScaffold(
         title = screenTitle,
 <<<<<<< HEAD
+<<<<<<< HEAD
         onBack = onBack,
 =======
         onBack = navigation.back,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        onBack = navigation.back,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         backContentDescription = backLabel,
         bottomContentPadding = bottomContentPadding,
         scrollHost = SettingsPageScrollHost.External,
     ) {
         CompositionLocalProvider(LocalSettingsLiquidGlassEnabled provides androidLiquidGlassEnabled) {
 <<<<<<< HEAD
+<<<<<<< HEAD
             BottomBarSettingsContent(viewModel = viewModel)
 =======
             BottomBarSettingsContent(navigation = navigation, viewModel = viewModel)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            BottomBarSettingsContent(navigation = navigation, viewModel = viewModel)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
     }
 }
 
 @Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 fun BottomBarSettingsContent(
 =======
 private fun BottomBarSettingsContent(
     navigation: DetailNavigation,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+private fun BottomBarSettingsContent(
+    navigation: DetailNavigation,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = viewModel(),
 ) {
@@ -223,6 +248,7 @@ private fun BottomBarSettingsContent(
     val videoCompanionEnabled by remember(context) {
         SettingsManager.getVideoCompanionEnabled(context)
     }.collectAsStateWithLifecycle(initialValue = true)
+<<<<<<< HEAD
 <<<<<<< HEAD
     val listState = rememberLazyListState()
     StatusBarScrollableContent(listState)
@@ -255,6 +281,8 @@ private fun BottomBarSettingsContent(
         legacyKeys = bottomBarLegacyKeys,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val listState = navigation.list
     val page = navigation.page
     StatusBarScrollableContent(listState)
@@ -263,7 +291,10 @@ private fun BottomBarSettingsContent(
         target = SettingsSearchTarget.BOTTOM_BAR,
         sectionKeys = page?.keys ?: listOf("navigation_intro", "navigation_links", "navigation_hint"),
         legacyKeys = bottomBarLegacyKeys,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     )
     val homeConfiguration = rememberSettingsHomeConfiguration()
     val navigationConfiguration = rememberSettingsNavigationConfiguration()
@@ -406,6 +437,7 @@ private fun BottomBarSettingsContent(
             extraBottom = bottomInset,
         ),
     ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
             // 说明文字
             item(key = "navigation_intro") {
@@ -840,6 +872,8 @@ private fun BottomBarSettingsContent(
                                     if (showIcon && showText) Spacer(modifier = Modifier.width(10.dp))
                                     if (showText) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             if (page == null) {
                 // 说明文字
                 item(key = "navigation_intro") {
@@ -1455,13 +1489,17 @@ private fun BottomBarSettingsContent(
                                             .padding(vertical = 2.dp),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                         AppText(
                                             text = tab.label,
                                             style = MaterialTheme.typography.bodyMedium,
                                             color = AppContentColors.primaryText(),
                                             modifier = Modifier.weight(1f)
                                         )
+<<<<<<< HEAD
 <<<<<<< HEAD
                                     } else {
                                         Spacer(modifier = Modifier.weight(1f))
@@ -1492,6 +1530,8 @@ private fun BottomBarSettingsContent(
                                             contentDescription = stringResource(R.string.common_move_down),
                                             modifier = Modifier.size(16.dp)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                         AppAdaptiveSwitch(
                                             checked = isVisibleTab,
                                             onCheckedChange = { checked ->
@@ -1507,11 +1547,15 @@ private fun BottomBarSettingsContent(
                                                 saveTopTabConfig()
                                             },
                                             enabled = canToggle
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                         )
                                     }
                                 }
                             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 
                             Spacer(modifier = Modifier.height(4.dp))
@@ -1656,10 +1700,13 @@ private fun BottomBarSettingsContent(
                                 }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             }
                         }
                     }
                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
             }
 
@@ -1741,6 +1788,8 @@ private fun BottomBarSettingsContent(
                                             NavigationSettingsStore.setSidebarPlacement(context, placement)
                                         }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
                 // 首页分区
                 item(key = "navigation_partition_title") {
@@ -1873,11 +1922,15 @@ private fun BottomBarSettingsContent(
                                     checked = videoCompanionEnabled,
                                     onCheckedChange = { enabled ->
                                         scope.launch { SettingsManager.setVideoCompanionEnabled(context, enabled) }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                     },
                                     iconTint = AppContentColors.secondaryText(),
                                 )
                             }
+<<<<<<< HEAD
 <<<<<<< HEAD
                         }
 <<<<<<< HEAD
@@ -2037,6 +2090,8 @@ private fun BottomBarSettingsContent(
                             Spacer(modifier = Modifier.width(8.dp))
                             AppText(stringResource(R.string.nav_reset_to_default))
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             AppPreferenceDivider()
                             SettingsItemAnchor("navigation.tablet_use_sidebar") {
                                 AppSwitchPreference(
@@ -2095,7 +2150,10 @@ private fun BottomBarSettingsContent(
                                     iconTint = AppContentColors.secondaryText()
                                 )
                             }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         }
                     }
                 }
@@ -2128,7 +2186,10 @@ private fun BottomBarPreview(
     var draggingItemIndex by remember { mutableStateOf<Int?>(null) }
     var draggingItemCenter by remember { mutableFloatStateOf(0f) }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val dockGlassDecision = com.android.purebilibili.core.ui.liquidglass.policy.currentLiquidGlassDecision(
         scene = com.android.purebilibili.core.ui.AppLiquidGlassScene.BOTTOM_DOCK,
     )
@@ -2138,13 +2199,17 @@ private fun BottomBarPreview(
     } else {
         Color.White.copy(alpha = 0.72f)
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
     AppSurface(
         modifier = Modifier
@@ -2156,6 +2221,9 @@ private fun BottomBarPreview(
 =======
     val previewDockContent: @Composable () -> Unit = {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val previewDockContent: @Composable () -> Unit = {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
@@ -2189,18 +2257,24 @@ private fun BottomBarPreview(
                             onDragCancel = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 draggingItemIndex = null
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 if (draggingItemIndex != null) {
                                     draggingItemIndex = null
                                     onDragEnd()
                                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             },
                             onDrag = { change, dragAmount ->
                                 if (draggingItemIndex == null) return@detectDragGesturesAfterLongPress
@@ -2309,6 +2383,7 @@ private fun BottomBarPreview(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (showDetachedSearch) {
         AppSurface(
             modifier = Modifier
@@ -2319,6 +2394,8 @@ private fun BottomBarPreview(
         ) {
             Box(contentAlignment = Alignment.Center) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     if (dockGlassDecision.useGlassSurface) {
         com.android.purebilibili.core.ui.liquidglass.primitives.GlassSurface(
             modifier = Modifier.weight(1f),
@@ -2347,7 +2424,10 @@ private fun BottomBarPreview(
                 rimHighlightAlpha = if (previewDark) 0.24f else 0.36f,
                 contentAlignment = Alignment.Center,
             ) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 AppIcon(
                     imageVector = searchPreviewIcon,
                     contentDescription = stringResource(R.string.common_search),
@@ -2356,7 +2436,10 @@ private fun BottomBarPreview(
                 )
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         } else {
             AppSurface(
                 modifier = Modifier
@@ -2374,7 +2457,10 @@ private fun BottomBarPreview(
                     )
                 }
             }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
     }
     }
@@ -2465,10 +2551,14 @@ private fun BottomBarTabItem(
             },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     onClick = {
                         onLabelChange(labelDraft)
                         showLabelEditor = false
@@ -2479,10 +2569,14 @@ private fun BottomBarTabItem(
             },
             dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     onClick = {
                         onLabelChange("")
                         showLabelEditor = false
@@ -2494,6 +2588,7 @@ private fun BottomBarTabItem(
         )
     }
 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -2525,3 +2620,5 @@ private val bottomBarLegacyKeys = mapOf(
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

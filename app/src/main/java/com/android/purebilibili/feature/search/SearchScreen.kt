@@ -76,13 +76,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.draw.drawBehind
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.ui.draw.drawBehind
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
+<<<<<<< HEAD
 <<<<<<< HEAD
 import androidx.compose.ui.graphics.graphicsLayer
 =======
@@ -90,6 +95,11 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -107,12 +117,18 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.layout.onSizeChanged
 =======
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInRoot
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.animation.core.animate
 import androidx.compose.ui.geometry.Offset
 import kotlinx.coroutines.Job
@@ -144,9 +160,13 @@ import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
 import com.android.purebilibili.core.ui.videoCardTitleMaxLines
 import com.android.purebilibili.feature.home.components.cards.HorizontalVideoCardFrame
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.home.components.cards.wallpaperCardBlurSample
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.feature.home.components.cards.wallpaperCardBlurSample
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.videoCardTitleOverflow
 import com.android.purebilibili.core.ui.OfficialVerifyAvatarBadge
 import com.android.purebilibili.core.ui.UserAvatarCornerMarkBadge
@@ -173,9 +193,13 @@ import com.android.purebilibili.core.store.HomeDurationStyle
 import com.android.purebilibili.core.store.HomeFeedCardStyle
 import com.android.purebilibili.core.store.HomeSettings
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.DEFAULT_CARD_TRANSITION_ENABLED
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.store.DEFAULT_CARD_TRANSITION_ENABLED
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.store.SettingsManager  //  读取动画设置
 import com.android.purebilibili.data.repository.SearchOrder
 import com.android.purebilibili.data.repository.SearchDuration
@@ -309,11 +333,15 @@ internal fun resolveSearchTopBarHeaderColor(
 ): Color {
     return if (globalWallpaperVisible) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         val protectiveColor = resolveGlobalWallpaperProtectiveColor(surfaceColor)
         protectiveColor.copy(alpha = maxOf(protectiveColor.alpha, backgroundAlpha))
 =======
         resolveGlobalWallpaperProtectiveColor(surfaceColor)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        resolveGlobalWallpaperProtectiveColor(surfaceColor)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     } else if (useHeaderBlur) {
         Color.Transparent
     } else {
@@ -740,7 +768,10 @@ fun SearchScreen(
         LazyListState()
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val searchPageExposed = com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed.current &&
         state.showResults && !state.isSearching
     com.android.purebilibili.core.ui.transition.StaggeredGridReturnScrollAnchorEffect(
@@ -753,7 +784,10 @@ fun SearchScreen(
         sessionGeneration = state.searchSessionId,
         listStateProvider = { resultListState },
     )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val shouldShowBackToTop by remember(
         state.showResults,
         state.isSearching,
@@ -873,16 +907,22 @@ fun SearchScreen(
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val cardTransitionEnabled by remember(context) { SettingsManager.getCardTransitionEnabled(context) }.collectAsStateWithLifecycle(initialValue = false)
     val showOnlineCount by remember(context) { SettingsManager.getShowCardOnlineCount(context) }.collectAsStateWithLifecycle(initialValue = false)
     val homeFeedCardStyle by remember(context) { SettingsManager.getHomeFeedCardStyle(context) }
         .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.CURRENT)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val cardTransitionEnabled by remember(context) { SettingsManager.getCardTransitionEnabled(context) }.collectAsStateWithLifecycle(initialValue = DEFAULT_CARD_TRANSITION_ENABLED)
     val showOnlineCount by remember(context) { SettingsManager.getShowCardOnlineCount(context) }.collectAsStateWithLifecycle(initialValue = false)
     val homeFeedCardStyle by remember(context) { SettingsManager.getHomeFeedCardStyle(context) }
         .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val homeSettings by remember(context) { SettingsManager.getHomeSettings(context) }
         .collectAsStateWithLifecycle(initialValue = SettingsManager.getInitialHomeSettings())
     val searchContentWidth = resolveSearchContentWidth(
@@ -1105,6 +1145,7 @@ fun SearchScreen(
     var exitMotionInProgress by remember { mutableStateOf(false) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val exitContentAlpha by animateFloatAsState(
 =======
     val exitContentAlphaState = animateFloatAsState(
@@ -1112,6 +1153,9 @@ fun SearchScreen(
 =======
     val exitContentAlphaState = animateFloatAsState(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val exitContentAlphaState = animateFloatAsState(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         // Keep the destination visibly populated until navigation hands off to Home. Fading to
         // zero here leaves only Search's opaque scaffold background for the remainder of the
         // search-field morph, which reads as a white flash.
@@ -1452,10 +1496,15 @@ fun SearchScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         containerColor = Color.Transparent,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         topBarBlurHandledExternally = true,
         contentBackdropEnabled = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        topBarBlurHandledExternally = true,
+        contentBackdropEnabled = false,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         snackbarHost = {
             if (bulletinController == null) {
                 com.android.purebilibili.core.ui.components.AppSnackbarHost(
@@ -1472,10 +1521,14 @@ fun SearchScreen(
                 .globalWallpaperAwareBackground()
                 .then(
 <<<<<<< HEAD
+<<<<<<< HEAD
                     if (searchUsesSolidChrome) {
 =======
                     if (searchUsesSolidChrome && !globalWallpaperVisible) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    if (searchUsesSolidChrome && !globalWallpaperVisible) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         Modifier.background(AppSurfaceTokens.groupedListContainer())
                     } else {
                         Modifier
@@ -1509,6 +1562,7 @@ fun SearchScreen(
                         .nestedScroll(searchHeaderScrollConnection)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         .graphicsLayer { alpha = exitContentAlpha },
 =======
                         .graphicsLayer { alpha = exitContentAlphaState.value },
@@ -1516,6 +1570,9 @@ fun SearchScreen(
 =======
                         .graphicsLayer { alpha = exitContentAlphaState.value },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        .graphicsLayer { alpha = exitContentAlphaState.value },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     containerColor = Color.Transparent,
                     contentWindowInsets = WindowInsets(0, 0, 0, 0),
                     topBar = {
@@ -1536,17 +1593,25 @@ fun SearchScreen(
                             enabled = immersiveSearchChrome,
                             headerBlurActive = shouldUseSearchTopBarBlur && !immersiveSearchChrome,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             liquidGlassActive = effectiveLiquidGlassEnabled,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                            liquidGlassActive = effectiveLiquidGlassEnabled,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             surfaceColor = searchChromeSurface,
                             iconSurfaceColor = if (immersiveSearchChrome || searchFadeActive) Color.Transparent
                             else searchChromeSurface.copy(alpha = if (shouldUseSearchTopBarBlur) AppSurfaceTokens.FrostedScrimAlpha else searchChromeSurface.alpha),
                             fadeEnabled = searchFadeActive,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             opaqueBackgroundFallback = !globalWallpaperVisible,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                            opaqueBackgroundFallback = !globalWallpaperVisible,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             extendBelowBounds = false,
                             modifier = Modifier.then(
                                 if (immersiveSearchChrome || searchFadeActive) {
@@ -1935,6 +2000,7 @@ fun SearchScreen(
                         .globalWallpaperAwareBackground()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         .graphicsLayer { alpha = exitContentAlpha }
 =======
                         .graphicsLayer { alpha = exitContentAlphaState.value }
@@ -1942,6 +2008,9 @@ fun SearchScreen(
 =======
                         .graphicsLayer { alpha = exitContentAlphaState.value }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        .graphicsLayer { alpha = exitContentAlphaState.value }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         .then(
                             if (searchHazeEnabled) Modifier.hazeSourceCompat(state = hazeState) else Modifier
                         )
@@ -1952,20 +2021,29 @@ fun SearchScreen(
             // so the type dock stays below it instead of sliding underneath.
             if (!state.showResults) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             val landingChromeSurface = com.android.purebilibili.core.ui.globalWallpaperAwareChromeColor(
                 AppSurfaceTokens.groupedListContainer()
             )
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            val landingChromeSurface = com.android.purebilibili.core.ui.globalWallpaperAwareChromeColor(
+                AppSurfaceTokens.groupedListContainer()
+            )
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             BiliPaiImmersiveTopBar(
                 backdrop = searchChromeBackdrop,
                 enabled = immersiveSearchChrome,
                 headerBlurActive = shouldUseSearchTopBarBlur && !immersiveSearchChrome,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 extendBelowBounds = false,
                 modifier = Modifier.align(Alignment.TopCenter),
             ) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 liquidGlassActive = effectiveLiquidGlassEnabled,
                 surfaceColor = landingChromeSurface,
                 iconSurfaceColor = if (immersiveSearchChrome || searchFadeActive) Color.Transparent
@@ -1979,7 +2057,10 @@ fun SearchScreen(
                 searchChromeBackdrop,
                 com.android.purebilibili.core.ui.components.LocalAppTopBarSurfaceColor.current,
             )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             searchTopBarContent(
                 searchInputState,
                 SearchTopBarPlacement(
@@ -2003,10 +2084,14 @@ fun SearchScreen(
                     exitMotionKey = exitMotionKey,
                     liquidGlassEnabled = effectiveLiquidGlassEnabled,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     miuixBackdrop = searchChromeBackdrop,
 =======
                     miuixBackdrop = landingTopControlBackdrop,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    miuixBackdrop = landingTopControlBackdrop,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     includeStatusBarPadding = true,
                     verticalPaddingDp = topBarVerticalPaddingDp,
                     modifier = Modifier
@@ -2024,10 +2109,14 @@ fun SearchScreen(
                         )
                         .background(
 <<<<<<< HEAD
+<<<<<<< HEAD
                             if (immersiveSearchChrome || shouldUseSearchTopBarBlur) {
 =======
                             if (immersiveSearchChrome || searchFadeActive || shouldUseSearchTopBarBlur) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                            if (immersiveSearchChrome || searchFadeActive || shouldUseSearchTopBarBlur) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 Color.Transparent
                             } else {
                                 searchTopBarHeaderColor
@@ -2645,10 +2734,14 @@ fun SearchFilterBar(
     ) {
             FlowRow(
 <<<<<<< HEAD
+<<<<<<< HEAD
                 modifier = if (centerWideFilters) Modifier.fillMaxWidth() else Modifier,
 =======
                 modifier = Modifier.fillMaxWidth(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                modifier = Modifier.fillMaxWidth(),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 horizontalArrangement = Arrangement.spacedBy(
                     chipSpacing,
                     if (centerWideFilters) Alignment.CenterHorizontally else Alignment.Start,
@@ -2961,11 +3054,16 @@ private fun FilterMenuChip(
                 text = text,
                 style = MaterialTheme.typography.labelMedium,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 maxLines = 1,
 =======
                 maxLines = 2,
                 softWrap = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                maxLines = 2,
+                softWrap = true,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 overflow = TextOverflow.Ellipsis
             )
         },
@@ -2981,7 +3079,10 @@ private fun FilterMenuChip(
 
 @Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private fun rememberSearchResultWallpaperBackgroundModifier(
     shape: Shape,
     baseColor: Color,
@@ -3072,7 +3173,10 @@ private fun rememberSearchResultWallpaperBackgroundModifier(
 }
 
 @Composable
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private fun SearchResultCardSurface(
     appearance: SearchResultCardAppearance,
     onClick: (() -> Unit)?,
@@ -3083,17 +3187,24 @@ private fun SearchResultCardSurface(
     val surfaceSpec = rememberContentCardSurfaceSpec()
     val shape = AppShapes.borderedContainer(surfaceSpec.cornerLevel)
 <<<<<<< HEAD
+<<<<<<< HEAD
     val color = if (surfaceSpec.usesTonalContainerTreatment) {
 =======
     val baseColor = if (surfaceSpec.usesTonalContainerTreatment) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val baseColor = if (surfaceSpec.usesTonalContainerTreatment) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         AppSurfaceTokens.surfaceContainer()
     } else {
         MaterialTheme.colorScheme.surface.copy(alpha = appearance.containerAlpha)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val border = when {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val wallpaperVisible = LocalGlobalWallpaperBackdropVisible.current
     val (wallpaperModifier, hasWallpaperBlur) = rememberSearchResultWallpaperBackgroundModifier(
         shape = shape,
@@ -3110,7 +3221,10 @@ private fun SearchResultCardSurface(
                 Color.White.copy(alpha = if (isDarkSurface) 0.14f else 0.30f)
             )
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         surfaceSpec.usesTonalContainerTreatment -> {
             androidx.compose.foundation.BorderStroke(
                 surfaceSpec.borderWidthDp.dp,
@@ -3126,7 +3240,10 @@ private fun SearchResultCardSurface(
         else -> null
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val resolvedTonalElevation = when {
         usesWallpaperSurface -> 0.dp
         surfaceSpec.usesTonalContainerTreatment -> surfaceSpec.tonalElevationDp.dp
@@ -3137,21 +3254,29 @@ private fun SearchResultCardSurface(
         surfaceSpec.usesTonalContainerTreatment -> surfaceSpec.shadowElevationDp.dp
         else -> appearance.shadowElevationDp.dp
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     if (onClick != null) {
         val control = navigationTarget?.let { rememberSystemWindowNavigationControl(it, shape, onClick) }
         AppSurface(
             modifier = modifier
                 .fillMaxWidth()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 .then(wallpaperModifier)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                .then(wallpaperModifier)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 .adaptiveCardHoverEffect(shape = shape)
                 .then(control?.modifier ?: Modifier),
             onClick = control?.onClick ?: onClick,
             color = color,
             shape = shape,
+<<<<<<< HEAD
 <<<<<<< HEAD
             tonalElevation = if (surfaceSpec.usesTonalContainerTreatment) {
                 surfaceSpec.tonalElevationDp.dp
@@ -3167,12 +3292,17 @@ private fun SearchResultCardSurface(
             tonalElevation = resolvedTonalElevation,
             shadowElevation = resolvedShadowElevation,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            tonalElevation = resolvedTonalElevation,
+            shadowElevation = resolvedShadowElevation,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             border = border
         ) {
             content()
         }
     } else {
         AppSurface(
+<<<<<<< HEAD
 <<<<<<< HEAD
             modifier = modifier.fillMaxWidth(),
             color = color,
@@ -3188,6 +3318,8 @@ private fun SearchResultCardSurface(
                 appearance.shadowElevationDp.dp
             },
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             modifier = modifier
                 .fillMaxWidth()
                 .then(wallpaperModifier),
@@ -3195,7 +3327,10 @@ private fun SearchResultCardSurface(
             shape = shape,
             tonalElevation = resolvedTonalElevation,
             shadowElevation = resolvedShadowElevation,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             border = border
         ) {
             content()
@@ -3274,17 +3409,23 @@ fun SearchResultCard(
                 .build()
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(16f / 10f)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val searchCoverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(searchCoverAspectRatio)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 .clip(AppShapes.mediaCover())
                 .background(MaterialTheme.colorScheme.surfaceVariant)
         ) {
@@ -3294,10 +3435,14 @@ fun SearchResultCard(
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize(),
 <<<<<<< HEAD
+<<<<<<< HEAD
                 contentScale = ContentScale.Crop
 =======
                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(searchCoverAspectRatio)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(searchCoverAspectRatio)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
 
             // 底部渐变
@@ -3733,7 +3878,10 @@ internal fun BangumiSearchResultCard(
 
 /**
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
  * 综合搜索结果中的直播活动卡片（对齐 PiliPlus 的 activity 块）。
  */
 @Composable
@@ -3811,7 +3959,10 @@ internal fun SearchActivityResultCard(
 }
 
 /**
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
  * 综合搜索结果中的赛事卡片：对阵双方队标/队名与比分（或 VS），点击进入原生比赛详情页。
  */
 @Composable

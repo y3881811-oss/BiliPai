@@ -42,10 +42,15 @@ data class LiquidGlassTuning(
 private const val UPSTREAM_BALANCED_CHROMATIC_CONTROL = 0.56f
 private const val UPSTREAM_INDICATOR_CHROMATIC_ABERRATION = 0.5f
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 internal const val LIQUID_GLASS_CHROMATIC_ABERRATION_DEADZONE = 0.01f
 internal const val LIQUID_GLASS_CLEAR_SCROLL_DOWNSCALE_FACTOR = 1.5f
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+internal const val LIQUID_GLASS_CHROMATIC_ABERRATION_DEADZONE = 0.01f
+internal const val LIQUID_GLASS_CLEAR_SCROLL_DOWNSCALE_FACTOR = 1.5f
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private const val BALANCED_CONTENT_DISTORTION = 0.45f
 private const val MAX_CONTENT_DISTORTION_SCALE = 1.8f
 internal const val LIQUID_GLASS_BALANCED_BACKDROP_BLUR_RADIUS_DP = 4f
@@ -76,12 +81,18 @@ internal fun resolveLiquidGlassTuning(
     // Miuix keeps the 24dp shell achromatic and applies 0.5 dispersion to the moving
     // 10dp/14dp indicator. The balanced anchor reproduces that split exactly.
 <<<<<<< HEAD
+<<<<<<< HEAD
     val shellChromaticAmount = if (chromaticControl > UPSTREAM_BALANCED_CHROMATIC_CONTROL) {
 =======
     // 与指示器一致应用 0.01 死区，避免滑块贴近默认锚点（如 0.5617）时因极微小数
     // 意外将全屏外壳从 1-tap 折射切换为 7-tap 光谱色散着色器。
     val rawShellChromaticAmount = if (chromaticControl > UPSTREAM_BALANCED_CHROMATIC_CONTROL) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    // 与指示器一致应用 0.01 死区，避免滑块贴近默认锚点（如 0.5617）时因极微小数
+    // 意外将全屏外壳从 1-tap 折射切换为 7-tap 光谱色散着色器。
+    val rawShellChromaticAmount = if (chromaticControl > UPSTREAM_BALANCED_CHROMATIC_CONTROL) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         (chromaticControl - UPSTREAM_BALANCED_CHROMATIC_CONTROL) /
             (1f - UPSTREAM_BALANCED_CHROMATIC_CONTROL) *
             UPSTREAM_INDICATOR_CHROMATIC_ABERRATION
@@ -89,13 +100,19 @@ internal fun resolveLiquidGlassTuning(
         0f
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val shellChromaticAmount = if (rawShellChromaticAmount > LIQUID_GLASS_CHROMATIC_ABERRATION_DEADZONE) {
         rawShellChromaticAmount
     } else {
         0f
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val indicatorChromaticAmount = (
         chromaticControl / UPSTREAM_BALANCED_CHROMATIC_CONTROL
     ).coerceIn(0f, 1f) * UPSTREAM_INDICATOR_CHROMATIC_ABERRATION
@@ -162,10 +179,14 @@ internal fun resolveLiquidGlassTuning(
 internal fun resolveLiquidGlassIndicatorChromaticAberration(
     tuning: LiquidGlassTuning,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Float = if (tuning.indicatorChromaticAberrationAmount > 0.01f) {
 =======
 ): Float = if (tuning.indicatorChromaticAberrationAmount > LIQUID_GLASS_CHROMATIC_ABERRATION_DEADZONE) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+): Float = if (tuning.indicatorChromaticAberrationAmount > LIQUID_GLASS_CHROMATIC_ABERRATION_DEADZONE) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     (tuning.indicatorChromaticAberrationAmount * tuning.indicatorChromaticBoost)
         .coerceIn(0f, UPSTREAM_INDICATOR_CHROMATIC_ABERRATION)
 } else {
@@ -173,7 +194,10 @@ internal fun resolveLiquidGlassIndicatorChromaticAberration(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /**
  * 为液态玻璃外壳解析运行时降采样因子（除数语义：`1f` 全分辨率，`1.5f`/`2f`/`4f` 逐级减负）：
  * - 低预算/安全档遵循 [GlassQualityTier.blurDownscaleFactor]；
@@ -192,7 +216,10 @@ internal fun resolveLiquidGlassScrollDownscaleFactor(
     else -> 1f
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun resolveLiquidGlassTuning(
     mode: LiquidGlassMode,
     strength: Float

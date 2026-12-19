@@ -137,7 +137,10 @@ class PlayerErrorRecoveryPolicyTest {
         assertEquals(true, fromCause)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun detectsPlayerTimeoutFailureWithoutConfusingNetworkTimeout() {
@@ -205,5 +208,8 @@ class PlayerErrorRecoveryPolicyTest {
         assertEquals(PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT, firstAttempt)
         assertEquals(PlayerErrorRecoveryAction.GIVE_UP, exhausted)
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

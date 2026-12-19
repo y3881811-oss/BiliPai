@@ -25,9 +25,13 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppContentColors
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppContentColors
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppIconButton
@@ -99,10 +103,14 @@ internal fun CenterPlaybackControl(
                     if (visible && loading) {
                         BiliTvAnimatedBufferingIndicator(
 <<<<<<< HEAD
+<<<<<<< HEAD
                             tint = Color.White,
 =======
                             tint = AppContentColors.accent(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                            tint = AppContentColors.accent(),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             size = 20.dp,
                             modifier = Modifier.align(Alignment.TopEnd).offset(x = 6.dp, y = (-6).dp),
                         )

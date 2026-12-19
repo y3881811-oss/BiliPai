@@ -1,13 +1,19 @@
 package com.android.purebilibili.feature.video.screen
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import java.io.File
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.video.ui.overlay.shouldDockTabletopDetailControls
 
 import java.io.File
 import com.android.purebilibili.core.util.AppFoldPosture
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.store.TabletSecondaryDefaultTab
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -18,7 +24,10 @@ class TabletVideoLayoutPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun tabletopControlsLeaveRoomForTheDetailTabsAndComments() {
         assertTrue(shouldDockTabletopDetailControls(AppFoldPosture.Tabletop, 360, false))
         assertFalse(shouldDockTabletopDetailControls(AppFoldPosture.Tabletop, 200, false))
@@ -28,7 +37,10 @@ class TabletVideoLayoutPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun secondaryPaneDefaultFindsTheRequestedTabInEitherOrder() {
         assertEquals(
             0,
@@ -53,12 +65,15 @@ class TabletVideoLayoutPolicyTest {
         )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(1, resolveTabletCinemaDefaultTab(TabletSecondaryDefaultTab.RELATED))
         assertEquals(0, resolveTabletCinemaDefaultTab(TabletSecondaryDefaultTab.COMMENTS))
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         assertEquals(
             1,
             resolveTabletCommentTabIndex(
@@ -151,9 +166,12 @@ class TabletVideoLayoutPolicyTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun secondaryCommentTabHonorsCommentCountSettingAndSeparatesMeasurementWidth() {
@@ -207,7 +225,10 @@ class TabletVideoLayoutPolicyTest {
         assertEquals(listOf("相关推荐", "评论", "播放列表"), hidden.measurementLabels)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

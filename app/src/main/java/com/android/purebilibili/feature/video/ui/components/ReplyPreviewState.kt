@@ -148,10 +148,14 @@ internal fun rememberReplyPreviewState(
     val projectedSeed = item.replies.orEmpty()
     val displayReplies = if (enabled && replies.size > projectedSeed.size) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         val rules by ContentFilterRules.current.collectAsStateWithLifecycle()
 =======
         val rules by ContentFilterRules.commentSnapshots.collectAsStateWithLifecycle(initialValue = null)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        val rules by ContentFilterRules.commentSnapshots.collectAsStateWithLifecycle(initialValue = null)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         // 原有预览已由页面投影，补拉的回复按当前规则处理后才进入展示列表。
         val snapshot = rules
         val root = remember(item, replies) { item.copy(replies = replies) }

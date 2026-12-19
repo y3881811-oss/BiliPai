@@ -91,9 +91,13 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 enum class SkinCatalogFilter(val label: String, @androidx.annotation.StringRes val labelRes: Int) {
     ALL("全部", R.string.w8s_skin_filter_all),
@@ -686,16 +690,22 @@ private fun SkinCatalogPreviewDialog(
         confirmButton = {
             when {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 isActive -> AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w8s_skin_active_btn)) }
                 onActivateExisting != null -> AppTextButton(onClick = onActivateExisting) { AppText(stringResource(R.string.w8s_skin_activate_now)) }
                 installed -> AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w8s_skin_done)) }
                 else -> AppTextButton(
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 isActive -> AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w8s_skin_active_btn)) }
                 onActivateExisting != null -> AppDialogAction(onClick = onActivateExisting) { AppText(stringResource(R.string.w8s_skin_activate_now)) }
                 installed -> AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w8s_skin_done)) }
                 else -> AppDialogAction(
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     onClick = onInstall,
                     enabled = !loading && !installing && previewData != null && error == null,
                 ) {
@@ -706,10 +716,14 @@ private fun SkinCatalogPreviewDialog(
         dismissButton = {
             if (!installing) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w8s_action_close)) }
 =======
                 AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w8s_action_close)) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w8s_action_close)) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         }
     )

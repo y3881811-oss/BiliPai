@@ -49,7 +49,10 @@ fun resolveWallpaperProtectionAlpha(
 fun resolveWallpaperBodyTintAlpha(originalAlpha: Float): Float =
     ((originalAlpha.takeIf(Float::isFinite) ?: 0.28f) * 0.55f).coerceIn(0f, 0.28f)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 @Immutable
 data class WallpaperBackdropOverlaySpec(
@@ -139,4 +142,7 @@ fun resolveWallpaperBackdropOverlaySpec(
         bottomScrimAlpha = resolvedBottom.coerceIn(0f, 1f),
     )
 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

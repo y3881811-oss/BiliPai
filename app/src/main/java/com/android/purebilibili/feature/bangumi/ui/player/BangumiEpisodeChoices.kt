@@ -100,9 +100,12 @@ internal fun BangumiEpisodeChoices(
             }
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
         val cardHeight = (60f * density.fontScale.coerceAtLeast(1f)).dp
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         LazyRow(
             state = listState,
             modifier = modifier.nestedScroll(PagePreviewNestedScrollConnection),
@@ -136,10 +139,14 @@ internal fun BangumiEpisodeChoices(
                         onClick = { handleEpisodeClick(episode) },
                         compact = true,
 <<<<<<< HEAD
+<<<<<<< HEAD
                         modifier = Modifier.width(140.dp).height(cardHeight),
 =======
                         modifier = Modifier.width(140.dp),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        modifier = Modifier.width(140.dp),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     )
                 }
             }
@@ -190,12 +197,18 @@ private fun BangumiEpisodeGridCard(
     ) {
         Box(
 <<<<<<< HEAD
+<<<<<<< HEAD
             modifier = if (compact) Modifier.fillMaxSize() else Modifier.fillMaxWidth().heightIn(min = 68.dp),
 =======
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = if (compact) 76.dp else 68.dp),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = if (compact) 76.dp else 68.dp),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         ) {
             Column(
                 modifier = Modifier
@@ -233,11 +246,14 @@ private fun BangumiEpisodeGridCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = if (isSelected) selectedColors.contentColor else AppContentColors.secondaryText(),
 <<<<<<< HEAD
+<<<<<<< HEAD
                     minLines = if (compact) 1 else 2,
                     maxLines = if (compact) 1 else 2,
                     overflow = TextOverflow.Ellipsis,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 )
             }
             if (progressFraction != null && progressFraction > 0f) {

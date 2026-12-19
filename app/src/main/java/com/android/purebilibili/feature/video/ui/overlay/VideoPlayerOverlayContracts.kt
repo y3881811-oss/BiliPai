@@ -45,9 +45,13 @@ data class VideoPlayerOverlayState(
     val videoOwnerName: String = "",
     val videoOwnerFace: String = "",
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val videoOwnerMid: Long = 0L,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val videoOwnerMid: Long = 0L,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val videoDuration: Long = 0L,
     val videoTitle: String = "",
     val currentAid: Long = 0L,
@@ -141,9 +145,13 @@ data class VideoPlayerOverlayState(
     val pbpRidgeSamples: List<PbpRidgeSample> = emptyList(),
     val isVerticalVideo: Boolean = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val singleVideoFullscreen: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val singleVideoFullscreen: Boolean = false,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val isSeekScrubbing: Boolean = false,
     val progressDisplayOverridePositionMs: Long? = null,
     val isPlaybackTransitionPending: Boolean = false,
@@ -273,10 +281,14 @@ data class VideoPlayerOverlayActions(
     val onSwitchCdnTo: (Int) -> Unit = {},
     val onProbeCdnCandidates: () -> Unit = {},
 <<<<<<< HEAD
+<<<<<<< HEAD
     val onPortraitFullscreen: () -> Unit = {},
 =======
     val onPortraitFullscreen: (() -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val onPortraitFullscreen: (() -> Unit)? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val onPipClick: () -> Unit = {},
     val onSeekStart: () -> Unit = {},
     val onSeekDragStart: (Long) -> Unit = {},
@@ -319,7 +331,11 @@ data class VideoPlayerOverlayActions(
     val onOpenVideoDetails: (() -> Unit)? = null,
     val onOpenAuthorPreview: (() -> Unit)? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val onOpenLiveRoom: ((String) -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val onOpenLiveRoom: ((String) -> Unit)? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 )

@@ -14,7 +14,10 @@ internal fun bangumiAllEpisodes(detail: BangumiDetail): List<BangumiEpisode> =
     detail.episodes.orEmpty() + detail.section.orEmpty().flatMap { it.episodes.orEmpty() }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 详情页优先使用入口集，其次使用观看记录，最后才定位到首集。 */
 internal fun resolveBangumiCurrentEpisodeId(
     detail: BangumiDetail,
@@ -33,7 +36,10 @@ internal fun resolveBangumiCurrentEpisodeId(
         ?: 0L
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 上下集与连续播放只在当前分区中进行。 */
 internal fun resolveBangumiPlaybackEpisodes(detail: BangumiDetail, episodeId: Long): List<BangumiEpisode> {
     val main = detail.episodes.orEmpty()

@@ -41,11 +41,17 @@ data class ContentFilterSnapshot(
     val aiReplyAllowedMids: Set<Long> = emptySet(),
     val aiReplyConfirmedMids: Set<Long> = emptySet(),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val commentBlockRules: CommentBlockRules = CommentBlockRules(),
     val recommendationBlocks: RecommendationBlockRules = RecommendationBlockRules(),
     val liveBlocks: LiveBlockRules = LiveBlockRules(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val commentBlockRules: CommentBlockRules = CommentBlockRules(),
+    val recommendationBlocks: RecommendationBlockRules = RecommendationBlockRules(),
+    val liveBlocks: LiveBlockRules = LiveBlockRules(),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ) {
     private val titleRegex by lazy { compileContentTitlePattern(videoTitlePattern) }
     private val sharedKeywordMatcher by lazy { ContentKeywordMatcher.compile(keywords) }
@@ -93,8 +99,11 @@ data class ContentFilterSnapshot(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 进程只订阅一份规则；页面按新增数据批次读取快照，绘制阶段不访问存储。 */
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun mergeCommentFilterSnapshots(
     shared: Flow<ContentFilterSnapshot?>,
     local: Flow<CommentBlockRules?>,
@@ -104,13 +113,19 @@ internal fun mergeCommentFilterSnapshots(
 }.filterNotNull().distinctUntilChanged()
 
 /** 设置由进程作用域读取，绘制阶段使用已发布的规则快照。 */
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 object ContentFilterRules {
     private val words = stringPreferencesKey("content.shared_keywords")
     private val scopeKey = stringSetPreferencesKey("content.shared_keyword_scopes")
     private val legacyWords = stringPreferencesKey(ContentDisplaySettings.COMMENT_BLOCKED_KEYWORDS)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private val commentBlockEnabled = booleanPreferencesKey("content.local_comment_block_enabled")
     private val commentBlockMentionMode = intPreferencesKey("content.local_comment_block_mention_mode")
     private val commentBlockPureEmotionOnly = booleanPreferencesKey("content.local_comment_block_pure_emotion_only")
@@ -120,7 +135,10 @@ object ContentFilterRules {
         CommentBlockRuleType.EXACT_NICKNAME to stringSetPreferencesKey("content.local_comment_block_exact_nicknames"),
         CommentBlockRuleType.KEYWORD to stringSetPreferencesKey("content.local_comment_block_keywords"),
     )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private val repeatedReplies = booleanPreferencesKey("content.filter_repeated_replies")
     private val hideAiReplies = booleanPreferencesKey("content.hide_ai_replies")
     private val aiReplyAllowedMids = stringSetPreferencesKey("content.ai_reply_allowed_mids")
@@ -134,10 +152,15 @@ object ContentFilterRules {
     private val mutableCurrent = MutableStateFlow<ContentFilterSnapshot?>(null)
     val current = mutableCurrent.asStateFlow()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val localCommentRules = MutableStateFlow<CommentBlockRules?>(null)
     val commentSnapshots = mergeCommentFilterSnapshots(current, localCommentRules)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    private val localCommentRules = MutableStateFlow<CommentBlockRules?>(null)
+    val commentSnapshots = mergeCommentFilterSnapshots(current, localCommentRules)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private val enabled = MutableStateFlow(false)
     private val adEnabled = MutableStateFlow(false)
     private val danmakuEnabled = MutableStateFlow(false)
@@ -157,11 +180,17 @@ object ContentFilterRules {
                 ?: setOf(ContentFilterScope.COMMENT),
             blockGoodsReplies = prefs[goods] ?: false,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             commentBlockRules = prefs.readCommentBlockRules(),
             recommendationBlocks = RecommendationBlockRules.read(prefs),
             liveBlocks = LiveBlockRules.read(prefs),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            commentBlockRules = prefs.readCommentBlockRules(),
+            recommendationBlocks = RecommendationBlockRules.read(prefs),
+            liveBlocks = LiveBlockRules.read(prefs),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             hideAiReplies = prefs[hideAiReplies] ?: DEFAULT_HIDE_AI_REPLIES,
             filterRepeatedReplies = prefs[repeatedReplies] ?: false,
             aiReplyAllowedMids = prefs[aiReplyAllowedMids].orEmpty().mapNotNull(String::toLongOrNull).toSet(),
@@ -173,7 +202,10 @@ object ContentFilterRules {
     }.distinctUntilChanged()
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     internal fun Preferences.readCommentBlockRules() = CommentBlockRules(
         enabled = this[commentBlockEnabled] ?: true,
         mentionMode = CommentBlockMentionMode.fromValue(this[commentBlockMentionMode] ?: 0),
@@ -192,7 +224,10 @@ object ContentFilterRules {
     suspend fun commentSnapshot(context: Context): ContentFilterSnapshot =
         if (processCollectorPrepared) commentSnapshots.first() else snapshot(context)
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     /** 由 Application 的进程作用域持有，取消与异常均交还调用方。 */
     suspend fun collect(context: Context, blockedMids: Flow<Set<Long>>) {
         combine(observeSettings(context), blockedMids.distinctUntilChanged(), enabled, adEnabled, danmakuEnabled) { rules, users, active, adActive, dmActive ->
@@ -234,7 +269,10 @@ object ContentFilterRules {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     suspend fun updateRecommendationBlocks(
         context: Context,
         field: RecommendationBlockField,
@@ -340,7 +378,10 @@ object ContentFilterRules {
         return changed
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     suspend fun saveRepeatedReplyFilter(context: Context, enabled: Boolean) {
         store(context).edit { it[repeatedReplies] = enabled }
     }

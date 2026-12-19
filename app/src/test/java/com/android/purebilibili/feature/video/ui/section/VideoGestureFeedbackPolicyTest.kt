@@ -16,11 +16,17 @@ import com.android.purebilibili.feature.video.ui.components.GesturePercentTransi
 import com.android.purebilibili.feature.video.ui.components.resolveGesturePercentTransitionDirection
 import com.android.purebilibili.feature.video.ui.components.shouldTriggerGesturePercentHaptic
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.ui.gesture.glassDigitBlurFactor
 import com.android.purebilibili.feature.video.ui.gesture.glassIncomingDigitAlpha
 import com.android.purebilibili.feature.video.ui.gesture.resolveGlassDigitRollDecision
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.feature.video.ui.gesture.glassDigitBlurFactor
+import com.android.purebilibili.feature.video.ui.gesture.glassIncomingDigitAlpha
+import com.android.purebilibili.feature.video.ui.gesture.resolveGlassDigitRollDecision
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -28,7 +34,10 @@ import kotlin.test.assertTrue
 
 class VideoGestureFeedbackPolicyTest {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     @Test
     fun timeAndSpeedRespectSignedValuesAndRapidDirectionChanges() {
         val hour = resolveGlassDigitRollDecision(3599L, 3600L, 80L, false)
@@ -42,7 +51,10 @@ class VideoGestureFeedbackPolicyTest {
         assertEquals(1f, glassIncomingDigitAlpha(reverse.initialProgress))
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun `resolveGestureIndicatorLabel returns brightness label`() {
@@ -237,7 +249,10 @@ class VideoGestureFeedbackPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun disabledStoryEntryKeepsVerticalSwipeInSingleVideoPlayer() {
         assertEquals(
             false,
@@ -301,7 +316,10 @@ class VideoGestureFeedbackPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun `resolveVerticalGestureMode uses portrait swipe setting for upward entry`() {
         assertEquals(
             VideoGestureMode.SwipeToFullscreen,
@@ -497,7 +515,10 @@ class VideoGestureFeedbackPolicyTest {
         assertEquals(1f, resolveGestureRenderProgress(1.4f))
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun `resolveVerticalGestureMode honors reverseGesture for portrait swipe entry`() {
@@ -1003,5 +1024,8 @@ class VideoGestureFeedbackPolicyTest {
         val clampedCeiling = applyPlayerPinchRubberBandScale(currentScale = 5.35f, zoomFactor = 1.5f)
         assertEquals(5.35f, clampedCeiling, 0.001f)
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

@@ -24,6 +24,10 @@ fun PortraitCommentSheet(
     onUserClick: (Long) -> Unit,
     onOpenBilibiliLink: ((String) -> Unit)? = null,
     preferEndSideSheet: Boolean = false,
+<<<<<<< HEAD
+=======
+    bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ) {
     if (!active) return
 
@@ -54,5 +58,9 @@ fun PortraitCommentSheet(
         onOpenBilibiliLink = onOpenBilibiliLink,
         pullToRefreshFromTopOnly = true,
         preferEndSideSheet = preferEndSideSheet,
+<<<<<<< HEAD
+=======
+        bpxVideoContextProvider = bpxVideoContextProvider,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     )
 }

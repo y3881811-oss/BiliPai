@@ -262,16 +262,29 @@
     <string name="profile_triple_unlock_vip">解鎖大會員</string>
     <string name="profile_triple_unlock_4k">4K 畫質</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="annual_report_title">2026 年度報告</string>
     <string name="annual_report_subtitle">限時查看你的嗶哩嗶哩官方報告</string>
     <string name="annual_report_invitation">要查看你的嗶哩嗶哩年度報告嗎？1 月底前也可以從個人主頁開啟。</string>
     <string name="annual_report_view">立即查看</string>
     <string name="annual_report_skip">暫不查看</string>
+=======
+    <string name="annual_report_title">2026 年度報告</string>
+    <string name="annual_report_badge">限時開放至 2027.01.31</string>
+    <string name="annual_report_subtitle">限時查看你的嗶哩嗶哩官方報告</string>
+    <string name="annual_report_invitation">回顧你這一年在嗶哩嗶哩的觀影足跡、常看分區與年度瞬間。</string>
+    <string name="annual_report_hint">將在內建隔離視窗開啟嗶哩嗶哩官方頁面；暫不查看也可隨時從「我的 → 2026 年度報告」進入。</string>
+    <string name="annual_report_view">立即查看</string>
+    <string name="annual_report_skip">稍後再看</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="annual_report_replay">重新觀看</string>
     <string name="annual_report_error">報告載入失敗，請重試或在嗶哩嗶哩中開啟。</string>
     <string name="annual_report_changed">帳號已變更，請重新開啟年度報告。</string>
     <string name="annual_report_unsupported">請更新 Android 系統 WebView，或在嗶哩嗶哩中開啟報告。</string>
     <string name="annual_report_login">登入後查看你的嗶哩嗶哩年度報告</string>
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 </resources>

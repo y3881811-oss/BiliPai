@@ -44,7 +44,10 @@ class CommentThreadNavigationBlurTest {
         assertEquals(0f, idle.scrimAlpha, 0.001f)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun `blur radius follows gesture progress instead of staying fixed`() {
@@ -65,5 +68,8 @@ class CommentThreadNavigationBlurTest {
         assertTrue(half.radiusPx < full.radiusPx)
         assertTrue(half.scrimAlpha < full.scrimAlpha)
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

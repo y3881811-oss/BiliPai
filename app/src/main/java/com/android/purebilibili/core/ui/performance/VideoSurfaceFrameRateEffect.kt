@@ -24,9 +24,13 @@ import com.android.purebilibili.danmaku.engine.stabilizeVideoFrameRateHz
 import com.android.purebilibili.feature.video.danmaku.rememberDanmakuRefreshPreference
 import com.android.purebilibili.feature.video.danmaku.rememberEffectiveUserDisplayModeId
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.danmaku.rememberPlaybackDisplayMode
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.feature.video.danmaku.rememberPlaybackDisplayMode
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.video.danmaku.resolveDanmakuTargetFrameRateHz
 
 /**
@@ -42,12 +46,15 @@ internal fun VideoSurfaceFrameRateEffect(
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || surfaceView == null || !active) return
     val host = surfaceView
 <<<<<<< HEAD
+<<<<<<< HEAD
     val refreshPreference = rememberDanmakuRefreshPreference()
     val effectiveUserLock = rememberEffectiveUserDisplayModeId()
     val thermalTier by DeviceThermalBudgetState.tierFlow.collectAsStateWithLifecycle()
 
     DisposableEffect(player, host, refreshPreference, effectiveUserLock, thermalTier) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val refreshPreference = rememberDanmakuRefreshPreference() ?: return
     val displayMode = rememberPlaybackDisplayMode(host)
     val sustainedJank = refreshPreference == com.android.purebilibili.danmaku.engine.DanmakuRefreshPreference.AUTO &&
@@ -56,7 +63,10 @@ internal fun VideoSurfaceFrameRateEffect(
     val thermalTier by DeviceThermalBudgetState.tierFlow.collectAsStateWithLifecycle()
 
     DisposableEffect(player, host, refreshPreference, effectiveUserLock, thermalTier, displayMode, sustainedJank) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val holder = host.holder
         var appliedRate: Float? = null
         var appliedCompatibility = -1
@@ -74,9 +84,13 @@ internal fun VideoSurfaceFrameRateEffect(
                 pinnedDisplayRefreshRateHz = pinnedRefreshRateHz,
                 preference = refreshPreference,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 sustainedJank = sustainedJank,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                sustainedJank = sustainedJank,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
             val compatibility = processedSurfaceFrameRateCompatibility(
                 rate = rate,

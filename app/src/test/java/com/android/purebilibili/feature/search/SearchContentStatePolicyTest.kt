@@ -2,10 +2,15 @@ package com.android.purebilibili.feature.search
 
 import com.android.purebilibili.data.model.response.SearchType
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.model.response.SearchUpItem
 import com.android.purebilibili.data.model.response.SearchVideoItem
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.data.model.response.SearchUpItem
+import com.android.purebilibili.data.model.response.SearchVideoItem
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.data.model.response.VideoItem
 import com.android.purebilibili.data.repository.shouldApplySearchResult
 import kotlin.test.Test
@@ -251,7 +256,10 @@ class SearchContentStatePolicyTest {
         assertEquals("blocking error", started.error)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun `tag backfill removes blocked videos and nested up videos without reordering`() {
@@ -317,5 +325,8 @@ class SearchContentStatePolicyTest {
         assertEquals(0, filtered.totalCount)
         assertEquals(SearchEmptyStateReason.FILTERED_OUT, filtered.emptyStateReason)
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

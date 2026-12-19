@@ -2,9 +2,13 @@ package com.android.purebilibili.feature.home.components.cards
 
 import androidx.compose.runtime.Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.State
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.runtime.State
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -16,9 +20,12 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.core.store.TokenManager
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.rememberVisualWorkActive
 import com.android.purebilibili.data.model.response.VideoItem
 import com.android.purebilibili.data.repository.SharedContentRepository
@@ -40,35 +47,48 @@ internal fun rememberVideoCardPublishTimeText(
     video: VideoItem,
     enabled: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
     isVisibleInWindow: Boolean,
 =======
     imageWorkAllowed: State<Boolean>,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    imageWorkAllowed: State<Boolean>,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ): String {
     if (!enabled) return ""
     val lfmtCtx = androidx.compose.ui.platform.LocalContext.current
     if (video.pubdate > 0L) return resolveCompactPublishTimeRowText(video.pubdate) { ts, now -> com.android.purebilibili.core.util.LocalizedFormatUtils.formatPublishTime(lfmtCtx, ts, now) }
 <<<<<<< HEAD
+<<<<<<< HEAD
     return rememberMissingVideoCardPublishTimeText(video, isVisibleInWindow)
 =======
     return rememberMissingVideoCardPublishTimeText(video, imageWorkAllowed)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    return rememberMissingVideoCardPublishTimeText(video, imageWorkAllowed)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }
 
 @Composable
 private fun rememberMissingVideoCardPublishTimeText(
     video: VideoItem,
 <<<<<<< HEAD
+<<<<<<< HEAD
     isVisibleInWindow: Boolean,
 =======
     imageWorkAllowed: State<Boolean>,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    imageWorkAllowed: State<Boolean>,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ): String {
     val accountIdentity by TokenManager.accountIdentity.collectAsStateWithLifecycle()
     var fetchedPubdate by remember(video.bvid, video.aid, accountIdentity) { mutableLongStateOf(0L) }
     var attempted by remember(video.bvid, video.aid, accountIdentity) { mutableStateOf(false) }
     val cachedPubdate = SharedContentRepository.cachedDetailInfo(video.bvid, video.aid)?.pubdate ?: 0L
     val pubdate = cachedPubdate.takeIf { it > 0L } ?: fetchedPubdate
+<<<<<<< HEAD
 <<<<<<< HEAD
     val pageAllowsWork = LocalPageImageLoadingAllowed.current
     val visualWorkActive = rememberVisualWorkActive()
@@ -81,6 +101,8 @@ private fun rememberMissingVideoCardPublishTimeText(
         if (pubdate > 0L || attempted) return@LaunchedEffect
         snapshotFlow { latestBaseAllowed.value && homeCardAuxiliaryWorkAllowed.value }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val visualWorkActive = rememberVisualWorkActive()
     val homeCardAuxiliaryWorkAllowed = LocalHomeCardAuxiliaryWorkAllowed.current
     val latestBaseAllowed = rememberUpdatedState(
@@ -90,7 +112,10 @@ private fun rememberMissingVideoCardPublishTimeText(
     LaunchedEffect(video.bvid, video.aid, accountIdentity, pubdate, imageWorkAllowed, homeCardAuxiliaryWorkAllowed) {
         if (pubdate > 0L || attempted) return@LaunchedEffect
         snapshotFlow { latestBaseAllowed.value && imageWorkAllowed.value && homeCardAuxiliaryWorkAllowed.value }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .distinctUntilChanged()
             .collectLatest { allowed ->
                 if (!allowed || pubdate > 0L || attempted) return@collectLatest

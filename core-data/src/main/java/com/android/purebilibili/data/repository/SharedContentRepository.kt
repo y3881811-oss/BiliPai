@@ -105,13 +105,19 @@ object SharedContentRepository {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     /** 仅独立纯听进程使用。与播放队列保留的上一首、当前、下一首对应。 */
     fun limitDetailsForAudioProcess() {
         detailCache.limitCompletedEntries(3)
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun clearDetailCache() {
         detailCache.clearCompleted()
     }

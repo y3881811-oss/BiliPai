@@ -10,9 +10,13 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import com.android.purebilibili.core.ui.AppAlertDialog
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 /**
  * Keep the existing follow action, but require an explicit second step before unfollowing.
@@ -41,10 +45,14 @@ internal fun rememberFollowActionWithConfirmation(
             },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = {
 =======
                 AppDialogAction(onClick = {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(onClick = {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     // Dismiss first to reject repeated taps. A stale dialog must never
                     // toggle a different UP or re-follow someone whose state changed.
                     if (showConfirmation) {
@@ -57,10 +65,14 @@ internal fun rememberFollowActionWithConfirmation(
             },
             dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { showConfirmation = false }) { AppText(stringResource(R.string.w8s_action_cancel)) }
 =======
                 AppDialogAction(onClick = { showConfirmation = false }) { AppText(stringResource(R.string.w8s_action_cancel)) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(onClick = { showConfirmation = false }) { AppText(stringResource(R.string.w8s_action_cancel)) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             },
         )
     }

@@ -16,9 +16,13 @@ internal data class PlaybackPreferencesSettings(
     val audioSpectrumEnabled: Boolean,
     val startupAutoPlayEnabled: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val listenVideoAutoResume: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val listenVideoAutoResume: Boolean,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val wifiQuality: Int,
     val mobileQuality: Int,
     val autoHighestQualityEnabled: Boolean,

@@ -22,9 +22,13 @@ import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 @Composable
 internal fun LivePlaybackPreferencesDialog(onDismiss: () -> Unit, onQualityChanged: () -> Unit) {
@@ -72,10 +76,14 @@ internal fun LivePlaybackPreferencesDialog(onDismiss: () -> Unit, onQualityChang
             },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(enabled = !saving, onClick = {
 =======
                 AppDialogAction(enabled = !saving, onClick = {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(enabled = !saving, onClick = {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     normalizeLiveCdnHost(hostDraft).onSuccess { host ->
                         save {
                             SettingsManager.setLiveCdnHost(context, host)
@@ -86,10 +94,14 @@ internal fun LivePlaybackPreferencesDialog(onDismiss: () -> Unit, onQualityChang
                 }) { AppText(stringResource(R.string.w12_save)) }
             },
 <<<<<<< HEAD
+<<<<<<< HEAD
             dismissButton = { AppTextButton(enabled = !saving, onClick = { editingHost = false }) { AppText(stringResource(R.string.w12_cancel)) } },
 =======
             dismissButton = { AppDialogAction(enabled = !saving, onClick = { editingHost = false }) { AppText(stringResource(R.string.w12_cancel)) } },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            dismissButton = { AppDialogAction(enabled = !saving, onClick = { editingHost = false }) { AppText(stringResource(R.string.w12_cancel)) } },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
         return
     }
@@ -141,10 +153,14 @@ internal fun LivePlaybackPreferencesDialog(onDismiss: () -> Unit, onQualityChang
             }
         },
 <<<<<<< HEAD
+<<<<<<< HEAD
         confirmButton = { AppTextButton(enabled = !saving, onClick = onDismiss) { AppText(stringResource(R.string.w12_done)) } },
 =======
         confirmButton = { AppDialogAction(enabled = !saving, onClick = onDismiss) { AppText(stringResource(R.string.w12_done)) } },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        confirmButton = { AppDialogAction(enabled = !saving, onClick = onDismiss) { AppText(stringResource(R.string.w12_done)) } },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     )
 }
 

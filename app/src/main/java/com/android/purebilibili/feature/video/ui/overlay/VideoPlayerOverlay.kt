@@ -1,6 +1,12 @@
 // 文件路径: feature/video/VideoPlayerOverlay.kt
 package com.android.purebilibili.feature.video.ui.overlay
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.plugin.bpx.BpxActionTarget
+import com.android.purebilibili.feature.plugin.bpx.rememberBpxMenu
+import com.android.purebilibili.core.plugin.bpx.bpxVideoAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.CoroutineScope
 import androidx.compose.ui.unit.Dp
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
@@ -49,9 +55,13 @@ import com.android.purebilibili.feature.video.subtitle.rememberPiliSubtitleTools
 import com.android.purebilibili.feature.video.subtitle.PiliExternalSubtitleOverlay
 import com.android.purebilibili.feature.video.player.rememberPiliVideoContentActions
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.screen.findActivity
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.feature.video.screen.findActivity
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onVisibilityChanged
 import androidx.compose.ui.draw.clip
@@ -148,9 +158,13 @@ import com.android.purebilibili.core.store.BottomProgressBehavior
 import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 import com.android.purebilibili.core.store.SettingsManager
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.VideoDetailSettingsCache
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.store.VideoDetailSettingsCache
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.video.screen.resolveVideoDetailSystemBarsVisibilityPolicy
 import com.android.purebilibili.core.store.player.PlayerSettingsStore
 import com.android.purebilibili.core.ui.adaptive.MotionTier
@@ -213,9 +227,13 @@ import com.android.purebilibili.core.ui.ContainerLevel
 import com.android.purebilibili.feature.video.ui.components.localizedDisplayName
 import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 internal fun shouldShowEpisodeEntryFromVideoData(
     relatedVideosCount: Int,
@@ -475,15 +493,21 @@ internal fun shouldAutoHideInlineControlsAfterDelay(
 internal fun shouldCancelSeekScrubWhenControlsHidden(
     controlsVisible: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
     isSeekScrubbing: Boolean
 ): Boolean {
     return !controlsVisible && isSeekScrubbing
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     isSeekScrubbing: Boolean,
     tabletopControlsVisible: Boolean = false,
 ): Boolean {
     return !controlsVisible && !tabletopControlsVisible && isSeekScrubbing
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }
 
 internal fun resolveDisplayedOnlineCount(
@@ -549,9 +573,13 @@ private fun VideoPlayerOverlayContent(
     val videoOwnerName = state.videoOwnerName
     val videoOwnerFace = state.videoOwnerFace
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val videoOwnerMid = state.videoOwnerMid
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val videoOwnerMid = state.videoOwnerMid
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val videoDuration = state.videoDuration
     val videoTitle = state.videoTitle
     val currentAid = state.currentAid
@@ -891,6 +919,7 @@ private fun VideoPlayerOverlayContent(
     }
     val configuration = LocalConfiguration.current
 <<<<<<< HEAD
+<<<<<<< HEAD
     val viewportIsLandscape = playerBoundsInWindow?.let { it.width > it.height }
         ?: (configuration.screenWidthDp > configuration.screenHeightDp)
     // 竖屏页面的内嵌视频与竖屏全屏共用精简策略；宽屏视频视口不能代表页面方向。
@@ -902,6 +931,8 @@ private fun VideoPlayerOverlayContent(
     val fullscreenMenuConfiguration = if (customizeFullscreenMoreMenu) {
         rememberPlayerMenuConfiguration(PlayerMenuStore.FULLSCREEN)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val density = androidx.compose.ui.platform.LocalDensity.current
     val displayContext = com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo.current.displayContext
     val hostActivity = remember(context) { context.findActivity() }
@@ -941,7 +972,10 @@ private fun VideoPlayerOverlayContent(
     val customizeFullscreenMoreMenu = isFullscreen && !simplifiedPortraitChrome
     val fullscreenMenuConfiguration = if (customizeFullscreenMoreMenu) {
         chromeSettings?.fullscreenMenu
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     } else null
     val bottomControlPlacements = fullscreenMenuConfiguration?.bottomControlPlacements.orEmpty()
     val qualityOnlyInMore = bottomControlPlacements[FullscreenMoreMenuEntry.QUALITY.id] == PlayerBottomControlPlacement.MORE_MENU
@@ -1006,6 +1040,7 @@ private fun VideoPlayerOverlayContent(
     var dismissedPlaybackIssueTypes by insightDiagnosticState.dismissedPlaybackIssueTypesState
     val exportDiagnosticReport = insightDiagnosticState.exportDiagnosticReport
 <<<<<<< HEAD
+<<<<<<< HEAD
     val overlaySettings by remember(context) {
         SettingsManager.getPlayerOverlaySettings(context)
     }.collectAsStateWithLifecycle(
@@ -1018,11 +1053,16 @@ private fun VideoPlayerOverlayContent(
     val showFullscreenLockButton = overlaySettings.showFullscreenLockButton
     val showFullscreenScreenshotButton = overlaySettings.showFullscreenScreenshotButton
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val overlaySettings = chromeSettings?.overlay ?: remember { SettingsManager.PlayerOverlaySettings() }
     val chromeReady = chromeSettings != null
     val showFullscreenLockButton = chromeReady && overlaySettings.showFullscreenLockButton
     val showFullscreenScreenshotButton = chromeReady && overlaySettings.showFullscreenScreenshotButton
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val showFullscreenBatteryLevel = overlaySettings.showFullscreenBatteryLevel
     val showFullscreenTime = overlaySettings.showFullscreenTime
     val showFullscreenActionItems = overlaySettings.showFullscreenActionItems
@@ -1109,6 +1149,7 @@ private fun VideoPlayerOverlayContent(
     var showLikeAnimation by remember { mutableStateOf(false) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val overlayVisualPolicy = remember(
         configuration.screenWidthDp,
         playerControlVisibility.compactPlayerChrome
@@ -1118,6 +1159,8 @@ private fun VideoPlayerOverlayContent(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val windowSizeClass = com.android.purebilibili.core.util.LocalWindowSizeClass.current
     val effectiveOverlayWidthDp = windowSizeClass.widthDp.value.toInt().takeIf { it > 0 }
         ?: configuration.screenWidthDp
@@ -1128,13 +1171,17 @@ private fun VideoPlayerOverlayContent(
         resolveVideoPlayerOverlayVisualPolicy(
             widthDp = effectiveOverlayWidthDp,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             compact = playerControlVisibility.compactPlayerChrome
         ).copy(lockButtonSizeDp = PlayerChromeLayout.CircularButtonSizeDp, lockIconSizeDp = 20)
     }
     val landscapeCommentReservedWidth = if (landscapeCommentPanelVisible && !state.landscapeCommentViewportAlreadyReserved) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         resolveLandscapeEndDrawerLayoutPolicy(configuration.screenWidthDp).drawerWidthDp.dp
@@ -1144,6 +1191,9 @@ private fun VideoPlayerOverlayContent(
 =======
         resolveLandscapeEndDrawerLayoutPolicy(effectiveOverlayWidthDp).drawerWidthDp.dp
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        resolveLandscapeEndDrawerLayoutPolicy(effectiveOverlayWidthDp).drawerWidthDp.dp
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     } else {
         0.dp
     }
@@ -1221,15 +1271,21 @@ private fun VideoPlayerOverlayContent(
         .rememberPlayerProgressSamplingActive()
     // 无任何可见进度消费者（控条隐藏且底条/常驻章节/缓冲/诊断均关闭）时停止周期轮询，仅待交互唤起。
 <<<<<<< HEAD
+<<<<<<< HEAD
     val hasVisibleProgressConsumer =
         (isVisible && !isScreenLocked && !danmakuComposerVisible) ||
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val detailControls = LocalTabletopDetailControls.current?.takeIf {
         !isFullscreen && !isScreenLocked && !danmakuComposerVisible && !state.suppressTransientOverlaysForTransition
     }
     val hasVisibleProgressConsumer =
         detailControls != null || (isVisible && !isScreenLocked && !danmakuComposerVisible) ||
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             (!danmakuComposerVisible && shouldShowPersistentBottomProgressBar(
                 controlsVisible = isVisible,
                 isFullscreen = isFullscreen,
@@ -1250,10 +1306,14 @@ private fun VideoPlayerOverlayContent(
         cid = cid,
         videoDuration = videoDuration,
 <<<<<<< HEAD
+<<<<<<< HEAD
         controlsVisible = isVisible,
 =======
         controlsVisible = isVisible || detailControls != null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        controlsVisible = isVisible || detailControls != null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         samplingActive = progressSamplingActive && progressInViewport &&
             state.progressSamplingActive && hasVisibleProgressConsumer,
         hasPendingSeekResume = hasPendingSeekResume,
@@ -1308,9 +1368,13 @@ private fun VideoPlayerOverlayContent(
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val playbackNetworkSpeedBytesPerSecond = rememberPlaybackNetworkSpeed(player)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val playbackNetworkSpeedBytesPerSecond = rememberPlaybackNetworkSpeed(player)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     val playerMenuVisible = showPortraitMore || showPortraitMoreEditor || showPortraitAiSummarySheet || portraitControlMenuRequest != null || pendingVideoShare != null || bottomControlFloatingPanelVisible || showQualityMenu ||
         showSpeedMenu || showRatioMenu || showEpisodeMenu || showEpisodeSourceMenu ||
@@ -1358,17 +1422,23 @@ private fun VideoPlayerOverlayContent(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     LaunchedEffect(isVisible, isSeekScrubbing) {
         if (
             shouldCancelSeekScrubWhenControlsHidden(
                 controlsVisible = isVisible,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     LaunchedEffect(isVisible, isSeekScrubbing, detailControls) {
         if (
             shouldCancelSeekScrubWhenControlsHidden(
                 controlsVisible = isVisible,
                 tabletopControlsVisible = detailControls != null,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 isSeekScrubbing = isSeekScrubbing
             )
         ) {
@@ -1433,6 +1503,7 @@ private fun VideoPlayerOverlayContent(
             isPlaying = true
         } else {
 <<<<<<< HEAD
+<<<<<<< HEAD
             applyPlaybackButtonUserAction(
                 player = player,
                 isShowingPauseIcon = isPlaying
@@ -1440,6 +1511,9 @@ private fun VideoPlayerOverlayContent(
 =======
             applyPlaybackButtonUserAction(player = player)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            applyPlaybackButtonUserAction(player = player)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             isPlaying = resolveOverlayPlaybackButtonPlayingState(
                 isPlaying = player.isPlaying,
                 playWhenReady = player.playWhenReady,
@@ -1492,7 +1566,10 @@ private fun VideoPlayerOverlayContent(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val openEpisodeSelection: () -> Unit = {
         showCollectionOnly = false
         if (hasExternalPlaylist && pages.size > 1) {
@@ -1595,7 +1672,10 @@ private fun VideoPlayerOverlayContent(
         BindTabletopDetailControls(detailControls, bottomControls)
         LaunchedEffect(detailControls) { onBottomControlsSizeChanged(0) }
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     Box(
         modifier = Modifier
             .then(autoHide?.focusModifier ?: Modifier)
@@ -1604,10 +1684,14 @@ private fun VideoPlayerOverlayContent(
             .playerActionBounds { playerBoundsInWindow = it },
     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         val subtitleChromeHeightSeed = with(androidx.compose.ui.platform.LocalDensity.current) {
 =======
         val subtitleChromeHeightSeed = if (detailControls != null) 0 else with(androidx.compose.ui.platform.LocalDensity.current) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        val subtitleChromeHeightSeed = if (detailControls != null) 0 else with(androidx.compose.ui.platform.LocalDensity.current) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             piliPlayerBottomControlsHeightDp(
                 hasChapters = showViewPointMarkers && viewPoints.isNotEmpty(),
                 compactInline = !isFullscreen && configuration.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT,
@@ -1638,13 +1722,17 @@ private fun VideoPlayerOverlayContent(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val tabletopUpperHeight = com.android.purebilibili.core.util.LocalTabletopVideoHostHeightDp.current
         val tabletopLowerTop = com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp.current
             ?: tabletopUpperHeight
         val tabletopDeckActive = isFullscreen && !simplifiedPortraitChrome && tabletopUpperHeight != null
+<<<<<<< HEAD
 <<<<<<< HEAD
         val showUpperPlayerChrome = isVisible && !isScreenLocked && !danmakuComposerVisible
         val showLowerPlayerChrome = (isVisible || tabletopDeckActive) && !isScreenLocked && !danmakuComposerVisible
@@ -1653,6 +1741,10 @@ private fun VideoPlayerOverlayContent(
         val showUpperPlayerChrome = chromeReady && isVisible && !isScreenLocked && !danmakuComposerVisible
         val showLowerPlayerChrome = chromeReady && (isVisible || tabletopDeckActive) && !isScreenLocked && !danmakuComposerVisible
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        val showUpperPlayerChrome = chromeReady && isVisible && !isScreenLocked && !danmakuComposerVisible
+        val showLowerPlayerChrome = chromeReady && (isVisible || tabletopDeckActive) && !isScreenLocked && !danmakuComposerVisible
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         // --- 1. 顶部渐变遮罩 ---
         AnimatedVisibility(
             visible = isVisible,
@@ -1693,6 +1785,7 @@ private fun VideoPlayerOverlayContent(
         AnimatedVisibility(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             visible = isVisible,
 =======
             visible = isVisible && !tabletopDeckActive,
@@ -1700,6 +1793,9 @@ private fun VideoPlayerOverlayContent(
 =======
             visible = isVisible && !tabletopDeckActive && detailControls == null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            visible = isVisible && !tabletopDeckActive && detailControls == null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             enter = fadeIn(OverlayChromeFadeSpec),
             exit = fadeOut(OverlayChromeFadeSpec),
             modifier = Modifier
@@ -1724,6 +1820,7 @@ private fun VideoPlayerOverlayContent(
 
         // 控件隐藏时保留底部细进度条，便于持续感知当前播放进度
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (!danmakuComposerVisible &&
             shouldShowPersistentBottomProgressBar(
 <<<<<<< HEAD
@@ -1736,6 +1833,11 @@ private fun VideoPlayerOverlayContent(
             shouldShowPersistentBottomProgressBar(
                 controlsVisible = isVisible || showLowerPlayerChrome,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        if (detailControls == null && !danmakuComposerVisible &&
+            shouldShowPersistentBottomProgressBar(
+                controlsVisible = isVisible || showLowerPlayerChrome,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 isFullscreen = isFullscreen,
                 behavior = bottomProgressBehavior
             )
@@ -1761,6 +1863,7 @@ private fun VideoPlayerOverlayContent(
                 viewportIsLandscape = viewportIsLandscape,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 controlsVisible = isVisible,
 =======
                 controlsVisible = isVisible || showLowerPlayerChrome,
@@ -1768,6 +1871,9 @@ private fun VideoPlayerOverlayContent(
 =======
                 controlsVisible = isVisible || showLowerPlayerChrome,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                controlsVisible = isVisible || showLowerPlayerChrome,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 isScreenLocked = isScreenLocked,
                 danmakuComposerVisible = danmakuComposerVisible,
                 showViewPointMarkers = showViewPointMarkers,
@@ -1795,6 +1901,7 @@ private fun VideoPlayerOverlayContent(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         // --- 3. 控制栏内容 (锁定时隐藏) ---
         val showPlayerChrome = isVisible && !isScreenLocked && !danmakuComposerVisible
         AnimatedVisibility(
@@ -1809,6 +1916,11 @@ private fun VideoPlayerOverlayContent(
         AnimatedVisibility(
             visible = showLowerPlayerChrome,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        // --- 3. 控制栏内容 (锁定时隐藏；Tabletop 下半屏操控台常驻、上半屏标题栏随 isVisible 自动隐藏) ---
+        AnimatedVisibility(
+            visible = showLowerPlayerChrome,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             enter = fadeIn(OverlayChromeFadeSpec),
             exit = fadeOut(OverlayChromeFadeSpec),
             //  [修复] 确保 AnimatedVisibility 填充整个父容器
@@ -1828,22 +1940,30 @@ private fun VideoPlayerOverlayContent(
                 TopControlBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     showUpperBar = showUpperPlayerChrome,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
                     showUpperBar = showUpperPlayerChrome,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    showUpperBar = showUpperPlayerChrome,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     extraActions = topBarExtraActions,
                     topShortcut = shortcutContent,
                     onTopShortcutCapacityChanged = if (customizeFullscreenMoreMenu) ({ topShortcutFits = it }) else null,
                     simplifiedPortrait = simplifiedPortraitChrome,
                     authorKey = bvid,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     authorName = if (portraitFullscreenChrome) "" else videoOwnerName,
 =======
                     authorName = if (simplifiedPortraitChrome) "" else videoOwnerName,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    authorName = if (simplifiedPortraitChrome) "" else videoOwnerName,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     authorFace = state.videoOwnerFace,
                     isFollowing = state.isFollowed,
                     followStatusKnown = state.followStatusKnown,
@@ -1928,10 +2048,14 @@ private fun VideoPlayerOverlayContent(
                 }
                 // 横屏顶部快捷键开关不控制竖屏互动栏。
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val showPortraitEngagementRail = isFullscreen && simplifiedPortraitChrome && bvid.isNotBlank()
 =======
                 val showPortraitEngagementRail = portraitFullscreenChrome && bvid.isNotBlank()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                val showPortraitEngagementRail = portraitFullscreenChrome && bvid.isNotBlank()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 if (showPortraitEngagementRail) {
                     Box(
                         modifier = Modifier.fillMaxSize().layout { measurable, constraints ->
@@ -1974,6 +2098,7 @@ private fun VideoPlayerOverlayContent(
                     }
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val openEpisodeSelection: () -> Unit = {
                     showCollectionOnly = false
                     if (hasExternalPlaylist && pages.size > 1) {
@@ -1991,6 +2116,9 @@ private fun VideoPlayerOverlayContent(
 =======
                 if (detailControls == null) Column(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                if (detailControls == null) Column(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     modifier = Modifier.align(Alignment.BottomStart)
                         .onSizeChanged {
                             subtitleChromeHeightPx = it.height
@@ -2010,9 +2138,13 @@ private fun VideoPlayerOverlayContent(
                                 authorName = videoOwnerName,
                                 authorFace = state.videoOwnerFace,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 authorMid = videoOwnerMid,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                authorMid = videoOwnerMid,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 isFollowing = state.isFollowed,
                                 followStatusKnown = state.followStatusKnown,
                                 onFollowClick = actions.onToggleFollow,
@@ -2030,9 +2162,13 @@ private fun VideoPlayerOverlayContent(
                                 },
                                 onAuthorClick = actions.onOpenAuthorPreview,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 onOpenLiveRoom = actions.onOpenLiveRoom,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                onOpenLiveRoom = actions.onOpenLiveRoom,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 onOpenDetails = actions.onOpenVideoDetails,
                                 modifier = Modifier
                                     .windowInsetsPadding(playerControlHorizontalInsets(true, true))
@@ -2048,6 +2184,7 @@ private fun VideoPlayerOverlayContent(
                     Box(
                         modifier = Modifier.onSizeChanged { bottomControlBarHeightPx = it.height },
                     ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
                         CompositionLocalProvider(
                             LocalVideoProgressScrubbingConfig provides VideoProgressScrubbingConfig(
@@ -2133,6 +2270,9 @@ private fun VideoPlayerOverlayContent(
 =======
                         bottomControls()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        bottomControls()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     }
                 }
             }
@@ -2156,6 +2296,7 @@ private fun VideoPlayerOverlayContent(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val tabletopUpperHeight = com.android.purebilibili.core.util.LocalTabletopVideoHostHeightDp.current
         // 悬停态将左右锁屏与截图键下沉到下半屏触控区，避开水平折痕并与居中播放键同轴。
         val sideButtonsHostModifier = if (tabletopUpperHeight != null) {
@@ -2170,6 +2311,11 @@ private fun VideoPlayerOverlayContent(
         val sideButtonsHostModifier = if (tabletopLowerTop != null) {
             Modifier.fillMaxSize().padding(top = tabletopLowerTop, bottom = 72.dp)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        // 悬停态将左右锁屏与截图键下沉到铰链下缘以下的下半屏触控区，避开物理铰链并与居中播放键同轴。
+        val sideButtonsHostModifier = if (tabletopLowerTop != null) {
+            Modifier.fillMaxSize().padding(top = tabletopLowerTop, bottom = 72.dp)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         } else {
             Modifier.fillMaxSize()
         }
@@ -2229,6 +2375,7 @@ private fun VideoPlayerOverlayContent(
             portraitFullscreenChrome = portraitFullscreenChrome,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             showPlayerChrome = showPlayerChrome,
 =======
             showPlayerChrome = showLowerPlayerChrome,
@@ -2236,11 +2383,15 @@ private fun VideoPlayerOverlayContent(
 =======
             showPlayerChrome = showLowerPlayerChrome,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            showPlayerChrome = showLowerPlayerChrome,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             endDrawerVisible = endDrawerVisible,
             landscapeCommentPanelVisible = landscapeCommentPanelVisible,
             effectiveIsPlaying = effectiveIsPlaying,
             onPlayPause = { togglePlayPause() },
             tabletopUpperHeight = tabletopUpperHeight,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -2250,12 +2401,17 @@ private fun VideoPlayerOverlayContent(
             statusBarBackdropHeight = statusBarBackdropHeight,
             centerLoadingVisualState = centerLoadingVisualState,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             tabletopLowerTop = tabletopLowerTop,
             tabletopDeckActive = tabletopDeckActive,
             statusBarBackdropHeight = statusBarBackdropHeight,
             centerLoadingVisualState = centerLoadingVisualState,
             networkSpeedBytesPerSecond = playbackNetworkSpeedBytesPerSecond,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             progressProvider = progressProvider,
         )
 
@@ -2326,8 +2482,29 @@ private fun VideoPlayerOverlayContent(
             onSwitchCdnTo = onSwitchCdnTo,
         )
 
+<<<<<<< HEAD
         if (showPortraitMore || showPortraitMoreEditor) {
             OverlayPortraitMoreMenuHost(
+=======
+        val bpxMenu = if ((showPortraitMore || showVideoSettings) && !isScreenLocked && bvid.isNotBlank()) {
+            rememberBpxMenu(BpxActionTarget.PLAYER, bvid to cid, onComplete = {
+                showPortraitMore = false
+                showVideoSettings = false
+                openAudioDialogDirectly = false
+            }) {
+                bpxVideoAction(
+                    BpxActionTarget.PLAYER, bvid, state.currentAid, cid,
+                    state.videoTitle.ifBlank { state.title }, state.videoOwnerName, state.videoOwnerMid,
+                    durationSec = player.duration.takeIf { it > 0 }?.div(1000L),
+                    positionMs = player.currentPosition,
+                    page = currentPageIndex + 1,
+                )
+            }
+        } else null
+        if ((showPortraitMore || showPortraitMoreEditor) && bpxMenu?.showing != true) {
+            OverlayPortraitMoreMenuHost(
+                onBpxActions = bpxMenu?.showPicker,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 state = state,
                 actions = actions,
                 settingsUiStyle = settingsUiStyle,
@@ -2375,8 +2552,14 @@ private fun VideoPlayerOverlayContent(
             },
         )
 
+<<<<<<< HEAD
         if (showVideoSettings) {
             OverlayVideoSettingsPanelHost(
+=======
+        if (showVideoSettings && bpxMenu?.showing != true) {
+            OverlayVideoSettingsPanelHost(
+                onBpxActions = bpxMenu?.showPicker,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 context = context,
                 scope = scope,
                 state = state,
@@ -2657,6 +2840,7 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
     tabletopUpperHeight: Dp?,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     tabletopLowerTop: Dp? = tabletopUpperHeight,
     tabletopDeckActive: Boolean = false,
@@ -2664,17 +2848,23 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
     statusBarBackdropHeight: Dp,
     centerLoadingVisualState: CenterLoadingVisualState,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     tabletopLowerTop: Dp? = tabletopUpperHeight,
     tabletopDeckActive: Boolean = false,
     statusBarBackdropHeight: Dp,
     centerLoadingVisualState: CenterLoadingVisualState,
     networkSpeedBytesPerSecond: Long?,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     progressProvider: () -> PlayerProgress,
 ) {
     Box(modifier = sideButtonsHostModifier) {
         if (isFullscreen && (showFullscreenLockButton || isScreenLocked) && (!simplifiedPortraitChrome || isScreenLocked)) {
             AnimatedVisibility(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 visible = isVisible && !danmakuComposerVisible,
@@ -2684,15 +2874,22 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
 =======
                 visible = (isVisible || tabletopDeckActive) && !danmakuComposerVisible,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                visible = (isVisible || tabletopDeckActive) && !danmakuComposerVisible,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 enter = fadeIn(OverlayControlFadeSpec),
                 exit = fadeOut(OverlayControlFadeSpec),
                 modifier = Modifier
                     .align(Alignment.CenterStart)
 <<<<<<< HEAD
+<<<<<<< HEAD
                     .windowInsetsPadding(playerControlHorizontalInsets(isFullscreen, !viewportIsLandscape).only(WindowInsetsSides.Start))
 =======
                     .playerLockSafeArea(playerControlHorizontalInsets(isFullscreen, !viewportIsLandscape))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    .playerLockSafeArea(playerControlHorizontalInsets(isFullscreen, !viewportIsLandscape))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     .padding(start = 4.dp),
             ) {
                 FullscreenLockButton(
@@ -2708,6 +2905,7 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
             AnimatedVisibility(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 visible = isVisible && !danmakuComposerVisible,
 =======
                 visible = (isVisible || tabletopDeckActive) && !isScreenLocked && !danmakuComposerVisible,
@@ -2715,6 +2913,9 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
 =======
                 visible = (isVisible || tabletopDeckActive) && !isScreenLocked && !danmakuComposerVisible,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                visible = (isVisible || tabletopDeckActive) && !isScreenLocked && !danmakuComposerVisible,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 enter = fadeIn(OverlayControlFadeSpec),
                 exit = fadeOut(OverlayControlFadeSpec),
                 modifier = Modifier
@@ -2834,6 +3035,7 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
         diameter = if (isFullscreen) 72.dp else 56.dp,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         modifier = if (tabletopUpperHeight != null) {
             Modifier.padding(top = tabletopUpperHeight, bottom = 72.dp)
 =======
@@ -2844,6 +3046,10 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
         modifier = if (tabletopLowerTop != null) {
             Modifier.padding(top = tabletopLowerTop, bottom = 72.dp)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        modifier = if (tabletopLowerTop != null) {
+            Modifier.padding(top = tabletopLowerTop, bottom = 72.dp)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         } else {
             Modifier
         },
@@ -2882,9 +3088,13 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
                     BiliTvBufferingIndicator(
                         tint = centerLoadingVisualState.indicatorColor,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         networkSpeedBytesPerSecond = networkSpeedBytesPerSecond,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        networkSpeedBytesPerSecond = networkSpeedBytesPerSecond,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         bufferedProvider = { progressProvider().buffered },
                     )
                 }
@@ -2915,7 +3125,10 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
                                 )
                             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             formatPlaybackNetworkSpeed(networkSpeedBytesPerSecond)?.let { speedLabel ->
                                 Spacer(modifier = Modifier.height(6.dp))
                                 AppText(
@@ -2924,7 +3137,10 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
                                     style = MaterialTheme.typography.labelSmall,
                                 )
                             }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         }
                     }
                 }
@@ -2935,6 +3151,10 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
 
 @Composable
 private fun OverlayPortraitMoreMenuHost(
+<<<<<<< HEAD
+=======
+    onBpxActions: (() -> Unit)?,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     state: VideoPlayerOverlayState,
     actions: VideoPlayerOverlayActions,
     settingsUiStyle: com.android.purebilibili.core.theme.AppUiStyle,
@@ -3001,10 +3221,14 @@ private fun OverlayPortraitMoreMenuHost(
                 )
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
             if (!state.isFullscreen) {
 =======
             if (!portraitFullscreenChrome) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            if (!portraitFullscreenChrome) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 add(
                     PortraitMoreMenuEntry.COIN,
                     currentValue = stringResource(R.string.vp_ov_coined).takeIf { state.isCoined },
@@ -3103,7 +3327,11 @@ private fun OverlayPortraitMoreMenuHost(
         val displayConfiguration = menuConfiguration
             ?: PlayerMenuConfiguration(hidden = PlayerMenuStore.PORTRAIT.defaultHidden)
         val entries = displayConfiguration.visibleEntries(PortraitMoreMenuEntry.entries, actionsByEntry.keys)
+<<<<<<< HEAD
         val optionCount = entries.size + 1
+=======
+        val optionCount = entries.size + if (onBpxActions == null) 1 else 2
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         com.android.purebilibili.feature.video.ui.components.PlayerSelectionPopup(
             title = stringResource(R.string.common_more),
             showTitle = false,
@@ -3143,6 +3371,18 @@ private fun OverlayPortraitMoreMenuHost(
                     )
                 }
             }
+<<<<<<< HEAD
+=======
+            if (onBpxActions != null) {
+                com.android.purebilibili.feature.video.ui.components.PlayerSelectionItem(
+                    text = stringResource(R.string.bpx_actions),
+                    index = optionCount - 1,
+                    optionCount = optionCount,
+                    dismissOnClick = false,
+                    onClick = onBpxActions,
+                )
+            }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
     }
 }
@@ -3212,6 +3452,10 @@ private fun BoxScope.OverlayAudioRouteSwitchBanner(
 
 @Composable
 private fun OverlayVideoSettingsPanelHost(
+<<<<<<< HEAD
+=======
+    onBpxActions: (() -> Unit)?,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     context: android.content.Context,
     scope: kotlinx.coroutines.CoroutineScope,
     state: VideoPlayerOverlayState,
@@ -3249,6 +3493,10 @@ private fun OverlayVideoSettingsPanelHost(
 ) {
     CompositionLocalProvider(com.android.purebilibili.core.ui.components.LocalAppGlassMenuSource provides activeMoreSource) {
         VideoSettingsPanel(
+<<<<<<< HEAD
+=======
+            onBpxActions = onBpxActions,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             uiStyle = settingsUiStyle,
             customizeFullscreenMoreMenu = customizeFullscreenMoreMenu,
             menuConfiguration = fullscreenMenuConfiguration,
@@ -3382,13 +3630,19 @@ private fun OverlayVideoSettingsPanelHost(
                     isLargeScreen = com.android.purebilibili.core.util.LocalWindowSizeClass.current.isTablet,
                     isInMultiWindowMode = com.android.purebilibili.core.ui.adaptive.isActivityMultiWindowCompat(context),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 ) &&
                 !com.android.purebilibili.core.ui.adaptive.shouldSkipAdjacentSelfRelaunch(
                     isCallerAdjacentWindow = (context.findActivity() as? com.android.purebilibili.feature.video.VideoActivity)?.isAdjacentWindow == true,
                     callerBvid = (context.findActivity() as? com.android.purebilibili.feature.video.VideoActivity)?.currentOwnedVideoBvid,
                     targetBvid = state.bvid,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 )
             ) {
                 {
@@ -3397,11 +3651,17 @@ private fun OverlayVideoSettingsPanelHost(
                         bvid = state.bvid,
                         cid = state.cid,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         title = state.title,
                         coverUrl = state.coverUrl,
                         resumePositionMs = effectiveProgressState.value.current.coerceAtLeast(0L),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        title = state.title,
+                        coverUrl = state.coverUrl,
+                        resumePositionMs = effectiveProgressState.value.current.coerceAtLeast(0L),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     )
                 }
             } else null,
@@ -3581,10 +3841,14 @@ private fun OverlaySecondarySheetsHost(
             text = { AppText(stringResource(R.string.vp_ov_enable_sponsor_msg)) },
             confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     enabled = !enablingSponsorPlugin,
                     onClick = {
                         onEnablingSponsorPluginChange(true)
@@ -3609,10 +3873,14 @@ private fun OverlaySecondarySheetsHost(
             },
             dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(enabled = !enablingSponsorPlugin, onClick = onDismissEnableSponsorPlugin) {
 =======
                 AppDialogAction(enabled = !enablingSponsorPlugin, onClick = onDismissEnableSponsorPlugin) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                AppDialogAction(enabled = !enablingSponsorPlugin, onClick = onDismissEnableSponsorPlugin) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     AppText(stringResource(R.string.pb_pip_perm_later))
                 }
             },
@@ -3678,16 +3946,22 @@ private fun BoxScope.OverlayEndDrawerAndAiSummaryHost(
             ownerName = state.videoOwnerName,
             ownerFace = state.videoOwnerFace,
 <<<<<<< HEAD
+<<<<<<< HEAD
             isFollowed = state.isFollowed,
             followStatusKnown = state.followStatusKnown,
             onToggleFollow = actions.onToggleFollow,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             ownerMid = state.videoOwnerMid,
             isFollowed = state.isFollowed,
             followStatusKnown = state.followStatusKnown,
             onToggleFollow = actions.onToggleFollow,
             onOpenLiveRoom = actions.onOpenLiveRoom,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             onVideoClick = { vid, options ->
                 actions.onDismissEndDrawer()
                 actions.onDrawerVideoClick(vid, options)
@@ -3988,18 +4262,26 @@ fun LandscapeEndDrawer(
     ownerName: String,
     ownerFace: String,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     ownerMid: Long = 0L,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    ownerMid: Long = 0L,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // Interaction States
     isFollowed: Boolean,
     followStatusKnown: Boolean,
     // Callbacks
     onToggleFollow: () -> Unit,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onOpenLiveRoom: ((String) -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    onOpenLiveRoom: ((String) -> Unit)? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     onVideoClick: (String, android.os.Bundle?) -> Unit,
     hazeState: HazeState? = null,
     modifier: Modifier = Modifier,
@@ -4015,6 +4297,7 @@ fun LandscapeEndDrawer(
         val configuration = LocalConfiguration.current
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val widthSizeClass = remember(configuration.screenWidthDp) {
             com.android.purebilibili.core.util.resolveWindowWidthSizeClass(
                 configuration.screenWidthDp.dp
@@ -4023,14 +4306,19 @@ fun LandscapeEndDrawer(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val drawerWindowSizeClass = com.android.purebilibili.core.util.LocalWindowSizeClass.current
         val drawerEffectiveWidthDp = drawerWindowSizeClass.widthDp.value.toInt().takeIf { it > 0 }
             ?: configuration.screenWidthDp
         val widthSizeClass = drawerWindowSizeClass.widthSizeClass
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val foldPosture = com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo.current.posture
         val deviceUiProfile = remember(widthSizeClass, foldPosture) {
             resolveDeviceUiProfile(
@@ -4047,6 +4335,7 @@ fun LandscapeEndDrawer(
         )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val layoutPolicy = remember(configuration.screenWidthDp) {
             resolveLandscapeEndDrawerLayoutPolicy(
                 widthDp = configuration.screenWidthDp
@@ -4060,6 +4349,11 @@ fun LandscapeEndDrawer(
             resolveLandscapeEndDrawerLayoutPolicy(
                 widthDp = drawerEffectiveWidthDp
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        val layoutPolicy = remember(drawerEffectiveWidthDp) {
+            resolveLandscapeEndDrawerLayoutPolicy(
+                widthDp = drawerEffectiveWidthDp
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
         }
         val useDarkDrawerOverlay = MaterialTheme.colorScheme.surface.luminance() < 0.5f
@@ -4155,7 +4449,10 @@ fun LandscapeEndDrawer(
                             )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             if (ownerMid > 0L) {
                                 com.android.purebilibili.feature.video.ui.section.VideoOwnerLiveBadge(
                                     ownerMid = ownerMid,
@@ -4164,7 +4461,10 @@ fun LandscapeEndDrawer(
                                 )
                             }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             Spacer(modifier = Modifier.width(layoutPolicy.headerSpacingDp.dp))
 
                             // 关注按钮 (放在右上角)
@@ -4591,15 +4891,21 @@ private fun LandscapeVideoItem(
     ) {
         // 封面
 <<<<<<< HEAD
+<<<<<<< HEAD
         Box(
             modifier = Modifier
                 .aspectRatio(16f / 9f)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
         Box(
             modifier = Modifier
                 .aspectRatio(coverAspectRatio)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 .fillMaxHeight()
                 .clip(AppShapes.container(ContainerLevel.Tag))
         ) {
@@ -4607,10 +4913,14 @@ private fun LandscapeVideoItem(
                 model = video.pic,
                 contentDescription = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 contentScale = ContentScale.Crop,
 =======
                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 modifier = Modifier.fillMaxSize()
             )
             com.android.purebilibili.feature.home.components.cards.VideoCardCoverDurationText(
@@ -4668,15 +4978,21 @@ private fun LandscapeEpisodeItem(
         if (episode.arc != null && requireNotNull(episode.arc).pic.isNotEmpty()) {
             val checkedEpisodeArc = requireNotNull(episode.arc)
 <<<<<<< HEAD
+<<<<<<< HEAD
             Box(
                 modifier = Modifier
                     .aspectRatio(16f / 9f)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
             Box(
                 modifier = Modifier
                     .aspectRatio(coverAspectRatio)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     .fillMaxHeight()
                     .clip(AppShapes.container(ContainerLevel.Tag))
                     .background(MaterialTheme.colorScheme.surfaceContainerHighest)
@@ -4685,10 +5001,14 @@ private fun LandscapeEpisodeItem(
                     model = checkedEpisodeArc.pic,
                     contentDescription = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     contentScale = ContentScale.Crop,
 =======
                     contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     modifier = Modifier.fillMaxSize()
                 )
                 com.android.purebilibili.feature.video.ui.components.CollectionAccessBadge(

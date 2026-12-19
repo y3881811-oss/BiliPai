@@ -17,7 +17,10 @@ class FloatingChromeBackdropDemand {
     val isRequired: Boolean get() = consumers.isNotEmpty()
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // 联动播放条随底栏被详情完全遮挡，不能占用独立悬浮层的录制许可。
     private val dockedAudio = mutableStateListOf<Any>()
     internal val hasDockedAudio: Boolean get() = dockedAudio.isNotEmpty()
@@ -28,7 +31,10 @@ class FloatingChromeBackdropDemand {
         return { dockedAudio.remove(token) }
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun acquire(token: Any) { if (token !in consumers) consumers.add(token) }
     fun release(token: Any) { consumers.remove(token) }
 }

@@ -4,9 +4,12 @@ import android.content.Context
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.DisposableEffect
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
@@ -14,9 +17,12 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.mutableLongStateOf
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
@@ -31,9 +37,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.media3.common.Player
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.media3.exoplayer.ExoPlayer
 import com.android.purebilibili.core.store.PortraitPlayerCollapseMode
 import com.android.purebilibili.core.store.SettingsManager
@@ -41,33 +50,46 @@ import com.android.purebilibili.core.ui.PresetPrimitiveRenderer
 import com.android.purebilibili.core.ui.performance.TrackJankStateFlag
 import com.android.purebilibili.core.ui.rememberPresetPrimitiveRenderer
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.video.player.PlayerBackgroundPlaybackSessions
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.video.policy.VideoDetailScrollUpdate
 import com.android.purebilibili.feature.video.policy.reduceVideoDetailPostScroll
 import com.android.purebilibili.feature.video.policy.reduceVideoDetailPreScroll
 import com.android.purebilibili.feature.video.policy.shouldSkipGesturePlayerCollapseForLayout
 import com.android.purebilibili.feature.video.policy.shouldTrackVideoDetailCollapseMotion
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.flow.Flow
 =======
 import com.android.purebilibili.navigation3.LocalVideoDetailPredictiveBackFrozen
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.navigation3.LocalVideoDetailPredictiveBackFrozen
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.flow.collectLatest
 
 @Stable
 internal class InlinePortraitPlayerCollapseState(
     initialOffsetPx: Float = 0f,
 <<<<<<< HEAD
+<<<<<<< HEAD
     initialRestoreRequested: Boolean = false
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     initialRestoreRequested: Boolean = false,
     private var lastRangePx: Float = 0f,
     private var lastWidthPx: Float = 0f,
     private var lastHeightPx: Float = 0f,
     private var lastExpandedHeightPx: Float = 0f,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ) {
     var offsetPx by mutableFloatStateOf(initialOffsetPx)
         private set
@@ -83,7 +105,10 @@ internal class InlinePortraitPlayerCollapseState(
         private set
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     internal var visibleOffset: (() -> Float)? = null
     internal var gestureGeneration = 0L
     internal var lastLayoutPaused = false
@@ -129,18 +154,27 @@ internal class InlinePortraitPlayerCollapseState(
         return resolved.coerceIn(-collapseRangePx.coerceAtLeast(0f), 0f)
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun updateOffset(value: Float) {
         offsetPx = value
     }
 
     fun reset() {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         gestureGeneration++
         autoPaused = false
         pendingFraction = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        gestureGeneration++
+        autoPaused = false
+        pendingFraction = null
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         offsetPx = 0f
         restoreRequested = false
         layoutReconciled = false
@@ -151,8 +185,11 @@ internal class InlinePortraitPlayerCollapseState(
      * 新范围更小时仅收回超界位移，避免因为另一个页签的折叠终点不同而整段弹回。
      */
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun reconcileLayout(collapseEnabled: Boolean, collapseRangePx: Float) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun reconcileLayout(
         collapseEnabled: Boolean,
         collapseRangePx: Float,
@@ -189,7 +226,10 @@ internal class InlinePortraitPlayerCollapseState(
         lastWidthPx = widthPx
         lastHeightPx = heightPx
         lastExpandedHeightPx = effectiveExpandedHeightPx
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         if (offsetPx >= 0f) return
         if (!collapseEnabled) {
             restore()
@@ -205,9 +245,13 @@ internal class InlinePortraitPlayerCollapseState(
     fun consumeScroll(update: VideoDetailScrollUpdate?): Float {
         if (update == null || update.consumedDeltaPx == 0f) return 0f
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         gestureGeneration++
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        gestureGeneration++
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         restoreRequested = false
         layoutReconciled = false
         offsetPx = update.nextOffsetPx
@@ -215,8 +259,11 @@ internal class InlinePortraitPlayerCollapseState(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun restore() {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun restoreFromUser() {
         restore()
         onSettled?.invoke(false)
@@ -225,7 +272,10 @@ internal class InlinePortraitPlayerCollapseState(
     fun restore() {
         gestureGeneration++
         pendingFraction = null
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         offsetPx = 0f
         restoreRequested = true
         layoutReconciled = false
@@ -234,6 +284,7 @@ internal class InlinePortraitPlayerCollapseState(
     companion object {
         val Saver = listSaver<InlinePortraitPlayerCollapseState, Any>(
 <<<<<<< HEAD
+<<<<<<< HEAD
             save = { listOf(it.offsetPx, it.restoreRequested) },
             restore = {
                 InlinePortraitPlayerCollapseState(
@@ -241,6 +292,8 @@ internal class InlinePortraitPlayerCollapseState(
                     initialRestoreRequested = it[1] as Boolean
                 )
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             save = {
                 listOf(
                     it.offsetPx, it.restoreRequested, it.lastRangePx, it.lastWidthPx, it.lastHeightPx,
@@ -262,7 +315,10 @@ internal class InlinePortraitPlayerCollapseState(
                     state.lastMode = (it.getOrNull(7) as? Int)?.takeIf { mode -> mode >= 0 }
                         ?.let(PortraitPlayerCollapseMode::fromValue)
                 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         )
     }
@@ -295,9 +351,13 @@ internal class VideoDetailPhonePlayerCollapse(
 internal fun rememberVideoDetailPhonePlayerCollapse(
     currentBvid: String,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     inlinePlayerCollapseState: InlinePortraitPlayerCollapseState,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    inlinePlayerCollapseState: InlinePortraitPlayerCollapseState,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     context: Context,
     player: ExoPlayer,
     isPlaybackPaused: Boolean,
@@ -305,10 +365,14 @@ internal fun rememberVideoDetailPhonePlayerCollapse(
     isPortraitFullscreenState: State<Boolean>,
     subReplyVisible: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
     isVerticalVideo: Boolean,
 =======
     usesTallRule: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    usesTallRule: Boolean,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     effectiveLayoutWidthDp: Float,
     effectiveLayoutHeightDp: Float,
     isFoldableCoverWindow: Boolean,
@@ -317,15 +381,20 @@ internal fun rememberVideoDetailPhonePlayerCollapse(
     screenHeightDp: Dp,
     videoHeight: Dp,
 <<<<<<< HEAD
+<<<<<<< HEAD
     restoreCollapseEvents: Flow<Unit>,
 =======
     stackedCompactHeight: Dp? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    stackedCompactHeight: Dp? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ): VideoDetailPhonePlayerCollapse {
     val isPortraitFullscreen by isPortraitFullscreenState
     //  读取竖屏播放器滚动缩小模式
     val portraitPlayerCollapseMode by remember(context) {
         SettingsManager.getPortraitPlayerCollapseMode(context)
+<<<<<<< HEAD
 <<<<<<< HEAD
     }.collectAsStateWithLifecycle(initialValue = PortraitPlayerCollapseMode.OFF)
     var autoPausedByPlayerCollapse by remember(currentBvid) { mutableStateOf(false) }
@@ -373,6 +442,8 @@ internal fun rememberVideoDetailPhonePlayerCollapse(
         }
     }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }.collectAsStateWithLifecycle(initialValue = null)
     val mode = portraitPlayerCollapseMode ?: inlinePlayerCollapseState.lastMode ?: PortraitPlayerCollapseMode.OFF
     // 自动暂停只改变播放状态，不切换手势范围、评论隐藏终点或紧凑布局。
@@ -400,7 +471,10 @@ internal fun rememberVideoDetailPhonePlayerCollapse(
         isPlaybackPaused = isPlaybackPausedForInlineLayout,
         isCommentThreadVisible = subReplyVisible,
     )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val expandedPortraitInlineSpec = remember(
         effectiveLayoutWidthDp,
         effectiveLayoutHeightDp,
@@ -420,12 +494,17 @@ internal fun rememberVideoDetailPhonePlayerCollapse(
             isPortraitFullscreen = isPortraitFullscreen,
             isCommentThreadVisible = subReplyVisible,
 <<<<<<< HEAD
+<<<<<<< HEAD
             collapseMode = portraitPlayerCollapseMode,
             isVerticalVideo = isVerticalVideo,
 =======
             collapseMode = mode,
             isVerticalVideo = usesTallRule,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            collapseMode = mode,
+            isVerticalVideo = usesTallRule,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             isPlaybackPaused = isPlaybackPausedForInlineLayout,
         )
     // 📏 [Collapsing Player] 上滑隐藏播放器逻辑
@@ -447,6 +526,7 @@ internal fun rememberVideoDetailPhonePlayerCollapse(
         else -> videoHeight
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val standardCollapsedViewportHeight = when {
         hidePausedPlayerForComments -> 56.dp
         useOfficialInlinePortraitDetailExperience -> collapsedPortraitInlineSpec.heightDp.dp
@@ -454,12 +534,17 @@ internal fun rememberVideoDetailPhonePlayerCollapse(
         else -> 0.dp
     }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val standardCollapsedViewportHeight = resolvePlayingCollapseHeightDp(
         usesTallRule = usesTallRule,
         expandedHeightDp = expandedViewportHeight.value,
         compactHeightDp = stackedCompactHeight?.value ?: collapsedPortraitInlineSpec.heightDp,
     ).dp
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val collapsedViewportHeight = resolveInlinePlayerCollapsedViewportHeightDp(
         standardCollapsedHeightDp = standardCollapsedViewportHeight.value,
         hidePausedPlayerForComments = hidePausedPlayerForComments,
@@ -472,6 +557,7 @@ internal fun rememberVideoDetailPhonePlayerCollapse(
             .toPx()
             .coerceAtLeast(0f)
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
     // Hiding increases the gesture range, not the auto-pause threshold;
     // otherwise an automatic pause would look like an expansion and resume itself.
@@ -489,6 +575,8 @@ internal fun rememberVideoDetailPhonePlayerCollapse(
             collapseRangePx = collapseRangePx,
         )
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // 简介与评论共享手势高度；横向切页和列表历史位置不得改写折叠位移。
     // 关闭折叠时动画展开；仅因页签的折叠终点变小而超界的位移只做收回，
     // 由高度动画过渡，不再整段还原成展开态。
@@ -506,7 +594,10 @@ internal fun rememberVideoDetailPhonePlayerCollapse(
                 collapseRangePx = collapseRangePx,
             )
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
     var collapseMotionSignalActive by remember(currentBvid) {
         mutableStateOf(false)
@@ -555,6 +646,7 @@ internal fun rememberVideoDetailPhonePlayerCollapse(
         restoreRequested = inlinePlayerCollapseState.restoreRequested,
     )
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     // 缩小浏览相关/评论时自动暂停（设置默认开启）；仅恢复本功能触发的暂停。
     val pauseOnPlayerCollapseEnabled by remember(context) {
@@ -618,6 +710,8 @@ internal fun rememberVideoDetailPhonePlayerCollapse(
         }
     }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // 仅恢复由缩小播放器触发的暂停，保留用户手动暂停的意图。
     val pauseOnPlayerCollapseEnabled by remember(context) {
         SettingsManager.getPauseOnPlayerCollapseEnabled(context)
@@ -627,7 +721,10 @@ internal fun rememberVideoDetailPhonePlayerCollapse(
         player = player,
         enabled = pauseOnPlayerCollapseEnabled == true && inlinePortraitScrollEnabled && !isPortraitFullscreen,
     )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     return VideoDetailPhonePlayerCollapse(
         hidePausedPlayerForComments = hidePausedPlayerForComments,
         keepCommentRefreshHostDuringScroll = keepCommentRefreshHostDuringScroll,
@@ -651,11 +748,14 @@ internal fun rememberVideoDetailPhoneNestedScrollConnection(
     commentListState: LazyListState,
     topOverscrollZoomAllowed: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
     topOverscrollZoomState: VideoDetailTopOverscrollZoomState,
 ): NestedScrollConnection {
     val isPortraitFullscreen by isPortraitFullscreenState
     val inlinePortraitScrollEnabled = collapse.inlinePortraitScrollEnabled
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     topOverscrollZoomState: VideoDetailTopOverscrollZoomState?,
     scrollTab: Int = 0,
     switchingTabs: Boolean = false,
@@ -664,11 +764,15 @@ internal fun rememberVideoDetailPhoneNestedScrollConnection(
     val predictiveBackFrozen = LocalVideoDetailPredictiveBackFrozen.current
     val inlinePortraitScrollEnabled =
         collapse.inlinePortraitScrollEnabled && !switchingTabs && !predictiveBackFrozen
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val inlinePlayerCollapseState = collapse.inlinePlayerCollapseState
     val skipGesturePlayerCollapse = collapse.skipGesturePlayerCollapse
     val keepCommentRefreshHostDuringScroll = collapse.keepCommentRefreshHostDuringScroll
     val collapseRangePx = collapse.collapseRangePx
+<<<<<<< HEAD
 <<<<<<< HEAD
     return remember(
         inlinePortraitScrollEnabled,
@@ -676,6 +780,10 @@ internal fun rememberVideoDetailPhoneNestedScrollConnection(
     val connection = remember(
         scrollTab, switchingTabs, inlinePortraitScrollEnabled,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val connection = remember(
+        scrollTab, switchingTabs, inlinePortraitScrollEnabled,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         isPortraitFullscreen,
         inlinePlayerCollapseState,
         skipGesturePlayerCollapse,
@@ -688,10 +796,14 @@ internal fun rememberVideoDetailPhoneNestedScrollConnection(
         object : NestedScrollConnection {
             private fun expandPlayer(deltaY: Float): Float {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val offsetPx = inlinePlayerCollapseState.offsetPx
 =======
                 val offsetPx = inlinePlayerCollapseState.dragStartOffset()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                val offsetPx = inlinePlayerCollapseState.dragStartOffset()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 val update = reduceVideoDetailPostScroll(
                     currentOffsetPx = offsetPx,
                     deltaPx = deltaY,
@@ -705,24 +817,33 @@ internal fun rememberVideoDetailPhoneNestedScrollConnection(
 
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val reverseZoomConsumed = if (topOverscrollZoomAllowed) {
 =======
                 val reverseZoomConsumed = if (topOverscrollZoomAllowed && topOverscrollZoomState != null) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                val reverseZoomConsumed = if (topOverscrollZoomAllowed && topOverscrollZoomState != null) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     topOverscrollZoomState.consumeReverseDrag(available.y, source)
                 } else 0f
                 val remainingY = available.y - reverseZoomConsumed
                 if (keepCommentRefreshHostDuringScroll && source == NestedScrollSource.UserInput &&
                     remainingY > 0f &&
 <<<<<<< HEAD
+<<<<<<< HEAD
                     !commentListState.canScrollBackward && inlinePlayerCollapseState.offsetPx < 0f
 =======
                     !commentListState.canScrollBackward && inlinePlayerCollapseState.dragStartOffset() < 0f
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    !commentListState.canScrollBackward && inlinePlayerCollapseState.dragStartOffset() < 0f
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 ) {
                     // 同一次拖动反向回顶时，先展开播放器，再交给仍挂载的刷新容器。
                     return Offset(0f, expandPlayer(remainingY))
                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
                 val scrollUpdate = reduceVideoDetailPreScroll(
                     currentOffsetPx = inlinePlayerCollapseState.offsetPx,
@@ -731,16 +852,25 @@ internal fun rememberVideoDetailPhoneNestedScrollConnection(
                 val scrollUpdate = reduceVideoDetailPreScroll(
                     currentOffsetPx = dragOffset,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                val dragOffset = inlinePlayerCollapseState.dragStartOffset()
+                val scrollUpdate = reduceVideoDetailPreScroll(
+                    currentOffsetPx = dragOffset,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     deltaPx = remainingY,
                     // 切页后位移可能暂时超出新范围；先允许它从当前位置
                     // 平滑回到合法范围，避免手势第一帧被硬夹到新终点。
                     minOffsetPx = minOf(
                         -collapseRangePx,
 <<<<<<< HEAD
+<<<<<<< HEAD
                         inlinePlayerCollapseState.offsetPx,
 =======
                         dragOffset,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        dragOffset,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     ),
                     inlinePortraitScrollEnabled = inlinePortraitScrollEnabled,
                     isPortraitFullscreen = isPortraitFullscreen,
@@ -754,6 +884,7 @@ internal fun rememberVideoDetailPhoneNestedScrollConnection(
                 val collapseConsumed = expandPlayer(available.y)
                 val leftoverY = available.y - collapseConsumed
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val zoomConsumed = if (topOverscrollZoomAllowed &&
                     !skipGesturePlayerCollapse &&
                     inlinePlayerCollapseState.offsetPx >= -0.5f &&
@@ -762,6 +893,11 @@ internal fun rememberVideoDetailPhoneNestedScrollConnection(
                     !skipGesturePlayerCollapse &&
                     inlinePlayerCollapseState.dragStartOffset() >= -0.5f &&
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                val zoomConsumed = if (topOverscrollZoomAllowed && topOverscrollZoomState != null &&
+                    !skipGesturePlayerCollapse &&
+                    inlinePlayerCollapseState.dragStartOffset() >= -0.5f &&
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     leftoverY > 0f
                 ) {
                     topOverscrollZoomState.accumulateTopOverscroll(leftoverY, source)
@@ -773,10 +909,14 @@ internal fun rememberVideoDetailPhoneNestedScrollConnection(
                 available: androidx.compose.ui.unit.Velocity,
             ): androidx.compose.ui.unit.Velocity {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 if (topOverscrollZoomAllowed) {
 =======
                 if (topOverscrollZoomAllowed && topOverscrollZoomState != null) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                if (topOverscrollZoomAllowed && topOverscrollZoomState != null) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     topOverscrollZoomState.releaseDragIfActive(available.y)
                 }
                 return androidx.compose.ui.unit.Velocity.Zero
@@ -787,6 +927,7 @@ internal fun rememberVideoDetailPhoneNestedScrollConnection(
                 available: androidx.compose.ui.unit.Velocity,
             ): androidx.compose.ui.unit.Velocity {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 if (topOverscrollZoomAllowed) {
                     val playerExpanded = !skipGesturePlayerCollapse &&
                         inlinePlayerCollapseState.offsetPx >= -0.5f
@@ -795,6 +936,11 @@ internal fun rememberVideoDetailPhoneNestedScrollConnection(
                     val playerExpanded = !skipGesturePlayerCollapse &&
                         inlinePlayerCollapseState.dragStartOffset() >= -0.5f
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                if (topOverscrollZoomAllowed && topOverscrollZoomState != null) {
+                    val playerExpanded = !skipGesturePlayerCollapse &&
+                        inlinePlayerCollapseState.dragStartOffset() >= -0.5f
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     topOverscrollZoomState.onFlingAtTop(
                         remainingVelocityY = available.y,
                         allowFlingImpulse = playerExpanded,
@@ -805,10 +951,16 @@ internal fun rememberVideoDetailPhoneNestedScrollConnection(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     return rememberPlayerCollapseFlingConnection(
         connection, inlinePlayerCollapseState, collapseRangePx,
         inlinePortraitScrollEnabled && !isPortraitFullscreen && !skipGesturePlayerCollapse,
     )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

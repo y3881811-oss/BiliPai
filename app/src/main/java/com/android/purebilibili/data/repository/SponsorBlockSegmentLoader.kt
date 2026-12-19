@@ -34,10 +34,15 @@ internal class SponsorBlockSegmentLoader(
     private val json: Json,
     private val nowMs: () -> Long,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val router: SponsorBlockServerRouter = SponsorBlockServerRouter(nowMs),
     private val fallbackServersProvider: () -> List<String> = { emptyList() },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    private val router: SponsorBlockServerRouter = SponsorBlockServerRouter(nowMs),
+    private val fallbackServersProvider: () -> List<String> = { emptyList() },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private val execute: suspend (Request) -> Response,
 ) {
     private data class Query(val server: String, val url: String, val directVideoId: String? = null)
@@ -93,6 +98,7 @@ internal class SponsorBlockSegmentLoader(
         // The hash response covers every matching video, part and category.
         val prefix = sponsorBlockVideoHashPrefix(bvid)
 <<<<<<< HEAD
+<<<<<<< HEAD
         val query = Query(server, "$server/skipSegments/$prefix")
         val result = loadQuery(query, refresh = refreshAfterMigration) {
             try {
@@ -104,6 +110,8 @@ internal class SponsorBlockSegmentLoader(
                 loadQuery(Query(backupServer, "$backupServer/skipSegments/$prefix"))
             }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val result = if (refreshAfterMigration) {
             val query = Query(server, "$server/skipSegments/$prefix")
             loadQuery(query, refresh = true) { fetch(query, revalidate = true) }
@@ -115,7 +123,10 @@ internal class SponsorBlockSegmentLoader(
                 defaultBackupUrl = backupServer,
             )
             loadHashedWithFailover(prefix, pool)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
         val entries = result.byVideo[bvid].orEmpty()
         val selectedCategories = categories.toSet()
@@ -132,10 +143,14 @@ internal class SponsorBlockSegmentLoader(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     private suspend fun supportsHashQueries(server: String): Boolean {
 =======
     internal suspend fun supportsHashQueries(server: String): Boolean {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    internal suspend fun supportsHashQueries(server: String): Boolean {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         if (server == primaryServer || server == backupServer) return true
         return hashSupport.getOrLoad(server) {
             // The current hash endpoint returns a JSON array even when the bucket is empty.
@@ -154,7 +169,10 @@ internal class SponsorBlockSegmentLoader(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private suspend fun loadHashedWithFailover(prefix: String, pool: List<String>): Segments {
         val candidates = router.selectReadCandidates(pool)
         var lastError: Exception? = null
@@ -175,7 +193,10 @@ internal class SponsorBlockSegmentLoader(
         throw lastError ?: IOException("No available SponsorBlock server")
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private suspend fun loadQuery(
         query: Query,
         refresh: Boolean = false,

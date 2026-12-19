@@ -5,13 +5,19 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.graphics.compositeOver
 import com.android.purebilibili.core.theme.ACCESSIBLE_TEXT_MIN_CONTRAST
 import com.android.purebilibili.core.theme.calculateContrastRatio
 import com.android.purebilibili.feature.home.components.resolveLiquidGlassTuning
 import kotlin.test.assertTrue
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.store.home.GlassPopupPalette
 import com.materialkolor.hct.Hct
 import kotlin.test.Test
@@ -20,7 +26,10 @@ import kotlin.test.assertEquals
 class AppGlassPopupPaletteTest {
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun gestureDigitsKeepContrastOnBlackAndWhiteVideoFrames() {
         val tuning = resolveLiquidGlassTuning(progress = 0.5f)
         for (dark in listOf(false, true)) {
@@ -33,7 +42,10 @@ class AppGlassPopupPaletteTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun missingOrUnknownPaletteKeepsOriginalColors() {
         assertEquals(GlassPopupPalette.DOCK, GlassPopupPalette.fromValue(0))
         assertEquals(GlassPopupPalette.DOCK, GlassPopupPalette.fromValue(-1))

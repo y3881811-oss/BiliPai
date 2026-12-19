@@ -3,14 +3,20 @@ package com.android.purebilibili.feature.home.components.cards
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -28,18 +34,26 @@ import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppText
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 时长按实际宽度预留空间，窄卡片把统计移到时长上方。 */
 =======
 /** 先测量统计的真实宽度，再决定是否分行，避免窄卡片里两者重叠。 */
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+/** 先测量统计的真实宽度，再决定是否分行，避免窄卡片里两者重叠。 */
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 @Composable
 internal fun VideoCardCoverMetadataLayout(
     durationAtEnd: Boolean,
     modifier: Modifier = Modifier,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     keepStatsAtBottom: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    keepStatsAtBottom: Boolean = false,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     stats: @Composable () -> Unit,
     duration: @Composable () -> Unit,
 ) {
@@ -54,6 +68,7 @@ internal fun VideoCardCoverMetadataLayout(
         val durationPlaceable = measurables[1].measure(constraints.copy(minWidth = 0, minHeight = 0))
         val hasDuration = durationPlaceable.width > 0
 <<<<<<< HEAD
+<<<<<<< HEAD
         val statsWidth = if (!hasDuration) constraints.maxWidth else {
             (constraints.maxWidth - spacing - durationPlaceable.width).coerceAtLeast(0)
         }
@@ -65,6 +80,10 @@ internal fun VideoCardCoverMetadataLayout(
         val statsMaxHeight = if (constraints.hasBoundedHeight) {
             (constraints.maxHeight - durationPlaceable.height).coerceAtLeast(0)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        val statsMaxHeight = if (constraints.hasBoundedHeight) {
+            (constraints.maxHeight - durationPlaceable.height).coerceAtLeast(0)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         } else {
             constraints.maxHeight
         }
@@ -72,6 +91,7 @@ internal fun VideoCardCoverMetadataLayout(
             constraints.copy(
                 minWidth = 0,
                 minHeight = 0,
+<<<<<<< HEAD
 <<<<<<< HEAD
                 maxWidth = if (stack) constraints.maxWidth else statsWidth,
                 maxHeight = statsHeight,
@@ -82,6 +102,8 @@ internal fun VideoCardCoverMetadataLayout(
         layout(constraints.maxWidth, constraints.constrainHeight(height)) {
             statsPlaceable.placeRelative(0, if (stack) 0 else (height - statsPlaceable.height) / 2)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 maxWidth = constraints.maxWidth,
                 maxHeight = statsMaxHeight,
             ),
@@ -99,7 +121,10 @@ internal fun VideoCardCoverMetadataLayout(
                 else -> 0
             }
             statsPlaceable.placeRelative(0, statsY)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             durationPlaceable.placeRelative(
                 x = when {
                     durationAtEnd -> constraints.maxWidth - durationPlaceable.width
@@ -107,14 +132,20 @@ internal fun VideoCardCoverMetadataLayout(
                     else -> statsPlaceable.width + spacing
                 },
 <<<<<<< HEAD
+<<<<<<< HEAD
                 y = if (stack) statsPlaceable.height else (height - durationPlaceable.height) / 2,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 y = when {
                     !stack -> (height - durationPlaceable.height) / 2
                     keepStatsAtBottom -> 0
                     else -> statsPlaceable.height
                 },
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
         }
     }
@@ -163,6 +194,7 @@ internal fun PersonalVideoCardCoverMetadata(
     textStyle: TextStyle,
     modifier: Modifier = Modifier,
 <<<<<<< HEAD
+<<<<<<< HEAD
     duration: @Composable () -> Unit,
 ) {
     VideoCardCoverMetadataLayout(
@@ -171,6 +203,8 @@ internal fun PersonalVideoCardCoverMetadata(
         stats = {
             if (playText.isNotEmpty() || danmakuText.isNotEmpty()) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     stackStatsAboveDuration: Boolean = false,
     keepStatsAtBottom: Boolean = false,
     duration: @Composable () -> Unit,
@@ -201,7 +235,10 @@ internal fun PersonalVideoCardCoverMetadata(
         modifier = modifier,
         stats = {
             if (hasStats) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 HorizontalVideoStatRow(
                     playText = playText,
                     danmakuText = danmakuText,

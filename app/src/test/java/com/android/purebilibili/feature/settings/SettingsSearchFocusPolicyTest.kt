@@ -18,6 +18,7 @@ class SettingsSearchFocusPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun homeSearchCanReachCardAndRefreshRowsAfterTheGridOptions() {
         assertEquals(2, resolveSettingsSectionFocusIndex(
             homeSettingsScrollItemKeys, "appearance.home_duration_style", "home_list_title"
@@ -40,6 +41,8 @@ class SettingsSearchFocusPolicyTest {
         assertEquals(4, resolveSettingsSectionFocusIndex(normal, "animation.bottom_bar_blur_enabled", "animation_glass"))
         assertNull(resolveSettingsSectionFocusIndex(advanced, "animation.bottom_bar_blur_enabled", "animation_glass"))
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun searchResolvesDetailsAndTheirLocalPositions() {
         fun check(id: String, detail: SettingsDetail, index: Int = 0) {
             assertEquals(detail, settingsDetailFor(settingsFocusKey(id, "")), id)
@@ -67,7 +70,10 @@ class SettingsSearchFocusPolicyTest {
             assertNull(settingsDetailFor(settingsFocusKey(id, "")), id)
         }
         assertEquals(SettingsDetail.Colors, settingsDetailFor(settingsFocusKey(null, "appearance.dark_theme_schedule")))
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     @Test

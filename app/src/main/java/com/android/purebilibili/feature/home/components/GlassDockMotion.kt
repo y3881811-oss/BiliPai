@@ -34,18 +34,24 @@ internal fun <T> glassDockHorizontalMorphSpring(
     style: GlassMotionStyle,
     expanding: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): SpringSpec<T> = if (!glassEnabled) {
     bottomBarSearchMorphSpring()
 } else {
     (if (expanding) GlassMorphSprings.DockExpandX else GlassMorphSprings.DockCollapseX).asComposeSpring()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     visibilityThreshold: T? = null,
 ): SpringSpec<T> = if (!glassEnabled) {
     bottomBarSearchMorphSpring(visibilityThreshold)
 } else {
     (if (expanding) GlassMorphSprings.DockExpandX else GlassMorphSprings.DockCollapseX)
         .asComposeSpring(visibilityThreshold)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }
 
 /** 液态玻璃底栏垂直轴（播放条上浮/落槽）默认弹簧；收起略慢于水平轴，展开略快于水平轴以形成自然弧线。 */
@@ -54,18 +60,24 @@ internal fun <T> glassDockVerticalMorphSpring(
     style: GlassMotionStyle,
     expanding: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): SpringSpec<T> = if (!glassEnabled) {
     bottomBarSearchMorphSpring()
 } else {
     (if (expanding) GlassMorphSprings.DockExpandY else GlassMorphSprings.DockCollapseY).asComposeSpring()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     visibilityThreshold: T? = null,
 ): SpringSpec<T> = if (!glassEnabled) {
     bottomBarSearchMorphSpring(visibilityThreshold)
 } else {
     (if (expanding) GlassMorphSprings.DockExpandY else GlassMorphSprings.DockCollapseY)
         .asComposeSpring(visibilityThreshold)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }
 
 /** 两行收为一行时先按外壳方向选节奏；同一行内再由搜索框展开方向决定。 */
