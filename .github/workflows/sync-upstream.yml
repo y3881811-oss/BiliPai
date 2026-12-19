@@ -61,3 +61,17 @@ jobs:
             git add -A
             git commit -m "chore: sync upstream with conflicts (manual resolution needed)" --no-verify || true
           fi
+
+          git push origin "$BRANCH"
+
+          BODY="自动检测到此 fork 落后于 jay3-yy/BiliPai。fork main: $BASE_SHA；上游 main: $UP_SHA。请 review 后合并，如有冲突请在 PR 分支解决。"
+
+          EXISTING=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --head "$BRANCH" --json number --jq '.[0].number' 2>/dev/null || true)
+          if [ -z "$EXISTING" ]; then
+            gh pr create --repo "$GITHUB_REPOSITORY" \
+              --base main --head "$BRANCH" \
+              --title "chore: 同步上游更新 (${UP_SHA:0:8})" \
+              --body "$BODY" || echo "PR 创建失败（可能已存在），请检查"
+          else
+            echo "已存在同步 PR #$EXISTING"
+          fi
