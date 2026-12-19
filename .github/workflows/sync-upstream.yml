@@ -34,6 +34,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: 检查上游更新并开 PR
+        id: sync
         env:
           GH_TOKEN: ${{ secrets.SYNC_PAT }}
         run: |
@@ -75,3 +76,26 @@ jobs:
           else
             echo "已存在同步 PR #$EXISTING"
           fi
+
+          echo "current_branch=$BRANCH" >> "$GITHUB_OUTPUT"
+
+      - name: 清理旧的同步分支
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_PAT }}
+        run: |
+          set -e
+          # 保留：当前分支 + 仍有关联开放 PR 的分支；其余 sync/upstream-* 全部删除
+          OPEN_HEADS=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json headRefName --jq '.[].headRefName')
+          gh api "repos/$GITHUB_REPOSITORY/branches?per_page=100" --jq '.[].name'             | grep '^sync/upstream-' || true
+          for b in $(gh api "repos/$GITHUB_REPOSITORY/branches?per_page=100" --jq '.[].name' | grep '^sync/upstream-' || true); do
+            if [ "$b" = "${{ steps.sync.outputs.current_branch }}" ]; then
+              echo "跳过当前分支: $b"
+              continue
+            fi
+            if echo "$OPEN_HEADS" | grep -qx "$b"; then
+              echo "跳过有开放 PR 的分支: $b"
+              continue
+            fi
+            echo "删除旧同步分支: $b"
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$b" >/dev/null 2>&1               && echo "  已删除 $b" || echo "  删除失败 $b（可能不存在）"
+          done
