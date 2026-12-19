@@ -17,9 +17,13 @@ internal fun FavoriteFolderOverviewMenu(
     canRandomBrowse: Boolean = false,
     onRandomBrowse: (() -> Unit)? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onChooseWatchLater: (() -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    onChooseWatchLater: (() -> Unit)? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     onCreate: () -> Unit,
     onSelect: () -> Unit,
     content: @Composable () -> Unit,
@@ -31,11 +35,17 @@ internal fun FavoriteFolderOverviewMenu(
                 add(AppWindowAction(label = stringResource(R.string.w13_random_browse_all), enabled = canRandomBrowse, onClick = onRandomBrowse))
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             if (onChooseWatchLater != null) {
                 add(AppWindowAction(label = "稍后再看保存位置", onClick = onChooseWatchLater))
             }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            if (onChooseWatchLater != null) {
+                add(AppWindowAction(label = "稍后再看保存位置", onClick = onChooseWatchLater))
+            }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             add(AppWindowAction(label = stringResource(R.string.w13_new_folder), onClick = onCreate))
             add(AppWindowAction(label = stringResource(R.string.w13_multi_select_manage), enabled = canSelect, onClick = onSelect))
         }),

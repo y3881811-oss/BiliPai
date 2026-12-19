@@ -14,9 +14,12 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.text.rememberTextMeasurer
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -40,6 +43,7 @@ private fun liveMedalTextStyle() =
 
 @Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun rememberLiveMedalSize(medal: LiveMessageMedal): IntSize {
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
@@ -47,6 +51,8 @@ internal fun rememberLiveMedalSize(medal: LiveMessageMedal): IntSize {
     val style = liveMedalTextStyle()
     val measured = measurer.measure(text, style = style, softWrap = false, maxLines = 1)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun rememberLiveMedalSize(medal: LiveMessageMedal, measurer: androidx.compose.ui.text.TextMeasurer): IntSize {
     val density = LocalDensity.current
     val text = remember(medal.name, medal.level) { liveMedalLabel(medal) }
@@ -54,7 +60,10 @@ internal fun rememberLiveMedalSize(medal: LiveMessageMedal, measurer: androidx.c
     val measured = remember(measurer, text, style, density) {
         measurer.measure(text, style = style, softWrap = false, maxLines = 1)
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     return with(density) {
         IntSize(
             width = measured.size.width + 2 * medalHorizontalPadding.roundToPx(),

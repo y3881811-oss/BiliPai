@@ -7,10 +7,15 @@ import com.android.purebilibili.core.store.HomeWallpaperEffectMode
 import com.android.purebilibili.core.store.HomeWallpaperEffectScope
 import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackgroundPhase
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 import com.android.purebilibili.navigation3.toLegacyRoute
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.navigation3.BiliPaiNavKey
+import com.android.purebilibili.navigation3.toLegacyRoute
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -221,6 +226,7 @@ class HomeGlassVisualPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun globalWallpaperCoversSupportedPagesAndRetainsMediaBoundaries() {
         val supportedRoutes = listOf(
             "home", "dynamic", "profile", "settings", "settings_category/HOME",
@@ -246,6 +252,8 @@ class HomeGlassVisualPolicyTest {
         assertTrue(shouldExposeGlobalHomeWallpaperChrome(HomeWallpaperEffectScope.GLOBAL, true, "history"))
         assertFalse(shouldExposeGlobalHomeWallpaperChrome(HomeWallpaperEffectScope.GLOBAL, false, "history"))
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun staticWallpaperKeepsBlurUnderLowBlurBudgetAndDynamicNeverDropsToOriginal() {
         // 静态壁纸不受滚动触发的低模糊预算影响，始终保持设定模糊半径。
         assertEquals(
@@ -373,16 +381,22 @@ class HomeGlassVisualPolicyTest {
         assertFalse(shouldRenderGlobalHomeWallpaperBackdrop(HomeWallpaperEffectScope.GLOBAL, "main_host", "listen_video"))
         assertTrue(shouldExposeGlobalHomeWallpaperChrome(HomeWallpaperEffectScope.BROWSING, true, "history"))
         assertFalse(shouldExposeGlobalHomeWallpaperChrome(HomeWallpaperEffectScope.BROWSING, false, "history"))
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         assertEquals("home", resolveGlobalHomeWallpaperRoute("main_host", "home"))
         assertEquals("video/BV1", resolveGlobalHomeWallpaperRoute("video/BV1", "home"))
     }
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun movingWallpaperStaysMountedAcrossEligibleRoutes() {
         val wallpaperRoutes = listOf("home", "chat/123/1", "dynamic", "appearance_settings")
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun settingsTabUsesThemeBackgroundWhileContentSearchRetainsWallpaper() {
         for (scope in HomeWallpaperEffectScope.entries) {
             assertFalse(shouldRenderGlobalHomeWallpaperBackdrop(scope, "main_host", "settings"))
@@ -446,7 +460,10 @@ class HomeGlassVisualPolicyTest {
     @Test
     fun movingWallpaperStaysMountedAcrossEligibleRoutes() {
         val wallpaperRoutes = listOf("home", "chat/123/1", "dynamic", "article/123", "search?keyword=test")
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         wallpaperRoutes.forEach { route ->
             val usesWallpaper = shouldRenderGlobalHomeWallpaperBackdrop(HomeWallpaperEffectScope.GLOBAL, route)
             assertTrue(shouldRenderRootHomeWallpaperMedia(true, false, usesWallpaper), route)

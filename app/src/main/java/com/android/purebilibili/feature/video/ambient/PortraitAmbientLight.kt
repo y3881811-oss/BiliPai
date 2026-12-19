@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.media3.common.Player
 import androidx.media3.ui.PlayerView
 
@@ -12,6 +13,8 @@ import androidx.media3.ui.PlayerView
 @Composable
 internal fun rememberPortraitAmbientPresentation(
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.MutableState
 import androidx.media3.common.Player
 import androidx.media3.ui.PlayerView
@@ -20,7 +23,10 @@ import androidx.media3.ui.PlayerView
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
 internal fun rememberStandaloneAmbientPresentation(
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     player: Player,
     playerView: PlayerView?,
     identity: Any,
@@ -32,14 +38,20 @@ internal fun rememberStandaloneAmbientPresentation(
     hdr: Boolean,
     anime4k: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): AmbientPresentation? {
     if (!enabled) return null
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     glassFrame: MutableState<AmbientRenderFrame?>? = null,
     glassFeedbackVisible: Boolean = false,
 ): AmbientPresentation? {
     if (!enabled && glassFrame == null) return null
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val presentation = remember(player, identity) { AmbientPresentation() }
     val controller = remember(presentation) { AmbientFrameController(presentation) }
     CompositionLocalProvider(
@@ -61,11 +73,14 @@ internal fun rememberStandaloneAmbientPresentation(
             firstFrameReady = firstFrameReady,
             statusBar = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
             diagnosticLogging = false,
         )
     }
     return presentation
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             glassFrame = glassFrame,
             glassFeedbackVisible = glassFeedbackVisible,
             allowGlow = enabled,
@@ -73,5 +88,8 @@ internal fun rememberStandaloneAmbientPresentation(
         )
     }
     return presentation.takeIf { enabled }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

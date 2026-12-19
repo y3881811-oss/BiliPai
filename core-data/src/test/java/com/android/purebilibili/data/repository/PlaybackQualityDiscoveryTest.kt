@@ -134,7 +134,10 @@ class PlaybackQualityDiscoveryTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun `shouldBlockForQualitySupplement skips blocking when target or SDR is already playable`() {
         val sdrMissingMid = PlayUrlData(
             quality = 120,
@@ -164,7 +167,10 @@ class PlaybackQualityDiscoveryTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun `discovery caches a legitimate lower tier but manual premium requests require exact track`() {
         assertTrue(shouldCachePlayUrlResult(
             source = PlayUrlSource.DASH,

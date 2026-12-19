@@ -227,6 +227,7 @@ internal fun ThemeCustomColorPickerDialog(
                             ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 androidx.compose.material3.Text(localizedString(R.string.w16b_clr_sample_aa, "Aa 示例文字"), color = if (
 =======
                                 AppText(localizedString(R.string.w16b_clr_sample_aa, "Aa 示例文字"), color = if (
@@ -234,6 +235,9 @@ internal fun ThemeCustomColorPickerDialog(
 =======
                                 AppText(localizedString(R.string.w16b_clr_sample_aa, "Aa 示例文字"), color = if (
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                AppText(localizedString(R.string.w16b_clr_sample_aa, "Aa 示例文字"), color = if (
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                     roleTarget == ThemeRoleColorTarget.LIGHT_SECONDARY_TEXT ||
                                     roleTarget == ThemeRoleColorTarget.DARK_SECONDARY_TEXT
                                 ) previewScheme.onSurfaceVariant else previewScheme.onSurface,
@@ -271,6 +275,7 @@ internal fun ThemeCustomColorPickerDialog(
         },
         confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppButton(
                 onClick = { haptic(HapticType.LIGHT); onConfirm(normalizeMd3CustomColorHex(pendingHex)) },
                 enabled = validHex,
@@ -280,6 +285,11 @@ internal fun ThemeCustomColorPickerDialog(
                 onClick = { haptic(HapticType.LIGHT); onConfirm(normalizeMd3CustomColorHex(pendingHex)) },
                 enabled = validHex,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            AppDialogAction(
+                onClick = { haptic(HapticType.LIGHT); onConfirm(normalizeMd3CustomColorHex(pendingHex)) },
+                enabled = validHex,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             ) {
                 AppText(localizedString(R.string.w16b_save_and_apply, "保存并应用"))
             }

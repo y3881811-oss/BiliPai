@@ -8,9 +8,13 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlin.test.assertFalse
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import kotlin.test.assertFalse
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 class VideoDetailReturnCoverImageTest {
     @Test
@@ -35,7 +39,10 @@ class VideoDetailReturnCoverImageTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun onlyOpaqueCoversReachingAllFourEdgesCanFadeWithoutABacking() {
         for (direction in LayoutDirection.entries) {
             for (viewport in listOf(Size(320f, 180f), Size(400f, 300f), Size(720f, 450f))) {
@@ -53,7 +60,10 @@ class VideoDetailReturnCoverImageTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun portraitCoverCropsVerticallyAndUnavailableIntrinsicSizeFillsTheSlot() {
         val target = Size(320f, 180f)
         val portrait = resolveVideoDetailCoverDrawGeometry(

@@ -2,9 +2,12 @@ package com.android.purebilibili.feature.privacy
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Intent
@@ -12,13 +15,17 @@ import android.os.Build
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 import com.android.purebilibili.R
@@ -26,6 +33,8 @@ import com.android.purebilibili.core.util.localizedString
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import com.android.purebilibili.R
@@ -35,9 +44,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 internal fun FragmentActivity.authenticatePrivacyAccess(
     request: PrivacyAuthenticationRequest,
@@ -45,18 +57,24 @@ internal fun FragmentActivity.authenticatePrivacyAccess(
 ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // AndroidX 在 API 28、29 不支持强生物识别和锁屏凭据组合，直接请求系统确认锁屏凭据。
     if (Build.VERSION.SDK_INT in 28..29) {
         confirmPrivacyDeviceCredential(request, onResult)
         return
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val authenticators = BiometricManager.Authenticators.BIOMETRIC_STRONG or
         BiometricManager.Authenticators.DEVICE_CREDENTIAL
     val availability = BiometricManager.from(this).canAuthenticate(authenticators)
@@ -102,9 +120,12 @@ internal fun FragmentActivity.authenticatePrivacyAccess(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 @Suppress("DEPRECATION")
 private fun FragmentActivity.confirmPrivacyDeviceCredential(
     request: PrivacyAuthenticationRequest,
@@ -136,21 +157,28 @@ private fun FragmentActivity.confirmPrivacyDeviceCredential(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private fun resolvePrivacyAuthenticationUnavailableMessage(
     request: PrivacyAuthenticationRequest
 ): String {
     return when (request.reason) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         PrivacyAuthenticationReason.CHANGE_PRIVACY_LOCK -> localizedString(R.string.privacy_lock_setup_required, "请先设置系统锁屏，再更改隐私验证设置")
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
         PrivacyAuthenticationReason.CHANGE_PRIVACY_LOCK -> localizedString(R.string.privacy_lock_setup_required, "请先设置系统锁屏，再更改隐私验证设置")
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        PrivacyAuthenticationReason.CHANGE_PRIVACY_LOCK -> localizedString(R.string.privacy_lock_setup_required, "请先设置系统锁屏，再更改隐私验证设置")
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         PrivacyAuthenticationReason.OPEN_PRIVACY_CONTENT -> localizedString(R.string.w15_priv_no_lock, "请先设置系统锁屏后再解锁隐私内容")
     }
 }

@@ -1,9 +1,12 @@
 package com.android.purebilibili.navigation3.predictiveback
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import java.io.File
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -150,6 +153,7 @@ class MiuixPredictiveBackProgressTransitionTest {
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 
     @Test
     fun `gesture conflict routes keep their excluded or dedicated transitions`() {
@@ -194,4 +198,6 @@ class MiuixPredictiveBackProgressTransitionTest {
     }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

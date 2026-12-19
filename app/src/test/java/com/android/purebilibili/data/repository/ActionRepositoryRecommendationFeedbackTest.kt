@@ -29,6 +29,7 @@ class ActionRepositoryRecommendationFeedbackTest {
                     "id" to "123",
                     "reason_id" to "4",
 <<<<<<< HEAD
+<<<<<<< HEAD
                     "build" to "1",
                     "mobi_app" to "android",
 =======
@@ -36,6 +37,11 @@ class ActionRepositoryRecommendationFeedbackTest {
                     "build" to "1",
                     "mobi_app" to if (platform == TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID_HD) "android_hd" else "android",
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    "spmid" to "tm.recommend.0.0",
+                    "build" to "1",
+                    "mobi_app" to if (platform == TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID_HD) "android_hd" else "android",
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     "appkey" to key,
                     "access_key" to "token",
                     "ts" to "100",
@@ -98,7 +104,10 @@ class ActionRepositoryRecommendationFeedbackTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun `feedback request carries card attribution fields`() {
         val request = buildRecommendationFeedbackRequest(
             metadata = RecommendationFeedbackMetadata(
@@ -132,7 +141,10 @@ class ActionRepositoryRecommendationFeedbackTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun `local fallback does not build server request`() {
         val request = buildRecommendationFeedbackRequest(
             metadata = RecommendationFeedbackMetadata(

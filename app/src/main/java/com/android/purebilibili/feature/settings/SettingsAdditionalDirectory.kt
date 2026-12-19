@@ -7,6 +7,7 @@ import com.android.purebilibili.core.store.HomeCardBackgroundMode
 import com.android.purebilibili.core.store.SettingsManager
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.push.PushChannelMode
 import com.android.purebilibili.core.push.PushConfigStore
@@ -15,6 +16,10 @@ import com.android.purebilibili.core.push.PushConfigStore
 import com.android.purebilibili.core.push.PushChannelMode
 import com.android.purebilibili.core.push.PushConfigStore
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.push.PushChannelMode
+import com.android.purebilibili.core.push.PushConfigStore
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.flow.map
 import kotlin.math.roundToInt
 import com.android.purebilibili.core.util.localizedString
@@ -88,9 +93,12 @@ internal val additionalSettingsDirectory: List<PlaybackSettingItem>
     PlaybackSettingItem(PROGRESSIVE_BLUR_RENDERER_SETTING_ID, localizedString(R.string.animation_progressive_renderer_title, "渐进模糊方案"), SettingsRootCategory.ANIMATION_HAPTICS, "animation_glass", { context -> com.android.purebilibili.core.store.home.LiquidGlassSettingsStore.observeProgressiveBlurRenderer(context).map { if (it == com.android.purebilibili.core.store.home.ProgressiveBlurRenderer.ANDROID) localizedString(R.string.animation_progressive_renderer_android, "Android 官方") else "Miuix" } }, aliases = listOf("官方渐进模糊", "Android 37.2", "Miuix", "背景模糊"), target = SettingsSearchTarget.ANIMATION),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     PlaybackSettingItem(
         "appearance.ui_style", localizedString(R.string.w16b_theme_pres_title, "界面风格"),
         SettingsRootCategory.APPEARANCE_THEME, "appearance_display_mode", null,
@@ -108,9 +116,12 @@ internal val additionalSettingsDirectory: List<PlaybackSettingItem>
         target = SettingsSearchTarget.HOME_FEED, openCategory = true,
     ),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     PlaybackSettingItem(com.android.purebilibili.core.store.ContentDisplaySettings.SHOW_MEMBER_SHOP, com.android.purebilibili.core.store.ContentDisplaySettings.title(com.android.purebilibili.core.store.ContentDisplaySettings.SHOW_MEMBER_SHOP), SettingsRootCategory.HOME_RECOMMENDATION, "home_options", { context -> com.android.purebilibili.core.store.ContentDisplaySettings.observe(context, com.android.purebilibili.core.store.ContentDisplaySettings.SHOW_MEMBER_SHOP).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.HOME_FEED, openCategory = true),
     PlaybackSettingItem(com.android.purebilibili.core.store.ContentDisplaySettings.DYNAMIC_WARNING, com.android.purebilibili.core.store.ContentDisplaySettings.title(com.android.purebilibili.core.store.ContentDisplaySettings.DYNAMIC_WARNING), SettingsRootCategory.HOME_RECOMMENDATION, "home_options", { context -> com.android.purebilibili.core.store.ContentDisplaySettings.observe(context, com.android.purebilibili.core.store.ContentDisplaySettings.DYNAMIC_WARNING).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.HOME_FEED, openCategory = true),
     PlaybackSettingItem(com.android.purebilibili.core.store.ContentDisplaySettings.BLOCK_GOODS_DYNAMIC, com.android.purebilibili.core.store.ContentDisplaySettings.title(com.android.purebilibili.core.store.ContentDisplaySettings.BLOCK_GOODS_DYNAMIC), SettingsRootCategory.HOME_RECOMMENDATION, "home_options", { context -> com.android.purebilibili.core.store.ContentDisplaySettings.observe(context, com.android.purebilibili.core.store.ContentDisplaySettings.BLOCK_GOODS_DYNAMIC).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.HOME_FEED, openCategory = true),
@@ -132,9 +143,12 @@ internal val additionalSettingsDirectory: List<PlaybackSettingItem>
         target = SettingsSearchTarget.NEARBY_HANDOFF,
     ),
 <<<<<<< HEAD
+<<<<<<< HEAD
     PlaybackSettingItem("animation.app_navigation_settings.liquid_indicator_dynamic_length_enabled", localizedString(R.string.animation_indicator_dynamic_length_title, "液态玻璃指示器动态长度"), SettingsRootCategory.ANIMATION_HAPTICS, "animation_glass", { context -> com.android.purebilibili.core.store.SettingsManager.getAppNavigationSettings(context).map { if (it.liquidIndicatorDynamicLengthEnabled) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("指示器宽度", "标签长度", "动态胶囊"), target = SettingsSearchTarget.ANIMATION),
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     PlaybackSettingItem("animation.app_navigation_settings.liquid_indicator_wobble_enabled", localizedString(R.string.animation_indicator_wobble_title, "液态玻璃指示器甩尾"), SettingsRootCategory.ANIMATION_HAPTICS, "animation_glass", { context -> com.android.purebilibili.core.store.SettingsManager.getAppNavigationSettings(context).map { if (it.liquidIndicatorWobbleEnabled) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.ANIMATION),
     PlaybackSettingItem("appearance.theme_role_overrides.enabled", localizedString(R.string.appearance_advanced_palette_title, "高级配色"), SettingsRootCategory.APPEARANCE_THEME, "appearance_theme_color", { context -> com.android.purebilibili.core.store.SettingsManager.getThemeRoleOverrides(context).map { if (it.enabled) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.APPEARANCE),
     PlaybackSettingItem("appearance.splash_random_enabled", localizedString(R.string.appearance_splash_random_title, "随机展示开屏壁纸"), SettingsRootCategory.APPEARANCE_THEME, "appearance_splash_icon", { context -> com.android.purebilibili.core.store.SettingsManager.getSplashRandomEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.APPEARANCE),
@@ -263,19 +277,25 @@ internal val additionalSettingsDirectory: List<PlaybackSettingItem>
         },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         aliases = listOf("一镜到底曲线", "一镜到底时长", "动画曲线", "动画时长", "贝塞尔", "优雅", "利落", "丝滑", "返回速度", "预设"),
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         aliases = listOf(
             "一镜到底曲线", "一镜到底时长", "动画曲线", "动画时长", "贝塞尔",
             "优雅", "利落", "丝滑", "灵动", "极简", "物理弹簧", "阻尼", "刚度",
             "返回速度", "精确输入", "预设",
         ),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         target = SettingsSearchTarget.ANIMATION,
     ),
     PlaybackSettingItem(
@@ -300,9 +320,13 @@ internal val additionalSettingsDirectory: List<PlaybackSettingItem>
     PlaybackSettingItem("animation.back_exit_direction", localizedString(R.string.animation_exit_direction_title, "缩放退出方向"), SettingsRootCategory.ANIMATION_HAPTICS, "animation_card", null, aliases = listOf("返回方向", "缩放返回"), target = SettingsSearchTarget.ANIMATION),
     PlaybackSettingItem("animation.full_screen_swipe_back_enabled", localizedString(R.string.animation_title_fullscreen_swipe_back, "页面内右滑返回"), SettingsRootCategory.ANIMATION_HAPTICS, "animation_card", { context -> com.android.purebilibili.core.store.SettingsManager.getFullScreenSwipeBackEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.ANIMATION),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     PlaybackSettingItem("animation.video_free_drag_return_enabled", localizedString(R.string.animation_title_video_free_drag_return, "视频自由跟手返回"), SettingsRootCategory.ANIMATION_HAPTICS, "animation_card", { context -> com.android.purebilibili.core.store.SettingsManager.getVideoFreeDragReturnEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("跟手旋转", "无死角返回", "360度返回", "盘旋返回", "视频自由拖拽", "一镜到底自由拖拽"), target = SettingsSearchTarget.ANIMATION),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    PlaybackSettingItem("animation.video_free_drag_return_enabled", localizedString(R.string.animation_title_video_free_drag_return, "视频自由跟手返回"), SettingsRootCategory.ANIMATION_HAPTICS, "animation_card", { context -> com.android.purebilibili.core.store.SettingsManager.getVideoFreeDragReturnEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("跟手旋转", "无死角返回", "360度返回", "盘旋返回", "视频自由拖拽", "一镜到底自由拖拽"), target = SettingsSearchTarget.ANIMATION),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     PlaybackSettingItem("animation.header_blur_enabled", localizedString(R.string.animation_title_header_blur, "顶部栏磨砂"), SettingsRootCategory.ANIMATION_HAPTICS, "animation_glass", null, aliases = listOf("顶栏磨砂", "顶部磨砂"), target = SettingsSearchTarget.ANIMATION, readState = { state -> if (state.headerBlurEnabled) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") }),
     PlaybackSettingItem("animation.progressive_top_blur_enabled", localizedString(R.string.preview_title_top_blur, "顶栏渐进模糊"), SettingsRootCategory.ANIMATION_HAPTICS, "animation_glass", null, aliases = listOf("渐进模糊", "顶部渐进模糊", "顶栏渐变模糊"), target = SettingsSearchTarget.ANIMATION, readState = { state -> if (state.progressiveTopBlurEnabled) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") }),
     PlaybackSettingItem("animation.progressive_top_fade_enabled", localizedString(R.string.animation_title_progressive_fade, "顶栏纯色渐变"), SettingsRootCategory.ANIMATION_HAPTICS, "animation_glass", null, target = SettingsSearchTarget.ANIMATION, readState = { state -> if (state.progressiveTopFadeEnabled) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") }),
@@ -347,9 +371,12 @@ internal val additionalSettingsDirectory: List<PlaybackSettingItem>
     PlaybackSettingItem("glass.content_distortion", localizedString(R.string.w16a_dir_glass_deform, "玻璃形变"), SettingsRootCategory.ANIMATION_HAPTICS, "animation_glass", { context -> com.android.purebilibili.core.store.SettingsManager.getLiquidGlassAdvancedSettings(context).map { "${(it.contentDistortion * 100f).roundToInt()}%" } }, target = SettingsSearchTarget.ANIMATION),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     PlaybackSettingItem(
         "custom_push.mode", localizedString(R.string.w8s_push_channel_title, "接收通道"),
         SettingsRootCategory.MESSAGE_NOTIFICATION, "custom_push_options",
@@ -364,9 +391,12 @@ internal val additionalSettingsDirectory: List<PlaybackSettingItem>
         target = SettingsSearchTarget.CUSTOM_PUSH,
     ),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     PlaybackSettingItem("notification.enabled", localizedString(R.string.notify_item_enabled, "后台消息通知"), SettingsRootCategory.MESSAGE_NOTIFICATION, "notification_options", { context -> com.android.purebilibili.feature.message.notification.MessageNotificationSettingsStore.getSettings(context).map { if (it.enabled) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.MESSAGE_NOTIFICATION),
     PlaybackSettingItem("notification.foreground_toast_enabled", localizedString(R.string.w16a_dir_fg_msg_toast, "前台新消息弹窗提示"), SettingsRootCategory.MESSAGE_NOTIFICATION, "notification_options", { context ->
         com.android.purebilibili.feature.message.notification.MessageNotificationSettingsStore.getSettings(context)
@@ -404,9 +434,13 @@ internal val additionalSettingsDirectory: List<PlaybackSettingItem>
     PlaybackSettingItem("home.dynamic_comment_preview_visible", localizedString(R.string.w16a_dir_dyn_reply_hint, "显示动态评论提示"), SettingsRootCategory.HOME_RECOMMENDATION, "home_options", { context -> com.android.purebilibili.core.store.home.DynamicSettingsStore.observeCommentPreviewVisible(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.HOME_FEED, openCategory = true, aliases = listOf("动态评论摘要", "动态评论预览", "相关评论")),
     PlaybackSettingItem("home.dynamic_up_list_visible", localizedString(R.string.w16a_dir_dyn_up_strip, "显示动态UP主头像栏"), SettingsRootCategory.HOME_RECOMMENDATION, "home_options", { context -> com.android.purebilibili.core.store.home.DynamicSettingsStore.observeUpListVisible(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.HOME_FEED, openCategory = true),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     PlaybackSettingItem("home.dynamic_up_update_red_dot_visible", localizedString(R.string.feed_dynamic_up_update_red_dot_title, "UP更新红点"), SettingsRootCategory.HOME_RECOMMENDATION, "home_options", { context -> com.android.purebilibili.core.store.home.DynamicSettingsStore.observeUpUpdateRedDotVisible(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("UP主更新红点", "动态红点", "更新红点", "未读红点", "关闭红点", "隐藏红点"), target = SettingsSearchTarget.HOME_FEED, openCategory = true),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    PlaybackSettingItem("home.dynamic_up_update_red_dot_visible", localizedString(R.string.feed_dynamic_up_update_red_dot_title, "UP更新红点"), SettingsRootCategory.HOME_RECOMMENDATION, "home_options", { context -> com.android.purebilibili.core.store.home.DynamicSettingsStore.observeUpUpdateRedDotVisible(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("UP主更新红点", "动态红点", "更新红点", "未读红点", "关闭红点", "隐藏红点"), target = SettingsSearchTarget.HOME_FEED, openCategory = true),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     PlaybackSettingItem("home.dynamic_top_bar_collapse_on_scroll", localizedString(R.string.w16a_dir_dyn_hide_top, "浏览动态时收起顶部栏"), SettingsRootCategory.HOME_RECOMMENDATION, "home_options", { context -> com.android.purebilibili.core.store.SettingsManager.getDynamicTopBarCollapseOnScroll(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.HOME_FEED, openCategory = true),
     PlaybackSettingItem("privacy.search_hot_control", localizedString(R.string.w16a_dir_srch_trending, "显示大家都在搜"), SettingsRootCategory.NAVIGATION_INTERACTION, "navigation_search_display", { context -> com.android.purebilibili.core.store.SettingsManager.getSearchLandingSectionVisible(context, 0).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.BOTTOM_BAR),
     PlaybackSettingItem("privacy.search_history_control", localizedString(R.string.w16a_dir_srch_history, "显示搜索历史"), SettingsRootCategory.NAVIGATION_INTERACTION, "navigation_search_display", { context -> com.android.purebilibili.core.store.SettingsManager.getSearchLandingSectionVisible(context, 1).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.BOTTOM_BAR),
@@ -609,7 +643,10 @@ internal val additionalSettingsDirectory: List<PlaybackSettingItem>
 } + listOf(
     PlaybackSettingItem(ContentDisplaySetting.PREVIEW_ROTATE_BUTTON, ContentDisplaySetting.title(ContentDisplaySetting.PREVIEW_ROTATE_BUTTON), SettingsRootCategory.APPEARANCE_THEME, "content_image_display", { context -> com.android.purebilibili.core.store.ContentDisplayPreferences.previewRotateButtonVisible(context).map { if (it) "显示" else "隐藏" } }, aliases = listOf("图片旋转", "360度旋转", "旋转开关", "隐藏旋转按钮", "预览旋转"), target = SettingsSearchTarget.APPEARANCE),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     PlaybackSettingItem(
         settingId = ContentDisplaySetting.PROFILE_SPACE_PULL_EXPAND_FULL_IMAGE,
         title = ContentDisplaySetting.title(ContentDisplaySetting.PROFILE_SPACE_PULL_EXPAND_FULL_IMAGE),
@@ -623,7 +660,10 @@ internal val additionalSettingsDirectory: List<PlaybackSettingItem>
         aliases = listOf("个人主页下拉全图", "UP主主页下拉全图", "下拉展开全图", "头图下拉预览", "头像下拉全图"),
         target = SettingsSearchTarget.APPEARANCE,
     ),
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     PlaybackSettingItem("animation.status_pill_enabled", "顶置状态胶囊", SettingsRootCategory.ANIMATION_HAPTICS, "animation_page", { context -> com.android.purebilibili.core.store.SettingsManager.getStatusPillEnabled(context).map { if (it) "开启" else "关闭" } }, target = SettingsSearchTarget.ANIMATION, aliases = listOf("状态胶囊", "灵动胶囊", "轻提示", "Toast", "顶部提示")),
     PlaybackSettingItem("animation.modal_sheet_depth_enabled", "弹窗底层景深退让", SettingsRootCategory.ANIMATION_HAPTICS, "animation_page", { context -> com.android.purebilibili.core.store.SettingsManager.getModalSheetDepthEnabled(context).map { if (it) "开启" else "关闭" } }, target = SettingsSearchTarget.ANIMATION, aliases = listOf("景深退让", "底部弹窗缩放", "背景缩放", "弹窗景深")),
     PlaybackSettingItem("animation.interactive_ime_scroll_enabled", "跟手推拉软键盘", SettingsRootCategory.ANIMATION_HAPTICS, "animation_page", { context -> com.android.purebilibili.core.store.SettingsManager.getInteractiveImeScrollEnabled(context).map { if (it) "开启" else "关闭" } }, target = SettingsSearchTarget.ANIMATION, aliases = listOf("推拉键盘", "跟手键盘", "软键盘手势", "IME", "输入法跟手")),
@@ -631,7 +671,10 @@ internal val additionalSettingsDirectory: List<PlaybackSettingItem>
     PlaybackSettingItem("home.dynamic_up_list_sort_mode", "动态UP主排序方式", SettingsRootCategory.HOME_RECOMMENDATION, "home_options", { context -> com.android.purebilibili.core.store.home.DynamicSettingsStore.observeUpListSortMode(context).map { it.label } }, aliases = listOf("红点优先", "有更新优先", "头像栏排序", "UP主排序", "最近活跃", "按名称排序"), target = SettingsSearchTarget.HOME_FEED, openCategory = true),
     PlaybackSettingItem(
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         settingId = "home.dynamic_return_auto_refresh_minutes",
         title = "回到动态自动刷新",
         page = SettingsRootCategory.HOME_RECOMMENDATION,
@@ -646,7 +689,10 @@ internal val additionalSettingsDirectory: List<PlaybackSettingItem>
         openCategory = true,
     ),
     PlaybackSettingItem(
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         settingId = "privacy.search_autocomplete_enabled",
         title = "搜索框下拉联想",
         page = SettingsRootCategory.PRIVACY_PERMISSION,

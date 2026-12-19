@@ -55,6 +55,12 @@
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }
+<<<<<<< HEAD
+=======
+# QuickJS JNI entry points and native callback bridges.
+-keep class com.dokar.quickjs.** { *; }
+-dontwarn com.dokar.quickjs.**
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 # Loaded by name; the superclass and callback entry points are supplied by the ROM.
 -keep class com.android.purebilibili.feature.video.OplusAnimationCallbackBridge { *; }
 -dontwarn com.oplus.animation.OplusViewSeamless

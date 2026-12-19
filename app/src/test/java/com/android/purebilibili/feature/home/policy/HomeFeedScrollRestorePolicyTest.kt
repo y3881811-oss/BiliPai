@@ -10,7 +10,10 @@ import kotlin.test.assertTrue
 
 class HomeFeedScrollRestorePolicyTest {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     @Test
     fun returnTracksMovedVideoWithoutReusingPixelsAcrossLayoutChanges() {
         val anchor = captureHomeFeedScrollAnchor(
@@ -27,7 +30,10 @@ class HomeFeedScrollRestorePolicyTest {
         assertEquals(null, anchor.resolveReturnTarget(null, true, 1080, 2))
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun changingLayoutKeepsItsOwnViewportInsteadOfApplyingTheOtherLayoutsIndex() {

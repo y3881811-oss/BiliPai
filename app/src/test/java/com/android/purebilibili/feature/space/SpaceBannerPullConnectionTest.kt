@@ -4,21 +4,27 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.unit.Velocity
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlin.test.assertTrue
 
 class SpaceBannerPullConnectionTest {
@@ -48,9 +54,12 @@ class SpaceBannerPullConnectionTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun bannerPull_expandsToFullPreviewWhenReleasedPastThreshold() = runTest {
@@ -77,12 +86,15 @@ class SpaceBannerPullConnectionTest {
         assertEquals(1, thresholdHits)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         connection.onPreFling(Velocity.Zero)
         assertEquals(1, expandHits)
         connection.cancel()
     }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val stretchedOffset = connection.offsetPx
         connection.onPreFling(Velocity.Zero)
         assertEquals(1, expandHits)
@@ -94,5 +106,8 @@ class SpaceBannerPullConnectionTest {
         assertEquals(0f, connection.offsetPx, 0.01f)
         connection.cancel()
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

@@ -21,13 +21,19 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.size
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -64,15 +70,21 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.text.font.FontWeight
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -121,12 +133,15 @@ internal val CacheClearDarkPalette = listOf(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal val CacheClearChartColors = CacheClearLightPalette
 
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 @Composable
 internal fun rememberCacheClearPalette(): List<Color> =
     if (isAppInDarkTheme()) CacheClearDarkPalette else CacheClearLightPalette
@@ -536,12 +551,15 @@ internal fun CacheClearUsageDonut(
         }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.graphicsLayer {
                 alpha = (1f - loadingAnim.value) * (1f - finished.value)
             }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val innerMaxWidth = (donutSize - 16.dp - ringThickness * 2 - 4.dp).coerceAtLeast(52.dp)
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -550,7 +568,10 @@ internal fun CacheClearUsageDonut(
                 .graphicsLayer {
                     alpha = (1f - loadingAnim.value) * (1f - finished.value)
                 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         ) {
             AnimatedContent(
                 targetState = loading to centerSize,
@@ -569,6 +590,7 @@ internal fun CacheClearUsageDonut(
                 label = "cacheDonutCenterValue"
             ) { (isLoading, sizeText) ->
                 val parts = sizeText.split(' ', limit = 2)
+<<<<<<< HEAD
 <<<<<<< HEAD
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     AppText(
@@ -595,6 +617,8 @@ internal fun CacheClearUsageDonut(
                         color = AppContentColors.secondaryText(),
                         maxLines = 1
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 val valuePart = parts[0]
                 val unitPart = parts.getOrElse(1) { "" }
                 val primaryColor = AppContentColors.primaryText()
@@ -662,7 +686,10 @@ internal fun CacheClearUsageDonut(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Center
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     )
                 }
             }

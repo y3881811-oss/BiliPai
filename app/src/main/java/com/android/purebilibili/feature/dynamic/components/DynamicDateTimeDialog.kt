@@ -38,9 +38,13 @@ import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 import androidx.compose.ui.platform.LocalContext
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -102,10 +106,14 @@ internal fun DynamicDateTimeDialog(
         },
         confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(enabled = !hourScrolling && !minuteScrolling, onClick = {
 =======
             AppDialogAction(enabled = !hourScrolling && !minuteScrolling, onClick = {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            AppDialogAction(enabled = !hourScrolling && !minuteScrolling, onClick = {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 val y = year.toIntOrNull()
                 val m = month.toIntOrNull()
                 val d = day.toIntOrNull()
@@ -120,9 +128,13 @@ internal fun DynamicDateTimeDialog(
             }) { AppText(stringResource(R.string.w11_confirm)) }
         },
 <<<<<<< HEAD
+<<<<<<< HEAD
         dismissButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w11_cancel)) } },
 =======
         dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w11_cancel)) } },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w11_cancel)) } },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     )
 }

@@ -3,9 +3,13 @@
 package com.android.purebilibili.feature.video.danmaku
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.hardware.display.DisplayManager
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import android.hardware.display.DisplayManager
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import android.os.Build
 import android.view.Surface
 import android.view.SurfaceHolder
@@ -13,6 +17,7 @@ import android.view.SurfaceView
 import android.view.View
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+<<<<<<< HEAD
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 <<<<<<< HEAD
@@ -22,11 +27,28 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+<<<<<<< HEAD
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+=======
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
+import kotlinx.coroutines.delay
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.PlaybackParameters
@@ -41,14 +63,20 @@ import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.ui.adaptive.DeviceThermalBudgetState
 import com.android.purebilibili.core.ui.adaptive.DeviceThermalTier
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.util.prefersTextureVideoSurface
 import com.android.purebilibili.danmaku.engine.DanmakuRefreshPreference
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.performance.LocalRuntimeVisualGuard
 import com.android.purebilibili.core.util.prefersTextureVideoSurface
 import com.android.purebilibili.danmaku.engine.DanmakuRefreshPreference
 import com.android.purebilibili.danmaku.engine.DanmakuRenderLoad
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.danmaku.engine.DanmakuRenderView
 import com.android.purebilibili.danmaku.engine.PlaybackDisplayModeOverride
 import com.android.purebilibili.danmaku.engine.findHostActivity
@@ -59,9 +87,13 @@ import com.android.purebilibili.danmaku.engine.resolveEffectiveUserDisplayModeId
 import com.android.purebilibili.danmaku.engine.shouldLockDanmakuRefreshRate
 import com.android.purebilibili.danmaku.engine.stabilizeVideoFrameRateHz
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.flow.StateFlow
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import kotlinx.coroutines.flow.StateFlow
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
@@ -81,19 +113,26 @@ internal fun DanmakuRenderView.configureAsPassiveDanmakuOverlay() {
  * - 需 Android 11+ 的 `Surface.setFrameRate`，让独立弹幕层能提交 LTPO 帧率提示；
  * - 仅在主视频使用标准 `SurfaceView` 且未启用 Anime4K（其自身已占用 mediaOverlay Z 序）、
 <<<<<<< HEAD
+<<<<<<< HEAD
  *   未录制液态玻璃 `playerPageBackdrop`、未启用全屏氛围光、未处于 PiP、
 =======
  *   未启用全屏氛围光、未处于 PiP、
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+ *   未启用全屏氛围光、未处于 PiP、
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
  *   非 Android 13 Texture 兼容白名单设备时启用。
  */
 internal fun shouldUseIndependentDanmakuSurface(
     useTextureVideoSurface: Boolean,
     anime4kActive: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
     capturePlayerPage: Boolean,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     isInPipMode: Boolean,
     sdkInt: Int = Build.VERSION.SDK_INT,
     preferCompatibleTextureSurface: Boolean = prefersTextureVideoSurface(),
@@ -101,10 +140,14 @@ internal fun shouldUseIndependentDanmakuSurface(
 ): Boolean {
     if (sdkInt < Build.VERSION_CODES.R) return false
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (useTextureVideoSurface || anime4kActive || capturePlayerPage || isInPipMode ||
 =======
     if (useTextureVideoSurface || anime4kActive || isInPipMode ||
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    if (useTextureVideoSurface || anime4kActive || isInPipMode ||
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         fullscreenAmbientGlowEnabled
     ) return false
     if (preferCompatibleTextureSurface) return false
@@ -114,6 +157,7 @@ internal fun shouldUseIndependentDanmakuSurface(
 /**
  * 为弹幕渲染层解析 LTPO / SurfaceFlinger 帧率提示（Hz）：
 <<<<<<< HEAD
+<<<<<<< HEAD
  * - 暂停或隐藏时返回 `0f`，释放帧率锁定以便 LTPO 面板回落到 1~10Hz；
  * - 热临界降到 `30f`；升温档位在 <=30fps 视频下对齐 `30f`、否则 `60f`；
  * - 正常播放按 [preference] 选择：自动和流畅使用屏幕最高档，省电停在 60Hz。
@@ -122,6 +166,11 @@ internal fun shouldUseIndependentDanmakuSurface(
  * - 热临界降到 `30f`；升温档位在 <=30fps 视频下对齐 `30f`、否则 `60f`；
  * - 正常播放按 [preference] 选择：自动按密度与持续掉帧调整，流畅优先最高档。
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+ * - 暂停、隐藏或自动模式下弹幕空闲时返回 `0f`，撤销弹幕请求，显示模式交还系统；
+ * - 热临界降到 `30f`；升温档位在 <=30fps 视频下对齐 `30f`、否则 `60f`；
+ * - 正常播放按 [preference] 选择：自动按密度与持续掉帧调整，流畅优先最高档。
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
  */
 internal fun resolveDanmakuTargetFrameRateHz(
     videoFrameRateHz: Float,
@@ -131,16 +180,22 @@ internal fun resolveDanmakuTargetFrameRateHz(
     pinnedDisplayRefreshRateHz: Float,
     preference: DanmakuRefreshPreference = DanmakuRefreshPreference.AUTO,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Float {
     if (!isPlaying) return 0f
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     sustainedJank: Boolean = false,
     renderLoad: DanmakuRenderLoad = DanmakuRenderLoad.ACTIVE,
     supports90Hz: Boolean = false,
 ): Float {
     if (renderLoad == DanmakuRenderLoad.IDLE && preference == DanmakuRefreshPreference.AUTO) return 0f
     if (!isPlaying || !pinnedDisplayRefreshRateHz.isFinite() || pinnedDisplayRefreshRateHz <= 1f) return 0f
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val safeSpeed = if (playbackSpeed.isFinite() && playbackSpeed > 0f) playbackSpeed else 1f
     val effectiveVideoFps = if (videoFrameRateHz.isFinite() && videoFrameRateHz > 1f) {
         (videoFrameRateHz * safeSpeed).coerceIn(1f, 240f)
@@ -154,9 +209,12 @@ internal fun resolveDanmakuTargetFrameRateHz(
             pinnedDisplayRefreshRateHz = pinnedDisplayRefreshRateHz,
             preference = preference,
 <<<<<<< HEAD
+<<<<<<< HEAD
         )
     }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             sustainedJank = sustainedJank,
             // 90Hz 只用于能均匀展示的片源（含 29.97fps），保留 24/60fps 在 120Hz 上的整数节奏。
             sparseDanmaku = renderLoad == DanmakuRenderLoad.SPARSE && effectiveVideoFps in 1f..90f &&
@@ -164,7 +222,10 @@ internal fun resolveDanmakuTargetFrameRateHz(
             supports90Hz = supports90Hz,
         )
     }.coerceAtMost(pinnedDisplayRefreshRateHz)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }
 
 private fun readPlayerVideoFrameRateHz(player: Player): Float {
@@ -185,19 +246,25 @@ private fun readPlayerVideoFrameRateHz(player: Player): Float {
 
 @Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun rememberDanmakuRefreshPreference(): DanmakuRefreshPreference {
     val context = LocalContext.current
     val mode by remember(context) { ContentDisplayPreferences.danmakuRefreshMode(context) }
         .collectAsStateWithLifecycle(initialValue = ContentDisplayPreferences.DANMAKU_REFRESH_AUTO)
     return when (mode) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun rememberDanmakuRefreshPreference(): DanmakuRefreshPreference? {
     val context = LocalContext.current
     val mode by remember(context) { ContentDisplayPreferences.danmakuRefreshMode(context) }
         .collectAsStateWithLifecycle(initialValue = null)
     return when (mode) {
         null -> null
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         ContentDisplayPreferences.DANMAKU_REFRESH_POWER_SAVING -> DanmakuRefreshPreference.POWER_SAVING
         ContentDisplayPreferences.DANMAKU_REFRESH_SMOOTH -> DanmakuRefreshPreference.SMOOTH
         else -> DanmakuRefreshPreference.AUTO
@@ -205,7 +272,10 @@ internal fun rememberDanmakuRefreshPreference(): DanmakuRefreshPreference? {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 屏幕切换或分辨率变化不会必然触发布局，按实际模式重新读取同分辨率可用档位。 */
 @Composable
 internal fun rememberPlaybackDisplayMode(view: View): Int {
@@ -227,7 +297,10 @@ internal fun rememberPlaybackDisplayMode(view: View): Int {
     return modeId
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal data class ScreenDisplayModeSelection(
     val loaded: Boolean,
     val modeId: Int,
@@ -259,6 +332,108 @@ internal fun rememberEffectiveUserDisplayModeId(): Int {
     )
 }
 
+<<<<<<< HEAD
+=======
+internal const val DANMAKU_DISPLAY_MODE_PAUSE_RELEASE_DELAY_MS = 5_000L
+
+internal data class DanmakuFrameRateLockTarget(
+    val targetFrameRateHz: Float = 0f,
+    val pinnedDisplayRefreshRateHz: Float = 0f,
+) {
+    val isActive: Boolean get() = targetFrameRateHz > 0f
+}
+
+internal data class DanmakuLockUpdateDecision(
+    val immediateTarget: DanmakuFrameRateLockTarget,
+    val shouldDelayRelease: Boolean,
+)
+
+/**
+ * 将「弹幕自身实时帧率提示」与「窗口显示模式 / ExoPlayer 交接锁」解耦：
+ * - 有正目标帧率时立刻更新锁，确保省电、热降级与切档即时生效；
+ * - 退出、退后台、播完或用户手动锁模式时立刻释放；
+ * - 普通暂停或短暂空场先保留锁 [DANMAKU_DISPLAY_MODE_PAUSE_RELEASE_DELAY_MS]，
+ *   在短时间内恢复播放时避免反复释放并重锁显示模式与 ExoPlayer 帧率策略。
+ */
+internal fun resolveDanmakuFrameRateLockUpdate(
+    previous: DanmakuFrameRateLockTarget,
+    requestedTargetFrameRateHz: Float,
+    requestedPinnedDisplayRefreshRateHz: Float,
+    releaseImmediately: Boolean,
+): DanmakuLockUpdateDecision {
+    if (releaseImmediately) {
+        return DanmakuLockUpdateDecision(
+            immediateTarget = DanmakuFrameRateLockTarget(),
+            shouldDelayRelease = false,
+        )
+    }
+    if (requestedTargetFrameRateHz > 0f) {
+        return DanmakuLockUpdateDecision(
+            immediateTarget = DanmakuFrameRateLockTarget(
+                targetFrameRateHz = requestedTargetFrameRateHz,
+                pinnedDisplayRefreshRateHz = requestedPinnedDisplayRefreshRateHz,
+            ),
+            shouldDelayRelease = false,
+        )
+    }
+    return if (previous.isActive) {
+        DanmakuLockUpdateDecision(
+            immediateTarget = previous,
+            shouldDelayRelease = true,
+        )
+    } else {
+        DanmakuLockUpdateDecision(
+            immediateTarget = DanmakuFrameRateLockTarget(),
+            shouldDelayRelease = false,
+        )
+    }
+}
+
+internal fun shouldReleaseDanmakuFrameRateLockImmediately(
+    hasPlayer: Boolean,
+    settingsLoaded: Boolean,
+    effectiveUserLock: Int,
+    hostStarted: Boolean,
+    playbackState: Int,
+): Boolean = !hasPlayer || !settingsLoaded || effectiveUserLock != 0 || !hostStarted ||
+    playbackState == Player.STATE_ENDED || playbackState == Player.STATE_IDLE
+
+@Composable
+internal fun rememberHeldDanmakuFrameRateLock(
+    player: Player?,
+    hostView: View,
+    activeTargetFrameRateHz: Float,
+    pinnedDisplayRefreshRateHz: Float,
+    effectiveUserLock: Int,
+    releaseImmediately: Boolean,
+): DanmakuFrameRateLockTarget {
+    val activeDisplay = hostView.display
+    val displayIdentity = activeDisplay?.let { display ->
+        val mode = display.mode
+        "${display.displayId}:${mode.physicalWidth}x${mode.physicalHeight}"
+    }
+    var held by remember(player, displayIdentity) { mutableStateOf(DanmakuFrameRateLockTarget()) }
+    val decision = resolveDanmakuFrameRateLockUpdate(
+        previous = held,
+        requestedTargetFrameRateHz = activeTargetFrameRateHz,
+        requestedPinnedDisplayRefreshRateHz = pinnedDisplayRefreshRateHz,
+        releaseImmediately = releaseImmediately,
+    )
+    val effectiveHeld = decision.immediateTarget
+    SideEffect {
+        if (held != effectiveHeld) {
+            held = effectiveHeld
+        }
+    }
+    LaunchedEffect(player, displayIdentity, decision.shouldDelayRelease) {
+        if (!decision.shouldDelayRelease) return@LaunchedEffect
+        delay(DANMAKU_DISPLAY_MODE_PAUSE_RELEASE_DELAY_MS)
+        held = DanmakuFrameRateLockTarget()
+    }
+    return effectiveHeld
+}
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /**
  * 正常播放按用户选择的刷新率档位提交，高帧率片源和热档位仍随视频帧率、倍速调整。
  * 监听播放器事件、解码器输入格式和热档，不逐帧轮询。
@@ -269,6 +444,7 @@ internal fun rememberPlayerDanmakuTargetFrameRateHz(
     player: Player?,
     isPlaying: Boolean,
     videoSurfaceView: View? = null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 =======
     danmakuRenderLoad: StateFlow<DanmakuRenderLoad>?,
@@ -281,6 +457,16 @@ internal fun rememberPlayerDanmakuTargetFrameRateHz(
 <<<<<<< HEAD
     val pinnedDisplayRefreshRateHz = hostView.pinnedDisplayRefreshRateHz(effectiveUserLock)
 =======
+=======
+    danmakuRenderLoad: StateFlow<DanmakuRenderLoad>?,
+): Float {
+    val hostView = LocalView.current
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val hostStarted = lifecycleState.isAtLeast(Lifecycle.State.STARTED)
+    val thermalTier by DeviceThermalBudgetState.tierFlow.collectAsStateWithLifecycle()
+    val refreshPreference = rememberDanmakuRefreshPreference()
+    val effectiveUserLock = rememberEffectiveUserDisplayModeId()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val displayMode = if (isPlaying) rememberPlaybackDisplayMode(hostView) else null
     val pinnedDisplayRefreshRateHz = remember(hostView, displayMode, effectiveUserLock) {
         if (displayMode == null) 0f else hostView.pinnedDisplayRefreshRateHz(effectiveUserLock)
@@ -293,17 +479,30 @@ internal fun rememberPlayerDanmakuTargetFrameRateHz(
     val load = if (auto && danmakuRenderLoad != null) {
         key(danmakuRenderLoad) { danmakuRenderLoad.collectAsStateWithLifecycle().value }
     } else if (auto) DanmakuRenderLoad.IDLE else DanmakuRenderLoad.ACTIVE
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     var videoFrameRateHz by remember(player) {
         mutableFloatStateOf(player?.let(::readPlayerVideoFrameRateHz) ?: 0f)
     }
     var playbackSpeed by remember(player) {
         mutableFloatStateOf(player?.playbackParameters?.speed ?: 1f)
     }
+<<<<<<< HEAD
+=======
+    var playbackState by remember(player) {
+        mutableIntStateOf(player?.playbackState ?: Player.STATE_IDLE)
+    }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     DisposableEffect(player) {
         if (player == null) return@DisposableEffect onDispose {}
         videoFrameRateHz = stabilizeVideoFrameRateHz(videoFrameRateHz, readPlayerVideoFrameRateHz(player))
         playbackSpeed = player.playbackParameters.speed
+<<<<<<< HEAD
+=======
+        playbackState = player.playbackState
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val listener = object : Player.Listener {
             override fun onTracksChanged(tracks: Tracks) {
                 videoFrameRateHz = stabilizeVideoFrameRateHz(videoFrameRateHz, readPlayerVideoFrameRateHz(player))
@@ -317,8 +516,14 @@ internal fun rememberPlayerDanmakuTargetFrameRateHz(
                 playbackSpeed = playbackParameters.speed
             }
 
+<<<<<<< HEAD
             override fun onPlaybackStateChanged(playbackState: Int) {
                 if (playbackState == Player.STATE_READY) {
+=======
+            override fun onPlaybackStateChanged(state: Int) {
+                playbackState = state
+                if (state == Player.STATE_READY) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     videoFrameRateHz = stabilizeVideoFrameRateHz(videoFrameRateHz, readPlayerVideoFrameRateHz(player))
                 }
             }
@@ -344,11 +549,14 @@ internal fun rememberPlayerDanmakuTargetFrameRateHz(
         videoFrameRateHz = videoFrameRateHz,
         playbackSpeed = playbackSpeed,
 <<<<<<< HEAD
+<<<<<<< HEAD
         isPlaying = isPlaying,
         thermalTier = thermalTier,
         pinnedDisplayRefreshRateHz = pinnedDisplayRefreshRateHz,
         preference = refreshPreference,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         isPlaying = isPlaying && refreshPreference != null,
         thermalTier = thermalTier,
         pinnedDisplayRefreshRateHz = pinnedDisplayRefreshRateHz,
@@ -356,17 +564,42 @@ internal fun rememberPlayerDanmakuTargetFrameRateHz(
         sustainedJank = auto && LocalRuntimeVisualGuard.current.value.downgraded,
         renderLoad = load,
         supports90Hz = supports90Hz,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    )
+    val heldLock = rememberHeldDanmakuFrameRateLock(
+        player = player,
+        hostView = hostView,
+        activeTargetFrameRateHz = targetFrameRateHz,
+        pinnedDisplayRefreshRateHz = pinnedDisplayRefreshRateHz,
+        effectiveUserLock = effectiveUserLock,
+        releaseImmediately = shouldReleaseDanmakuFrameRateLockImmediately(
+            hasPlayer = player != null,
+            settingsLoaded = refreshPreference != null,
+            effectiveUserLock = effectiveUserLock,
+            hostStarted = hostStarted,
+            playbackState = playbackState,
+        ),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     )
     val videoSurface = videoSurfaceView as? SurfaceView
     PlayerVideoFrameRateHandoffEffect(
         player = player,
         surfaceView = videoSurface,
+<<<<<<< HEAD
         holdVideoFrameRate = targetFrameRateHz > 0f,
     )
     PlaybackDanmakuDisplayModeEffect(
         targetFrameRateHz = targetFrameRateHz,
         pinnedDisplayRefreshRateHz = pinnedDisplayRefreshRateHz,
+=======
+        holdVideoFrameRate = heldLock.isActive,
+    )
+    PlaybackDanmakuDisplayModeEffect(
+        targetFrameRateHz = heldLock.targetFrameRateHz,
+        pinnedDisplayRefreshRateHz = heldLock.pinnedDisplayRefreshRateHz,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         effectiveUserLock = effectiveUserLock,
     )
     return targetFrameRateHz

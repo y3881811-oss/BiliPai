@@ -237,8 +237,11 @@ class LiveDanmakuClientTest {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     private class Fixture(queuedDecoder: Boolean = false) : Closeable {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     @Test
     fun `offline retry waits for connectivity and resumes only once`() {
         Fixture().use { f ->
@@ -257,7 +260,10 @@ class LiveDanmakuClientTest {
 
     private class Fixture(queuedDecoder: Boolean = false) : Closeable {
         var online = true
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val scheduler = TestCoroutineScheduler()
         private val dispatcher = if (queuedDecoder) StandardTestDispatcher(scheduler) else UnconfinedTestDispatcher(scheduler)
         private val scope = CoroutineScope(SupervisorJob() + dispatcher)
@@ -267,10 +273,14 @@ class LiveDanmakuClientTest {
             override fun newWebSocket(request: Request, listener: WebSocketListener): WebSocket =
                 FakeSocket(request, listener).also { sockets.add(it) }
 <<<<<<< HEAD
+<<<<<<< HEAD
         }, dispatcher)
 =======
         }, dispatcher, networkAvailable = { online })
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        }, dispatcher, networkAvailable = { online })
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
         init {
             scope.launch(UnconfinedTestDispatcher(scheduler)) { client.messageFlow.collect { messages.send(it) } }

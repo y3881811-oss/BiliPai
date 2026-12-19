@@ -43,6 +43,7 @@ class SettingsSubpageChromeStructureTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun settingsSubpageChromePolicy_isCentralized() {
         val source = loadSource(
             "app/src/main/java/com/android/purebilibili/feature/settings/SettingsSubpageChromePolicy.kt",
@@ -56,6 +57,8 @@ class SettingsSubpageChromeStructureTest {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun permissionSettingsScreen_usesExternalScrollHostForScrollableContent() {
         val source = loadSource(
             "app/src/main/java/com/android/purebilibili/feature/settings/screen/PermissionSettingsScreen.kt",

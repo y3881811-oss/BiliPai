@@ -1,23 +1,32 @@
 package com.android.purebilibili.core.ui.transition
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.adaptive.MotionTier
 import kotlin.test.Test
 import kotlin.test.assertEquals
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.IntSize
 import com.android.purebilibili.core.ui.adaptive.MotionTier
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlin.test.assertTrue
 
 class NavigationBlurBlendTest {
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun smallRadiusPreviewUsesHalfSizeUntilTheFinalTwoPixels() {
         val viewport = Size(1081f, 2401f)
         val scales = listOf(8f, 6f, 2.5f, 2f, 1f, 2f, 2.5f, 6f, 8f).map {
@@ -93,7 +102,10 @@ class NavigationBlurBlendTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun smallGestureChangesVaryBlendContinuouslyWithoutChangingEffectRadius() {
         for (light in listOf(false, true)) {
             val full = resolveNavigationBlurBlendFrame(1f, isLightBackground = light, sdkInt = 35)
@@ -162,7 +174,10 @@ class NavigationBlurBlendTest {
         assertEquals(0f, reduced.radiusPx)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun opaqueMidFlightFrozenSourceSkipsRedundantRecordingUntilTailOrViewportChange() {
@@ -239,5 +254,8 @@ class NavigationBlurBlendTest {
             ),
         )
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

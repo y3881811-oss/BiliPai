@@ -43,9 +43,13 @@ import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.util.localizedString
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 internal data class MessageAuxState(
     val page: String = "",
@@ -310,10 +314,14 @@ internal fun MessageAuxiliaryPage(
                 }
             },
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = { badgeEditor = null }) { AppText(stringResource(R.string.w14_cancel)) } },
 =======
             confirmButton = { AppDialogAction(onClick = { badgeEditor = null }) { AppText(stringResource(R.string.w14_cancel)) } },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            confirmButton = { AppDialogAction(onClick = { badgeEditor = null }) { AppText(stringResource(R.string.w14_cancel)) } },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
     }
     selection?.let { setting ->
@@ -333,10 +341,14 @@ internal fun MessageAuxiliaryPage(
                 }
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
         }, confirmButton = { AppTextButton(onClick = { selection = null }) { AppText(stringResource(R.string.w14_cancel)) } })
 =======
         }, confirmButton = { AppDialogAction(onClick = { selection = null }) { AppText(stringResource(R.string.w14_cancel)) } })
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        }, confirmButton = { AppDialogAction(onClick = { selection = null }) { AppText(stringResource(R.string.w14_cancel)) } })
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
     if (wordEditor) AppAlertDialog(onDismissRequest = { if (!state.busy) wordEditor = false }, title = { AppText(stringResource(R.string.w14_msg_add_keyword_title)) }, text = {
         Column {
@@ -344,12 +356,17 @@ internal fun MessageAuxiliaryPage(
             state.error?.let { AppText(it) }
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
     }, confirmButton = { AppTextButton(onClick = { model.addWord(word) }, enabled = word.isNotBlank() && !state.busy) { AppText(stringResource(R.string.w14_add)) } },
         dismissButton = { AppTextButton(onClick = { wordEditor = false }) { AppText(stringResource(R.string.w14_cancel)) } })
 =======
     }, confirmButton = { AppDialogAction(onClick = { model.addWord(word) }, enabled = word.isNotBlank() && !state.busy) { AppText(stringResource(R.string.w14_add)) } },
         dismissButton = { AppDialogAction(onClick = { wordEditor = false }) { AppText(stringResource(R.string.w14_cancel)) } })
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    }, confirmButton = { AppDialogAction(onClick = { model.addWord(word) }, enabled = word.isNotBlank() && !state.busy) { AppText(stringResource(R.string.w14_add)) } },
+        dismissButton = { AppDialogAction(onClick = { wordEditor = false }) { AppText(stringResource(R.string.w14_cancel)) } })
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     pendingWord?.let { value -> MessageConfirmDialog(stringResource(R.string.w14_msg_delete_keyword_title), stringResource(R.string.w14_msg_delete_keyword_confirm_fmt, value), onDismiss = { pendingWord = null }) { model.removeWord(value); pendingWord = null } }
 }
 
@@ -486,10 +503,15 @@ internal fun MessageSettingRow(
 internal fun MessageConfirmDialog(title: String, content: String, onDismiss: () -> Unit, onConfirm: () -> Unit) {
     AppAlertDialog(onDismissRequest = onDismiss, title = { AppText(title) }, text = { AppText(content) },
 <<<<<<< HEAD
+<<<<<<< HEAD
         confirmButton = { AppTextButton(onClick = onConfirm) { AppText(stringResource(R.string.w14_ok)) } },
         dismissButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w14_cancel)) } })
 =======
         confirmButton = { AppDialogAction(onClick = onConfirm) { AppText(stringResource(R.string.w14_ok)) } },
         dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w14_cancel)) } })
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        confirmButton = { AppDialogAction(onClick = onConfirm) { AppText(stringResource(R.string.w14_ok)) } },
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w14_cancel)) } })
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

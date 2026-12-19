@@ -1,3 +1,8 @@
+<<<<<<< HEAD
+=======
+import { inspectBpxSource } from '../../../plugins/tools/bpx-validation.mjs'
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 export interface ValidationIssue {
   severity: 'error' | 'warning'
   code: string
@@ -10,6 +15,7 @@ export interface ParsedBpxSummary {
   manifest: Record<string, any> | null
   issues: ValidationIssue[]
   rawBytes: number
+<<<<<<< HEAD
 }
 
 const ALLOWED_SLOTS = new Set([
@@ -397,6 +403,19 @@ export function validateBpxSource(rawSource: string): ParsedBpxSummary {
   }
 
   return { format, manifest, issues, rawBytes }
+=======
+  minAppVersionCode?: number
+}
+
+export function validateBpxSource(rawSource: string): ParsedBpxSummary {
+  const { format, manifest, issues, rawBytes, minAppVersionCode } = inspectBpxSource(rawSource)
+  return {
+    format, manifest, rawBytes, minAppVersionCode,
+    issues: issues.map(({ severity, code, message, hint }) => ({
+      severity, code, message, fixHint: hint ?? "",
+    })),
+  }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }
 
 export function buildAiFixPrompt(source: string, issues: ValidationIssue[]): string {
@@ -404,7 +423,11 @@ export function buildAiFixPrompt(source: string, issues: ValidationIssue[]): str
     .map((it, idx) => `${idx + 1}. [${it.code}] ${it.message}\n   修复要求：${it.fixHint}`)
     .join('\n')
 
+<<<<<<< HEAD
   return `我把你生成的 BiliPai 扩展代码放进了官方 .bpx v1 校验台，发现了以下问题，请按修复要求直接输出修正后的完整单文件代码（不要省略任何部分）：
+=======
+  return `我把你生成的 BiliPai 扩展代码放进了官方 .bpx v2 校验台，发现了以下问题，请按修复要求直接输出修正后的完整单文件代码（不要省略任何部分）：
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 ## 校验器报错清单
 ${problemList}
@@ -431,12 +454,27 @@ export async function encodeBpxOfflineUri(
   let compressed = inputBytes
   let codec = 'raw'
 
+<<<<<<< HEAD
   if (typeof CompressionStream !== 'undefined') {
     const cs = new CompressionStream('deflate-raw')
     const writer = cs.writable.getWriter()
     writer.write(inputBytes)
     writer.close()
     const buf = await new Response(cs.readable).arrayBuffer()
+=======
+  let cs: CompressionStream | undefined
+  if (typeof CompressionStream !== 'undefined') {
+    try {
+      cs = new CompressionStream('deflate-raw')
+    } catch (error) {
+      // Some browsers support only gzip and deflate. The host also accepts raw bytes.
+      if (!(error instanceof TypeError)) throw error
+    }
+  }
+  if (cs) {
+    const stream = new Blob([inputBytes]).stream().pipeThrough(cs)
+    const buf = await new Response(stream).arrayBuffer()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     compressed = new Uint8Array(buf)
     codec = 'deflate'
   }

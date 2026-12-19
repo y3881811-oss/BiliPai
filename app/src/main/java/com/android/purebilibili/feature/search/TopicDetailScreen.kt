@@ -2,10 +2,15 @@ package com.android.purebilibili.feature.search
 
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.asyncListItemMotion
 import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.components.asyncListItemMotion
+import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.app.StatusBarScrollableContent
 
@@ -182,13 +187,19 @@ fun TopicDetailScreen(
             // 骨架与真实内容共用同一个 LazyColumn 与同一个 contentType：数据到达时
             // LazyList 在原地替换 item（配合 animateItem 交叉淡入），不再整棵子树重建。
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val listMotionPhase = rememberAsyncListMotionPhase(
                 scopeKey = topicId,
                 showSkeleton = showInitialSkeleton,
                 contentAvailable = state.details != null || state.items.isNotEmpty(),
             )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             LazyColumn(
                 state = listState,
                 contentPadding = PaddingValues(
@@ -209,10 +220,14 @@ fun TopicDetailScreen(
                     showInitialSkeleton -> {
                         item(key = "topic_header_skeleton") {
 <<<<<<< HEAD
+<<<<<<< HEAD
                             TopicHeaderCardSkeleton(modifier = Modifier.animateItem())
 =======
                             TopicHeaderCardSkeleton(modifier = asyncListItemMotion(listMotionPhase))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                            TopicHeaderCardSkeleton(modifier = asyncListItemMotion(listMotionPhase))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         }
                         items(
                             count = TOPIC_DETAIL_SKELETON_ITEM_COUNT,
@@ -221,10 +236,14 @@ fun TopicDetailScreen(
                         ) { _ ->
                             DynamicFeedSkeletonCard(
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 modifier = Modifier.animateItem(),
 =======
                                 modifier = asyncListItemMotion(listMotionPhase),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                modifier = asyncListItemMotion(listMotionPhase),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 blockColor = skeletonBlockColor,
                             )
                         }
@@ -299,10 +318,14 @@ fun TopicDetailScreen(
                             contentType = { _, _ -> TOPIC_DYNAMIC_CARD_CONTENT_TYPE }
                         ) { index, item ->
 <<<<<<< HEAD
+<<<<<<< HEAD
                             Box(modifier = Modifier.animateItem()) {
 =======
                             Box(modifier = asyncListItemMotion(listMotionPhase)) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                            Box(modifier = asyncListItemMotion(listMotionPhase)) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 DynamicCardV2(
                                     item = item,
                                     gifImageLoader = context.imageLoader,
@@ -665,6 +688,7 @@ private fun TopicHeaderCard(
                             .background(MaterialTheme.colorScheme.surfaceVariant)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             .appActionClickable(enabled = (creator?.uid ?: 0L) > 0L) {
                                 onUserClick(creator?.uid ?: 0L)
 =======
@@ -675,6 +699,10 @@ private fun TopicHeaderCard(
                             .appActionClickable(enabled = creator.uid > 0L) {
                                 onUserClick(creator.uid)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                            .appActionClickable(enabled = creator.uid > 0L) {
+                                onUserClick(creator.uid)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             },
                         contentScale = ContentScale.Crop
                     )

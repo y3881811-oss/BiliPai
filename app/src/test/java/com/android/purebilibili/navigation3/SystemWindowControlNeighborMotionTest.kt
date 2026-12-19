@@ -1,18 +1,27 @@
 package com.android.purebilibili.navigation3
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.animation.core.TargetBasedAnimation
 import androidx.compose.animation.core.VectorConverter
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.animation.core.TargetBasedAnimation
+import androidx.compose.animation.core.VectorConverter
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import org.junit.Assert.assertTrue
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import org.junit.Assert.assertTrue
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import org.junit.Test
 
 class SystemWindowControlNeighborMotionTest {
@@ -88,7 +97,10 @@ class SystemWindowControlNeighborMotionTest {
         assertNull(resolveSystemWindowNeighborDirection(source, Rect(150f, 135f, 190f, 175f), 24f))
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun sharedNeighborPressurePeaksAtMidpointAndClearsSmoothlyAtBothEndpoints() {
@@ -114,5 +126,8 @@ class SystemWindowControlNeighborMotionTest {
         assertTrue(samples.min() >= -0.001f)
         assertEquals(0f, samples.last(), 0.01f)
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

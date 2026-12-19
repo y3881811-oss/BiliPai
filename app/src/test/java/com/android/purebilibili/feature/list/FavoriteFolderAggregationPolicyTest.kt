@@ -7,10 +7,15 @@ import com.android.purebilibili.data.model.response.Upper
 import com.android.purebilibili.data.model.response.VideoItem
 import com.android.purebilibili.data.repository.FavoriteRequestException
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 import com.android.purebilibili.navigation3.resolveSystemWindowCardIdentity
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.navigation3.BiliPaiNavKey
+import com.android.purebilibili.navigation3.resolveSystemWindowCardIdentity
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import java.io.IOException
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -22,7 +27,10 @@ class FavoriteFolderAggregationPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun folderAndSeasonWithMatchingIdsHaveSeparateTransitionSources() {
         val folder = FavFolder(id = 0L, fid = 123L, mid = 45L, title = "收藏")
         val owned = favoriteFolderDetailKey(folder)
@@ -34,7 +42,10 @@ class FavoriteFolderAggregationPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun `subscribed folder keys separate collection types and retain fid identity`() {
         val folder = FavFolder(id = 12L, fid = 34L, type = 11)
 

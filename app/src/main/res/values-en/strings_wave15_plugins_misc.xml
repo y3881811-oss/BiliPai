@@ -146,10 +146,14 @@
     <string name="w15_ff_sec_keywords">Keyword Filters</string>
     <string name="w15_ff_zone_kw_title">Category Keywords</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w15_ff_zone_kw_sub">Filter by category name (tname), one per line, regex supported</string>
 =======
     <string name="w15_ff_zone_kw_sub">Filter by category name (tname), such as Mobile Games or Console Games—not titles or tags. One per line; regex supported</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="w15_ff_zone_kw_sub">Filter by category name (tname), such as Mobile Games or Console Games—not titles or tags. One per line; regex supported</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_ff_sec_users">Blocked Users &amp; Whitelist</string>
     <string name="w15_ff_whitelist_title">Whitelisted Creators</string>
     <string name="w15_ff_whitelist_sub">One UID per line; whitelisted creators bypass all filters</string>
@@ -625,6 +629,7 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_feed_badge_sub">Shows a badge on videos with sponsored segments in lists</string>
     <string name="w15_sb_sec_privacy">Community &amp; Privacy</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w15_sb_sec_privacy_sub">Submissions are opt-in and always prompt for confirmation</string>
     <string name="w15_sb_upload_skip">Report Skips</string>
     <string name="w15_sb_upload_skip_sub">Only sends anonymous UUID on remote skip; no history sent</string>
@@ -633,6 +638,8 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_user_id">Community User ID</string>
     <string name="w15_sb_user_id_sub_fmt">%1$s… · Attributes your segment submissions</string>
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_sb_sec_privacy_sub">Opt-in by default; every submission asks for confirmation</string>
     <string name="w15_sb_upload_skip">Report Skips</string>
     <string name="w15_sb_upload_skip_sub">Sends anonymous UUID on remote skips only; no watch history sent</string>
@@ -649,7 +656,10 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_user_stat_saved">Saved</string>
     <string name="w15_sb_user_stat_minutes_fmt">%1$d min</string>
     <string name="w15_sb_user_regen_hint">Regenerating replaces your local anonymous ID. Contributions and Wrapped from the old ID will not transfer; copy it first to back up.</string>
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_sb_user_read_err">Failed to read user stats</string>
     <string name="w15_sb_about_sec">About</string>
     <string name="w15_sb_local_lib_dialog">Local Segment Library</string>
@@ -695,7 +705,10 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_server_custom">Custom server</string>
     <string name="w15_sb_server_check">Test connection</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_sb_server_speedtest_all">Speed test all</string>
     <string name="w15_sb_server_speedtest_stop">Stop test</string>
     <string name="w15_sb_server_speedtest_progress_fmt">Testing (%1$d/%2$d)…</string>
@@ -744,7 +757,10 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_server_latency_ms_fmt">%1$d ms</string>
     <string name="w15_sb_server_ref_latency_fmt">~%1$d ms</string>
     <string name="w15_sb_server_testing_short">Testing…</string>
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_sb_server_backup_available">Backup available</string>
     <string name="w15_sb_server_primary_failed">%1$s. Select the backup server and save to switch.</string>
     <string name="w15_sb_server_fallback_note">Segment queries try the backup server when the primary has a connection or service failure.</string>
@@ -766,7 +782,10 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_color_reset_ok">Default color restored</string>
     <string name="w15_sb_share_stats_img">Share Stats Image</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_sb_share_short">Share</string>
     <string name="w15_sb_clear_history">Clear history</string>
     <string name="w15_sb_clear_history_q">Clear local skip stats?</string>
@@ -776,7 +795,10 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_copy_bvid">Copy BVID</string>
     <string name="w15_sb_bvid_copied">BVID copied</string>
     <string name="w15_sb_tap_for_detail">Tap a record to view details</string>
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_sb_today_saved">Saved Today</string>
     <string name="w15_sb_total_saved">Total Saved</string>
     <string name="w15_sb_skip_count_title">Skips</string>
@@ -895,6 +917,7 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_tw_privacy_note">All analysis stays strictly on-device.</string>
     <string name="w15_tw_clear_dialog_title">Clear Taste Profile</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w15_tw_clear_dialog_desc">Clear all local taste preferences and feedback?</string>
     <string name="w15_tw_cleared_msg">Cleared; watchlist will re-learn locally</string>
 =======
@@ -902,6 +925,11 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_tw_learning_disabled">Learning from playback is off. Existing data is kept until you clear it below.</string>
     <string name="w15_tw_cleared_msg">Local preferences and feedback cleared</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="w15_tw_clear_dialog_desc">Clear the current viewing account’s profile, the legacy shared profile and Not interested feedback shared with Home? This cannot be undone.</string>
+    <string name="w15_tw_learning_disabled">Learning from playback is off. Existing data is kept until you clear it below.</string>
+    <string name="w15_tw_cleared_msg">Local preferences and feedback cleared</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_tw_mode_relax">Chill Mode</string>
     <string name="w15_tw_mode_learn">Deep Focus Mode</string>
     <string name="w15_tw_basis">Recommendation Basis</string>
@@ -919,6 +947,10 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_tw_relax_summary">Prioritizes shorter, calmer, light content; lowers dense tutorials.</string>
     <string name="w15_tw_learn_summary">Prioritizes tutorials, science, tech, &amp; deep dives.</string>
     <string name="w15_bpx_exec_err">Extension failed</string>
+<<<<<<< HEAD
+=======
+    <string name="w15_bpx_callback_limit_fmt">Reached single-session interaction limit (%1$d)</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_bpx_sandbox_fmt">%1$s · Beta Extension</string>
     <string name="w15_bpx_copied_fmt">Copied: %1$s</string>
     <string name="w15_bpx_extract_title">Extension Digest</string>
@@ -1416,6 +1448,7 @@ Source: Aicu (not real-time, may be incomplete)</string>
     <string name="w15_ob_preset_rec_sub">MD3 System theme, native bar, 5 text tabs, light motion</string>
     <string name="w15_ob_preset_smooth">Smoothness First</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w15_ob_preset_smooth_sub">Native bar, disables card transition and shimmer animations</string>
     <string name="w15_ob_preset_saver">Data Saver</string>
     <string name="w15_ob_preset_saver_sub">Reduces thumbnail quality on cellular networks</string>
@@ -1425,6 +1458,8 @@ Source: Aicu (not real-time, may be incomplete)</string>
     <string name="w15_ob_s_nomotion">Disables expand transitions, live preview &amp; skeleton pulses</string>
     <string name="w15_ob_s_lowres">Uses lower-res covers in Data Saver mode</string>
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_ob_preset_smooth_sub">Native surfaces and bottom bar with continuous transitions and no skeleton animations</string>
     <string name="w15_ob_preset_saver">Data Saver</string>
     <string name="w15_ob_preset_saver_sub">Reduces cover quality on cellular networks</string>
@@ -1433,7 +1468,10 @@ Source: Aicu (not real-time, may be incomplete)</string>
     <string name="w15_ob_s_tabs">5 text-only top tabs on Home</string>
     <string name="w15_ob_s_nomotion">Enable continuous transitions and disable live previews and skeleton animations</string>
     <string name="w15_ob_s_lowres">Uses lower-resolution covers in Data Saver mode</string>
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_ua_title1">Open-Source &amp; Free</string>
     <string name="w15_ua_body1">Free open-source project for learning only. No commercial services; unaffiliated with Bilibili.</string>
     <string name="w15_ua_title2">No Promotion on Mainland Platforms</string>
@@ -1490,7 +1528,11 @@ Source: Aicu (not real-time, may be incomplete)</string>
     <string name="w15_scr_preview_cd">Screenshot preview</string>
     <string name="w15_scr_watermark_share">Share with BiliPai Watermark</string>
     <string name="w15_scr_attach_fmt">Includes: %1$s</string>
+<<<<<<< HEAD
     <string name="w15_scr_auto_header">Attaches client header banner</string>
+=======
+    <string name="w15_scr_auto_header">Overlays top Dynamic Island brand pill</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w15_generating_dots">Generating...</string>
     <string name="w15_wgt_quote_1">Take your time—great stories deserve quiet moments.</string>
     <string name="w15_wgt_quote_2">Pick a mealtime video or finish last night\'s podcast.</string>

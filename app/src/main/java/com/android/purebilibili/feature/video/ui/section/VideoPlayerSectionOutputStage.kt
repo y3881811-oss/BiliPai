@@ -9,9 +9,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.LaunchedEffect
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.runtime.LaunchedEffect
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
@@ -23,9 +27,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.delay
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import kotlinx.coroutines.delay
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -43,18 +51,26 @@ import com.android.purebilibili.core.ui.foldable.ReportActiveFoldableSurfaceView
 import com.android.purebilibili.core.ui.transition.LocalVideoCardTransitionBackgroundState
 import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackgroundPhase
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.anime4k.gl.Anime4KGLSurfaceView
 import com.android.purebilibili.feature.video.ambient.AmbientPresentation
 import com.android.purebilibili.feature.video.ambient.BindPlayerAmbient
 import com.android.purebilibili.feature.video.ambient.PlayerAmbientGlow
 import com.android.purebilibili.feature.video.player.MiniPlayerManager
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.screen.LocalCompanionVideoFillsWindow
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.feature.video.screen.LocalCompanionVideoFillsWindow
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.video.screen.LocalLargeScreenInWindowFullscreenMotion
 import com.android.purebilibili.feature.video.state.VideoPlayerState
 import com.android.purebilibili.feature.video.ui.components.VideoAspectRatio
@@ -90,9 +106,13 @@ internal class VideoPlayerOutputStageParams(
     val playerVisualWorkActive: Boolean,
     val hasCurrentOutputFrame: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val playing: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val playing: Boolean,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val hasCurrentOutputFrameState: MutableState<Boolean>,
     val outputHandoffFrame: ImageBitmap?,
     val outputHandoffFrameState: MutableState<ImageBitmap?>,
@@ -118,10 +138,14 @@ internal class VideoPlayerOutputStageParams(
     val playerViewState: MutableState<PlayerView?>,
     val measuredPlayerViewportSize: MutableState<IntSize>,
 <<<<<<< HEAD
+<<<<<<< HEAD
     val landscapeFullscreenViewport: MutableState<IntSize>?,
 =======
     val viewportPlacement: PlayerViewportPlacement,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val viewportPlacement: PlayerViewportPlacement,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val keepVideoPlaybackAwakeState: State<Boolean>,
     val anime4kFrameVisible: Boolean,
     val keepCoverForManualStart: Boolean,
@@ -210,6 +234,7 @@ internal fun VideoPlayerOutputStage(
         statusBarCollapseProgress = params.statusBarBackdrop?.collapseProgress,
         statusBarFrame = params.statusBarBackdrop?.ambientFrame,
 <<<<<<< HEAD
+<<<<<<< HEAD
     )
 
     // isPortraitFullscreen 不作为 key：退出竖屏全屏保留 PlayerView 实例，由上方
@@ -217,6 +242,8 @@ internal fun VideoPlayerOutputStage(
     // HDR/色彩元数据与纹理翻转维度仍触发重建。
     key(params.effectiveFlippedHorizontal, params.effectiveFlippedVertical, params.useTextureSurface) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         glassFrame = params.pageBackdropCapture.surfaceFrame,
         glassFeedbackVisible = params.pageBackdropCapture.feedbackVisible,
     )
@@ -253,7 +280,10 @@ internal fun VideoPlayerOutputStage(
         params.useTextureSurface,
         surfaceViewFullscreenKey,
     ) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val viewportAspectRatio = resolvePlayerViewportAspectRatio(
             isFullscreen = params.isFullscreen,
             selectedAspectRatio = params.currentAspectRatio,
@@ -280,9 +310,13 @@ internal fun VideoPlayerOutputStage(
             contentAlignment = Alignment.Center,
         ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             PlayerSurfaceGlassLayer(params.pageBackdropCapture)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            PlayerSurfaceGlassLayer(params.pageBackdropCapture)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val viewportLayout = remember(
                 containerViewportSize,
                 viewportAspectRatio,
@@ -329,10 +363,14 @@ internal fun VideoPlayerOutputStage(
                 videoHeight = playerVideoSize.height,
                 measuredPlayerViewportSize = params.measuredPlayerViewportSize,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 landscapeFullscreenViewport = params.landscapeFullscreenViewport,
 =======
                 viewportPlacement = params.viewportPlacement,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                viewportPlacement = params.viewportPlacement,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 isTransitionActive = isTransitionActiveState.value,
             )
 
@@ -371,6 +409,7 @@ internal fun VideoPlayerOutputStage(
                         .onSizeChanged { params.measuredPlayerViewportSize.value = it }
                         .then(
 <<<<<<< HEAD
+<<<<<<< HEAD
                             if (returnFrameCapture != null || params.landscapeFullscreenViewport != null) {
                                 Modifier.onGloballyPositioned { coordinates ->
                                     if (returnFrameCapture != null) miniMotionCoordinates[0] = coordinates
@@ -379,11 +418,16 @@ internal fun VideoPlayerOutputStage(
                                         params.landscapeFullscreenViewport?.value = size
                                     }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             if (returnFrameCapture != null || params.viewportPlacement.source == PlayerViewportSource.Placed) {
                                 Modifier.onGloballyPositioned { coordinates ->
                                     if (returnFrameCapture != null) miniMotionCoordinates[0] = coordinates
                                     params.viewportPlacement.onPlaced(coordinates.size)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 }
                             } else Modifier,
                         )
@@ -398,10 +442,14 @@ internal fun VideoPlayerOutputStage(
             )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
             params.outputHandoffFrame?.let { frame ->
 =======
             (portraitExitPreview(params) ?: params.outputHandoffFrame)?.let { frame ->
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            (portraitExitPreview(params) ?: params.outputHandoffFrame)?.let { frame ->
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 Image(
                     bitmap = frame,
                     contentDescription = null,
@@ -418,7 +466,10 @@ internal fun VideoPlayerOutputStage(
                 )
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             // HDR/杜比视界同窗切全屏重建 SurfaceView 期间，用缓存封面短暂垫底至新 Surface 首帧落画，消除黑闪。
             if (awaitingSurfaceRebuildFirstFrame && !params.hasCurrentOutputFrame && params.outputHandoffFrame == null) {
                 val rebuildCoverUrl = currentVideoInfo?.pic?.takeIf { it.isNotBlank() }
@@ -431,7 +482,10 @@ internal fun VideoPlayerOutputStage(
                     )
                 }
             }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
             if (params.isPlayerSurfaceReady && params.shouldUseAnime4kPipeline) {
                 VideoPlayerAnime4kSurfaceHost(

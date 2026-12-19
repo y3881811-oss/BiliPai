@@ -1,9 +1,13 @@
 package com.android.purebilibili.feature.video.ui.overlay
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.os.Build
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import android.os.Build
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -21,10 +25,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.blur
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.ui.draw.BlurredEdgeTreatment
+import androidx.compose.ui.draw.blur
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
@@ -37,22 +46,28 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.blur.BlurSurfaceType
 import com.android.purebilibili.core.ui.blur.hazeSourceCompat
 import com.android.purebilibili.core.ui.blur.rememberRecoverableHazeState
 import com.android.purebilibili.core.ui.blur.unifiedBlur
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import dev.chrisbanes.haze.blur.HazeBlurStyle
 import dev.chrisbanes.haze.blur.HazeColorEffect
 import kotlin.math.roundToInt
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 internal fun resolveVideoStatusBarAmbientHazeStyle(): HazeBlurStyle = HazeBlurStyle {
     backgroundColor(Color.Black)
     colorEffects(emptyList())
     blurRadius(24.dp)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal val VideoStatusBarAmbientBlurRadius: Dp = 24.dp
 
 internal fun shouldRenderInlineStatusBarBlur(sdkInt: Int = Build.VERSION.SDK_INT): Boolean =
@@ -62,7 +77,10 @@ internal fun resolveVideoStatusBarAmbientHazeStyle(): HazeBlurStyle = HazeBlurSt
     backgroundColor(Color.Black)
     colorEffects(emptyList())
     blurRadius(VideoStatusBarAmbientBlurRadius)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     noiseFactor(0f)
     fallbackColorEffect(HazeColorEffect.tint(Color.Black))
 }
@@ -112,12 +130,16 @@ internal fun ImmersiveAmbientLetterboxBackdrop(
 ) {
     if (height.value <= 0f) return
 <<<<<<< HEAD
+<<<<<<< HEAD
     val currentAmbientFrame = if (useAmbientHaze) ambientFrame?.value else null
     val hazeState = rememberRecoverableHazeState()
     val colorFaithfulHazeStyle = remember { resolveVideoStatusBarAmbientHazeStyle() }
 =======
     val currentAmbientFrame = if (useAmbientHaze && shouldRenderInlineStatusBarBlur()) ambientFrame?.value else null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val currentAmbientFrame = if (useAmbientHaze && shouldRenderInlineStatusBarBlur()) ambientFrame?.value else null
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     var stripBoundsInWindow by remember { mutableStateOf<Rect?>(null) }
 
     Box(
@@ -126,6 +148,7 @@ internal fun ImmersiveAmbientLetterboxBackdrop(
             .height(height)
             .onGloballyPositioned { stripBoundsInWindow = it.boundsInWindow() }
 <<<<<<< HEAD
+<<<<<<< HEAD
             // Haze renders through an offscreen effect. Keep that render target inside the
             // letterbox rectangle; otherwise some GPUs expose its tiled edge as a diagonal,
             // stair-stepped overlay on top of the adjacent SurfaceView video.
@@ -133,6 +156,10 @@ internal fun ImmersiveAmbientLetterboxBackdrop(
             // Keep the blurred render target inside the letterbox rectangle so GPU edges
             // cannot bleed onto the adjacent SurfaceView video.
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            // Keep the blurred render target inside the letterbox rectangle so GPU edges
+            // cannot bleed onto the adjacent SurfaceView video.
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .clipToBounds()
             .background(Color.Black),
     ) {
@@ -143,6 +170,7 @@ internal fun ImmersiveAmbientLetterboxBackdrop(
                 stripBounds = stripBoundsInWindow,
                 videoBounds = videoBoundsInWindow?.invoke(),
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
             when {
                 // 几何映射：surface 与条重叠时（沉浸模式下视频顶到屏幕最上沿），
@@ -172,6 +200,8 @@ internal fun ImmersiveAmbientLetterboxBackdrop(
                             .hazeSourceCompat(hazeState),
                     )
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             // 直接对本条内容做本地 GPU 高斯模糊，转场期与缩放期间不依赖 Chrome Backdrop 录制。
             Box(
                 modifier = Modifier
@@ -206,12 +236,16 @@ internal fun ImmersiveAmbientLetterboxBackdrop(
                             modifier = Modifier.fillMaxSize(),
                         )
                     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
             }
             Box(
                 modifier = Modifier
                     .fillMaxSize()
+<<<<<<< HEAD
 <<<<<<< HEAD
                     .unifiedBlur(
                         hazeState = hazeState,
@@ -223,6 +257,8 @@ internal fun ImmersiveAmbientLetterboxBackdrop(
                     )
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     .background(Color.Black.copy(alpha = 0.34f)),
             )
         }

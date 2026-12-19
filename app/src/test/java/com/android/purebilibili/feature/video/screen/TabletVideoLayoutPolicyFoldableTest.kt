@@ -39,6 +39,7 @@ class TabletVideoLayoutPolicyFoldableTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun cinemaLayoutHidesCurtainOnTabletop() {
         val policy = resolveTabletCinemaLayoutPolicy(
             widthDp = 1280,
@@ -66,6 +67,8 @@ class TabletVideoLayoutPolicyFoldableTest {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun halfOpenedPosturesDisableVideoDetailSharedElementMorph() {
         assertTrue(shouldUseVideoDetailSharedElementMorph(AdaptiveFoldPosture.Flat))
         assertFalse(shouldUseVideoDetailSharedElementMorph(AdaptiveFoldPosture.Book))

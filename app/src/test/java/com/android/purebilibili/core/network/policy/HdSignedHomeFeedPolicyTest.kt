@@ -10,6 +10,7 @@ class HdSignedHomeFeedPolicyTest {
         val host = "app.bilibili.com"
         val path = "/x/v2/feed/index"
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertTrue(isHdSignedHomeFeedRequest(host, path, "android_i"))
         assertFalse(isHdSignedHomeFeedRequest(host, path, "android"))
         assertFalse(isHdSignedHomeFeedRequest(host, path, "android_hd"))
@@ -17,12 +18,17 @@ class HdSignedHomeFeedPolicyTest {
         assertFalse(isHdSignedHomeFeedRequest(host, "$path/story", "android_i"))
         assertFalse(isHdSignedHomeFeedRequest("api.bilibili.com", path, "android_i"))
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         assertTrue(isHdSignedHomeFeedRequest(host, path, "android_hd"))
         assertFalse(isHdSignedHomeFeedRequest(host, path, "android"))
         assertFalse(isHdSignedHomeFeedRequest(host, path, "android_i"))
         assertFalse(isHdSignedHomeFeedRequest(host, path, null))
         assertFalse(isHdSignedHomeFeedRequest(host, "$path/story", "android_hd"))
         assertFalse(isHdSignedHomeFeedRequest("api.bilibili.com", path, "android_hd"))
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 }

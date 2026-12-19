@@ -238,6 +238,7 @@ internal fun AudioNowPlayingBar(
         val sharedBarSource = if (nativeBarLayer != null && state.bvid.isNotBlank()) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             com.android.purebilibili.navigation3.rememberNavigationSharedContainerSource(state.bvid)
         } else null
         val snapshotScope = key(state.bvid, sourceRoute) { rememberCoroutineScope() }
@@ -248,6 +249,8 @@ internal fun AudioNowPlayingBar(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             com.android.purebilibili.navigation3.rememberNavigationSharedContainerSource(
                 com.android.purebilibili.navigation3.NowPlayingSharedIdentity(state.bvid, state.cid),
             )
@@ -258,9 +261,12 @@ internal fun AudioNowPlayingBar(
         var freezeSourceLayer by remember(state.bvid, state.cid, sourceRoute) { mutableStateOf(false) }
         var pendingSourceFrame by remember(state.bvid, state.cid, sourceRoute) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             mutableStateOf<CompletableDeferred<Unit>?>(null)
         }
         val barCoordsRef = remember { arrayOfNulls<LayoutCoordinates>(1) }
@@ -277,6 +283,7 @@ internal fun AudioNowPlayingBar(
         val dismissAfterCancel by rememberUpdatedState(onDismiss)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         var cancelDissolving by remember(state.bvid) { mutableStateOf(false) }
         var dissolveContentHidden by remember(state.bvid) { mutableStateOf(false) }
 =======
@@ -287,6 +294,10 @@ internal fun AudioNowPlayingBar(
         var cancelDissolving by remember(state.bvid, state.cid) { mutableStateOf(false) }
         var dissolveContentHidden by remember(state.bvid, state.cid) { mutableStateOf(false) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        var cancelDissolving by remember(state.bvid, state.cid) { mutableStateOf(false) }
+        var dissolveContentHidden by remember(state.bvid, state.cid) { mutableStateOf(false) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         var dissolveEffectView by remember { mutableStateOf<ThanosEffectView?>(null) }
 
         fun finishCancelDissolveCleanup() {
@@ -358,6 +369,7 @@ internal fun AudioNowPlayingBar(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         LaunchedEffect(artworkGate.active, cancelDissolving, state.bvid) {
 =======
         LaunchedEffect(artworkGate.active, cancelDissolving, state.bvid, state.cid) {
@@ -365,6 +377,9 @@ internal fun AudioNowPlayingBar(
 =======
         LaunchedEffect(artworkGate.active, cancelDissolving, state.bvid, state.cid) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        LaunchedEffect(artworkGate.active, cancelDissolving, state.bvid, state.cid) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             // 关闭已开始而窗口不再呈现时，直接结束粒子和截图任务，不能在后台逐帧运行。
             if (!artworkGate.active && cancelDissolving) {
                 cancelCaptureJob[0]?.cancel()
@@ -374,6 +389,7 @@ internal fun AudioNowPlayingBar(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         DisposableEffect(state.bvid) {
 =======
         DisposableEffect(state.bvid, state.cid) {
@@ -381,6 +397,9 @@ internal fun AudioNowPlayingBar(
 =======
         DisposableEffect(state.bvid, state.cid) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        DisposableEffect(state.bvid, state.cid) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             onDispose {
                 cancelCaptureJob[0]?.cancel()
                 dissolveEffectView?.dispose()
@@ -452,12 +471,16 @@ internal fun AudioNowPlayingBar(
             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             if (!CardPositionManager.isActiveVideoCardPixelOwner(sourceOwner)) return
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
             if (!CardPositionManager.isActiveVideoCardPixelOwner(sourceOwner)) return
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            if (!CardPositionManager.isActiveVideoCardPixelOwner(sourceOwner)) return
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             if (sharedBarSource != null && capturedBitmap != null &&
                 capturedBitmap.width > 1 && capturedBitmap.height > 1
             ) {
@@ -469,6 +492,7 @@ internal fun AudioNowPlayingBar(
             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             if (CardPositionManager.isActiveVideoCardPixelOwner(sourceOwner)) {
                 onExpand(true)
             }
@@ -478,6 +502,9 @@ internal fun AudioNowPlayingBar(
 =======
             onExpand(true)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            onExpand(true)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
         val handleExpand = nowPlayingBarExpand@{
             if (onCompactClick != null) {

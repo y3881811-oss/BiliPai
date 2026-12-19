@@ -132,6 +132,7 @@ private fun getOrCreateAndroidDnsCache(): DnsCache {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 /** 默认网络、DNS 或代理切换后，旧线路的传输记录不再适用。 */
 fun currentNetworkDnsGeneration(): Long = sharedAppDnsCache.currentGeneration()
@@ -142,6 +143,11 @@ fun currentNetworkDnsGeneration(): Long = sharedAppDnsCache.currentGeneration()
 fun currentNetworkDnsGeneration(): Long = sharedAppDnsCache.currentGeneration()
 
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+/** 默认网络、DNS 或代理切换后，旧线路的传输记录不再适用。 */
+fun currentNetworkDnsGeneration(): Long = sharedAppDnsCache.currentGeneration()
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 fun clearAppDnsCache() {
     sharedAppDnsCache.clear()
     sharedAndroidDnsCache?.evictAll()

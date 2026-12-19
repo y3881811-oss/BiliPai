@@ -14,7 +14,10 @@ class AmbientFramePolicyTest {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     @Test fun glassBoostIsLimitedToVisibleConsumersAndRespectsPowerSaving() {
         val edge = ambientSampleEdge(glass = true, glow = false, saving = false)
         assertEquals(160 to 90, ambientSampleSize(1920, 1080, edge))
@@ -45,7 +48,10 @@ class AmbientFramePolicyTest {
         assertEquals(250L, ambientIntervalMs(false, false, true, glass = true, interactionRateHz = 30f))
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     @Test fun defaultsAndIntervalsKeepLegacySamplingAndLimitGlow() {
         assertFalse(AmbientSettings().enabled)
         assertEquals(0.30f, AmbientSettings().opacity)

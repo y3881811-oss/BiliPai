@@ -1,15 +1,27 @@
 #!/usr/bin/env node
 /**
+<<<<<<< HEAD
  * BiliPai Extension 2.0 (.bpx v1) 零依赖静态合规体检工具
  *
  * 用法:
  *   node plugins/tools/validate-bpx.mjs <文件或目录> [--json]
  */
+=======
+ * BiliPai Extension 2.0 (.bpx v1/v2) 零依赖静态合规体检工具
+ *
+ * 用法:
+ *   node plugins/tools/validate-bpx.mjs <文件或目录> [--json] [--target-app-code=686]
+ */
+import { fileURLToPath } from 'node:url'
+import { isVersionCode } from './bpx-capabilities.mjs'
+import { inspectBpxSource } from './bpx-validation.mjs'
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import zlib from 'node:zlib'
 
+<<<<<<< HEAD
 const ALLOWED_SLOTS = new Set([
   'feed.pipe',
   'detail.companion',
@@ -256,10 +268,18 @@ export function validateBpxContent(rawSource, fileLabel = '<stdin>') {
     issues.push({ severity: 'error', code: 'REDOS_RISK', message: '检测到嵌套量词高危回溯正则', hint: '改用有界字符类避免卡死线程' })
   }
 
+=======
+export function validateBpxContent(rawSource, fileLabel = '<stdin>', targetAppVersionCode) {
+  const report = inspectBpxSource(rawSource, fileLabel, targetAppVersionCode)
+  if (!report.manifest) return report
+  const trimmed = rawSource.trim()
+  const { format } = report
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
   const sha256 = crypto.createHash('sha256').update(trimmed, 'utf8').digest('hex')
   const deflated = zlib.deflateRawSync(Buffer.from(trimmed, 'utf8'))
   const payload = deflated.toString('base64url')
   const previewUri = `bilipai://ext/preview?v=1&f=${format}&c=deflate&payload=${payload}`
+<<<<<<< HEAD
   const errors = issues.filter((i) => i.severity === 'error')
 
   return {
@@ -273,6 +293,14 @@ export function validateBpxContent(rawSource, fileLabel = '<stdin>') {
     withinQrBudget: deflated.byteLength <= 2048,
     previewUri: deflated.byteLength <= 2048 ? previewUri : null,
     issues
+=======
+  return {
+    ...report,
+    sha256,
+    compressedBytes: deflated.byteLength,
+    withinQrBudget: deflated.byteLength <= 2048,
+    previewUri: report.ok && deflated.byteLength <= 2048 ? previewUri : null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
   }
 }
 
@@ -288,18 +316,33 @@ function collectTargets(targetPath) {
   return out.sort()
 }
 
+<<<<<<< HEAD
 if (import.meta.url === `file://${process.argv[1]}`) {
+=======
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
   const args = process.argv.slice(2)
   const jsonOutput = args.includes('--json')
   const targetArg = args.find((a) => !a.startsWith('--'))
 
+<<<<<<< HEAD
   if (!targetArg) {
     console.error('用法: node plugins/tools/validate-bpx.mjs <文件或目录> [--json]')
+=======
+  const target = args.find(a => a === '--target-app-code' || a.startsWith('--target-app-code='))
+  const targetCode = target === undefined ? undefined : Number(target.split('=')[1])
+  if (!targetArg || (targetCode !== undefined && !isVersionCode(targetCode))) {
+    console.error('用法: node plugins/tools/validate-bpx.mjs <文件或目录> [--json] [--target-app-code=686]')
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     process.exit(2)
   }
 
   const files = collectTargets(path.resolve(targetArg))
+<<<<<<< HEAD
   const results = files.map((f) => validateBpxContent(fs.readFileSync(f, 'utf8'), path.relative(process.cwd(), f)))
+=======
+  const results = files.map((f) => validateBpxContent(fs.readFileSync(f, 'utf8'), path.relative(process.cwd(), f), targetCode))
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
   const allOk = results.length > 0 && results.every((r) => r.ok)
 
   if (jsonOutput) {
@@ -307,9 +350,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   } else {
     for (const r of results) {
       const badge = r.ok ? '✅ PASS' : '❌ FAIL'
+<<<<<<< HEAD
       console.log(`${badge}  ${r.file}  (${r.manifest?.id || 'unknown'} · 压缩后 ${r.compressedBytes ?? '-'} B)`)
       for (const it of r.issues) {
         console.log(`   [${it.severity.toUpperCase()}:${it.code}] ${it.message} -> ${it.hint}`)
+=======
+      console.log(`${badge}  ${r.file}  (${r.manifest?.id || 'unknown'} · 最低版本码 ${r.minAppVersionCode ?? '-'} · 压缩后 ${r.compressedBytes ?? '-'} B)`)
+      for (const it of r.issues) {
+        console.log(`   [${it.severity.toUpperCase()}:${it.code}] ${it.message}${it.hint ? ' → ' + it.hint : ''}`)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
       }
     }
     console.log(`\n共体检 ${results.length} 个扩展包，结果：${allOk ? '全部通过' : '存在未通过项'}`)

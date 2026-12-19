@@ -49,6 +49,7 @@ class SettingsPageBlurPreferenceStructureTest {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     @Test
     fun miuixSettingsPageUsesUpstreamSurfaceIndependentlyFromGlassChrome() {
         val scaffold = locate(
@@ -62,6 +63,8 @@ class SettingsPageBlurPreferenceStructureTest {
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private fun locate(path: String): File {
         return listOf(File(path), File("app/$path"))
             .firstOrNull { it.exists() }

@@ -187,6 +187,7 @@ private val OptionVerticalPadding = 12.dp
 private const val MenuLensScale = 0.5f
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 一次弹窗形变的实时状态：阶段、时钟与几何输入（窗口坐标系，像素）。 */
 @Stable
 internal class PopupMorphState {
@@ -381,6 +382,8 @@ internal class PopupMorphState {
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /**
  * 页面与播放器的同窗玻璃菜单宿主。
  *
@@ -500,10 +503,14 @@ private fun AppGlassPopupContentHost(
     // 播放器背景只覆盖媒体视口；先铺完整页面，再叠加排除控件的视频层，
     // 让越过播放器边界的菜单继续采样详情、列表及窄窗口中的实际内容。
 <<<<<<< HEAD
+<<<<<<< HEAD
     val playerBackdrop = request?.menu?.backdrop
 =======
     val playerBackdrop = request?.menu?.backdrop?.invoke()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val playerBackdrop = request?.menu?.backdrop?.invoke()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val menuBackdrop = if (playerBackdrop != null) {
         com.android.purebilibili.feature.home.components.liquid.rememberCombinedBackdrop(
             source.backdrop,
@@ -539,10 +546,14 @@ private fun AppGlassPopupContentHost(
                     controller = controller,
                     backdrop = menuBackdrop,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     backdropReady = source.isReady,
 =======
                     backdropReady = playerBackdrop != null || source.isReady,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    backdropReady = playerBackdrop != null || source.isReady,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     onFinished = finishPopup,
                     bottomInset = bottomInset,
                 )
@@ -878,9 +889,13 @@ internal class AppGlassChoicePopupController(
         request?.carriedPress?.attach(null)
         restoreSource()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         morph.forceResetLifecycle()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        morph.forceResetLifecycle()
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         request = null
         menuOwner = null
         rows.clear()
@@ -901,6 +916,7 @@ private fun AppGlassChoicePopupOverlay(
 ) {
     val morph = controller.morph
     val menuFocus = remember(request) { FocusRequester() }
+<<<<<<< HEAD
 <<<<<<< HEAD
     val inputModeManager = LocalInputModeManager.current
     LaunchedEffect(request, inputModeManager.inputMode) {
@@ -925,6 +941,8 @@ private fun AppGlassChoicePopupOverlay(
         !com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current
     val latestBackdropReady by rememberUpdatedState(backdropReady)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     PopupFocusAndBackEffect(
         request = request,
         morph = morph,
@@ -933,7 +951,10 @@ private fun AppGlassChoicePopupOverlay(
     )
     val reduceMotion = com.android.purebilibili.core.ui.LocalSystemReduceMotion.current ||
         !com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val latestMotionReduced by rememberUpdatedState(reduceMotion)
     LaunchedEffect(controller, request, morph.settledGeneration) {
         val generation = morph.settledGeneration
@@ -956,10 +977,14 @@ private fun AppGlassChoicePopupOverlay(
     LaunchedEffect(controller, request, morph.session) {
         val session = morph.session
 <<<<<<< HEAD
+<<<<<<< HEAD
         snapshotFlow { latestBackdropReady }.first { it }
 =======
         // 录制可能因窗口或预算暂停，开合只依赖卡片几何。
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        // 录制可能因窗口或预算暂停，开合只依赖卡片几何。
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         snapshotFlow { morph.card }.first { !it.isEmpty }
         if (session != morph.session || controller.request !== request) return@LaunchedEffect
         val durationScale = if (latestMotionReduced) 0f else currentCoroutineContext()[MotionDurationScale]?.scaleFactor ?: 1f
@@ -987,6 +1012,7 @@ private fun AppGlassChoicePopupOverlay(
             .padding(bottom = bottomInset)
             .windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime))
 <<<<<<< HEAD
+<<<<<<< HEAD
             .focusRequester(menuFocus)
             .focusProperties { onExit = { cancelFocusChange() } }
             .focusGroup()
@@ -1006,13 +1032,18 @@ private fun AppGlassChoicePopupOverlay(
                     Modifier
                 }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .popupOverlayFocusAndDismiss(
                 menuFocus = menuFocus,
                 title = request.title,
                 opening = morph.opening,
                 onBackNavigation = controller::requestBackNavigation,
                 onUserDismiss = controller::requestUserDismiss,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             ),
     ) {
         val density = LocalDensity.current
@@ -1074,9 +1105,13 @@ private fun AppGlassChoicePopupOverlay(
                     request = request,
                     backdrop = backdrop,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     backdropReady = backdropReady,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    backdropReady = backdropReady,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     tuning = tuning,
                     morph = morph,
                     controller = controller,
@@ -1155,6 +1190,7 @@ private fun AppGlassChoicePopupPlacement(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 private fun PopupMorphState.frameAt(time: Float, radius: Float, density: Float): AppGlassPopupFrame {
     val start = openStartFrame?.takeUnless { it.rect.isEmpty }
     val close = closeStartFrame?.takeUnless { it.rect.isEmpty }
@@ -1191,6 +1227,8 @@ private fun PopupMorphState.frameAt(time: Float, radius: Float, density: Float):
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 正文与玻璃共用按压和每轴拖拽缩放，光学层保留固定的窗口空间采样。 */
 private fun GraphicsLayerScope.applyPopupContentFrame(morph: PopupMorphState, radius: Float, density: Float) {
     val card = morph.card
@@ -1218,10 +1256,14 @@ private fun GraphicsLayerScope.applyPopupContentFrame(morph: PopupMorphState, ra
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 private fun Modifier.popupSurfaceEnvelope(morph: PopupMorphState, density: Float): Modifier = layout { measurable, constraints ->
 =======
 internal fun Modifier.popupSurfaceEnvelope(morph: PopupMorphState, density: Float): Modifier = layout { measurable, constraints ->
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+internal fun Modifier.popupSurfaceEnvelope(morph: PopupMorphState, density: Float): Modifier = layout { measurable, constraints ->
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val card = morph.card
     val envelope = morph.envelopeCard()
     val bounds = if (card.isEmpty) Rect(Offset.Zero, Size(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat()))
@@ -1237,10 +1279,14 @@ internal fun Modifier.popupSurfaceEnvelope(morph: PopupMorphState, density: Floa
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 private class PopupSurfaceShape(private val outline: Outline) : Shape {
 =======
 internal class PopupSurfaceShape(private val outline: Outline) : Shape {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+internal class PopupSurfaceShape(private val outline: Outline) : Shape {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline = outline
 }
 
@@ -1294,9 +1340,13 @@ private fun AppGlassChoicePopupCard(
     request: AppSingleChoicePopupRequest,
     backdrop: Backdrop,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     backdropReady: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    backdropReady: Boolean,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     tuning: LiquidGlassTuning,
     morph: PopupMorphState,
     controller: AppGlassChoicePopupController,
@@ -1307,10 +1357,13 @@ private fun AppGlassChoicePopupCard(
     val cornerRadiusPx = with(density) { PopupCornerRadius.toPx() }
     val densityScale = density.density
 <<<<<<< HEAD
+<<<<<<< HEAD
     val outlineCache = remember { PopupSurfaceOutlineCache() }
     val lensCache = remember { PopupSurfaceLensCache() }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // 源控件与正文独立缓存；半径变化仍逐帧更新，不量化动画或更改采样边界。
     val sourceBlurCache = remember(request) { BlurRenderEffectCache() }
     val contentBlurCache = remember(request) { BlurRenderEffectCache() }
@@ -1393,15 +1446,19 @@ private fun AppGlassChoicePopupCard(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val materialLayer: GraphicsLayerScope.() -> Unit = remember(morph, cornerRadiusPx, densityScale) {
         { alpha = if (morph.card.isEmpty) 0f else morph.frame(cornerRadiusPx, densityScale).surfaceAlpha }
     }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val lowBlurBudget = isLowBlurBudgetForced()
     val popupPalette = rememberGlassPopupPalette()
     val themeFrosted = popupPalette == com.android.purebilibili.core.store.home.GlassPopupPalette.THEME_FROSTED
     val paletteColors = androidx.compose.material3.MaterialTheme.colorScheme
+<<<<<<< HEAD
 <<<<<<< HEAD
 
     val lensIntensity = if (lowBlurBudget) 0f else (tuning.contentDistortionScale * MenuLensScale).coerceIn(0f, 1.8f)
@@ -1412,6 +1469,8 @@ private fun AppGlassChoicePopupCard(
     val blurRadiusPx = with(density) {
         (if (lowBlurBudget) 6.dp else if (interactivePanel && !themeFrosted) 24.dp else AppGlassPopupBackdropBlur).toPx()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val lensIntensity = if (lowBlurBudget) 0f else (tuning.contentDistortionScale * MenuLensScale).coerceIn(0f, 1.8f)
     val shouldDrawLens = lensIntensity > 0.001f
     val blurRadiusPx = with(density) {
@@ -1421,7 +1480,10 @@ private fun AppGlassChoicePopupCard(
             interactivePanel -> 12.dp
             else -> 8.dp
         }.toPx()
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
     val refractionHeightPx = with(density) { (tuning.refractionHeight * MenuLensScale).dp.toPx() }
     val refractionAmountPx = with(density) { (tuning.refractionAmount * MenuLensScale).dp.toPx() }
@@ -1431,6 +1493,7 @@ private fun AppGlassChoicePopupCard(
         darkTheme = isDark,
         lowBlurBudget = false,
         interactivePanel = interactivePanel,
+<<<<<<< HEAD
 <<<<<<< HEAD
         mediaBackdrop = request.menu?.backdrop != null,
         tuning = tuning,
@@ -1481,11 +1544,16 @@ private fun AppGlassChoicePopupCard(
         block
     }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         mediaBackdrop = request.menu?.backdrop?.invoke() != null,
         tuning = tuning,
     )
     val materialBlur = com.android.purebilibili.feature.home.components.rememberMaterialBackdropBlur(tuning)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val settleReducedMotion = com.android.purebilibili.core.ui.LocalSystemReduceMotion.current ||
         !com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current
 
@@ -1510,6 +1578,7 @@ private fun AppGlassChoicePopupCard(
                     animateSettled = !settleReducedMotion,
                 )
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
             .then(
                 if (morph.opening) {
@@ -1689,6 +1758,8 @@ private fun AppGlassChoicePopupCard(
             )
         }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .popupDragHighlightObserver(
                 opening = morph.opening,
                 morph = morph,
@@ -1726,7 +1797,10 @@ private fun AppGlassChoicePopupCard(
             panelSurfaceSource = panelSurfaceSource,
             modifier = Modifier.matchParentSize(),
         )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val sourceLayer = request.sourceLayer?.takeUnless { it.isReleased }
         val sourceBounds = request.menu?.sourceBounds?.invoke() ?: request.controlBoundsInWindow
         if (sourceLayer != null && sourceBounds != null && (!request.centered || interactivePanel)) {
@@ -1898,6 +1972,7 @@ private fun AppGlassChoicePopupCard(
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 private fun popupRectApproximatelyEquals(a: Rect, b: Rect, tolerancePx: Float = 1f): Boolean =
     kotlin.math.abs(a.left - b.left) <= tolerancePx &&
@@ -1913,3 +1988,5 @@ private fun lerpPopupRect(from: Rect, to: Rect, fraction: Float): Rect = Rect(
 )
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

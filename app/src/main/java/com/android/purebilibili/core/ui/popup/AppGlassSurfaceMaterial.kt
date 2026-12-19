@@ -2,12 +2,18 @@ package com.android.purebilibili.core.ui.popup
 
 import androidx.compose.foundation.border
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier
 import com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier
 import com.android.purebilibili.feature.home.components.LocalLiquidGlassRenderConfig
 import com.android.purebilibili.feature.home.components.rememberMaterialBackdropBlur
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -102,7 +108,10 @@ internal fun Modifier.appGlassDrawerSurface(
     )
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 // 菜单与播放器提示共用磨砂采样，轮廓、折射和遮色仍由各自容器决定。
 internal fun BackdropEffectScope.applyPopupFrost(
@@ -164,4 +173,7 @@ internal fun Modifier.gestureGlassPopupSurface(
         onDrawSurface = { drawRect(surface) },
     ).border(0.7.dp, (if (darkTheme) Color.White else Color.Black).copy(alpha = 0.16f), shape)
 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

@@ -10,6 +10,7 @@ import android.content.ClipboardManager
 import android.content.Context
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -23,6 +24,10 @@ import android.os.Build
 import android.content.pm.PackageManager
 import android.os.Build
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import android.content.pm.PackageManager
+import android.os.Build
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
@@ -85,6 +90,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -93,6 +99,10 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -122,6 +132,7 @@ fun CustomPushSettingsScreen(onBack: () -> Unit) {
     var pendingImportedConfig by remember { mutableStateOf<ImportedPushConfig?>(null) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     var pendingTestEncrypted by remember { mutableStateOf<Boolean?>(null) }
 
     fun refreshEnvironment() {
@@ -131,6 +142,8 @@ fun CustomPushSettingsScreen(onBack: () -> Unit) {
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     var pendingTestEncrypted by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Boolean?>(null) }
 
     suspend fun refreshEnvironment() {
@@ -141,9 +154,12 @@ fun CustomPushSettingsScreen(onBack: () -> Unit) {
         distributors = installed
         fcmAvailability = availability
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     fun copyToClipboard(label: String, text: String) {
@@ -152,6 +168,7 @@ fun CustomPushSettingsScreen(onBack: () -> Unit) {
         AppStatusPillBus.showOrToast(context, context.getString(R.string.w8s_push_copied_format, label))
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     fun openSystemNotificationSettings() {
@@ -175,6 +192,8 @@ fun CustomPushSettingsScreen(onBack: () -> Unit) {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun hasNotificationPermission(): Boolean {
         return Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
             ContextCompat.checkSelfPermission(
@@ -239,12 +258,16 @@ fun CustomPushSettingsScreen(onBack: () -> Unit) {
     fun refreshFcmToken() {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         if (isFcmFetching) return
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
         if (isFcmFetching) return
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        if (isFcmFetching) return
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         scope.launch {
             isFcmFetching = true
             try {
@@ -258,12 +281,15 @@ fun CustomPushSettingsScreen(onBack: () -> Unit) {
                 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             } catch (cancellation: CancellationException) {
                 throw cancellation
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             } finally {
                 isFcmFetching = false
             }
@@ -322,11 +348,14 @@ fun CustomPushSettingsScreen(onBack: () -> Unit) {
         PushConfigStore.ensureInitialized(context)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         refreshEnvironment()
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     LaunchedEffect(config.unifiedPushEndpoint) {
@@ -340,6 +369,7 @@ fun CustomPushSettingsScreen(onBack: () -> Unit) {
             if (event == Lifecycle.Event.ON_RESUME) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 refreshEnvironment()
 =======
                 scope.launch { refreshEnvironment() }
@@ -347,6 +377,9 @@ fun CustomPushSettingsScreen(onBack: () -> Unit) {
 =======
                 scope.launch { refreshEnvironment() }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                scope.launch { refreshEnvironment() }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -449,6 +482,7 @@ fun CustomPushSettingsScreen(onBack: () -> Unit) {
                             onClick = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 refreshEnvironment()
                                 statusMessage = if (distributors.isEmpty()) {
                                     context.getString(R.string.w8s_push_rescan_none)
@@ -457,6 +491,8 @@ fun CustomPushSettingsScreen(onBack: () -> Unit) {
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 scope.launch {
                                     refreshEnvironment()
                                     statusMessage = if (distributors.isEmpty()) {
@@ -465,9 +501,12 @@ fun CustomPushSettingsScreen(onBack: () -> Unit) {
                                         context.getString(R.string.w8s_push_detected_count, distributors.size)
                                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 }
                             },
                             iconTint = AppContentColors.secondaryText(),
@@ -642,6 +681,7 @@ fun CustomPushSettingsScreen(onBack: () -> Unit) {
                     subtitle = stringResource(R.string.w8s_push_channels_sub),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     onClick = ::openSystemNotificationSettings,
 =======
                     onClick = { openSystemNotificationSettings(context) },
@@ -649,6 +689,9 @@ fun CustomPushSettingsScreen(onBack: () -> Unit) {
 =======
                     onClick = { openSystemNotificationSettings(context) },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    onClick = { openSystemNotificationSettings(context) },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     iconTint = AppContentColors.secondaryText(),
                 )
                 AppPreferenceDivider()

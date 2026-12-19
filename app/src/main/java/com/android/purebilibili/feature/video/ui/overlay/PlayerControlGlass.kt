@@ -2,9 +2,13 @@ package com.android.purebilibili.feature.video.ui.overlay
 
 import androidx.compose.foundation.background
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.border
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.foundation.border
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -22,15 +26,22 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.platform.LocalDensity
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.ui.platform.LocalDensity
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.LocalSystemReduceMotion
 import com.android.purebilibili.core.ui.blur.rememberContinuousBackdrop
 import com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier
@@ -39,7 +50,10 @@ import com.android.purebilibili.feature.home.components.rememberMaterialBackdrop
 import com.android.purebilibili.feature.video.ui.section.playerBackdropRecordingAllowed
 import top.yukonga.miuix.kmp.blur.BackdropEffectScope
 import top.yukonga.miuix.kmp.blur.drawBackdrop
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.components.LocalElasticPressEnabled
 import com.android.purebilibili.core.ui.components.LocalAppTopBarIconDecorationEnabled
 import com.android.purebilibili.core.ui.components.LocalAppIconButtonGlassSurfaceProvided
@@ -53,9 +67,12 @@ import top.yukonga.miuix.kmp.blur.Backdrop
 private val LocalPlayerGlassGroupSurface = compositionLocalOf { false }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 private val LocalPlayerControlBackdrop = compositionLocalOf<Backdrop?> { null }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal val LocalPlayerControlGlassEnabled = compositionLocalOf { false }
 internal val LocalPlayerLevelGestureActive = compositionLocalOf { false }
 
@@ -64,11 +81,14 @@ internal val LocalPlayerPageBackdrop = compositionLocalOf<Backdrop?> { null }
 
 @Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun currentPlayerControlBackdrop(): Backdrop? = LocalPlayerControlBackdrop.current
 
 @Composable
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun PlayerControlsBackdropHost(
     enabled: Boolean,
     modifier: Modifier = Modifier,
@@ -79,10 +99,14 @@ internal fun PlayerControlsBackdropHost(
     Box(modifier = modifier) {
         CompositionLocalProvider(
 <<<<<<< HEAD
+<<<<<<< HEAD
             LocalPlayerControlBackdrop provides backdrop.takeIf { glass },
 =======
             // 按钮只提供菜单锚点与交互，滑块和弹窗共享播放器底图。
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            // 按钮只提供菜单锚点与交互，滑块和弹窗共享播放器底图。
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             com.android.purebilibili.core.ui.components.LocalAppGlassMenuBackdrop provides backdrop.takeIf { glass },
             LocalPlayerControlGlassEnabled provides glass,
         ) { content() }
@@ -95,20 +119,27 @@ internal const val PLAYER_GLASS_VISIBILITY_DURATION_MS = 300
 @Composable
 internal fun PlayerControlGlassThumb(size: Dp, dragging: Boolean, modifier: Modifier) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     val scale = androidx.compose.animation.core.animateFloatAsState(
         targetValue = if (dragging) 1.18f else 1f,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     if (size <= 0.dp) return
     val motion = LocalComponentMotionEnabled.current && !LocalSystemReduceMotion.current
     val scale = androidx.compose.animation.core.animateFloatAsState(
         targetValue = if (dragging && motion) 1.18f else 1f,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         animationSpec = androidx.compose.animation.core.spring(dampingRatio = 0.8f, stiffness = 400f),
         label = "playerGlassSeekThumb",
     )
     Box(
         modifier = modifier
             .size(size)
+<<<<<<< HEAD
 <<<<<<< HEAD
             .biliPaiFloatingDockShell(
                 backdrop = LocalPlayerControlBackdrop.current,
@@ -131,6 +162,8 @@ internal val PlayerGlassIconButtonSize = 34.dp
 
 /** A single transformed subtree keeps the shell, labels and icons together. */
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .graphicsLayer {
                 scaleX = scale.value
                 scaleY = scale.value
@@ -173,12 +206,16 @@ private fun Modifier.playerThumbMaterial(diameter: Dp): Modifier {
 internal val PlayerGlassIconButtonSize = 34.dp
 
 /** 常驻按钮保留尺寸、点击与回弹。只有临时提示显式提供底图时才绘制玻璃。 */
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 @Composable
 internal fun PlayerControlGlassDock(
     enabled: Boolean,
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(50),
+<<<<<<< HEAD
 <<<<<<< HEAD
     // Opt in per control: keep readability in the translucent material, not its content.
     minimumReadabilityScrimAlpha: Float = 0f,
@@ -202,6 +239,8 @@ internal fun PlayerControlGlassDock(
         }
     } else tuning
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     feedbackBackdrop: Backdrop? = null,
     minimumReadabilityScrimAlpha: Float = 0f,
     content: @Composable BoxScope.() -> Unit,
@@ -214,18 +253,26 @@ internal fun PlayerControlGlassDock(
     val shellSource = if (glass) {
         com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource()
     } else null
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     Box(
         modifier = modifier
             .appElasticPress(
                 enabled = enabled,
                 state = elastic,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 transformInBackdrop = glass && providedBackdrop != null,
 =======
                 transformInBackdrop = glass,
                 immediatePress = glassLayout,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                transformInBackdrop = glass,
+                immediatePress = glassLayout,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 highlightShape = shape,
                 // Observe the dock's own scroll gesture as well as its background drag.
                 allowConsumedDrag = { feedbackEnabled || ownsDrag.value },
@@ -242,10 +289,13 @@ internal fun PlayerControlGlassDock(
             } else Modifier),
         // 内容层接收与原控件相同的最小尺寸，固定圆形按钮中的对齐与触控范围保持一致。
 <<<<<<< HEAD
+<<<<<<< HEAD
         propagateMinConstraints = glass && providedBackdrop != null,
     ) {
         if (glass) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         propagateMinConstraints = glassLayout,
     ) {
         if (glass) {
@@ -257,11 +307,15 @@ internal fun PlayerControlGlassDock(
                 darkTheme = true,
                 liquidGlassTuning = shellTuning,
             )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             // 外壳单独录制，正文与子控件只消费录制结果，避免背景源包含自身。
             Box(
                 Modifier.matchParentSize()
                     .then(shellSource?.modifier ?: Modifier)
+<<<<<<< HEAD
 <<<<<<< HEAD
                     .then(if (providedBackdrop == null) {
                         Modifier.background(Color.Black.copy(alpha = maxOf(0.32f, minimumReadabilityScrimAlpha)), shape)
@@ -270,11 +324,16 @@ internal fun PlayerControlGlassDock(
                         shape = shape,
                         containerColor = resolveBiliPaiBottomBarContainerColor(darkTheme = true, liquidGlassTuning = shellTuning),
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     .biliPaiFloatingDockShell(
                         backdrop = feedbackBackdrop,
                         shape = shape,
                         containerColor = containerColor,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         pressProgress = 0f,
                         lensIntensity = 1f,
                         liquidGlassTuning = shellTuning,
@@ -282,10 +341,14 @@ internal fun PlayerControlGlassDock(
                         interactionLayerBlock = elastic.layerBlock,
                         interactionState = elastic,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     )),
 =======
                     ),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    ),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
         }
         val dockContent: @Composable BoxScope.() -> Unit = {
@@ -300,24 +363,33 @@ internal fun PlayerControlGlassDock(
                 com.android.purebilibili.core.ui.blur.AppGlassContainerContent(
                     enabled = glass && shellSource != null,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     backdrop = shellSource?.takeIf { it.isReady }?.backdrop ?: providedBackdrop,
 =======
                     backdrop = shellSource?.takeIf { it.isReady }?.backdrop ?: feedbackBackdrop,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    backdrop = shellSource?.takeIf { it.isReady }?.backdrop ?: feedbackBackdrop,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     ownsDeformation = feedbackEnabled,
                 ) { content() }
             }
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (glass && providedBackdrop != null) {
 =======
         if (glass) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        if (glass) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             Box(Modifier.graphicsLayer(elastic.layerBlock), content = dockContent)
         } else dockContent()
     }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 /** Shared transport capsule; the seek host retains pointer ownership inside its own slot. */
 @Composable
@@ -362,6 +434,9 @@ internal fun Modifier.playerControlGlassCircularButton(): Modifier {
 =======
 /** 竖屏相邻操作共用按压反馈，保留各自的弹窗锚点。 */
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+/** 竖屏相邻操作共用按压反馈，保留各自的弹窗锚点。 */
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 @Composable
 internal fun PlayerControlGlassGroup(
     enabled: Boolean,

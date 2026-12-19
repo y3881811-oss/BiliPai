@@ -306,10 +306,14 @@ private fun ShortcutGroupCard(
             .padding(horizontal = 16.dp)
             .clip(AppShapes.container(ContainerLevel.Field))
 <<<<<<< HEAD
+<<<<<<< HEAD
             .background(AppSurfaceTokens.cardContainer())
 =======
             .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     ) {
         rows.forEachIndexed { index, row ->
             ShortcutRow(
@@ -484,10 +488,14 @@ private fun ShortcutKeyCaptureDialog(
         },
         confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(
 =======
             com.android.purebilibili.core.ui.AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            com.android.purebilibili.core.ui.AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 enabled = capturedBinding != null && validationError == null,
                 onClick = { capturedBinding?.let(onSave) },
             ) {
@@ -495,6 +503,7 @@ private fun ShortcutKeyCaptureDialog(
             }
         },
         dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (overrides.isCustomized(slot)) {
@@ -504,6 +513,8 @@ private fun ShortcutKeyCaptureDialog(
                 }
                 AppTextButton(onClick = onDismiss) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -520,7 +531,10 @@ private fun ShortcutKeyCaptureDialog(
                     onClick = onDismiss,
                     modifier = Modifier.weight(1f),
                 ) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     AppText(stringResource(R.string.common_cancel))
                 }
             }

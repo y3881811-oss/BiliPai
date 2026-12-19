@@ -24,9 +24,12 @@ internal fun SpaceShopCard(product: SpaceShopProduct, onWebClick: (String, Strin
     val target = shopWebUrl(product.url)
     val key = target?.let { com.android.purebilibili.navigation3.BiliPaiNavKey.Web(it, product.title) }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val sources = com.android.purebilibili.feature.live.LocalLiveCardContainerSources.current
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val container = com.android.purebilibili.feature.live.rememberLiveCardContainerTransition(
         roomId = 0L,
         title = product.title,
@@ -37,9 +40,12 @@ internal fun SpaceShopCard(product: SpaceShopProduct, onWebClick: (String, Strin
         containerTarget = key,
         onClick = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             key?.let { sources?.sources?.get(it)?.previewImageUrl = product.cover }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             target?.let { onWebClick(it, product.title) }
         },
     )

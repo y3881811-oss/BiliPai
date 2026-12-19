@@ -2,9 +2,13 @@ package com.android.purebilibili.core.store.player
 
 import android.content.Context
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.datastore.preferences.core.Preferences
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.datastore.preferences.core.Preferences
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
@@ -52,12 +56,18 @@ internal enum class PlayerMenuStore(
     private val bottomControlPlacementsKey = stringSetPreferencesKey("${prefix}_bottom_control_placements")
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun configuration(context: Context) = context.settingsDataStore.data.map { preferences ->
 =======
     fun configuration(context: Context) = context.settingsDataStore.data.map(::readConfiguration)
 
     internal fun readConfiguration(preferences: Preferences): PlayerMenuConfiguration =
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    fun configuration(context: Context) = context.settingsDataStore.data.map(::readConfiguration)
+
+    internal fun readConfiguration(preferences: Preferences): PlayerMenuConfiguration =
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         PlayerMenuConfiguration(
             order = preferences[orderKey]?.split(',').orEmpty(),
             hidden = preferences[hiddenKey] ?: defaultHidden,
@@ -69,9 +79,12 @@ internal enum class PlayerMenuStore(
             }.toMap(),
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
     }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     suspend fun save(context: Context, configuration: PlayerMenuConfiguration) {
         context.settingsDataStore.edit { preferences ->

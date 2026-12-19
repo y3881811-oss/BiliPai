@@ -10,7 +10,10 @@ import kotlin.test.assertEquals
 class LiveMessageEmoteTest {
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun `shared and inline tokens compete by position then longest match`() {
         val shared = com.android.purebilibili.data.model.response.compileLiveMessageEmotePattern(setOf("[笑]", "[好]+"))
         assertEquals(
@@ -20,7 +23,10 @@ class LiveMessageEmoteTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun `literal overlapping emote tokens preserve surrounding text`() {
         assertEquals(listOf("前" to false, "[笑]+" to true, "后" to false, "[笑]" to true),
             splitLiveMessageEmotes("前[笑]+后[笑]", setOf("[笑]", "[笑]+", "")))

@@ -160,7 +160,10 @@ object DynamicRepository {
         type: String = "all"
     ): String = feedPagination.updateBaseline(scope, type)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     fun syncUpdateBaseline(
         scope: DynamicFeedScope = DynamicFeedScope.DYNAMIC_SCREEN,
@@ -174,7 +177,10 @@ object DynamicRepository {
             updateBaseline = updateBaseline,
         )
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     
     /**
      *  [新增] 获取指定用户的动态列表
@@ -532,11 +538,17 @@ object DynamicRepository {
             val updateBaseline = feedPagination.updateBaseline(scope, type)
             if (!advanceBaseline) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 if (updateBaseline.isBlank()) {
                     return@withContext Result.success(0)
                 }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                if (updateBaseline.isBlank()) {
+                    return@withContext Result.success(0)
+                }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 // 轻量未读接口：只返回新动态条数，避免轮询时拉全量 feed。
                 val updateResponse = NetworkModule.dynamicApi.getDynamicUpdateCount(
                     type = type,
@@ -650,13 +662,19 @@ internal fun resolveDynamicUpdateCountBaseline(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun shouldSyncDynamicUpdateBaseline(
     currentBaseline: String,
     advanceBaseline: Boolean,
 ): Boolean = advanceBaseline || currentBaseline.isBlank()
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun shouldUseDynamicIncrementalRefresh(
     refresh: Boolean,
     incrementalRefreshEnabled: Boolean,

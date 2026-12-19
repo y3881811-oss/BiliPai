@@ -8,8 +8,11 @@ import androidx.compose.foundation.gestures.calculateCentroidSize
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.Modifier
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableFloatState
 import androidx.compose.runtime.Stable
@@ -20,7 +23,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.launch
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -28,10 +34,15 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.IntSize
 import androidx.media3.common.Player
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.R
+import com.android.purebilibili.core.util.localizedString
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.data.model.response.ViewPoint
 import com.android.purebilibili.feature.video.ui.gesture.LockedTwoFingerSpeedAxis
 import com.android.purebilibili.feature.video.ui.gesture.TwoFingerSpeedGestureMode
@@ -69,10 +80,14 @@ private const val PLAYER_ZOOM_MAX_OVERSHOOT = 5.35f
 private const val PLAYER_ZOOM_RUBBER_BAND_RESISTANCE = 0.35f
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 private fun applyPlayerPinchRubberBandScale(currentScale: Float, zoomFactor: Float): Float {
 =======
 internal fun applyPlayerPinchRubberBandScale(currentScale: Float, zoomFactor: Float): Float {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+internal fun applyPlayerPinchRubberBandScale(currentScale: Float, zoomFactor: Float): Float {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val rawNext = currentScale * zoomFactor
     return when {
         rawNext < 1f -> {
@@ -121,7 +136,10 @@ internal fun resolvePlayerPinchPan(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun shouldActivatePinchOverTwoFingerSpeed(
     pinchDeltaPx: Float,
     panDistancePx: Float,
@@ -132,7 +150,10 @@ internal fun shouldActivatePinchOverTwoFingerSpeed(
     return pinchDeltaPx >= touchSlopPx * 1.25f && pinchDeltaPx > panDistancePx * 0.75f
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /**
  * 横屏/详情内嵌播放器的多点触控与缩放手势：
  * - 双指缩放/平移 + 松手贴合吸附
@@ -186,16 +207,22 @@ internal fun Modifier.videoPlayerMultiTouchGestures(
             var observedMultiTouch = false
             var multiTouchEnded = false
 <<<<<<< HEAD
+<<<<<<< HEAD
             var startedZoomed = false
             var transformActive = false
             var pinchActive = false
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             var blockedByThreeOrMorePointers = false
             var startedZoomed = false
             var transformActive = false
             var pinchActive = false
             var lastShownTwoFingerSpeed = Float.NaN
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             var twoFingerStartedAtMs = 0L
             var twoFingerCentroidX = -1f
 
@@ -203,11 +230,14 @@ internal fun Modifier.videoPlayerMultiTouchGestures(
                 val event = awaitPointerEvent(PointerEventPass.Initial)
                 val pressedCount = event.changes.count { it.pressed }
 <<<<<<< HEAD
+<<<<<<< HEAD
                 // 多点触控在单指检测器前接管，直到所有手指离开，避免抬起一指时触发播放手势。
                 if (pressedCount >= 2 || observedMultiTouch) event.changes.forEach { it.consume() }
                 if (pressedCount == 0) break
                 if (pressedCount < 2) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 // 3 指及以上留给系统/应用内三指截屏等手势，不误触发双指调速或缩放。
                 if (pressedCount >= 3 && !transformActive && lockedAxis == null) {
                     blockedByThreeOrMorePointers = true
@@ -225,7 +255,10 @@ internal fun Modifier.videoPlayerMultiTouchGestures(
                 if (pressedCount == 2 || observedMultiTouch) event.changes.forEach { it.consume() }
                 if (pressedCount == 0) break
                 if (pressedCount != 2) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     multiTouchEnded = observedMultiTouch
                     continue
                 }
@@ -237,10 +270,14 @@ internal fun Modifier.videoPlayerMultiTouchGestures(
                     callbacks.setMultiTouchActive(true)
                     if (callbacks.isLongPressing()) callbacks.onFinishLongPress()
 <<<<<<< HEAD
+<<<<<<< HEAD
                     if (chapterSkipEnabled && pressedCount == 2) {
 =======
                     if (chapterSkipEnabled) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    if (chapterSkipEnabled) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         twoFingerStartedAtMs = SystemClock.uptimeMillis()
                         twoFingerCentroidX = event.changes.filter { it.pressed }.map { it.position.x }.average().toFloat()
                     }
@@ -254,8 +291,11 @@ internal fun Modifier.videoPlayerMultiTouchGestures(
                 if (canTransform && lockedAxis == null && !pinchActive) {
                     totalZoom *= zoom
 <<<<<<< HEAD
+<<<<<<< HEAD
                     pinchActive = abs(1f - totalZoom) * event.calculateCentroidSize(useCurrent = false) >= touchSlop
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     val pinchDeltaPx = abs(1f - totalZoom) * event.calculateCentroidSize(useCurrent = false)
                     pinchActive = shouldActivatePinchOverTwoFingerSpeed(
                         pinchDeltaPx = pinchDeltaPx,
@@ -263,7 +303,10 @@ internal fun Modifier.videoPlayerMultiTouchGestures(
                         touchSlopPx = touchSlop,
                         speedCompeting = canAdjustSpeed && !startedZoomed,
                     )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
 
                 if (canAdjustSpeed && !startedZoomed && !pinchActive && lockedAxis == null) {
@@ -297,13 +340,19 @@ internal fun Modifier.videoPlayerMultiTouchGestures(
                         callbacks.onApplyPlaybackSpeed(resolvedSpeed)
                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
                     callbacks.onShowTwoFingerSpeedFeedback(effectiveSpeed)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     if (lastShownTwoFingerSpeed.isNaN() || abs(lastShownTwoFingerSpeed - effectiveSpeed) > 0.001f) {
                         lastShownTwoFingerSpeed = effectiveSpeed
                         callbacks.onShowTwoFingerSpeedFeedback(effectiveSpeed)
                     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     continue
                 }
 
@@ -367,10 +416,13 @@ internal fun Modifier.videoPlayerMultiTouchGestures(
                             )
                             if (target != null) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 callbacks.onChapterSeek(
                                     target.positionMs,
                                     "${if (target.isNext) "下一章" else "上一章"} · ${target.title.take(12)}",
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 val chapterDirection = if (target.isNext) {
                                     localizedString(R.string.w10v_next_chapter, "下一章")
                                 } else {
@@ -379,7 +431,10 @@ internal fun Modifier.videoPlayerMultiTouchGestures(
                                 callbacks.onChapterSeek(
                                     target.positionMs,
                                     "$chapterDirection · ${target.title.take(12)}",
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 )
                             }
                         } else {
@@ -437,7 +492,10 @@ internal fun Modifier.videoPlayerMultiTouchGestures(
     } finally {
         callbacks.setMultiTouchActive(false)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         // 若橡皮筋越界缩放中途被协程取消，回收时钳回合法范围，避免画面停在 0.86x/5.35x。
         val currentScale = callbacks.getScale()
         if (currentScale < 1f || currentScale > 5f) {
@@ -509,6 +567,9 @@ internal fun rememberViewportZoomController(key: Any? = Unit): VideoPlayerZoomCo
     val reduceMotionState = rememberUpdatedState(com.android.purebilibili.core.ui.LocalSystemReduceMotion.current)
     return remember(key, scope) {
         VideoPlayerZoomController(scaleState, panXState, panYState, scope, reduceMotionState)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 }

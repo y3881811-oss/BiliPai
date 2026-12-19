@@ -111,6 +111,7 @@ internal fun ProfileIdentityHeader(
                 onCollapse = onCollapsePhoto,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 photoScrollConnection = photoScrollConnection,
                 avatarSourceRect = avatarSourceRect,
@@ -119,6 +120,10 @@ internal fun ProfileIdentityHeader(
                 photoScrollConnection = photoScrollConnection,
                 avatarSourceRect = avatarSourceRect,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                photoScrollConnection = photoScrollConnection,
+                avatarSourceRect = avatarSourceRect,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 modifier = Modifier.matchParentSize(),
             )
         }

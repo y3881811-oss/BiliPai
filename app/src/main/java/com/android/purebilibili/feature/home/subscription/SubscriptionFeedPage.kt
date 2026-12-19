@@ -79,11 +79,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material3.rememberModalBottomSheetState
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -150,11 +153,14 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.shape.CornerBasedShape
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalContext
@@ -911,6 +917,7 @@ fun SubscriptionFeedPage(
             sourceCornerRadiusDp = with(density) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 (MaterialTheme.shapes.medium as? CornerBasedShape)?.topStart
                     ?.toPx(Size.Unspecified, this)?.toDp()?.value
             } ?: 12f,
@@ -922,6 +929,10 @@ fun SubscriptionFeedPage(
                 MaterialTheme.shapes.medium.topStart.toPx(Size.Unspecified, this).toDp().value
             },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                MaterialTheme.shapes.medium.topStart.toPx(Size.Unspecified, this).toDp().value
+            },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             onDismiss = {
                 previewImages = emptyList()
                 previewSourceRects = emptyMap()
@@ -995,11 +1006,14 @@ private fun SubscriptionFeedGrid(
     val showSkeleton = loading && visibleItems.isEmpty()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val skeletonBlockColor = if (showSkeleton) {
         rememberContentSkeletonBlockColor(rememberContentSkeletonPulseState())
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val skeletonAnimationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
@@ -1008,9 +1022,12 @@ private fun SubscriptionFeedGrid(
             rememberContentSkeletonPulseState(animated = skeletonAnimationGate.active)
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     } else null
     val haptics = LocalHapticFeedback.current
     val focusManager = LocalFocusManager.current
@@ -1033,12 +1050,16 @@ private fun SubscriptionFeedGrid(
             .fillMaxSize()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             .then(skeletonAnimationGate.modifier)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
             .then(skeletonAnimationGate.modifier)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            .then(skeletonAnimationGate.modifier)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .homeFeedPinchZoom(
                 enabled = pinchEnabled,
                 currentColumns = gridColumns.coerceAtLeast(1),
@@ -3063,12 +3084,15 @@ private fun FeedInlineText(
 private fun FeedBodySkeleton(modifier: Modifier = Modifier) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val pulse = rememberContentSkeletonPulseState()
     val blockColor = rememberContentSkeletonBlockColor(pulse)
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
@@ -3081,9 +3105,12 @@ private fun FeedBodySkeleton(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         listOf(0.92f, 1f, 0.78f, 1f, 0.64f).forEach { fraction ->
             ContentSkeletonBlock(
                 color = blockColor,
@@ -3261,6 +3288,7 @@ private fun SavedArticleNotesSheet(
 ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     AppModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -3273,6 +3301,10 @@ private fun SavedArticleNotesSheet(
     AppModalBottomSheet(
         onDismissRequest = onDismiss,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    AppModalBottomSheet(
+        onDismissRequest = onDismiss,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     ) {
         Column(
             modifier = Modifier

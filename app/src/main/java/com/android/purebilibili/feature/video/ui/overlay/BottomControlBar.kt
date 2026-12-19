@@ -1,10 +1,13 @@
 package com.android.purebilibili.feature.video.ui.overlay
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.appGlassMenuSource
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.*
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.ui.components.appElasticPress
 import com.android.purebilibili.core.ui.components.appGlassMenuSource
 import android.content.res.Configuration
@@ -12,7 +15,10 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
 import androidx.compose.ui.graphics.graphicsLayer
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
 import androidx.compose.material.icons.automirrored.filled.ViewList
@@ -241,9 +247,13 @@ fun BottomControlBar(
     onFloatingPanelVisibilityChange: (Boolean) -> Unit = {},
     simplifiedPortrait: Boolean = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     portraitFullscreenChrome: Boolean = isFullscreen && simplifiedPortrait,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    portraitFullscreenChrome: Boolean = isFullscreen && simplifiedPortrait,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     menuRequest: PlayerControlAnchor? = null,
     onMenuRequestConsumed: () -> Unit = {},
     showPlayPauseButton: Boolean = false,
@@ -302,6 +312,7 @@ fun BottomControlBar(
         }.appGlassMenuSource(menuSources.getValue(action))
     val density = LocalDensity.current
 <<<<<<< HEAD
+<<<<<<< HEAD
     // 竖屏全屏使用独立布局；内嵌与横屏保留原有参数、槽位与菜单行为。
     if (isFullscreen && simplifiedPortrait) {
         // 竖屏底部始终使用原生控件；顶部与弹出菜单保留各自的玻璃配置。
@@ -350,6 +361,8 @@ fun BottomControlBar(
                     )
                 }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // 竖屏全屏使用独立布局；内嵌、横屏与小窗竖向全屏保留原有参数、槽位与菜单行为。
     if (portraitFullscreenChrome) {
         // 进度条继承播放器采样许可，按钮行仍沿用竖屏原生布局。
@@ -397,7 +410,10 @@ fun BottomControlBar(
                 com.android.purebilibili.core.ui.LocalAppThemeConfig provides portraitControlsTheme.copy(liquidGlassEnabled = false),
                 LocalPlayerControlGlassEnabled provides false,
             ) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 PortraitPlaybackControls(
                     isPlaying = isPlaying,
                     onPlayPause = onPlayPauseClick,
@@ -408,14 +424,20 @@ fun BottomControlBar(
                     onSpeedClick = onSpeedClick,
                     onQualityClick = onQualityClick,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     speedModifier = anchor(PlayerControlAnchor.SPEED, "player_speed_action"),
                     qualityModifier = anchor(PlayerControlAnchor.QUALITY, "player_quality_action"),
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     speedModifier = anchor(PlayerControlAnchor.SPEED, "player_speed_action")
                         .appElasticPress(enabled = glass, immediatePress = true),
                     qualityModifier = anchor(PlayerControlAnchor.QUALITY, "player_quality_action")
                         .appElasticPress(enabled = glass, immediatePress = true),
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     danmakuEnabled = danmakuEnabled,
                     onDanmakuToggle = onDanmakuToggle,
                     onSendDanmakuClick = onSendDanmakuClick,
@@ -431,7 +453,10 @@ fun BottomControlBar(
         // Reference player chrome uses fixed 13sp labels; menus still respect system font scaling.
         CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 1f)) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             var fineScrubbingActive by remember { mutableStateOf(false) }
             LaunchedEffect(isSeekScrubbing) {
                 if (!isSeekScrubbing) fineScrubbingActive = false
@@ -443,7 +468,10 @@ fun BottomControlBar(
                 label = "bottom_controls_fine_scrub_alpha",
             )
             val progressGapDp = if (compactInline) 2 else PILI_PLAYER_PROGRESS_GAP_DP
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             Column(
                 modifier = modifier.fillMaxWidth()
                     .semantics { testTagsAsResourceId = true }
@@ -462,10 +490,14 @@ fun BottomControlBar(
                 Box(
                     Modifier.windowInsetsPadding(seekInsets)
 <<<<<<< HEAD
+<<<<<<< HEAD
                         .padding(bottom = (if (compactInline) 2 else PILI_PLAYER_PROGRESS_GAP_DP).dp)
 =======
                         .padding(bottom = progressGapDp.dp)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        .padding(bottom = progressGapDp.dp)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         .height(progressSlotHeight.dp),
                 ) {
                     PlayerControlProgressBar(
@@ -475,10 +507,15 @@ fun BottomControlBar(
                         layoutPolicy = progressLayout,
                         seekAreaHeight = seekAreaHeightDp.dp,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         fineScrubBottomOffsetDp = (PILI_PLAYER_BOTTOM_ROW_HEIGHT_DP + progressGapDp).dp,
                         onFineScrubbingChanged = { fineScrubbingActive = it },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        fineScrubBottomOffsetDp = (PILI_PLAYER_BOTTOM_ROW_HEIGHT_DP + progressGapDp).dp,
+                        onFineScrubbingChanged = { fineScrubbingActive = it },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         onSeek = onSeek,
                         onSeekStart = onSeekStart,
                         onSeekDragStart = onSeekDragStart,
@@ -522,13 +559,19 @@ fun BottomControlBar(
                     distributeActions = !isFullscreen && !compactInline,
                     onBottomActionOverflow = onBottomActionOverflow,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp).height(PILI_PLAYER_BOTTOM_ROW_HEIGHT_DP.dp)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     modifier = Modifier.fillMaxWidth()
                         .padding(horizontal = 10.dp)
                         .height(PILI_PLAYER_BOTTOM_ROW_HEIGHT_DP.dp)
                         .graphicsLayer { alpha = bottomControlsAlpha }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         .testTag("player_control_row"),
                     left = {
                         if (showPlayPauseButton) {
@@ -623,10 +666,14 @@ fun BottomControlBar(
                             )
                         }
 <<<<<<< HEAD
+<<<<<<< HEAD
                         if ((!simplifiedPortrait || !isFullscreen) && subtitleControlState.trackAvailable) {
 =======
                         if ((!simplifiedPortrait || !portraitFullscreenChrome) && subtitleControlState.trackAvailable) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        if ((!simplifiedPortrait || !portraitFullscreenChrome) && subtitleControlState.trackAvailable) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             PlayerControlIconAction(
                                 icon = if (subtitleControlState.enabled) Icons.Filled.ClosedCaption else Icons.Outlined.ClosedCaptionOff,
                                 description = stringResource(R.string.w9v_entry_subtitles), width = slotWidth, height = 30.dp,
@@ -674,15 +721,21 @@ fun BottomControlBar(
                             )
                         }
 <<<<<<< HEAD
+<<<<<<< HEAD
                         if (!isFullscreen || viewportIsLandscape) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         if (shouldShowBottomFullscreenToggle(
                                 isFullscreen = isFullscreen,
                                 viewportIsLandscape = viewportIsLandscape,
                                 portraitFullscreenChrome = portraitFullscreenChrome,
                             )
                         ) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             PlayerControlIconAction(
                                 icon = if (isFullscreen) Icons.Outlined.FullscreenExit else Icons.Outlined.Fullscreen,
                                 description = stringResource(if (isFullscreen) R.string.w9v_fs_exit else R.string.w9v_fs_enter),

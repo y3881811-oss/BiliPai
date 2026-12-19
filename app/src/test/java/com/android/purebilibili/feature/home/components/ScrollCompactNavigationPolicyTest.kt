@@ -61,7 +61,10 @@ class ScrollCompactNavigationPolicyTest {
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun squashScaleIsGlassOnlyAndNeutralAtRest() {
@@ -84,5 +87,8 @@ class ScrollCompactNavigationPolicyTest {
         assertEquals(1.0f, resolveScrollCompactIconScale(1.04f, glassEnabled = false), 0.0001f)
         assertTrue(resolveScrollCompactIconScale(1.04f, glassEnabled = true) > 1.0f)
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

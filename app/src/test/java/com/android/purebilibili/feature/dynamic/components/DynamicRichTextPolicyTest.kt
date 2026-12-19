@@ -818,7 +818,10 @@ private fun AnnotatedString.firstLinkTag(prefix: String): String? =
         assertEquals("https://i0.hdslb.com/bfs/emote/baofu.png", map["[豹富]"])
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun extractDynamicLeadingTopics_promotesConsecutiveUnofficialHashTagsAndDeduplicatesOfficialTopic() {
@@ -897,6 +900,9 @@ private fun AnnotatedString.firstLinkTag(prefix: String): String? =
         assertEquals("原神", topicAnnotation.item)
         assertTrue(annotated.spanStyles.none { it.item.textDecoration == androidx.compose.ui.text.style.TextDecoration.Underline })
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }
 

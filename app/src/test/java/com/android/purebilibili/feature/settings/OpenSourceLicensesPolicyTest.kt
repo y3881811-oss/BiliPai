@@ -24,9 +24,12 @@ class OpenSourceLicensesPolicyTest {
             // 因此也不应继续出现在致谢列表里。
             "Cupertino",
 <<<<<<< HEAD
+<<<<<<< HEAD
             "Backdrop",
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             "BBPlayer",
             "DanmakuRenderEngine",
             // "Cling" 已移除：193325e7「refactor: simplify dlna casting stack」删掉了

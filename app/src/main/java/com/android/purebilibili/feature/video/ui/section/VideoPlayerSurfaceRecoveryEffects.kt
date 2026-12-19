@@ -5,26 +5,36 @@ package com.android.purebilibili.feature.video.ui.section
 import android.content.res.Configuration
 import android.view.Surface
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import android.view.SurfaceHolder
 import android.view.SurfaceView
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.rememberUpdatedState
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.runtime.rememberUpdatedState
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
@@ -37,6 +47,7 @@ import com.android.purebilibili.core.util.Logger
 import com.android.purebilibili.feature.video.danmaku.DanmakuManager
 import com.android.purebilibili.feature.video.screen.LargeScreenFullscreenMorphDirection
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.video.screen.LocalLargeScreenInWindowFullscreenMotion
 import com.android.purebilibili.feature.video.state.VideoPlayerState
 import com.android.purebilibili.feature.video.ui.components.cancelPlayerViewViewportRefresh
@@ -44,6 +55,8 @@ import com.android.purebilibili.feature.video.ui.components.schedulePlayerViewVi
 import com.android.purebilibili.feature.video.viewmodel.VideoPlaybackUiState
 import kotlinx.coroutines.delay
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.feature.video.screen.LocalCompanionVideoFillsWindow
 import com.android.purebilibili.feature.video.screen.LocalLargeScreenInWindowFullscreenMotion
 import com.android.purebilibili.feature.video.state.VideoPlayerState
@@ -53,7 +66,10 @@ import com.android.purebilibili.feature.video.ui.components.schedulePlayerViewVi
 import com.android.purebilibili.feature.video.viewmodel.VideoPlaybackUiState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 
@@ -64,6 +80,7 @@ private const val MEDIA_SWITCH_SURFACE_REBIND_INTERVAL_MS = 50L
 private const val MEDIA_SWITCH_SURFACE_RETRY_ATTEMPTS = 2
 private const val MEDIA_SWITCH_SURFACE_RETRY_INTERVAL_MS = 750L
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 @Composable
 internal fun rememberLandscapeFullscreenViewport(
@@ -76,6 +93,8 @@ internal fun rememberLandscapeFullscreenViewport(
     // A new fullscreen host must publish its own placement before recovery uses its size.
     return remember { mutableStateOf(IntSize.Zero) }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal class PlayerViewportPlacement(val source: PlayerViewportSource) {
     var size by mutableStateOf(IntSize.Zero)
         private set
@@ -156,7 +175,10 @@ internal fun PausedVideoSurfaceSizeEffect(player: Player, view: PlayerView?, ide
             releaseSize()
         }
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }
 
 @Composable
@@ -173,18 +195,24 @@ internal fun VideoPlayerOutputRebindEffects(
     isInPipMode: Boolean,
     isPortraitFullscreen: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
     landscapeFullscreenViewport: State<IntSize>?,
 ) {
     val playerViewRef by playerViewState
     val anime4kInputSurface by anime4kInputSurfaceState
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     viewportPlacement: PlayerViewportPlacement,
 ) {
     val playerViewRef by playerViewState
     val anime4kInputSurface by anime4kInputSurfaceState
     // 同片竖屏返回与换片共用一次决策，避免再次替换刚接管的纹理。
     var returningFromPortrait by remember(playerState.player, bvid) { mutableStateOf(isPortraitFullscreen) }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // 小窗或输出宿主变化时恢复绑定。横竖屏只修改视口，由现有 PlayerView 保持输出。
     LaunchedEffect(
         isInPipMode,
@@ -197,9 +225,13 @@ internal fun VideoPlayerOutputRebindEffects(
             return@LaunchedEffect
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         if (returningFromPortrait && !isInPipMode) return@LaunchedEffect
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        if (returningFromPortrait && !isInPipMode) return@LaunchedEffect
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         // 短后台跳过只作用于 ON_RESUME 恢复路径。
         val shouldRebindSurface = shouldRebindPlayerSurfaceOnForeground(
             hasPlayerView = playerViewRef != null,
@@ -218,6 +250,7 @@ internal fun VideoPlayerOutputRebindEffects(
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     // 退出竖屏全屏：内联 PlayerView 保留实例、不经 key 重建，退出瞬间直接重绑
     // surface 恢复画面。注意不能用 router.rebindDirectSurfaceIfNeeded——router 的
@@ -254,6 +287,8 @@ internal fun VideoPlayerOutputRebindEffects(
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // 内联与全屏宿主通过 movableContentOf 原地迁移同一 PlayerView：
     // 脱离旧宿主会清空 ExoPlayer 输出，重新挂载后 playerView.player 仍为同一引用导致 update 跳过。
     // 待新宿主完成当前帧布局、挂载与全屏缩放落定后再显式重绑 surface，避免退出/切换全屏后黑屏或停在旧尺寸。
@@ -266,10 +301,14 @@ internal fun VideoPlayerOutputRebindEffects(
         playerViewRef,
         shouldBindInlinePlayerView,
 <<<<<<< HEAD
+<<<<<<< HEAD
         landscapeFullscreenViewport,
 =======
         viewportPlacement,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        viewportPlacement,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         fullscreenMotion,
     ) {
         val previousFullscreen = wasFullscreenForSurfaceRebind
@@ -294,6 +333,7 @@ internal fun VideoPlayerOutputRebindEffects(
             return@LaunchedEffect
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
         landscapeFullscreenViewport?.let { placement ->
             snapshotFlow { placement.value }.first { it != IntSize.Zero }
 =======
@@ -301,16 +341,24 @@ internal fun VideoPlayerOutputRebindEffects(
         if (viewportPlacement.source == PlayerViewportSource.Placed) {
             snapshotFlow { viewportPlacement.size }.first { it != IntSize.Zero }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        if (viewportPlacement.source == PlayerViewportSource.AwaitingPane) return@LaunchedEffect
+        if (viewportPlacement.source == PlayerViewportSource.Placed) {
+            snapshotFlow { viewportPlacement.size }.first { it != IntSize.Zero }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
         fullscreenMotion?.let { motion ->
             snapshotFlow { motion.direction }.first { it == LargeScreenFullscreenMorphDirection.None }
         }
         withFrameNanos { }
 <<<<<<< HEAD
+<<<<<<< HEAD
         val activeView = playerViewState.value ?: return@LaunchedEffect
         val expectedViewport = landscapeFullscreenViewport?.value ?: IntSize.Zero
         wasFullscreenForSurfaceRebind = isFullscreen
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val activeView = playerViewState.value?.takeIf { it === playerView } ?: return@LaunchedEffect
         val expectedViewport = viewportPlacement.size
         wasFullscreenForSurfaceRebind = isFullscreen
@@ -322,7 +370,10 @@ internal fun VideoPlayerOutputRebindEffects(
             playerState.player.setVideoSurfaceView(pausedSurface)
             return@LaunchedEffect
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         if (shouldUseAnime4kPipeline) {
             videoOutputRouter.rebindDirectSurfaceIfNeeded(expectedViewport)
         } else {
@@ -336,12 +387,16 @@ internal fun VideoPlayerOutputRebindEffects(
         if (shouldKickPlaybackAfterSurfaceRecovery(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 suppressionReason = player.playbackSuppressionReason,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
                 suppressionReason = player.playbackSuppressionReason,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                suppressionReason = player.playbackSuppressionReason,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 playWhenReady = player.playWhenReady,
                 isPlaying = player.isPlaying,
                 playbackState = player.playbackState,
@@ -364,9 +419,13 @@ internal fun VideoPlayerOutputRebindEffects(
         bvid,
         successPlaybackIdentity,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         isPortraitFullscreen,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        isPortraitFullscreen,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         playerState.player,
         videoOutputRouter,
         playerViewRef,
@@ -374,7 +433,10 @@ internal fun VideoPlayerOutputRebindEffects(
         isInPipMode
     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         if (isPortraitFullscreen) {
             returningFromPortrait = true
             return@LaunchedEffect
@@ -401,7 +463,10 @@ internal fun VideoPlayerOutputRebindEffects(
             }
             return@LaunchedEffect
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         var waitAttempts = 0
         while (isActive) {
             val player = playerState.player
@@ -442,12 +507,16 @@ internal fun VideoPlayerOutputRebindEffects(
             shouldKickPlaybackAfterSurfaceRecovery(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 suppressionReason = player.playbackSuppressionReason,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
                 suppressionReason = player.playbackSuppressionReason,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                suppressionReason = player.playbackSuppressionReason,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 playWhenReady = player.playWhenReady,
                 isPlaying = player.isPlaying,
                 playbackState = player.playbackState,
@@ -503,9 +572,12 @@ internal fun VideoPlayerOutputRebindEffects(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 @Composable
 internal fun VideoPlayerForegroundRecoveryEffects(
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 只在直出首帧时记录。SurfaceView 的底层缓冲区重建后，同一个 View 也需要重新确认。 */
 internal class RenderedVideoOutput {
     var identity: Any? = null
@@ -519,7 +591,10 @@ internal fun VideoPlayerForegroundRecoveryEffects(
     ownsDirectOutput: Boolean,
     renderedOutput: RenderedVideoOutput,
     hasOutputFrame: State<Boolean>,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     bvid: String,
     playerState: VideoPlayerState,
     playerViewState: State<PlayerView?>,
@@ -530,10 +605,15 @@ internal fun VideoPlayerForegroundRecoveryEffects(
     predictiveBackCancelRecoveryGeneration: Int,
     foregroundRecoveryGeneration: Int,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     playbackIdentity: String,
     directVideoActive: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    playbackIdentity: String,
+    directVideoActive: Boolean,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     foregroundRecoveryNeedsSurface: () -> Boolean,
     hasRenderedFirstFrameSinceForegroundRecovery: () -> Boolean,
     foregroundRecoveryStartedAtMs: () -> Long,
@@ -541,10 +621,13 @@ internal fun VideoPlayerForegroundRecoveryEffects(
 ) {
     val playerViewRef by playerViewState
 <<<<<<< HEAD
+<<<<<<< HEAD
     var handledBackCancelRecovery by remember(bvid, playerState) { mutableIntStateOf(0) }
     LaunchedEffect(
         predictiveBackCancelRecoveryGeneration,
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // 取消事件属于当时的输出。重建宿主或同页换片不重放旧事件。
     var handledBackCancelRecovery by remember(bvid, playerState, playbackIdentity) {
         mutableIntStateOf(predictiveBackCancelRecoveryGeneration)
@@ -554,11 +637,15 @@ internal fun VideoPlayerForegroundRecoveryEffects(
         ownsDirectOutput,
         directVideoActive,
         playbackIdentity,
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         playerViewRef,
         shouldBindInlinePlayerView,
         isInPipMode
     ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
         if (predictiveBackCancelRecoveryGeneration == handledBackCancelRecovery ||
             !shouldRecoverInlinePlayerAfterPredictiveBackCancel(
@@ -588,6 +675,8 @@ internal fun VideoPlayerForegroundRecoveryEffects(
         ) {
             player.play()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         if (predictiveBackCancelRecoveryGeneration == handledBackCancelRecovery) return@LaunchedEffect
         if (!shouldRecoverInlinePlayerAfterPredictiveBackCancel(
                 recoveryGeneration = predictiveBackCancelRecoveryGeneration,
@@ -621,7 +710,10 @@ internal fun VideoPlayerForegroundRecoveryEffects(
                     hasPlaybackResumeIntent = true,
                 )
             ) player.play()
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         }
         danmakuManager.recoverAfterForeground(
             positionMs = player.currentPosition.coerceAtLeast(0L),
@@ -631,21 +723,31 @@ internal fun VideoPlayerForegroundRecoveryEffects(
         )
         Logger.d("VideoPlayerSection") {
 <<<<<<< HEAD
+<<<<<<< HEAD
             "↩️ Predictive back cancel restored current video surface: " +
 =======
             "↩️ Predictive back cancel: rebind=$rebind, " +
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            "↩️ Predictive back cancel: rebind=$rebind, " +
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 "generation=$predictiveBackCancelRecoveryGeneration, pos=${player.currentPosition}"
         }
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     var handledGeneration by remember { mutableIntStateOf(0) }
     val directActive by rememberUpdatedState(directVideoActive)
     val currentIdentity by rememberUpdatedState(playbackIdentity)
     val currentPlayer by rememberUpdatedState(playerState.player)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     LaunchedEffect(
         foregroundRecoveryGeneration,
         playerViewRef,
@@ -653,10 +755,14 @@ internal fun VideoPlayerForegroundRecoveryEffects(
         isInPipMode
     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (foregroundRecoveryGeneration <= 0) return@LaunchedEffect
 =======
         if (foregroundRecoveryGeneration <= 0 || handledGeneration == foregroundRecoveryGeneration) return@LaunchedEffect
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        if (foregroundRecoveryGeneration <= 0 || handledGeneration == foregroundRecoveryGeneration) return@LaunchedEffect
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         if (!shouldStartForegroundSurfaceRecovery(
                 hasPlayerView = playerViewRef != null,
                 shouldBindInlinePlayerView = shouldBindInlinePlayerView,
@@ -670,9 +776,12 @@ internal fun VideoPlayerForegroundRecoveryEffects(
         }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         delay(FOREGROUND_SURFACE_RECOVERY_DELAY_MS)
         val player = playerState.player
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val player = playerState.player
         val pausedAtResume = !player.playWhenReady && directActive
         if (pausedAtResume) handledGeneration = foregroundRecoveryGeneration
@@ -695,7 +804,10 @@ internal fun VideoPlayerForegroundRecoveryEffects(
             )
             return@LaunchedEffect
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         playerViewRef?.let { playerView ->
             videoOutputRouter.rebindDirectSurfaceIfNeeded()
             Logger.d("VideoPlayerSection") {
@@ -706,12 +818,16 @@ internal fun VideoPlayerForegroundRecoveryEffects(
         if (shouldKickPlaybackAfterSurfaceRecovery(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 suppressionReason = player.playbackSuppressionReason,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
                 suppressionReason = player.playbackSuppressionReason,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                suppressionReason = player.playbackSuppressionReason,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 playWhenReady = player.playWhenReady,
                 isPlaying = player.isPlaying,
                 playbackState = player.playbackState,
@@ -758,12 +874,16 @@ internal fun VideoPlayerForegroundRecoveryEffects(
         if (shouldKickPlaybackAfterSurfaceRecovery(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 suppressionReason = player.playbackSuppressionReason,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
                 suppressionReason = player.playbackSuppressionReason,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                suppressionReason = player.playbackSuppressionReason,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 playWhenReady = player.playWhenReady,
                 isPlaying = player.isPlaying,
                 playbackState = player.playbackState,
@@ -788,16 +908,22 @@ internal fun VideoPlayerViewportSyncEffect(
     videoHeight: Int,
     measuredPlayerViewportSize: State<IntSize>,
 <<<<<<< HEAD
+<<<<<<< HEAD
     landscapeFullscreenViewport: State<IntSize>?,
     isTransitionActive: Boolean,
 ) {
     DisposableEffect(playerViewRef) {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     viewportPlacement: PlayerViewportPlacement,
     isTransitionActive: Boolean,
 ) {
     DisposableEffect(playerViewRef, viewportPlacement) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val view = playerViewRef
         onDispose { view?.let(::cancelPlayerViewViewportRefresh) }
     }
@@ -823,10 +949,14 @@ internal fun VideoPlayerViewportSyncEffect(
         videoHeight,
         measuredPlayerViewportSize,
 <<<<<<< HEAD
+<<<<<<< HEAD
         landscapeFullscreenViewport,
 =======
         viewportPlacement,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        viewportPlacement,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         isTransitionActive,
         isLargeScreenFullscreenMorphActive,
         usesMeasuredFullscreenViewport,
@@ -838,16 +968,23 @@ internal fun VideoPlayerViewportSyncEffect(
         // Card morph / in-window fullscreen morph changes the visual bounds, not the playback viewport.
         // Recover once the gesture/animation settles, including cancelled back.
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (isTransitionActive || isLargeScreenFullscreenMorphActive) {
 =======
         if (viewportPlacement.source == PlayerViewportSource.AwaitingPane ||
             isTransitionActive || isLargeScreenFullscreenMorphActive
         ) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        if (isPortraitFullscreen || viewportPlacement.source == PlayerViewportSource.AwaitingPane ||
+            isTransitionActive || isLargeScreenFullscreenMorphActive
+        ) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             cancelPlayerViewViewportRefresh(playerView)
             return@LaunchedEffect
         }
         var forceRefresh = settledFromFullscreenMorph
+<<<<<<< HEAD
 <<<<<<< HEAD
         // 横屏大屏使用全屏宿主的实际放置尺寸；折叠外屏保留缩放落定后的视口。
         // 手机旋转仍按 AndroidView 的原生布局补测，避免写回旋转前的 Compose 尺寸。
@@ -855,6 +992,8 @@ internal fun VideoPlayerViewportSyncEffect(
             val expectedViewport = when {
                 landscapeFullscreenViewport != null -> {
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         // 分栏与全屏按播放区域实际放置尺寸同步，保留比例、黑边和侧栏避让。
         val usePlacement = viewportPlacement.source == PlayerViewportSource.Placed
         snapshotFlow {
@@ -862,7 +1001,10 @@ internal fun VideoPlayerViewportSyncEffect(
         }.collect { measured ->
             val expectedViewport = when {
                 usePlacement -> {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     if (measured == IntSize.Zero) return@collect
                     measured
                 }
@@ -883,7 +1025,10 @@ internal fun VideoPlayerViewportSyncEffect(
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 private class SurfaceOutputGenerationTracker : SurfaceHolder.Callback {
     var generation: Long = 0L
@@ -978,4 +1123,7 @@ internal suspend fun recoverPausedVideoOutput(
         player.removeListener(listener)
     }
 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

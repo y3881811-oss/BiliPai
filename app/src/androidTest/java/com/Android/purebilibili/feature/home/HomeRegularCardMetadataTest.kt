@@ -279,9 +279,13 @@ class HomeRegularCardMetadataTest {
         var video by mutableStateOf(VideoItem(bvid = "BV_publish_time_fixture"))
         val knownPubdate = 1_700_000_000L
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         val imageWorkAllowed = mutableStateOf(false)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        val imageWorkAllowed = mutableStateOf(false)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         rule.setContent {
             MaterialTheme {
                 CompositionLocalProvider(LocalDensity provides Density(1f, 2f)) {
@@ -290,10 +294,14 @@ class HomeRegularCardMetadataTest {
                             durationText = "12:34:56",
                             publishTimeText = rememberVideoCardPublishTimeText(
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 video, enabled = true, isVisibleInWindow = false,
 =======
                                 video, enabled = true, imageWorkAllowed = imageWorkAllowed,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                video, enabled = true, imageWorkAllowed = imageWorkAllowed,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             ),
                             emphasizePublishTime = false,
                             publishTimeColor = Color.Gray,

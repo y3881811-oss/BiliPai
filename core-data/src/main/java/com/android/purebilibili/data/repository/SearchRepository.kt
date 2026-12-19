@@ -10,9 +10,13 @@ import com.android.purebilibili.core.store.AccountPurpose
 import com.android.purebilibili.core.store.TokenManager
 import com.android.purebilibili.data.model.response.HotItem
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.model.response.SearchActivityItem
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.data.model.response.SearchActivityItem
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.data.model.response.SearchDefaultData
 import com.android.purebilibili.data.model.response.SearchArticleItem
 import com.android.purebilibili.data.model.response.SearchCorrectionTip
@@ -55,9 +59,13 @@ data class SearchAllResults(
     val bangumi: List<com.android.purebilibili.data.model.response.BangumiSearchItem> = emptyList(),
     val matches: List<com.android.purebilibili.data.model.response.MatchContestInfo> = emptyList(),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val activities: List<SearchActivityItem> = emptyList(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val activities: List<SearchActivityItem> = emptyList(),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val pageInfo: SearchRepository.SearchPageInfo,
     val navCounts: Map<SearchType, Int> = emptyMap(),
     val relatedQueries: List<SearchRelatedQuery> = emptyList(),
@@ -66,7 +74,10 @@ data class SearchAllResults(
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private const val LIVE_ACTIVITY_URL_PREFIX = "https://live.bilibili.com"
 private const val SEARCH_WEB_PAGE_SIZE = "20"
 private const val SEARCH_WEB_LOCATION = "1430654"
@@ -173,7 +184,10 @@ internal fun buildSearchArticleWebParams(
     put("web_location", SEARCH_WEB_LOCATION)
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun buildSearchRecommendParams(
     accessToken: String?,
     accessTokenPlatform: String,
@@ -239,6 +253,7 @@ object SearchRepository {
         extra: Map<String, String> = emptyMap()
     ): MutableMap<String, String> {
 <<<<<<< HEAD
+<<<<<<< HEAD
         return mutableMapOf(
             "keyword" to keyword,
             "search_type" to searchType,
@@ -262,6 +277,8 @@ object SearchRepository {
             )
             val response = withWbiRetry(baseParams, { api.searchAll(it) }, { it.code })
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         return linkedMapOf(
             "search_type" to searchType,
             "keyword" to keyword,
@@ -278,7 +295,10 @@ object SearchRepository {
             val baseParams = buildSearchAllWebParams(keyword = keyword, page = page)
             val referer = buildSearchReferer("all", keyword)
             val response = withWbiRetry(baseParams, { api.searchAll(it, referer) }, { it.code })
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             if (response.code != 0) {
                 return@withContext Result.failure(createSearchError(response.code, response.message))
             }
@@ -291,10 +311,14 @@ object SearchRepository {
             val ups = categories.filter { it.result_type == "bili_user" }
                 .flatMap { it.data.orEmpty() }
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .map { searchJson.decodeFromJsonElement<SearchUpItem>(it).cleanupFields() }
 =======
                 .mapNotNull { runCatching { searchJson.decodeFromJsonElement<SearchUpItem>(it).cleanupFields() }.getOrNull() }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                .mapNotNull { runCatching { searchJson.decodeFromJsonElement<SearchUpItem>(it).cleanupFields() }.getOrNull() }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val bangumi = categories.filter { it.result_type == "media_bangumi" || it.result_type == "media_ft" }
                 .flatMap { it.data.orEmpty() }
                 .mapNotNull { runCatching { searchJson.decodeFromJsonElement<com.android.purebilibili.data.model.response.BangumiSearchItem>(it) }.getOrNull() }
@@ -305,12 +329,18 @@ object SearchRepository {
                     )
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val activities = categories.filter { it.result_type == "activity" }
                 .flatMap { it.data.orEmpty() }
                 .mapNotNull { runCatching { searchJson.decodeFromJsonElement<SearchActivityItem>(it).cleanupFields() }.getOrNull() }
                 .filter { it.url.startsWith(LIVE_ACTIVITY_URL_PREFIX) }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             // 综合搜索读取首个赛事块中的全部比赛，页面将首场置顶、其余保留在 UP 主后。
             val matches = categories.firstOrNull { it.result_type == "esports" }
                 ?.data.orEmpty()
@@ -322,13 +352,18 @@ object SearchRepository {
                 }
                 .orEmpty()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             val fallbackCount = videos.size + ups.size + bangumi.size + matches.size + activities.size
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            val fallbackCount = videos.size + ups.size + bangumi.size + matches.size + activities.size
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val pageInfo = createPageInfo(
                 requestedPage = page,
                 responsePage = response.data?.page ?: page,
                 totalPages = response.data?.numPages ?: 0,
+<<<<<<< HEAD
 <<<<<<< HEAD
                 totalResults = response.data?.numResults ?: videos.size + ups.size + bangumi.size + matches.size,
                 fallbackResultCount = videos.size + ups.size + bangumi.size + matches.size,
@@ -336,6 +371,10 @@ object SearchRepository {
                 totalResults = response.data?.numResults ?: fallbackCount,
                 fallbackResultCount = fallbackCount,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                totalResults = response.data?.numResults ?: fallbackCount,
+                fallbackResultCount = fallbackCount,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 pageSize = response.data?.pagesize ?: 20
             )
             val navCounts = buildMap<SearchType, Int> {
@@ -353,9 +392,13 @@ object SearchRepository {
                     bangumi = bangumi,
                     matches = matches,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     activities = activities,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    activities = activities,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     pageInfo = pageInfo,
                     navCounts = navCounts,
                 )
@@ -379,6 +422,7 @@ object SearchRepository {
     ): Result<Pair<List<VideoItem>, SearchPageInfo>> = withContext(Dispatchers.IO) {
         try {
 <<<<<<< HEAD
+<<<<<<< HEAD
             val params = mutableMapOf(
                 "keyword" to keyword,
                 "search_type" to "video",
@@ -399,6 +443,8 @@ object SearchRepository {
                 params["pubtime_end_s"] = pubEnd.toString()
             }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val params = buildSearchVideoWebParams(
                 keyword = keyword,
                 order = order,
@@ -409,7 +455,10 @@ object SearchRepository {
                 pubEnd = pubEnd,
             )
             val referer = buildSearchReferer("video", keyword)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
             com.android.purebilibili.core.network.CoreDataLog.d(
                 "SearchRepo",
@@ -417,10 +466,14 @@ object SearchRepository {
             )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
             val response = withWbiRetry(params, { api.search(it) }, { it.code })
 =======
             val response = withWbiRetry(params, { api.search(it, referer) }, { it.code })
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            val response = withWbiRetry(params, { api.search(it, referer) }, { it.code })
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             if (response.code != 0) {
                 return@withContext Result.failure(createSearchError(response.code, response.message))
             }
@@ -520,10 +573,14 @@ object SearchRepository {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     /** 综合页优先走官方 App gRPC SearchAll（支持官方排序与游标分页），失败或 Web 独有排序自动回退 Web WBI。 */
 =======
     /** 综合页与 PiliPlus 对齐：首页无筛选走 Web WBI search/all/v2，翻页或有筛选切 Web WBI search/type(video)。 */
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    /** 综合页与 PiliPlus 对齐：首页无筛选走 Web WBI search/all/v2，翻页或有筛选切 Web WBI search/type(video)。 */
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     suspend fun searchAllPage(
         keyword: String,
         page: Int = 1,
@@ -535,6 +592,7 @@ object SearchRepository {
         cursor: String? = null,
         isOrgQuery: Boolean = false,
     ): Result<SearchAllResults> {
+<<<<<<< HEAD
 <<<<<<< HEAD
         val grpcSupportedOrder = order == SearchOrder.TOTALRANK ||
             order == SearchOrder.CLICK ||
@@ -592,6 +650,8 @@ object SearchRepository {
         }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val hasVideoFilters = order != SearchOrder.TOTALRANK || durations.isNotEmpty() ||
             tids != 0 || pubBegin != null || pubEnd != null
         if (!hasVideoFilters && page == 1) return searchAll(keyword, page)
@@ -616,6 +676,7 @@ object SearchRepository {
         userType: SearchUserType = SearchUserType.ALL,
         cursor: String? = null,
     ): Result<Pair<List<SearchUpItem>, SearchPageInfo>> = withContext(Dispatchers.IO) {
+<<<<<<< HEAD
 <<<<<<< HEAD
         if (shouldPreferGrpcSearch() && (page == 1 || !cursor.isNullOrBlank())) {
             try {
@@ -662,6 +723,8 @@ object SearchRepository {
 
             val response = withWbiRetry(params, { api.searchUp(it) }, { it.code })
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         try {
             val params = buildSearchUpWebParams(
                 keyword = keyword,
@@ -673,7 +736,10 @@ object SearchRepository {
             val referer = buildSearchReferer("bili_user", keyword)
 
             val response = withWbiRetry(params, { api.searchUp(it, referer) }, { it.code })
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             if (response.code != 0) {
                 return@withContext Result.failure(createSearchError(response.code, response.message))
             }
@@ -782,6 +848,7 @@ object SearchRepository {
         cursor: String? = null,
     ): Result<Pair<List<com.android.purebilibili.data.model.response.BangumiSearchItem>, SearchPageInfo>> = withContext(Dispatchers.IO) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (shouldPreferGrpcSearch() && (page == 1 || !cursor.isNullOrBlank())) {
             try {
                 val grpc = SearchGrpcApi.searchByType(
@@ -812,12 +879,15 @@ object SearchRepository {
         }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         try {
             val params = searchTypeParams(
                 keyword = keyword,
                 searchType = "media_bangumi",
                 page = page
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 
             val response = withWbiRetry(params, { api.searchBangumi(it) }, { it.code })
@@ -826,6 +896,11 @@ object SearchRepository {
 
             val response = withWbiRetry(params, { api.searchBangumi(it, referer) }, { it.code })
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            val referer = buildSearchReferer("media_bangumi", keyword)
+
+            val response = withWbiRetry(params, { api.searchBangumi(it, referer) }, { it.code })
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             if (response.code != 0) {
                 return@withContext Result.failure(createSearchError(response.code, response.message))
             }
@@ -865,6 +940,7 @@ object SearchRepository {
         cursor: String? = null,
     ): Result<Pair<List<com.android.purebilibili.data.model.response.BangumiSearchItem>, SearchPageInfo>> = withContext(Dispatchers.IO) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (shouldPreferGrpcSearch() && (page == 1 || !cursor.isNullOrBlank())) {
             try {
                 val grpc = SearchGrpcApi.searchByType(
@@ -895,12 +971,15 @@ object SearchRepository {
         }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         try {
             val params = searchTypeParams(
                 keyword = keyword,
                 searchType = "media_ft",
                 page = page
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 
             val response = withWbiRetry(params, { api.searchMediaFt(it) }, { it.code })
@@ -909,6 +988,11 @@ object SearchRepository {
 
             val response = withWbiRetry(params, { api.searchMediaFt(it, referer) }, { it.code })
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            val referer = buildSearchReferer("media_ft", keyword)
+
+            val response = withWbiRetry(params, { api.searchMediaFt(it, referer) }, { it.code })
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             if (response.code != 0) {
                 return@withContext Result.failure(createSearchError(response.code, response.message))
             }
@@ -951,6 +1035,7 @@ object SearchRepository {
         cursor: String? = null,
     ): Result<Pair<List<LiveRoomSearchItem>, SearchPageInfo>> = withContext(Dispatchers.IO) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (order == SearchLiveOrder.ONLINE && shouldPreferGrpcSearch() && (page == 1 || !cursor.isNullOrBlank())) {
             try {
                 val grpc = SearchGrpcApi.searchByType(
@@ -989,6 +1074,8 @@ object SearchRepository {
 
             val response = withWbiRetry(params, { api.searchLive(it) }, { it.code })
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         try {
             val params = buildSearchLiveWebParams(
                 keyword = keyword,
@@ -998,7 +1085,10 @@ object SearchRepository {
             val referer = buildSearchReferer("live_room", keyword)
 
             val response = withWbiRetry(params, { api.searchLive(it, referer) }, { it.code })
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             if (response.code != 0) {
                 return@withContext Result.failure(createSearchError(response.code, response.message))
             }
@@ -1032,6 +1122,7 @@ object SearchRepository {
         categoryId: Int = 0,
         cursor: String? = null,
     ): Result<Pair<List<SearchArticleItem>, SearchPageInfo>> = withContext(Dispatchers.IO) {
+<<<<<<< HEAD
 <<<<<<< HEAD
         if (shouldPreferGrpcSearch() && (page == 1 || !cursor.isNullOrBlank())) {
             try {
@@ -1076,6 +1167,8 @@ object SearchRepository {
 
             val response = withWbiRetry(params, { api.searchArticle(it) }, { it.code })
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         try {
             val params = buildSearchArticleWebParams(
                 keyword = keyword,
@@ -1086,7 +1179,10 @@ object SearchRepository {
             val referer = buildSearchReferer("article", keyword)
 
             val response = withWbiRetry(params, { api.searchArticle(it, referer) }, { it.code })
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             if (response.code != 0) {
                 return@withContext Result.failure(createSearchError(response.code, response.message))
             }
@@ -1120,11 +1216,16 @@ object SearchRepository {
         try {
             val params = searchTypeParams(keyword, "live_user", page)
 <<<<<<< HEAD
+<<<<<<< HEAD
             val response = withWbiRetry(params, { api.searchLiveUser(it) }, { it.code })
 =======
             val referer = buildSearchReferer("live_user", keyword)
             val response = withWbiRetry(params, { api.searchLiveUser(it, referer) }, { it.code })
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            val referer = buildSearchReferer("live_user", keyword)
+            val response = withWbiRetry(params, { api.searchLiveUser(it, referer) }, { it.code })
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             if (response.code != 0) {
                 return@withContext Result.failure(createSearchError(response.code, response.message))
             }
@@ -1153,11 +1254,16 @@ object SearchRepository {
         try {
             val params = searchTypeParams(keyword, "topic", page)
 <<<<<<< HEAD
+<<<<<<< HEAD
             val response = withWbiRetry(params, { api.searchTopic(it) }, { it.code })
 =======
             val referer = buildSearchReferer("topic", keyword)
             val response = withWbiRetry(params, { api.searchTopic(it, referer) }, { it.code })
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            val referer = buildSearchReferer("topic", keyword)
+            val response = withWbiRetry(params, { api.searchTopic(it, referer) }, { it.code })
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             if (response.code != 0) {
                 return@withContext Result.failure(createSearchError(response.code, response.message))
             }
@@ -1191,6 +1297,7 @@ object SearchRepository {
                 searchType = "photo",
                 page = page,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 extra = mapOf(
                     "order" to order.value,
                     "category_id" to categoryId.toString()
@@ -1198,6 +1305,8 @@ object SearchRepository {
             )
             val response = withWbiRetry(params, { api.searchPhoto(it) }, { it.code })
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 extra = buildMap {
                     if (order != SearchOrder.TOTALRANK) put("order", order.value)
                     put("category_id", categoryId.toString())
@@ -1205,7 +1314,10 @@ object SearchRepository {
             )
             val referer = buildSearchReferer("photo", keyword)
             val response = withWbiRetry(params, { api.searchPhoto(it, referer) }, { it.code })
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             if (response.code != 0) {
                 return@withContext Result.failure(createSearchError(response.code, response.message))
             }
@@ -1229,6 +1341,7 @@ object SearchRepository {
     
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     //  搜索建议/联想（官方 App gRPC Suggest3 优先，失败或空结果回退 Web Suggest）
     suspend fun getSuggestRich(keyword: String): Result<List<SearchSuggestItem>> = withContext(Dispatchers.IO) {
         if (keyword.isBlank()) return@withContext Result.success(emptyList())
@@ -1240,6 +1353,8 @@ object SearchRepository {
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private val richSuggestions = SuggestionRequests<SearchSuggestItem>(timeoutMs = 3_000L)
     private val webSuggestions = SuggestionRequests<SearchSuggestTag>(timeoutMs = 1_800L)
 
@@ -1266,9 +1381,12 @@ object SearchRepository {
                 if (grpcItems.isNotEmpty()) {
                     return@loadSuggestions Result.success(grpcItems)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
             } catch (e: CancellationException) {
                 throw e
@@ -1281,18 +1399,24 @@ object SearchRepository {
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         getSuggest(keyword).map { tags ->
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         // 回退沿用输入时的会话，不能在切号后以新身份重发旧查询。
         webSuggestions.load(keyword, session.generation, session.scope, session::isCurrent) {
             fetchWebSuggestions(keyword)
         }.map { tags ->
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             tags.map { tag ->
                 val resolved = tag.term.ifBlank { tag.value.ifBlank { cleanSearchText(tag.name) } }
                 SearchSuggestItem(
@@ -1308,6 +1432,7 @@ object SearchRepository {
     //  搜索建议/联想
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     suspend fun getSuggest(keyword: String): Result<List<SearchSuggestTag>> = withContext(Dispatchers.IO) {
         try {
             if (keyword.isBlank()) return@withContext Result.success(emptyList())
@@ -1318,6 +1443,8 @@ object SearchRepository {
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     suspend fun getSuggest(keyword: String): Result<List<SearchSuggestTag>> =
         loadSuggestions(keyword, webSuggestions) { fetchWebSuggestions(keyword) }
 
@@ -1327,9 +1454,12 @@ object SearchRepository {
             if (response.code != 0) {
                 return Result.failure(createSearchError(response.code, coreDataLocalizedString(R.string.cd_srch_sug_fail, "搜索建议加载失败")))
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
             val suggestions = response.result?.tag
                 ?.filter { tag ->
@@ -1340,6 +1470,7 @@ object SearchRepository {
         } catch (e: Exception) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 if (e is kotlinx.coroutines.CancellationException) throw e
 =======
             if (e is CancellationException) throw e
@@ -1347,6 +1478,9 @@ object SearchRepository {
 =======
             if (e is CancellationException) throw e
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            if (e is CancellationException) throw e
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             e.printStackTrace()
             Result.failure(e)
         }

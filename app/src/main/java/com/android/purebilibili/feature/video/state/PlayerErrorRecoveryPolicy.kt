@@ -4,6 +4,7 @@ import androidx.media3.common.PlaybackException
 
 internal typealias PlayerErrorRecoveryAction = com.android.purebilibili.core.player.PlayerErrorRecoveryAction
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun decidePlayerErrorRecovery(errorCode: Int, hasCdnAlternatives: Boolean, retryCount: Int, maxRetries: Int,
     cdnSwitchCount: Int, maxCdnSwitches: Int, isDecoderLikeFailure: Boolean, isPremiumAudioFailure: Boolean = false) =
     com.android.purebilibili.core.player.decidePlayerErrorRecovery(errorCode, hasCdnAlternatives, retryCount, maxRetries,
@@ -12,6 +13,8 @@ internal fun isNetworkPlaybackError(errorCode: Int) = com.android.purebilibili.c
 internal fun isDecoderLikeFailure(errorMessage: String?, causeClassName: String?, errorCode: Int = 0) =
     com.android.purebilibili.core.player.isDecoderLikeFailure(errorMessage, causeClassName, errorCode)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun decidePlayerErrorRecovery(
     errorCode: Int,
     hasCdnAlternatives: Boolean,
@@ -42,4 +45,7 @@ internal fun isPlayerTimeoutFailure(
     causeMessage: String? = null,
     errorCode: Int = 0,
 ) = com.android.purebilibili.core.player.isPlayerTimeoutFailure(errorMessage, causeClassName, causeMessage, errorCode)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

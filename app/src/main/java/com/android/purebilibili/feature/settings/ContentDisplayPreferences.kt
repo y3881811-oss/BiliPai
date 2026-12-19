@@ -30,9 +30,13 @@ import com.android.purebilibili.core.ui.components.AppTextField
 import kotlinx.coroutines.launch
 import com.android.purebilibili.core.util.localizedString
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 @Composable
 internal fun ContentDisplayPreferences() {
@@ -143,10 +147,14 @@ internal fun AiReplyFilterPreference() {
         },
         confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(enabled = valid, onClick = {
 =======
             AppDialogAction(enabled = valid, onClick = {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            AppDialogAction(enabled = valid, onClick = {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 val original = originalUids.lineSequence().mapNotNull(String::toLongOrNull).toSet()
                 val desired = allowedMids.filterNotNull().toSet()
                 scope.launch {
@@ -157,10 +165,14 @@ internal fun AiReplyFilterPreference() {
         },
         dismissButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(onClick = { editing = false }) { AppText(stringResource(android.R.string.cancel)) }
 =======
             AppDialogAction(onClick = { editing = false }) { AppText(stringResource(android.R.string.cancel)) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            AppDialogAction(onClick = { editing = false }) { AppText(stringResource(android.R.string.cancel)) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         },
     )
 }

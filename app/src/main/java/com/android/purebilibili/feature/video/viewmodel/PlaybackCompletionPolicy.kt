@@ -67,6 +67,7 @@ internal fun resolvePlaybackCompletionRepeatMode(
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 /** 身份在换集前取值，continued 来自播放动作的执行结果。 */
@@ -77,3 +78,8 @@ internal data class PlaybackEndResult<T>(val identity: T, val continued: Boolean
 /** 身份在换集前取值，continued 来自播放动作的执行结果。 */
 internal data class PlaybackEndResult<T>(val identity: T, val continued: Boolean)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+
+/** 身份在换集前取值，continued 来自播放动作的执行结果。 */
+internal data class PlaybackEndResult<T>(val identity: T, val continued: Boolean)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927

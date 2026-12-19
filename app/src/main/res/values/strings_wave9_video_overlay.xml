@@ -104,9 +104,13 @@
     <string name="w9v_gesture_release_exit_fs">松手退出全屏</string>
     <string name="w9v_gesture_release_enter_fs">松手进入全屏</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w9v_gesture_release_minimize">松手返回上一页</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="w9v_gesture_release_minimize">松手返回上一页</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w9v_locked">已锁定</string>
     <string name="w9v_unlocked">未锁定</string>
     <string name="w9v_view_full_chapters">查看完整章节</string>
@@ -695,11 +699,17 @@
     <string name="w9v_scrub_rel_only">相对位移拖动</string>
     <string name="w9v_scrub_fine_only">上滑进入精准时间轴</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w9v_scrub_enable_question">想要逐秒微调进度吗？</string>
     <string name="w9v_scrub_enable_action">开启精准时间轴</string>
     <string name="w9v_scrub_enabled">已开启，下次拖动进度条时上滑即可进入</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="w9v_scrub_enable_question">想要逐秒微调进度吗？</string>
+    <string name="w9v_scrub_enable_action">开启精准时间轴</string>
+    <string name="w9v_scrub_enabled">已开启，下次拖动进度条时上滑即可进入</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w9v_scrub_high_energy">高能时刻</string>
     <string name="w9v_scrub_release_cancel">松手取消跳转</string>
     <string name="w9v_scrub_jump_high_energy">跳到高能处</string>

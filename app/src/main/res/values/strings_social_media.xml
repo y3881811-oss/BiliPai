@@ -188,12 +188,18 @@
     <string name="sm_bgm_synopsis">简介</string>
     <string name="sm_bgm_course_overview">课程概述</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="sm_bgm_collection">合集</string>
     <string name="sm_bgm_now_playing">正在播放：%1$s</string>
     <string name="sm_bgm_view_all">查看全部</string>
     <string name="sm_bgm_main_episodes">正片</string>
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="sm_bgm_episodes_count">选集 (%1$d)</string>
     <string name="sm_bgm_order_desc">倒序</string>
     <string name="sm_bgm_order_asc">正序</string>

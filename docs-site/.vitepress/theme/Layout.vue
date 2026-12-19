@@ -12,7 +12,11 @@ const { Layout } = DefaultTheme
         <span class="bpx-kicker-dot" aria-hidden="true" />
         <span>Beta 公开测试</span>
         <span class="bpx-kicker-sep">·</span>
+<<<<<<< HEAD
         <span>.bpx v1 扩展生态</span>
+=======
+        <span>BPX v2 扩展生态</span>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
       </div>
     </template>
 

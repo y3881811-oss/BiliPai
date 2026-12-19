@@ -54,9 +54,13 @@ import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
 import androidx.compose.ui.res.stringResource
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 @Composable
 internal fun rememberAppUpdateMirrorPreference(): AppUpdateMirrorPreference {
@@ -96,19 +100,27 @@ internal fun AppUpdateCustomMirrorDialog(
         },
         confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(
 =======
             AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 enabled = normalizedPrefix != null,
                 onClick = { normalizedPrefix?.let(onConfirm) },
             ) { AppText(stringResource(R.string.w11_save)) }
         },
 <<<<<<< HEAD
+<<<<<<< HEAD
         dismissButton = { AppTextButton(onClick = onDismiss) { AppText(localizedString(R.string.w11_cancel, "取消")) } },
 =======
         dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(localizedString(R.string.w11_cancel, "取消")) } },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(localizedString(R.string.w11_cancel, "取消")) } },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     )
 }
 

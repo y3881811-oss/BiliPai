@@ -37,9 +37,13 @@ import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.util.localizedString
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 @Composable
 internal fun FollowGroupOrderDialog(
@@ -193,18 +197,24 @@ internal fun FollowGroupOrderContent(
         },
         confirmButton = {
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(onClick = onSave, enabled = state.dirty && !busy && draggedId == null) {
                 AppText(stringResource(if (state.saving) R.string.w14_saving else R.string.w14_save))
             }
         },
         dismissButton = { AppTextButton(onClick = requestDismiss, enabled = !state.saving) { AppText(stringResource(R.string.w14_cancel)) } },
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             AppDialogAction(onClick = onSave, enabled = state.dirty && !busy && draggedId == null) {
                 AppText(stringResource(if (state.saving) R.string.w14_saving else R.string.w14_save))
             }
         },
         dismissButton = { AppDialogAction(onClick = requestDismiss, enabled = !state.saving) { AppText(stringResource(R.string.w14_cancel)) } },
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     )
     if (pendingDiscard != null) {
         AppAlertDialog(
@@ -212,19 +222,27 @@ internal fun FollowGroupOrderContent(
             title = { AppText(stringResource(R.string.w14_discard_order_title)) },
             text = { AppText(stringResource(R.string.w14_discard_order_desc)) },
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = {
 =======
             confirmButton = { AppDialogAction(onClick = {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            confirmButton = { AppDialogAction(onClick = {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 val reload = pendingDiscard == "reload"
                 pendingDiscard = null
                 if (reload) onReload() else onDismiss()
             }) { AppText(stringResource(R.string.w14_discard_changes)) } },
 <<<<<<< HEAD
+<<<<<<< HEAD
             dismissButton = { AppTextButton(onClick = { pendingDiscard = null }) { AppText(stringResource(R.string.w14_continue_editing)) } },
 =======
             dismissButton = { AppDialogAction(onClick = { pendingDiscard = null }) { AppText(stringResource(R.string.w14_continue_editing)) } },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            dismissButton = { AppDialogAction(onClick = { pendingDiscard = null }) { AppText(stringResource(R.string.w14_continue_editing)) } },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
     }
 }

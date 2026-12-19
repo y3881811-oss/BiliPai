@@ -1,9 +1,13 @@
 package com.android.purebilibili.feature.screenshot
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.os.SystemClock
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import android.os.SystemClock
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -29,11 +33,14 @@ fun Modifier.appScreenshotGestureDetector(
             var hasTriggeredInCurrentGesture = false
             var twoFingerStartedAtMillis: Long? = null
 <<<<<<< HEAD
+<<<<<<< HEAD
             var threeFingerStartCentroid: Offset? = null
 
             while (true) {
                 val event = awaitPointerEvent()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             var twoFingerHotZonePositions: List<AppScreenshotPointerPosition>? = null
             var threeFingerStartCentroid: Offset? = null
 
@@ -75,15 +82,22 @@ fun Modifier.appScreenshotGestureDetector(
                     }
                     continue
                 }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 val pressedChanges = event.changes.filter { it.pressed }
                 if (pressedChanges.isEmpty()) {
                     hasTriggeredInCurrentGesture = false
                     twoFingerStartedAtMillis = null
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     twoFingerHotZonePositions = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    twoFingerHotZonePositions = null
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     threeFingerStartCentroid = null
                     continue
                 }
@@ -93,6 +107,7 @@ fun Modifier.appScreenshotGestureDetector(
 
                 when (mode) {
                     AppScreenshotGestureMode.TOP_RIGHT_TWO_FINGER_LONG_PRESS -> {
+<<<<<<< HEAD
 <<<<<<< HEAD
                         val startedAt = twoFingerStartedAtMillis
                             ?: pressedChanges.minOf { it.uptimeMillis }.also { twoFingerStartedAtMillis = it }
@@ -113,6 +128,8 @@ fun Modifier.appScreenshotGestureDetector(
                         if (pressedChanges.size != 2) {
                             twoFingerStartedAtMillis = null
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         if (pressedChanges.size != 2) {
                             twoFingerStartedAtMillis = null
                             twoFingerHotZonePositions = null
@@ -142,7 +159,10 @@ fun Modifier.appScreenshotGestureDetector(
                             twoFingerStartedAtMillis = null
                             twoFingerHotZonePositions = null
                             onCaptureRequested()
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         }
                     }
 

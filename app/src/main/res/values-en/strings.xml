@@ -391,10 +391,15 @@
     <string name="animation_speed_custom">Custom</string>
     <string name="animation_back_style_none">None</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="animation_back_style_none_summary">Disables predictive back preview while keeping standard page sliding</string>
     <string name="animation_page_instant_summary">Disables all page transition animations and switches immediately</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="animation_back_style_none_summary">Disables predictive back preview while keeping standard page sliding</string>
+    <string name="animation_page_instant_summary">Disables all page transition animations and switches immediately</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="animation_back_style_scale">Scale</string>
     <string name="animation_back_style_classic">Classic</string>
     <string name="animation_exit_follow_gesture">Follow gesture</string>
@@ -510,11 +515,14 @@
     <string name="animation_card_transition_method_title">One-take transition interface</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="animation_card_transition_motion_title">One-take motion tuning</string>
     <string name="animation_card_transition_motion_desc">Customize presets, easing curves, duration, and return speed for one-take transitions</string>
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="motion_duplicate">Name already in use. Rename it or select the existing preset to overwrite it.</string>
     <string name="motion_full">You can keep %1$d presets. Delete one before saving another.</string>
     <string name="motion_lively">Lively</string>
@@ -549,9 +557,12 @@
     <string name="animation_card_transition_motion_title">One-take motion tuning</string>
     <string name="animation_card_transition_motion_desc">Customize one-take presets, easing or spring motion, duration, and return pacing</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="animation_card_transition_motion_preset_section">Built-in presets</string>
     <string name="animation_card_transition_motion_preset_standard">Standard</string>
     <string name="animation_card_transition_motion_preset_elegant">Elegant</string>
@@ -647,10 +658,15 @@
     <string name="animation_fullscreen_swipe_back_on">Swipe right from the middle of lists and settings pages to go back</string>
     <string name="animation_fullscreen_swipe_back_off">Use the system back gesture from the screen edge</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="animation_video_free_drag_return_on">Swipe sideways outside the player, pull down at the top, or use the system back gesture. Drag video, live, or bangumi pages in any direction and release to return to the card.</string>
     <string name="animation_video_free_drag_return_off">Use the standard card zoom return path</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="animation_video_free_drag_return_on">Swipe sideways outside the player, pull down at the top, or use the system back gesture. Drag video, live, or bangumi pages in any direction and release to return to the card.</string>
+    <string name="animation_video_free_drag_return_off">Use the standard card zoom return path</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="animation_video_speed_summary">Transition speed when opening or leaving a detail page</string>
     <string name="animation_custom_duration_title">Custom duration</string>
     <string name="animation_custom_duration_summary">Higher values make video transitions slower</string>
@@ -693,9 +709,13 @@
     <string name="animation_title_back_blur">Blur background while returning</string>
     <string name="animation_title_fullscreen_swipe_back">Swipe back from anywhere</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="animation_title_video_free_drag_return">360° free-drag video return</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="animation_title_video_free_drag_return">360° free-drag video return</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="animation_title_video_speed">Video transition speed</string>
     <string name="animation_title_skeleton">Loading placeholder animation</string>
     <string name="animation_title_header_blur">Top bar blur</string>
@@ -1097,10 +1117,14 @@
     <string name="home_settings_display_mode_grid_desc">Arrange videos in columns based on screen width.</string>
     <string name="home_settings_display_mode_single">Single-column list</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="home_settings_display_mode_single_desc">Show one video per row.</string>
 =======
     <string name="home_settings_display_mode_single_desc">Show one or two columns of large covers based on window width.</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="home_settings_display_mode_single_desc">Show one or two columns of large covers based on window width.</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="home_settings_single_column_style_title">Single-column style</string>
     <string name="home_settings_single_column_style_horizontal">Side by side</string>
     <string name="home_settings_single_column_style_horizontal_desc">At one column, the cover sits on the left and the title on the right.</string>
@@ -1140,10 +1164,14 @@
     <string name="home_settings_card_ratio_official">Fill the frame without stretching. Different ratios are cropped from the center.</string>
     <string name="home_settings_card_ratio_bilipai">Fill a frame between 16:9 and 4:3 with a centered crop.</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="home_settings_card_ratio_horizontal_fixed">\u0020Horizontal lists use 16:9.</string>
 =======
     <string name="home_settings_card_ratio_global_scope">\u0020Applies to video cards globally.</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="home_settings_card_ratio_global_scope">\u0020Applies to video cards globally.</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="home_settings_search_full_card_title">Show full titles</string>
     <string name="home_settings_search_card_ratio_title">Card cover ratio</string>
 
@@ -1153,9 +1181,13 @@
     <string name="appearance_wallpaper_effect_original">Original</string>
     <string name="appearance_wallpaper_scope_home">Home only</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="appearance_wallpaper_scope_browsing">Browsing</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="appearance_wallpaper_scope_browsing">Browsing</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="appearance_wallpaper_scope_global">All pages</string>
     <string name="appearance_header_always">Always visible</string>
     <string name="appearance_header_reverse_scroll">Show on reverse scroll</string>
@@ -1195,6 +1227,7 @@
     <string name="appearance_wallpaper_effect_original_summary">Show the original image with a subtle text backdrop</string>
     <string name="appearance_wallpaper_scope_home_summary">Use this wallpaper effect on Home only</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="appearance_wallpaper_scope_global_summary">Keep the same wallpaper across Home, posts, articles, categories, creator profiles, settings, and messages</string>
     <string name="appearance_wallpaper_motion_summary">Keep animated wallpaper playing across supported pages</string>
 =======
@@ -1202,6 +1235,11 @@
     <string name="appearance_wallpaper_scope_global_summary">Show wallpaper on browsing pages and content details. Settings, players and pages with their own banners keep their backgrounds.</string>
     <string name="appearance_wallpaper_motion_summary">Animated wallpaper continues across supported pages. Settings keeps its own background.</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="appearance_wallpaper_scope_browsing_summary">Keep the wallpaper across Home, Dynamics, Subscriptions, categories, search, lists, and messages while keeping settings, reading, and profile headers clean</string>
+    <string name="appearance_wallpaper_scope_global_summary">Show wallpaper on browsing pages and content details. Settings, players and pages with their own banners keep their backgrounds.</string>
+    <string name="appearance_wallpaper_motion_summary">Animated wallpaper continues across supported pages. Settings keeps its own background.</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="appearance_wallpaper_card_blur_on">Blur wallpaper behind card text; also applies to season lists when using global wallpaper</string>
     <string name="appearance_wallpaper_card_blur_off">Turn off the separate wallpaper blur for cards</string>
     <string name="appearance_card_background_off">Off</string>
@@ -1271,6 +1309,7 @@
     <string name="appearance_home_duration_overlay">Overlay, no background</string>
     <string name="appearance_home_duration_hidden">Hidden</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="appearance_home_card_ratio_current_label">16:9 (default)</string>
     <string name="appearance_home_card_ratio_official_label">4:3 (official ratio)</string>
     <string name="appearance_home_card_ratio_bilipai_label">16:10</string>
@@ -1279,6 +1318,11 @@
     <string name="appearance_home_card_ratio_official_label">4:3 (official ratio)</string>
     <string name="appearance_home_card_ratio_bilipai_label">16:10 (default)</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="appearance_home_card_ratio_current_label">16:9</string>
+    <string name="appearance_home_card_ratio_official_label">4:3 (official ratio)</string>
+    <string name="appearance_home_card_ratio_bilipai_label">16:10 (default)</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="animation_indicator_wobble_title">Liquid glass indicator recoil</string>
     <string name="animation_indicator_wobble_summary">Add squash and rebound when selecting a tab or releasing a drag. Applies only to liquid glass indicators; turning it off keeps normal movement and press feedback.</string>
     <string name="home_settings_grid_customization_summary">Turn off to restore automatic layouts while keeping your choices. Single-column video mode is unchanged.</string>
@@ -1408,9 +1452,13 @@
     <string name="filtered_content_history_videos">Videos</string>
     <string name="filtered_content_history_dynamics">Dynamics</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="filtered_content_history_lives">Live</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="filtered_content_history_lives">Live</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="filtered_content_history_empty">No entries this session</string>
     <string name="filtered_content_history_no_text">No text</string>
     <string name="filtered_content_reason_user">Blocked user</string>
@@ -1439,11 +1487,17 @@
     <string name="filtered_content_reason_dynamic_article">Hidden article dynamic</string>
     <string name="filtered_content_reason_dynamic_live">Hidden live dynamic</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="filtered_content_reason_dynamic_charging_exclusive">Hidden charging-exclusive dynamic</string>
     <string name="filtered_content_reason_live_danmaku_keyword">Live danmaku blocked keyword</string>
     <string name="filtered_content_reason_live_danmaku_user">Live blocked user</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="filtered_content_reason_dynamic_charging_exclusive">Hidden charging-exclusive dynamic</string>
+    <string name="filtered_content_reason_live_danmaku_keyword">Live danmaku blocked keyword</string>
+    <string name="filtered_content_reason_live_danmaku_user">Live blocked user</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="hot_danmaku_send_plus_one">Plus one, send the same danmaku</string>
     <string name="hot_danmaku_send_error">Could not send. Try again.</string>
     <string name="message_select_conversation">Select a conversation</string>
@@ -1710,10 +1764,15 @@
     <string name="feed_incremental_timeline_summary">Pull-to-refresh only prepends new posts without reordering seen items</string>
     <string name="feed_dynamic_comment_preview_summary">Show top comment snippets inside dynamic feed cards</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="feed_dynamic_up_update_red_dot_title">Creator update red dots</string>
     <string name="feed_dynamic_up_update_red_dot_summary">Show unread update red dots on creator avatars in Dynamics; turning off hides dots only without changing sort order</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="feed_dynamic_up_update_red_dot_title">Creator update red dots</string>
+    <string name="feed_dynamic_up_update_red_dot_summary">Show unread update red dots on creator avatars in Dynamics; turning off hides dots only without changing sort order</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="feed_dynamic_image_preview_text_summary">Show caption text below images in viewer by default; toggle via top-right eye icon</string>
     <string name="feed_dynamic_detail_image_title">Dynamic detail image layout</string>
     <string name="feed_dynamic_detail_image_summary">Thumbnails show comments sooner; toggle temporarily from detail top-right</string>
@@ -1806,7 +1865,10 @@
     <string name="settings_search_suggestion_compact_style_title">Compact search suggestions</string>
     <string name="settings_search_suggestion_compact_style_summary">Show top search suggestions in a more compact, rounded style</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="nav_back_label_appearance">Look</string>
     <string name="nav_back_label_playback">Play</string>
     <string name="nav_back_label_plugins">Plugins</string>
@@ -1830,5 +1892,29 @@
     <string name="nav_back_label_article">Post</string>
     <string name="nav_back_label_dynamic">Feed</string>
     <string name="nav_back_label_web">Web</string>
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="live_already_fastest">Already on the fastest route</string>
+    <string name="live_connect_failed">Connection failed</string>
+    <string name="live_cooling">Cooling down</string>
+    <string name="live_discard_exit">Discard &amp; exit</string>
+    <string name="live_discard_tags">Discard changes to saved tags and exit?</string>
+    <string name="live_fastest">Fastest (%1$dms)</string>
+    <string name="live_follow_failed">Failed to update follow status, please retry</string>
+    <string name="live_no_route">No available route detected yet</string>
+    <string name="live_open_room_number">Open live room %1$d</string>
+    <string name="live_probe">Speed test</string>
+    <string name="live_probing">Testing…</string>
+    <string name="live_quality_failed">Failed to switch quality, please retry</string>
+    <string name="live_switch_fastest">Switch to fastest (%1$dms)</string>
+    <string name="live_switched_route">Switched to the fastest live route</string>
+    <string name="live_unread_count">%1$d new messages, scroll to bottom</string>
+    <string name="playback_network_doh_active_subtitle_fmt">%1$s enabled; proxy and local hosts bypass automatically</string>
+    <string name="playback_network_doh_custom_empty_subtitle">No custom DoH URL set yet; falling back to system DNS</string>
+    <string name="playback_network_doh_custom_url_hint">Enter an RFC 8484 HTTPS URL (e.g. https://dns.quad9.net/dns-query)</string>
+    <string name="playback_network_doh_custom_url_title">Custom DoH URL</string>
+    <string name="playback_network_doh_system_subtitle">Follow system DNS and Private DNS (proxied hosts bypass automatically)</string>
+    <string name="playback_network_doh_title">In-app DoH</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 </resources>

@@ -50,7 +50,10 @@ class WallpaperReadabilityPolicyTest {
         assertEquals(0f, resolveWallpaperBodyTintAlpha(0f))
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun darkThemeAdaptsDimmingForBrightWallpapersWhilePreservingDarkOnes() {
@@ -115,5 +118,8 @@ class WallpaperReadabilityPolicyTest {
         assertEquals(0.06f * 0.35f, spec.scrimAlpha)
         assertEquals(0f, spec.topScrimAlpha)
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

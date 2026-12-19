@@ -2,9 +2,13 @@ package com.android.purebilibili.feature.live
 
 import androidx.compose.material3.MaterialTheme
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.material3.ColorScheme
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.material3.ColorScheme
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -23,10 +27,14 @@ import top.yukonga.miuix.kmp.blur.Backdrop
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 直播间保留深色播放配色，菜单材质跟随用户液态玻璃开关。 */
 =======
 /** 直播间保留深色播放配色与用户主色，菜单材质跟随用户液态玻璃开关。 */
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+/** 直播间保留深色播放配色与用户主色，菜单材质跟随用户液态玻璃开关。 */
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun liveRoomThemeConfig(appConfig: AppThemeConfig): AppThemeConfig = appConfig.copy(
     liquidControlsUseThemeColor = false,
     nativeMiuixPopupsEnabled = false,
@@ -37,7 +45,10 @@ internal fun liveRoomThemeConfig(appConfig: AppThemeConfig): AppThemeConfig = ap
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun liveRoomColorScheme(hostScheme: ColorScheme): ColorScheme = darkColorScheme().copy(
     primary = hostScheme.primary,
     onPrimary = hostScheme.onPrimary,
@@ -56,7 +67,10 @@ internal fun liveRoomColorScheme(hostScheme: ColorScheme): ColorScheme = darkCol
     surfaceTint = hostScheme.surfaceTint,
 )
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 @Composable
 internal fun LiveRoomTheme(
     uiStyle: AppUiStyle = AppUiStyle.MATERIAL3,
@@ -64,6 +78,7 @@ internal fun LiveRoomTheme(
     popupBackdrop: Backdrop? = LocalAppGlassMenuBackdrop.current,
     content: @Composable () -> Unit,
 ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
     val accent = MaterialTheme.colorScheme
     val roomColors = remember(accent.primary, accent.onPrimary, accent.secondary, accent.tertiary) {
@@ -78,6 +93,10 @@ internal fun LiveRoomTheme(
     val hostColorScheme = MaterialTheme.colorScheme
     val roomColors = remember(hostColorScheme) { liveRoomColorScheme(hostColorScheme) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val hostColorScheme = MaterialTheme.colorScheme
+    val roomColors = remember(hostColorScheme) { liveRoomColorScheme(hostColorScheme) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val config = liveRoomThemeConfig(LocalAppThemeConfig.current)
     // 原生弹幕菜单跟随弹窗材质，独立于播放器按钮的玻璃开关。
     val sceneConfig = if (uiStyle == AppUiStyle.MIUIX) config.copy(liquidGlassEnabled = false) else config

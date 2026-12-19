@@ -42,9 +42,13 @@ import com.android.purebilibili.core.ui.components.AppTextButton
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 /**
  * 播放器与「听视频」独立音乐页共用的音量、硬件音效与蓝牙耳机体验弹窗。
@@ -313,6 +317,7 @@ internal fun PlayerAudioBluetoothDialog(
             }
         },
 <<<<<<< HEAD
+<<<<<<< HEAD
         dismissButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w10v_cancel)) } },
         confirmButton = {
             AppTextButton(
@@ -321,6 +326,11 @@ internal fun PlayerAudioBluetoothDialog(
         confirmButton = {
             AppDialogAction(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w10v_cancel)) } },
+        confirmButton = {
+            AppDialogAction(
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 onClick = {
                     if (draftVolume != initialVolume && playerVolume >= initialVolume) {
                         onPlayerVolumeChange?.invoke(draftVolume)

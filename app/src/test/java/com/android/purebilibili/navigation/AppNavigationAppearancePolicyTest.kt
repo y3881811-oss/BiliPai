@@ -84,16 +84,22 @@ class AppNavigationAppearancePolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun defaultSettings_keepFloatingBottomBar() {
         val appearance = resolveAppNavigationAppearance(HomeSettings())
 
         assertTrue(appearance.bottomBarFloating)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun defaultSettings_keepDockedBottomBar() {
         val appearance = resolveAppNavigationAppearance(HomeSettings())
 
         assertFalse(appearance.bottomBarFloating)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         assertFalse(appearance.bottomBarBlurEnabled)
         kotlin.test.assertEquals(0, appearance.bottomBarLabelMode)
     }
@@ -136,16 +142,22 @@ class AppNavigationAppearancePolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun shellDefaults_keepFloatingBottomBar() {
         val appearance = resolveAppNavigationAppearance(HomeSettings())
 
         assertTrue(appearance.bottomBarFloating)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun shellDefaults_keepDockedBottomBar() {
         val appearance = resolveAppNavigationAppearance(HomeSettings())
 
         assertFalse(appearance.bottomBarFloating)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         assertFalse(appearance.bottomBarBlurEnabled)
         kotlin.test.assertEquals(0, appearance.bottomBarLabelMode)
     }
@@ -199,6 +211,7 @@ class AppNavigationAppearancePolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun appNavigationProvidesGlobalSharedTransitionSwitch() {
         val navigationSource = loadSource("app/src/main/java/com/android/purebilibili/navigation/AppNavigation.kt")
         val providerSource = loadSource("app/src/main/java/com/android/purebilibili/core/ui/SharedTransitionProvider.kt")
@@ -224,6 +237,8 @@ class AppNavigationAppearancePolicyTest {
     @Test
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun appNavigationReadsVideoTransitionRealtimeBlurSetting() {
         val source = loadSource("app/src/main/java/com/android/purebilibili/navigation/AppNavigation.kt")
 

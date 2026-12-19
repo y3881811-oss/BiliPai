@@ -2,17 +2,25 @@ package com.android.purebilibili.data.repository
 
 import com.android.purebilibili.data.model.response.WatchLaterItem
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.model.response.FavFolder
 import com.android.purebilibili.data.model.response.FavFolderSource
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.data.model.response.FavFolder
+import com.android.purebilibili.data.model.response.FavFolderSource
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class WatchLaterStatusPolicyTest {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     @Test
     fun destinationOnlyMatchesOwnedFolderOfCurrentAccountByMediaId() {
         val folder = FavFolder(id = 42, fid = 99, mid = 7)
@@ -24,7 +32,10 @@ class WatchLaterStatusPolicyTest {
         assertFalse(folder.copy(source = FavFolderSource.SUBSCRIBED).matchesWatchLaterDestination(7, 42))
     }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun `watch later status matches the current aid from server items`() {

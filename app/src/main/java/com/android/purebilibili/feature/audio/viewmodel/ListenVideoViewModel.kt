@@ -20,9 +20,13 @@ import com.android.purebilibili.feature.audio.library.mapListenVideoArtists
 import com.android.purebilibili.feature.audio.library.mapListenVideoPlaylists
 import com.android.purebilibili.feature.audio.library.toListenVideoTrackOrNull
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.list.isFavoriteRiskControlError
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.feature.list.isFavoriteRiskControlError
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -77,13 +81,19 @@ internal class ListenVideoViewModel(
     private var ownedFolders: List<FavFolder> = emptyList()
     private var collectedFolders: List<FavFolder> = emptyList()
 <<<<<<< HEAD
+<<<<<<< HEAD
     private val albumPreviewCovers = linkedMapOf<Long, String>()
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private val requestedAlbumCovers = linkedMapOf<Long, String>()
     private val attemptedAlbumUrls = mutableMapOf<Long, String>()
     private var albumPreviewsBlocked = false
     private val albumPreviewCovers = mutableMapOf<Long, String>()
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private var indexedResources: List<FavoriteData> = emptyList()
     private val indexedFolderIds = linkedSetOf<Long>()
     private var indexCompleted = false
@@ -140,11 +150,17 @@ internal class ListenVideoViewModel(
         ownedFolders = emptyList()
         collectedFolders = emptyList()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         requestedAlbumCovers.clear()
         attemptedAlbumUrls.clear()
         albumPreviewsBlocked = false
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        requestedAlbumCovers.clear()
+        attemptedAlbumUrls.clear()
+        albumPreviewsBlocked = false
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         albumPreviewCovers.clear()
         indexedResources = emptyList()
         indexedFolderIds.clear()
@@ -222,10 +238,14 @@ internal class ListenVideoViewModel(
                         isLoading = false,
                         playlists = mapListenVideoPlaylists(ownedFolders),
 <<<<<<< HEAD
+<<<<<<< HEAD
                         albums = mapListenVideoAlbums(collectedFolders, emptyList(), albumPreviewCovers.toMap()),
 =======
                         albums = mapListenVideoAlbums(collectedFolders, emptyList()),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        albums = mapListenVideoAlbums(collectedFolders, emptyList()),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         artists = emptyList(),
                         totalFolderCount = ownedFolders.size,
                         error = collectedResult.exceptionOrNull()?.userMessage(localizedString(R.string.w13_aud_partial_collection_failed, "部分合集加载失败"))
@@ -301,6 +321,7 @@ internal class ListenVideoViewModel(
         if (section == ListenVideoSection.ALBUMS) {
             loadAlbumPreviewCoversIfNeeded()
 <<<<<<< HEAD
+<<<<<<< HEAD
         }
     }
 
@@ -329,6 +350,8 @@ internal class ListenVideoViewModel(
                     )
                 }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         } else {
             albumPreviewJob?.cancel()
         }
@@ -369,13 +392,19 @@ internal class ListenVideoViewModel(
                 val cover = result.getOrNull() ?: continue
                 albumPreviewCovers[id] = cover
                 _uiState.update { it.copy(albums = withPreviewCovers(it.albums)) }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             }
         }
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     // 索引计算期间可能刚收到封面，发布时合并当前代次的结果。
     private fun withPreviewCovers(albums: List<ListenVideoAlbum>): List<ListenVideoAlbum> =
         albums.map { album ->
@@ -384,7 +413,10 @@ internal class ListenVideoViewModel(
             if (missing && cover != null) album.copy(coverUrl = cover) else album
         }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun openPlaylist(playlist: ListenVideoPlaylist) {
         // Playlist covers are best-effort. Stop their background requests before loading
         // the user-selected folder so the favorite endpoint does not trip HTTP 412.
@@ -479,19 +511,27 @@ internal class ListenVideoViewModel(
                             allResources,
                             mapListenVideoArtists(allResources),
 <<<<<<< HEAD
+<<<<<<< HEAD
                             mapListenVideoAlbums(collectedFolders, allResources, albumPreviewCovers.toMap())
 =======
                             mapListenVideoAlbums(collectedFolders, allResources)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                            mapListenVideoAlbums(collectedFolders, allResources)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         )
                     }
                     if (accountRequests.isCurrent(identity) && _uiState.value.generation == generation) {
                         indexedResources = snapshot.first
 <<<<<<< HEAD
+<<<<<<< HEAD
                         _uiState.update { it.copy(artists = snapshot.second, albums = snapshot.third) }
 =======
                         _uiState.update { it.copy(artists = snapshot.second, albums = withPreviewCovers(snapshot.third)) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        _uiState.update { it.copy(artists = snapshot.second, albums = withPreviewCovers(snapshot.third)) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     }
                 },
             )
@@ -501,10 +541,14 @@ internal class ListenVideoViewModel(
                 Triple(
                     resources,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     mapListenVideoAlbums(collectedFolders, resources, albumPreviewCovers.toMap()),
 =======
                     mapListenVideoAlbums(collectedFolders, resources),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    mapListenVideoAlbums(collectedFolders, resources),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     mapListenVideoArtists(resources)
                 )
             }
@@ -525,10 +569,14 @@ internal class ListenVideoViewModel(
                 it.copy(
                     isIndexing = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     albums = snapshot.second,
 =======
                     albums = withPreviewCovers(snapshot.second),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    albums = withPreviewCovers(snapshot.second),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     artists = snapshot.third,
                     failedFolderIds = remainingFailedIds,
                     error = remainingFailedIds.takeIf(Set<Long>::isNotEmpty)?.let {
@@ -587,10 +635,14 @@ internal class ListenVideoViewModel(
                     tracks,
                     Pair(
 <<<<<<< HEAD
+<<<<<<< HEAD
                         mapListenVideoAlbums(collectedFolders, mergedResources, albumPreviewCovers.toMap()),
 =======
                         mapListenVideoAlbums(collectedFolders, mergedResources),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        mapListenVideoAlbums(collectedFolders, mergedResources),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         mapListenVideoArtists(mergedResources)
                     )
                 )
@@ -603,10 +655,14 @@ internal class ListenVideoViewModel(
                     isDetailLoading = false,
                     detailError = result.exceptionOrNull()?.userMessage(localizedString(R.string.w13_aud_content_load_failed, "内容加载失败")),
 <<<<<<< HEAD
+<<<<<<< HEAD
                     albums = detailSnapshot.third.first,
 =======
                     albums = withPreviewCovers(detailSnapshot.third.first),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    albums = withPreviewCovers(detailSnapshot.third.first),
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     artists = detailSnapshot.third.second
                 )
             }

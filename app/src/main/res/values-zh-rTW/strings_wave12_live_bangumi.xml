@@ -306,10 +306,15 @@
     <string name="w12_live_block_user_uid_hint">使用者 UID</string>
     <string name="w12_live_confirm_delete_rule">確定刪除該規則？</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w12_live_block_image_only_danmaku">封鎖表情彈幕</string>
     <string name="w12_live_block_image_only_danmaku_summary">開啟後隱藏整條只含表情、沒有真實文字的彈幕；文字加表情的彈幕不受影響。</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="w12_live_block_image_only_danmaku">封鎖表情彈幕</string>
+    <string name="w12_live_block_image_only_danmaku_summary">開啟後隱藏整條只含表情、沒有真實文字的彈幕；文字加表情的彈幕不受影響。</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w12_live_global_block">全域封鎖</string>
     <string name="w12_live_block_enabled">封鎖已開啟</string>
     <string name="w12_live_block_disabled">封鎖未開啟</string>
@@ -658,9 +663,13 @@
     <string name="w12_pgm_followed_prefix_fmt">已%1$s</string>
     <string name="w12_pgm_now_playing_fmt">正在播放：%1$s</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w12_pgm_now_playing_label">正在播放：</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="w12_pgm_now_playing_label">正在播放：</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w12_pgm_can_preview">可試看</string>
     <string name="w12_pgm_purchased">已購買</string>
     <string name="w12_pgm_buy_to_watch">購買後觀看</string>
@@ -671,10 +680,14 @@
     <string name="w12_views_stat_fmt">%1$s 播放</string>
     <string name="w12_favorites_dot_stat_fmt"> · %1$s 收藏</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w12_watchlater_action">再看</string>
 =======
     <string name="w12_watchlater_action">稍後看</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    <string name="w12_watchlater_action">稍後看</string>
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     <string name="w12_cached">已快取</string>
     <string name="w12_cache">快取</string>
     <string name="w12_share">分享</string>

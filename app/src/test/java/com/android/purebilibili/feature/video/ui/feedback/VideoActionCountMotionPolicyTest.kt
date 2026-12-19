@@ -7,7 +7,10 @@ import kotlin.test.assertTrue
 class VideoActionCountMotionPolicyTest {
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun restoredIconsStayStillAndOnlyFreshActivationsPulse() {
         assertFalse(shouldAnimateVideoActionActivation(false, true, 0, 0, false))
         assertFalse(shouldAnimateVideoActionActivation(true, true, 1, 0, false))
@@ -17,7 +20,10 @@ class VideoActionCountMotionPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun hydrationAndBackgroundRefresh_doNotAnimate() {
         assertFalse(shouldAnimateVideoActionCountChange("0", "120", 0, 0, false))
         assertFalse(shouldAnimateVideoActionCountChange("120", "121", 1, 1, false))

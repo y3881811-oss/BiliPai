@@ -12,12 +12,16 @@ import androidx.media3.datasource.cronet.CronetDataSource
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.network.currentNetworkDnsGeneration
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 import com.android.purebilibili.core.network.currentNetworkDnsGeneration
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.network.currentNetworkDnsGeneration
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.network.CoreDataLog
 import com.android.purebilibili.core.network.CoreNetworkRuntime
 import com.android.purebilibili.core.network.FORCE_COOKIE_HEADER
@@ -53,6 +57,7 @@ import javax.net.ssl.SSLException
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 private val cronetHistory = CronetRouteHistory(android.os.SystemClock::elapsedRealtime)
 
@@ -61,6 +66,10 @@ private val cronetHistory = CronetRouteHistory(android.os.SystemClock::elapsedRe
 private val cronetHistory = CronetRouteHistory(android.os.SystemClock::elapsedRealtime)
 
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+private val cronetHistory = CronetRouteHistory(android.os.SystemClock::elapsedRealtime)
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 object PlaybackHttpDataSourceFactory {
     private const val TAG = "PlaybackHttpDataSource"
     private val callbackExecutor = Executor { it.run() }
@@ -101,6 +110,7 @@ object PlaybackHttpDataSourceFactory {
                     !AppDohStore.getSync().isActive &&
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     !shouldUsePlaybackProxy(NetworkProxyStore.getSync(), host) &&
                     context.getSystemService(ConnectivityManager::class.java)?.defaultProxy == null
                 val cronet = if (useCronet) engine else null
@@ -112,6 +122,8 @@ object PlaybackHttpDataSourceFactory {
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     !shouldUsePlaybackProxy(NetworkProxyStore.getSync(), host)
                 val route = if (useCronet && host != null) {
                     CronetRoute(currentNetworkDnsGeneration(), videoPlaybackAccountScope(), host.lowercase())
@@ -125,9 +137,12 @@ object PlaybackHttpDataSourceFactory {
                     val source = Http3ReportingDataSource(cronet, cronetHeaders)
                     PlaybackTransport(source, source::transportInfo, route) { createOkHttpTransport(host) }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
             }
         }
@@ -248,12 +263,16 @@ private class PlaybackTransport(
     val details: () -> PlaybackTransportInfo,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val cronetRoute: CronetRoute? = null,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
     val cronetRoute: CronetRoute? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val cronetRoute: CronetRoute? = null,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val fallback: (() -> PlaybackTransport)? = null,
 )
 
@@ -271,6 +290,7 @@ private class PlaybackTransportDataSource(
         val transport = createUpstream(dataSpec)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val account = transport.fallback?.let { videoPlaybackAccountScope() }
         try {
             return openTransport(transport, dataSpec)
@@ -281,6 +301,8 @@ private class PlaybackTransportDataSource(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val route = transport.cronetRoute ?: return openTransport(transport, dataSpec)
         val account = route.accountScope
         try {
@@ -290,9 +312,12 @@ private class PlaybackTransportDataSource(
             val reason = cronetOpenFallbackReason(failure) ?: throw failure
             if (account != videoPlaybackAccountScope() ||
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 Thread.currentThread().isInterrupted || transport.details().status != null
             ) throw failure
             try {
@@ -307,6 +332,7 @@ private class PlaybackTransportDataSource(
                 if (account != videoPlaybackAccountScope() || Thread.currentThread().isInterrupted) return
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 if (result.succeeded && route.networkGeneration == currentNetworkDnsGeneration()) {
                     cronetHistory.recoveredByOkHttp(route)
@@ -317,6 +343,11 @@ private class PlaybackTransportDataSource(
                     cronetHistory.recoveredByOkHttp(route)
                 }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                if (result.succeeded && route.networkGeneration == currentNetworkDnsGeneration()) {
+                    cronetHistory.recoveredByOkHttp(route)
+                }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 PlaybackTransportRecoveryDiagnostics.record(
                     dataSpec.uri.toString(), account, result,
                 )

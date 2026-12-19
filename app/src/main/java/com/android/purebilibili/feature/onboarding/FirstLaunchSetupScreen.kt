@@ -424,17 +424,22 @@ private fun FirstLaunchSetupContent(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val backdropRecordingAllowed = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
     val backdropRecordingAllowed = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val backdropRecordingAllowed = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     Box(modifier = Modifier.fillMaxSize()) {
         // 背景柔光层：位于 hazeSource 下保持静态柔光，避免每帧触发 Haze 模糊重算；流动感由选中态 Miuix 样机承担。
         Box(
             modifier = Modifier
                 .fillMaxSize()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 .hazeSource(state = localHazeState)
@@ -448,6 +453,11 @@ private fun FirstLaunchSetupContent(
                     if (backdropRecordingAllowed) Modifier.hazeSource(state = localHazeState) else Modifier
                 )
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                .then(
+                    if (backdropRecordingAllowed) Modifier.hazeSource(state = localHazeState) else Modifier
+                )
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         ) {
             Crossfade(
                 targetState = useMiuixAmbient,

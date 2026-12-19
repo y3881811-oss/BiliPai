@@ -11,9 +11,12 @@ class SplashExitAnimationSpecTest {
         assertEquals(300L, splashExitDurationMs())
         assertEquals(220f, splashExitTranslateYDp(), 0.001f)
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(1.12f, splashExitScaleEnd(), 0.001f)
         assertEquals(24f, splashExitBlurRadiusEnd(), 0.001f)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         assertEquals(splashExitBlurRadiusPx(112) * 2, splashExitBlurRadiusPx(224), 0.001f)
     }
 
@@ -29,7 +32,10 @@ class SplashExitAnimationSpecTest {
         assertTrue(splashExitIconAlpha(0.5f) * splashExitBackgroundAlpha(0.5f) > 0.4f)
         assertTrue(splashFlightDistance(0.5f) < 0.5f)
         assertEquals(1f, splashFlightDistance(1f), 0.001f)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 
     @Test

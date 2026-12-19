@@ -2,8 +2,11 @@ package com.android.purebilibili.feature.space
 
 import androidx.compose.foundation.layout.Arrangement
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.Column
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
@@ -14,7 +17,10 @@ import com.android.purebilibili.navigation3.ChatSpaceAvatar
 import com.android.purebilibili.navigation3.ChatSpaceSource
 import com.android.purebilibili.navigation3.currentChatSpacePeer
 import com.android.purebilibili.navigation3.spaceIdentityAnchor
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -86,7 +92,10 @@ internal fun LazyStaggeredGridScope.SpaceLoadingSkeleton(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 私信已知的头像与昵称只用于展示，不让占位用户参与关注、私信等业务操作。 */
 @Composable
 private fun ChatSpaceHeaderPlaceholder(
@@ -136,7 +145,10 @@ private fun ChatSpacePlaceholderName(peer: ChatSpaceSource, modifier: Modifier) 
     }
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 @Composable
 private fun SpaceHeaderSkeleton(
     bannerHeightDp: Float,
@@ -144,13 +156,19 @@ private fun SpaceHeaderSkeleton(
     blockColor: Color,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val peer = currentChatSpacePeer()
     if (peer != null) {
         ChatSpaceHeaderPlaceholder(peer, bannerHeightDp, useExpandedHeader, blockColor)
         return
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     Column(Modifier.fillMaxWidth()) {
         ContentSkeletonBlock(
             blockColor,

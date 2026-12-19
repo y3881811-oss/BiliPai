@@ -6,12 +6,16 @@ import com.android.purebilibili.core.player.withAppVideoDecoderDiagnostics
 import com.android.purebilibili.core.player.withAppVideoDecoderPreference
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.state.applyAppPlaybackDefaults
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 import com.android.purebilibili.feature.video.state.applyAppPlaybackDefaults
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.feature.video.state.applyAppPlaybackDefaults
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 import com.android.purebilibili.feature.video.player.basicPlayerKeyboardShortcuts
 import com.android.purebilibili.core.ui.AppContentColors
@@ -51,12 +55,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
@@ -64,18 +71,25 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import kotlin.math.roundToInt
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.Player
 import androidx.media3.datasource.DefaultDataSource
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.media3.datasource.DefaultHttpDataSource
 =======
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.media3.datasource.okhttp.OkHttpDataSource
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.PlayerView
@@ -111,14 +125,19 @@ fun ExternalMediaPlayerScreen(
         DefaultDataSource.Factory(
             context,
 <<<<<<< HEAD
+<<<<<<< HEAD
             DefaultHttpDataSource.Factory()
 =======
             OkHttpDataSource.Factory(com.android.purebilibili.core.network.NetworkModule.externalMediaOkHttpClient)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            OkHttpDataSource.Factory(com.android.purebilibili.core.network.NetworkModule.externalMediaOkHttpClient)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 .setDefaultRequestProperties(stream?.headers.orEmpty())
         )
     }
     val player = remember(context, dataSourceFactory) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         ExoPlayer.Builder(context)
@@ -133,6 +152,8 @@ fun ExternalMediaPlayerScreen(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val created = ExoPlayer.Builder(context)
             .setLoadControl(com.android.purebilibili.feature.video.state.createVideoLoadControl(context))
             .setRenderersFactory(
@@ -150,9 +171,12 @@ fun ExternalMediaPlayerScreen(
         com.android.purebilibili.core.lifecycle.AbandonableResource(created) { it.release() }
     }.value
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
     var resumePlaybackOnForeground by remember { mutableStateOf(false) }
@@ -224,9 +248,13 @@ fun ExternalMediaPlayerScreen(
     val externalDanmakuHolding = danmakuEnabled && danmakuItems.isNotEmpty() && externalPlaying
     val externalTargetFrameRateHz = com.android.purebilibili.feature.video.danmaku.rememberPlayerDanmakuTargetFrameRateHz(
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         danmakuRenderLoad = danmakuRenderView.danmakuRenderLoad,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        danmakuRenderLoad = danmakuRenderView.danmakuRenderLoad,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         player = player,
         isPlaying = externalDanmakuHolding,
         videoSurfaceView = externalVideoSurface,
@@ -352,16 +380,21 @@ fun ExternalMediaPlayerScreen(
             val isTabletopPosture = appWindowAdaptiveInfo.posture == AppFoldPosture.Tabletop
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             var videoHostTopInWindowPx by remember { mutableIntStateOf(0) }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
             var videoHostTopInWindowPx by remember { mutableIntStateOf(0) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            var videoHostTopInWindowPx by remember { mutableIntStateOf(0) }
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             Box(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                     .tabletopUpperViewportLayout(
@@ -370,6 +403,8 @@ fun ExternalMediaPlayerScreen(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     .onGloballyPositioned { coordinates ->
                         val topPx = coordinates.boundsInWindow().top.roundToInt()
                         if (videoHostTopInWindowPx != topPx) {
@@ -381,9 +416,12 @@ fun ExternalMediaPlayerScreen(
                         adaptiveInfo = appWindowAdaptiveInfo,
                         hostTopInWindowPxProvider = { videoHostTopInWindowPx },
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     )
             ) {
                 com.android.purebilibili.core.ui.foldable.ReportActiveFoldableSurfaceView(active = true)

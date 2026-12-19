@@ -2,11 +2,17 @@ package com.android.purebilibili.feature.search
 
 import com.android.purebilibili.core.ui.AppContentColors
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppChromeSizeTokens
 import com.android.purebilibili.core.ui.rememberPlatformIcon
 import com.android.purebilibili.core.ui.rememberAppHistoryIcon
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppChromeSizeTokens
+import com.android.purebilibili.core.ui.rememberPlatformIcon
+import com.android.purebilibili.core.ui.rememberAppHistoryIcon
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -33,9 +39,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.imePadding
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.layout.offset
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.foundation.layout.offset
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -81,9 +91,13 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.semantics.Role
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import androidx.compose.ui.semantics.Role
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -1198,14 +1212,20 @@ private fun SearchHistoryHeader(
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             val recording = shouldRecordSearchHistory(recordSearchHistory, globalPrivacyMode)
             val recordingColor = when {
                 globalPrivacyMode -> AppContentColors.secondaryText().copy(alpha = 0.5f)
                 recording -> AppContentColors.primaryText()
                 else -> AppContentColors.secondaryText().copy(alpha = 0.65f)
             }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AppText(
                     text = stringResource(R.string.w8h_search_history_title),
@@ -1214,11 +1234,14 @@ private fun SearchHistoryHeader(
                     )
                 )
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppIconButton(onClick = onTransfer) {
                     AppIcon(
                         imageVector = Icons.Outlined.SwapVert,
                         contentDescription = stringResource(R.string.search_history_transfer),
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 AppIconButton(
                     onClick = onToggleHistoryRecording,
                     enabled = !globalPrivacyMode,
@@ -1248,7 +1271,10 @@ private fun SearchHistoryHeader(
                         modifier = Modifier
                             .size(16.dp)
                             .offset(x = (-9).dp),
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     )
                 }
             }
@@ -1257,6 +1283,7 @@ private fun SearchHistoryHeader(
                 verticalArrangement = Arrangement.spacedBy(AppSpacingTokens.ExtraSmall),
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
                 AppTextButton(
                     onClick = onToggleHistoryRecording,
@@ -1289,6 +1316,8 @@ private fun SearchHistoryHeader(
                         AppText(text = stringResource(R.string.w8h_clear), style = MaterialTheme.typography.labelLarge)
                     }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 if (hasHistory) {
                     Row(
                         modifier = Modifier
@@ -1312,7 +1341,10 @@ private fun SearchHistoryHeader(
                     }
                 }
                 if (hasHistory) {
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     AppIconButton(onClick = onToggleExpanded) {
                         AppIcon(
                             imageVector = Icons.Rounded.KeyboardArrowUp,

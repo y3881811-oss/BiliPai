@@ -1132,6 +1132,7 @@ private fun LightweightHomeTopTabs(
         liquidGlassTuning ?: resolveLiquidGlassTuning(liquidGlassStyle)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val adaptiveReadabilityEnabled = isLiquidGlassEnabled &&
         resolvedLiquidGlassTuning.readabilityMode == LiquidGlassReadabilityMode.ADAPTIVE
     val adaptiveReadabilityState = rememberLiquidGlassAdaptiveReadabilityState(
@@ -1145,6 +1146,8 @@ private fun LightweightHomeTopTabs(
     )
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val haptic = com.android.purebilibili.core.util.rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.NAVIGATION)
     val scrollChannel = com.android.purebilibili.feature.home.LocalHomeScrollChannel.current
     val currentOnCategoryReselected by rememberUpdatedState(onCategoryReselected)
@@ -1436,7 +1439,10 @@ private fun LightweightHomeTopTabs(
             )
         } else {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val adaptiveReadabilityEnabled = isLiquidGlassEnabled &&
             resolvedLiquidGlassTuning.readabilityMode == LiquidGlassReadabilityMode.ADAPTIVE
         val adaptiveReadabilityState = rememberLiquidGlassAdaptiveReadabilityState(
@@ -1448,7 +1454,10 @@ private fun LightweightHomeTopTabs(
             state = adaptiveReadabilityState,
             enabled = adaptiveReadabilityEnabled,
         )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         // Match the bottom bar's actual app-surface luminance. The system theme can differ
         // from the active app theme and previously produced a dark gray capture on light pages.
         val isDarkTheme = resolveBottomBarDarkTheme(AppSurfaceTokens.background())
@@ -1815,6 +1824,7 @@ private fun LightweightHomeTopTabs(
             indicatorVisualPolicy = topTabIndicatorVisualPolicy
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
         // Match the bottom bar's two-source topology. The local source first records the
         // already-frosted dock material and tinted labels, so the indicator never falls
         // back to a raw-page-only frame during idle/gesture transitions.
@@ -1822,13 +1832,18 @@ private fun LightweightHomeTopTabs(
             !topTabIndicatorBackdropPolicy.useIndicatorBackdrop || topTabMiuixContentBackdrop == null -> null
             topTabIndicatorBackdropPolicy.useCombinedBackdrop && miuixBackdrop != null ->
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val captureTopTabShellBackdrop = topTabIndicatorVisualPolicy.shouldRefract
         // Match the bottom bar's two-source topology. Only compose the raw-page + capture
         // layers together while the capsule is actively refracting; idle rests reuse capture.
         val effectiveTopTabMiuixContentBackdrop = when {
             !topTabIndicatorBackdropPolicy.useIndicatorBackdrop || topTabMiuixContentBackdrop == null -> null
             captureTopTabShellBackdrop && topTabIndicatorBackdropPolicy.useCombinedBackdrop && miuixBackdrop != null ->
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 rememberMiuixCombinedBackdrop(miuixBackdrop, topTabMiuixContentBackdrop)
             else -> topTabMiuixContentBackdrop
         }
@@ -2065,9 +2080,13 @@ private fun LightweightHomeTopTabs(
                         topTabCaptureHeight = topTabCaptureHeight,
                         topTabCaptureSource = topTabCaptureSource,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         captureShellBackdrop = captureTopTabShellBackdrop,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        captureShellBackdrop = captureTopTabShellBackdrop,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         miuixBackdrop = miuixBackdrop,
                         topTabHorizontalPaddingPx = topTabHorizontalPaddingPx,
                         topTabListScrollOffsetPxProvider = topTabListScrollOffsetPxProvider,
@@ -2408,9 +2427,13 @@ private fun androidx.compose.foundation.layout.BoxScope.LightweightTopTabGlassCa
     topTabCaptureHeight: Dp,
     topTabCaptureSource: com.android.purebilibili.core.ui.blur.ChromeBackdropSource?,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     captureShellBackdrop: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    captureShellBackdrop: Boolean,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     miuixBackdrop: MiuixBackdrop?,
     topTabHorizontalPaddingPx: Float,
     topTabListScrollOffsetPxProvider: () -> Float,
@@ -2442,10 +2465,14 @@ private fun androidx.compose.foundation.layout.BoxScope.LightweightTopTabGlassCa
             .then(topTabCaptureSource?.modifier ?: Modifier)
             .run {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 if (miuixBackdrop != null) {
 =======
                 if (miuixBackdrop != null && captureShellBackdrop) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                if (miuixBackdrop != null && captureShellBackdrop) {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     graphicsLayer {
                         // Only mirror LazyRow content origin (padding - scroll).
                         translationX =
@@ -2463,7 +2490,10 @@ private fun androidx.compose.foundation.layout.BoxScope.LightweightTopTabGlassCa
                             liquidGlassTuning = resolvedLiquidGlassTuning,
                         )
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 } else if (miuixBackdrop != null) {
                     // 静止态指示器未处于折射运动时跳过隐藏层二次全壳模糊/折射，由外层可见玻璃壳承托。
                     graphicsLayer {
@@ -2471,7 +2501,10 @@ private fun androidx.compose.foundation.layout.BoxScope.LightweightTopTabGlassCa
                             topTabHorizontalPaddingPx -
                                 topTabListScrollOffsetPxProvider()
                     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 } else {
                     // No page backdrop: still record local tint layer for indicator.
                     graphicsLayer {

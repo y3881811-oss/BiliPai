@@ -466,17 +466,23 @@ class ListenVideoLibraryLoaderTest {
         val loader = ListenVideoLibraryLoader(source = source, minimumRequestIntervalMillis = 0L)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         val covers = loader.loadAlbumPreviewCovers(
             listOf(
                 ListenVideoAlbum(seasonId = 101L, ownerMid = 1L, title = "A", coverUrl = "", trackCount = 1, artistName = ""),
                 ListenVideoAlbum(seasonId = 102L, ownerMid = 2L, title = "B", coverUrl = "", trackCount = 1, artistName = "")
             )
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val covers = listOf(101L, 102L).associateWith { loader.loadAlbumPreviewCover(it, "").getOrThrow() }
         assertEquals(
             "https://i0.hdslb.com/bfs/archive/media_cover.jpg",
             loader.loadAlbumPreviewCover(101L, covers.getValue(101L).orEmpty()).getOrThrow()
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         )
         val loaded = loader.loadAlbum(101L).getOrThrow()
 
@@ -493,10 +499,14 @@ class ListenVideoLibraryLoaderTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun `selecting albums section backfills blank covers for collected albums`() = runTest {
 =======
     fun `visible albums beyond the first eight get covers without loading hidden albums`() = runTest {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    fun `visible albums beyond the first eight get covers without loading hidden albums`() = runTest {
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val source = object : FakeListenVideoDataSource(
             albumPages = mapOf(
                 201L to mapOf(
@@ -508,10 +518,14 @@ class ListenVideoLibraryLoaderTest {
                 return Result.success(
                     ListenVideoCollectedFoldersPage(
 <<<<<<< HEAD
+<<<<<<< HEAD
                         folders = listOf(FavFolder(id = 201L, title = "无封面合集", type = 21, cover = "")),
 =======
                         folders = (190L..201L).map { FavFolder(id = it, title = "合集 $it", type = 21) },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        folders = (190L..201L).map { FavFolder(id = it, title = "合集 $it", type = 21) },
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         hasMore = false
                     )
                 )
@@ -522,6 +536,7 @@ class ListenVideoLibraryLoaderTest {
         viewModel.refresh()
         advanceUntilIdle()
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("", viewModel.uiState.value.albums.single().coverUrl)
 
         viewModel.selectSection(ListenVideoSection.ALBUMS)
@@ -529,6 +544,8 @@ class ListenVideoLibraryLoaderTest {
 
         assertEquals("https://i0.hdslb.com/bfs/archive/season201.jpg", viewModel.uiState.value.albums.single().coverUrl)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         assertEquals("", viewModel.uiState.value.albums.last().coverUrl)
 
         viewModel.selectSection(ListenVideoSection.ALBUMS)
@@ -539,7 +556,10 @@ class ListenVideoLibraryLoaderTest {
 
         assertEquals(listOf(201L), source.requestedAlbumIds)
         assertEquals("https://i0.hdslb.com/bfs/archive/season201.jpg", viewModel.uiState.value.albums.last().coverUrl)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     }
 }
 

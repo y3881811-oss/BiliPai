@@ -15,7 +15,10 @@ internal enum class VideoDetailReturnPhase {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal fun resolveVideoContentInitialPage(
     selectedTabIndex: Int,
     pageCount: Int = 2,
@@ -24,7 +27,10 @@ internal fun resolveVideoContentInitialPage(
     return selectedTabIndex.coerceIn(0, pageCount - 1)
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 @Stable
 internal class VideoDetailPresentationState private constructor(
     initialBvid: String,

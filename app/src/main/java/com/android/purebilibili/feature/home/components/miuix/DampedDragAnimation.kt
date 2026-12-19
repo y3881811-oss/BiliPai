@@ -39,7 +39,10 @@ internal fun normalizeFloatingDockDragVelocity(
 ): Float = slotVelocity / (valueRange.endInclusive - valueRange.start).coerceAtLeast(1f)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal enum class DockDragStartDecision {
     WAIT,
     START,
@@ -65,7 +68,10 @@ internal fun resolveDockDragStartDecision(
     }
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /**
  * Floating dock damped-drag kernel: spring-followed value, press/scale springs, velocity
  * deformation sampling, and [modifier] driven by [inspectDragGestures] + [canDrag].
@@ -89,10 +95,15 @@ class DampedDragAnimation(
     private val animateGestureFeedback: Boolean = true,
     private val dampDragReleaseScale: Boolean = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     // 液态玻璃横向指示器支持按住后纵向/斜向拉出橡皮筋弹性放大；竖向侧栏始终允许横滑取消以避让返回/翻页。
     private val cancelOnCrossAxis: Boolean = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    // 液态玻璃横向指示器支持按住后纵向/斜向拉出橡皮筋弹性放大；竖向侧栏始终允许横滑取消以避让返回/翻页。
+    private val cancelOnCrossAxis: Boolean = true,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 ) {
 
     private val valueAnimationSpec =
@@ -155,9 +166,13 @@ class DampedDragAnimation(
         var dragStarted = false
         var downPosition = Offset.Zero
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         var activePointerId: androidx.compose.ui.input.pointer.PointerId? = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        var activePointerId: androidx.compose.ui.input.pointer.PointerId? = null
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         try {
             inspectDragGestures(
                 onDragStart = { down ->
@@ -166,9 +181,13 @@ class DampedDragAnimation(
                     // band; it must never be adopted halfway through by the liquid indicator.
                     downPosition = down.position
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     activePointerId = down.id
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    activePointerId = down.id
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     dragStarted = false
                     gestureAccepted = canDrag(down.position)
                     if (gestureAccepted) {
@@ -182,9 +201,13 @@ class DampedDragAnimation(
                     gestureAccepted = false
                     dragStarted = false
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     activePointerId = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    activePointerId = null
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 },
                 onDragCancel = {
                     if (gestureAccepted && isDragging) {
@@ -192,6 +215,7 @@ class DampedDragAnimation(
                     }
                     gestureAccepted = false
                     dragStarted = false
+<<<<<<< HEAD
 <<<<<<< HEAD
                 },
             ) { change, dragAmount ->
@@ -214,6 +238,8 @@ class DampedDragAnimation(
                     onDrag(size, totalDelta)
                     return@inspectDragGestures
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     activePointerId = null
                 },
             ) { change, dragAmount ->
@@ -249,7 +275,10 @@ class DampedDragAnimation(
                             return@inspectDragGestures
                         }
                     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
                 // Once the indicator owns this pointer, keep following it even if the moving
                 // hit box translates out from under the finger. Dropping deltas here is what
@@ -469,7 +498,10 @@ class DampedDragAnimation(
     ) {
         val targetValue = value.coerceIn(valueRange)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         if (!animateGestureFeedback) {
             requestedValue = targetValue
             launchValueTracking {
@@ -478,7 +510,10 @@ class DampedDragAnimation(
             }
             return
         }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val initialVelocity = if (useMiuixIndicatorMotion) valueAnimation.velocity else 0f
         requestedValue = targetValue
         launchValueTracking {

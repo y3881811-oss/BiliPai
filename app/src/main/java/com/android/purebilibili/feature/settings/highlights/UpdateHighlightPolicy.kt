@@ -77,10 +77,14 @@ internal data class UpdateHighlight(
  * `latestReleaseHighlights(versionCode)` always resolves only the highest `introducedVersionCode <= versionCode`,
  * so every new version automatically replaces the previous release's preview cards.
 <<<<<<< HEAD
+<<<<<<< HEAD
  * 每版的赞赏入口默认放在第一位。只有点击「支持作者」时才打开赞赏弹窗。
 =======
  * 赞赏入口放在首位，仅在点击「支持作者」时打开赞赏弹窗。
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+ * 赞赏入口放在首位，仅在点击「支持作者」时打开赞赏弹窗。
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
  */
 internal val updateHighlightCatalog: List<UpdateHighlight>
     get() = listOf(
@@ -1501,18 +1505,26 @@ internal val updateHighlightCatalog: List<UpdateHighlight>
     release0129Highlights(661) + release0129Highlights(662) +
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     release0130Highlights(663) + release0130Highlights(664)
 =======
     release0130Highlights(663) + release0130Highlights(664) +
     release0131Highlights(665) + release0132Highlights(666)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     release0130Highlights(663) + release0130Highlights(664) +
     release0131Highlights(665) + release0132Highlights(666) + release0133Highlights(667) +
     release0134Highlights(669) + release0136Highlights(672) + release0137Highlights(675) +
     release0138Highlights(676) + release0139Highlights(677) + release0140Highlights(678) +
+<<<<<<< HEAD
     release0141Highlights(679) + release0142Highlights(682) + release0143Highlights(683)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    release0141Highlights(679) + release0142Highlights(682) + release0143Highlights(683) +
+    release0145Highlights(686) + release0146Highlights(687)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
 private fun supportAuthorHighlight(versionCode: Int): UpdateHighlight = UpdateHighlight(
     id = "support_author_polish_$versionCode",
@@ -1527,9 +1539,12 @@ private fun supportAuthorHighlight(versionCode: Int): UpdateHighlight = UpdateHi
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private fun release0132Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -1567,7 +1582,10 @@ private fun release0132Highlights(versionCode: Int): List<UpdateHighlight> = lis
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private fun release0141Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -1753,6 +1771,147 @@ private fun release0143Highlights(versionCode: Int): List<UpdateHighlight> = lis
     ),
 )
 
+<<<<<<< HEAD
+=======
+private fun release0146Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
+    supportAuthorHighlight(versionCode),
+    UpdateHighlight(
+        id = "bpx_p1_slots_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release687_hl_bpx_p1_t, "BPX v2 声明式界面与播控扩展"),
+        description = localizedString(
+            R.string.release687_hl_bpx_p1_d,
+            "新增 form、list、imageCard 声明式组件及 push/pop 多级页面，开放 channel.feed、search.source 与 player.control 挂载槽及播放事件，支持独立频道、聚合搜索与智能播控插件。",
+        ),
+        action = UpdateHighlightAction.OPEN_PLUGINS_SETTINGS,
+        badge = localizedString(R.string.settings_category_plugins_title, "插件中心"),
+        actionLabel = localizedString(R.string.settings_category_plugins_title, "插件中心"),
+        icon = UpdateHighlightIcon.WIDGETS,
+    ),
+    UpdateHighlight(
+        id = "bpx_debug_panel_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release687_hl_bpx_debug_t, "开发者调试面板升级"),
+        description = localizedString(
+            R.string.release687_hl_bpx_debug_d,
+            "插件诊断升级为「执行记录 / 日志」双视图，支持按级别筛选、展开查看耗时与返回 JSON、一键复制与敏感字段脱敏，方便定位脚本问题。",
+        ),
+        action = UpdateHighlightAction.OPEN_PLUGINS_SETTINGS,
+        badge = localizedString(R.string.settings_category_plugins_title, "插件中心"),
+        actionLabel = localizedString(R.string.settings_category_plugins_title, "插件中心"),
+        icon = UpdateHighlightIcon.TUNE,
+    ),
+    UpdateHighlight(
+        id = "bpx_registry_cache_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release687_hl_bpx_cache_copy_t, "订阅源缓存与插件文案优化"),
+        description = localizedString(
+            R.string.release687_hl_bpx_cache_copy_d,
+            "订阅源目录持久化缓存，退出或重启后不再需要重复点订阅；统一优化插件中心面向用户与开发者的说明文案，并移除内置小键盘示例插件。",
+        ),
+        action = UpdateHighlightAction.OPEN_PLUGINS_SETTINGS,
+        badge = localizedString(R.string.settings_category_plugins_title, "插件中心"),
+        actionLabel = localizedString(R.string.settings_category_plugins_title, "插件中心"),
+        icon = UpdateHighlightIcon.AUTO_FIX_HIGH,
+    ),
+    UpdateHighlight(
+        id = "annual_report_banner_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release687_hl_annual_banner_t, "2026 年度报告底部轻量浮条"),
+        description = localizedString(
+            R.string.release687_hl_annual_banner_d,
+            "将原本居中的年度报告邀请弹窗改为底部非阻塞浮条，不遮暗屏幕也不打断列表浏览，可随时一键查看或关闭；同时加固隔离窗口与子页面策略。",
+        ),
+        action = UpdateHighlightAction.OPEN_PERSONAL_RECAP,
+        badge = localizedString(R.string.w16a_hl_memories_badge, "回忆纪念"),
+        actionLabel = localizedString(R.string.w16a_hl_recap_btn, "个人回顾"),
+        icon = UpdateHighlightIcon.HISTORY,
+    ),
+    UpdateHighlight(
+        id = "search_video_polish_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release687_hl_search_video_t, "搜索框与播放页细节修复"),
+        description = localizedString(
+            R.string.release687_hl_search_video_d,
+            "修复搜索框点击时光标手柄抖动并居中对齐清除按钮；优化弹幕密度、简介与相关推荐阅读位置保留，以及评论布局切换衔接。",
+        ),
+        action = UpdateHighlightAction.OPEN_PLAYBACK_SETTINGS,
+        badge = localizedString(R.string.w16a_hl_pb_opt_badge, "播放优化"),
+        actionLabel = localizedString(R.string.release653_hl_player_action, "播放设置"),
+        icon = UpdateHighlightIcon.SEARCH,
+    ),
+)
+
+private fun release0145Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
+    supportAuthorHighlight(versionCode),
+    UpdateHighlight(
+        id = "bpx_marketplace_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release686_hl_bpx_market_t, "独立插件市场与 ECDSA 验签"),
+        description = localizedString(
+            R.string.release686_hl_bpx_market_d,
+            "外部扩展迁移至独立进程 QuickJS 沙盒，默认接入官方插件市场 BiliPai-Plugins 并硬编码钉扎 ECDSA 公钥；插件中心内外分栏优化，支持 Markdown 链接点击与按来源隔离吊销。",
+        ),
+        action = UpdateHighlightAction.OPEN_PLUGINS_SETTINGS,
+        badge = localizedString(R.string.settings_category_plugins_title, "插件中心"),
+        actionLabel = localizedString(R.string.settings_category_plugins_title, "插件中心"),
+        icon = UpdateHighlightIcon.WIDGETS,
+    ),
+    UpdateHighlight(
+        id = "comment_composer_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release686_hl_comment_composer_t, "评论扩展键盘与本地表情包"),
+        description = localizedString(
+            R.string.release686_hl_comment_composer_d,
+            "新增 comment.composer 插槽与「发布」旁独立扩展键盘按钮，支持长按变体、常用语绑定、视频上下文变量、预览确认式草稿排版及本地 .zip 离线表情包导入，并内置两个示例扩展。",
+        ),
+        action = UpdateHighlightAction.OPEN_PLUGINS_SETTINGS,
+        badge = localizedString(R.string.settings_category_plugins_title, "插件中心"),
+        actionLabel = localizedString(R.string.settings_category_plugins_title, "插件中心"),
+        icon = UpdateHighlightIcon.VIDEO_COMPANION,
+    ),
+    UpdateHighlight(
+        id = "annual_report_2026_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release686_hl_annual_report_t, "2026 年度报告与邀请弹窗优化"),
+        description = localizedString(
+            R.string.release686_hl_annual_report_d,
+            "接入 2026 哔哩哔哩年度报告与个人主页入口，升级邀请弹窗补充限时开放时间徽章、隔离窗口说明与主次操作分层，暂不查看也可随时从「我的」进入。",
+        ),
+        action = UpdateHighlightAction.OPEN_PERSONAL_RECAP,
+        badge = localizedString(R.string.w16a_hl_memories_badge, "回忆纪念"),
+        actionLabel = localizedString(R.string.w16a_hl_recap_btn, "个人回顾"),
+        icon = UpdateHighlightIcon.HISTORY,
+    ),
+    UpdateHighlight(
+        id = "glass_playback_685_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release686_hl_glass_playback_t, "玻璃弹窗采样与按压反馈更快"),
+        description = localizedString(
+            R.string.release686_hl_glass_playback_d,
+            "减轻玻璃菜单背景模糊，播放时按帧率、倍速与采样耗时动态调整刷新频率；展开弹窗不再等待背景录制，点按清晰度、倍速按钮立即响应。",
+        ),
+        action = UpdateHighlightAction.OPEN_PLAYBACK_SETTINGS,
+        badge = localizedString(R.string.w16a_hl_pb_opt_badge, "播放优化"),
+        actionLabel = localizedString(R.string.release653_hl_player_action, "播放设置"),
+        icon = UpdateHighlightIcon.SPEED,
+    ),
+    UpdateHighlight(
+        id = "dock_settings_i18n_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release686_hl_dock_settings_t, "规则安全、动态转发与多语言修复"),
+        description = localizedString(
+            R.string.release686_hl_dock_settings_d,
+            "JSON 规则增加正则回溯预算并将搜索/相关推荐过滤移至后台；修复空间/详情转发同步评论丢目标、发布与评论弹层按钮旧状态回调，改善玻璃底栏保活并补齐英繁文案。",
+        ),
+        action = UpdateHighlightAction.OPEN_BOTTOM_BAR_SETTINGS,
+        badge = localizedString(R.string.w16a_hl_vis_badge, "视觉交互"),
+        actionLabel = localizedString(R.string.w16a_hl_bar_settings_btn, "底栏设置"),
+        icon = UpdateHighlightIcon.TUNE,
+    ),
+)
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private fun release0140Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -2188,7 +2347,10 @@ private fun release0133Highlights(versionCode: Int): List<UpdateHighlight> = lis
     ),
 )
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private fun release0131Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -2234,9 +2396,12 @@ private fun release0131Highlights(versionCode: Int): List<UpdateHighlight> = lis
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 private fun release0130Highlights(versionCode: Int): List<UpdateHighlight> = listOfNotNull(
     supportAuthorHighlight(versionCode),
     if (versionCode >= 664) UpdateHighlight(

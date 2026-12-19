@@ -57,17 +57,23 @@ object PlayerSettingsStore {
     const val PLAYER_VOLUME_STEP = 0.02f
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun getHideCenterPlayback(context: Context): Flow<Boolean> =
         context.settingsDataStore.data
             .map { it[keyHideGlassCenterPlayback] ?: true }
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     internal fun readHideCenterPlayback(preferences: Preferences): Boolean =
         preferences[keyHideGlassCenterPlayback] ?: true
 
     fun getHideCenterPlayback(context: Context): Flow<Boolean> =
         context.settingsDataStore.data
             .map(::readHideCenterPlayback)
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             .distinctUntilChanged()
 
     suspend fun setHideCenterPlayback(context: Context, hidden: Boolean) {

@@ -49,9 +49,12 @@ import com.android.purebilibili.feature.video.state.prepareVideoDetailPlayer
 import com.android.purebilibili.feature.video.ui.overlay.rememberVideoDetailOpeningCoverImage
 import kotlinx.coroutines.awaitCancellation
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.flow.first
 
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -84,7 +87,10 @@ internal class PreparedVideoEntry(
     }
 }
 
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 详情接管前由入场协程持有新实例；返回或切走当前路由时释放尚未交接的实例。 */
 @Composable
 internal fun rememberVideoDetailEntryPlayer(
@@ -103,9 +109,13 @@ internal fun rememberVideoDetailEntryPlayer(
         if (reuseAtEntry || entryPlayer.value != null) return@LaunchedEffect
         snapshotFlow { prepareAllowed.value }.first { it }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         startVideoEntryMetadata(this, bvid, cid)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+        startVideoEntryMetadata(this, bvid, cid)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val pending = prepareVideoDetailPlayer(context)
         try {
             // 构造期间页面可能已被覆盖，等会话重新可用再创建完整详情。

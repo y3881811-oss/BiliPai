@@ -1,10 +1,15 @@
 package com.android.purebilibili.data.repository
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import java.util.Locale
 
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import java.util.Locale
+
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 fun resolvePlaybackHeartbeatPlayType(
     playedTimeSec: Long,
     realPlayedTimeSec: Long
@@ -12,6 +17,7 @@ fun resolvePlaybackHeartbeatPlayType(
     return if (playedTimeSec <= 0L && realPlayedTimeSec <= 0L) 1 else 0
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 fun buildPlaybackHeartbeatFields(
     bvid: String,
@@ -70,6 +76,8 @@ fun buildPlaybackHeartbeatFields(
         put("from_spmid", "")
         put("refer_url", "")
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 /** 官方 /x/report/heartbeat/mobile 心跳表单。 */
 fun buildPlaybackHeartbeatFields(
     aid: Long,
@@ -121,7 +129,10 @@ fun buildPlaybackHeartbeatFields(
         put("cur_language", Locale.getDefault().toLanguageTag())
         put("is_audio_play", if (isAudioPlay) "1" else "2")
         trackId.takeIf { it.isNotBlank() }?.let { put("track_id", it) }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         csrf.takeIf { it.isNotBlank() }?.let { put("csrf", it) }
     }
 }

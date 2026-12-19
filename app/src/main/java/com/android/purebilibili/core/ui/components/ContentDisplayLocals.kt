@@ -38,11 +38,14 @@ internal fun scrollFeedbackSpring(
     damping: Float,
     stiffness: Float,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): SpringSpec<Float> = when (preset) {
     ScrollFeedbackPreset.STANDARD -> spring(dampingRatio = damping, stiffness = stiffness)
     ScrollFeedbackPreset.GENTLE -> spring(dampingRatio = 1f, stiffness = stiffness)
     ScrollFeedbackPreset.LIVELY -> spring(dampingRatio = 0.68f, stiffness = stiffness)
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     visibilityThreshold: Float = 0.0005f,
 ): SpringSpec<Float> = when (preset) {
     ScrollFeedbackPreset.STANDARD -> spring(
@@ -60,5 +63,8 @@ internal fun scrollFeedbackSpring(
         stiffness = stiffness,
         visibilityThreshold = visibilityThreshold,
     )
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

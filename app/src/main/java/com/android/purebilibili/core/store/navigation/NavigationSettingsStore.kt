@@ -44,9 +44,12 @@ enum class SidebarPlacement(val value: String, val label: String) {
 }
 internal val liquidIndicatorWobblePreferencesKey = booleanPreferencesKey("liquid_indicator_wobble_enabled")
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal val liquidIndicatorDynamicLengthPreferencesKey = booleanPreferencesKey("liquid_indicator_dynamic_length_enabled")
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 internal val miuixPredictiveBackMaxProgressPercentPreferencesKey =
     intPreferencesKey("miuix_predictive_back_max_progress_percent")
 
@@ -161,10 +164,15 @@ object NavigationSettingsStore {
     private val keyFullScreenSwipeBackEnabled =
         booleanPreferencesKey("full_screen_swipe_back_enabled")
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val keyVideoFreeDragReturnEnabled =
         booleanPreferencesKey("video_free_drag_return_enabled")
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    private val keyVideoFreeDragReturnEnabled =
+        booleanPreferencesKey("video_free_drag_return_enabled")
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     private val keyBottomBarOrder = stringPreferencesKey("bottom_bar_order")
     private val keyBottomBarVisibleTabs = stringPreferencesKey("bottom_bar_visible_tabs")
     private val keyListenVideoMigrationComplete = booleanPreferencesKey("listen_video_bottom_tab_migration_complete")
@@ -282,12 +290,15 @@ object NavigationSettingsStore {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     suspend fun setLiquidIndicatorDynamicLengthEnabled(context: Context, enabled: Boolean) {
         context.settingsDataStore.edit { it[liquidIndicatorDynamicLengthPreferencesKey] = enabled }
     }
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     suspend fun setLiquidIndicatorWobbleEnabled(context: Context, enabled: Boolean) {
         context.settingsDataStore.edit { it[liquidIndicatorWobblePreferencesKey] = enabled }
     }
@@ -341,7 +352,10 @@ object NavigationSettingsStore {
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     /** 视频自由跟手返回（默认关闭，开启后在安卓共享元素一镜到底下支持 360° 全向跟手拖拽与任意落点回弹）。 */
     fun getVideoFreeDragReturnEnabled(context: Context): Flow<Boolean> =
@@ -354,5 +368,8 @@ object NavigationSettingsStore {
             preferences[keyVideoFreeDragReturnEnabled] = enabled
         }
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

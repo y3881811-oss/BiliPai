@@ -89,10 +89,15 @@ internal fun LiquidIndicator(
     backdrop: Backdrop? = null // [New] Backdrop for refraction
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val glassQualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
     val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val glassQualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
+    val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val density = LocalDensity.current
     val resolvedTuning = remember(liquidGlassStyle, liquidGlassTuning) {
         liquidGlassTuning ?: resolveLiquidGlassTuning(liquidGlassStyle)
@@ -218,12 +223,18 @@ internal fun LiquidIndicator(
                                         } else {
                                             0f
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         }
 =======
                                         },
                                         qualityTier = glassQualityTier.value,
                                         preferFastDispersion = homeFeedScrolling.value,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                        },
+                                        qualityTier = glassQualityTier.value,
+                                        preferFastDispersion = homeFeedScrolling.value,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                     )
                                 }
                             },
@@ -276,10 +287,15 @@ fun SimpleLiquidIndicator(
     modifier: Modifier = Modifier
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val glassQualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
     val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val glassQualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
+    val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val density = LocalDensity.current
     val resolvedTuning = remember(liquidGlassStyle, liquidGlassTuning) {
         liquidGlassTuning ?: resolveLiquidGlassTuning(liquidGlassStyle)
@@ -368,12 +384,18 @@ fun SimpleLiquidIndicator(
                                         } else {
                                             0f
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         }
 =======
                                         },
                                         qualityTier = glassQualityTier.value,
                                         preferFastDispersion = homeFeedScrolling.value,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                        },
+                                        qualityTier = glassQualityTier.value,
+                                        preferFastDispersion = homeFeedScrolling.value,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                     )
                                 }
                             },

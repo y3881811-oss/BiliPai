@@ -24,18 +24,23 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppContentColors
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 import com.android.purebilibili.core.ui.AppContentColors
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+import com.android.purebilibili.core.ui.AppContentColors
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import com.android.purebilibili.core.util.HapticType
 import com.android.purebilibili.core.util.rememberHapticFeedback
 import com.android.purebilibili.data.model.response.ViewPoint
 
 /**
  * 全宽按时间比例铺满的紧凑章节分段条：
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
  * - 单画布绘制 15dp 半透明灰底与 2dp 通高黑色半透明分隔缝；
@@ -50,6 +55,11 @@ import com.android.purebilibili.data.model.response.ViewPoint
  * - 10sp 标题按段宽水平居中，超出段宽时整段等比缩放适配而不截断；
  * - 播放进度仅在 drawBehind 阶段延迟读取，零重组开销；
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+ * - 单画布绘制 15dp 半透明灰底、逐步推进的章节高亮进度与半透明白色分隔线；
+ * - 10sp 标题按段宽水平居中，超出段宽时整段等比缩放适配而不截断；
+ * - 播放进度仅在 drawBehind 阶段延迟读取，零重组开销；
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
  * - 点击按横向位置比例直接命中对应章节并跳转至章节起点。
  */
 @Composable
@@ -100,10 +110,13 @@ fun ViewPointSegmentBar(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val barBackgroundColor = Color(0xFF757575).copy(alpha = 0.45f)
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val accentColor = AppContentColors.accent()
     val barBackgroundColor = Color(0xFF757575).copy(alpha = 0.45f)
     val activeSegmentTintColor = accentColor.copy(alpha = 0.22f)
@@ -112,11 +125,15 @@ fun ViewPointSegmentBar(
     val playheadColor = Color.White.copy(alpha = 0.92f)
     val upcomingLabelColor = Color.White.copy(alpha = 0.80f)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     val dividerColor = Color.Black.copy(alpha = 0.50f)
 =======
     val dividerColor = Color.White.copy(alpha = 0.60f)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val dividerColor = Color.White.copy(alpha = 0.60f)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     Box(
         modifier = modifier
@@ -149,6 +166,7 @@ fun ViewPointSegmentBar(
                 drawRect(color = barBackgroundColor, size = Size(width, height))
 
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val dividerWidthPx = 2.dp.toPx()
 <<<<<<< HEAD
                 val durationFloat = durationMs.toFloat()
@@ -158,14 +176,22 @@ fun ViewPointSegmentBar(
                 val dividerWidthPx = 1.dp.toPx()
                 val dividerInsetPx = (dividerGapPx - dividerWidthPx) / 2f
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                val dividerGapPx = 2.dp.toPx()
+                val dividerWidthPx = 1.dp.toPx()
+                val dividerInsetPx = (dividerGapPx - dividerWidthPx) / 2f
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 val playheadWidthPx = 1.5.dp.toPx()
                 val durationFloat = durationMs.toFloat()
                 val currentPosMs = displayedPosition().coerceIn(0L, durationMs)
                 val activeIndex = findViewPointSegmentIndexAt(segments, currentPosMs)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 var prevEnd = 0f
 
                 segments.forEachIndexed { index, segment ->
@@ -173,9 +199,12 @@ fun ViewPointSegmentBar(
                     val endX = (segment.toMs / durationFloat).coerceIn(0f, 1f) * width
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     val segmentWidth = (endX - startX).coerceAtLeast(0f)
                     val isActiveSegment = index == activeIndex
                     val fillFraction = resolveViewPointSegmentFillFraction(
@@ -211,6 +240,7 @@ fun ViewPointSegmentBar(
                         }
                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
                     // 每段末尾绘制 2dp 通高黑色半透明分隔缝
@@ -219,17 +249,23 @@ fun ViewPointSegmentBar(
                             color = dividerColor,
                             topLeft = Offset(endX, 0f),
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
                     // 细线居中，保留两侧章节文字的间距。
                     if (endX < width) {
                         drawRect(
                             color = dividerColor,
                             topLeft = Offset(endX + dividerInsetPx, 0f),
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                             size = Size(dividerWidthPx, height),
                         )
                     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                     val segmentWidth = (endX - startX).coerceAtLeast(0f)
@@ -239,6 +275,8 @@ fun ViewPointSegmentBar(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     val textLayout = measuredLabels[index]
                     val textWidth = textLayout.size.width.toFloat()
                     val textHeight = textLayout.size.height.toFloat()
@@ -248,9 +286,12 @@ fun ViewPointSegmentBar(
                         upcomingLabelColor
                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
                     if (segmentWidth > 0f && textWidth > 0f) {
                         if (textWidth > segmentWidth) {
@@ -264,6 +305,7 @@ fun ViewPointSegmentBar(
                                     textLayoutResult = textLayout,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     color = Color.White,
 =======
                                     color = labelColor,
@@ -271,6 +313,9 @@ fun ViewPointSegmentBar(
 =======
                                     color = labelColor,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                    color = labelColor,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                     topLeft = Offset.Zero,
                                 )
                             }
@@ -281,6 +326,7 @@ fun ViewPointSegmentBar(
                                 textLayoutResult = textLayout,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 color = Color.White,
 =======
                                 color = labelColor,
@@ -288,16 +334,23 @@ fun ViewPointSegmentBar(
 =======
                                 color = labelColor,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                                color = labelColor,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                                 topLeft = Offset(drawLeft, drawTop),
                             )
                         }
                     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
                     prevEnd = endX + dividerWidthPx
 =======
                     prevEnd = endX + dividerGapPx
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    prevEnd = endX + dividerGapPx
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 }
             },
     )

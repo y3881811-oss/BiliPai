@@ -1,8 +1,11 @@
 package com.android.purebilibili.feature.video.ui.section
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.media3.common.Player
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import android.view.SurfaceView
 import android.view.TextureView
 import androidx.media3.common.PlaybackException
@@ -12,7 +15,10 @@ import androidx.media3.ui.PlayerView
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -22,7 +28,10 @@ class VideoPlayerSurfacePolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun freeDragNeedsAnActualOutputOrHandoffFrameBeforeUncoveringVideo() {
         assertFalse(canRevealFreeDragOutput(true, true, false, false))
         assertTrue(canRevealFreeDragOutput(true, true, false, true))
@@ -52,7 +61,10 @@ class VideoPlayerSurfacePolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     fun `flip disabled keeps default surface type`() {
         assertFalse(
             shouldUseTextureSurfaceForFlip(
@@ -373,7 +385,10 @@ class VideoPlayerSurfacePolicyTest {
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 
     @Test
     fun `surface rebind skips on timeout error and avoids redundant clear before reasserting`() {
@@ -515,5 +530,8 @@ class VideoPlayerSurfacePolicyTest {
             )
         )
     }
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 }

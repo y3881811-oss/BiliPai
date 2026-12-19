@@ -143,11 +143,16 @@ internal fun <T : Any> SharedCardContainerHost(
     val scope = rememberCoroutineScope()
     val savedHub = rememberSaveableStateHolder()
 <<<<<<< HEAD
+<<<<<<< HEAD
     val reduceMotion = rememberSystemReduceMotion()
 =======
     val reduceMotion = rememberSystemReduceMotion() ||
         !com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+    val reduceMotion = rememberSystemReduceMotion() ||
+        !com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val motionConfig = LocalVideoSharedTransitionSpeedSettings.current.motionConfig
     val duration = if (reduceMotion) {
         0

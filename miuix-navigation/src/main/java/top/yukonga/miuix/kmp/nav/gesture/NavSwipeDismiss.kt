@@ -210,9 +210,13 @@ internal fun Modifier.navSwipeDismissImpl(
             val arbitrator = NavSwipeArbitrator(touchSlop = slop)
             var initialDismissTravelPx = 0f
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             var claimTouchX = down.position.x
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            var claimTouchX = down.position.x
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             var claimTouchY = down.position.y
             while (true) {
                 val event = awaitPointerEvent(PointerEventPass.Final)
@@ -248,9 +252,13 @@ internal fun Modifier.navSwipeDismissImpl(
                         // Keep touch slop as a dead zone, then catch up to the recognized drag.
                         initialDismissTravelPx = arbitrator.initialDismissTravelPx
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         claimTouchX = change.position.x
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                        claimTouchX = change.position.x
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         claimTouchY = change.position.y
                         change.consume()
                         break
@@ -287,10 +295,14 @@ internal fun Modifier.navSwipeDismissImpl(
                 val initialFingerProgress = initialDismissTravelPx / extent
                 if (initialFingerProgress > 0f) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     animatedTop.snapToFinger(topIndex = topIndex, progress = initialFingerProgress, anchor = anchor)
 =======
                     animatedTop.snapToFinger(topIndex = topIndex, progress = initialFingerProgress * currentMotion.value.previewScale(anchor), anchor = anchor)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    animatedTop.snapToFinger(topIndex = topIndex, progress = initialFingerProgress * currentMotion.value.previewScale(anchor), anchor = anchor)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     if (sequenceInterrupted()) return@launch
                     currentOnGesture.value(
                         NavGesture(
@@ -299,10 +311,15 @@ internal fun Modifier.navSwipeDismissImpl(
                             touchY = claimTouchY,
                             initialTouchY = down.position.y,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             touchX = claimTouchX,
                             initialTouchX = down.position.x,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                            touchX = claimTouchX,
+                            initialTouchX = down.position.x,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         ),
                     )
                 }
@@ -337,9 +354,13 @@ internal fun Modifier.navSwipeDismissImpl(
                 // Unclamped here; anchoredProgress clamps the total to [min(anchor, 0), MAX_FINGER_PROGRESS].
                 val fingerProgress = dismissTravelPx / extent
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 val touchX = change.position.x
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                val touchX = change.position.x
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                 val touchY = change.position.y
                 sequenceScope.launch {
                     // Pre-anchor event (stop() above still unwinding a mid-flight settle): drop it.
@@ -347,10 +368,14 @@ internal fun Modifier.navSwipeDismissImpl(
                     // lands exactly on the sampled anchor, so the zero-jump grab is preserved.
                     if (sequenceInterrupted() || anchor.isNaN()) return@launch
 <<<<<<< HEAD
+<<<<<<< HEAD
                     animatedTop.snapToFinger(topIndex = topIndex, progress = fingerProgress, anchor = anchor)
 =======
                     animatedTop.snapToFinger(topIndex = topIndex, progress = fingerProgress * currentMotion.value.previewScale(anchor), anchor = anchor)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                    animatedTop.snapToFinger(topIndex = topIndex, progress = fingerProgress * currentMotion.value.previewScale(anchor), anchor = anchor)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                     if (sequenceInterrupted()) return@launch
                     // Published inside the driver coroutine so the anchor is always the sampled one.
                     currentOnGesture.value(
@@ -360,10 +385,15 @@ internal fun Modifier.navSwipeDismissImpl(
                             touchY = touchY,
                             initialTouchY = down.position.y,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             touchX = touchX,
                             initialTouchX = down.position.x,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+                            touchX = touchX,
+                            initialTouchX = down.position.x,
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
                         ),
                     )
                 }
@@ -386,10 +416,14 @@ internal fun Modifier.navSwipeDismissImpl(
             val progressVelocity = if (forceCancel) 0f else dismissSign * axisVelocity / extent
             // Depth axis is the inverse of the progress axis, so negate for the spring handoff.
 <<<<<<< HEAD
+<<<<<<< HEAD
             val depthVelocity = -progressVelocity
 =======
             val depthVelocity = -progressVelocity * currentMotion.value.previewScale(releaseAnchor)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
+=======
+            val depthVelocity = -progressVelocity * currentMotion.value.previewScale(releaseAnchor)
+>>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             if (!forceCancel && navBackCommitDecision(progress = progress, velocity = progressVelocity)) {
                 // Commit the back-stack change SYNCHRONOUSLY, never gated behind the settle. `scope` is
                 // this entry's composition scope; the commit settle drives `animatedTop` to `topIndex - 1`,
