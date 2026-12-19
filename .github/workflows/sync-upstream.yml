@@ -55,8 +55,19 @@ jobs:
           if ! git merge FETCH_HEAD --no-edit -m "chore: sync upstream (${UP_SHA:0:8})" --allow-unrelated-histories; then
             echo "merge 有冲突，将冲突状态提交到分支，PR 中人工解决"
             git add -A
+            # 上游的 workflow 文件不纳入自动同步：GITHUB_TOKEN 无权创建/修改 workflow 文件，
+            # 且本 fork 自己的同步 workflow 不能被上游覆盖。统一还原成 fork 版本。
+            for wf in $(git diff --name-only --diff-filter=U -- '.github/workflows/*'); do
+              git checkout --theirs "$wf" 2>/dev/null || git checkout HEAD -- "$wf" 2>/dev/null || true
+              git add "$wf"
+            done
+            git checkout HEAD -- .github/workflows/sync-upstream.yml 2>/dev/null || true
+            git rm -r --cached --ignore-unmatch .github/workflows/bpx-sign-registry.yml 2>/dev/null || true
             git commit -m "chore: sync upstream with conflicts (manual resolution needed)" --no-verify || true
           fi
+
+          # 兜底：确保分支里不含任何上游带进来的 workflow 文件变动
+          git checkout HEAD -- .github/workflows/ 2>/dev/null || true
 
           git push origin "$BRANCH"
 
