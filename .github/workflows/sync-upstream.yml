@@ -63,6 +63,15 @@ jobs:
             git commit -m "chore: sync upstream with conflicts (manual resolution needed)" --no-verify || true
           fi
 
+          # 若 merge 后分支与 main 无实际差异（上游改动已在 fork 里），跳过开 PR
+          if git diff --quiet main..."$BRANCH"; then
+            echo "上游改动已全部在 fork 中，无差异，跳过开 PR"
+            git checkout -q main 2>/dev/null || true
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH" >/dev/null 2>&1 || true
+            echo "current_branch=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
           git push origin "$BRANCH"
 
           BODY="自动检测到此 fork 落后于 jay3-yy/BiliPai。fork main: $BASE_SHA；上游 main: $UP_SHA。请 review 后合并，如有冲突请在 PR 分支解决。"
