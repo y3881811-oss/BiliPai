@@ -12,12 +12,16 @@ import com.android.purebilibili.core.theme.LocalAppUiStyle
 import com.android.purebilibili.core.ui.currentAppContentColor
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.rememberPlatformIcon
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.rememberPlatformIcon
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.rememberPlatformIcon
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.renderer.material3.AppMaterial3Icon
 import com.android.purebilibili.core.ui.renderer.miuix.AppMiuixIcon
 
@@ -29,12 +33,15 @@ fun AppIcon(
     tint: Color = currentAppContentColor(),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ) = when (LocalAppUiStyle.current) {
     AppUiStyle.MATERIAL3 -> AppMaterial3Icon(imageVector, contentDescription, modifier, tint)
     AppUiStyle.MIUIX -> AppMiuixIcon(imageVector, contentDescription, modifier, tint)
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ) {
     val resolvedIcon = rememberPlatformIcon(imageVector)
     when (LocalAppUiStyle.current) {
@@ -42,9 +49,12 @@ fun AppIcon(
         AppUiStyle.MIUIX -> AppMiuixIcon(resolvedIcon, contentDescription, modifier, tint)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }
 
 @Composable

@@ -71,6 +71,10 @@ dependencies {
     // ModalBottomSheet/Dialog 侧边预测返回：与 app 内 NavigationBackHandler 同栈。
     implementation(libs.androidx.navigationevent.compose)
 
+<<<<<<< HEAD
+=======
+    testImplementation(libs.junit)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.2")
     testRuntimeOnly("org.junit.vintage:junit-vintage-engine:5.10.2")

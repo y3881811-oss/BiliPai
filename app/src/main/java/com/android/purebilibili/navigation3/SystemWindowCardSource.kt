@@ -64,6 +64,10 @@ internal class SystemWindowCardSource internal constructor(
 internal fun resolveSystemWindowCardIdentity(target: BiliPaiNavKey?): String? = when (target) {
     BiliPaiNavKey.Settings -> "settings"
     BiliPaiNavKey.SettingsSearch -> "settings_search"
+<<<<<<< HEAD
+=======
+    BiliPaiNavKey.SettingsAssistant -> "settings_assistant"
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     BiliPaiNavKey.Inbox -> "inbox"
     BiliPaiNavKey.Profile -> "profile"
     BiliPaiNavKey.ProfileAccountEdit -> "profile_account_edit"
@@ -181,6 +185,7 @@ internal fun SystemWindowCardSource?.anchorModifier(
             onPositioned = { coordinates = it; neighbor.coordinates = it },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             returnHandledByOwner = returnHandledByOwner || grouped != null,
 =======
             returnHandledByOwner = returnHandledByOwner,
@@ -188,6 +193,9 @@ internal fun SystemWindowCardSource?.anchorModifier(
 =======
             returnHandledByOwner = returnHandledByOwner,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            returnHandledByOwner = returnHandledByOwner,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
         .onGloballyPositioned {
             neighbor.updateViewport(it)

@@ -37,12 +37,16 @@ import com.android.purebilibili.core.ui.LocalSystemReduceMotion
 import com.android.purebilibili.core.ui.currentAppSemanticIconFamily
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.rememberPlatformIcon
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.rememberPlatformIcon
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.rememberPlatformIcon
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.rememberAppBackIcon
 import com.android.purebilibili.core.ui.rememberAppChevronForwardIcon
 import com.android.purebilibili.core.ui.motion.AppMotionTokens
@@ -413,12 +417,15 @@ private fun AppCascadingActionMenuBody(
                                     if (action.iconTint == null || !action.enabled) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         AppIcon(icon, contentDescription = null)
                                     } else {
                                         AppIcon(icon, contentDescription = null, tint = action.iconTint)
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                         AppIcon(rememberPlatformIcon(icon), contentDescription = null)
                                     } else {
                                         AppIcon(
@@ -427,9 +434,12 @@ private fun AppCascadingActionMenuBody(
                                             tint = action.iconTint,
                                         )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                     }
                                 }
                             },
@@ -479,12 +489,15 @@ private fun AppCascadingActionMenuBody(
                                     if (action.iconTint == null) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         AppIcon(icon, contentDescription = null)
                                     } else {
                                         AppIcon(icon, contentDescription = null, tint = action.iconTint)
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                         AppIcon(rememberPlatformIcon(icon), contentDescription = null)
                                     } else {
                                         AppIcon(
@@ -493,9 +506,12 @@ private fun AppCascadingActionMenuBody(
                                             tint = action.iconTint,
                                         )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                     }
                                 }
                             },

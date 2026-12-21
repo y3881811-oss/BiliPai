@@ -131,6 +131,7 @@ class OfflineVideoPlaybackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         assertFalse(shouldShowOfflineDanmakuLayer(2, false, true, inPip = true, hideInPip = true))
         assertTrue(shouldShowOfflineDanmakuLayer(2, false, true, inPip = true, hideInPip = false))
@@ -146,6 +147,11 @@ class OfflineVideoPlaybackPolicyTest {
         assertTrue(shouldShowOfflineDanmakuLayer(2, false, true, inPip = true, hideInPip = false))
         assertTrue(shouldShowOfflineDanmakuLayer(2, false, true, inPip = false, hideInPip = true))
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        assertFalse(shouldShowOfflineDanmakuLayer(2, false, true, inPip = true, hideInPip = true))
+        assertTrue(shouldShowOfflineDanmakuLayer(2, false, true, inPip = true, hideInPip = false))
+        assertTrue(shouldShowOfflineDanmakuLayer(2, false, true, inPip = false, hideInPip = true))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         assertTrue(
             shouldShowOfflineDanmakuLayer(
                 localSegmentCount = 2,

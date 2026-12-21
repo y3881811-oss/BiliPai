@@ -7,10 +7,13 @@
     "url": "https://github.com/jay3-yy/BiliPai"
   },
 <<<<<<< HEAD
+<<<<<<< HEAD
   "updatedAt": "2026-11-25T13:45:00Z",
   "extensions": [
     {
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
   "updatedAt": "2026-12-19T09:46:36.042Z",
   "extensions": [
     {
@@ -94,11 +97,15 @@
       "signature": "MEYCIQCKzPPxLl89jWyJn8QprzEwdk1F0PLPP3c7cazSSX9P9wIhAO93TxgowkL7Ay5HOVjD8fEb2k0ds7gQCsweMRLJKLbD"
     },
     {
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
       "id": "community.clean.declickbait",
       "name": "去标题党与热点折叠",
       "version": "1.0.0",
       "minAppVersionCode": 1,
+<<<<<<< HEAD
 <<<<<<< HEAD
       "slots": ["feed.pipe"],
       "description": "剥离夸张震惊体前缀，折叠超短引流视频并为深度长片打标",
@@ -108,6 +115,8 @@
       "authorBiliMid": 233333,
       "changelog": "首发 Beta 样板：标题党净化 + 低赞超短视频折叠 + 深度长片徽标"
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
       "slots": [
         "feed.pipe"
       ],
@@ -118,13 +127,17 @@
       "authorBiliMid": 233333,
       "changelog": "首发 Beta 样板：标题党净化 + 低赞超短视频折叠 + 深度长片徽标",
       "signature": "MEQCIEuGhkwoVY0GtjRSAD3sTx+AJWjeFTLCkVpaMkpi0NbTAiAqh3mPdr8lhDK10mNcOGbaoCzIzy8NS51Zoluf+xZl5Q=="
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     },
     {
       "id": "community.ai.class_rep",
       "name": "AI 省流课代表",
       "version": "1.0.0",
       "minAppVersionCode": 1,
+<<<<<<< HEAD
 <<<<<<< HEAD
       "slots": ["detail.companion"],
       "description": "提取 CC 字幕流式生成章节摘要与可点击跳转时间轴",
@@ -134,6 +147,8 @@
       "authorBiliMid": 10001,
       "changelog": "首发 Beta 样板：视频详情页流式 SSE 摘要与时间轴一键直跳"
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
       "slots": [
         "detail.companion"
       ],
@@ -144,13 +159,17 @@
       "authorBiliMid": 10001,
       "changelog": "首发 Beta 样板：视频详情页流式 SSE 摘要与时间轴一键直跳",
       "signature": "MEYCIQDrw5fYkFb/eTTjPaWIKhsxONrwAqbJH+5tMv8HYMG6wQIhAIA+XNR4V7SUT8LdVO1hfsT4DDhWoG2IcwKkaj0QzbP2"
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     },
     {
       "id": "community.danmaku.dandan_supplement",
       "name": "弹弹Play 弹幕补全",
       "version": "1.0.0",
       "minAppVersionCode": 1,
+<<<<<<< HEAD
 <<<<<<< HEAD
       "slots": ["player.track"],
       "description": "为番剧与冷门剧集自动匹配补充弹幕轨并与主站弹幕混流",
@@ -160,6 +179,8 @@
       "authorBiliMid": 668899,
       "changelog": "首发 Beta 样板：外挂弹幕匹配与主站弹幕池混流"
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
       "slots": [
         "player.track"
       ],
@@ -170,13 +191,17 @@
       "authorBiliMid": 668899,
       "changelog": "首发 Beta 样板：外挂弹幕匹配与主站弹幕池混流",
       "signature": "MEYCIQDohSRGtZ3VHeTgJ8TjXjquI0TsGkwIiJYJsYqHvLVW+QIhAP1FswE0d8lXWobtBvl49m3WAuIoAeXgx6QM55AcfeTA"
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     },
     {
       "id": "community.lens.hidden_gems",
       "name": "冷门宝藏挖掘透镜",
       "version": "1.0.0",
       "minAppVersionCode": 1,
+<<<<<<< HEAD
 <<<<<<< HEAD
       "slots": ["home.lens"],
       "description": "按高赞播比与完播潜力重排候选流，优先发现中小 UP 主硬核作品",
@@ -186,6 +211,8 @@
       "authorBiliMid": 5201314,
       "changelog": "首发 Beta 样板：纯本地高赞播比重排推荐透镜"
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
       "slots": [
         "home.lens"
       ],
@@ -196,13 +223,17 @@
       "authorBiliMid": 5201314,
       "changelog": "首发 Beta 样板：纯本地高赞播比重排推荐透镜",
       "signature": "MEQCIA4GE6WRN9bbjn1sYyIsnHaPRjXWo1xvBy7tmNMI7f2KAiBymG1jlhkujNpFUbSC3Fymk+wwL/M836xQcASAthqs5A=="
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     },
     {
       "id": "community.comment.timestamp_rep",
       "name": "评论指路课代表置顶",
       "version": "1.0.0",
       "minAppVersionCode": 1,
+<<<<<<< HEAD
 <<<<<<< HEAD
       "slots": ["community.craft"],
       "description": "提取热评中的时间轴指路生成置顶跳转卡，并折叠抽奖刷屏",
@@ -212,6 +243,8 @@
       "authorBiliMid": 778899,
       "changelog": "首发 Beta 样板：热评时间轴速览置顶卡与抽奖刷屏温和折叠"
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
       "slots": [
         "community.craft"
       ],
@@ -222,13 +255,17 @@
       "authorBiliMid": 778899,
       "changelog": "首发 Beta 样板：热评时间轴速览置顶卡与抽奖刷屏温和折叠",
       "signature": "MEYCIQDqGIR74aV9DgmHWSE8TNqYb3EW0HnIZAVU6H3KFSWUXAIhAPHvDI6WQjLRkB5+KkwoHg8pIOLV2F6112G96u0vcVZT"
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     },
     {
       "id": "community.skin.frost_sakura",
       "name": "霜樱光学主题",
       "version": "1.0.0",
       "minAppVersionCode": 1,
+<<<<<<< HEAD
 <<<<<<< HEAD
       "slots": ["theme.skin"],
       "description": "适配亮暗双模与液态玻璃实时折射染色的轻量樱粉装扮色板",
@@ -240,6 +277,8 @@
     }
   ]
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
       "slots": [
         "theme.skin"
       ],
@@ -285,5 +324,8 @@
     }
   ],
   "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQUhNAxYCztHiTQn1ofAuV0QPVHiV\nCsG74J4W35b4FtszzPIeAlLrDcNfxzfhSIBRJwoUhyrmHzfncldNxA7h5Q==\n-----END PUBLIC KEY-----"
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }

@@ -152,6 +152,18 @@ internal fun RenderAppSettingsNavigationDestination(
                 )
             }
         }
+<<<<<<< HEAD
+=======
+        BiliPaiNavEntryContentRole.SETTINGS_ASSISTANT -> {
+            SettingsTabletNavEntryShell(key, onSystemBack, onPushKey) {
+                com.android.purebilibili.feature.settings.SettingsAssistantScreen(
+                    settings = settingsViewModelProvider(),
+                    onBack = onSystemBack,
+                    onNavigate = onPushKey,
+                )
+            }
+        }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         BiliPaiNavEntryContentRole.SETTINGS_SEARCH -> {
             SettingsTabletNavEntryShell(
                 key = key,

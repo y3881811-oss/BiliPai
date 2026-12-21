@@ -2,6 +2,7 @@ package com.android.purebilibili.core.ui.components
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -15,6 +16,8 @@ import com.android.purebilibili.core.ui.renderer.miuix.AppMiuixIconButton
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -51,9 +54,12 @@ import com.android.purebilibili.core.ui.transition.LocalNavBackButtonAnchorRegis
 import com.android.purebilibili.core.ui.transition.LocalNavBackButtonAutoLabel
 import com.android.purebilibili.core.ui.transition.navBackButtonTransitionAnchor
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 @Immutable
 data class AppIconButtonColors(
@@ -134,11 +140,14 @@ private fun AppIconButtonImpl(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (decorator != null) {
         androidx.compose.runtime.CompositionLocalProvider(LocalAppTopBarIconDecorationEnabled provides false) {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val autoBackLabel = LocalNavBackButtonAutoLabel.current?.takeIf { label ->
         if (!LocalAppTopBarNavBackAutoCapsuleActive.current || variant != AppIconButtonVariant.Standard || label.text.isBlank()) {
             return@takeIf false
@@ -222,15 +231,19 @@ private fun AppIconButtonImpl(
             LocalAppTopBarNavBackAutoCapsuleActive provides false,
         ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             decorator.Render(modifier, enabled) { innerModifier ->
                 AppIconButtonImpl(onClick, innerModifier, enabled, colors, interactionSource, variant, content)
             }
         }
         return@AppExactTouchTargets
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     // 玻璃图标的弹性由外层 dock 提供，普通 MD3 图标保留原生涟漪与固定形状。
@@ -241,6 +254,8 @@ private fun AppIconButtonImpl(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     // 开启液态玻璃时 MD3 与 Miuix 共用统一弹性反馈；关闭玻璃时 MD3 保留原生涟漪与固定形状。
     val glassDecision = com.android.purebilibili.core.ui.liquidglass.policy.currentLiquidGlassDecision(
         scene = com.android.purebilibili.core.ui.AppLiquidGlassScene.OTHER_COMPONENTS,
@@ -252,19 +267,25 @@ private fun AppIconButtonImpl(
         com.android.purebilibili.core.ui.AppChromeSizeTokens.MiuixNativeCompactCornerRadiusDp.dp,
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     ProvideAppElasticFeedback(enabled = elasticFeedbackEnabled) {
         when (LocalAppUiStyle.current) {
             AppUiStyle.MATERIAL3 -> AppMaterial3IconButton(
                 onClick = feedbackClick,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 modifier = modifier,
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 modifier = if (glassDecision.useGlassSurface && !LocalAppIconButtonGlassSurfaceProvided.current) {
                     modifier.appElasticPress(
                         enabled = elasticFeedbackEnabled,
@@ -274,9 +295,12 @@ private fun AppIconButtonImpl(
                     modifier
                 },
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 enabled = enabled,
                 colors = colors,
                 interactionSource = interactionSource,
@@ -289,6 +313,7 @@ private fun AppIconButtonImpl(
                     enabled = elasticFeedbackEnabled,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     highlightShape = androidx.compose.foundation.shape.RoundedCornerShape(
                         com.android.purebilibili.core.ui.AppChromeSizeTokens.MiuixNativeCompactCornerRadiusDp.dp,
                     ),
@@ -298,6 +323,9 @@ private fun AppIconButtonImpl(
 =======
                     highlightShape = glassHighlightShape,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    highlightShape = glassHighlightShape,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 ),
                 enabled = enabled,
                 colors = colors,

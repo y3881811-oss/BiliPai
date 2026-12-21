@@ -661,12 +661,16 @@
     <string name="w14_my_following">我的關注</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w14_user_following_fmt">%1$s的關注</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     <string name="w14_user_following_fmt">%1$s的關注</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="w14_user_following_fmt">%1$s的關注</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w14_fans_list">粉絲列表</string>
     <string name="w14_follow_manage_cd">關注管理</string>
     <string name="w14_load_all">載入全部</string>
@@ -794,9 +798,12 @@
     <string name="w14_selected">已選擇</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w14_space_real_name_loading">正在查詢實名資訊</string>
     <string name="w14_space_real_name_loading_body">請稍候</string>
     <string name="w14_space_real_name_title">實名資訊</string>
@@ -807,7 +814,10 @@
     <string name="w14_space_real_name_open_bilibili">在嗶哩嗶哩開啟</string>
     <string name="w14_space_real_name_open_failed">無法開啟嗶哩嗶哩，請確認已安裝後重試</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 </resources>

@@ -37,6 +37,7 @@ internal fun HomeFeedReturnEffects(
                     regularGrid = gridState.regularLayout,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     firstVisibleVideoKey = gridState.firstVisibleVideoKey(),
                     viewportWidthPx = gridState.viewportWidthPx,
@@ -47,6 +48,11 @@ internal fun HomeFeedReturnEffects(
                     viewportWidthPx = gridState.viewportWidthPx,
                     columns = gridState.activeColumns,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    firstVisibleVideoKey = gridState.firstVisibleVideoKey(),
+                    viewportWidthPx = gridState.viewportWidthPx,
+                    columns = gridState.activeColumns,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 ))
             }
             pagerCoordinator.hasSynced = false
@@ -80,9 +86,12 @@ internal fun HomeFeedReturnEffects(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val target = restoreAnchor.resolveReturnTarget(
             currentVideoIndex = restoreAnchor.firstVisibleVideoKey?.let(gridState::indexOfVideo),
             currentRegularGrid = gridState.regularLayout,
@@ -90,13 +99,17 @@ internal fun HomeFeedReturnEffects(
             currentColumns = gridState.activeColumns,
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val restorePlan = resolveHomeFeedScrollRestorePlan(
             currentIndex = gridState.firstVisibleItemIndex,
             currentOffset = gridState.firstVisibleItemScrollOffset,
             currentHeaderOffsetPx = headerScrollState.offsetPx,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             anchor = restoreAnchor,
@@ -110,6 +123,8 @@ internal fun HomeFeedReturnEffects(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             anchor = target ?: restoreAnchor,
             currentRegularGrid = gridState.regularLayout,
         )
@@ -122,9 +137,12 @@ internal fun HomeFeedReturnEffects(
         ) {
             gridState.scrollToItem(target.firstVisibleItemIndex, target.firstVisibleItemScrollOffset)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
         if (state.pendingAnchor !== restoreAnchor) return@LaunchedEffect
         if (restorePlan.restoreHeader) {
@@ -133,11 +151,15 @@ internal fun HomeFeedReturnEffects(
         state.consumeAnchor(restoreAnchor)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         com.android.purebilibili.core.performance.PerformanceCapture.recordDataEvent("home", "viewport_restored")
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         com.android.purebilibili.core.performance.PerformanceCapture.recordDataEvent("home", "viewport_restored")
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        com.android.purebilibili.core.performance.PerformanceCapture.recordDataEvent("home", "viewport_restored")
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 }

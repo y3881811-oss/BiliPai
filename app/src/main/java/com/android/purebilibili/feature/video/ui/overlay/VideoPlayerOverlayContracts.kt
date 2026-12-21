@@ -46,12 +46,16 @@ data class VideoPlayerOverlayState(
     val videoOwnerFace: String = "",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val videoOwnerMid: Long = 0L,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     val videoOwnerMid: Long = 0L,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val videoOwnerMid: Long = 0L,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val videoDuration: Long = 0L,
     val videoTitle: String = "",
     val currentAid: Long = 0L,
@@ -146,12 +150,16 @@ data class VideoPlayerOverlayState(
     val isVerticalVideo: Boolean = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val singleVideoFullscreen: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     val singleVideoFullscreen: Boolean = false,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val singleVideoFullscreen: Boolean = false,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val isSeekScrubbing: Boolean = false,
     val progressDisplayOverridePositionMs: Long? = null,
     val isPlaybackTransitionPending: Boolean = false,
@@ -282,6 +290,7 @@ data class VideoPlayerOverlayActions(
     val onProbeCdnCandidates: () -> Unit = {},
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val onPortraitFullscreen: () -> Unit = {},
 =======
     val onPortraitFullscreen: (() -> Unit)? = null,
@@ -289,6 +298,9 @@ data class VideoPlayerOverlayActions(
 =======
     val onPortraitFullscreen: (() -> Unit)? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val onPortraitFullscreen: (() -> Unit)? = null,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val onPipClick: () -> Unit = {},
     val onSeekStart: () -> Unit = {},
     val onSeekDragStart: (Long) -> Unit = {},
@@ -332,10 +344,14 @@ data class VideoPlayerOverlayActions(
     val onOpenAuthorPreview: (() -> Unit)? = null,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val onOpenLiveRoom: ((String) -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     val onOpenLiveRoom: ((String) -> Unit)? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val onOpenLiveRoom: ((String) -> Unit)? = null,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 )

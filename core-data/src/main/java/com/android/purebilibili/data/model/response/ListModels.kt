@@ -200,12 +200,16 @@ data class VideoItem(
     val pic: String = "",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val pic43: String = "",
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     val pic43: String = "",
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val pic43: String = "",
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val owner: Owner = Owner(),
     val stat: Stat = Stat(),
     val tid: Int = 0,
@@ -301,9 +305,12 @@ data class RecommendationFeedbackMetadata(
     val supportsServerSync: Boolean = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val trackId: String = "",
     val spmid: String = "tm.recommend.0.0",
     val creatorMid: Long = 0L,
@@ -311,9 +318,12 @@ data class RecommendationFeedbackMetadata(
     val tagId: Long = 0L,
     val reportData: String = "",
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 )
 
 @Serializable
@@ -414,12 +424,16 @@ data class RecommendItem(
     val pic: String? = null,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @SerialName("pic_4_3") val pic43: String? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     @SerialName("pic_4_3") val pic43: String? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    @SerialName("pic_4_3") val pic43: String? = null,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val title: String? = null,
     val duration: Int? = null,
     val pubdate: Long? = null,
@@ -500,12 +514,16 @@ data class RecommendItem(
             pic = pic ?: "",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             pic43 = pic43.orEmpty(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
             pic43 = pic43.orEmpty(),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            pic43 = pic43.orEmpty(),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             owner = Owner(mid = owner?.mid ?: 0, name = owner?.name ?: "", face = owner?.face ?: ""),
             stat = Stat(
                 view = requestStatConvert(stat?.view),
@@ -573,12 +591,16 @@ data class PopularItem(
     val pic: String = "",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @SerialName("cover43") val cover43: String = "",
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     @SerialName("cover43") val cover43: String = "",
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    @SerialName("cover43") val cover43: String = "",
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val title: String = "",
     val duration: Int = 0,
     val pubdate: Long = 0,
@@ -612,12 +634,16 @@ data class PopularItem(
             pic = pic,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             pic43 = cover43,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
             pic43 = cover43,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            pic43 = cover43,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             owner = owner,
             stat = Stat(
                 view = stat.view,
@@ -756,12 +782,16 @@ data class DynamicRegionItem(
     val pic: String = "",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @SerialName("cover43") val cover43: String = "",
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     @SerialName("cover43") val cover43: String = "",
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    @SerialName("cover43") val cover43: String = "",
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val title: String = "",
     val duration: Int = 0,
     val pubdate: Long = 0,
@@ -794,12 +824,16 @@ data class DynamicRegionItem(
             pic = pic,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             pic43 = cover43,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
             pic43 = cover43,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            pic43 = cover43,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             owner = owner,
             stat = Stat(
                 view = stat.view,
@@ -894,12 +928,16 @@ data class MobileFeedItem(
     @SerialName("track_id") val trackId: String = "",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @SerialName("dislike_report_data") val dislikeReportData: String = "",
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     @SerialName("dislike_report_data") val dislikeReportData: String = "",
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    @SerialName("dislike_report_data") val dislikeReportData: String = "",
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     @SerialName("ad_info") val adInfo: kotlinx.serialization.json.JsonElement? = null,
     /** 广告卡标记，官方 App 用 "cm" 表示商业推广。 */
     @SerialName("card_type") val cardType: String = "",
@@ -1019,18 +1057,24 @@ data class MobileFeedItem(
                     param = feedbackParam,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     trackId = trackId,
                     creatorMid = args?.upId ?: 0L,
                     rid = (args?.rid ?: 0).toLong(),
                     tagId = (args?.tid ?: 0).toLong(),
                     reportData = dislikeReportData,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     reasons = threePointV2.flatMap { group ->
                         val type = when (group.type) {
                             "feedback" -> RecommendationFeedbackType.FEEDBACK

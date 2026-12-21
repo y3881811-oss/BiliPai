@@ -56,11 +56,30 @@
     @android.webkit.JavascriptInterface <methods>;
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 # QuickJS JNI entry points and native callback bridges.
 -keep class com.dokar.quickjs.** { *; }
 -dontwarn com.dokar.quickjs.**
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+# QuickJS JNI entry points and native callback bridges.
+-keep class com.dokar.quickjs.** { *; }
+-dontwarn com.dokar.quickjs.**
+
+# ONNX Runtime Java API is invoked after the native .so files are loaded from
+# app-private storage. Keep JNI callbacks, native methods and OrtSession types.
+-keep class ai.onnxruntime.** { *; }
+-keepclassmembers class ai.onnxruntime.** { *; }
+-keepclasseswithmembernames class ai.onnxruntime.** {
+    native <methods>;
+}
+-dontwarn ai.onnxruntime.**
+# Dynamic ORT loader reflects into BaseDexClassLoader / DexPathList and loads
+# downloaded libraries by absolute path.
+-keep class com.android.purebilibili.feature.comment.dualengine.** { *; }
+-keepclassmembers class com.android.purebilibili.feature.comment.dualengine.** { *; }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 # Loaded by name; the superclass and callback entry points are supplied by the ROM.
 -keep class com.android.purebilibili.feature.video.OplusAnimationCallbackBridge { *; }
 -dontwarn com.oplus.animation.OplusViewSeamless

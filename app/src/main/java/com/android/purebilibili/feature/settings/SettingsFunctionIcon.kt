@@ -34,6 +34,7 @@ private fun settingsCategoryIconColor(category: SettingsRootCategory): Color =
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private val settingsFunctionIconColors: Map<String, Color> by lazy {
 =======
 private fun buildSettingsFunctionIconColors(): Map<String, Color> =
@@ -44,6 +45,9 @@ private fun buildSettingsFunctionIconColors(): Map<String, Color> =
 =======
 private fun buildSettingsFunctionIconColors(): Map<String, Color> =
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+private fun buildSettingsFunctionIconColors(): Map<String, Color> =
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     buildMap {
         settingsItemDirectory.forEach { item ->
             // Functional names keep semantic colors stable across page and search.
@@ -56,6 +60,7 @@ private fun buildSettingsFunctionIconColors(): Map<String, Color> =
         // 首页入口使用独立色组；同一入口在搜索与侧栏保持一致。
         put(settingsDestinationCopy(SettingsSearchTarget.DONATE).title, AppPreferenceIconPalette[5])
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -72,6 +77,10 @@ private val settingsFunctionIconColors = LocalizedSettingsCache(::buildSettingsF
 
 private val settingsFunctionIconColors = LocalizedSettingsCache(::buildSettingsFunctionIconColors)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+
+private val settingsFunctionIconColors = LocalizedSettingsCache(::buildSettingsFunctionIconColors)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 @Composable
 internal fun settingsIconColors(): Map<String, Color>? =
@@ -80,6 +89,7 @@ internal fun settingsIconColors(): Map<String, Color>? =
             com.android.purebilibili.core.ui.AppIconStyle.SOFT_COLORFUL,
             com.android.purebilibili.core.ui.AppIconStyle.VIVID_COLORFUL,
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -93,6 +103,9 @@ internal fun settingsIconColors(): Map<String, Color>? =
 =======
     ) settingsFunctionIconColors() else null
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    ) settingsFunctionIconColors() else null
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 /** Also works for dialogs composed beside the page scaffold and the tablet sidebar. */
 @Composable

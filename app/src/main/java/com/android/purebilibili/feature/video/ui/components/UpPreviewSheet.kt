@@ -1,5 +1,9 @@
 package com.android.purebilibili.feature.video.ui.components
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import com.android.purebilibili.core.ui.AppSpacingTokens
 import com.android.purebilibili.core.ui.components.rememberFollowActionWithConfirmation
@@ -669,6 +673,7 @@ private fun UpPreviewVideoCard(
     ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -676,15 +681,20 @@ private fun UpPreviewVideoCard(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(coverAspectRatio)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 .clip(AppShapes.container(ContainerLevel.Field))
                 .background(colors.coverPlaceholderColor)
         ) {
@@ -692,6 +702,7 @@ private fun UpPreviewVideoCard(
                 model = FormatUtils.fixImageUrl(item.coverUrl),
                 contentDescription = item.title,
                 modifier = Modifier.fillMaxSize(),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 contentScale = ContentScale.Crop,
@@ -703,6 +714,12 @@ private fun UpPreviewVideoCard(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
             )
             com.android.purebilibili.core.ui.components.VideoStatusBadges(
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+            )
+            FeedVideoStatusBadges(
+                bvid = item.bvid,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 labels = item.statusLabels,
                 modifier = Modifier
                     .align(Alignment.TopEnd)

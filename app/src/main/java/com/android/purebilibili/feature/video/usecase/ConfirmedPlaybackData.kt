@@ -2,12 +2,15 @@ package com.android.purebilibili.feature.video.usecase
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.data.model.response.PlayUrlData
 import com.android.purebilibili.data.model.response.PlayerInfoData
 import com.android.purebilibili.data.model.response.ViewInfo
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.R
 import com.android.purebilibili.core.network.NetworkModule
 import com.android.purebilibili.data.model.response.PlayUrlData
@@ -16,9 +19,12 @@ import com.android.purebilibili.data.model.response.ViewInfo
 import com.android.purebilibili.data.repository.VideoRepository.InitialPlayback
 import kotlinx.coroutines.Deferred
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 
@@ -36,9 +42,12 @@ internal data class ConfirmedPlaybackData(
     val history: PlayerInfoData?,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val selection: PlaybackSelectionResult,
     val qualitySupplement: Deferred<PlayUrlData?>?,
 )
@@ -46,14 +55,18 @@ internal data class ConfirmedPlaybackData(
 internal class NoPlayableStreamException : Exception(
     NetworkModule.appContext?.getString(R.string.w10b_play_url_empty) ?: "播放地址为空",
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 )
 
 /** 详情已确认当前分 P；观看进度与该分 P 的取流并行，起播前仍等待进度确认。 */
 internal suspend fun loadConfirmedPlaybackData(
     info: ViewInfo,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     loadPlayData: suspend () -> PlayUrlData?,
@@ -63,15 +76,20 @@ internal suspend fun loadConfirmedPlaybackData(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     loadPlayData: suspend () -> InitialPlayback?,
     loadHistory: suspend (ViewInfo) -> PlayerInfoData?,
     selectPlayback: suspend (PlayUrlData) -> PlaybackSelectionResult?,
     onStage: (PlaybackDataLoadStage) -> Unit = {},
     onPlaybackSelectionReady: suspend (Long, PlaybackSelectionResult) -> Unit = { _, _ -> },
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ): Result<ConfirmedPlaybackData> = coroutineScope {
     val historyDeferred = async {
         onStage(PlaybackDataLoadStage.HISTORY_REQUEST_STARTED)
@@ -79,6 +97,7 @@ internal suspend fun loadConfirmedPlaybackData(
             onStage(PlaybackDataLoadStage.HISTORY_REQUEST_FINISHED)
         }
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     val playData = loadPlayData()
@@ -93,6 +112,8 @@ internal suspend fun loadConfirmedPlaybackData(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val initial = loadPlayData()
     if (initial == null) {
         historyDeferred.cancel()
@@ -111,8 +132,11 @@ internal suspend fun loadConfirmedPlaybackData(
             )
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 }

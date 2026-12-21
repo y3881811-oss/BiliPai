@@ -11,10 +11,14 @@
 3. 把提示词发给 DeepSeek、Claude、豆包或 ChatGPT，复制它吐出的代码块。
 4. 粘回 [**在线校验扫码台**](/playground)：
 <<<<<<< HEAD
+<<<<<<< HEAD
    - 若出现校验提示，点击错误卡片右侧的 **「复制 AI 修复指令」** 发回聊天框即可一轮修好；
 =======
    - 若出现校验提示，点击错误卡片右侧的 **「复制 AI 修复指令」** 发回聊天框，再检查修改结果；
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+   - 若出现校验提示，点击错误卡片右侧的 **「复制 AI 修复指令」** 发回聊天框，再检查修改结果；
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
    - 校验全绿后，用手机打开 BiliPai 扫描右侧自动生成的 `bilipai://` 二维码，核验权限后即刻原位生效！
 
 ---
@@ -22,15 +26,20 @@
 ## 路径 B：浏览器改食谱直出（2 分钟微调）
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 1. 在 [**六大明星食谱**](/cookbook/) 中挑一个最接近你想法的成品，点击 **「在工坊打开并扫码」**。
 =======
 1. 在 [**八个明星食谱**](/cookbook/) 中挑一个最接近你想法的成品，点击 **「在工坊打开并扫码」**。
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+1. 在 [**八个明星食谱**](/cookbook/) 中挑一个最接近你想法的成品，点击 **「在工坊打开并扫码」**。
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 2. 直接在网页编辑器里改两行关键词、API 域名或主题色值，记得把 `author.name` 和 `author.biliMid` 改成你自己的昵称与 B 站 UID。
 3. 右侧二维码会随输入实时更新（压缩体积 `≤ 2048 Bytes` 时支持纯离线扫码；超长脚本或皮肤包点击 **「导出 .bpx 文件」** 发送到手机打开即可）。
 
 ---
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 ## 路径 C：本地工程化热重载流（进阶开发者）
 
@@ -45,6 +54,8 @@ node plugins/tools/validate-bpx.mjs ./awesome_ext
 ```
 
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ## 路径 C：本地 QuickJS 开发推送（进阶开发者）
 
 BPX v2 脚本扩展运行在应用内轻量 **QuickJS 沙盒**（24 MiB 内存上限、原生超时中断、物理无 B 站 Cookie、内置 Jsoup `BiliPai.html.parse` 与原生设置页 DSL）。脚本由独立进程执行。使用仓库自带的 CLI 监听文件变动，保存后在插件中心审查并确认安装。
@@ -75,5 +86,8 @@ node plugins/tools/dev-push-bpx.mjs ./awesome_ext/awesome_ext.bpx.js --watch
 3. **密钥隔离**：API Key 等敏感配置必须使用 `type: "secret"`（不可写 `default`，跨设备迁移自动剥离）。
 4. **安全与合规**：禁止诱导提供 B 站登录 Cookie、绕过付费授权或接入盗版资源。
 
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 配合仓库内置的 [`.agents/skills/bpx-authoring/SKILL.md`](https://github.com/jay3-yy/BiliPai/blob/main/.agents/skills/bpx-authoring/SKILL.md) 或 [`/llms-full.txt`](/llms-full.txt)，在 Cursor / Claude Code / Antigravity 中可获得完整的沙盒 API 补全与红线检查。

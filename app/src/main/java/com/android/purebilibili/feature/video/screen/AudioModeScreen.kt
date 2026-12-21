@@ -82,12 +82,16 @@ import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 internal fun resolveAudioPlayModeLabel(mode: PlayMode, context: android.content.Context? = null): String = when (mode) {
     PlayMode.SEQUENTIAL -> context?.getString(com.android.purebilibili.R.string.w10v_play_mode_seq) ?: "顺序播放"
@@ -720,6 +724,7 @@ internal fun AudioModeSleepTimerDialog(
         confirmButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(
 =======
             AppDialogAction(
@@ -727,10 +732,14 @@ internal fun AudioModeSleepTimerDialog(
 =======
             AppDialogAction(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            AppDialogAction(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 onClick = { parsedCustomMinutes?.let(onConfirmCustom) },
                 enabled = parsedCustomMinutes != null
             ) { AppText(stringResource(R.string.w10v_apply)) }
         },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         dismissButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w10v_cancel)) } }
@@ -740,6 +749,9 @@ internal fun AudioModeSleepTimerDialog(
 =======
         dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w10v_cancel)) } }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w10v_cancel)) } }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     )
 }
 

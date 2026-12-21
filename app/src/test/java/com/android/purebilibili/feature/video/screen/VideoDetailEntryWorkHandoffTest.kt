@@ -2,12 +2,16 @@ package com.android.purebilibili.feature.video.screen
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.animation.core.Animatable
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.compose.animation.core.Animatable
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.animation.core.Animatable
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.runtime.BroadcastFrameClock
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshots.Snapshot
@@ -51,9 +55,12 @@ class VideoDetailEntryWorkHandoffTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun firstFrameFadeDoesNotRunBehindAnUndrawnPlayer() = runTest {
         for (reduceMotion in listOf(false, true)) {
             val ready = mutableStateOf(false)
@@ -82,9 +89,12 @@ class VideoDetailEntryWorkHandoffTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun frameCallbacksCannotReleaseWorkBeforeThePreviousLayout() = runTest {
         val clock = BroadcastFrameClock()
         val bodyPlaced = mutableStateOf(false)
@@ -114,6 +124,7 @@ class VideoDetailEntryWorkHandoffTest {
         runCurrent()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         advanceFrames()
 =======
         assertTrue(events.isEmpty())
@@ -125,6 +136,11 @@ class VideoDetailEntryWorkHandoffTest {
         clock.sendFrame(++timestamp)
         runCurrent()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        assertTrue(events.isEmpty())
+        clock.sendFrame(++timestamp)
+        runCurrent()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         assertEquals(listOf("playback"), events)
 
         advanceFrames()

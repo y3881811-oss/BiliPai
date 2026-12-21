@@ -97,6 +97,7 @@
     <string name="w16a_cd_ctrl_timeout_desc">适用于视频、番剧、直播和小窗；读屏或键盘焦点停留时保持可见</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w16a_cd_danmaku_refresh_desc">弹幕滚动时的屏幕刷新率。自动和流畅使用当前分辨率的最高刷新率，省电固定 60Hz</string>
 =======
     <string name="w16a_cd_danmaku_refresh_desc">自动根据弹幕密度和设备负载调整，省电将弹幕限制在每秒 60 帧以内，流畅优先使用最高刷新率。实际表现受屏幕设置和温控影响。</string>
@@ -104,6 +105,9 @@
 =======
     <string name="w16a_cd_danmaku_refresh_desc">自动根据弹幕密度和设备负载调整，省电将弹幕限制在每秒 60 帧以内，流畅优先使用最高刷新率。实际表现受屏幕设置和温控影响。</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="w16a_cd_danmaku_refresh_desc">自动根据弹幕密度和设备负载调整，省电将弹幕限制在每秒 60 帧以内，流畅优先使用最高刷新率。实际表现受屏幕设置和温控影响。</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w16a_sec_8">8 秒</string>
     <string name="w16a_sec_15">15 秒</string>
     <string name="w16a_never_auto_hide">不自动隐藏</string>
@@ -127,6 +131,7 @@
     <string name="w16a_cd_danmaku_refresh_auto">自动</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w16a_cd_danmaku_refresh_power">省电 · 60Hz</string>
 =======
     <string name="w16a_cd_danmaku_refresh_power">省电 · 60 FPS</string>
@@ -134,6 +139,9 @@
 =======
     <string name="w16a_cd_danmaku_refresh_power">省电 · 60 FPS</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="w16a_cd_danmaku_refresh_power">省电 · 60 FPS</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w16a_cd_danmaku_refresh_smooth">流畅 · 最高刷新率</string>
     <string name="w16a_cd_dyn_vis">发布后检查动态可见性</string>
     <string name="w16a_cd_unknown_setting_fmt">未知显示设置：%1$s</string>
@@ -269,6 +277,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="privacy_lock_change_title">更改隐私验证设置</string>
     <string name="privacy_lock_setup_required">请先设置系统锁屏，再更改隐私验证设置</string>
@@ -281,6 +290,10 @@
     <string name="privacy_lock_change_title">更改隐私验证设置</string>
     <string name="privacy_lock_setup_required">请先设置系统锁屏，再更改隐私验证设置</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="privacy_lock_change_title">更改隐私验证设置</string>
+    <string name="privacy_lock_setup_required">请先设置系统锁屏，再更改隐私验证设置</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w16a_dir_privacy_auth">进入隐私内容时验证</string>
     <string name="w16a_dir_crash_only">仅崩溃报告</string>
     <string name="w16a_dir_analytics_only">仅使用统计</string>
@@ -327,6 +340,7 @@
     <string name="w16a_sdesc_auto_hq">自动选择账号和设备支持的最高画质；关闭后按下方的无线网络和移动网络默认画质播放</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w16a_sdesc_card_trans">优先使用系统金标，不可用时自动通过安卓共享元素连续展开与返回</string>
 =======
     <string name="w16a_sdesc_card_trans">默认使用安卓共享元素，从来源卡片或按钮连续展开和返回</string>
@@ -334,6 +348,9 @@
 =======
     <string name="w16a_sdesc_card_trans">默认使用安卓共享元素，从来源卡片或按钮连续展开和返回</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="w16a_sdesc_card_trans">默认使用安卓共享元素，从来源卡片或按钮连续展开和返回</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w16a_sdesc_skip_oped">番剧提供跳过区间时，播放中自动跳过片头和片尾；保留完整片头片尾播放</string>
     <string name="w16a_sdesc_bg_play">离开应用或锁屏后继续播放；关闭后离开应用或锁屏时停止播放</string>
     <string name="w16a_sdesc_center_fs">在画面中部上下滑动，进入或退出全屏；关闭后：中部纵向滑动不再触发全屏切换</string>
@@ -356,6 +373,7 @@
     <string name="w16a_sdesc_hide_cmd">隐藏画面内的关注、三连、UP 提示和投票；互动提示照常显示在画面中</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w16a_sdesc_lq_cover">省流量时进一步降低首页封面分辨率；关闭时保留高清尺寸，图片压缩质量仍遵循省流量模式</string>
     <string name="w16a_sdesc_fs_swipe">列表和设置页可从屏幕中间右滑返回；使用屏幕边缘的系统返回手势</string>
 =======
@@ -368,6 +386,11 @@
     <string name="w16a_sdesc_fs_swipe">列表和设置页可从屏幕中间右滑返回；使用屏幕边缘的系统返回手势</string>
     <string name="w16a_sdesc_video_free_drag">在播放器外横滑、滑到顶部后下拉或使用系统返回手势，可向任意方向拖动视频，松手确认返回时弹回原卡片</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="w16a_sdesc_lq_cover">省流量时进一步降低全局封面分辨率；关闭时保留高清尺寸，图片压缩质量仍遵循省流量模式</string>
+    <string name="w16a_sdesc_fs_swipe">列表和设置页可从屏幕中间右滑返回；使用屏幕边缘的系统返回手势</string>
+    <string name="w16a_sdesc_video_free_drag">在播放器外横滑、滑到顶部后下拉或使用系统返回手势，可向任意方向拖动视频，松手确认返回时弹回原卡片</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w16a_sdesc_img_3d">滑动图片时，使用立体翻页效果；普通图片浏览使用平面横滑</string>
     <string name="w16a_sdesc_img_lp">查看图片时长按可分享、复制链接或保存；关闭后不响应图片长按操作</string>
     <string name="w16a_sdesc_vid_sb">状态栏背景随画面模糊，保留系统图标和手势条；状态栏使用黑色背景，保留系统图标和手势条</string>
@@ -386,6 +409,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w16a_sdesc_pip_dm">需先开启后台播放；小窗和画中画中不显示弹幕；小窗和画中画中显示弹幕；选择小窗或画中画模式后生效</string>
 =======
     <string name="w16a_sdesc_pip_dm">需先开启后台播放并选择支持系统画中画的模式；控制仅在系统画中画中是否隐藏弹幕，应用内小窗始终不显示弹幕</string>
@@ -396,6 +420,9 @@
 =======
     <string name="w16a_sdesc_pip_dm">需先开启后台播放并选择支持系统画中画的模式；控制仅在系统画中画中是否隐藏弹幕，应用内小窗始终不显示弹幕</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="w16a_sdesc_pip_dm">需先开启后台播放并选择支持系统画中画的模式；控制仅在系统画中画中是否隐藏弹幕，应用内小窗始终不显示弹幕</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w16a_sdesc_cdn_pref">新视频优先使用此线路；不可用时换备用线路</string>
     <string name="w16a_sdesc_comp_beh">分 P 与视频合集分别处理；外部列表内先续播当前视频分 P，再按列表切视频。“自动”受下方两个连播开关控制</string>
     <string name="w16a_sdesc_insight">不显示播放状态信息；打开控制栏时显示；发生掉帧或软件解码时保持可见；始终显示编码、码率、掉帧等播放信息</string>
@@ -461,6 +488,7 @@
     <string name="w16a_sdesc_wp_effect">首页不使用开屏壁纸作为背景；轻微模糊壁纸，卡片背景半透明；加深模糊，保留颜色并减少背景干扰；显示原图，文字背景略微遮挡</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w16a_sdesc_wp_scope">仅首页使用该壁纸背景效果；首页、动态、个人页、设置及消息等页面使用同一壁纸</string>
 =======
     <string name="w16a_sdesc_wp_scope">可选仅首页、浏览页面（含搜索和列表）或全局页面（含正文详情）。设置页始终使用主题背景</string>
@@ -468,6 +496,9 @@
 =======
     <string name="w16a_sdesc_wp_scope">可选仅首页、浏览页面（含搜索和列表）或全局页面（含正文详情）。设置页始终使用主题背景</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="w16a_sdesc_wp_scope">可选仅首页、浏览页面（含搜索和列表）或全局页面（含正文详情）。设置页始终使用主题背景</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w16a_sdesc_hdr_collapse">选择首页滚动时保留或收起的搜索框和分类标签</string>
     <string name="w16a_sdesc_liq_ctrl_clr">开启后开关和滑块使用主题色；关闭保留默认绿色开关、蓝色滑块</string>
     <string name="w16a_sdesc_thumb_mode">选择开关滑块跟随主题、固定深色或固定浅色</string>
@@ -1230,6 +1261,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w16a_wd_enable_auto">启用自动备份</string>
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -1237,6 +1269,8 @@
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w16a_wd_dlg_keep_title">云端自动保留份数</string>
     <string name="w16a_wd_dlg_keep_hint">上传新备份后自动清理超出上限的旧快照，避免网盘空间持续增长。</string>
     <string name="w16a_wd_keep_all">不限制（始终保留全部）</string>
@@ -1262,6 +1296,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="webdav_invalid_server_url">请填写完整的 HTTP 或 HTTPS 服务器地址，账号和密码请单独填写</string>
     <string name="webdav_setup_required">请先填写有效的服务器地址、用户名和密码</string>
@@ -1274,6 +1309,10 @@
     <string name="webdav_invalid_server_url">请填写完整的 HTTP 或 HTTPS 服务器地址，账号和密码请单独填写</string>
     <string name="webdav_setup_required">请先填写有效的服务器地址、用户名和密码</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="webdav_invalid_server_url">请填写完整的 HTTP 或 HTTPS 服务器地址，账号和密码请单独填写</string>
+    <string name="webdav_setup_required">请先填写有效的服务器地址、用户名和密码</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w16a_wd_err_url_empty">请先填写 WebDAV 服务器地址</string>
     <string name="w16a_wd_err_user_empty">请先填写用户名</string>
     <string name="w16a_wd_err_pass_empty">请先填写密码</string>

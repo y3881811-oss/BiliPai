@@ -9,12 +9,15 @@ enum class ContentFilterReason {
     DYNAMIC_FORWARD, DYNAMIC_LOTTERY, DYNAMIC_RESERVE, DYNAMIC_ARTICLE, DYNAMIC_LIVE,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 }
 
 enum class FilteredContentKind { COMMENT, VIDEO, DYNAMIC }
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     DYNAMIC_CHARGING_EXCLUSIVE, LOCAL_COMMENT_RULE,
     LIVE_DANMAKU_KEYWORD, LIVE_DANMAKU_USER,
     RECOMMEND_TITLE, RECOMMEND_UP_NAME, LIVE_TITLE, LIVE_UP_NAME,
@@ -22,9 +25,12 @@ enum class FilteredContentKind { COMMENT, VIDEO, DYNAMIC }
 
 enum class FilteredContentKind { COMMENT, VIDEO, DYNAMIC, LIVE }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 data class ContentFilterHit(
     val id: String,
@@ -45,12 +51,16 @@ object ContentFilterHistory {
     private val dynamics = LinkedHashMap<String, ContentFilterHit>()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val lives = LinkedHashMap<String, ContentFilterHit>()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     private val lives = LinkedHashMap<String, ContentFilterHit>()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    private val lives = LinkedHashMap<String, ContentFilterHit>()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private val mutableRevision = MutableStateFlow(0L)
     val revision = mutableRevision.asStateFlow()
     private var account = TokenManager.accountIdentity.value
@@ -69,12 +79,16 @@ object ContentFilterHistory {
             dynamics.clear()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             lives.clear()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
             lives.clear()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            lives.clear()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
         val entries = entries(kind)
         if (entries[hit.id] == hit) return
@@ -111,11 +125,15 @@ object ContentFilterHistory {
         FilteredContentKind.DYNAMIC -> dynamics
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         FilteredContentKind.LIVE -> lives
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         FilteredContentKind.LIVE -> lives
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        FilteredContentKind.LIVE -> lives
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 }

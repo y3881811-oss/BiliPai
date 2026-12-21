@@ -20,12 +20,16 @@ internal fun VideoDanmakuRenderSurface(
     renderingPaused: Boolean,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     preserveFrameOnPause: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     preserveFrameOnPause: Boolean = false,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    preserveFrameOnPause: Boolean = false,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     brightnessFactor: Float = 1f,
     useIndependentSurface: Boolean = false,
     surfaceVisible: Boolean = true,
@@ -57,19 +61,25 @@ internal fun VideoDanmakuRenderSurface(
                     lastTargetFrameRateRef[0] = targetFrameRateHz
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     manager.setRenderingPaused(this, renderingPaused)
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     manager.setRenderingPaused(
                         this,
                         paused = renderingPaused,
                         preserveFrameOnPause = preserveFrameOnPause,
                     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     manager.attachView(this)
                 }
             },
@@ -108,19 +118,25 @@ internal fun VideoDanmakuRenderSurface(
                 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 manager.setRenderingPaused(view, renderingPaused)
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 manager.setRenderingPaused(
                     view,
                     paused = renderingPaused,
                     preserveFrameOnPause = preserveFrameOnPause,
                 )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             },
             onRelease = { view ->
                 if (lastBrightnessRef[0] != 1f) {

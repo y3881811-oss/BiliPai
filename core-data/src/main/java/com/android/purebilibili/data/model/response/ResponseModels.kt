@@ -255,12 +255,16 @@ data class ReplyItem(
     @Transient val repeatedReplyFolded: Boolean = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Transient val localCommentBlocked: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     @Transient val localCommentBlocked: Boolean = false,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    @Transient val localCommentBlocked: Boolean = false,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 )
 
 //  UP主操作信息

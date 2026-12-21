@@ -10,21 +10,28 @@ import com.android.purebilibili.core.ui.AppSurfaceTokens
 import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackgroundPhase
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.navigation3.BiliPaiNavKey
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlin.math.max
 import kotlin.math.min
 
 private const val HOME_WALLPAPER_MAIN_HOST_ROUTE = "main_host"
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private const val DYNAMIC_WALLPAPER_LOW_BUDGET_MIN_BLUR_DP = 10f
 
 /** 页面在壁纸体系中的归属域；新增 [BiliPaiNavKey] 时由编译器强制归类。 */
@@ -41,9 +48,12 @@ internal enum class WallpaperPageZone {
     EXCLUDED,
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 /**
  * 底栏宿主的当前路由是 `main_host`，真正的首页/动态等 tab 在 [mainHostTabRoute]。
@@ -61,6 +71,7 @@ internal fun resolveGlobalHomeWallpaperRoute(
     return normalized
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 // 浏览与设置页面复用根层壁纸；播放器和独立网页保留自己的底图。
@@ -81,6 +92,8 @@ private val GLOBAL_WALLPAPER_PAGE_ROUTES = setOf(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private val WALLPAPER_BROWSING_ROUTES = setOf(
     "dynamic", "subscriptions",
     "search", "search_trending", "topic",
@@ -166,15 +179,19 @@ internal fun shouldRenderGlobalHomeWallpaperBackdrop(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** Whether a destination uses the shared wallpaper rather than its own media background. */
 internal fun shouldRenderGlobalHomeWallpaperBackdrop(
     effectScope: HomeWallpaperEffectScope,
     currentRoute: String?,
     mainHostTabRoute: String? = null,
 ): Boolean {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     if (effectScope != HomeWallpaperEffectScope.GLOBAL) return false
@@ -189,6 +206,8 @@ internal fun shouldRenderGlobalHomeWallpaperBackdrop(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     if (!effectScope.usesRootWallpaper) return false
     return shouldRenderGlobalHomeWallpaperForZone(
         effectScope = effectScope,
@@ -214,9 +233,12 @@ internal fun resolveEffectiveHomeWallpaperBlurRadiusDp(
         .coerceAtLeast(DYNAMIC_WALLPAPER_LOW_BUDGET_MIN_BLUR_DP)
         .coerceAtMost(requestedBlurRadiusDp)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }
 
 /**
@@ -244,9 +266,12 @@ internal fun shouldExposeGlobalHomeWallpaperChrome(
     hasWallpaperUri: Boolean,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     key: BiliPaiNavKey?,
     mainHostTabKey: BiliPaiNavKey? = null,
 ): Boolean = shouldRenderGlobalHomeWallpaperBackdrop(
@@ -259,9 +284,12 @@ internal fun shouldExposeGlobalHomeWallpaperChrome(
     effectScope: HomeWallpaperEffectScope,
     hasWallpaperUri: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     currentRoute: String?,
     mainHostTabRoute: String? = null,
 ): Boolean = shouldRenderGlobalHomeWallpaperBackdrop(

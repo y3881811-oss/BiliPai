@@ -4,12 +4,16 @@ import android.net.Uri
 import android.os.Build
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.lifecycle.Lifecycle
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.lifecycle.Lifecycle
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.lifecycle.Lifecycle
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import io.mockk.mockk
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -30,9 +34,12 @@ class MultiInstanceAndDropPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun adjacentWindowHomeClosesSidePaneOnlyWhileInMultiWindow() {
         assertEquals(
             AdjacentWindowHomeAction.CLOSE_ADJACENT_WINDOW,
@@ -141,9 +148,12 @@ class MultiInstanceAndDropPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun subtitleDropRecognizerMatchesExtensionsAndMimeTypes() {
         assertTrue(isSupportedSubtitleDropFileName("episode01.srt"))
         assertTrue(isSupportedSubtitleDropFileName("subs.ASS"))

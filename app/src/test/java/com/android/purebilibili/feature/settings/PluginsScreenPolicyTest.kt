@@ -1,6 +1,7 @@
 package com.android.purebilibili.feature.settings
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.plugin.ExternalPluginInstallDecision
 import com.android.purebilibili.plugin.sdk.PluginCapability
 import com.android.purebilibili.plugin.sdk.PluginCapabilityManifest
@@ -8,6 +9,9 @@ import com.android.purebilibili.core.plugin.kotlinpkg.InstalledExternalPluginPac
 =======
 import com.android.purebilibili.plugin.sdk.PluginCapability
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.plugin.sdk.PluginCapability
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.plugin.skin.InstalledUiSkinPackage
 import com.android.purebilibili.core.plugin.skin.UiSkinAssets
 import com.android.purebilibili.core.plugin.skin.UiSkinManifest
@@ -38,6 +42,7 @@ class PluginsScreenPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun externalInstallPreview_preservesManifestTitle() {
         val manifest = PluginCapabilityManifest(
             pluginId = "dev.example.cloud",
@@ -62,6 +67,8 @@ class PluginsScreenPolicyTest {
     @Test
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun jsonRulePluginType_mapsToHostCapabilities() {
         assertEquals(
             setOf(PluginCapability.RECOMMENDATION_CANDIDATES),
@@ -73,6 +80,7 @@ class PluginsScreenPolicyTest {
         )
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 
     @Test
@@ -116,6 +124,8 @@ class PluginsScreenPolicyTest {
 
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     @Test
     fun uiSkinInstallPreview_preservesManifestTitle() {
         val preview = UiSkinPackagePreview(
@@ -207,7 +217,10 @@ class PluginsScreenPolicyTest {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     @Test
     fun resolveInitialPluginCenterTab_defaultsToBuiltinAndRoutesImportLinksToExternal() {
         assertEquals(PluginCenterTab.BUILTIN, resolveInitialPluginCenterTab(null))
@@ -239,5 +252,8 @@ class PluginsScreenPolicyTest {
         assertTrue(hosted > standalone)
     }
 
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }

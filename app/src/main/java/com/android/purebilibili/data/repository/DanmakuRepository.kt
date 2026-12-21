@@ -799,9 +799,12 @@ object DanmakuRepository {
         roomId: Long
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     ): Result<com.android.purebilibili.core.network.socket.LiveDanmakuClient> {
         val account = com.android.purebilibili.core.store.TokenManager.accountIdentity.value
         var opening: com.android.purebilibili.core.network.socket.LiveDanmakuClient? = null
@@ -825,9 +828,12 @@ object DanmakuRepository {
         roomId: Long,
         onOpening: (com.android.purebilibili.core.network.socket.LiveDanmakuClient) -> Unit,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     ): Result<com.android.purebilibili.core.network.socket.LiveDanmakuClient> = withContext(Dispatchers.IO) {
         try {
             com.android.purebilibili.core.util.Logger.d("DanmakuRepo", "📡 Getting live danmaku info for room=$roomId...")
@@ -900,6 +906,7 @@ object DanmakuRepository {
             if (webSocketUrls.isNotEmpty()) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val client = com.android.purebilibili.core.network.socket.LiveDanmakuClient(scope) // Removed onMessage and onPopularity as they are not defined in the original context
             
             // uid 与 token 必须同一账号；账号状态不完整时退回游客 uid=0，避免认证后强制断连
@@ -921,6 +928,8 @@ object DanmakuRepository {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 val client = com.android.purebilibili.core.network.socket.LiveDanmakuClient(
                     scope,
                     networkAvailable = {
@@ -947,9 +956,12 @@ object DanmakuRepository {
             android.util.Log.e("DanmakuRepo", "❌ Start live danmaku failed: ${e.message}", e)
             Result.failure(e)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
     }
 }

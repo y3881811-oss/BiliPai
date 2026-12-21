@@ -244,6 +244,7 @@ class DanmakuComposerUiRegressionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         com.android.purebilibili.feature.video.ui.components.glass.LandscapeDanmakuComposer(
 =======
                         com.android.purebilibili.feature.video.ui.components.LandscapeDanmakuComposer(
@@ -254,6 +255,9 @@ class DanmakuComposerUiRegressionTest {
 =======
                         com.android.purebilibili.feature.video.ui.components.LandscapeDanmakuComposer(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                        com.android.purebilibili.feature.video.ui.components.LandscapeDanmakuComposer(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             visible = true,
                             onDismiss = {},
                             onSend = { _, _, _, _, _ -> },

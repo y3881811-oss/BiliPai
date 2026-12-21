@@ -6,10 +6,13 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 <<<<<<< HEAD
+<<<<<<< HEAD
 import android.content.Intent
 import android.net.Uri
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,14 +30,20 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -48,10 +57,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
@@ -70,12 +82,16 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.R
 import com.android.purebilibili.core.plugin.bpx.BpxActionMenuResult
 import com.android.purebilibili.core.plugin.bpx.BpxActionTarget
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.plugin.bpx.BpxCommentCraftResult
 import com.android.purebilibili.core.plugin.bpx.BpxInstaller
 import com.android.purebilibili.core.plugin.bpx.BpxMount
 import com.android.purebilibili.core.plugin.bpx.BpxPinnedCommentCard
 import com.android.purebilibili.core.plugin.bpx.BpxSandboxRuntime
+<<<<<<< HEAD
 <<<<<<< HEAD
 import com.android.purebilibili.core.plugin.bpx.BpxSheetDocument
 import com.android.purebilibili.core.plugin.bpx.InstalledBpxRecord
@@ -85,6 +101,8 @@ import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.ContainerLevel
 import com.android.purebilibili.core.ui.components.appVerticalScroll
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.plugin.bpx.BpxSheetBlock
 import com.android.purebilibili.core.plugin.bpx.BpxSheetDocument
 import com.android.purebilibili.core.plugin.bpx.InstalledBpxRecord
@@ -98,17 +116,23 @@ import com.android.purebilibili.core.ui.AppModalBottomSheet
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.AppStatusPillBus
 import com.android.purebilibili.core.ui.ContainerLevel
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.components.AppCircularProgressIndicator
 import com.android.purebilibili.core.ui.components.AppSurface
 import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.components.AppTextButton
+<<<<<<< HEAD
 <<<<<<< HEAD
 import com.android.purebilibili.data.model.response.ReplyItem
 import com.android.purebilibili.data.model.response.ViewInfo
 import com.android.purebilibili.data.repository.SubtitleContentRepository
 import kotlinx.coroutines.Dispatchers
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.components.appVerticalScroll
 import com.android.purebilibili.data.model.response.ReplyItem
 import com.android.purebilibili.data.model.response.ViewInfo
@@ -116,18 +140,24 @@ import com.android.purebilibili.data.repository.SubtitleContentRepository
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlin.math.roundToInt
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.ui.AppStatusPillBus
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 internal const val MAX_BPX_CALLBACK_TURNS = 12
 
@@ -145,7 +175,10 @@ internal fun kotlinx.serialization.json.JsonObject.withBpxCallback(
             }
         )
     )
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 private fun formatSecondsLabel(sec: Double): String {
     val total = sec.roundToInt().coerceAtLeast(0)
@@ -155,7 +188,10 @@ private fun formatSecondsLabel(sec: Double): String {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private val INLINE_MD_REGEX = Regex(
     """(\[([^\]\n]+)\]\((https?://[^\s)]+)\))|(\*\*([^*\n]+)\*\*)|(`([^`\n]+)`)|(https?://[^\s<>"'()\]，。；！）)】]+)"""
 )
@@ -259,7 +295,10 @@ private fun AnnotatedString.Builder.appendHighlightedLink(
     }
 }
 
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /**
  * `detail.companion` 原位插槽：
  * 在视频详情页渲染快捷扩展胶囊，点击拉起遵循 MD3 / Miuix / 液态玻璃规范的 `AppModalBottomSheet`，
@@ -277,17 +316,24 @@ fun BpxDetailCompanionStrip(
     val allExtensions by BpxInstaller.extensionsFlow.collectAsStateWithLifecycle()
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val paused by PluginSafety.paused.collectAsStateWithLifecycle()
     val account by TokenManager.accountIdentity.collectAsStateWithLifecycle()
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     if (paused) return
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val companionEntries = remember(allExtensions) {
         allExtensions
             .filter { it.enabled && it.format == "js" }
             .flatMap { rec ->
                 rec.manifest.mounts
+<<<<<<< HEAD
 <<<<<<< HEAD
                     .filter { it.slot == "detail.companion" }
                     .map { mount -> rec to mount }
@@ -297,6 +343,8 @@ fun BpxDetailCompanionStrip(
 
     var activeTarget by remember(info.bvid, info.cid) {
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     .filter { mount ->
                         mount.slot == "detail.companion" ||
                             mount.matches(BpxActionTarget.DETAIL)
@@ -308,16 +356,22 @@ fun BpxDetailCompanionStrip(
     if (companionEntries.isEmpty()) return
 
     var activeTarget by remember(info.bvid, info.cid, account) {
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         mutableStateOf<Pair<InstalledBpxRecord, BpxMount>?>(null)
     }
     var sheetDoc by remember(info.bvid, info.cid) { mutableStateOf<BpxSheetDocument?>(null) }
     var sheetLoading by remember(info.bvid, info.cid) { mutableStateOf(false) }
     var sheetError by remember(info.bvid, info.cid) { mutableStateOf<String?>(null) }
 <<<<<<< HEAD
+<<<<<<< HEAD
 
     fun openCompanion(record: InstalledBpxRecord, mount: BpxMount) {
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     var lastBaseContext by remember(info.bvid, info.cid, account) {
         mutableStateOf<kotlinx.serialization.json.JsonObject?>(null)
     }
@@ -416,16 +470,23 @@ fun BpxDetailCompanionStrip(
             executeActionMenu(record, mount, actionCtx, isCallback = false)
             return
         }
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         activeTarget = record to mount
         sheetDoc = null
         sheetError = null
         sheetLoading = true
 <<<<<<< HEAD
+<<<<<<< HEAD
         scope.launch {
 =======
         execution = scope.launch {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        execution = scope.launch {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val needSubtitles = "subtitles" in record.manifest.permissions.videoContext
             val cues = if (needSubtitles && info.bvid.isNotBlank() && info.cid > 0L) {
                 withContext(Dispatchers.IO) {
@@ -443,11 +504,14 @@ fun BpxDetailCompanionStrip(
                             ).getOrDefault(emptyList())
                         } else emptyList()
 <<<<<<< HEAD
+<<<<<<< HEAD
                     }.getOrDefault(emptyList())
                 }
             } else emptyList()
 
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrDefault(emptyList())
                 }
             } else emptyList()
@@ -455,7 +519,10 @@ fun BpxDetailCompanionStrip(
             if (!stillCurrent()) return@launch
             val currentPage = info.pages.indexOfFirst { it.cid == info.cid }.takeIf { it >= 0 }?.plus(1) ?: 1
             val pageSuffix = if (currentPage > 1) "?p=$currentPage" else ""
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val videoContextJson = buildJsonObject {
                 put("bvid", JsonPrimitive(info.bvid))
                 put("aid", JsonPrimitive(info.aid))
@@ -463,11 +530,17 @@ fun BpxDetailCompanionStrip(
                 put("title", JsonPrimitive(info.title))
                 put("desc", JsonPrimitive(info.desc))
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 put("ownerName", JsonPrimitive(info.owner.name))
                 put("ownerMid", JsonPrimitive(info.owner.mid))
                 put("url", JsonPrimitive("https://www.bilibili.com/video/${info.bvid}$pageSuffix"))
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                put("ownerName", JsonPrimitive(info.owner.name))
+                put("ownerMid", JsonPrimitive(info.owner.mid))
+                put("url", JsonPrimitive("https://www.bilibili.com/video/${info.bvid}$pageSuffix"))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 put("durationSec", JsonPrimitive(info.pages.firstOrNull { it.cid == info.cid }?.duration ?: 0))
                 put("subtitles", buildJsonArray {
                     cues.take(320).forEach { cue ->
@@ -479,6 +552,7 @@ fun BpxDetailCompanionStrip(
                     }
                 })
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 
             val result = BpxSandboxRuntime.runCompanionSheet(
@@ -499,6 +573,8 @@ fun BpxDetailCompanionStrip(
                 sheetError = err.message ?: context.getString(R.string.w15_bpx_exec_err)
             }
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             lastBaseContext = videoContextJson
             executeCompanion(record, mount, videoContextJson)
         }
@@ -520,7 +596,10 @@ fun BpxDetailCompanionStrip(
             executeActionMenu(record, mount, nextContext, isCallback = true)
         } else {
             executeCompanion(record, mount, nextContext)
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
     }
 
@@ -532,18 +611,24 @@ fun BpxDetailCompanionStrip(
         items(
             items = companionEntries,
 <<<<<<< HEAD
+<<<<<<< HEAD
             key = { (rec, m) -> "${rec.manifest.id}:${m.id}" },
             contentType = { "bpx_companion_pill" }
         ) { (rec, mount) ->
             AppSurface(
                 onClick = { openCompanion(rec, mount) },
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             key = { (rec, m) -> "${rec.manifest.id}:${m.slot}:${m.id}" },
             contentType = { "bpx_companion_pill" }
         ) { (rec, mount) ->
             AppSurface(
                 onClick = { triggerSlot(rec, mount) },
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 shape = AppShapes.container(ContainerLevel.Chip),
                 color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.72f),
             ) {
@@ -553,6 +638,7 @@ fun BpxDetailCompanionStrip(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppText(
                         text = "✦ ${mount.title.ifBlank { rec.manifest.name }}",
 =======
@@ -560,6 +646,11 @@ fun BpxDetailCompanionStrip(
                     AppText(
                         text = "$glyph ${mount.title.ifBlank { rec.manifest.name }}",
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    val glyph = if (mount.slot == "action.menu") "⚡" else "✦"
+                    AppText(
+                        text = "$glyph ${mount.title.ifBlank { rec.manifest.name }}",
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -569,6 +660,7 @@ fun BpxDetailCompanionStrip(
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     activeTarget?.let { (record, mount) ->
         val maxSheetHeight = LocalConfiguration.current.screenHeightDp.dp * 0.72f
@@ -691,6 +783,8 @@ fun BpxDetailCompanionStrip(
                                         AppText(btn.label)
                                     }
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     activeTarget?.takeIf { BpxInstaller.isCurrent(it.first) }?.let { (record, mount) ->
         BpxResultSheet(
             record = record,
@@ -979,16 +1073,22 @@ internal fun BpxResultSheet(
                                         overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                                     )
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 }
                             }
                         }
                     }
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 
                 Spacer(modifier = Modifier.height(12.dp))
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             }
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -1083,7 +1183,10 @@ private fun BpxTableBlock(block: BpxSheetBlock) {
                         )
                     }
                 }
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             }
         }
     }
@@ -1101,21 +1204,31 @@ fun rememberBpxCommunityCraftResult(
     LaunchedEffect(context) { BpxInstaller.ensureLoaded(context) }
     val allExtensions by BpxInstaller.extensionsFlow.collectAsStateWithLifecycle()
 <<<<<<< HEAD
+<<<<<<< HEAD
     val craftEntries = remember(allExtensions) {
 =======
     val paused by PluginSafety.paused.collectAsStateWithLifecycle()
     val account by TokenManager.accountIdentity.collectAsStateWithLifecycle()
     val craftEntries = remember(allExtensions, paused) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val paused by PluginSafety.paused.collectAsStateWithLifecycle()
+    val account by TokenManager.accountIdentity.collectAsStateWithLifecycle()
+    val craftEntries = remember(allExtensions, paused) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         allExtensions
             .filter { it.enabled && it.format == "js" }
             .flatMap { rec ->
                 rec.manifest.mounts
 <<<<<<< HEAD
+<<<<<<< HEAD
                     .filter { it.slot == "community.craft" }
 =======
                     .filter { !paused && it.slot == "community.craft" }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    .filter { !paused && it.slot == "community.craft" }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     .map { mount -> rec to mount }
             }
     }
@@ -1127,10 +1240,14 @@ fun rememberBpxCommunityCraftResult(
         key1 = bvid,
         key2 = headSignature,
 <<<<<<< HEAD
+<<<<<<< HEAD
         key3 = craftEntries.map { it.first.sha256 },
 =======
         key3 = account to craftEntries.map { it.first.activationId to it.first.sha256 },
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        key3 = account to craftEntries.map { it.first.activationId to it.first.sha256 },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     ) {
         if (craftEntries.isEmpty() || replies.isEmpty()) {
             value = null
@@ -1142,11 +1259,16 @@ fun rememberBpxCommunityCraftResult(
                 replies.take(20).forEach { r ->
                     add(buildJsonObject {
 <<<<<<< HEAD
+<<<<<<< HEAD
                         put("rpid", JsonPrimitive(r.rpid))
 =======
                         // Reply IDs exceed the safe integer range of JavaScript.
                         put("rpid", JsonPrimitive(r.rpid.toString()))
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                        // Reply IDs exceed the safe integer range of JavaScript.
+                        put("rpid", JsonPrimitive(r.rpid.toString()))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         put("memberName", JsonPrimitive(r.member.uname))
                         put("content", JsonPrimitive(r.content.message))
                         put("likeCount", JsonPrimitive(r.like))

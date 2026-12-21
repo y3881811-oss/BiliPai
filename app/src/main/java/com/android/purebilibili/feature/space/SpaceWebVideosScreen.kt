@@ -7,30 +7,40 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material.icons.outlined.Sort
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.PlayCircleOutline
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.StarBorder
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.graphics.vector.ImageVector
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.compose.ui.graphics.vector.ImageVector
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.ui.graphics.vector.ImageVector
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -46,9 +56,12 @@ import androidx.compose.ui.res.stringResource
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private fun resolveSpaceWebSortIcon(order: String): ImageVector = when (order) {
     "pubdate", "desc" -> Icons.Outlined.Schedule
     "asc" -> Icons.Outlined.History
@@ -58,9 +71,12 @@ private fun resolveSpaceWebSortIcon(order: String): ImageVector = when (order) {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 @Composable
 internal fun SpaceWebVideosScreen(
     mid: Long,
@@ -109,11 +125,14 @@ internal fun SpaceWebVideosScreen(
                     AppWindowActionMenu(groups = listOf(orders.map { (order, label) ->
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         AppWindowAction(label = label, selected = state.order == order, onClick = { viewModel.sort(order) })
                     })) { AppIcon(Icons.Outlined.Sort, stringResource(R.string.w14_sort)) }
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         AppWindowAction(
                             label = label,
                             icon = resolveSpaceWebSortIcon(order),
@@ -127,9 +146,12 @@ internal fun SpaceWebVideosScreen(
                         )
                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 },
             )
         },
@@ -223,6 +245,7 @@ internal fun SpaceWebVideosScreen(
             confirmButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { viewModel.jump(checkNotNull(page)); showJump = false }, enabled = valid) { AppText(stringResource(R.string.w14_jump)) }
 =======
                 AppDialogAction(onClick = { viewModel.jump(checkNotNull(page)); showJump = false }, enabled = valid) { AppText(stringResource(R.string.w14_jump)) }
@@ -230,6 +253,9 @@ internal fun SpaceWebVideosScreen(
 =======
                 AppDialogAction(onClick = { viewModel.jump(checkNotNull(page)); showJump = false }, enabled = valid) { AppText(stringResource(R.string.w14_jump)) }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(onClick = { viewModel.jump(checkNotNull(page)); showJump = false }, enabled = valid) { AppText(stringResource(R.string.w14_jump)) }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             },
             dismissButton = { AppDialogAction(onClick = { showJump = false }) { AppText(stringResource(R.string.w14_cancel)) } },
         )

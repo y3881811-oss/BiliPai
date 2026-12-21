@@ -266,12 +266,16 @@ import com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource
 import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 internal enum class MusicGlassMaterialMode {
     LIQUID,
@@ -3260,6 +3264,7 @@ private fun ImmersiveBottomQueueShelf(
             text = { AppText(stringResource(R.string.pm_aud_clear_queue_msg)) },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = { onQueueClear(); confirmClear = false }) { AppText(stringResource(R.string.pm_aud_clear_queue)) } },
             dismissButton = { AppTextButton(onClick = { confirmClear = false }) { AppText(stringResource(R.string.common_cancel)) } },
 =======
@@ -3270,6 +3275,10 @@ private fun ImmersiveBottomQueueShelf(
             confirmButton = { AppDialogAction(onClick = { onQueueClear(); confirmClear = false }) { AppText(stringResource(R.string.pm_aud_clear_queue)) } },
             dismissButton = { AppDialogAction(onClick = { confirmClear = false }) { AppText(stringResource(R.string.common_cancel)) } },
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            confirmButton = { AppDialogAction(onClick = { onQueueClear(); confirmClear = false }) { AppText(stringResource(R.string.pm_aud_clear_queue)) } },
+            dismissButton = { AppDialogAction(onClick = { confirmClear = false }) { AppText(stringResource(R.string.common_cancel)) } },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
     }
 }
@@ -3352,6 +3361,7 @@ private fun MusicQueueActionButton(
             },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = { expanded = false }) { AppText(stringResource(R.string.common_close)) } },
 =======
             confirmButton = { AppDialogAction(onClick = { expanded = false }) { AppText(stringResource(R.string.common_close)) } },
@@ -3359,6 +3369,9 @@ private fun MusicQueueActionButton(
 =======
             confirmButton = { AppDialogAction(onClick = { expanded = false }) { AppText(stringResource(R.string.common_close)) } },
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            confirmButton = { AppDialogAction(onClick = { expanded = false }) { AppText(stringResource(R.string.common_close)) } },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
     }
 }

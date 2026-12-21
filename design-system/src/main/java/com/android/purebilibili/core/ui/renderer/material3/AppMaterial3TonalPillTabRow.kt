@@ -50,11 +50,14 @@ import com.android.purebilibili.core.ui.components.AppSegmentOption
 import com.android.purebilibili.core.ui.components.AppExactTouchTargets
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.resolveAppTabSlotGeometry
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.components.resolveElasticTabIndicatorBounds
 
 /**
@@ -104,6 +107,7 @@ fun <T> AppTonalPillTabRow(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val measuredItemWidths: List<Dp> = if (scrollable && fixedItemWidth == null) {
         val textMeasurer = rememberTextMeasurer()
         remember(options, textStyle, density, textMeasurer) {
@@ -134,6 +138,8 @@ fun <T> AppTonalPillTabRow(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val textMeasurer = rememberTextMeasurer()
     val measuredItemWidths: List<Dp> = remember(options, textStyle, density, textMeasurer) {
         options.map { option ->
@@ -162,9 +168,12 @@ fun <T> AppTonalPillTabRow(
     val requiredItemWidth = measuredItemWidths.maxOrNull() ?: 0.dp
     val fixedShellItemWidth = fixedItemWidth?.let { maxOf(it, requiredItemWidth) }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     val animatedPosition = animateFloatAsState(
         targetValue = selectedIndex.toFloat(),
@@ -192,6 +201,7 @@ fun <T> AppTonalPillTabRow(
             modifier = modifier
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .then(if (fixedItemWidth != null) {
                     Modifier.width(fixedItemWidth * options.size + containerHorizontalPadding * 2)
                 } else if (scrollable) Modifier.widthIn(max = LocalConfigurationMaxWidth()) else Modifier.fillMaxWidth())
@@ -207,6 +217,8 @@ fun <T> AppTonalPillTabRow(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 .then(if (fixedShellItemWidth != null) {
                     Modifier.width(fixedShellItemWidth * options.size + containerHorizontalPadding * 2)
                 } else if (scrollable) Modifier.widthIn(max = LocalConfigurationMaxWidth()) else Modifier.fillMaxWidth())
@@ -224,13 +236,17 @@ fun <T> AppTonalPillTabRow(
             val padding = minOf(containerHorizontalPadding, maxWidth / 2)
             val widths = List(options.size) { layout.itemWidth }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val lefts = remember(widths, padding) {
                 var left = padding
                 widths.map { width -> left.also { left += width } }
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             val contentWidth = widths.fold(padding * 2) { total, width -> total + width }
@@ -240,14 +256,19 @@ fun <T> AppTonalPillTabRow(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val contentWidth = layout.contentWidth
             val viewportWidth = minOf(contentWidth, maxWidth)
             LaunchedEffect(selectedIndex, widths, viewportWidth, rowScrollState.maxValue, motionEnabled, density, effectiveScrollable, centerSelectedTab) {
                 if (effectiveScrollable) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     val left = with(density) { lefts[selectedIndex].roundToPx() }
                     val right = left + with(density) { widths[selectedIndex].roundToPx() }
                     val viewport = with(density) { viewportWidth.roundToPx() }
@@ -266,6 +287,7 @@ fun <T> AppTonalPillTabRow(
                 modifier = Modifier.width(viewportWidth).height(height)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     .horizontalScroll(rowScrollState, enabled = scrollable)
 =======
                     .horizontalScroll(rowScrollState, enabled = effectiveScrollable)
@@ -273,6 +295,9 @@ fun <T> AppTonalPillTabRow(
 =======
                     .horizontalScroll(rowScrollState, enabled = effectiveScrollable)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    .horizontalScroll(rowScrollState, enabled = effectiveScrollable)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     .selectableGroup(),
             ) {
                 Box(

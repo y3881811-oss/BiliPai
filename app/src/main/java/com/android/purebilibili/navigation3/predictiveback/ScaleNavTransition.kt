@@ -73,20 +73,26 @@ internal fun resolveScaleGestureCardTransform(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private val ScaleExitMotion = NavMotion(
     commit = NavSettleSpec.Tween(durationMillis = 450, easing = FastOutExtraSlowIn),
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal const val SCALE_COMMIT_DURATION_MILLIS = 220
 private const val SCALE_COMMIT_FADE_DURATION_MILLIS = 140f
 
 private val ScaleExitMotion = NavMotion(
     commit = NavSettleSpec.Tween(durationMillis = SCALE_COMMIT_DURATION_MILLIS, easing = FastOutExtraSlowIn),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     cancel = NavSettleSpec.Spring(stiffness = 1500f),
     programmatic = NavSettleSpec.Tween(
         durationMillis = 200,
@@ -103,6 +109,7 @@ internal fun scaleNavTransition(exitDirection: BiliPaiPredictiveBackExitDirectio
                 scope.settle?.phase == NavSettlePhase.Commit ->
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     (1f - (scope.settle?.elapsedMillis ?: 0f) / 450f).coerceIn(0f, 1f)
 =======
                     (1f - (scope.settle?.elapsedMillis ?: 0f) / SCALE_COMMIT_DURATION_MILLIS.toFloat()).coerceIn(0f, 1f)
@@ -110,6 +117,9 @@ internal fun scaleNavTransition(exitDirection: BiliPaiPredictiveBackExitDirectio
 =======
                     (1f - (scope.settle?.elapsedMillis ?: 0f) / SCALE_COMMIT_DURATION_MILLIS.toFloat()).coerceIn(0f, 1f)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    (1f - (scope.settle?.elapsedMillis ?: 0f) / SCALE_COMMIT_DURATION_MILLIS.toFloat()).coerceIn(0f, 1f)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
                 scope.gesture != null -> 1f
                 else -> coverProgress(scope.relativeDepth)
@@ -194,6 +204,7 @@ internal fun scaleNavTransition(exitDirection: BiliPaiPredictiveBackExitDirectio
                 val elapsedMillis = scope.settle?.elapsedMillis ?: 0f
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 alpha = (1f - 5f * (elapsedMillis / 450f)).coerceAtLeast(0f)
 =======
                 alpha = (1f - elapsedMillis / SCALE_COMMIT_FADE_DURATION_MILLIS).coerceAtLeast(0f)
@@ -201,6 +212,9 @@ internal fun scaleNavTransition(exitDirection: BiliPaiPredictiveBackExitDirectio
 =======
                 alpha = (1f - elapsedMillis / SCALE_COMMIT_FADE_DURATION_MILLIS).coerceAtLeast(0f)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                alpha = (1f - elapsedMillis / SCALE_COMMIT_FADE_DURATION_MILLIS).coerceAtLeast(0f)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             }
         }
     }

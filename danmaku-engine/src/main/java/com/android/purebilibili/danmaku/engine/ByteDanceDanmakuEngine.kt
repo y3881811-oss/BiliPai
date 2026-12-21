@@ -150,6 +150,18 @@ internal class ByteDanceDanmakuEngine(
         currentSegmentIndices = window.segmentIndices
         replaceWindowCount++
         traceDanmakuEngineSection(TRACE_SET_DATA) {
+<<<<<<< HEAD
+=======
+            // DataManager.setData replaces the source timeline, but the render layers also
+            // retain active/pre-draw DrawItems and their measured text caches. Clear those
+            // objects first, otherwise every six-minute window leaves the previous window
+            // reachable until its old timestamps expire. Long videos then grow resident
+            // memory and make synchronous touch hit testing increasingly expensive.
+            controller.clear()
+            // A full window replacement is infrequent and can release the pooled DrawItems
+            // from a very dense previous window instead of retaining that peak forever.
+            controller.trimCachePool()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             controller.setData(buildEngineTimeline(), this.currentPositionMs)
         }
     }

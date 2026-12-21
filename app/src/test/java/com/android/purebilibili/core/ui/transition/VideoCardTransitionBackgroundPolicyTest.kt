@@ -14,9 +14,12 @@ class VideoCardTransitionBackgroundPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun interruptingAnOpeningRetainsBlurThroughReleaseAndRegrab() {
         val state = VideoCardTransitionSnapshotLayerState()
         for (depth in listOf(0.09f, 0.22f, 0.38f)) {
@@ -55,9 +58,12 @@ class VideoCardTransitionBackgroundPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun reversingAtAnyDepthKeepsTheSameBlurRadiusAcrossPhasesAndDensities() {
         for (density in listOf(1f, 1.5f, 2.75f, 3f)) {
             for (step in 0..240) {

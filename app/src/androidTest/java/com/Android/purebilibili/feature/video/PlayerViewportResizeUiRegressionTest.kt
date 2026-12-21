@@ -4,12 +4,16 @@ package com.android.purebilibili.feature.video
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.graphics.Rect
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import android.graphics.Rect
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import android.graphics.Rect
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import android.view.SurfaceView
 import android.view.View
 import android.view.ViewGroup
@@ -33,12 +37,16 @@ import androidx.media3.ui.PlayerView
 import androidx.test.ext.junit.runners.AndroidJUnit4
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.test.platform.app.InstrumentationRegistry
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.test.platform.app.InstrumentationRegistry
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.test.platform.app.InstrumentationRegistry
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.store.FullscreenAspectRatio
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.ui.AppThemeConfig
@@ -52,8 +60,11 @@ import com.android.purebilibili.feature.video.viewmodel.VideoPlaybackUiState
 import java.util.concurrent.atomic.AtomicLong
 import com.android.purebilibili.R
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.video.ui.components.applyPlayerViewResizeMode
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.feature.video.ui.components.PortraitVideoEnhancementSession
 import com.android.purebilibili.feature.video.ui.components.PortraitVideoEnhancementSurface
 import com.android.purebilibili.feature.video.ui.components.VideoAspectRatio
@@ -61,7 +72,10 @@ import com.android.purebilibili.feature.video.ui.components.applyPlayerViewResiz
 import com.android.purebilibili.feature.video.ui.pager.PortraitVideoViewportContainer
 import com.android.purebilibili.feature.video.ui.section.rebindPlayerSurfaceIfNeeded
 import kotlinx.coroutines.flow.MutableSharedFlow
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
@@ -141,9 +155,12 @@ class PlayerViewportResizeUiRegressionTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun verticalVideoExpandsFromInlineHeightAndReturnsInTheSamePortraitWindow() {
         rule.runOnUiThread {
             for (layout in listOf(R.layout.view_detail_player_surface, R.layout.view_detail_player_texture)) {
@@ -173,9 +190,12 @@ class PlayerViewportResizeUiRegressionTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun splitPlayerExpandsAndReturnsWithoutRotatingOrReplacingPlayback() {
         checkSplitPlayerFullscreenResize(useTexture = true, resizeWindowAfterEntering = false)
     }
@@ -187,6 +207,7 @@ class PlayerViewportResizeUiRegressionTest {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private fun checkSplitPlayerFullscreenResize(useTexture: Boolean, resizeWindowAfterEntering: Boolean) {
 =======
     @Test
@@ -195,6 +216,10 @@ class PlayerViewportResizeUiRegressionTest {
     @Test
     fun verticalDetailExpandsAndReturnsRepeatedlyWhilePausedAndPlaying() {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    @Test
+    fun verticalDetailExpandsAndReturnsRepeatedlyWhilePausedAndPlaying() {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         checkSplitPlayerFullscreenResize(useTexture = false, resizeWindowAfterEntering = false, portrait = true)
     }
 
@@ -205,6 +230,7 @@ class PlayerViewportResizeUiRegressionTest {
     ) {
         val uri = if (portrait) "asset:///player_portrait.mp4" else "asset:///player_parity.mp4"
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
         val fullscreen = mutableStateOf(false)
 =======
@@ -212,6 +238,11 @@ class PlayerViewportResizeUiRegressionTest {
         val pager = mutableStateOf(false)
         var pagerViewport = IntSize.Zero
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        val fullscreen = mutableStateOf(false)
+        val pager = mutableStateOf(false)
+        var pagerViewport = IntSize.Zero
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val landscapeWindow = mutableStateOf(false)
         val frames = AtomicLong()
         lateinit var player: ExoPlayer
@@ -231,6 +262,7 @@ class PlayerViewportResizeUiRegressionTest {
             state.attachPlayerListeners()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             player.setMediaItem(MediaItem.fromUri("asset:///player_parity.mp4"))
 =======
             player.setMediaItem(MediaItem.fromUri(uri))
@@ -238,6 +270,9 @@ class PlayerViewportResizeUiRegressionTest {
 =======
             player.setMediaItem(MediaItem.fromUri(uri))
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            player.setMediaItem(MediaItem.fromUri(uri))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             player.prepare()
             player.play()
         }
@@ -257,6 +292,7 @@ class PlayerViewportResizeUiRegressionTest {
                                                         ViewInfo(bvid = "local-fixture", cid = 1, title = "Local viewport resize"),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                         playUrl = "asset:///player_parity.mp4",
                                                     ),
                                                     bvid = "local-fixture",
@@ -264,16 +300,22 @@ class PlayerViewportResizeUiRegressionTest {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                                         playUrl = uri,
                                                     ),
                                                     bvid = "local-fixture",
                                                     isFullscreen = expanded,
                                                     isVerticalVideo = portrait,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                                                     isPortraitFullscreen = pager.value,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                                    isPortraitFullscreen = pager.value,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                                     followStatusKnown = false,
                                                     isFollowSubmitting = false,
                                                     likeStatusKnown = false,
@@ -284,9 +326,13 @@ class PlayerViewportResizeUiRegressionTest {
                                                 ),
                                                 actions = VideoPlayerSectionActions(
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                                     playbackEnds = remember { MutableSharedFlow() },
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                                    playbackEnds = remember { MutableSharedFlow() },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                                     onToggleFullscreen = { fullscreen.value = !fullscreen.value },
                                                     onQualityChange = {}, onBack = {}, onFollow = {},
                                                 ),
@@ -297,24 +343,31 @@ class PlayerViewportResizeUiRegressionTest {
                                     BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         val windowModifier = if (resizeWindowAfterEntering) {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                         val windowModifier = if (portrait) {
                                             val width = minOf(maxWidth, maxHeight * 0.45f)
                                             Modifier.size(width, width / 0.45f)
                                         } else if (resizeWindowAfterEntering) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                             val unit = minOf(maxWidth, maxHeight) / 5
                                             if (landscapeWindow.value) Modifier.size(unit * 5, unit * 3)
                                             else Modifier.size(unit * 3, unit * 5)
                                         } else Modifier.fillMaxSize()
                                         Box(windowModifier) {
                                             if (fullscreen.value) content(true)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                                             else Row(Modifier.fillMaxSize()) {
@@ -324,13 +377,18 @@ class PlayerViewportResizeUiRegressionTest {
                                             } else Row(Modifier.fillMaxSize()) {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                             else if (portrait) {
                                                 Box(Modifier.fillMaxWidth().fillMaxHeight(0.65f)) { content(false) }
                                                 if (pager.value) {
                                                     PortraitOutput(player, Modifier.fillMaxSize().onSizeChanged { pagerViewport = it })
                                                 }
                                             } else Row(Modifier.fillMaxSize()) {
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                                 Box(Modifier.weight(0.7f).aspectRatio(16f / 9f)) { content(false) }
                                                 Box(Modifier.weight(0.3f).fillMaxHeight())
                                             }
@@ -347,11 +405,14 @@ class PlayerViewportResizeUiRegressionTest {
             var original: PlayerView? = null
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             rule.runOnIdle { inline = viewport; original = playerView() }
             repeat(2) {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             var pausedPosition = 0L
             rule.runOnIdle {
                 inline = viewport
@@ -363,11 +424,14 @@ class PlayerViewportResizeUiRegressionTest {
                 }
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
             repeat(2) { pass ->
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 val before = frames.get()
                 rule.runOnIdle { fullscreen.value = true }
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             repeat(if (portrait) 7 else 2) { pass ->
                 val paused = portrait && pass < 2
                 val openPager = portrait && (pass == 3 || pass == 5)
@@ -375,7 +439,10 @@ class PlayerViewportResizeUiRegressionTest {
                 rule.runOnIdle {
                     if (openPager) pager.value = true else fullscreen.value = true
                 }
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 if (resizeWindowAfterEntering) {
                     rule.runOnIdle {
                         assertTrue("Fullscreen first lays out in the portrait window", viewport.width < viewport.height)
@@ -383,6 +450,7 @@ class PlayerViewportResizeUiRegressionTest {
                     }
                 }
                 rule.waitForIdle()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 rule.waitUntil(10_000) { frames.get() > before + 2 }
@@ -427,6 +495,8 @@ class PlayerViewportResizeUiRegressionTest {
                     assertEquals("Video must retain its aspect ratio", expectedHeight.toFloat(), surface.height.toFloat(), 2f)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 if (!paused) rule.waitUntil(10_000) { frames.get() > before + 2 }
                 if (portrait) assertPortraitFrameCoverage()
                 rule.runOnIdle {
@@ -454,12 +524,16 @@ class PlayerViewportResizeUiRegressionTest {
                     val expectedHeight = minOf(expandedSize.height, (expandedSize.width / ratio).toInt())
                     assertEquals("Video must fill the available FIT width", expectedWidth.toFloat(), surface.width.toFloat(), 2f)
                     assertEquals("Video must retain its aspect ratio", expectedHeight.toFloat(), surface.height.toFloat(), 2f)
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     val location = IntArray(2)
                     val parentLocation = IntArray(2)
                     surface.getLocationInWindow(location)
                     view.getLocationInWindow(parentLocation)
                     assertEquals("Video must be centered, not stuck at the inline origin",
+<<<<<<< HEAD
 <<<<<<< HEAD
                         (viewport.height - surface.height) / 2f,
                         (location[1] - parentLocation[1]).toFloat(), 2f)
@@ -471,6 +545,11 @@ class PlayerViewportResizeUiRegressionTest {
                         (location[1] - parentLocation[1]).toFloat(), 2f)
                 }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                        (expandedSize.height - surface.height) / 2f,
+                        (location[1] - parentLocation[1]).toFloat(), 2f)
+                }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 if (portrait && pass == 1) {
                     val pausedFrames = frames.get()
                     rule.runOnIdle { player.play() }
@@ -482,6 +561,7 @@ class PlayerViewportResizeUiRegressionTest {
                     }
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
                 rule.runOnIdle {
 =======
@@ -489,10 +569,16 @@ class PlayerViewportResizeUiRegressionTest {
                 rule.runOnIdle {
                     pager.value = false
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                val beforeReturn = frames.get()
+                rule.runOnIdle {
+                    pager.value = false
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     fullscreen.value = false
                     landscapeWindow.value = false
                 }
                 rule.waitForIdle()
+<<<<<<< HEAD
 <<<<<<< HEAD
                 rule.runOnIdle {
                     assertEquals(inline, viewport)
@@ -506,6 +592,8 @@ class PlayerViewportResizeUiRegressionTest {
                     } else assertEquals(inline.width, surface.width)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 if (portrait && pass >= 1) rule.waitUntil(10_000) { frames.get() > beforeReturn + 2 }
                 rule.runOnIdle {
                     assertEquals(inline, viewport)
@@ -517,7 +605,10 @@ class PlayerViewportResizeUiRegressionTest {
                         assertEquals(inline.height * 9f / 16f, surface.width.toFloat(), 2f)
                         assertEquals(pass >= 1, player.playWhenReady)
                     } else assertEquals(inline.width, surface.width)
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 }
             }
         } finally {
@@ -534,8 +625,11 @@ class PlayerViewportResizeUiRegressionTest {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     @Composable
     private fun PortraitOutput(player: ExoPlayer, modifier: Modifier) {
         val session = remember(player) {
@@ -565,7 +659,10 @@ class PlayerViewportResizeUiRegressionTest {
         }
     }
 
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     // Window PixelCopy omits the video Surface. Check the composed display beyond both old edges.
     private fun assertPortraitFrameCoverage() {
         val bounds = rule.runOnIdle {
@@ -591,17 +688,23 @@ class PlayerViewportResizeUiRegressionTest {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
     private fun playerView(): PlayerView = requireNotNull(findPlayerView(rule.activity.window.decorView))
 
     private fun findPlayerView(view: View): PlayerView? {
         if (view is PlayerView) return view
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private fun playerView(): PlayerView = requireNotNull(findPlayerView(rule.activity.window.decorView))
 
     private fun findPlayerView(view: View): PlayerView? {
         if (view is PlayerView && view.player != null) return view
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         if (view is ViewGroup) for (index in 0 until view.childCount) {
             findPlayerView(view.getChildAt(index))?.let { return it }
         }

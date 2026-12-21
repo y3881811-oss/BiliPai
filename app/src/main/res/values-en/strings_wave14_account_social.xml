@@ -661,12 +661,16 @@ Showing previously loaded entries below</string>
     <string name="w14_my_following">Following</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w14_user_following_fmt">%1$s\'s following</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     <string name="w14_user_following_fmt">%1$s\'s following</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="w14_user_following_fmt">%1$s\'s following</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w14_fans_list">Followers</string>
     <string name="w14_follow_manage_cd">Manage following</string>
     <string name="w14_load_all">Load All</string>
@@ -794,9 +798,12 @@ Showing previously loaded entries below</string>
     <string name="w14_selected">Selected</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w14_space_real_name_loading">Checking verified identity</string>
     <string name="w14_space_real_name_loading_body">Please wait</string>
     <string name="w14_space_real_name_title">Verified identity</string>
@@ -807,7 +814,10 @@ Showing previously loaded entries below</string>
     <string name="w14_space_real_name_open_bilibili">Open in Bilibili</string>
     <string name="w14_space_real_name_open_failed">Could not open Bilibili. Make sure it is installed and try again.</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 </resources>

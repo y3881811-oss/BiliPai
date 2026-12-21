@@ -10,12 +10,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.layout.width
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.compose.foundation.layout.width
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.foundation.layout.width
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
 import androidx.compose.material.icons.outlined.AutoAwesome
@@ -123,16 +127,21 @@ internal fun HistoryMemoryCard(
             if (pick.coverUrl.isNotBlank()) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                 val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 PageAwareAsyncImage(
                     dimInDarkTheme = true,
                     model = pick.coverUrl,
                     contentDescription = pick.title,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                     contentScale = ContentScale.Crop,
@@ -142,14 +151,19 @@ internal fun HistoryMemoryCard(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
                     modifier = Modifier
                         .width(86.dp)
                         .aspectRatio(coverAspectRatio)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         .clip(AppShapes.container(ContainerLevel.Chip)),
                 )
             }

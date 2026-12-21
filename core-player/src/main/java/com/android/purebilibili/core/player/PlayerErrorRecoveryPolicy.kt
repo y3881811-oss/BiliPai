@@ -9,12 +9,16 @@ enum class PlayerErrorRecoveryAction {
     RETRY_DECODER_FALLBACK,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     RETRY_PLAYER_TIMEOUT,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     RETRY_PLAYER_TIMEOUT,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    RETRY_PLAYER_TIMEOUT,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     RETRY_NON_NETWORK,
     GIVE_UP
 }
@@ -29,6 +33,7 @@ fun decidePlayerErrorRecovery(
     isDecoderLikeFailure: Boolean,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     isPremiumAudioFailure: Boolean = false
 =======
     isPremiumAudioFailure: Boolean = false,
@@ -38,15 +43,22 @@ fun decidePlayerErrorRecovery(
     isPremiumAudioFailure: Boolean = false,
     isPlayerTimeoutFailure: Boolean = false,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    isPremiumAudioFailure: Boolean = false,
+    isPlayerTimeoutFailure: Boolean = false,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ): PlayerErrorRecoveryAction {
     if (isPremiumAudioFailure) {
         return PlayerErrorRecoveryAction.FALLBACK_PREMIUM_AUDIO
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     if (isPlayerTimeoutFailure || errorCode == PlaybackException.ERROR_CODE_TIMEOUT) {
         return if (retryCount < 1) {
             PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT
@@ -55,9 +67,12 @@ fun decidePlayerErrorRecovery(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     return if (isNetworkPlaybackError(errorCode)) {
         when {
             hasCdnAlternatives && cdnSwitchCount < maxCdnSwitches -> PlayerErrorRecoveryAction.SWITCH_CDN
@@ -111,9 +126,12 @@ fun isDecoderLikeFailure(
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 fun isPlayerTimeoutFailure(
     errorMessage: String?,
@@ -134,6 +152,9 @@ fun isPlayerTimeoutFailure(
         cause.contains("player release timed out")
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120

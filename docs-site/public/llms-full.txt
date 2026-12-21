@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # BiliPai Extension 2.0 (.bpx) — Complete LLM Authoring Context
 
 You are generating a **BiliPai Extension (`.bpx`)** for BiliPai (an Android Bilibili client featuring Material 3, Miuix, and Android 13+ Liquid Glass optics).
@@ -173,6 +174,8 @@ Actions:
 `videoContext`: `{ bvid, cid, aid, title, desc, durationSec, owner: { mid, name }, subtitles: Array<{ fromSec: number; toSec: number; content: string }> }`.
 `emit(doc)` updates the Glass/MD3/Miuix Bottom Sheet incrementally. Clicking any `timestamps` item seeks the player on the main thread safely.
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 # BPX v2 扩展开发契约
 
 新扩展使用 BPX v2。宿主负责渲染界面，作者提供规则或脚本。传统内容源 `.bilipai.js` 使用独立的 `BiliPaiPlugin` 和 `requiredApi`（当前支持 1、2）。传统接口使用同步 HTTP、`response.code` 和 `BiliPai.dom.parse`，请勿直接套用 BPX 示例。
@@ -180,11 +183,15 @@ Actions:
 ## 最小示例
 
 保存为 `hello.bpx.js`。在插件中心导入并启用后，从视频详情快捷菜单触发。省略 `entry` 时，宿主调用 `onAction`。
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 ```js
 globalThis.BPX = {
   manifest: {
+<<<<<<< HEAD
 <<<<<<< HEAD
     bpxVersion: 1,
     id: 'community.ai.class_rep',
@@ -287,6 +294,8 @@ Receives `{ comments: Array<{ rpid, memberName, content, likeCount }> }` and ret
 ### Template F: `theme.skin` (`.bpx.json` or `.bpx` archive) — Three-Material Adaptive Skin
 Declares `tokens.light`, `tokens.dark`, and `tokens.liquidGlass` (`tintOpacity` between `0.08` and `0.45` so live refraction remains crystal clear).
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     bpxVersion: 2,
     id: "community.example.hello",
     name: "查看标题",
@@ -989,4 +998,7 @@ declare const BiliPai: BiliPaiBridge;
 
 /** Extension entry point assigned by every `.bpx.js` file. */
 declare var BPX: BpxPackage;
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120

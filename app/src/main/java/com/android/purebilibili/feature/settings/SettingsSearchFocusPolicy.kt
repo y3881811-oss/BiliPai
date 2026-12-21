@@ -52,6 +52,7 @@ internal fun resolveSettingsItemScrollKey(settingId: String?): String? =
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     settingId?.let { id -> settingsItemDirectory.firstOrNull { it.settingId == id }?.sectionKey }
 =======
     settingId?.let { id -> settingsItemById(id)?.sectionKey }
@@ -62,6 +63,9 @@ internal fun resolveSettingsItemScrollKey(settingId: String?): String? =
 =======
     settingId?.let { id -> settingsItemById(id)?.sectionKey }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    settingId?.let { id -> settingsItemById(id)?.sectionKey }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 internal const val HOME_LIST_CARD_ITEMS = "home_list_card_items"
 internal const val HOME_LIST_REFRESH_ITEMS = "home_list_refresh_items"
@@ -69,6 +73,7 @@ internal const val ANIMATION_GLASS_PREVIEW = "animation_glass_preview"
 internal const val ANIMATION_GLASS_HEADER = "animation_glass_header"
 internal const val ANIMATION_GLASS_SURFACES = "animation_glass_surfaces"
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 internal val homeSettingsScrollItemKeys = listOf(
@@ -94,6 +99,8 @@ internal fun animationSettingsScrollItemKeys(advancedOnly: Boolean): List<String
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun resolveSettingsSectionFocusIndex(
     sectionKeys: List<String>,
     settingId: String?,
@@ -101,10 +108,13 @@ internal fun resolveSettingsSectionFocusIndex(
 ): Int? {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val itemKey = when (val sectionKey = resolveSettingsItemScrollKey(settingId)) {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val itemKey = settingsFocusKey(settingId, fallbackKey)
     return sectionKeys.indexOf(itemKey).takeIf { it >= 0 }
 }
@@ -152,9 +162,12 @@ internal fun settingsFocusKey(
             else -> sectionKey
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         "home_list" -> when (settingId) {
             "appearance.full_video_card_content_visible",
             "appearance.home_feed_card_style",
@@ -162,6 +175,7 @@ internal fun settingsFocusKey(
             "appearance.home_duration_style",
             "appearance.home_publish_time_visible",
             "appearance.home_up_avatars_visible",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             "appearance.home_up_badges_visible" -> HOME_LIST_CARD_ITEMS
@@ -173,12 +187,17 @@ internal fun settingsFocusKey(
             "appearance.home_up_badges_visible",
             "appearance.show_online_count" -> HOME_LIST_CARD_ITEMS
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            "appearance.home_up_badges_visible",
+            "appearance.show_online_count" -> HOME_LIST_CARD_ITEMS
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             ContentDisplaySetting.KEEP_RECOMMEND,
             ContentDisplaySetting.HOME_BACKGROUND_AUTO_REFRESH,
             "appearance.home_refresh_count",
             "appearance.home_refresh_tip_visible",
             "appearance.refresh_locator_button_visible",
             "appearance.refresh_locator_duration",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             "appearance.home_refresh_undo_visible",
@@ -189,15 +208,20 @@ internal fun settingsFocusKey(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             "appearance.home_refresh_undo_visible" -> HOME_LIST_REFRESH_ITEMS
             else -> sectionKey
         }
         "animation_glass" -> when (settingId) {
             "appearance.effective_liquid_glass_enabled" -> "animation_switches"
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             "animation.header_blur_enabled",
             "animation.progressive_top_blur_enabled",
             PROGRESSIVE_BLUR_RENDERER_SETTING_ID,
@@ -208,6 +232,7 @@ internal fun settingsFocusKey(
             "animation.blur_intensity" -> ANIMATION_GLASS_SURFACES
             else -> if (settingId?.startsWith("glass.") == true) ANIMATION_GLASS_PREVIEW else sectionKey
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         else -> sectionKey ?: fallbackKey
@@ -221,6 +246,10 @@ internal fun settingsFocusKey(
         else -> sectionKey
     }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        else -> sectionKey
+    }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }
 
 internal fun isLiquidGlassAdvancedSetting(settingId: String?): Boolean = when (settingId) {
@@ -318,6 +347,7 @@ internal fun resolvePlaybackSettingsItemScrollIndex(
     includeNearbyHandoff: Boolean = com.android.purebilibili.feature.nearby.NEARBY_HANDOFF_ENABLED,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Int? {
     val sections = when (page) {
 =======
@@ -330,6 +360,11 @@ internal fun resolvePlaybackSettingsItemScrollIndex(
 ): Int? {
     val sections = visibleSection?.let { listOf(it) } ?: when (page) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    visibleSection: String? = null,
+): Int? {
+    val sections = visibleSection?.let { listOf(it) } ?: when (page) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         PlaybackSettingsPage.PLAYBACK -> playbackSettingsSectionKeys
         PlaybackSettingsPage.FULLSCREEN -> listOf(SettingsSearchFocusIds.PLAYBACK_FULLSCREEN)
         PlaybackSettingsPage.COMMENTS -> listOf(SettingsSearchFocusIds.PLAYBACK_COMMENTS)
@@ -459,9 +494,12 @@ internal fun resolveSettingsSceneDetailFocus(
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 internal val bottomBarLegacyKeys = mapOf(
     SettingsSearchFocusIds.BOTTOM_BAR_START to "navigation_intro",
@@ -474,6 +512,9 @@ internal val bottomBarLegacyKeys = mapOf(
     SettingsSearchFocusIds.BOTTOM_BAR_AVAILABLE to "navigation_available_title",
 )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120

@@ -178,6 +178,7 @@ internal fun BottomBarFloatingSegmentedControl(
     val effectiveItemWidth = itemWidth?.coerceAtLeast(0.dp)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     // This wrapper can also render without glass. Content-width capsules and shell trimming
     // belong exclusively to glass; disabled renderers retain their established slot geometry.
     // 文字标签统一由全局开关控制；自定义图标内容仍由入口声明是否有文字测量依据。
@@ -193,6 +194,10 @@ internal fun BottomBarFloatingSegmentedControl(
     // 动态长度功能已取消：液态玻璃与原生路径统一覆盖完整槽位，保持稳定一致的几何。
     val contentAdaptiveIndicatorEnabled = false
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    // 动态长度功能已取消：液态玻璃与原生路径统一覆盖完整槽位，保持稳定一致的几何。
+    val contentAdaptiveIndicatorEnabled = false
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val density = LocalDensity.current
     val textMeasurer = rememberTextMeasurer()
     val resolvedLabelFontSize = if (itemContent == null) {
@@ -368,6 +373,7 @@ internal fun BottomBarFloatingSegmentedControl(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val floatingModifier = if (scrollState != null && contentWidth != null) {
             val horizontalBloomPx = if (liquidGlassAllowHorizontalOverflow) {
                 with(density) { captureInsets.horizontalDp.dp.toPx() }
@@ -375,14 +381,19 @@ internal fun BottomBarFloatingSegmentedControl(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val scrollHorizontalBloomPx = if (scrollState != null && liquidGlassAllowHorizontalOverflow) {
             with(density) { captureInsets.horizontalDp.dp.toPx() }
         } else 0f
         val floatingModifier = if (scrollState != null && contentWidth != null) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             Modifier
                 .then(
                     if (liquidGlassEnabled) Modifier.clipLiquidDockScrollContent(
@@ -395,6 +406,7 @@ internal fun BottomBarFloatingSegmentedControl(
                                 distanceFromContentEdgePx = scrollState.value.toFloat(),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 maxBloomOverflowPx = horizontalBloomPx,
 =======
                                 maxBloomOverflowPx = scrollHorizontalBloomPx,
@@ -402,6 +414,9 @@ internal fun BottomBarFloatingSegmentedControl(
 =======
                                 maxBloomOverflowPx = scrollHorizontalBloomPx,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                maxBloomOverflowPx = scrollHorizontalBloomPx,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             )
                         },
                         trailingBloomOverflowPx = {
@@ -409,6 +424,7 @@ internal fun BottomBarFloatingSegmentedControl(
                                 distanceFromContentEdgePx = (scrollState.maxValue - scrollState.value).toFloat(),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 maxBloomOverflowPx = horizontalBloomPx,
 =======
                                 maxBloomOverflowPx = scrollHorizontalBloomPx,
@@ -416,6 +432,9 @@ internal fun BottomBarFloatingSegmentedControl(
 =======
                                 maxBloomOverflowPx = scrollHorizontalBloomPx,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                maxBloomOverflowPx = scrollHorizontalBloomPx,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             )
                         },
                     ) else Modifier
@@ -469,9 +488,12 @@ internal fun BottomBarFloatingSegmentedControl(
             mode = floatingMode,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             // 滚动行按内容宽度布局，非滚动行填满已约束的外壳。
             initialRowWidthPx = when {
                 floatingMode != FloatingBottomBarMode.LiquidGlass -> 0
@@ -480,9 +502,12 @@ internal fun BottomBarFloatingSegmentedControl(
                 else -> 0
             },
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             colors = FloatingBottomBarColors(
                 containerColor = shellColor,
                 indicatorColor = selectedTextColor,
@@ -525,12 +550,16 @@ internal fun BottomBarFloatingSegmentedControl(
             dragScrollShellTrailingInsetPx = shellTrailingInsetPx,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             dragScrollHorizontalBloomPx = scrollHorizontalBloomPx,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
             dragScrollHorizontalBloomPx = scrollHorizontalBloomPx,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            dragScrollHorizontalBloomPx = scrollHorizontalBloomPx,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         ) {
             items.forEachIndexed { index, label ->
                 val selected = index == safeSelectedIndex

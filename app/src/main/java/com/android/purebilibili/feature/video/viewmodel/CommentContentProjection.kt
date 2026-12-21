@@ -3,12 +3,17 @@ package com.android.purebilibili.feature.video.viewmodel
 import com.android.purebilibili.core.filter.contentFiltered
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.ContentFilterRules
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.store.ContentFilterRules
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.store.AiReplyDisplayMode
+import com.android.purebilibili.core.store.ContentFilterRules
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.store.ContentFilterSnapshot
 import com.android.purebilibili.core.store.TokenManager
 import com.android.purebilibili.data.model.response.ReplyItem
@@ -60,6 +65,10 @@ internal class ReplyListProjection(private val foldDetectedReplies: Boolean = fa
             sequenceOf(content.root, content.anchor).filterNotNull()
         val filter = ReplyContentFilter(
             snapshot, evidence, upMid, currentMid, foldDetectedReplies, detector, repeatedDetector, recordHits = true,
+<<<<<<< HEAD
+=======
+            foldAiReplies = foldDetectedReplies && snapshot.aiReplyDisplayMode == AiReplyDisplayMode.FOLD,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
         output = Content(
             items = filter.filter(content.items),
@@ -80,6 +89,7 @@ internal fun StateFlow<CommentUiState>.filteredComments(scope: CoroutineScope): 
     val replies = ReplyListProjection(foldDetectedReplies = true)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     return contentFiltered(scope) { state, rules ->
 =======
     return contentFiltered(scope, ContentFilterRules.commentSnapshots) { state, rules ->
@@ -87,6 +97,9 @@ internal fun StateFlow<CommentUiState>.filteredComments(scope: CoroutineScope): 
 =======
     return contentFiltered(scope, ContentFilterRules.commentSnapshots) { state, rules ->
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    return contentFiltered(scope, ContentFilterRules.commentSnapshots) { state, rules ->
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val content = replies.project(ReplyListProjection.Content(state.replies), rules, state.upMid, state.currentMid)
         state.copy(replies = content.items.toImmutableList())
     }
@@ -96,6 +109,7 @@ internal fun StateFlow<SubReplyUiState>.filteredSubReplies(scope: CoroutineScope
     val replies = ReplyListProjection(foldDetectedReplies = true)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     return contentFiltered(scope) { state, rules ->
 =======
     return contentFiltered(scope, ContentFilterRules.commentSnapshots) { state, rules ->
@@ -103,6 +117,9 @@ internal fun StateFlow<SubReplyUiState>.filteredSubReplies(scope: CoroutineScope
 =======
     return contentFiltered(scope, ContentFilterRules.commentSnapshots) { state, rules ->
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    return contentFiltered(scope, ContentFilterRules.commentSnapshots) { state, rules ->
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val content = replies.project(
             ReplyListProjection.Content(state.items, state.baseItems, state.rootReply, state.conversationAnchor),
             rules,

@@ -3,6 +3,7 @@ package com.android.purebilibili.feature.home
 import androidx.compose.animation.AnimatedVisibility
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -11,6 +12,10 @@ import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -20,11 +25,14 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -54,11 +62,14 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.mutableFloatStateOf
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -70,11 +81,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.graphics.graphicsLayer
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
@@ -102,6 +116,7 @@ import com.android.purebilibili.core.ui.AppSurfaceTokens
 import com.android.purebilibili.core.ui.ContainerLevel
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
 import com.android.purebilibili.core.ui.LocalSystemReduceMotion
@@ -110,6 +125,10 @@ import com.android.purebilibili.core.ui.LocalSystemReduceMotion
 import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
 import com.android.purebilibili.core.ui.LocalSystemReduceMotion
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
+import com.android.purebilibili.core.ui.LocalSystemReduceMotion
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.isAppInDarkTheme
 import com.android.purebilibili.feature.settings.AppThemeMode
 import com.android.purebilibili.core.ui.blur.BlurSurfaceType
@@ -138,6 +157,7 @@ import top.yukonga.miuix.kmp.blur.Backdrop
 import java.time.LocalDateTime
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 private const val SLEEP_REMINDER_AUTO_DISMISS_DELAY_MS = 8_000L
 =======
@@ -146,6 +166,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 /** 首页深夜睡眠提醒浮条与设置弹窗宿主，状态变化局限在独立组合范围。 */
 @Composable
@@ -167,6 +190,7 @@ internal fun HomeSleepReminderHost(
         SettingsManager.getSleepReminderConfig(context)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     }.collectAsStateWithLifecycle(initialValue = SleepReminderConfig())
 =======
     }.collectAsStateWithLifecycle(initialValue = SleepReminderConfig(enabled = false))
@@ -174,6 +198,9 @@ internal fun HomeSleepReminderHost(
 =======
     }.collectAsStateWithLifecycle(initialValue = SleepReminderConfig(enabled = false))
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    }.collectAsStateWithLifecycle(initialValue = SleepReminderConfig(enabled = false))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     var clockMinuteTick by remember { mutableIntStateOf(0) }
     LaunchedEffect(visibleInChrome, config.enabled, config.bedtimeMinutesOfDay) {
         if (!visibleInChrome || !config.enabled) return@LaunchedEffect
@@ -183,6 +210,7 @@ internal fun HomeSleepReminderHost(
         }
     }
     var showSettingsDialog by remember { mutableStateOf(false) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     var autoDismissedInSession by rememberSaveable { mutableStateOf(false) }
@@ -199,6 +227,8 @@ internal fun HomeSleepReminderHost(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     var hiddenNight by rememberSaveable { mutableStateOf("") }
     val isDarkTheme = isAppInDarkTheme()
     val now = remember(visibleInChrome, config, clockMinuteTick) { LocalDateTime.now() }
@@ -207,9 +237,12 @@ internal fun HomeSleepReminderHost(
         shouldShowHomeSleepReminderBanner(config, now)
     val animate = LocalComponentMotionEnabled.current && !LocalSystemReduceMotion.current
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val bannerVisibility = remember { MutableTransitionState(false) }
     bannerVisibility.targetState = shouldShowBanner
     val bannerActive = bannerVisibility.currentState || bannerVisibility.targetState
@@ -240,6 +273,7 @@ internal fun HomeSleepReminderHost(
     val dismissForTonight: () -> Unit = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val nightKey = resolveSleepReminderNightKey(LocalDateTime.now())
 =======
         hiddenNight = nightKey
@@ -247,6 +281,9 @@ internal fun HomeSleepReminderHost(
 =======
         hiddenNight = nightKey
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        hiddenNight = nightKey
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         scope.launch {
             SettingsManager.dismissSleepReminderForNight(context, nightKey)
         }
@@ -265,6 +302,7 @@ internal fun HomeSleepReminderHost(
         visibleState = bannerVisibility,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         enter = fadeIn(animationSpec = tween(overlayMotionSpec.refreshTipEnterFadeDurationMillis)) +
 =======
         enter = if (!animate) EnterTransition.None else fadeIn(animationSpec = tween(overlayMotionSpec.refreshTipEnterFadeDurationMillis)) +
@@ -272,10 +310,14 @@ internal fun HomeSleepReminderHost(
 =======
         enter = if (!animate) EnterTransition.None else fadeIn(animationSpec = tween(overlayMotionSpec.refreshTipEnterFadeDurationMillis)) +
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        enter = if (!animate) EnterTransition.None else fadeIn(animationSpec = tween(overlayMotionSpec.refreshTipEnterFadeDurationMillis)) +
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             slideInVertically(
                 animationSpec = tween(overlayMotionSpec.refreshTipSlideDurationMillis),
                 initialOffsetY = { -it },
             ),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         exit = fadeOut(animationSpec = tween(overlayMotionSpec.refreshTipExitFadeDurationMillis)) +
@@ -285,6 +327,9 @@ internal fun HomeSleepReminderHost(
 =======
         exit = if (!animate) ExitTransition.None else fadeOut(animationSpec = tween(overlayMotionSpec.refreshTipExitFadeDurationMillis)) +
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        exit = if (!animate) ExitTransition.None else fadeOut(animationSpec = tween(overlayMotionSpec.refreshTipExitFadeDurationMillis)) +
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             slideOutVertically(
                 animationSpec = tween(overlayMotionSpec.refreshTipSlideDurationMillis),
                 targetOffsetY = { -it },
@@ -323,6 +368,7 @@ internal fun HomeSleepReminderHost(
                 onDismiss = dismissForTonight,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 countdownActive = shouldShowBanner && !showSettingsDialog,
                 onTimeout = { hiddenNight = nightKey },
@@ -331,6 +377,10 @@ internal fun HomeSleepReminderHost(
                 countdownActive = shouldShowBanner && !showSettingsDialog,
                 onTimeout = { hiddenNight = nightKey },
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                countdownActive = shouldShowBanner && !showSettingsDialog,
+                onTimeout = { hiddenNight = nightKey },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 onSwitchToDarkMode = if (!isDarkTheme) switchToDarkMode else null,
             )
         }
@@ -377,6 +427,7 @@ private fun HomeSleepReminderBanner(
     onDismiss: () -> Unit,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onSwitchToDarkMode: (() -> Unit)? = null,
 ) {
     val haptics = rememberAppHapticFeedback(AppHapticScene.CONTROLS)
@@ -384,6 +435,8 @@ private fun HomeSleepReminderBanner(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     countdownActive: Boolean,
     onTimeout: () -> Unit,
     onSwitchToDarkMode: (() -> Unit)? = null,
@@ -398,9 +451,12 @@ private fun HomeSleepReminderBanner(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val phosphorChevron = rememberAppPhosphorIconOrNull("KeyboardArrowRight")
     val useMiuixChevron = phosphorChevron == null && currentAppSemanticIconFamily() == AppSemanticIconFamily.MIUIX
     val shape = AppShapes.container(ContainerLevel.Pill)
@@ -450,6 +506,7 @@ private fun HomeSleepReminderBanner(
                         .clip(CircleShape)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         .appActionClickable {
 =======
                         .appActionClickable(enabled = countdownActive) {
@@ -457,6 +514,9 @@ private fun HomeSleepReminderBanner(
 =======
                         .appActionClickable(enabled = countdownActive) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                        .appActionClickable(enabled = countdownActive) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             onSwitchToDarkMode()
                         },
@@ -481,6 +541,7 @@ private fun HomeSleepReminderBanner(
             AppIconButton(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 onClick = {
                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                     onDismiss()
@@ -489,15 +550,20 @@ private fun HomeSleepReminderBanner(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 onClick = dismiss,
                 enabled = countdownActive,
                 modifier = Modifier
                     .size(28.dp)
                     .sleepReminderCountdownRing(countdown, AppContentColors.primaryText()),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             ) {
                 AppIcon(
                     imageVector = rememberAppClearIcon(),
@@ -514,6 +580,7 @@ private fun HomeSleepReminderBanner(
             .wrapContentWidth()
             .widthIn(min = 210.dp, max = 356.dp)
             .onSizeChanged { onHeightChanged(it.height) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             .graphicsLayer { translationX = dragOffsetX }
@@ -539,6 +606,9 @@ private fun HomeSleepReminderBanner(
 =======
             .sleepReminderSwipeUp(motion, dismiss)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            .sleepReminderSwipeUp(motion, dismiss)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     ) {
         if (backdrop != null) {
             CompositionLocalProvider(LocalAppGlassContainer provides null) {
@@ -555,6 +625,7 @@ private fun HomeSleepReminderBanner(
                         )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         .appActionClickable {
 =======
                         .appActionClickable(enabled = countdownActive) {
@@ -562,6 +633,9 @@ private fun HomeSleepReminderBanner(
 =======
                         .appActionClickable(enabled = countdownActive) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                        .appActionClickable(enabled = countdownActive) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             onClick()
                         },
@@ -592,6 +666,7 @@ private fun HomeSleepReminderBanner(
                     .then(hazeModifier)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     .appActionClickable {
 =======
                     .appActionClickable(enabled = countdownActive) {
@@ -599,6 +674,9 @@ private fun HomeSleepReminderBanner(
 =======
                     .appActionClickable(enabled = countdownActive) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    .appActionClickable(enabled = countdownActive) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onClick()
                     },
@@ -710,6 +788,7 @@ internal fun HomeSleepReminderDialog(
         confirmButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(onClick = { onSave(enabled, selectedMinutes) }) {
 =======
             AppDialogAction(onClick = { onSave(enabled, selectedMinutes) }) {
@@ -717,11 +796,15 @@ internal fun HomeSleepReminderDialog(
 =======
             AppDialogAction(onClick = { onSave(enabled, selectedMinutes) }) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            AppDialogAction(onClick = { onSave(enabled, selectedMinutes) }) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 AppText(stringResource(R.string.w8h_confirm))
             }
         },
         dismissButton = {
             if (showDismissTonightButton) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 AppTextButton(onClick = onDismissTonight) {
@@ -732,15 +815,20 @@ internal fun HomeSleepReminderDialog(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 AppDialogAction(onClick = onDismissTonight) {
                     AppText(stringResource(R.string.w8h_sleep_reminder_dismiss_tonight))
                 }
             } else {
                 AppDialogAction(onClick = onDismissRequest) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     AppText(stringResource(android.R.string.cancel))
                 }
             }
@@ -810,6 +898,7 @@ internal fun HomeSleepReminderBannerPreviewDialog(
                     onDismiss = onDismissRequest,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     countdownActive = true,
                     onTimeout = onDismissRequest,
@@ -818,6 +907,10 @@ internal fun HomeSleepReminderBannerPreviewDialog(
                     countdownActive = true,
                     onTimeout = onDismissRequest,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    countdownActive = true,
+                    onTimeout = onDismissRequest,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     onSwitchToDarkMode = switchToDarkMode,
                 )
                 AppText(

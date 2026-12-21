@@ -5,22 +5,29 @@ import com.android.purebilibili.core.filter.contentFiltered
 import com.android.purebilibili.core.filter.keepsVideo
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import android.content.Context
 import com.android.purebilibili.core.filter.recordFilteredVideo
 import com.android.purebilibili.core.store.ContentFilterRules
 import com.android.purebilibili.core.store.ContentFilterSnapshot
 import kotlinx.coroutines.flow.Flow
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.data.model.response.VideoItem
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.StateFlow
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 
@@ -36,6 +43,8 @@ internal fun StateFlow<HomeUiState>.filteredHomeContent(scope: CoroutineScope): 
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlinx.coroutines.flow.filterNotNull
 
 internal fun StateFlow<HomeUiState>.filteredHomeContent(
@@ -67,9 +76,12 @@ internal fun StateFlow<HomeUiState>.filteredHomeContent(
                         rules.keepsVideo(video, category.toFeedKind(popular))
                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 }.toImmutableList(),
                 liveRooms = content.liveRooms.filterNot { rules.blocksUser(it.uid) }.toImmutableList(),
                 followedLiveRooms = content.followedLiveRooms.filterNot { rules.blocksUser(it.uid) }.toImmutableList(),

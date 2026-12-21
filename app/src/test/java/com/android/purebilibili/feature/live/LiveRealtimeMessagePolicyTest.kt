@@ -13,9 +13,12 @@ class LiveRealtimeMessagePolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun `room statistics coalesce without reordering chats or dropping real zero`() {
         val gift = LiveRealtimeAction.EmitChat(LiveDanmakuItem(text = "礼物", isSystem = true))
         val self = LiveRealtimeAction.EmitChat(LiveDanmakuItem(text = "我的消息", isSelf = true))
@@ -34,9 +37,12 @@ class LiveRealtimeMessagePolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun `super chat exposes modern lit medal without legacy duplication`() {
         val action = resolveLiveRealtimeAction(json("""{
             "cmd":"SUPER_CHAT_MESSAGE","data":{"id":10,"uid":42,"message":"内容","time":60,
@@ -272,9 +278,12 @@ class LiveRealtimeMessagePolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun `short price super chat uses five second fallback when timing is missing`() {
         val action = resolveLiveRealtimeAction(
             json("""{"cmd":"SUPER_CHAT_MESSAGE","data":{"id":8,"price":2,"message":"短SC"}}"""),
@@ -289,9 +298,12 @@ class LiveRealtimeMessagePolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun `super chat RGB is opaque including black and explicit alpha is retained`() {
         for ((raw, expected) in listOf(
             "#000000" to 0xFF000000.toInt(),

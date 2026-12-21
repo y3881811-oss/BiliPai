@@ -63,17 +63,23 @@ import androidx.media3.common.Player
 import com.android.purebilibili.core.store.LongPressSpeedSlideMode
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.feature.video.ui.components.GlassSpeedNumber
 import com.android.purebilibili.feature.video.ui.components.PlayerFeedbackNumber
 import com.android.purebilibili.feature.video.ui.components.playerFeedbackGlassEnabled
 import com.android.purebilibili.feature.video.ui.components.playerFeedbackSurface
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.AppContentColors
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppText
@@ -242,6 +248,7 @@ internal fun PlayerSeekFeedback(
                 .size(uiLayoutPolicy.seekFeedbackSizeDp.dp)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .background(Color.Black.copy(0.75f), AppShapes.container(ContainerLevel.Floating)),
             contentAlignment = Alignment.Center
         ) {
@@ -249,15 +256,20 @@ internal fun PlayerSeekFeedback(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 .playerFeedbackSurface(AppShapes.container(ContainerLevel.Floating), Color.Black.copy(0.75f)),
             contentAlignment = Alignment.Center
         ) {
             PlayerFeedbackNumber(
                 value = seekFeedbackText?.removeSuffix("s")?.toLongOrNull() ?: 0L,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 text = seekFeedbackText ?: "",
                 color = com.android.purebilibili.core.ui.MediaContrastPalette.Foreground,
                 style = MaterialTheme.typography.headlineMedium.copy(
@@ -287,6 +299,7 @@ internal fun PlayerRestorePictureButton(
     ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val label by remember(showScaleBadge) {
             derivedStateOf { formatPinchZoomRestoreLabel(currentScale(), showScaleBadge) }
 =======
@@ -299,6 +312,11 @@ internal fun PlayerRestorePictureButton(
         val label by remember(showScaleBadge, context) {
             derivedStateOf { formatPinchZoomRestoreLabel(currentScale(), showScaleBadge, context) }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val label by remember(showScaleBadge, context) {
+            derivedStateOf { formatPinchZoomRestoreLabel(currentScale(), showScaleBadge, context) }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
         AppButton(
             onClick = onRestore,
@@ -578,6 +596,7 @@ private fun LongPressSpeedDirectionGlyph(
 @Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private fun LongPressSlideSpeedRuler(
     speed: Float,
     mode: LongPressSpeedSlideMode,
@@ -677,6 +696,8 @@ private fun LongPressSlideSpeedRuler(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun PlayerLongPressSpeedHint(
     visible: Boolean,
     longPressSpeedLocked: Boolean,
@@ -690,6 +711,7 @@ internal fun PlayerLongPressSpeedHint(
     isManualSwitchFeedback: Boolean = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     slideMode: LongPressSpeedSlideMode = LongPressSpeedSlideMode.OFF,
     isSlidingSpeed: Boolean = false,
 ) {
@@ -697,15 +719,20 @@ internal fun PlayerLongPressSpeedHint(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     @Suppress("UNUSED_PARAMETER") slideMode: LongPressSpeedSlideMode = LongPressSpeedSlideMode.OFF,
     @Suppress("UNUSED_PARAMETER") isSlidingSpeed: Boolean = false,
 ) {
     val glass = playerFeedbackGlassEnabled()
     val reduceMotion = rememberSystemReduceMotion() || (glass && !com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val enterProgress = remember { Animatable(if (visible) 1f else 0f) }
     val containerBlurCache = remember { BlurRenderEffectCache() }
     DisposableEffect(containerBlurCache) {
@@ -763,6 +790,7 @@ internal fun PlayerLongPressSpeedHint(
             translationY = -14.dp.toPx() * (1f - p)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             renderEffect = if (reduceMotion) {
 =======
             renderEffect = if (reduceMotion || glass) {
@@ -770,6 +798,9 @@ internal fun PlayerLongPressSpeedHint(
 =======
             renderEffect = if (reduceMotion || glass) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            renderEffect = if (reduceMotion || glass) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 null
             } else {
                 val maxBlurDp = if (visible) 8.dp else 6.dp
@@ -777,6 +808,7 @@ internal fun PlayerLongPressSpeedHint(
             }
         },
     ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         AppSurface(
@@ -788,6 +820,8 @@ internal fun PlayerLongPressSpeedHint(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val tint = Color.Black.copy(alpha = (longPressSpeedHintAlpha * 1.12f).coerceIn(0.32f, 0.90f))
         AppSurface(
             shape = shape,
@@ -796,9 +830,12 @@ internal fun PlayerLongPressSpeedHint(
             tonalElevation = 0.dp,
             modifier = if (glass) Modifier.playerFeedbackSurface(shape, tint, respectAlpha = true) else Modifier.border(
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 width = 1.dp,
                 color = Color.White.copy(alpha = 0.14f),
                 shape = shape,
@@ -834,6 +871,7 @@ internal fun PlayerLongPressSpeedHint(
                     )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AnimatedBlurredSpeedText(
                         speed = effectiveLongPressSpeed,
                         style = MaterialTheme.typography.bodyMedium.copy(
@@ -846,6 +884,8 @@ internal fun PlayerLongPressSpeedHint(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     val speedStyle = MaterialTheme.typography.bodyMedium.copy(
                         fontSize = MaterialTheme.typography.bodyMedium.fontSize * longPressSpeedHintScale,
                         fontWeight = FontWeight.SemiBold,
@@ -861,9 +901,12 @@ internal fun PlayerLongPressSpeedHint(
                         )
                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     if (closeVisible) {
                         AppIconButton(
                             onClick = onDismiss,
@@ -878,6 +921,7 @@ internal fun PlayerLongPressSpeedHint(
                         }
                     }
                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 AnimatedVisibility(
@@ -900,6 +944,8 @@ internal fun PlayerLongPressSpeedHint(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             }
         }
     }
@@ -907,9 +953,12 @@ internal fun PlayerLongPressSpeedHint(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal enum class ManualSpeedFeedbackDecision {
     InitializeOnly,
     SyncLockedAndHide,
@@ -943,9 +992,12 @@ internal fun resolveManualSpeedFeedbackDecision(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 聚合长按无极调速与手动切换倍速的会话状态，避免主播放器函数膨胀超过 JVM 方法字节码上限。 */
 internal class LongPressSlideSpeedSessionState(
     initialSpeed: Float,
@@ -962,18 +1014,23 @@ internal class LongPressSlideSpeedSessionState(
     var hasObservedInitialManualSpeed by mutableStateOf(false)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     var suppressedTransientSpeed: Float? = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     var suppressedTransientSpeed: Float? = null
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    var suppressedTransientSpeed: Float? = null
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     fun onLongPressStart(appliedSpeed: Float, nowMs: Long) {
         isSlidingSpeed = false
         lastAppliedSpeed = appliedSpeed
         lastAppliedAtMs = nowMs
         manualFeedbackVisible = false
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     }
@@ -983,6 +1040,8 @@ internal class LongPressSlideSpeedSessionState(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         suppressedTransientSpeed = null
     }
 
@@ -996,9 +1055,12 @@ internal class LongPressSlideSpeedSessionState(
             manualFeedbackVisible = false
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     fun flushPendingSpeedIfNeeded(currentSpeed: Float, applySpeed: (Float) -> Unit) {
@@ -1027,12 +1089,16 @@ internal class LongPressSlideSpeedSessionState(
         val slideSpeed = if (isContinuous) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             val effectiveMaxSpeed = maxOf(LONG_PRESS_CONTINUOUS_SPEED_MAX, baseSpeed)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
             val effectiveMaxSpeed = maxOf(LONG_PRESS_CONTINUOUS_SPEED_MAX, baseSpeed)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            val effectiveMaxSpeed = maxOf(LONG_PRESS_CONTINUOUS_SPEED_MAX, baseSpeed)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             resolveLongPressContinuousSlideSpeed(
                 initialSpeed = baseSpeed,
                 accumulatedDragXPx = accumulatedDragXPx,
@@ -1040,11 +1106,14 @@ internal class LongPressSlideSpeedSessionState(
                 stepPx = continuousStepPx,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             )
         } else {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 maxSpeed = effectiveMaxSpeed,
             )
         } else {
@@ -1054,21 +1123,28 @@ internal class LongPressSlideSpeedSessionState(
                 LONG_PRESS_SLIDE_SPEED_PRESETS
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             resolveLongPressSlideSpeed(
                 initialSpeed = baseSpeed,
                 accumulatedDragXPx = accumulatedDragXPx,
                 stepPx = presetStepPx,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 presets = effectivePresets,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                 presets = effectivePresets,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                presets = effectivePresets,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             )
         }
         if (kotlin.math.abs(accumulatedDragXPx) > deadzonePx) {
@@ -1138,6 +1214,7 @@ internal fun BindLongPressSlideSpeedEffects(
     LaunchedEffect(observedPlaybackSpeed, isLongPressing, longPressSpeedLocked) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (!session.hasObservedInitialManualSpeed) {
             session.hasObservedInitialManualSpeed = true
             session.lastObservedManualSpeed = observedPlaybackSpeed
@@ -1156,6 +1233,8 @@ internal fun BindLongPressSlideSpeedEffects(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         when (
             resolveManualSpeedFeedbackDecision(
                 hasObservedInitial = session.hasObservedInitialManualSpeed,
@@ -1191,9 +1270,12 @@ internal fun BindLongPressSlideSpeedEffects(
                 session.suppressedTransientSpeed = null
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
     }
 }

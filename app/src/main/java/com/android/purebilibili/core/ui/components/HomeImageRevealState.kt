@@ -11,6 +11,7 @@ import com.android.purebilibili.core.ui.motion.continuityTween
 internal class HomeImageRevealState {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private val progress = Animatable(0f)
 =======
     private val progress by lazy(LazyThreadSafetyMode.NONE) { Animatable(0f) }
@@ -18,6 +19,9 @@ internal class HomeImageRevealState {
 =======
     private val progress by lazy(LazyThreadSafetyMode.NONE) { Animatable(0f) }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    private val progress by lazy(LazyThreadSafetyMode.NONE) { Animatable(0f) }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private var receivedResult = false
     var pending by mutableStateOf(false)
         private set

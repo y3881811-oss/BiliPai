@@ -70,7 +70,10 @@ class SearchTopBarLayoutPolicyTest {
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     @Test
     fun clearButtonEndPadding_centersIconInCapsuleEndCap() {
@@ -81,5 +84,58 @@ class SearchTopBarLayoutPolicyTest {
         // Clamped when button is close to or larger than capsule height.
         assertEquals(2f, resolveSearchInputClearEndPaddingDp(inputHeightDp = 40, clearButtonSizeDp = 40f))
     }
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+
+    @Test
+    fun textEndGap_reservesBreathingRoomOnlyWhenClearButtonVisible() {
+        assertEquals(0f, resolveSearchInputTextEndGapDp(hasText = false))
+        assertTrue(resolveSearchInputTextEndGapDp(hasText = true) > 0f)
+    }
+
+    @Test
+    fun ellipsisOverlay_onlyActivatesForUnfocusedPlainText() {
+        assertTrue(
+            shouldShowSearchInputEllipsisOverlay(
+                hasText = true,
+                isFocused = false,
+                hasSelection = false,
+                hasComposition = false,
+            )
+        )
+        assertFalse(
+            shouldShowSearchInputEllipsisOverlay(
+                hasText = false,
+                isFocused = false,
+                hasSelection = false,
+                hasComposition = false,
+            )
+        )
+        assertFalse(
+            shouldShowSearchInputEllipsisOverlay(
+                hasText = true,
+                isFocused = true,
+                hasSelection = false,
+                hasComposition = false,
+            )
+        )
+        assertFalse(
+            shouldShowSearchInputEllipsisOverlay(
+                hasText = true,
+                isFocused = false,
+                hasSelection = true,
+                hasComposition = false,
+            )
+        )
+        assertFalse(
+            shouldShowSearchInputEllipsisOverlay(
+                hasText = true,
+                isFocused = false,
+                hasSelection = false,
+                hasComposition = true,
+            )
+        )
+    }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }

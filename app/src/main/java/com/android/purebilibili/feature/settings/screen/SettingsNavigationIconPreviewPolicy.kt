@@ -8,8 +8,33 @@ import com.android.purebilibili.core.ui.AppSemanticIconFamily
 import com.android.purebilibili.feature.home.components.BottomNavItem
 import com.android.purebilibili.feature.home.components.resolveMiuixBottomNavigationIcon
 import com.android.purebilibili.feature.home.components.resolveMiuixPreferredHomeNavigationIcon
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.*
+=======
+import com.android.purebilibili.core.ui.toCachedImageVector
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Contacts
+import top.yukonga.miuix.kmp.icon.symbol.ContactsCircle
+import top.yukonga.miuix.kmp.icon.symbol.Favorites
+import top.yukonga.miuix.kmp.icon.symbol.FavoritesFill
+import top.yukonga.miuix.kmp.icon.symbol.Folder
+import top.yukonga.miuix.kmp.icon.symbol.FolderFill
+import top.yukonga.miuix.kmp.icon.symbol.GridView
+import top.yukonga.miuix.kmp.icon.symbol.HomeScreen
+import top.yukonga.miuix.kmp.icon.symbol.Messages
+import top.yukonga.miuix.kmp.icon.symbol.MindMap
+import top.yukonga.miuix.kmp.icon.symbol.Music1
+import top.yukonga.miuix.kmp.icon.symbol.Notes
+import top.yukonga.miuix.kmp.icon.symbol.Recording
+import top.yukonga.miuix.kmp.icon.symbol.RecordingTape
+import top.yukonga.miuix.kmp.icon.symbol.Settings
+import top.yukonga.miuix.kmp.icon.symbol.Store
+import top.yukonga.miuix.kmp.icon.symbol.Tasks
+import top.yukonga.miuix.kmp.icon.symbol.TopDownloads
+import top.yukonga.miuix.kmp.icon.symbol.WorldClock
+import top.yukonga.miuix.kmp.symbol.SymbolWeights
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 private enum class SettingsNavigationIconRole {
     HOME,
@@ -100,6 +125,7 @@ internal fun resolveSettingsNavigationPreviewIcon(
 
     return when (iconFamily) {
         AppSemanticIconFamily.MIUIX -> when (role) {
+<<<<<<< HEAD
             SettingsNavigationIconRole.HOME -> if (selected) MiuixIcons.Medium.Home else MiuixIcons.Home
             SettingsNavigationIconRole.DYNAMIC -> if (selected) MiuixIcons.Medium.Messages else MiuixIcons.Messages
             SettingsNavigationIconRole.STORY -> if (selected) MiuixIcons.Medium.Recording else MiuixIcons.Recording
@@ -119,6 +145,27 @@ internal fun resolveSettingsNavigationPreviewIcon(
             SettingsNavigationIconRole.PARTITION -> if (selected) MiuixIcons.Medium.GridView else MiuixIcons.GridView
             SettingsNavigationIconRole.KNOWLEDGE -> MiuixIcons.Notes
             SettingsNavigationIconRole.TECH -> MiuixIcons.MindMap
+=======
+            SettingsNavigationIconRole.HOME -> MiuixIcons.Symbol.HomeScreen.toCachedImageVector(if (selected) SymbolWeights.Medium else SymbolWeights.Regular)
+            SettingsNavigationIconRole.DYNAMIC -> MiuixIcons.Symbol.Messages.toCachedImageVector(if (selected) SymbolWeights.Medium else SymbolWeights.Regular)
+            SettingsNavigationIconRole.STORY -> MiuixIcons.Symbol.Recording.toCachedImageVector(if (selected) SymbolWeights.Medium else SymbolWeights.Regular)
+            SettingsNavigationIconRole.HISTORY -> resolveMiuixPreferredHomeNavigationIcon(tabId, selected)
+            SettingsNavigationIconRole.LISTEN_VIDEO -> MiuixIcons.Symbol.Music1.toCachedImageVector(if (selected) SymbolWeights.Medium else SymbolWeights.Regular)
+            SettingsNavigationIconRole.PROFILE -> MiuixIcons.Symbol.ContactsCircle.toCachedImageVector()
+            SettingsNavigationIconRole.FAVORITE -> (if (selected) MiuixIcons.Symbol.FavoritesFill else MiuixIcons.Symbol.Favorites).toCachedImageVector()
+            SettingsNavigationIconRole.FAVORITE_SUBSCRIBED -> MiuixIcons.Symbol.Tasks.toCachedImageVector()
+            SettingsNavigationIconRole.LIVE -> MiuixIcons.Symbol.RecordingTape.toCachedImageVector(if (selected) SymbolWeights.Medium else SymbolWeights.Regular)
+            SettingsNavigationIconRole.WATCH_LATER -> MiuixIcons.Symbol.WorldClock.toCachedImageVector(if (selected) SymbolWeights.Medium else SymbolWeights.Regular)
+            SettingsNavigationIconRole.SETTINGS -> MiuixIcons.Symbol.Settings.toCachedImageVector(if (selected) SymbolWeights.Medium else SymbolWeights.Regular)
+            SettingsNavigationIconRole.PLUGINS -> (if (selected) MiuixIcons.Symbol.FolderFill else MiuixIcons.Symbol.Folder).toCachedImageVector()
+            SettingsNavigationIconRole.FOLLOW -> MiuixIcons.Symbol.Contacts.toCachedImageVector()
+            SettingsNavigationIconRole.POPULAR -> MiuixIcons.Symbol.TopDownloads.toCachedImageVector()
+            SettingsNavigationIconRole.ANIME -> (if (selected) MiuixIcons.Symbol.FavoritesFill else MiuixIcons.Symbol.Favorites).toCachedImageVector()
+            SettingsNavigationIconRole.GAME -> MiuixIcons.Symbol.Store.toCachedImageVector()
+            SettingsNavigationIconRole.PARTITION -> MiuixIcons.Symbol.GridView.toCachedImageVector(if (selected) SymbolWeights.Medium else SymbolWeights.Regular)
+            SettingsNavigationIconRole.KNOWLEDGE -> MiuixIcons.Symbol.Notes.toCachedImageVector()
+            SettingsNavigationIconRole.TECH -> MiuixIcons.Symbol.MindMap.toCachedImageVector()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             SettingsNavigationIconRole.SUBSCRIPTIONS -> ImageVector.vectorResource(R.drawable.ms_rss_feed_24)
         }
         AppSemanticIconFamily.MATERIAL -> ImageVector.vectorResource(

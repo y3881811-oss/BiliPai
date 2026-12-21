@@ -41,28 +41,37 @@ internal fun ChatSettingsScreen(
     val enabled = !state.isSessionControlUpdating && !state.isSessionControlLoading
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val canOpenPeerSpace = canOpenChatPeerSpace(
         sessionType = 1,
         talkerId = talkerId,
         hasSpaceProfile = state.userInfo?.hasSpaceProfile,
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     MessageAppScaffold(topBar = { AppTopBar(title = stringResource(R.string.w14_msg_chat_settings), navigationIcon = { AppIconButton(onClick = onBack) { AppIcon(rememberAppBackIcon(), stringResource(R.string.w14_back)) } }) }) { padding ->
         val scrollState = rememberScrollState()
         StatusBarScrollableContent(scrollState, enabled = !confirmBlock && !confirmIntercept)
         Column(Modifier.fillMaxSize().responsiveContentWidth().padding(padding).verticalScroll(scrollState)) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             MessageSettingRow(state.userInfo?.name ?: userName, "UID: $talkerId", onClick = { onOpenLink("bilibili://space/$talkerId") }) {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             MessageSettingRow(
                 title = state.userInfo?.name ?: userName,
                 subtitle = if (canOpenPeerSpace) "UID: $talkerId" else "",
@@ -70,9 +79,12 @@ internal fun ChatSettingsScreen(
                 onClick = { if (canOpenPeerSpace) onOpenLink("bilibili://space/$talkerId") },
             ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 PageAwareAsyncImage(
                     model = state.userInfo?.face,
                     contentDescription = stringResource(R.string.w14_avatar_cd),

@@ -9,6 +9,7 @@ import com.android.purebilibili.core.ui.adaptive.MotionTier
 /**
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
  * 来源仍挂载的容器转场复用卡片景深的来源缓存、两档静态模糊纹理与半径补偿。
 =======
  * 来源仍挂载的容器转场复用卡片景深的来源缓存、可变半径模糊纹理与半径补偿。
@@ -16,6 +17,9 @@ import com.android.purebilibili.core.ui.adaptive.MotionTier
 =======
  * 来源仍挂载的容器转场复用卡片景深的来源缓存、可变半径模糊纹理与半径补偿。
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+ * 来源仍挂载的容器转场复用卡片景深的来源缓存、可变半径模糊纹理与半径补偿。
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
  * 调用方负责缩放、圆角及遮罩；此处仅处理模糊，前景实时画面不进入缓存。
  */
 internal fun Modifier.videoCardTransitionSnapshotBlur(
@@ -43,11 +47,14 @@ internal fun Modifier.videoCardTransitionSnapshotBlur(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (frame == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
             frame.blurRadiusPx <= 0.01f || maxBlurRadiusPx <= 0.01f
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val defaultMaxBlurRadiusPx = resolveVideoCardTransitionMaxBlurRadiusPx(MotionTier.Normal, density)
         val radiusScale = if (defaultMaxBlurRadiusPx > 0.01f) {
             (maxBlurRadiusPx / defaultMaxBlurRadiusPx).coerceIn(0f, 1.25f)
@@ -62,9 +69,12 @@ internal fun Modifier.videoCardTransitionSnapshotBlur(
         if (frame == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
             effectiveBlurRadiusPx <= 0.01f
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         ) {
             if (recorded) snapshot.releaseSession()
             recorded = false
@@ -78,6 +88,7 @@ internal fun Modifier.videoCardTransitionSnapshotBlur(
                 recorded = true
             }
             refreshing = refresh
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             val cleanFrame = frame.copy(contentScale = 1f, cornerRadiusPx = 0f, shadowElevationPx = 0f)
@@ -122,6 +133,8 @@ internal fun Modifier.videoCardTransitionSnapshotBlur(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val cleanFrame = frame.copy(
                 blurRadiusPx = effectiveBlurRadiusPx,
                 contentScale = 1f,
@@ -139,9 +152,12 @@ internal fun Modifier.videoCardTransitionSnapshotBlur(
             )
             drawLayer(snapshot.contentLayer)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
     }
 }

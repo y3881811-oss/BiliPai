@@ -110,7 +110,22 @@ internal fun ForegroundMessageSyncHost(
                                 true
                             }
                         }
+<<<<<<< HEAD
                         .catch { error -> Logger.e("MessageBroadcast", "消息订阅失败，前台定期同步继续运行", error) }
+=======
+                        .catch { error ->
+                            val isGrpcCancelled = error is com.android.purebilibili.core.network.grpc.BiliGrpcException &&
+                                error.grpcStatus == "1"
+                            if (isGrpcCancelled) {
+                                Logger.w(
+                                    "MessageBroadcast",
+                                    "消息实时推送连接被取消（HTTP ${error.httpCode} / gRPC 1），已回退为前台定期同步"
+                                )
+                            } else {
+                                Logger.e("MessageBroadcast", "消息订阅失败，已回退为前台定期同步", error)
+                            }
+                        }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         .collect { refreshSignals.trySend(Unit) }
                 }
                 var previous: MessageCenterUnread? = null

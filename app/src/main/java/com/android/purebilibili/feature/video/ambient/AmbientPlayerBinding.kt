@@ -37,6 +37,7 @@ internal fun BindPlayerAmbient(
     statusBarFrame: MutableState<ImageBitmap?>? = null,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     glassFrame: MutableState<AmbientRenderFrame?>? = null,
     allowGlow: Boolean = true,
@@ -47,11 +48,17 @@ internal fun BindPlayerAmbient(
     allowGlow: Boolean = true,
     glassFeedbackVisible: Boolean = false,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    glassFrame: MutableState<AmbientRenderFrame?>? = null,
+    allowGlow: Boolean = true,
+    glassFeedbackVisible: Boolean = false,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ) {
     val context = LocalContext.current
     val presentation = LocalAmbientPresentation.current ?: return
     val controller = LocalAmbientController.current ?: return
     val settings by SettingsManager.getVideoAmbientSettings(context).collectAsStateWithLifecycle(AmbientSettings())
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     val environment = rememberAmbientEnvironment(settings.enabled || statusBar)
@@ -61,6 +68,9 @@ internal fun BindPlayerAmbient(
 =======
     val environment = rememberAmbientEnvironment((allowGlow && settings.enabled) || statusBar || glassFrame != null)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val environment = rememberAmbientEnvironment((allowGlow && settings.enabled) || statusBar || glassFrame != null)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     // 分栏和独立播放器不属于 NavDisplay entry；此时由页面可见性控制采集。
     val navTransition = LocalVideoDetailNavigationTransitionScope.current
     val navigationSettled = {
@@ -115,6 +125,7 @@ internal fun BindPlayerAmbient(
     // never schedule a timer/draw just to rediscover the same texture.
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val glowAllowed = settings.enabled && !hdr && !anime4k && !environment.severe
 =======
     val glowAllowed = allowGlow && settings.enabled && !hdr && !anime4k && !environment.severe
@@ -122,6 +133,9 @@ internal fun BindPlayerAmbient(
 =======
     val glowAllowed = allowGlow && settings.enabled && !hdr && !anime4k && !environment.severe
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val glowAllowed = allowGlow && settings.enabled && !hdr && !anime4k && !environment.severe
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val motionAllowed = com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current &&
         !com.android.purebilibili.core.ui.LocalSystemReduceMotion.current
     val visualActive = com.android.purebilibili.core.ui.rememberVisualWorkActive()
@@ -132,9 +146,12 @@ internal fun BindPlayerAmbient(
     val latestStatusBarSampling = rememberUpdatedState(statusBarSampling)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val glassTarget = glassFrame?.takeIf {
         surface is SurfaceView && !hdr && !anime4k && !environment.severe &&
             foreground && visualActive && !excluded && !transitioning && firstFrameReady && surfaceAvailable
@@ -151,9 +168,12 @@ internal fun BindPlayerAmbient(
         onDispose { glassTarget?.value = null }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val surfaceObservationActive = visualActive && motionAllowed && foreground && !excluded &&
         (glowAllowed || statusBarSampling)
     DisposableEffect(surface, surfaceObservationActive) {
@@ -192,6 +212,7 @@ internal fun BindPlayerAmbient(
         var wasStatusBarSampling = false
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         snapshotFlow { recoveryReady.value() to latestStatusBarSampling.value }.collect { (ready, sampling) ->
             if (ready && !wasReady) {
                 refresh++
@@ -209,6 +230,8 @@ internal fun BindPlayerAmbient(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         var previousGlass: MutableState<AmbientRenderFrame?>? = null
         snapshotFlow { Triple(recoveryReady.value(), latestStatusBarSampling.value, latestGlassTarget.value) }
             .collect { (ready, sampling, glass) ->
@@ -229,9 +252,12 @@ internal fun BindPlayerAmbient(
     val active = surfaceAvailable && visualActive && foreground && !excluded && !transitioning &&
         firstFrameReady && (glowAllowed || statusBarSampling || glassTarget != null)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     LaunchedEffect(seekSettlesAt) {
         seekReady = false
         delay((seekSettlesAt - android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L))
@@ -240,6 +266,7 @@ internal fun BindPlayerAmbient(
     val latestPolicy = rememberUpdatedState {
         val moving = transitioning || !navigationSettled()
         AmbientRunPolicy(active && !moving && seekReady, glowAllowed, playing && motionAllowed,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             settings.powerSaving || environment.saving, refresh, diagnosticLogging)
@@ -254,6 +281,8 @@ internal fun BindPlayerAmbient(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             saving, refresh, diagnosticLogging,
             glass = latestGlassTarget.value != null,
             interactionRateHz = interactionRate,
@@ -263,9 +292,12 @@ internal fun BindPlayerAmbient(
     val readSurfaceBoundsInWindow = remember(surface, surfaceLocation) {
         {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             surface?.takeIf { it.isAttachedToWindow && it.width > 0 && it.height > 0 }?.let {
                 it.getLocationInWindow(surfaceLocation)
                 androidx.compose.ui.geometry.Rect(
@@ -276,9 +308,12 @@ internal fun BindPlayerAmbient(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
     DisposableEffect(playerView, surface, presentation, readSurfaceBoundsInWindow) {
         val layoutListener = android.view.View.OnLayoutChangeListener { _, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
@@ -312,9 +347,12 @@ internal fun BindPlayerAmbient(
         presentation.visibilityGate = { !transitioning && navigationSettled() }
         presentation.videoBoundsInWindow = readSurfaceBoundsInWindow
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         presentation.opacity = settings.opacity
         presentation.aspectRatio = width.coerceAtLeast(1).toFloat() / height.coerceAtLeast(1)
     }
@@ -330,6 +368,7 @@ internal fun BindPlayerAmbient(
                 height,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 onFrame = statusBarFrame?.let { frame ->
                     { sample: ImageBitmap? ->
                         // 临时取帧失败时保留本集最后一张状态栏采样，避免来回切回封面。
@@ -337,6 +376,8 @@ internal fun BindPlayerAmbient(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 onFrame = { sample ->
                     // 氛围光、状态栏和玻璃只共用一次 PixelCopy。失败时保留本集状态栏底图。
                     if (sample != null && latestStatusBarSampling.value) statusBarFrame?.value = sample
@@ -348,9 +389,12 @@ internal fun BindPlayerAmbient(
                             frame
                         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     }
                 },
             ) { latestPolicy.value() }
@@ -364,9 +408,12 @@ internal fun BindPlayerAmbient(
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 // 只在视频玻璃菜单或手势提示可见时观察帧率，避免接管播放器的逐帧回调。
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
@@ -392,6 +439,9 @@ private fun rememberGlassPlaybackRate(player: Player, quality: Int): Float {
     return current
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120

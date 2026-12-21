@@ -76,6 +76,7 @@ import kotlinx.coroutines.delay
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.runBlocking
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -83,6 +84,8 @@ import kotlinx.coroutines.runBlocking
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -113,6 +116,7 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             "theme_cache",
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -122,6 +126,9 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 =======
             "theme_cache",
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            "theme_cache",
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
     }
 
@@ -136,9 +143,13 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
     private val backgroundImageTrimListener = object : BackgroundManager.BackgroundStateListener {
         override fun onEnterBackground() {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             com.android.purebilibili.core.plugin.bpx.BpxDevServer.stop()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            com.android.purebilibili.core.plugin.bpx.BpxDevServer.stop()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             if (!WebHostBridgeProvider.hasVisibleWebWindow) trimAfterAppBackgrounded()
         }
 
@@ -165,9 +176,12 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     internal fun onBackgroundPipEnded() {
         // 小窗可能跨过原深度回收时点。退出后复核网页和窗口状态，前台恢复仍会取消任务。
         if (StartupRecovery.isRecoveryMode || !releaseBackgroundPageImages()) return
@@ -175,9 +189,12 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     internal fun onWebHostVisibilityChanged(visible: Boolean) {
         webWindowBackgroundJob?.cancel()
         if (visible) {
@@ -226,6 +243,7 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
             val shouldEvictIdleConnections = kotlinx.coroutines.withContext(Dispatchers.Main.immediate) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 if (!BackgroundManager.isInBackground || WebHostBridgeProvider.hasVisibleWebWindow) {
                     return@withContext false
                 }
@@ -237,6 +255,8 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 if (!canReleaseBackgroundVisuals()) return@withContext false
                 val miniPlayer = com.android.purebilibili.feature.video.player.MiniPlayerManager.getInstanceOrNull()
                 releaseTransitionVisualCaches()
@@ -244,9 +264,12 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
                 com.android.purebilibili.core.util.CardPositionManager.clear()
                 com.android.purebilibili.feature.video.screen.releaseBackgroundReturnCards()
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 _imageLoader?.memoryCache?.clear()
                 com.android.purebilibili.core.plugin.feed.PublicContentImageLoader.clearMemoryCache()
                 com.android.purebilibili.feature.video.danmaku.DanmakuSessionFactory.trimCachesForBackground(
@@ -260,6 +283,7 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
                 )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val isAudioPlaying = miniPlayer?.let { it.isActive && it.player?.isPlaying == true } ?: false
                 !isAudioPlaying
 =======
@@ -268,6 +292,9 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 =======
                 miniPlayer?.needsPlaybackConnections() != true
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                miniPlayer?.needsPlaybackConnections() != true
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             }
             if (shouldEvictIdleConnections) {
                 NetworkModule.evictIdleConnections()
@@ -297,6 +324,7 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private fun releaseBackgroundPageImages(): Boolean {
         if (!BackgroundManager.isInBackground ||
             WebHostBridgeProvider.hasVisibleWebWindow ||
@@ -306,6 +334,8 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private fun canReleaseBackgroundVisuals(): Boolean =
         BackgroundManager.isInBackground && !WebHostBridgeProvider.hasVisibleWebWindow &&
             com.android.purebilibili.feature.video.player.MiniPlayerManager.getInstanceOrNull()
@@ -314,9 +344,12 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
     private fun releaseBackgroundPageImages(): Boolean {
         if (!canReleaseBackgroundVisuals()) return false
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         releasePageImageReferences()
         imageMemoryBudget?.background()
         com.android.purebilibili.core.plugin.feed.PublicContentImageLoader.background()
@@ -339,6 +372,7 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         val diskCacheBytes = 100L * 1024 * 1024
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         // 图片使用独立调度预算；离屏预加载另行串行让位，避免大量图片同时争用带宽。
         val imageCallFactory = NetworkModule.okHttpClient.newBuilder()
             .dispatcher(
@@ -356,6 +390,10 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         // 图片使用独立连接池与调度预算、禁用 OkHttp 重复磁盘缓存，避免挤占业务 API 长连接和 32MB HTTP 缓存。
         val imageCallFactory = NetworkModule.imageOkHttpClient
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        // 图片使用独立连接池与调度预算、禁用 OkHttp 重复磁盘缓存，避免挤占业务 API 长连接和 32MB HTTP 缓存。
+        val imageCallFactory = NetworkModule.imageOkHttpClient
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         return ImageLoader.Builder(this)
             .biliImagePlaceholders(context)
             .components {
@@ -437,6 +475,7 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         AppScope.ioScope.launch { NetworkModule.prewarmNetworkSettings(this@PureApplication) }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -446,6 +485,8 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         AppScope.ioScope.launch { NetworkModule.prewarmNetworkSettings(this@PureApplication) }
         // 尽早在 IO 线程触发冷启及高频首帧必读 SP 文件的异步加载，让后续主线程读取命中内存缓存。
         AppScope.ioScope.launch {
@@ -453,9 +494,12 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
             com.android.purebilibili.core.store.danmaku.DanmakuSettingsStore
                 .startDanmakuSettingsCache(this@PureApplication)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             for (prefsName in STARTUP_PREWARM_PREFS_NAMES) {
                 getSharedPreferences(prefsName, Context.MODE_PRIVATE)
             }
@@ -497,6 +541,7 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         AppScope.ioScope.launch {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             com.android.purebilibili.core.store.ContentFilterRules.collectLocalCommentRules(this@PureApplication)
         }
@@ -507,6 +552,11 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         }
         AppScope.ioScope.launch {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            com.android.purebilibili.core.store.ContentFilterRules.collectLocalCommentRules(this@PureApplication)
+        }
+        AppScope.ioScope.launch {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             com.android.purebilibili.core.ui.observeSystemTouchFeedback(this@PureApplication)
         }
         AppScope.ioScope.launch {
@@ -570,12 +620,16 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
     private fun initializeNormalRuntime() {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         com.android.purebilibili.core.store.VideoDetailSettingsCache.get(this)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         com.android.purebilibili.core.store.VideoDetailSettingsCache.get(this)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        com.android.purebilibili.core.store.VideoDetailSettingsCache.get(this)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         fairMemoryTrimReceiver?.let { unregisterReceiver(it) }
         fairMemoryTrimReceiver = com.android.purebilibili.core.lifecycle.registerFairMemoryReceiver(
             context = this,
@@ -588,21 +642,27 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
                     com.android.purebilibili.core.plugin.feed.PublicContentImageLoader.clearMemoryCache()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     com.android.purebilibili.feature.video.danmaku.DanmakuSessionFactory.trimCachesForBackground(
                         releaseParsedData = true,
                     )
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     if (canReleaseBackgroundVisuals()) {
                         com.android.purebilibili.feature.video.danmaku.DanmakuSessionFactory.trimCachesForBackground(
                             releaseParsedData = true,
                         )
                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 }
                 com.android.purebilibili.feature.home.HomeUpAvatarCacheStore.trimMemoryForBackground()
                 releaseRebuildableMemoryCaches()
@@ -652,6 +712,7 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (PureApplicationRuntimeConfig.shouldBlockStartupForHomeVisualDefaultsMigration()) {
             runBlocking(Dispatchers.IO) {
                 SettingsShareService(this@PureApplication)
@@ -669,10 +730,13 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         AppScope.ioScope.launch {
             SettingsShareService(this@PureApplication)
                 .applyBundledDefaultIfNeeded()
             SettingsManager.ensureHomeVisualDefaults(this@PureApplication)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -680,6 +744,8 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
         startupOrchestrator.runImmediate(::runStartupTask)
         startupOrchestrator.scheduleDeferred(::runStartupTask)
@@ -731,6 +797,10 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         when (task.id) {
             "plugin_manager_context_init" -> PluginManager.initialize(this)
             "network_module_init" -> {
+<<<<<<< HEAD
+=======
+                com.android.purebilibili.feature.comment.dualengine.DualEngineRuntime.install(this)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 NetworkModule.init(
                     this,
                     com.android.purebilibili.core.network.CoreNetworkConfig(
@@ -842,6 +912,7 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         PluginManager.register(com.android.purebilibili.feature.plugin.SubscriptionFeedPlugin())
         com.android.purebilibili.core.input.gamepad.GamepadControlEngine.initialize(this)
         PluginManager.register(com.android.purebilibili.feature.plugin.GamepadControlPlugin())
+<<<<<<< HEAD
         Logger.d(PureApplicationRuntimeConfig.TAG, " Plugin system initialized with 13 built-in plugins")
 
         AppScope.ioScope.launch {
@@ -849,6 +920,13 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 =======
             com.android.purebilibili.core.plugin.bpx.BpxInstaller.ensureLoaded(this@PureApplication)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        PluginManager.register(com.android.purebilibili.feature.settings.SettingsAssistantPlugin)
+        Logger.d(PureApplicationRuntimeConfig.TAG, "Plugin system initialized")
+
+        AppScope.ioScope.launch {
+            com.android.purebilibili.core.plugin.bpx.BpxInstaller.ensureLoaded(this@PureApplication)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             com.android.purebilibili.core.plugin.json.JsonPluginManager.initialize(this@PureApplication)
             Logger.d(PureApplicationRuntimeConfig.TAG, " JSON plugin system initialized")
         }
@@ -1012,6 +1090,7 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         if (plan.releaseDerivedCaches) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             if (BackgroundManager.isInBackground) {
 =======
             if (canReleaseBackgroundVisuals()) {
@@ -1019,6 +1098,9 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 =======
             if (canReleaseBackgroundVisuals()) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            if (canReleaseBackgroundVisuals()) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 com.android.purebilibili.feature.video.danmaku.DanmakuSessionFactory.trimCachesForBackground(
                     releaseParsedData = plan.clearImageMemoryCache,
                 )
@@ -1030,6 +1112,7 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         }
 
         // 释放 OkHttp 空闲连接与 socket 缓冲；没有活跃的后台音频播放时才做。
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1051,6 +1134,8 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         // 在主线程读取播放器播放态，Socket 关闭与连接池清理派发到 IO 线程执行。
         if (plan.releaseIdleNetworkConnections) {
             val miniPlayer = com.android.purebilibili.feature.video.player.MiniPlayerManager.getInstanceOrNull()
@@ -1059,9 +1144,12 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
                     NetworkModule.evictIdleConnections()
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             }
         }
     }
@@ -1091,15 +1179,22 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         com.android.purebilibili.data.repository.DynamicRepository.clearDetailSeeds()
         com.android.purebilibili.data.repository.SponsorBlockRepository.clearCache()
         com.android.purebilibili.feature.plugin.LocalSponsorDetector.clearCache()
+<<<<<<< HEAD
         com.android.purebilibili.feature.plugin.SponsorFeedBadgeStore.clearCache()
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         com.android.purebilibili.feature.home.components.cards.trimVideoCardOnlineCountStoreForBackground()
         com.android.purebilibili.feature.audio.screen.trimMusicArtworkPaletteCacheForBackground()
         com.android.purebilibili.core.plugin.js.ExternalMediaLaunchStore.trimToSize(4)
         com.airbnb.lottie.model.LottieCompositionCache.getInstance().clear()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         com.android.purebilibili.core.plugin.bpx.BpxSandboxRuntime.clearAllCaches()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        com.android.purebilibili.core.plugin.bpx.BpxSandboxRuntime.clearAllCaches()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         com.android.purebilibili.core.plugin.web.WebSandboxClient.release()
         LogCollector.trimForBackground()
     }
@@ -1120,21 +1215,27 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         com.android.purebilibili.core.plugin.feed.PublicContentImageLoader.clearMemoryCache()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         com.android.purebilibili.feature.video.danmaku.DanmakuSessionFactory.trimCachesForBackground(
             releaseParsedData = true,
         )
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         if (canReleaseBackgroundVisuals()) {
             com.android.purebilibili.feature.video.danmaku.DanmakuSessionFactory.trimCachesForBackground(
                 releaseParsedData = true,
             )
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         com.android.purebilibili.feature.home.HomeUpAvatarCacheStore.trimMemoryForBackground()
         releaseRebuildableMemoryCaches()
         if (plan.notifyPlayerHeavyOptimization) {
@@ -1145,6 +1246,7 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
                     requestIdlePlaybackRelease = plan.requestIdlePlaybackRelease
                 )
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1161,10 +1263,15 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
         val miniPlayer = com.android.purebilibili.feature.video.player.MiniPlayerManager.getInstanceOrNull()
         if (miniPlayer?.needsPlaybackConnections() != true) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        val miniPlayer = com.android.purebilibili.feature.video.player.MiniPlayerManager.getInstanceOrNull()
+        if (miniPlayer?.needsPlaybackConnections() != true) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             AppScope.ioScope.launch {
                 NetworkModule.evictIdleConnections()
             }
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -1172,6 +1279,8 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         Logger.d(PureApplicationRuntimeConfig.TAG, "🚨 onLowMemory, cleared all caches")
     }
 
@@ -1302,6 +1411,7 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     SettingsManager.setAppIconDark(this@PureApplication, DEFAULT_APP_ICON_KEY)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -1311,6 +1421,9 @@ class PureApplication : Application(), SingletonImageLoader.Factory, ComponentCa
 =======
                     SettingsManager.setAppIconDark(this@PureApplication, DEFAULT_APP_ICON_KEY)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    SettingsManager.setAppIconDark(this@PureApplication, DEFAULT_APP_ICON_KEY)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
                     com.android.purebilibili.core.store.syncAppLauncherIcon(
                         this@PureApplication,

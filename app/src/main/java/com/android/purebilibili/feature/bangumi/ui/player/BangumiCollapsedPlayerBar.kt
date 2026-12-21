@@ -20,11 +20,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material.icons.filled.PlayArrow
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -40,12 +43,16 @@ import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppIconButton
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.AppMorphingPlayPauseIcon
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.components.AppMorphingPlayPauseIcon
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.components.AppMorphingPlayPauseIcon
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
@@ -131,6 +138,7 @@ fun BangumiCollapsedPlayerBar(
                 ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppIcon(
                         imageVector = Icons.Filled.PlayArrow,
 =======
@@ -141,6 +149,10 @@ fun BangumiCollapsedPlayerBar(
                     AppMorphingPlayPauseIcon(
                         isPlaying = isPlaying && !isCompleted,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    AppMorphingPlayPauseIcon(
+                        isPlaying = isPlaying && !isCompleted,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         contentDescription = null,
                         tint = AppContentColors.accent(),
                         modifier = Modifier.size(22.dp)

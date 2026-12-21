@@ -15,9 +15,12 @@ class AmbientFramePolicyTest {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     @Test fun glassBoostIsLimitedToVisibleConsumersAndRespectsPowerSaving() {
         val edge = ambientSampleEdge(glass = true, glow = false, saving = false)
         assertEquals(160 to 90, ambientSampleSize(1920, 1080, edge))
@@ -49,9 +52,12 @@ class AmbientFramePolicyTest {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     @Test fun defaultsAndIntervalsKeepLegacySamplingAndLimitGlow() {
         assertFalse(AmbientSettings().enabled)
         assertEquals(0.30f, AmbientSettings().opacity)
@@ -68,17 +74,48 @@ class AmbientFramePolicyTest {
     }
 
     @Test fun largeChangesUseShortTransitionsWithoutHardSwitching() {
+<<<<<<< HEAD
         assertEquals(120L, ambientTransitionMs(0.005f))
         assertEquals(80L, ambientTransitionMs(0.12f))
         assertEquals(48L, ambientTransitionMs(0.40f))
+=======
+        assertEquals(180L, ambientTransitionMs(0.005f))
+        assertEquals(140L, ambientTransitionMs(0.12f))
+        assertEquals(96L, ambientTransitionMs(0.40f))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val analyzer = AmbientFrameAnalyzer()
         val dark = IntArray(96 * 54) { 0xff000000.toInt() }
         analyzer.analyze(dark, 96, 54, 0)
         assertEquals(120L, analyzer.transitionMs)
         analyzer.analyze(IntArray(dark.size) { 0xffffffff.toInt() }, 96, 54, 125)
+<<<<<<< HEAD
         assertEquals(48L, analyzer.transitionMs)
         analyzer.analyze(IntArray(dark.size) { 0xffffffff.toInt() }, 96, 54, 250)
         assertEquals(120L, analyzer.transitionMs)
+=======
+        assertEquals(96L, analyzer.transitionMs)
+        analyzer.analyze(IntArray(dark.size) { 0xffffffff.toInt() }, 96, 54, 250)
+        assertEquals(180L, analyzer.transitionMs)
+    }
+
+    @Test fun establishedCropUsesHysteresisToAvoidBorderJitter() {
+        val analyzer = AmbientFrameAnalyzer()
+        val width = 96; val height = 54
+        val solidBars = IntArray(width * height) {
+            if (it / width < 8 || it / width >= 46) 0xff000000.toInt() else 0xffffffff.toInt()
+        }
+        val expected = AmbientCrop(0, 8, width, 46)
+        analyzer.analyze(solidBars, width, height, 0)
+        analyzer.analyze(solidBars, width, height, 1000)
+        assertEquals(expected, analyzer.analyze(solidBars, width, height, 2000))
+        // 亮度 16（介于进入阈值 12 和保持阈值 18 之间）不应导致已确立的黑边抖回全帧。
+        val nearThresholdBars = IntArray(width * height) {
+            if (it / width < 8 || it / width >= 46) 0xff101010.toInt() else 0xffffffff.toInt()
+        }
+        analyzer.analyze(nearThresholdBars, width, height, 3000)
+        analyzer.analyze(nearThresholdBars, width, height, 4000)
+        assertEquals(expected, analyzer.analyze(nearThresholdBars, width, height, 5000))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     @Test fun barsRequireThreeDetectionsAndDarkSceneCannotChangeCrop() {
@@ -113,5 +150,11 @@ class AmbientFramePolicyTest {
         val blurred = analyzer.blur(pixels, w, h, AmbientCrop(0, 8, w, h))
         assertEquals(0xff0000ff.toInt(), blurred[10])
         assertEquals(0xffff8800.toInt(), blurred[85])
+<<<<<<< HEAD
+=======
+        // σ=6 spreads a sharp center boundary far enough that nearby pixels blend smoothly.
+        val nearBoundaryRed = (blurred[w / 2 - 4] shr 16) and 255
+        assertTrue(nearBoundaryRed in 20..200, "expected blended red channel near boundary, got $nearBoundaryRed")
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 }

@@ -37,10 +37,13 @@ internal fun ContentFilterSnapshot.keepsVideo(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun recordFilteredVideo(item: VideoItem, reason: ContentFilterReason, pluginName: String = "") {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun recordFilteredVideo(
     item: VideoItem,
     reason: ContentFilterReason,
@@ -48,9 +51,12 @@ internal fun recordFilteredVideo(
     matchedRule: String = "",
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     recordFilteredVideo(
         bvid = item.bvid,
         aid = item.aid.takeIf { it > 0L } ?: item.id,
@@ -61,12 +67,16 @@ internal fun recordFilteredVideo(
         authorMid = item.owner.mid,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         matchedRule = matchedRule,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         matchedRule = matchedRule,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        matchedRule = matchedRule,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     )
 }
 

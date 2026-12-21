@@ -35,12 +35,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.rememberCoroutineScope
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.compose.runtime.rememberCoroutineScope
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.runtime.rememberCoroutineScope
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -58,23 +62,30 @@ import androidx.compose.ui.geometry.lerp as lerpRect
 import androidx.compose.ui.graphics.Brush
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.graphics.Color
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.GraphicsContext
 import androidx.compose.ui.graphics.ImageBitmap
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TransformOrigin
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 import androidx.compose.ui.graphics.drawscope.scale
@@ -91,6 +102,8 @@ import androidx.compose.ui.unit.Dp
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -112,14 +125,18 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import com.android.purebilibili.BuildConfig
 import com.android.purebilibili.core.ui.adaptive.MotionTier
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -166,6 +183,8 @@ internal fun sharedCardMotion(timing: CardMotionTiming, returning: Boolean): Nav
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.transition.CardMotionTiming
 import com.android.purebilibili.core.ui.transition.NavigationLandingAxis
 import com.android.purebilibili.core.ui.transition.NavigationReturnLandingImpulse
@@ -285,9 +304,12 @@ internal fun sharedCardMotion(timing: CardMotionTiming, returning: Boolean): Nav
     cancel = NavSettleSpec.Spring(dampingRatio = 1f, stiffness = 520f, visibilityThreshold = 0.002f),
 )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 /** 导航层保留手势和背景模糊，条目与页面的边界由 Compose 共享转场绘制。 */
 internal class SettingsSharedContainerTransition(
@@ -299,6 +321,7 @@ internal class SettingsSharedContainerTransition(
     private val realtimeBlurEnabled: Boolean,
     private val blurMotionTier: () -> MotionTier,
     val navigationControlFallback: Boolean = false,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     val scaleDestinationToWidth: Boolean = navigationControlFallback,
@@ -334,14 +357,19 @@ internal class SettingsSharedContainerTransition(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val scaleDestinationToWidth: Boolean = true,
     val cardTiming: CardMotionTiming? = null,
     val videoHeroMotionSpec: VideoHeroMotionSpec? = null,
     private val freeDragPreview: Boolean = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private val returning: () -> Boolean = { false },
 ) : NavTransition {
     override val preparesEnterFrame = true
@@ -349,11 +377,14 @@ internal class SettingsSharedContainerTransition(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private val enterMotion = cardTiming?.let { sharedCardMotion(it, false) } ?: run {
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     internal val morphSprings: VideoCardMorphSpringSet? =
         if (videoHeroMotionSpec != null && !videoHeroMotionSpec.reducedMotion) {
             VideoCardMorphSprings.forHeroMotionSpec(videoHeroMotionSpec)
@@ -364,9 +395,12 @@ internal class SettingsSharedContainerTransition(
         resolveVideoHeroNavMotion(videoHeroMotionSpec, returning = false)
     } else timing?.let { sharedCardMotion(it, false) } ?: run {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val settle = NavSettleSpec.Spring(stiffness = 500f, visibilityThreshold = 0.0005f)
         NavMotion(
             programmatic = settle,
@@ -374,6 +408,7 @@ internal class SettingsSharedContainerTransition(
             cancel = NavSettleSpec.Spring(stiffness = 700f, visibilityThreshold = 0.0005f),
         )
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -385,6 +420,8 @@ internal class SettingsSharedContainerTransition(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private val returnMotion = if (videoHeroMotionSpec != null) {
         resolveVideoHeroNavMotion(videoHeroMotionSpec, returning = true)
     } else timing?.let { sharedCardMotion(it, true) }
@@ -406,13 +443,17 @@ internal class SettingsSharedContainerTransition(
     override val motion: NavMotion
         get() = if (exit != null && returning()) exit else entry
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     override fun scrimFraction(scope: NavTransitionScope): Float = 0f
 
     override fun Modifier.transformEntry(scope: NavTransitionScope): Modifier =
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         navigationBlurBlend {
@@ -479,6 +520,8 @@ internal fun SettingsSharedTransitionLayout(enabled: Boolean, content: @Composab
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         navigationBlurBlend(
             freezeOpaqueSource = true,
             frameProvider = {
@@ -545,9 +588,12 @@ internal fun SettingsSharedTransitionLayout(
     // 根级 SharedTransitionLayout / LookaheadScope，避免首页滚动与详情布局重复跑 Lookahead 通道。
     content()
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }
 
 internal data class DeterministicSharedContainerGeometry(
@@ -567,12 +613,16 @@ internal data class DeterministicSharedContainerAlpha(
     val sourceCardHidden: Boolean,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val useSourceSnapshot: Boolean = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     val useSourceSnapshot: Boolean = true,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val useSourceSnapshot: Boolean = true,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 )
 
 private fun smoothstep(edge0: Float, edge1: Float, x: Float): Float {
@@ -582,9 +632,12 @@ private fun smoothstep(edge0: Float, edge1: Float, x: Float): Float {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private val DETACHED_FLOATING_CORNER_FLOOR_DP = 18.dp
 
 /**
@@ -1342,9 +1395,12 @@ internal fun resolveSimpleVideoCardInfoRect(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /**
  * 纯几何容器插值：完全由导航深度 open ∈ [0, 1] 与实测来源矩形决定，
  * 不依赖 Lookahead/MFR 状态机，避免详情页折叠或切 Tab 后返回路线漂移。
@@ -1357,6 +1413,7 @@ internal fun resolveDeterministicSharedContainerGeometry(
     scaleDestinationToWidth: Boolean,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): DeterministicSharedContainerGeometry {
     val w = destinationWidth.coerceAtLeast(1f)
     val h = destinationHeight.coerceAtLeast(1f)
@@ -1365,6 +1422,8 @@ internal fun resolveDeterministicSharedContainerGeometry(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     returning: Boolean = false,
     staggerAxes: Boolean = false,
     positionProgress: Float = open,
@@ -1403,9 +1462,12 @@ internal fun resolveDeterministicSharedContainerGeometry(
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val outerScaleX = (current.width / w).coerceAtLeast(0.01f)
     val outerScaleY = (current.height / h).coerceAtLeast(0.01f)
     return if (scaleDestinationToWidth) {
@@ -1433,6 +1495,7 @@ internal fun resolveDeterministicSharedContainerGeometry(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 private fun freeDragSnapshotAlpha(remaining: Float, live: Boolean): Float =
     if (live) 1f - smoothstep(0.10f, 0.36f, remaining) else 1f - smoothstep(0.80f, 1f, remaining)
@@ -1443,24 +1506,35 @@ private fun freeDragSnapshotAlpha(remaining: Float, live: Boolean): Float =
     if (live) 1f - smoothstep(0.10f, 0.36f, remaining) else 1f - smoothstep(0.80f, 1f, remaining)
 
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+private fun freeDragSnapshotAlpha(remaining: Float, live: Boolean): Float =
+    if (live) 1f - smoothstep(0.10f, 0.36f, remaining) else 1f - smoothstep(0.80f, 1f, remaining)
+
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun resolveDeterministicSharedContainerAlpha(
     open: Float,
     returning: Boolean,
     hasSourceOverlay: Boolean = true,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     committedReturn: Boolean = false,
     liveVideoTextureActive: Boolean = false,
     relatedHorizontal: Boolean = false,
     contentOpen: Float = open,
     freeDrag: Boolean = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ): DeterministicSharedContainerAlpha {
     val t = open.coerceIn(0f, 1f)
     if (!hasSourceOverlay) {
@@ -1472,12 +1546,16 @@ internal fun resolveDeterministicSharedContainerAlpha(
                 contentAlpha = 1f,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 useSourceSnapshot = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                 useSourceSnapshot = false,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                useSourceSnapshot = false,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 sourceOverlayAlpha = 0f,
                 sourceCardHidden = t > 0.08f,
             )
@@ -1487,17 +1565,22 @@ internal fun resolveDeterministicSharedContainerAlpha(
                 contentAlpha = 1f,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 useSourceSnapshot = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                 useSourceSnapshot = false,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                useSourceSnapshot = false,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 sourceOverlayAlpha = 0f,
                 sourceCardHidden = t > 0.14f,
             )
         }
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     // 展开 0..0.22 完整展示来源卡片并遮住加载骨架，0.22..0.50 平滑切到详情页；
@@ -1521,6 +1604,8 @@ internal fun resolveDeterministicSharedContainerAlpha(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     if (freeDrag && returning) {
         // 已出画的纹理一直保留到封面完全覆盖，静态路径仍在返回首段交接。
         val shellVisible = t > SHARED_CONTAINER_VISIBLE_START
@@ -1556,9 +1641,12 @@ internal fun resolveDeterministicSharedContainerAlpha(
         sourceOverlayAlpha = 1f - contentAlpha,
         sourceCardHidden = shellVisible,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     )
 }
 
@@ -1566,6 +1654,7 @@ internal fun isDeterministicSharedSourceCardHidden(
     bounds: SettingsSharedContainerBounds,
 ): Boolean {
     val scope = bounds.navigationScope.value
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     val morphing = isDeterministicSharedContainerMorphing(
@@ -1579,15 +1668,20 @@ internal fun isDeterministicSharedSourceCardHidden(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val morphing = scope.isSharedContainerMorphing()
     if (!morphing) return false
     val openFraction = (1f + scope.relativeDepth.coerceAtMost(0f)).coerceIn(0f, 1f)
     if (scope.isRemoving && openFraction <= SHARED_CONTAINER_VISIBLE_START) return false
     if (bounds.freeDragHidesSourceCard(scope)) return true
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     return bounds.resolveAlphas(scope, openFraction).sourceCardHidden
 }
 
@@ -1680,9 +1774,12 @@ private class DeterministicSharedContainerShapeCache {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 // 导航时钟由整栈共享。子页回到卡片后深度可能越过 0，仍在栈中的父页
 // 不应把子页的提交弹簧当作自己退场。Pop 分类会保留到下一次变栈，不能阻止新的手势。
 internal fun NavTransitionScope.isSharedReturnReceiver(): Boolean {
@@ -1706,15 +1803,19 @@ internal fun NavTransitionScope.isSharedContainerMorphing(): Boolean =
     )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun isDeterministicSharedContainerMorphing(
     relativeDepth: Float,
     isRunning: Boolean,
     isRemoving: Boolean,
     gestureActive: Boolean,
 ): Boolean {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     // 被更深一层页面覆盖的父页（relativeDepth > 0 且未离场）不参与自身壳形变。
@@ -1729,15 +1830,23 @@ internal fun isDeterministicSharedContainerMorphing(
     // 避免同一个手势同时带动父子两层的平移与旋转。
     if (relativeDepth > 0f) return false
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    // 连续返回时父页也可能已标记离场。子页仍在上方时只画被覆盖的背景，
+    // 避免同一个手势同时带动父子两层的平移与旋转。
+    if (relativeDepth > 0f) return false
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val openFraction = (1f + relativeDepth.coerceAtMost(0f)).coerceIn(0f, 1f)
     return isRunning || isRemoving || gestureActive || openFraction < SHARED_CONTAINER_FULLY_OPEN
 }
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal data class DeterministicSharedContainerFrame(
     val openFraction: Float,
     val cornerProgress: Float,
@@ -1753,9 +1862,12 @@ internal data class DeterministicSharedContainerFrame(
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal class SettingsSharedContainerBounds(
     val origin: SettingsSharedContainerOrigin,
     val destinationZIndex: Float,
@@ -1770,12 +1882,15 @@ internal class SettingsSharedContainerBounds(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val captureGeneration = origin.captureGeneration
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private val morphPhysics = VideoCardMorphPhysics()
     private val freeDragController = SharedContainerFreeDragController()
 
@@ -2028,13 +2143,17 @@ internal class SettingsSharedContainerBounds(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     var sourcePlaced by mutableStateOf(false)
     var destinationPlaced by mutableStateOf(false)
     var destinationCorners by mutableStateOf(WindowCornerRadii())
     var hasOpened: Boolean = false
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     var returnFallbackReported: Boolean = false
@@ -2046,19 +2165,25 @@ internal class SettingsSharedContainerBounds(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     var landingDispatched: Boolean = false
     var returnFallbackReported: Boolean = false
     private var entryUsesFallback = false
     private var returnUsesFallback = false
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val clipShape = settingsSharedContainerShape(origin, open) { destinationCorners }
 
     val isMorphing: Boolean
         get() = if (deterministicGeometry) {
             val scope = navigationScope.value
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             isDeterministicSharedContainerMorphing(
@@ -2073,6 +2198,9 @@ internal class SettingsSharedContainerBounds(
 =======
             scope.isSharedContainerMorphing()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            scope.isSharedContainerMorphing()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         } else {
             transition != null && transition.currentState != transition.targetState
         }
@@ -2080,6 +2208,7 @@ internal class SettingsSharedContainerBounds(
     fun usesReturnCurve(scope: NavTransitionScope, openFraction: Float): Boolean {
         // 展开途中返回或取消手势时沿原叠化曲线往返，避免同一深度下内容、快照和底色突然换挡。
         // 只有展开至全屏、两条曲线都已交给页面绘制时，才启用完整返回的叠化节奏。
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2093,15 +2222,20 @@ internal class SettingsSharedContainerBounds(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         if (openFraction >= SHARED_CONTAINER_FULLY_OPEN && !scope.isRemoving) {
             hasOpened = true
             landingDispatched = false
             returnUsesFallback = false
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         return hasOpened
     }
 
@@ -2111,6 +2245,7 @@ internal class SettingsSharedContainerBounds(
         sourceOverlayAvailable: Boolean = origin.hasActiveSourceOverlay(this),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         liveVideoTextureActive: Boolean = false,
         contentOpen: Float = openFraction,
@@ -2121,12 +2256,18 @@ internal class SettingsSharedContainerBounds(
         contentOpen: Float = openFraction,
         freeDrag: Boolean = false,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        liveVideoTextureActive: Boolean = false,
+        contentOpen: Float = openFraction,
+        freeDrag: Boolean = false,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     ): DeterministicSharedContainerAlpha {
         val returning = usesReturnCurve(scope, openFraction)
         // 详情已经开始显现时，迟到的来源快照不能把封面和正文切回入场遮罩。
         if (!returning && openFraction > SHARED_CONTAINER_VISIBLE_START && !sourceOverlayAvailable) {
             entryUsesFallback = true
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2149,6 +2290,8 @@ internal class SettingsSharedContainerBounds(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         // 已进入返回交接区才缺失快照时，本次手势沿无快照曲线收尾。
         // 取消回到完整页面后解锁，下一次返回仍可使用重建好的来源。
         val handoffStart = when {
@@ -2174,9 +2317,12 @@ internal class SettingsSharedContainerBounds(
             liveVideoTextureActive = liveVideoTextureActive,
             relatedHorizontal = origin.videoCardSourceLayout == VideoCardSourceLayout.SIDE_BY_SIDE,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
     }
 
@@ -2199,6 +2345,7 @@ internal class SettingsSharedContainerBounds(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private data class SharedContainerSeekSnapshot(
     val fraction: Float,
     val running: Boolean,
@@ -2210,6 +2357,8 @@ private data class SharedContainerSeekSnapshot(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 @Composable
 internal fun settingsSharedContainerDestination(
     origin: SettingsSharedContainerOrigin,
@@ -2217,6 +2366,7 @@ internal fun settingsSharedContainerDestination(
     color: Color,
     destinationZIndex: Float = 0f,
     scaleDestinationToWidth: Boolean = false,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     deterministicGeometry: Boolean = false,
@@ -2228,6 +2378,8 @@ internal fun settingsSharedContainerDestination(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     opaqueSourceBacking: Boolean = !scaleDestinationToWidth,
     cardTiming: CardMotionTiming? = null,
     morphSprings: VideoCardMorphSpringSet? = null,
@@ -2239,13 +2391,17 @@ internal fun settingsSharedContainerDestination(
     motionTier: () -> MotionTier = { MotionTier.Normal },
     reducedMotion: Boolean = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ): Modifier {
     val latestScope = rememberUpdatedState(navScope)
     val view = LocalView.current
     val activity = LocalActivity.current
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     if (deterministicGeometry) {
@@ -2286,6 +2442,8 @@ internal fun settingsSharedContainerDestination(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val motionDurationScale = rememberCoroutineScope().coroutineContext[MotionDurationScale]
     val isVideoMediaCard = origin.sourceIdentity is VideoCardSharedIdentity ||
         origin.videoCardSourceLayout != null ||
@@ -2328,9 +2486,12 @@ internal fun settingsSharedContainerDestination(
     val glassRimCache = remember(bounds) { SharedContainerGlassRimCache() }
     return Modifier
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             .onGloballyPositioned {
                 bounds.destinationPlaced = true
                 bounds.destinationCorners = resolveWindowCornerRadii(
@@ -2341,6 +2502,7 @@ internal fun settingsSharedContainerDestination(
             }
             .graphicsLayer {
                 val scope = latestScope.value
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 val openFraction = (1f + scope.relativeDepth.coerceAtMost(0f)).coerceIn(0f, 1f)
@@ -2355,6 +2517,8 @@ internal fun settingsSharedContainerDestination(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 val isReduced = reducedMotion || motionTier() == MotionTier.Reduced
                 val frame = bounds.resolveDeterministicFrame(
                     scope = scope,
@@ -2412,13 +2576,17 @@ internal fun settingsSharedContainerDestination(
                 if (!frame.morphing) {
                     dragState.reset()
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     scaleX = 1f
                     scaleY = 1f
                     translationX = 0f
                     translationY = 0f
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                     alpha = 1f
@@ -2433,6 +2601,8 @@ internal fun settingsSharedContainerDestination(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     rotationZ = 0f
                     alpha = 1f
                     clip = false
@@ -2445,9 +2615,12 @@ internal fun settingsSharedContainerDestination(
                     dragState.reset()
                     val returning = frame.useReturnCurve || scope.isRemoving || scope.gesture != null ||
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         scope.change == NavChange.Pop || scope.change is NavChange.MultiPop ||
                         scope.settle?.phase == NavSettlePhase.Commit || scope.settle?.phase == NavSettlePhase.Cancel
                     if (returning && !bounds.returnFallbackReported) {
@@ -2457,6 +2630,7 @@ internal fun settingsSharedContainerDestination(
                             origin.coordinates?.isAttached != true &&
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 origin.capturedHostSize != androidx.compose.ui.unit.IntSize(
 =======
                                 origin.capturedHostSize != IntSize(
@@ -2464,6 +2638,9 @@ internal fun settingsSharedContainerDestination(
 =======
                                 origin.capturedHostSize != IntSize(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                origin.capturedHostSize != IntSize(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                     size.width.toInt(),
                                     size.height.toInt(),
                                 ) -> "cross_orientation_or_resized"
@@ -2479,6 +2656,7 @@ internal fun settingsSharedContainerDestination(
                     scaleY = 1f
                     translationX = 0f
                     translationY = 0f
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                     alpha = openFraction
@@ -2519,6 +2697,8 @@ internal fun settingsSharedContainerDestination(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     rotationZ = 0f
                     alpha = openFraction
                     clip = false
@@ -2583,14 +2763,18 @@ internal fun settingsSharedContainerDestination(
                     ambientShadowColor = Color.Black.copy(alpha = 0.20f)
                     spotShadowColor = Color.Black.copy(alpha = 0.26f)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 }
             }
             .then(wallpaperBacking)
             .drawWithContent {
                 val scope = latestScope.value
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 val openFraction = (1f + scope.relativeDepth.coerceAtMost(0f)).coerceIn(0f, 1f)
@@ -2617,6 +2801,8 @@ internal fun settingsSharedContainerDestination(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 val isReduced = reducedMotion || motionTier() == MotionTier.Reduced
                 val frame = bounds.resolveDeterministicFrame(
                     scope = scope,
@@ -2638,13 +2824,17 @@ internal fun settingsSharedContainerDestination(
                 val hasValidSource = geometry != null
                 val useReturnCurve = frame.useReturnCurve
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 val sourceLayer = origin.capturedSourceLayer
                 val sourceBitmap = origin.capturedSourceBitmap
                 val layerWidth = origin.capturedSourceLayerWidth
                 val layerHeight = origin.capturedSourceLayerHeight
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 val alphas = bounds.resolveAlphas(
@@ -2689,6 +2879,8 @@ internal fun settingsSharedContainerDestination(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 val alphas = frame.alphas
                 val hasActiveSourceOverlay = alphas.sourceOverlayAlpha > 0f
                 // 贴近落槽交接帧（containerAlpha == 0f）跳过飞行壳底色与源层绘制，避免与刚显形的真卡双层叠加；
@@ -2750,15 +2942,19 @@ internal fun settingsSharedContainerDestination(
                         )
                     } else if (alphas.sourceOverlayAlpha > 0.001f) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         val uniformScaleX = size.width / layerWidth
                         val uniformScaleY = (geometry.outerScaleX / geometry.outerScaleY) * uniformScaleX
                         // 交接中段容器仍高于等宽缩放后的源卡：在源卡底边向下铺柔和底色渐变，
                         // 承接源卡底角并遮住下方残余的详情列表，消除硬横线断层；贴近落槽时自动收零。
                         val sourceBottomY = (layerHeight * uniformScaleY).coerceIn(0f, size.height)
                         val remainingHeight = size.height - sourceBottomY
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                         if (remainingHeight > 1f) {
@@ -2771,6 +2967,8 @@ internal fun settingsSharedContainerDestination(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         if (!frame.freeDragActive && remainingHeight > 1f) {
                             val bridgeAlpha = smoothstep(0.001f, 0.12f, backingOpen) * alphas.sourceOverlayAlpha
                             if (bridgeAlpha > 0.001f) {
@@ -2779,9 +2977,12 @@ internal fun settingsSharedContainerDestination(
                                 val bridgeColor = lerp(origin.color, color, backingOpen)
                                 val solidColor = bridgeColor.copy(alpha = bridgeColor.alpha * bridgeAlpha * backingOpacity)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 val stop = ((sourceBottomY - bridgeTop) / (size.height - bridgeTop).coerceAtLeast(1f))
                                     .coerceIn(0f, 1f)
                                 drawRect(
@@ -2803,6 +3004,7 @@ internal fun settingsSharedContainerDestination(
                             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         } else if (sourceLayer != null) {
 <<<<<<< HEAD
 =======
@@ -2819,10 +3021,16 @@ internal fun settingsSharedContainerDestination(
                             // 硬件画布记录图层引用，回放前复位 alpha 会让中间帧重新变成不透明。
                             // 此层只供飞行快照使用，来源重新录制时再恢复为 1。
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                        } else if (sourceLayer != null && !sourceLayer.isReleased) {
+                            // 硬件画布记录图层引用，回放前复位 alpha 会让中间帧重新变成不透明。
+                            // 此层只供飞行快照使用，来源重新录制时再恢复为 1。
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             sourceLayer.alpha = alphas.sourceOverlayAlpha
                             scale(scaleX = uniformScaleX, scaleY = uniformScaleY, pivot = Offset.Zero) {
                                 drawLayer(sourceLayer)
                             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2832,6 +3040,8 @@ internal fun settingsSharedContainerDestination(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         }
                     }
                     val rimAlpha = resolveSharedContainerGlassRimAlpha(
@@ -2874,15 +3084,19 @@ internal fun settingsSharedContainerDestination(
                                 strokeWidthPx = 0.75.dp.toPx(),
                             )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         }
                     }
                 }
             }
             .graphicsLayer {
                 val scope = latestScope.value
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 val openFraction = (1f + scope.relativeDepth.coerceAtMost(0f)).coerceIn(0f, 1f)
@@ -3004,6 +3218,8 @@ private fun Transition<Boolean>.settingsVisibilityScope(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 val isReduced = reducedMotion || motionTier() == MotionTier.Reduced
                 val frame = bounds.resolveDeterministicFrame(
                     scope = scope,
@@ -3034,13 +3250,17 @@ private fun Transition<Boolean>.settingsVisibilityScope(
                 alpha = frame.alphas.contentAlpha
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }
 
 private fun SettingsSharedContainerOrigin.hasActiveSourceOverlay(
     bounds: SettingsSharedContainerBounds,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 ): Boolean = sharedBounds === bounds &&
@@ -3186,15 +3406,20 @@ internal fun settingsSharedContainerBounds(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ): Boolean {
     if (sharedBounds !== bounds) return false
     val layer = capturedSourceLayer
     val hasSnapshot = (layer != null && !layer.isReleased) || capturedSourceBitmap != null
     return hasSnapshot && capturedSourceLayerWidth > 1f && capturedSourceLayerHeight > 1f
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }
 
 internal fun settingsSharedContainerShape(
@@ -3209,10 +3434,13 @@ internal fun settingsSharedContainerShape(
                 val end = destination(destinationCorners())
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 return start + (end - start) * open.value
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 val floatingFloor = with(density) { DETACHED_FLOATING_CORNER_FLOOR_DP.toPx() }
                 return resolveDetachedContainerCornerRadiusPx(
                     sourcePx = start,
@@ -3221,9 +3449,12 @@ internal fun settingsSharedContainerShape(
                     floatingFloorPx = floatingFloor,
                 )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             }
         }
     return AbsoluteRoundedCornerShape(

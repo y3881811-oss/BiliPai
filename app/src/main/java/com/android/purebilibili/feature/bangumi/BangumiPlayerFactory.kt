@@ -12,6 +12,7 @@ import com.android.purebilibili.core.player.withDynamicScheduling
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.state.applyAppPlaybackDefaults
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -21,6 +22,9 @@ import com.android.purebilibili.feature.video.state.applyAppPlaybackDefaults
 =======
 import com.android.purebilibili.feature.video.state.applyAppPlaybackDefaults
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.feature.video.state.applyAppPlaybackDefaults
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.feature.video.state.createVideoLoadControl
 
 /** 播放器构造与页面绑定分离；构造可放到后台，绑定和起播仍在主线程。 */
@@ -39,6 +43,7 @@ internal fun buildBangumiPlayer(context: Context): ExoPlayer =
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         .applyAppPlaybackDefaults(context)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -48,6 +53,9 @@ internal fun buildBangumiPlayer(context: Context): ExoPlayer =
 =======
         .applyAppPlaybackDefaults(context)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        .applyAppPlaybackDefaults(context)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         .build()
 
 /** 播放器实例创建完成后回到主线程再挂诊断。 */

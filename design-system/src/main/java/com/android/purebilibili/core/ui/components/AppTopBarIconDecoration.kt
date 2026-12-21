@@ -11,24 +11,31 @@ interface AppTopBarIconDecorator {
     fun Render(modifier: Modifier, enabled: Boolean, content: @Composable (Modifier) -> Unit)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     @Composable
     fun RenderCapsule(modifier: Modifier, enabled: Boolean, content: @Composable (Modifier) -> Unit) {
         content(modifier)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }
 
 val LocalAppTopBarIconDecorator = staticCompositionLocalOf<AppTopBarIconDecorator?> { null }
 val LocalAppTopBarIconDecorationEnabled = staticCompositionLocalOf { false }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 /** 仅在 `AppTopBar` 的 `navigationIcon` 槽位内为 true，供单图标返回钮自动升级为带父页标签的液态返回胶囊。 */
 val LocalAppTopBarNavBackAutoCapsuleActive = staticCompositionLocalOf { false }
@@ -37,6 +44,10 @@ val LocalAppTopBarNavBackAutoCapsuleActive = staticCompositionLocalOf { false }
 /** 仅在 `AppTopBar` 的 `navigationIcon` 槽位内为 true，供单图标返回钮自动升级为带父页标签的液态返回胶囊。 */
 val LocalAppTopBarNavBackAutoCapsuleActive = staticCompositionLocalOf { false }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+/** 仅在 `AppTopBar` 的 `navigationIcon` 槽位内为 true，供单图标返回钮自动升级为带父页标签的液态返回胶囊。 */
+val LocalAppTopBarNavBackAutoCapsuleActive = staticCompositionLocalOf { false }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 图标下方实际顶栏容器的遮色，独立于底层内容录制。 */
 val LocalAppTopBarSurfaceColor = staticCompositionLocalOf { androidx.compose.ui.graphics.Color.Transparent }
 

@@ -79,9 +79,12 @@ internal fun shouldIncludeDynamicItemInArticleTab(item: DynamicItem): Boolean {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun isDynamicCommentSupported(item: DynamicItem): Boolean {
     if (item.type.trim() == "DYNAMIC_TYPE_FORWARD") return true
     if (resolveCommentTargetFromBasic(item.basic) != null) return true
@@ -94,9 +97,12 @@ internal fun isDynamicCommentSupported(item: DynamicItem): Boolean {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun resolveDynamicCommentTarget(item: DynamicItem): DynamicCommentTarget? {
     if (item.type.trim() == "DYNAMIC_TYPE_FORWARD") {
         item.id_str.toPositiveLongOrNull()?.let {
@@ -133,6 +139,7 @@ internal fun resolveDynamicCommentTarget(item: DynamicItem): DynamicCommentTarge
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     }
 =======
         "MAJOR_TYPE_LIVE" -> return null
@@ -144,6 +151,11 @@ internal fun resolveDynamicCommentTarget(item: DynamicItem): DynamicCommentTarge
     }
     if (major?.live != null) return null
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        "MAJOR_TYPE_LIVE" -> return null
+    }
+    if (major?.live != null) return null
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     return when (item.type.trim()) {
         "DYNAMIC_TYPE_AV",
@@ -175,6 +187,7 @@ internal fun resolveDynamicCommentTarget(item: DynamicItem): DynamicCommentTarge
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         "DYNAMIC_TYPE_LIVE" -> {
             return null
@@ -185,6 +198,11 @@ internal fun resolveDynamicCommentTarget(item: DynamicItem): DynamicCommentTarge
             return null
         }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        "DYNAMIC_TYPE_LIVE" -> {
+            return null
+        }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         "DYNAMIC_TYPE_ARTICLE" -> {
             return null
         }
@@ -203,7 +221,10 @@ internal fun resolveDynamicCommentTarget(item: DynamicItem): DynamicCommentTarge
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun resolveRepostCommentTarget(
     dynamicId: String,
     sourceItem: DynamicItem?,
@@ -213,7 +234,10 @@ internal fun resolveRepostCommentTarget(
     return resolveDynamicCommentTargets(source).firstOrNull()
 }
 
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun resolveDynamicCommentTargets(item: DynamicItem): List<DynamicCommentTarget> {
     val targets = linkedSetOf<DynamicCommentTarget>()
 

@@ -2,9 +2,12 @@ package com.android.purebilibili.core.plugin.js
 
 import android.content.Context
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.plugin.sdk.PluginCapability
 import java.io.File
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.plugin.PluginChange
 import com.android.purebilibili.core.plugin.PluginFamily
 import com.android.purebilibili.core.plugin.PluginLifecycle
@@ -13,7 +16,10 @@ import com.android.purebilibili.core.plugin.bpx.replaceAtomically
 import com.android.purebilibili.plugin.sdk.PluginCapability
 import java.io.File
 import kotlinx.coroutines.launch
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -25,12 +31,18 @@ data class InstalledBiliPaiJsPlugin(
     val installedAtMillis: Long,
     val enabled: Boolean = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
     val grantedCapabilities: Set<PluginCapability> = emptySet()
 =======
     val grantedCapabilities: Set<PluginCapability> = emptySet(),
     val sourceSha256: String = "",
     val activationId: String = "",
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val grantedCapabilities: Set<PluginCapability> = emptySet(),
+    val sourceSha256: String = "",
+    val activationId: String = "",
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 )
 
 class BiliPaiJsPluginInstallStore(
@@ -38,9 +50,13 @@ class BiliPaiJsPluginInstallStore(
     private val clock: () -> Long = { System.currentTimeMillis() }
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private var notifyRuntime: (() -> Unit)? = null
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    private var notifyRuntime: (() -> Unit)? = null
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private val metadataDir = File(rootDir, "installed")
     private val packageDir = File(rootDir, "packages")
     private val json = Json {
@@ -63,11 +79,16 @@ class BiliPaiJsPluginInstallStore(
         metadataDir.mkdirs()
         val scriptFile = File(pluginDir, "plugin.js")
 <<<<<<< HEAD
+<<<<<<< HEAD
         scriptFile.writeText(script, Charsets.UTF_8)
 =======
         val previous = scriptFile.takeIf { it.isFile }?.readText()
         val wasEnabled = readInstalled(manifest.id)?.enabled == true
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        val previous = scriptFile.takeIf { it.isFile }?.readText()
+        val wasEnabled = readInstalled(manifest.id)?.enabled == true
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val installed = InstalledBiliPaiJsPlugin(
             manifest = manifest,
             sourceUrl = sourceUrl,
@@ -75,10 +96,13 @@ class BiliPaiJsPluginInstallStore(
             installedAtMillis = clock(),
             enabled = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
             grantedCapabilities = grantedCapabilities intersect manifest.permissions
         )
         writeInstalled(installed)
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             sourceSha256 = BpxOfflineCodec.sha256Hex(script.toByteArray()),
             activationId = java.util.UUID.randomUUID().toString(),
             grantedCapabilities = grantedCapabilities intersect manifest.permissions
@@ -94,7 +118,10 @@ class BiliPaiJsPluginInstallStore(
         PluginLifecycle.journal.publish(PluginFamily.JS, manifest.id,
             if (previous == null) PluginChange.INSTALLED else PluginChange.UPDATED)
         if (wasEnabled) PluginLifecycle.journal.publish(PluginFamily.JS, manifest.id, PluginChange.DISABLED)
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         installed
     }
 
@@ -109,43 +136,61 @@ class BiliPaiJsPluginInstallStore(
 
     fun readScript(installed: InstalledBiliPaiJsPlugin): Result<String> = runCatching {
 <<<<<<< HEAD
+<<<<<<< HEAD
         File(installed.scriptPath).readText(Charsets.UTF_8)
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val bytes = File(installed.scriptPath).readBytes()
         require(installed.sourceSha256.isEmpty() || BpxOfflineCodec.sha256Hex(bytes) == installed.sourceSha256) {
             "插件已被替换或源码校验失败，请重新打开"
         }
         bytes.decodeToString()
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     fun setEnabled(pluginId: String, enabled: Boolean): InstalledBiliPaiJsPlugin? {
         val installed = readInstalled(pluginId) ?: return null
 <<<<<<< HEAD
+<<<<<<< HEAD
         val updated = installed.copy(enabled = enabled)
         writeInstalled(updated)
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         if (installed.enabled == enabled) return installed
         val updated = installed.copy(enabled = enabled, activationId = java.util.UUID.randomUUID().toString())
         writeInstalled(updated)
         notifyRuntime?.invoke()
         PluginLifecycle.journal.publish(PluginFamily.JS, pluginId, PluginChange.toggle(enabled))
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         return updated
     }
 
     fun removePlugin(pluginId: String): Boolean {
         val installed = readInstalled(pluginId) ?: return false
 <<<<<<< HEAD
+<<<<<<< HEAD
         File(installed.scriptPath).delete()
         File(packageDir, pluginId).deleteRecursively()
         metadataFile(pluginId).delete()
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         if (!metadataFile(pluginId).delete()) return false
         File(packageDir, installed.manifest.id).deleteRecursively()
         notifyRuntime?.invoke()
         PluginLifecycle.journal.publish(PluginFamily.JS, pluginId, PluginChange.REMOVED)
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         return true
     }
 
@@ -164,10 +209,14 @@ class BiliPaiJsPluginInstallStore(
         metadataDir.mkdirs()
         metadataFile(installed.manifest.id)
 <<<<<<< HEAD
+<<<<<<< HEAD
             .writeText(json.encodeToString(InstalledBiliPaiJsPlugin.serializer(), installed), Charsets.UTF_8)
 =======
             .replaceAtomically(json.encodeToString(InstalledBiliPaiJsPlugin.serializer(), installed))
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            .replaceAtomically(json.encodeToString(InstalledBiliPaiJsPlugin.serializer(), installed))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     private fun metadataFile(pluginId: String): File {
@@ -177,8 +226,11 @@ class BiliPaiJsPluginInstallStore(
     companion object {
         fun createDefault(context: Context): BiliPaiJsPluginInstallStore {
 <<<<<<< HEAD
+<<<<<<< HEAD
             return BiliPaiJsPluginInstallStore(File(context.filesDir, "bilipai_js_plugins"))
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             return BiliPaiJsPluginInstallStore(File(context.filesDir, "bilipai_js_plugins")).apply {
                 notifyRuntime = {
                     com.android.purebilibili.core.coroutines.AppScope.ioScope.launch {
@@ -186,7 +238,10 @@ class BiliPaiJsPluginInstallStore(
                     }
                 }
             }
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
     }
 }

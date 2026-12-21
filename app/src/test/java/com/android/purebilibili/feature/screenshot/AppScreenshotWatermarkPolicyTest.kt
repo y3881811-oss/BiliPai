@@ -55,6 +55,7 @@ class AppScreenshotWatermarkPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun watermarkHeaderHeight_scalesProportionallyAndClampsBounds() {
         assertEquals(96, resolveWatermarkHeaderHeightPx(0))
         assertEquals(88, resolveWatermarkHeaderHeightPx(720))
@@ -66,6 +67,8 @@ class AppScreenshotWatermarkPolicyTest {
         assertEquals(143, resolveWatermarkHeaderHeightPx(1080, hasVideoMetadata = true))
         assertEquals(232, resolveWatermarkHeaderHeightPx(2560, hasVideoMetadata = true))
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun islandWatermarkPillHeight_scalesProportionallyAndClampsBounds() {
         assertEquals(60, resolveIslandWatermarkPillHeightPx(0))
         assertEquals(48, resolveIslandWatermarkPillHeightPx(720))
@@ -99,7 +102,10 @@ class AppScreenshotWatermarkPolicyTest {
         )
         assertTrue(shortBarPlacement.extraTopBandHeightPx > shortBarPlacement.pillHeightPx)
         assertEquals(shortBarPlacement.extraTopBandHeightPx / 2f, shortBarPlacement.pillCenterYPx)
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     @Test

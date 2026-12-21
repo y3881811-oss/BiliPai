@@ -18,12 +18,16 @@ import com.android.purebilibili.core.network.AccountCookieStore
 import com.android.purebilibili.core.util.Logger
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.TokenManager
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.store.TokenManager
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.store.TokenManager
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -33,10 +37,13 @@ class WebHostBridgeProvider : ContentProvider() {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? = when (method) {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     // 仅在首次打开报告后订阅。只通知会话失效，通知 URI 不包含身份或凭据。
     private val sessionChanges by lazy {
         val app = requireNotNull(context).applicationContext
@@ -75,9 +82,12 @@ class WebHostBridgeProvider : ContentProvider() {
         READ_REPORT -> reportSession(extras, includeCookies = true)
         CHECK_REPORT -> reportSession(extras, includeCookies = false)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         READ_COOKIES -> Bundle().apply {
             AccountCookieStore.read(requireNotNull(context), AccountCookieSession.main())
                 .forEach { (name, value) -> putString(name, value) }
@@ -100,17 +110,23 @@ class WebHostBridgeProvider : ContentProvider() {
     internal companion object {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         const val READ_REPORT = "read_report"
         const val CHECK_REPORT = "check_report"
         const val REPORT_MID = "report_mid"
         const val REPORT_GENERATION = "report_generation"
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         const val READ_COOKIES = "read_cookies"
         const val SET_VISIBLE = "set_visible"
         const val TOKEN = "window_token"

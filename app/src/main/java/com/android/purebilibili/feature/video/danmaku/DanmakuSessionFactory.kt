@@ -4,18 +4,24 @@ import android.content.Context
 import kotlinx.coroutines.CoroutineScope
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 data class DanmakuSessionIdentity(
     val cid: Long,
@@ -26,12 +32,15 @@ data class DanmakuSessionIdentity(
 object DanmakuSessionFactory {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private data class Entry(
         val manager: DanmakuManager,
         var owners: Int
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private const val IDLE_RETENTION_MS = 15_000L
     private const val MAX_IDLE_SESSIONS = 2
     private val retentionScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -41,9 +50,12 @@ object DanmakuSessionFactory {
         var owners: Int,
         var releaseJob: Job? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     )
 
     private val sessions = LinkedHashMap<Any, Entry>()
@@ -57,6 +69,7 @@ object DanmakuSessionFactory {
         sessions[playbackIdentity]?.let { entry ->
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             entry.releaseJob?.cancel()
             entry.releaseJob = null
@@ -65,6 +78,10 @@ object DanmakuSessionFactory {
             entry.releaseJob?.cancel()
             entry.releaseJob = null
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            entry.releaseJob?.cancel()
+            entry.releaseJob = null
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             entry.owners++
             return entry.manager
         }
@@ -85,6 +102,7 @@ object DanmakuSessionFactory {
         if (entry.manager !== manager) return
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         entry.owners--
         if (entry.owners <= 0) {
             sessions.remove(playbackIdentity)
@@ -92,6 +110,8 @@ object DanmakuSessionFactory {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         if (entry.owners <= 0) return
         entry.owners--
         if (entry.owners <= 0) {
@@ -104,9 +124,12 @@ object DanmakuSessionFactory {
             }
             trimExcessIdleSessionsLocked()
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
     }
 
@@ -114,11 +137,14 @@ object DanmakuSessionFactory {
     fun trimCachesForBackground(releaseParsedData: Boolean = false) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         sessions.values.forEach { it.manager.trimCachesForBackground(releaseParsedData = releaseParsedData) }
     }
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val idleManagers = mutableListOf<DanmakuManager>()
         val iterator = sessions.entries.iterator()
         while (iterator.hasNext()) {
@@ -159,7 +185,10 @@ object DanmakuSessionFactory {
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }

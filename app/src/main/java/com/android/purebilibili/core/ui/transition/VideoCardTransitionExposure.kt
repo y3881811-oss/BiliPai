@@ -44,9 +44,12 @@ internal fun shouldDeferVideoCardSourceHeavyWork(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 正在播放的场景开关只在播放条出现或退场时占用底栏背景。 */
 internal fun bottomDockNeedsBackdrop(
     dockGlass: Boolean,
@@ -58,9 +61,12 @@ internal fun bottomDockNeedsBackdrop(
 ): Boolean = dockGlass || dockBlur || (audioGlass && hostsAudio && (audioVisible || retainingAudio))
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 各材质都只为实际消费者录制；玻璃卡片落位后再排除被详情覆盖的底栏。 */
 internal fun shouldRecordVideoCardFloatingBackdrop(
     liquidGlassEnabled: Boolean,

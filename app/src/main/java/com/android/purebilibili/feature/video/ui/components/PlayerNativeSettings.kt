@@ -229,6 +229,7 @@ internal fun PlayerSettingsRow(
         } else {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(20.dp), tint = iconTint)
 =======
             AppIcon(imageVector = icon, contentDescription = null, modifier = Modifier.size(20.dp), tint = iconTint)
@@ -236,6 +237,9 @@ internal fun PlayerSettingsRow(
 =======
             AppIcon(imageVector = icon, contentDescription = null, modifier = Modifier.size(20.dp), tint = iconTint)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            AppIcon(imageVector = icon, contentDescription = null, modifier = Modifier.size(20.dp), tint = iconTint)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
     }
     val rowModifier = Modifier.fillMaxWidth()
@@ -292,6 +296,7 @@ internal fun PlayerSettingsPopupRow(
                 trailing = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     Icon(
 =======
                     AppIcon(
@@ -299,6 +304,9 @@ internal fun PlayerSettingsPopupRow(
 =======
                     AppIcon(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    AppIcon(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         imageVector = Icons.Outlined.ExpandMore,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -380,6 +388,7 @@ internal fun PlayerSettingsSelectionRow(
         supportingContent = if (subtitle != null) ({ Text(subtitle, style = MaterialTheme.typography.bodySmall) }) else null,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         trailingContent = { if (selected) Icon(Icons.Outlined.Done, null, tint = MaterialTheme.colorScheme.primary) },
 =======
         trailingContent = { if (selected) AppIcon(Icons.Outlined.Done, null, tint = MaterialTheme.colorScheme.primary) },
@@ -387,6 +396,9 @@ internal fun PlayerSettingsSelectionRow(
 =======
         trailingContent = { if (selected) AppIcon(Icons.Outlined.Done, null, tint = MaterialTheme.colorScheme.primary) },
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        trailingContent = { if (selected) AppIcon(Icons.Outlined.Done, null, tint = MaterialTheme.colorScheme.primary) },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         modifier = rowModifier,
         // 玻璃容器接管时透出父容器；其他场景保留原生列表底色。
         colors = ListItemDefaults.colors(

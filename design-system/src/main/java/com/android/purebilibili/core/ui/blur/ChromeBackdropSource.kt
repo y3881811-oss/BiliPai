@@ -28,11 +28,14 @@ private val EmptyBackdropLayerSize = IntSize(1, 1)
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /**
  * 跨模块实时低模糊预算守卫通道：由 `:app` 根部跟随 `LocalRuntimeVisualGuard` 注入，
  * 供 `:design-system` 共享模糊/玻璃组件在高掉帧或温控降级时统一降档。
@@ -44,11 +47,14 @@ val LocalAppLowBlurBudgetForced = androidx.compose.runtime.staticCompositionLoca
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** A source and its recording modifier; attach [modifier] to exactly one content container. */
 @Stable
 class ChromeBackdropSource internal constructor(
@@ -119,7 +125,11 @@ fun rememberChromeBackdropSource(
         }
     }
     val backdropBackgroundState = rememberUpdatedState(backdropBackground)
+<<<<<<< HEAD
     val backdrop = rememberLayerBackdrop(onDraw = {
+=======
+    val backdrop = rememberLayerBackdrop(onDrawUnderlay = {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         // 仅采样底色：透明内容源下的玻璃不会把模糊后的半透明文字放大成色块，屏幕画面不受影响。
         val base = backdropBackgroundState.value
         if (base != Color.Unspecified) drawRect(base)
@@ -128,7 +138,10 @@ fun rememberChromeBackdropSource(
         } else {
             val background = recordingBackgroundState.value
             if (background != Color.Unspecified) drawRect(background)
+<<<<<<< HEAD
             drawContent()
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
         // Publish once, after the source has actually recorded; never guess using a delay.
         firstRecording.complete(Unit)

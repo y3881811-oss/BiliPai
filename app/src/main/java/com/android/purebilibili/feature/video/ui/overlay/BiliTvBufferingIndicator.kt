@@ -5,6 +5,7 @@ import android.os.Build
 import androidx.compose.foundation.layout.Column
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -13,6 +14,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -36,9 +41,12 @@ import com.android.purebilibili.core.ui.components.AppText
 import androidx.compose.ui.res.stringResource
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.analytics.AnalyticsListener
@@ -84,9 +92,12 @@ internal fun rememberPlaybackNetworkSpeed(player: Player?): Long? {
     return bytesPerSecond
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 /** 视频播放共用的小电视动画；仅改变图案和文案，不叠加背景遮罩。 */
 @Composable
@@ -146,12 +157,16 @@ internal fun PlayerLoadingIndicator(
     tint: Color,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     networkSpeedBytesPerSecond: Long? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     networkSpeedBytesPerSecond: Long? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    networkSpeedBytesPerSecond: Long? = null,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     modifier: Modifier = Modifier,
     size: Dp = 32.dp,
 ) {
@@ -167,9 +182,12 @@ internal fun PlayerLoadingIndicator(
         )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         formatPlaybackNetworkSpeed(networkSpeedBytesPerSecond)?.let { speedLabel ->
             Spacer(modifier = Modifier.height(2.dp))
             AppText(
@@ -179,9 +197,12 @@ internal fun PlayerLoadingIndicator(
             )
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 }
 
@@ -191,12 +212,16 @@ internal fun BiliTvBufferingIndicator(
     tint: Color,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     networkSpeedBytesPerSecond: Long? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     networkSpeedBytesPerSecond: Long? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    networkSpeedBytesPerSecond: Long? = null,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     modifier: Modifier = Modifier,
     bufferedProvider: () -> Long = { 0L },
 ) {
@@ -205,12 +230,16 @@ internal fun BiliTvBufferingIndicator(
         tint = tint,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         networkSpeedBytesPerSecond = networkSpeedBytesPerSecond,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         networkSpeedBytesPerSecond = networkSpeedBytesPerSecond,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        networkSpeedBytesPerSecond = networkSpeedBytesPerSecond,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         modifier = modifier.padding(20.dp),
     )
 }

@@ -19,12 +19,15 @@ class DecorativeAnimationGate {
     var resumed by mutableStateOf(false)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     var allowed by mutableStateOf(false)
     val active: Boolean get() = inViewport && resumed && allowed
 
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     var pageActive by mutableStateOf(true)
     var allowed by mutableStateOf(false)
     val active: Boolean get() = inViewport && resumed && allowed
@@ -33,9 +36,12 @@ class DecorativeAnimationGate {
     val interactiveVisible: Boolean get() = inViewport && resumed && pageActive
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val modifier = Modifier.onVisibilityChanged(minFractionVisible = 0f) { visible ->
         inViewport = visible
     }
@@ -52,6 +58,7 @@ fun rememberDecorativeAnimationGate(
     val gate = remember(lifecycle) { DecorativeAnimationGate() }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val allowed = (!respectComponentMotion || LocalComponentMotionEnabled.current) &&
         (!respectSystemReduceMotion || !LocalSystemReduceMotion.current) &&
         LocalWindowInfo.current.isWindowFocused && rememberVisualWorkActive()
@@ -59,6 +66,8 @@ fun rememberDecorativeAnimationGate(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val pageActive = LocalVisualWorkAllowed.current
     val allowed = (!respectComponentMotion || LocalComponentMotionEnabled.current) &&
         (!respectSystemReduceMotion || !LocalSystemReduceMotion.current) &&
@@ -68,9 +77,12 @@ fun rememberDecorativeAnimationGate(
         gate.allowed = allowed
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     DisposableEffect(lifecycle, gate) {
         gate.resumed = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
         val observer = LifecycleEventObserver { _, _ ->

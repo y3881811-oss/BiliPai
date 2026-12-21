@@ -11,11 +11,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.remember
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -25,6 +28,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCardVisibility
@@ -39,6 +43,11 @@ import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCardAuxiliaryWorkAllowed
 import com.android.purebilibili.feature.home.components.cards.rememberCardImageWorkAllowed
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
+import com.android.purebilibili.feature.home.components.cards.LocalHomeCardAuxiliaryWorkAllowed
+import com.android.purebilibili.feature.home.components.cards.rememberCardImageWorkAllowed
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.feature.home.components.cards.rememberVideoCardVisibility
 import org.junit.Rule
 import org.junit.Test
@@ -52,6 +61,7 @@ class VideoCardVisibilityTest {
         var pageActive by mutableStateOf(true)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         rule.setContent {
             CompositionLocalProvider(LocalDensity provides Density(1f)) {
                 val visibility = remember { VideoCardVisibilityState() }
@@ -63,6 +73,8 @@ class VideoCardVisibilityTest {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val loadWindow = mutableStateOf<Set<Any>>(setOf("card"))
         val auxiliary = mutableStateOf(true)
         rule.setContent {
@@ -78,9 +90,12 @@ class VideoCardVisibilityTest {
                         Box(Modifier.size(200.dp).clipToBounds()) {
                             VisibilityCard(Modifier.offset { IntOffset(0, offset) })
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         }
                     }
                 }
@@ -89,11 +104,14 @@ class VideoCardVisibilityTest {
         assertPermission(false)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         rule.runOnIdle { offset = 0 }
         assertPermission(true)
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         rule.onNodeWithText("cover:true").assertExists()
         rule.runOnIdle { offset = 0 }
         assertPermission(true)
@@ -101,9 +119,12 @@ class VideoCardVisibilityTest {
         assertPermission(true, auxiliary = false)
         rule.runOnIdle { auxiliary.value = true }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         // Less than 1% visible remains in the layout but must not enable card work.
         rule.runOnIdle { offset = 199 }
         assertPermission(false)
@@ -113,12 +134,16 @@ class VideoCardVisibilityTest {
         assertPermission(false)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         rule.onNodeWithText("cover:false").assertExists()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         rule.onNodeWithText("cover:false").assertExists()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        rule.onNodeWithText("cover:false").assertExists()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         rule.runOnIdle { pageActive = true }
         assertPermission(true)
         rule.runOnIdle { offset = 220 }
@@ -147,6 +172,7 @@ class VideoCardVisibilityTest {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private fun assertPermission(allowed: Boolean) {
 =======
     private fun assertPermission(allowed: Boolean, auxiliary: Boolean = allowed) {
@@ -156,6 +182,10 @@ class VideoCardVisibilityTest {
     private fun assertPermission(allowed: Boolean, auxiliary: Boolean = allowed) {
         rule.onNodeWithText("aux:$auxiliary").assertExists()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    private fun assertPermission(allowed: Boolean, auxiliary: Boolean = allowed) {
+        rule.onNodeWithText("aux:$auxiliary").assertExists()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         rule.onNodeWithText("home:$allowed").assertExists()
         rule.onNodeWithText("card:$allowed", useUnmergedTree = true).assertExists()
     }
@@ -163,6 +193,7 @@ class VideoCardVisibilityTest {
     @Composable
     private fun VisibilityCard(
         modifier: Modifier = Modifier,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         pageActive: Boolean = true,
@@ -174,6 +205,8 @@ class VideoCardVisibilityTest {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         label: String = "card",
     ) {
         val visibility = rememberVideoCardVisibility("BV_same", 1L)
@@ -181,9 +214,12 @@ class VideoCardVisibilityTest {
         Box(modifier.size(200.dp).then(visibility.observerModifier)) {
             BasicText("$label:${allowed.value}")
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
     }
 }

@@ -32,6 +32,7 @@ class BundledDefaultSettingsProfileTest {
         val profile = readProfile()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         listOf(
             "card_transition_enabled",
 =======
@@ -42,6 +43,10 @@ class BundledDefaultSettingsProfileTest {
         assertEquals(JsonPrimitive(true), profile.sections.appearance["card_transition_enabled"])
         listOf(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        assertEquals(JsonPrimitive(true), profile.sections.appearance["card_transition_enabled"])
+        listOf(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             "live_surface_card_transition_enabled",
             "skeleton_breathing_enabled",
             "android_native_liquid_glass_enabled",

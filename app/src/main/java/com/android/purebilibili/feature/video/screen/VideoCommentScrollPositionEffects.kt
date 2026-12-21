@@ -4,20 +4,29 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.State
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.runtime.snapshotFlow
 import com.android.purebilibili.feature.video.viewmodel.CommentUiState
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private class CommentListHandoff {
     var active: LazyListState? = null
 }
@@ -37,7 +46,10 @@ internal fun rememberDetailCommentListState(bvid: String, useTabletLayout: Boole
     return list
 }
 
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 排序是两个详情列表的共同内容身份；隐藏的模式也不能继续保留旧排序的锚点。 */
 @Composable
 internal fun VideoCommentScrollPositionEffects(
@@ -46,19 +58,25 @@ internal fun VideoCommentScrollPositionEffects(
     landscapeList: LazyListState,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     LaunchedEffect(commentState, inlineList, landscapeList) {
         var previousSort = commentState.value.sortMode
         snapshotFlow { commentState.value.sortMode }.distinctUntilChanged().collect { sort ->
             if (sort != previousSort) {
                 inlineList.requestScrollToItem(0)
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val activeInlineList = rememberUpdatedState(inlineList)
     LaunchedEffect(commentState, landscapeList) {
         var previousSort = commentState.value.sortMode
         snapshotFlow { commentState.value.sortMode }.distinctUntilChanged().collect { sort ->
             if (sort != previousSort) {
                 activeInlineList.value.requestScrollToItem(0)
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 landscapeList.requestScrollToItem(0)
                 previousSort = sort
             }

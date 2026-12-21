@@ -3,6 +3,7 @@ package com.android.purebilibili.core.util
 import android.content.Context
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import coil3.SingletonImageLoader
 import coil3.ImageLoader
 import coil3.request.ImageRequest
@@ -14,6 +15,8 @@ import kotlinx.coroutines.sync.withPermit
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import coil3.BitmapImage
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
@@ -29,9 +32,12 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 /**
  * 首页封面「返回预热」注册表。
@@ -62,9 +68,12 @@ internal fun HomeCoverReturnPrefetchEntry.estimatedDecodeBytes(): Long? {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 每个导航宿主独立记录当前可见的卡片实例，同一封面可以出现在多个位置。 */
 internal class HomeCoverViewport {
     private val visible = LinkedHashMap<Any, HomeCoverReturnPrefetchEntry>()
@@ -83,9 +92,12 @@ internal class HomeCoverViewport {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal object HomeCoverReturnPrefetchRegistry {
 
     private const val MAX_REGISTERED_ENTRIES = 64
@@ -129,12 +141,16 @@ internal fun resolveHomeCoverReturnPrefetchCandidates(
     maxDecodeBytes: Long = HOME_COVER_RETURN_PREFETCH_MAX_BYTES,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     clickedCover: HomeCoverReturnPrefetchEntry? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     clickedCover: HomeCoverReturnPrefetchEntry? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    clickedCover: HomeCoverReturnPrefetchEntry? = null,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ): List<HomeCoverReturnPrefetchEntry> {
     if (maxCount <= 0 || maxDecodeBytes <= 0L) return emptyList()
     val normalizedSourceBvid = sourceBvid?.trim()?.takeIf { it.isNotEmpty() }
@@ -149,18 +165,24 @@ internal fun resolveHomeCoverReturnPrefetchCandidates(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val sourceEntry = visibleEntries.firstOrNull {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     if (clickedCover != null && clickedCover.bvid == normalizedSourceBvid) {
         addWithinBudget(clickedCover)
     }
     val sourceEntry = if (result.isNotEmpty()) null else visibleEntries.firstOrNull {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         it.bvid == normalizedSourceBvid && it.url.isNotBlank() && it.cacheKey.isNotBlank() &&
             it.estimatedDecodeBytes()?.let { bytes -> bytes <= maxDecodeBytes } == true
     }
@@ -185,6 +207,7 @@ internal suspend fun prefetchHomeCoverImages(
     imageLoader: ImageLoader? = null,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ) {
     if (entries.isEmpty()) return
     val loader = imageLoader ?: SingletonImageLoader.get(context)
@@ -196,6 +219,8 @@ internal suspend fun prefetchHomeCoverImages(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     cacheOnly: Boolean = false,
 ) {
     if (entries.isEmpty()) return
@@ -207,14 +232,18 @@ internal suspend fun prefetchHomeCoverImages(
         prefetchHomeCoversWithBudget(boundedEntries) { entry ->
             val request = ImageRequest.Builder(app)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 .data(entry.url)
                 .size(entry.decodeWidthPx, entry.decodeHeightPx)
                 .homeCoverDecodePolicy()
                 .memoryCacheKey(entry.cacheKey)
                 .diskCacheKey(entry.cacheKey)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 .build()
@@ -225,6 +254,8 @@ internal suspend fun prefetchHomeCoverImages(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 .apply {
                     // 预测手势可能撤销，缺失的封面由实际露出的列表按需加载。
                     if (cacheOnly) networkCachePolicy(CachePolicy.DISABLED)
@@ -244,15 +275,19 @@ internal suspend fun prefetchHomeCoverImages(
 // 保持源卡先提交。首个请求挂起后，另一条协程仍可继续准备相邻封面。
 private val returnCoverPreparationDispatcher = Dispatchers.Default.limitedParallelism(1)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal const val HOME_COVER_RETURN_PREFETCH_PARALLELISM = 2
 
 internal suspend fun prefetchHomeCoversWithBudget(
     entries: List<HomeCoverReturnPrefetchEntry>,
     load: suspend (HomeCoverReturnPrefetchEntry) -> Unit,
 ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     val permits = Semaphore(HOME_COVER_RETURN_PREFETCH_PARALLELISM)
@@ -267,6 +302,8 @@ internal suspend fun prefetchHomeCoversWithBudget(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val nextIndex = AtomicInteger()
     coroutineScope {
         repeat(minOf(entries.size, HOME_COVER_RETURN_PREFETCH_PARALLELISM)) {
@@ -293,8 +330,11 @@ internal class HomeCoverReturnPrefetch {
         job?.cancel()
         job = null
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 }

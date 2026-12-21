@@ -58,12 +58,16 @@ import com.android.purebilibili.core.theme.LocalAppUiStyle
 import com.android.purebilibili.core.theme.resolveAndroidNativeChromeTokens
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.transition.navBackButtonTransitionAnchor
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.transition.navBackButtonTransitionAnchor
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.transition.navBackButtonTransitionAnchor
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import top.yukonga.miuix.kmp.basic.Scaffold as MiuixScaffold
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior as rememberMiuixTopAppBarScrollBehavior
 import top.yukonga.miuix.kmp.basic.ScrollBehavior as MiuixTopAppBarScrollBehavior
@@ -253,16 +257,20 @@ fun AdaptiveScaffold(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val iconBackdropEnabled = contentBackdropEnabled && LocalAppThemeConfig.current.liquidGlassEnabled
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val lowBlurBudgetForced = com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
     val iconBackdropEnabled = contentBackdropEnabled &&
         LocalAppThemeConfig.current.liquidGlassEnabled &&
         !lowBlurBudgetForced
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -270,6 +278,8 @@ fun AdaptiveScaffold(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val localIconBackdropSource = if (iconBackdropEnabled && topBarIconBackdropSource == null) {
         com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource()
     } else null
@@ -385,6 +395,7 @@ private fun Modifier.nonEmptyHorizontalEdgeInset(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 val LocalTopBarActionTransition = androidx.compose.runtime.staticCompositionLocalOf<Modifier> { Modifier }
 
@@ -393,6 +404,10 @@ val LocalTopBarActionTransition = androidx.compose.runtime.staticCompositionLoca
 val LocalTopBarActionTransition = androidx.compose.runtime.staticCompositionLocalOf<Modifier> { Modifier }
 
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+val LocalTopBarActionTransition = androidx.compose.runtime.staticCompositionLocalOf<Modifier> { Modifier }
+
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AdaptiveTopAppBar(
@@ -447,12 +462,16 @@ fun AdaptiveTopAppBar(
                     com.android.purebilibili.core.ui.components.LocalAppTopBarIconDecorationEnabled provides true,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     com.android.purebilibili.core.ui.components.LocalAppTopBarNavBackAutoCapsuleActive provides true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                     com.android.purebilibili.core.ui.components.LocalAppTopBarNavBackAutoCapsuleActive provides true,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    com.android.purebilibili.core.ui.components.LocalAppTopBarNavBackAutoCapsuleActive provides true,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     com.android.purebilibili.core.ui.components.LocalAppActionContentColor provides LocalContentColor.current,
                     top.yukonga.miuix.kmp.theme.LocalContentColor provides LocalContentColor.current,
                 ) {
@@ -463,12 +482,16 @@ fun AdaptiveTopAppBar(
                                 .padding(end = 6.dp)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 .navBackButtonTransitionAnchor(autoSlot = true)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                                 .navBackButtonTransitionAnchor(autoSlot = true)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                .navBackButtonTransitionAnchor(autoSlot = true)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         ) { navigationIcon() }
                     }
                 }
@@ -483,6 +506,7 @@ fun AdaptiveTopAppBar(
                         Row(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             modifier = Modifier.nonEmptyHorizontalEdgeInset(end = glassEdgeInset),
 =======
                             modifier = Modifier.nonEmptyHorizontalEdgeInset(end = glassEdgeInset)
@@ -492,6 +516,10 @@ fun AdaptiveTopAppBar(
                             modifier = Modifier.nonEmptyHorizontalEdgeInset(end = glassEdgeInset)
                                 .then(LocalTopBarActionTransition.current),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                            modifier = Modifier.nonEmptyHorizontalEdgeInset(end = glassEdgeInset)
+                                .then(LocalTopBarActionTransition.current),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             horizontalArrangement = Arrangement.spacedBy(
                                 if (hasGlassActionSurface) 8.dp else 0.dp
                             ),

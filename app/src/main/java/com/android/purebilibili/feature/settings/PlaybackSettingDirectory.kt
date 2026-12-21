@@ -10,12 +10,16 @@ import com.android.purebilibili.core.util.localizedString
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 internal const val COMMENT_BLOCK_SETTING_ID = "content.local_comment_block_enabled"
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 internal const val COMMENT_BLOCK_SETTING_ID = "content.local_comment_block_enabled"
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+internal const val COMMENT_BLOCK_SETTING_ID = "content.local_comment_block_enabled"
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal const val AI_REPLY_FILTER_SETTING_ID = "content.hide_ai_replies"
 internal const val SUB_REPLY_STYLE_SETTING_ID = "playback.sub_reply_threaded_enabled"
 
@@ -34,6 +38,7 @@ internal data class PlaybackSettingItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal val settingsItemDirectory: List<PlaybackSettingItem>
     get() = playbackSettingDirectory + additionalSettingsDirectory
 
@@ -47,6 +52,8 @@ internal fun settingItemTitleOrNull(settingId: String, context: Context): String
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 // 目录包含本地化标题和读取函数。只缓存当前语言的元数据，选项值仍由各自的 Flow 提供。
 private class SettingsDirectory {
     val playback = buildPlaybackSettingDirectory()
@@ -72,6 +79,7 @@ internal fun settingItemTitleOrNull(settingId: String, context: Context): String
     if (settingsItemById(settingId) != null) settingItemTitle(settingId, context) else null
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 
 internal fun settingItemTitle(settingId: String, context: Context): String = when (settingId) {
@@ -85,6 +93,11 @@ internal fun settingItemTitle(settingId: String, context: Context): String = whe
 internal fun settingItemTitle(settingId: String, context: Context): String = when (settingId) {
     COMMENT_BLOCK_SETTING_ID -> context.getString(R.string.comment_block_title)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+
+internal fun settingItemTitle(settingId: String, context: Context): String = when (settingId) {
+    COMMENT_BLOCK_SETTING_ID -> context.getString(R.string.comment_block_title)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     AI_REPLY_FILTER_SETTING_ID -> context.getString(R.string.ai_reply_filter_title)
     SUB_REPLY_STYLE_SETTING_ID -> context.getString(R.string.sub_reply_style_title)
     "navigation.phone_dock_placement" -> context.getString(R.string.navigation_dock_placement_title)
@@ -108,6 +121,7 @@ internal fun settingItemTitle(settingId: String, context: Context): String = whe
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal val playbackSettingDirectory: List<PlaybackSettingItem>
     get() = listOf(
 =======
@@ -119,12 +133,16 @@ private fun buildPlaybackSettingDirectory(): List<PlaybackSettingItem> = listOf(
 =======
 private fun buildPlaybackSettingDirectory(): List<PlaybackSettingItem> = listOf(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+private fun buildPlaybackSettingDirectory(): List<PlaybackSettingItem> = listOf(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     PlaybackSettingItem("playback.hw_decode", localizedString(R.string.pb_title_hw_decode, "优先硬件解码"), SettingsRootCategory.VIDEO_DECODER, SettingsSearchFocusIds.PLAYBACK_DECODER, null, aliases = listOf("启用硬件解码", "软解", "软件解码", "硬解")),
     PlaybackSettingItem("playback.remember_last_playback_speed", localizedString(R.string.pb_title_remember_last_playback_speed, "记住上次倍速"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_SPEED, { context -> com.android.purebilibili.core.store.SettingsManager .getRememberLastPlaybackSpeed(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
     PlaybackSettingItem("playback.long_press_speed_hint_hidden", localizedString(R.string.pb_title_long_press_speed_hint_hidden, "隐藏长按倍速提示"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_SPEED, { context -> com.android.purebilibili.core.store.SettingsManager .getLongPressSpeedHintHidden(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
     PlaybackSettingItem("playback.long_press_speed_slide_adjust_enabled", localizedString(R.string.w9v_long_press_slide_prefix, "长按倍速滑动调节"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_SPEED, { context -> com.android.purebilibili.core.store.SettingsManager.getLongPressSpeedSlideMode(context).map { it.label } }, aliases = listOf("长按倍速滑动换挡", "长按左右滑动调倍速", "滑动换挡", "倍速换挡", "无极调速", "无级调速")),
     PlaybackSettingItem("playback.long_press_speed_lock_enabled", localizedString(R.string.settings_search_topic_speed_lock, "长按锁倍速"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_SPEED, { context -> com.android.purebilibili.core.store.SettingsManager.getLongPressSpeedLockEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("长按锁定倍速", "下滑锁倍速")),
     PlaybackSettingItem("playback.long_press_speed_lock_feedback_enabled", localizedString(R.string.w9v_speed_lock_toast_title, "倍速锁定与解锁气泡"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_SPEED, { context -> com.android.purebilibili.core.store.SettingsManager.getLongPressSpeedLockFeedbackEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("锁定解锁气泡", "倍速锁定提示", "解锁提示", "白框")),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -136,10 +154,13 @@ private fun buildPlaybackSettingDirectory(): List<PlaybackSettingItem> = listOf(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     PlaybackSettingItem("playback.two_finger_vertical_speed_enabled", localizedString(R.string.w10v_two_finger_v_speed, "双指上下调速"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_SPEED, { context -> com.android.purebilibili.core.store.SettingsManager.getTwoFingerVerticalSpeedEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("双指调速", "双指倍速", "双指上下滑动调倍速")),
     PlaybackSettingItem("playback.two_finger_horizontal_speed_enabled", localizedString(R.string.w10v_two_finger_h_speed, "双指左右调速"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_SPEED, { context -> com.android.purebilibili.core.store.SettingsManager.getTwoFingerHorizontalSpeedEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("双指调速", "双指倍速", "双指左右滑动调倍速")),
     PlaybackSettingItem("playback.stop_playback_on_exit", localizedString(R.string.pb_title_stop_playback_on_exit, "离开播放页后停止"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_MINI_PLAYER, { context -> com.android.purebilibili.core.store.SettingsManager .getStopPlaybackOnExit(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
     PlaybackSettingItem("playback.background_playback_enabled", localizedString(R.string.w12_live_ctrl_bg_play, "后台播放"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_MINI_PLAYER, { context -> com.android.purebilibili.core.store.SettingsManager .effectiveBackgroundPlayback(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -147,6 +168,8 @@ private fun buildPlaybackSettingDirectory(): List<PlaybackSettingItem> = listOf(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     PlaybackSettingItem("playback.audio_focus_enabled", localizedString(R.string.pb_title_audio_focus_enabled, "播放时暂停其他应用的声音"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_MINI_PLAYER, { context -> com.android.purebilibili.core.store.SettingsManager .getAudioFocusEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
     PlaybackSettingItem("playback.super_island_media_share_enabled", localizedString(R.string.pb_title_super_island_media_share_enabled, "小米超级岛拖拽分享"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_MINI_PLAYER, { context -> com.android.purebilibili.core.store.SettingsManager.getSuperIslandMediaShareEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("超级岛", "拖拽分享", "小米超级岛", "HyperOS", "miui.focus")),
     PlaybackSettingItem("playback.audio_now_playing_bar_enabled", localizedString(R.string.w9u_mini_group_now_playing_bar, "底部播放条"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_MINI_PLAYER, { context -> com.android.purebilibili.core.store.SettingsManager .getAudioNowPlayingBarEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("底部视频入口", "小横条")),
@@ -166,12 +189,16 @@ private fun buildPlaybackSettingDirectory(): List<PlaybackSettingItem> = listOf(
     PlaybackSettingItem("playback.startup_auto_play_enabled", localizedString(R.string.pb_title_startup_auto_play_enabled, "重新打开后继续播放"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_MINI_PLAYER, { context -> com.android.purebilibili.core.store.SettingsManager .getStartupAutoPlayEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     PlaybackSettingItem("playback.listen_video_auto_resume", localizedString(R.string.pb_title_listen_video_auto_resume, "进入听视频时自动续播"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_MINI_PLAYER, { context -> com.android.purebilibili.core.store.SettingsManager .getListenVideoAutoResume(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     PlaybackSettingItem("playback.listen_video_auto_resume", localizedString(R.string.pb_title_listen_video_auto_resume, "进入听视频时自动续播"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_MINI_PLAYER, { context -> com.android.purebilibili.core.store.SettingsManager .getListenVideoAutoResume(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    PlaybackSettingItem("playback.listen_video_auto_resume", localizedString(R.string.pb_title_listen_video_auto_resume, "进入听视频时自动续播"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_MINI_PLAYER, { context -> com.android.purebilibili.core.store.SettingsManager .getListenVideoAutoResume(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     PlaybackSettingItem("playback.pip_no_danmaku_enabled", localizedString(R.string.pb_title_pip_no_danmaku_enabled, "小窗中隐藏弹幕"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_MINI_PLAYER, { context -> com.android.purebilibili.core.store.SettingsManager .getPipNoDanmakuEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
     PlaybackSettingItem("playback.audio_mode_auto_pip_enabled", localizedString(R.string.pb_title_audio_mode_auto_pip_enabled, "听视频离开时自动进入画中画"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_MINI_PLAYER, { context -> com.android.purebilibili.core.store.SettingsManager .getAudioModeAutoPipEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
     PlaybackSettingItem("playback.player_diagnostic_logging_enabled", localizedString(R.string.pb_title_player_diagnostic_logging_enabled, "记录播放问题"), SettingsRootCategory.PLAYER_DIAGNOSTICS, SettingsSearchFocusIds.PLAYBACK_DEBUG, { context -> com.android.purebilibili.core.store.SettingsManager .getPlayerDiagnosticLoggingEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
@@ -184,6 +211,7 @@ private fun buildPlaybackSettingDirectory(): List<PlaybackSettingItem> = listOf(
     PlaybackSettingItem("playback.auto_highest_quality_enabled", localizedString(R.string.pb_title_auto_highest_quality_enabled, "自动最高画质"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_NETWORK, { context -> com.android.purebilibili.core.store.SettingsManager .getAutoHighestQuality(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     PlaybackSettingItem("playback.home_settings.low_quality_home_cover_in_data_saver", localizedString(R.string.pb_title_low_quality_home_cover_in_data_saver, "省流量时降低首页封面清晰度"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_DATA_SAVER, { context -> com.android.purebilibili.core.store.SettingsManager.getHomeSettings(context).map { if (it.lowQualityHomeCoverInDataSaver) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
 =======
     PlaybackSettingItem("playback.home_settings.low_quality_home_cover_in_data_saver", localizedString(R.string.pb_title_low_quality_home_cover_in_data_saver, "省流量时降低封面清晰度"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_DATA_SAVER, { context -> com.android.purebilibili.core.store.SettingsManager.getHomeSettings(context).map { if (it.lowQualityHomeCoverInDataSaver) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
@@ -191,6 +219,9 @@ private fun buildPlaybackSettingDirectory(): List<PlaybackSettingItem> = listOf(
 =======
     PlaybackSettingItem("playback.home_settings.low_quality_home_cover_in_data_saver", localizedString(R.string.pb_title_low_quality_home_cover_in_data_saver, "省流量时降低封面清晰度"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_DATA_SAVER, { context -> com.android.purebilibili.core.store.SettingsManager.getHomeSettings(context).map { if (it.lowQualityHomeCoverInDataSaver) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    PlaybackSettingItem("playback.home_settings.low_quality_home_cover_in_data_saver", localizedString(R.string.pb_title_low_quality_home_cover_in_data_saver, "省流量时降低封面清晰度"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_DATA_SAVER, { context -> com.android.purebilibili.core.store.SettingsManager.getHomeSettings(context).map { if (it.lowQualityHomeCoverInDataSaver) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     PlaybackSettingItem("playback.click_to_play_enabled", localizedString(R.string.pb_title_click_to_play_enabled, "进入视频自动播放"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_INTERACTION, { context -> com.android.purebilibili.core.store.SettingsManager .getClickToPlay(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
     PlaybackSettingItem("playback.resume_playback_prompt_enabled", localizedString(R.string.pb_title_resume_playback_prompt_enabled, "继续播放提示"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_INTERACTION, { context -> com.android.purebilibili.core.store.SettingsManager .getResumePlaybackPromptEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
     PlaybackSettingItem("playback.show_continue_part_notice", localizedString(R.string.pb_title_show_continue_part_notice, "上次观看分P跳转提示"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_INTERACTION, { context -> com.android.purebilibili.core.store.SettingsManager .getShowContinuePartNotice(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("显示继续播放分P提示", "定位分P", "定位分p", "上次看到", "第N P", "继续观看分P")),
@@ -223,6 +254,7 @@ private fun buildPlaybackSettingDirectory(): List<PlaybackSettingItem> = listOf(
     PlaybackSettingItem("playback.video_note_enabled", localizedString(R.string.pb_title_video_note_enabled, "显示视频笔记"), SettingsRootCategory.COMMENTS_CONTENT, SettingsSearchFocusIds.PLAYBACK_COMMENTS, { context -> com.android.purebilibili.core.store.SettingsManager .getVideoNoteEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
     PlaybackSettingItem("playback.video_note_default_collapsed", localizedString(R.string.pb_title_video_note_default_collapsed, "默认折叠视频笔记"), SettingsRootCategory.COMMENTS_CONTENT, SettingsSearchFocusIds.PLAYBACK_COMMENTS, { context -> com.android.purebilibili.core.store.SettingsManager .getVideoNoteDefaultCollapsed(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
     PlaybackSettingItem("playback.double_tap_like", localizedString(R.string.pb_title_double_tap_like, "双击点赞"), SettingsRootCategory.COMMENTS_CONTENT, SettingsSearchFocusIds.PLAYBACK_COMMENTS, null),
+<<<<<<< HEAD
     PlaybackSettingItem("playback.favorite_quick_save_default_folder", localizedString(R.string.pb_title_favorite_quick_save_default_folder, "点按收藏进默认收藏夹"), SettingsRootCategory.COMMENTS_CONTENT, SettingsSearchFocusIds.PLAYBACK_COMMENTS, { context -> com.android.purebilibili.core.store.FavoriteInteractionSettingsStore .getQuickSaveDefaultFolder(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
     PlaybackSettingItem("playback.auto_skip_op_ed", localizedString(R.string.pb_title_auto_skip_op_ed, "自动跳过片头片尾"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_INTERACTION, null),
     PlaybackSettingItem(
@@ -231,6 +263,23 @@ private fun buildPlaybackSettingDirectory(): List<PlaybackSettingItem> = listOf(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    PlaybackSettingItem(
+        settingId = "playback.like_feedback_banner_enabled",
+        title = "显示点赞提示横条",
+        page = SettingsRootCategory.COMMENTS_CONTENT,
+        sectionKey = SettingsSearchFocusIds.PLAYBACK_COMMENTS,
+        observeValue = { context ->
+            com.android.purebilibili.core.store.SettingsManager
+                .getLikeFeedbackBannerEnabled(context)
+                .map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") }
+        },
+        aliases = listOf("已点赞", "点赞提示", "点赞横条", "底部横条", "已点赞横条", "取消点赞提示"),
+    ),
+    PlaybackSettingItem("playback.favorite_quick_save_default_folder", localizedString(R.string.pb_title_favorite_quick_save_default_folder, "点按收藏进默认收藏夹"), SettingsRootCategory.COMMENTS_CONTENT, SettingsSearchFocusIds.PLAYBACK_COMMENTS, { context -> com.android.purebilibili.core.store.FavoriteInteractionSettingsStore .getQuickSaveDefaultFolder(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
+    PlaybackSettingItem("playback.auto_skip_op_ed", localizedString(R.string.pb_title_auto_skip_op_ed, "自动跳过片头片尾"), SettingsRootCategory.PLAYBACK_QUALITY, SettingsSearchFocusIds.PLAYBACK_INTERACTION, null),
+    PlaybackSettingItem(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         settingId = COMMENT_BLOCK_SETTING_ID,
         title = localizedString(R.string.comment_block_title, "评论屏蔽"),
         page = SettingsRootCategory.COMMENTS_CONTENT,
@@ -240,9 +289,12 @@ private fun buildPlaybackSettingDirectory(): List<PlaybackSettingItem> = listOf(
     ),
     PlaybackSettingItem(
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         settingId = AI_REPLY_FILTER_SETTING_ID,
         title = localizedString(R.string.ai_reply_filter_title, "AI 挂机评论过滤"),
         page = SettingsRootCategory.COMMENTS_CONTENT,
@@ -252,7 +304,11 @@ private fun buildPlaybackSettingDirectory(): List<PlaybackSettingItem> = listOf(
                 context.getString(if (rules.hideAiReplies) R.string.ai_reply_filter_on else R.string.ai_reply_filter_off)
             }
         },
+<<<<<<< HEAD
         aliases = listOf("大肥鱼", "AI 评论", "挂机评论", "评论过滤", "评论白名单"),
+=======
+        aliases = listOf("大肥鱼", "AI 评论", "挂机评论", "评论过滤", "评论白名单", "双引擎", "本地模型", "ONNX"),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     ),
     PlaybackSettingItem(
         settingId = SUB_REPLY_STYLE_SETTING_ID,
@@ -279,18 +335,24 @@ private fun buildPlaybackSettingDirectory(): List<PlaybackSettingItem> = listOf(
     PlaybackSettingItem("playback.portrait_swipe_to_fullscreen_enabled", localizedString(R.string.pb_title_portrait_swipe_to_fullscreen_enabled, "竖屏上滑进入全屏"), SettingsRootCategory.FULLSCREEN_GESTURE, SettingsSearchFocusIds.PLAYBACK_FULLSCREEN, { context -> com.android.purebilibili.core.store.SettingsManager .getPortraitSwipeToFullscreenEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     PlaybackSettingItem("playback.video_page_story", localizedString(R.string.pb_video_page_story, "视频页刷视频入口"),
         SettingsRootCategory.FULLSCREEN_GESTURE, SettingsSearchFocusIds.PLAYBACK_FULLSCREEN,
         { context -> com.android.purebilibili.core.store.SettingsManager.getVideoPageStoryEnabled(context).map {
             if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭")
         } }, aliases = listOf("关闭刷视频", "隐藏竖屏按钮", "单视频全屏")),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     PlaybackSettingItem("playback.direct_portrait_story_entry", localizedString(R.string.pb_title_direct_portrait_story_entry, "点竖屏视频直接全屏"), SettingsRootCategory.FULLSCREEN_GESTURE, SettingsSearchFocusIds.PLAYBACK_FULLSCREEN, { context -> com.android.purebilibili.core.store.SettingsManager .getAutoPortraitFullscreen(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
     PlaybackSettingItem("playback.portrait_only_vertical_recommendations", localizedString(R.string.pb_title_portrait_only_vertical_recommendations, "刷视频时只推荐竖屏（测试）"), SettingsRootCategory.FULLSCREEN_GESTURE, SettingsSearchFocusIds.PLAYBACK_FULLSCREEN, { context -> com.android.purebilibili.core.store.SettingsManager .getPortraitOnlyVerticalRecommendations(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
     PlaybackSettingItem("playback.launch_to_portrait_feed_on_startup", localizedString(R.string.pb_title_launch_to_portrait_feed_on_startup, "打开应用直接刷视频"), SettingsRootCategory.FULLSCREEN_GESTURE, SettingsSearchFocusIds.PLAYBACK_FULLSCREEN, { context -> com.android.purebilibili.core.store.SettingsManager .getLaunchToPortraitFeedOnStartup(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
@@ -317,10 +379,14 @@ private fun buildPlaybackSettingDirectory(): List<PlaybackSettingItem> = listOf(
     PlaybackSettingItem("playback.show_fullscreen_screenshot_button", localizedString(R.string.pb_title_show_fullscreen_screenshot_button, "全屏显示截图按钮"), SettingsRootCategory.FULLSCREEN_GESTURE, SettingsSearchFocusIds.PLAYBACK_FULLSCREEN, { context -> com.android.purebilibili.core.store.SettingsManager .getShowFullscreenScreenshotButton(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
     PlaybackSettingItem("playback.app_gesture_screenshot_enabled", localizedString(R.string.pb_title_app_gesture_screenshot_enabled, "应用内截图"), SettingsRootCategory.FULLSCREEN_GESTURE, SettingsSearchFocusIds.PLAYBACK_FULLSCREEN, { context -> com.android.purebilibili.core.store.SettingsManager .getAppGestureScreenshotEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
 <<<<<<< HEAD
+<<<<<<< HEAD
     PlaybackSettingItem("playback.app_screenshot_watermark_enabled", localizedString(R.string.pb_title_app_screenshot_watermark_enabled, "应用内截图附带品牌标识"), SettingsRootCategory.FULLSCREEN_GESTURE, SettingsSearchFocusIds.PLAYBACK_FULLSCREEN, { context -> com.android.purebilibili.core.store.SettingsManager.getAppScreenshotWatermarkEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("截图品牌标识", "应用内截图水印", "BiliPai 水印", "截图水印")),
 =======
     PlaybackSettingItem("playback.app_screenshot_watermark_enabled", localizedString(R.string.pb_title_app_screenshot_watermark_enabled, "应用内截图灵动岛水印"), SettingsRootCategory.FULLSCREEN_GESTURE, SettingsSearchFocusIds.PLAYBACK_FULLSCREEN, { context -> com.android.purebilibili.core.store.SettingsManager.getAppScreenshotWatermarkEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("灵动岛水印", "顶部胶囊", "截图品牌标识", "应用内截图水印", "BiliPai 水印", "截图水印")),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    PlaybackSettingItem("playback.app_screenshot_watermark_enabled", localizedString(R.string.pb_title_app_screenshot_watermark_enabled, "应用内截图灵动岛水印"), SettingsRootCategory.FULLSCREEN_GESTURE, SettingsSearchFocusIds.PLAYBACK_FULLSCREEN, { context -> com.android.purebilibili.core.store.SettingsManager.getAppScreenshotWatermarkEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("灵动岛水印", "顶部胶囊", "截图品牌标识", "应用内截图水印", "BiliPai 水印", "截图水印")),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     PlaybackSettingItem("playback.global_screenshot_share_overlay_enabled", localizedString(R.string.pb_title_global_screenshot_share_overlay_enabled, "截屏水印分享浮层"), SettingsRootCategory.FULLSCREEN_GESTURE, SettingsSearchFocusIds.PLAYBACK_FULLSCREEN, { context -> com.android.purebilibili.core.store.SettingsManager.getGlobalScreenshotShareOverlayEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("截屏浮层", "截图水印", "顶部水印", "客户端水印", "系统截屏")),
     PlaybackSettingItem("playback.show_fullscreen_battery_level", localizedString(R.string.pb_title_show_fullscreen_battery_level, "全屏显示电量"), SettingsRootCategory.FULLSCREEN_GESTURE, SettingsSearchFocusIds.PLAYBACK_FULLSCREEN, { context -> com.android.purebilibili.core.store.SettingsManager .getShowFullscreenBatteryLevel(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
     PlaybackSettingItem("playback.show_online_count", localizedString(R.string.pb_title_show_online_count, "视频页观看人数"), SettingsRootCategory.FULLSCREEN_GESTURE, SettingsSearchFocusIds.PLAYBACK_FULLSCREEN, { context -> com.android.purebilibili.core.store.SettingsManager.getShowOnlineCount(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
@@ -330,11 +396,14 @@ private fun buildPlaybackSettingDirectory(): List<PlaybackSettingItem> = listOf(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     PlaybackSettingItem(
         "playback.chapter_bar_position", localizedString(R.string.pb_title_chapter_bar_position, "横屏章节位置"),
         SettingsRootCategory.FULLSCREEN_GESTURE, SettingsSearchFocusIds.PLAYBACK_FULLSCREEN,
@@ -343,11 +412,14 @@ private fun buildPlaybackSettingDirectory(): List<PlaybackSettingItem> = listOf(
     ),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     PlaybackSettingItem("playback.chapter_display_mode", localizedString(R.string.pb_title_chapter_display_mode, "章节显示方式"), SettingsRootCategory.FULLSCREEN_GESTURE, SettingsSearchFocusIds.PLAYBACK_FULLSCREEN, { context -> com.android.purebilibili.core.store.SettingsManager.getChapterDisplayMode(context).map { it.label } }),
     PlaybackSettingItem("playback.progress_peak_danmaku_enabled", localizedString(R.string.pb_title_progress_peak_danmaku_enabled, "进度条显示弹幕热度"), SettingsRootCategory.FULLSCREEN_GESTURE, SettingsSearchFocusIds.PLAYBACK_FULLSCREEN, { context -> com.android.purebilibili.core.store.SettingsManager .getProgressPeakDanmakuEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }),
     PlaybackSettingItem("playback.progress_fine_scrubbing_enabled", localizedString(R.string.pb_title_progress_fine_scrubbing_enabled, "进度条上滑精准时间轴"), SettingsRootCategory.FULLSCREEN_GESTURE, SettingsSearchFocusIds.PLAYBACK_FULLSCREEN, { context -> com.android.purebilibili.core.store.SettingsManager.getProgressFineScrubbingEnabled(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("精准时间轴", "时间轴胶片", "缩略图胶片带", "精细拖动", "Fine Scrubbing")),
@@ -395,6 +467,7 @@ private val playbackSettingTitleResMap: Map<String, Int> = mapOf(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     "playback.chapter_bar_position" to R.string.pb_title_chapter_bar_position,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -404,6 +477,9 @@ private val playbackSettingTitleResMap: Map<String, Int> = mapOf(
 =======
     "playback.chapter_bar_position" to R.string.pb_title_chapter_bar_position,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    "playback.chapter_bar_position" to R.string.pb_title_chapter_bar_position,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     "playback.chapter_display_mode" to R.string.pb_title_chapter_display_mode,
     "playback.click_to_play_enabled" to R.string.pb_title_click_to_play_enabled,
     "playback.comment_avatar_push_enabled" to R.string.pb_title_comment_avatar_push_enabled,
@@ -421,12 +497,16 @@ private val playbackSettingTitleResMap: Map<String, Int> = mapOf(
     "playback.detailed_comment_time_enabled" to R.string.pb_title_detailed_comment_time_enabled,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     "playback.video_page_story" to R.string.pb_video_page_story,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     "playback.video_page_story" to R.string.pb_video_page_story,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    "playback.video_page_story" to R.string.pb_video_page_story,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     "playback.direct_portrait_story_entry" to R.string.pb_title_direct_portrait_story_entry,
     "playback.directed_traffic_enabled" to R.string.pb_title_directed_traffic_enabled,
     "playback.double_tap_jump_ahead_enabled" to R.string.pb_title_double_tap_jump_ahead_enabled,
@@ -505,12 +585,16 @@ private val playbackSettingTitleResMap: Map<String, Int> = mapOf(
     "playback.startup_auto_play_enabled" to R.string.pb_title_startup_auto_play_enabled,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     "playback.listen_video_auto_resume" to R.string.pb_title_listen_video_auto_resume,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     "playback.listen_video_auto_resume" to R.string.pb_title_listen_video_auto_resume,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    "playback.listen_video_auto_resume" to R.string.pb_title_listen_video_auto_resume,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     "playback.stop_playback_on_exit" to R.string.pb_title_stop_playback_on_exit,
     "playback.sub_reply_loaded_count_enabled" to R.string.pb_title_sub_reply_loaded_count_enabled,
     "playback.sub_reply_preview_likes_enabled" to R.string.pb_title_sub_reply_preview_likes_enabled,
@@ -525,6 +609,7 @@ private val playbackSettingTitleResMap: Map<String, Int> = mapOf(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     "playback.two_finger_horizontal_speed_enabled" to R.string.pb_title_two_finger_horizontal_speed_enabled,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -534,6 +619,9 @@ private val playbackSettingTitleResMap: Map<String, Int> = mapOf(
 =======
     "playback.two_finger_horizontal_speed_enabled" to R.string.pb_title_two_finger_horizontal_speed_enabled,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    "playback.two_finger_horizontal_speed_enabled" to R.string.pb_title_two_finger_horizontal_speed_enabled,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     "playback.two_finger_vertical_speed_enabled" to R.string.pb_title_two_finger_vertical_speed_enabled,
     "playback.video_ai_summary_entry_enabled" to R.string.pb_title_video_ai_summary_entry_enabled,
     "playback.video_ambient_settings.enabled" to R.string.pb_title_video_ambient_settings_enabled,

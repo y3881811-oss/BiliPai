@@ -4,6 +4,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.pager.PagerState
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackgroundPhase
 import kotlinx.coroutines.CancellationException
 
@@ -19,6 +20,11 @@ import androidx.compose.runtime.snapshotFlow
 import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackgroundPhase
 import com.android.purebilibili.data.model.response.RelatedVideo
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.runtime.snapshotFlow
+import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackgroundPhase
+import com.android.purebilibili.data.model.response.RelatedVideo
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.feature.video.ui.components.RELATED_VIDEO_GRID_COLUMNS
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.collect
@@ -51,10 +57,14 @@ internal data class RelatedRowAnchor(
     val offsetPx: Int,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun indexAfterReorder(videos: List<RelatedVideo>): Int? {
 =======
     fun indexAfterReorder(videos: List<RelatedVideo>, firstRowIndex: Int = listIndex - row): Int? {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    fun indexAfterReorder(videos: List<RelatedVideo>, firstRowIndex: Int = listIndex - row): Int? {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         var closest: Int? = null
         var distance = Int.MAX_VALUE
         for ((index, video) in videos.withIndex()) {
@@ -63,10 +73,14 @@ internal data class RelatedRowAnchor(
             val delta = kotlin.math.abs(currentRow - row)
             if (delta < distance) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 closest = listIndex - row + currentRow
 =======
                 closest = firstRowIndex + currentRow
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                closest = firstRowIndex + currentRow
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 distance = delta
                 if (delta == 0) break
             }
@@ -87,12 +101,16 @@ private fun captureRelatedRow(
         val row = index / RELATED_VIDEO_GRID_COLUMNS
         val first = videos[row * RELATED_VIDEO_GRID_COLUMNS]
 <<<<<<< HEAD
+<<<<<<< HEAD
         val key = resolveIndexedVideoLazyKey(
             namespace = "video_related_row", index = row, bvid = first.bvid, aid = first.aid, cid = first.cid,
         )
 =======
         val key = RelatedListHost.Intro.rowKey(row, first)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        val key = RelatedListHost.Intro.rowKey(row, first)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val item = state.layoutInfo.visibleItemsInfo.firstOrNull { it.key == key } ?: continue
         return RelatedRowAnchor(video.bvid, video.cid, row, item.index, item.offset)
     }
@@ -104,9 +122,12 @@ internal data class VideoDetailParentUiSnapshot(
     val pausedForCollapse: Boolean?,
     val anchor: RelatedRowAnchor?,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val selectedTabIndex: Int,
     val introItemIndex: Int,
     val introItemOffsetPx: Int,
@@ -117,23 +138,30 @@ internal data class VideoDetailParentUiSnapshot(
 internal fun captureVideoDetailParentUiSnapshot(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     pausedForCollapse: Boolean?,
     targetBvid: String,
     targetCid: Long,
     videos: List<RelatedVideo>,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     selectedTabIndex: Int,
     introListState: LazyListState,
     commentListState: LazyListState,
 ): VideoDetailParentUiSnapshot = VideoDetailParentUiSnapshot(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     pausedForCollapse = pausedForCollapse,
     anchor = captureRelatedRow(introListState, videos, targetBvid, targetCid),
@@ -142,6 +170,10 @@ internal fun captureVideoDetailParentUiSnapshot(
     pausedForCollapse = pausedForCollapse,
     anchor = captureRelatedRow(introListState, videos, targetBvid, targetCid),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    pausedForCollapse = pausedForCollapse,
+    anchor = captureRelatedRow(introListState, videos, targetBvid, targetCid),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     selectedTabIndex = selectedTabIndex.coerceAtLeast(0),
     introItemIndex = introListState.firstVisibleItemIndex,
     introItemOffsetPx = introListState.firstVisibleItemScrollOffset,
@@ -156,12 +188,16 @@ internal suspend fun restoreVideoDetailParentUiSnapshot(
     pagerState: PagerState,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     videos: List<RelatedVideo>,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     videos: List<RelatedVideo>,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    videos: List<RelatedVideo>,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ) {
     val targetPage = snapshot.selectedTabIndex.coerceIn(0, (pagerState.pageCount - 1).coerceAtLeast(0))
     if (pagerState.isScrollInProgress || pagerState.currentPage != targetPage ||
@@ -177,6 +213,7 @@ internal suspend fun restoreVideoDetailParentUiSnapshot(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     restoreVideoDetailListPosition(
         listState = introListState,
         itemIndex = snapshot.introItemIndex,
@@ -185,6 +222,8 @@ internal suspend fun restoreVideoDetailParentUiSnapshot(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val anchor = snapshot.anchor
     val target = anchor?.indexAfterReorder(videos)
     if (anchor != null && target != null && target in 0 until introListState.layoutInfo.totalItemsCount) {
@@ -201,9 +240,12 @@ internal suspend fun restoreVideoDetailParentUiSnapshot(
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     restoreVideoDetailListPosition(
         listState = commentListState,
         itemIndex = snapshot.commentItemIndex,
@@ -213,9 +255,12 @@ internal suspend fun restoreVideoDetailParentUiSnapshot(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 父页被覆盖后推荐仍可能刷新。只在目标行变化时调整，用户重新接手后不再干预。 */
 internal suspend fun followCoveredRelatedRow(
     anchor: RelatedRowAnchor,
@@ -233,9 +278,12 @@ internal suspend fun followCoveredRelatedRow(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private suspend fun restoreVideoDetailListPosition(
     listState: LazyListState,
     itemIndex: Int,
@@ -267,6 +315,7 @@ internal fun canReleaseRelatedVideoNavigation(
     gestureRestoreInProgress: Boolean,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Boolean = !gestureInProgress && !gestureRestoreInProgress &&
 =======
     navigationRunning: Boolean = false,
@@ -276,5 +325,9 @@ internal fun canReleaseRelatedVideoNavigation(
     navigationRunning: Boolean = false,
 ): Boolean = !navigationRunning && !gestureInProgress && !gestureRestoreInProgress &&
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    navigationRunning: Boolean = false,
+): Boolean = !navigationRunning && !gestureInProgress && !gestureRestoreInProgress &&
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     (phase == VideoCardTransitionBackgroundPhase.IDLE ||
         phase == VideoCardTransitionBackgroundPhase.HELD)

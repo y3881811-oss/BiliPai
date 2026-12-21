@@ -66,12 +66,16 @@ internal fun resolveGlobalPhosphorDrawableRes(
     "StopCircle" -> R.drawable.ph_stop_circle_24
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     "SkipPrevious" -> R.drawable.ph_skip_back_24
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     "SkipPrevious" -> R.drawable.ph_skip_back_24
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    "SkipPrevious" -> R.drawable.ph_skip_back_24
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     "SkipNext" -> R.drawable.ph_skip_forward_24
     "Shuffle" -> R.drawable.ph_shuffle_24
     "VolumeUp" -> R.drawable.ph_speaker_high_24
@@ -82,6 +86,7 @@ internal fun resolveGlobalPhosphorDrawableRes(
     "LibraryMusic" -> if (filled) R.drawable.ph_music_notes_fill_24 else R.drawable.ph_music_notes_24
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     "PlaylistPlay", "QueueMusic" -> R.drawable.ph_playlist_24
 =======
     "QueueMusic" -> R.drawable.ph_playlist_24
@@ -89,6 +94,9 @@ internal fun resolveGlobalPhosphorDrawableRes(
 =======
     "QueueMusic" -> R.drawable.ph_playlist_24
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    "QueueMusic" -> R.drawable.ph_playlist_24
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     "Cast" -> R.drawable.ph_screencast_24
     "LiveTv", "Tv" -> if (filled) R.drawable.ph_broadcast_fill_24 else R.drawable.ph_broadcast_24
     "PictureInPicture", "PictureInPictureAlt" -> R.drawable.ph_picture_in_picture_24

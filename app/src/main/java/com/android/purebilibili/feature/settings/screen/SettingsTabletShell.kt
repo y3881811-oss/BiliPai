@@ -228,6 +228,10 @@ fun SettingsTabletShell(
                                     },
                                     scrolledContainerColor = Color.Transparent,
                                 ),
+<<<<<<< HEAD
+=======
+                                actions = { com.android.purebilibili.feature.settings.SettingsAssistantAction() },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 navigationIcon = {
                                     AppIconButton(onClick = onBack) {
                                         AppIcon(

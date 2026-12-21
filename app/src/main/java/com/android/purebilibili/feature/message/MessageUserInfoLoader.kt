@@ -51,6 +51,7 @@ internal object MessageUserInfoLoader {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     suspend fun fetch(mid: Long): UserBasicInfo? = withContext(Dispatchers.IO) {
         if (mid <= 0L) return@withContext null
         val identity = TokenManager.accountIdentity.value
@@ -69,6 +70,8 @@ internal object MessageUserInfoLoader {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private fun isProfileSatisfied(info: UserBasicInfo?, verifySpaceProfile: Boolean): Boolean {
         if (!InboxUserInfoResolver.hasCompleteUserInfo(info)) return false
         return !verifySpaceProfile || info?.hasSpaceProfile != null
@@ -92,9 +95,12 @@ internal object MessageUserInfoLoader {
                     isProfileSatisfied(cardInfo, verifySpaceProfile) -> cardInfo
                     else -> InboxUserInfoResolver.mergeFetchedUserInfo(cardInfo, fetchSpaceUserInfo(mid))
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 }
                 user?.let { remember(it, identity) }
             }
@@ -107,10 +113,13 @@ internal object MessageUserInfoLoader {
             val card = response.data?.card
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             if (response.code != 0 || card == null) return null
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             if (response.code != 0 || card == null) {
                 return if (isMissingUserResponseCode(response.code) || (response.code == 0 && card == null)) {
                     UserBasicInfo(mid = mid, name = "", face = "", hasSpaceProfile = false)
@@ -119,9 +128,12 @@ internal object MessageUserInfoLoader {
                 }
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             InboxUserInfoResolver.mergeFetchedUserInfo(
                 existing = null,
                 fetched = UserBasicInfo(
@@ -130,12 +142,16 @@ internal object MessageUserInfoLoader {
                     face = card.face,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     hasSpaceProfile = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                     hasSpaceProfile = true,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    hasSpaceProfile = true,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 ),
             )
         } catch (error: CancellationException) {
@@ -156,10 +172,13 @@ internal object MessageUserInfoLoader {
             val user = response.data
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             if (response.code != 0 || user == null) return null
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             if (response.code != 0 || user == null) {
                 return if (isMissingUserResponseCode(response.code) || (response.code == 0 && user == null)) {
                     UserBasicInfo(mid = mid, name = "", face = "", hasSpaceProfile = false)
@@ -168,9 +187,12 @@ internal object MessageUserInfoLoader {
                 }
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             InboxUserInfoResolver.mergeFetchedUserInfo(
                 existing = null,
                 fetched = UserBasicInfo(
@@ -179,12 +201,16 @@ internal object MessageUserInfoLoader {
                     face = user.face,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     hasSpaceProfile = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                     hasSpaceProfile = true,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    hasSpaceProfile = true,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 ),
             )
         } catch (error: CancellationException) {

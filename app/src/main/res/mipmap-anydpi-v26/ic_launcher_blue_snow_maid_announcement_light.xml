@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
 <<<<<<< HEAD
+<<<<<<< HEAD
     <background android:drawable="@drawable/ic_launcher_blue_snow_maid_announcement_background" />
 =======
     <background android:drawable="@drawable/ic_launcher_blue_snow_maid_announcement_background_light" />
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <background android:drawable="@drawable/ic_launcher_blue_snow_maid_announcement_background_light" />
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <foreground android:drawable="@mipmap/ic_launcher_blue_snow_maid_announcement_light_foreground" />
     <monochrome android:drawable="@mipmap/ic_launcher_blue_snow_maid_announcement_monochrome" />
 </adaptive-icon>

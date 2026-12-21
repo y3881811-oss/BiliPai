@@ -392,6 +392,7 @@
     <string name="animation_back_style_none">None</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="animation_back_style_none_summary">Disables predictive back preview while keeping standard page sliding</string>
     <string name="animation_page_instant_summary">Disables all page transition animations and switches immediately</string>
@@ -400,6 +401,10 @@
     <string name="animation_back_style_none_summary">Disables predictive back preview while keeping standard page sliding</string>
     <string name="animation_page_instant_summary">Disables all page transition animations and switches immediately</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="animation_back_style_none_summary">Disables predictive back preview while keeping standard page sliding</string>
+    <string name="animation_page_instant_summary">Disables all page transition animations and switches immediately</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="animation_back_style_scale">Scale</string>
     <string name="animation_back_style_classic">Classic</string>
     <string name="animation_exit_follow_gesture">Follow gesture</string>
@@ -516,6 +521,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="animation_card_transition_motion_title">One-take motion tuning</string>
     <string name="animation_card_transition_motion_desc">Customize presets, easing curves, duration, and return speed for one-take transitions</string>
 =======
@@ -523,6 +529,8 @@
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="motion_duplicate">Name already in use. Rename it or select the existing preset to overwrite it.</string>
     <string name="motion_full">You can keep %1$d presets. Delete one before saving another.</string>
     <string name="motion_lively">Lively</string>
@@ -558,11 +566,14 @@
     <string name="animation_card_transition_motion_desc">Customize one-take presets, easing or spring motion, duration, and return pacing</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="animation_card_transition_motion_preset_section">Built-in presets</string>
     <string name="animation_card_transition_motion_preset_standard">Standard</string>
     <string name="animation_card_transition_motion_preset_elegant">Elegant</string>
@@ -659,6 +670,7 @@
     <string name="animation_fullscreen_swipe_back_off">Use the system back gesture from the screen edge</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="animation_video_free_drag_return_on">Swipe sideways outside the player, pull down at the top, or use the system back gesture. Drag video, live, or bangumi pages in any direction and release to return to the card.</string>
     <string name="animation_video_free_drag_return_off">Use the standard card zoom return path</string>
@@ -667,6 +679,10 @@
     <string name="animation_video_free_drag_return_on">Swipe sideways outside the player, pull down at the top, or use the system back gesture. Drag video, live, or bangumi pages in any direction and release to return to the card.</string>
     <string name="animation_video_free_drag_return_off">Use the standard card zoom return path</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="animation_video_free_drag_return_on">Swipe sideways outside the player, pull down at the top, or use the system back gesture. Drag video, live, or bangumi pages in any direction and release to return to the card.</string>
+    <string name="animation_video_free_drag_return_off">Use the standard card zoom return path</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="animation_video_speed_summary">Transition speed when opening or leaving a detail page</string>
     <string name="animation_custom_duration_title">Custom duration</string>
     <string name="animation_custom_duration_summary">Higher values make video transitions slower</string>
@@ -710,12 +726,16 @@
     <string name="animation_title_fullscreen_swipe_back">Swipe back from anywhere</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="animation_title_video_free_drag_return">360° free-drag video return</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     <string name="animation_title_video_free_drag_return">360° free-drag video return</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="animation_title_video_free_drag_return">360° free-drag video return</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="animation_title_video_speed">Video transition speed</string>
     <string name="animation_title_skeleton">Loading placeholder animation</string>
     <string name="animation_title_header_blur">Top bar blur</string>
@@ -1118,6 +1138,7 @@
     <string name="home_settings_display_mode_single">Single-column list</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="home_settings_display_mode_single_desc">Show one video per row.</string>
 =======
     <string name="home_settings_display_mode_single_desc">Show one or two columns of large covers based on window width.</string>
@@ -1125,6 +1146,9 @@
 =======
     <string name="home_settings_display_mode_single_desc">Show one or two columns of large covers based on window width.</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="home_settings_display_mode_single_desc">Show one or two columns of large covers based on window width.</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="home_settings_single_column_style_title">Single-column style</string>
     <string name="home_settings_single_column_style_horizontal">Side by side</string>
     <string name="home_settings_single_column_style_horizontal_desc">At one column, the cover sits on the left and the title on the right.</string>
@@ -1165,6 +1189,7 @@
     <string name="home_settings_card_ratio_bilipai">Fill a frame between 16:9 and 4:3 with a centered crop.</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="home_settings_card_ratio_horizontal_fixed">\u0020Horizontal lists use 16:9.</string>
 =======
     <string name="home_settings_card_ratio_global_scope">\u0020Applies to video cards globally.</string>
@@ -1172,6 +1197,9 @@
 =======
     <string name="home_settings_card_ratio_global_scope">\u0020Applies to video cards globally.</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="home_settings_card_ratio_global_scope">\u0020Applies to video cards globally.</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="home_settings_search_full_card_title">Show full titles</string>
     <string name="home_settings_search_card_ratio_title">Card cover ratio</string>
 
@@ -1182,12 +1210,16 @@
     <string name="appearance_wallpaper_scope_home">Home only</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="appearance_wallpaper_scope_browsing">Browsing</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     <string name="appearance_wallpaper_scope_browsing">Browsing</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="appearance_wallpaper_scope_browsing">Browsing</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="appearance_wallpaper_scope_global">All pages</string>
     <string name="appearance_header_always">Always visible</string>
     <string name="appearance_header_reverse_scroll">Show on reverse scroll</string>
@@ -1228,6 +1260,7 @@
     <string name="appearance_wallpaper_scope_home_summary">Use this wallpaper effect on Home only</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="appearance_wallpaper_scope_global_summary">Keep the same wallpaper across Home, posts, articles, categories, creator profiles, settings, and messages</string>
     <string name="appearance_wallpaper_motion_summary">Keep animated wallpaper playing across supported pages</string>
 =======
@@ -1240,6 +1273,11 @@
     <string name="appearance_wallpaper_scope_global_summary">Show wallpaper on browsing pages and content details. Settings, players and pages with their own banners keep their backgrounds.</string>
     <string name="appearance_wallpaper_motion_summary">Animated wallpaper continues across supported pages. Settings keeps its own background.</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="appearance_wallpaper_scope_browsing_summary">Keep the wallpaper across Home, Dynamics, Subscriptions, categories, search, lists, and messages while keeping settings, reading, and profile headers clean</string>
+    <string name="appearance_wallpaper_scope_global_summary">Show wallpaper on browsing pages and content details. Settings, players and pages with their own banners keep their backgrounds.</string>
+    <string name="appearance_wallpaper_motion_summary">Animated wallpaper continues across supported pages. Settings keeps its own background.</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="appearance_wallpaper_card_blur_on">Blur wallpaper behind card text; also applies to season lists when using global wallpaper</string>
     <string name="appearance_wallpaper_card_blur_off">Turn off the separate wallpaper blur for cards</string>
     <string name="appearance_card_background_off">Off</string>
@@ -1310,6 +1348,7 @@
     <string name="appearance_home_duration_hidden">Hidden</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="appearance_home_card_ratio_current_label">16:9 (default)</string>
     <string name="appearance_home_card_ratio_official_label">4:3 (official ratio)</string>
     <string name="appearance_home_card_ratio_bilipai_label">16:10</string>
@@ -1323,6 +1362,11 @@
     <string name="appearance_home_card_ratio_official_label">4:3 (official ratio)</string>
     <string name="appearance_home_card_ratio_bilipai_label">16:10 (default)</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="appearance_home_card_ratio_current_label">16:9</string>
+    <string name="appearance_home_card_ratio_official_label">4:3 (official ratio)</string>
+    <string name="appearance_home_card_ratio_bilipai_label">16:10 (default)</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="animation_indicator_wobble_title">Liquid glass indicator recoil</string>
     <string name="animation_indicator_wobble_summary">Add squash and rebound when selecting a tab or releasing a drag. Applies only to liquid glass indicators; turning it off keeps normal movement and press feedback.</string>
     <string name="home_settings_grid_customization_summary">Turn off to restore automatic layouts while keeping your choices. Single-column video mode is unchanged.</string>
@@ -1441,6 +1485,44 @@
     <string name="ai_reply_filter_expand">Suspected AI bot comment · Tap to expand</string>
     <string name="ai_reply_filter_collapse">Collapse again</string>
     <string name="ai_reply_filter_open_thread">Suspected AI bot reply · View thread</string>
+<<<<<<< HEAD
+=======
+    <string name="ai_reply_filter_engine_title">Detection engine</string>
+    <string name="ai_reply_filter_engine_heuristic">Weighted rules (default)</string>
+    <string name="ai_reply_filter_engine_dual">Dual engine (rules + local AI model)</string>
+    <string name="ai_reply_filter_engine_heuristic_summary">Keep the current weighted-rule folding for suspected AI bot comments</string>
+    <string name="ai_reply_filter_engine_dual_summary">Rules fold high-confidence comments first; gray-zone comments are reviewed by the on-device ONNX model. Falls back to rules if the model is not ready</string>
+    <string name="ai_reply_filter_model_title">Local model and runtime</string>
+    <string name="ai_reply_filter_model_missing">Not downloaded. ONNX Runtime %1$s, local model %2$s. Tap to download</string>
+    <string name="ai_reply_filter_model_downloading">Downloading %1$d%%. Runtime %2$s, model %3$s</string>
+    <string name="ai_reply_filter_model_ready">Downloaded, using %1$s. Tap to delete</string>
+    <string name="ai_reply_filter_model_failed">Download failed: %1$s. Tap to retry</string>
+    <string name="ai_reply_filter_model_failed_generic">Check the network and try again</string>
+    <string name="ai_reply_filter_model_download_title">Download dual-engine components</string>
+    <string name="ai_reply_filter_model_download_message">Dual engine downloads only this device ABI’s libonnxruntime.so and libonnxruntime4j_jni.so (about %1$s) plus the local model builtin_yubagu_onnx_v4.zip (%2$s). Neither payload is packaged in the APK.</string>
+    <string name="ai_reply_filter_model_download_intro">Downloads only the components for this device ABI. Neither is packaged in the APK:</string>
+    <string name="ai_reply_filter_model_download_runtime_name">ONNX Runtime</string>
+    <string name="ai_reply_filter_model_download_model_name">Local filter model</string>
+    <string name="ai_reply_filter_model_download_approx_size">~%1$s</string>
+    <string name="ai_reply_filter_model_download_confirm">Download</string>
+    <string name="ai_reply_filter_model_delete_title">Delete local model</string>
+    <string name="ai_reply_filter_model_delete_message">After deletion, dual engine falls back to rule scoring. You can download again later.</string>
+    <string name="ai_reply_filter_model_delete_confirm">Delete</string>
+    <string name="ai_reply_filter_model_redownload">Re-download model and runtime</string>
+    <string name="ai_reply_filter_model_redownload_summary">Downloads runtime %1$s and model %2$s again</string>
+    <string name="ai_reply_filter_strength_title">Filter strength</string>
+    <string name="ai_reply_filter_strength_hint">Lower value = stricter filtering. Default 50%, minimum 50%</string>
+    <string name="ai_reply_filter_download_source_title">Download source</string>
+    <string name="ai_reply_filter_download_source_official">Official</string>
+    <string name="ai_reply_filter_download_source_mirror">Mirror acceleration</string>
+    <string name="ai_reply_filter_download_source_official_summary">Download the runtime and model from Maven Central and GitHub</string>
+    <string name="ai_reply_filter_download_source_mirror_summary">Prefer the Aliyun Maven mirror and gh-proxy acceleration</string>
+    <string name="ai_reply_filter_display_title">When a comment matches</string>
+    <string name="ai_reply_filter_display_fold">Fold (default)</string>
+    <string name="ai_reply_filter_display_hide">Hide completely</string>
+    <string name="ai_reply_filter_display_fold_summary">Collapse suspected AI comments; tap to expand</string>
+    <string name="ai_reply_filter_display_hide_summary">Remove suspected AI comments from the comment list</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="repeated_reply_filter_title">Repeated comment filter</string>
     <string name="repeated_reply_filter_description">Collapses similar long comments posted by several accounts within a short time</string>
     <string name="repeated_reply_expand">Possible repeated comment · Tap to expand</string>
@@ -1453,12 +1535,16 @@
     <string name="filtered_content_history_dynamics">Dynamics</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="filtered_content_history_lives">Live</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     <string name="filtered_content_history_lives">Live</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="filtered_content_history_lives">Live</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="filtered_content_history_empty">No entries this session</string>
     <string name="filtered_content_history_no_text">No text</string>
     <string name="filtered_content_reason_user">Blocked user</string>
@@ -1488,6 +1574,7 @@
     <string name="filtered_content_reason_dynamic_live">Hidden live dynamic</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="filtered_content_reason_dynamic_charging_exclusive">Hidden charging-exclusive dynamic</string>
     <string name="filtered_content_reason_live_danmaku_keyword">Live danmaku blocked keyword</string>
@@ -1498,6 +1585,11 @@
     <string name="filtered_content_reason_live_danmaku_keyword">Live danmaku blocked keyword</string>
     <string name="filtered_content_reason_live_danmaku_user">Live blocked user</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="filtered_content_reason_dynamic_charging_exclusive">Hidden charging-exclusive dynamic</string>
+    <string name="filtered_content_reason_live_danmaku_keyword">Live danmaku blocked keyword</string>
+    <string name="filtered_content_reason_live_danmaku_user">Live blocked user</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="hot_danmaku_send_plus_one">Plus one, send the same danmaku</string>
     <string name="hot_danmaku_send_error">Could not send. Try again.</string>
     <string name="message_select_conversation">Select a conversation</string>
@@ -1765,6 +1857,7 @@
     <string name="feed_dynamic_comment_preview_summary">Show top comment snippets inside dynamic feed cards</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="feed_dynamic_up_update_red_dot_title">Creator update red dots</string>
     <string name="feed_dynamic_up_update_red_dot_summary">Show unread update red dots on creator avatars in Dynamics; turning off hides dots only without changing sort order</string>
@@ -1773,6 +1866,10 @@
     <string name="feed_dynamic_up_update_red_dot_title">Creator update red dots</string>
     <string name="feed_dynamic_up_update_red_dot_summary">Show unread update red dots on creator avatars in Dynamics; turning off hides dots only without changing sort order</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="feed_dynamic_up_update_red_dot_title">Creator update red dots</string>
+    <string name="feed_dynamic_up_update_red_dot_summary">Show unread update red dots on creator avatars in Dynamics; turning off hides dots only without changing sort order</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="feed_dynamic_image_preview_text_summary">Show caption text below images in viewer by default; toggle via top-right eye icon</string>
     <string name="feed_dynamic_detail_image_title">Dynamic detail image layout</string>
     <string name="feed_dynamic_detail_image_summary">Thumbnails show comments sooner; toggle temporarily from detail top-right</string>
@@ -1866,9 +1963,12 @@
     <string name="settings_search_suggestion_compact_style_summary">Show top search suggestions in a more compact, rounded style</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="nav_back_label_appearance">Look</string>
     <string name="nav_back_label_playback">Play</string>
     <string name="nav_back_label_plugins">Plugins</string>
@@ -1893,8 +1993,11 @@
     <string name="nav_back_label_dynamic">Feed</string>
     <string name="nav_back_label_web">Web</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="live_already_fastest">Already on the fastest route</string>
     <string name="live_connect_failed">Connection failed</string>
     <string name="live_cooling">Cooling down</string>
@@ -1916,5 +2019,138 @@
     <string name="playback_network_doh_custom_url_title">Custom DoH URL</string>
     <string name="playback_network_doh_system_subtitle">Follow system DNS and Private DNS (proxied hosts bypass automatically)</string>
     <string name="playback_network_doh_title">In-app DoH</string>
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="settings_ai_assistant_label">AI assistant</string>
+    <string name="settings_ai_assistant_title">AI settings assistant</string>
+    <string name="settings_ai_preview_title">Review before sending</string>
+    <string name="settings_ai_preview_settings">Included settings</string>
+    <string name="settings_ai_preview_history">Include the last %1$d completed exchanges</string>
+    <string name="settings_ai_preview_plugins">Include plugin status and permissions</string>
+    <string name="settings_ai_preview_secret">Possible credentials detected. Sending is blocked. Cancel and remove sensitive text or deselect the affected context.</string>
+    <string name="settings_ai_assistant_subtitle">Search stays on this device. Review your question, related settings and up to six exchanges before sending. Plugin details are optional and off by default. Answers may be inaccurate.</string>
+    <string name="settings_ai_assistant_placeholder">Ask about settings or follow up</string>
+    <string name="settings_ai_assistant_local_hint">Try asking</string>
+    <string name="settings_ai_assistant_empty">No matching setting was found. Try another wording.</string>
+    <string name="settings_ai_assistant_mcp_summary">MCP connects AI to external tools and data. This assistant cannot connect to MCP servers yet.</string>
+    <string name="settings_ai_assistant_endpoint">Model endpoint</string>
+    <string name="settings_ai_assistant_model">Model name</string>
+    <string name="settings_ai_assistant_api_key">API Key</string>
+    <string name="settings_ai_assistant_api_key_hint">Leave blank to keep the saved key</string>
+    <string name="settings_ai_assistant_save_config">Save model configuration</string>
+    <string name="settings_ai_assistant_ask">Send</string>
+    <string name="settings_ai_assistant_asking">Generating…</string>
+    <string name="settings_ai_assistant_answer_title">Model answer</string>
+    <string name="settings_ai_assistant_suggestion_playback">Background playback</string>
+    <string name="settings_ai_assistant_suggestion_theme">Interface theme</string>
+    <string name="settings_ai_assistant_suggestion_plugin">Plugin permissions</string>
+    <string name="settings_ai_assistant_suggestion_mcp">What is MCP?</string>
+    <string name="settings_ai_assistant_description">Early preview · Find settings or chat with a model from Settings. Turning off the plugin keeps your model configuration.</string>
+    <string name="settings_ai_assistant_configure">Configure model</string>
+    <string name="settings_ai_assistant_disabled">AI settings assistant is off</string>
+    <string name="settings_ai_assistant_rekey">Enter a new API key for the changed endpoint.</string>
+    <string name="settings_ai_assistant_saved">Model configuration saved</string>
+    <string name="settings_ai_assistant_load_error">Could not read model settings. Reopen this page.</string>
+    <string name="settings_ai_assistant_save_error">Could not save. Check the HTTPS endpoint, model name and key.</string>
+    <string name="settings_ai_assistant_ask_error">Check your connection, endpoint and model name, then try again.</string>
+    <string name="settings_ai_assistant_preview">Early preview</string>
+    <string name="settings_ai_assistant_stop">Stop generating</string>
+    <string name="settings_ai_assistant_stopped">Stopped</string>
+    <string name="settings_ai_assistant_interrupted">Incomplete response</string>
+    <string name="settings_ai_assistant_restore">Edit question</string>
+    <string name="settings_ai_assistant_new_chat">New chat</string>
+    <string name="settings_ai_assistant_reset_hint">Starting a new chat stops generation and permanently clears this conversation and draft.</string>
+    <string name="settings_ai_assistant_related">Show related settings</string>
+    <string name="settings_ai_assistant_collapse">Hide related settings</string>
+    <string name="settings_ai_assistant_provider">Model provider</string>
+    <string name="settings_ai_assistant_qwen">Qwen (Beijing)</string>
+    <string name="settings_ai_assistant_zhipu">Zhipu GLM</string>
+    <string name="settings_ai_assistant_siliconflow">SiliconFlow</string>
+    <string name="settings_ai_assistant_custom">Custom compatible API</string>
+    <string name="settings_ai_assistant_config_change">Saving clears this chat. Model settings stay on this device for the current account and are excluded from backups.</string>
+    <string name="settings_ai_assistant_auth_error">Access denied. Check your API key and model permissions.</string>
+    <string name="settings_ai_assistant_limit_error">Check your usage limits or try again later.</string>
+    <string name="settings_ai_assistant_search_summary">Find settings, ask questions, and configure a compatible model</string>
+    <string name="settings_ai_assistant_thinking">Thinking…</string>
+    <string name="settings_ai_assistant_truncated_hint">The answer hit the length limit or was cut off. Ask a follow-up to continue.</string>
+    <string name="settings_ai_assistant_copy">Copy</string>
+    <string name="settings_ai_assistant_copied">Copied</string>
+    <string name="settings_ai_assistant_retry">Retry</string>
+    <string name="settings_ai_assistant_test_connection">Test connection</string>
+    <string name="settings_ai_assistant_testing">Testing…</string>
+    <string name="settings_ai_assistant_test_success">Connection succeeded. The endpoint and model are reachable.</string>
+    <string name="settings_ai_assistant_clear_key">Clear saved API key</string>
+    <string name="settings_ai_assistant_clear_key_hint">Clearing the key clears the current chat and stops model requests. Your endpoint and model name are kept.</string>
+    <string name="settings_ai_assistant_key_cleared">API key cleared.</string>
+    <string name="settings_ai_assistant_local_http_hint">HTTP is unencrypted. Connect only to a trusted service on this device.</string>
+    <string name="settings_ai_assistant_not_found_error">Endpoint not found (404). Make sure the URL includes the chat/completions path.</string>
+    <string name="settings_ai_assistant_bad_request_error">Request rejected (400/422). Verify the model ID and provider compatibility.</string>
+    <string name="settings_ai_assistant_server_error">The model service returned a server error (5xx). Try again later.</string>
+    <string name="settings_ai_assistant_redirect_error">The endpoint redirected (3xx). Enter the final URL directly to protect your API key.</string>
+    <string name="settings_ai_assistant_timeout_error">Request timed out. Check your connection, proxy settings, or model responsiveness.</string>
+    <string name="settings_ai_assistant_empty_answer_error">The model returned no text content. Try another model or retry.</string>
+    <string name="settings_ai_assistant_url_error">Enter a full endpoint without credentials, query parameters or fragments.</string>
+    <string name="settings_ai_assistant_https_required_error">Use HTTPS. HTTP is allowed only for localhost, 127.0.0.1 and [::1].</string>
+    <string name="settings_ai_assistant_model_required_error">Enter a model name.</string>
+    <string name="settings_ai_assistant_key_required_error">Enter an API key.</string>
+    <string name="settings_ai_assistant_keystore_error">System keystore is unavailable, so the API key cannot be encrypted right now.</string>
+    <string name="settings_ai_assistant_plugin_context_used">Included read-only plugin and permission summary (no keys or source code)</string>
+    <string name="settings_ai_action_open_fmt">Open %1$s</string>
+    <string name="settings_ai_action_preview_button">Preview change</string>
+    <string name="settings_ai_action_preview_title">Confirm setting change</string>
+    <string name="settings_ai_action_apply">Apply change</string>
+    <string name="settings_ai_action_undo">Undo</string>
+    <string name="settings_ai_action_dismiss">Dismiss</string>
+    <string name="settings_ai_action_already_state_fmt">Already set to "%1$s". No change needed.</string>
+    <string name="settings_ai_action_applied">Setting updated and verified.</string>
+    <string name="settings_ai_action_undone">Previous setting restored and verified.</string>
+    <string name="settings_ai_action_stale_error">This setting changed elsewhere. Preview again to avoid overwriting your choice.</string>
+    <string name="settings_ai_action_verify_error">The saved value did not match after reading back. Check it in Settings.</string>
+    <string name="settings_ai_action_read_error">Could not read the current setting state. Try again later.</string>
+    <string name="settings_ai_action_apply_error">Could not apply the setting. Try again later.</string>
+    <string name="settings_ai_action_bg_play_title">Background playback</string>
+    <string name="settings_ai_action_bg_play_on_effect">Continue playing audio when the app moves to the background.</string>
+    <string name="settings_ai_action_bg_play_off_effect">Stop playing audio when the app moves to the background.</string>
+    <string name="settings_ai_action_bg_play_coupled_hint">This also turns off "Stop playback on exit" so background playback can work.</string>
+    <string name="settings_ai_action_stop_exit_title">Stop playback on exit</string>
+    <string name="settings_ai_action_stop_exit_on_effect">Stop playback when leaving the player or going to the background.</string>
+    <string name="settings_ai_action_stop_exit_off_effect">Allow playback to follow background or mini-player settings after leaving.</string>
+    <string name="settings_ai_action_auto_play_title">Auto-play next</string>
+    <string name="settings_ai_action_auto_play_on_effect">Automatically start the next episode or recommended video when playback ends.</string>
+    <string name="settings_ai_action_auto_play_off_effect">Stay on the current video after playback ends.</string>
+    <string name="settings_ai_action_auto_quality_title">Auto highest quality</string>
+    <string name="settings_ai_action_auto_quality_on_effect">Prefer the highest video quality available for your account.</string>
+    <string name="settings_ai_action_auto_quality_off_effect">Follow your network and default quality settings.</string>
+    <string name="settings_ai_action_loudness_title">Loudness normalization</string>
+    <string name="settings_ai_action_loudness_on_effect">Balance volume differences across videos.</string>
+    <string name="settings_ai_action_loudness_off_effect">Play videos at their original volume level.</string>
+    <string name="settings_ai_action_sleep_fade_title">Sleep timer fade-out</string>
+    <string name="settings_ai_action_sleep_fade_on_effect">Gradually lower volume before stopping when the sleep timer ends.</string>
+    <string name="settings_ai_action_sleep_fade_off_effect">Stop playback immediately when the sleep timer ends.</string>
+    <string name="settings_ai_action_remember_speed_title">Remember last playback speed</string>
+    <string name="settings_ai_action_remember_speed_on_effect">Reuse the last playback speed you picked when opening a new video.</string>
+    <string name="settings_ai_action_remember_speed_off_effect">Reset to the default playback speed for new videos.</string>
+    <string name="settings_ai_assistant_preset_subtitle">Uses the official OpenAI-compatible endpoint</string>
+    <string name="settings_ai_assistant_custom_subtitle">Enter a self-hosted, local, or third-party compatible endpoint</string>
+    <string name="settings_ai_assistant_copy_endpoint">Copy endpoint</string>
+    <string name="settings_ai_assistant_endpoint_copied">Endpoint copied</string>
+    <string name="settings_ai_assistant_fetch_models">Fetch models</string>
+    <string name="settings_ai_assistant_fetching_models">Fetching…</string>
+    <string name="settings_ai_assistant_models_loaded_fmt">Loaded %1$d available models</string>
+    <string name="settings_ai_assistant_models_empty">No models returned by the endpoint. Enter a model ID manually.</string>
+    <string name="settings_ai_assistant_more_models_fmt">View all (%1$d)</string>
+    <string name="settings_ai_assistant_select_model">Select model</string>
+    <string name="settings_ai_assistant_filter_models">Filter models</string>
+    <string name="settings_ai_assistant_current_model">Currently selected</string>
+    <string name="settings_ai_assistant_paste_key">Paste</string>
+    <string name="settings_ai_assistant_api_key_placeholder">Paste or enter your API key</string>
+    <string name="settings_ai_assistant_show_key">Show API key</string>
+    <string name="settings_ai_assistant_hide_key">Hide API key</string>
+    <string name="settings_ai_catalog_title">Settings overview</string>
+    <string name="settings_ai_catalog_subtitle">Browse all settings by category with current values and descriptions. Tap any item to jump straight to it offline.</string>
+    <string name="settings_ai_catalog_entry_summary">Browse features and purposes by category, offline</string>
+    <string name="settings_ai_catalog_filter_hint">Filter setting name or description</string>
+    <string name="settings_ai_catalog_all">All</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 </resources>

@@ -41,12 +41,16 @@ import com.android.purebilibili.danmaku.engine.DanmakuMaskFrame
 import com.android.purebilibili.danmaku.engine.DanmakuRenderConfig
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.danmaku.engine.DanmakuRenderLoad
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.danmaku.engine.DanmakuRenderLoad
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.danmaku.engine.DanmakuRenderLoad
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.danmaku.engine.DanmakuRenderView
 import com.android.purebilibili.danmaku.engine.DanmakuWindow
 import com.android.purebilibili.data.repository.DanmakuRepository
@@ -62,12 +66,16 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.flow.StateFlow
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import kotlinx.coroutines.flow.StateFlow
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import kotlinx.coroutines.flow.StateFlow
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
@@ -139,6 +147,7 @@ class DanmakuManager private constructor(
     private var danmakuView: DanmakuRenderView? = null
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     internal var danmakuRenderLoad by mutableStateOf<StateFlow<DanmakuRenderLoad>?>(null)
         private set
@@ -147,6 +156,10 @@ class DanmakuManager private constructor(
     internal var danmakuRenderLoad by mutableStateOf<StateFlow<DanmakuRenderLoad>?>(null)
         private set
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    internal var danmakuRenderLoad by mutableStateOf<StateFlow<DanmakuRenderLoad>?>(null)
+        private set
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private val renderTargets = LinkedHashSet<DanmakuRenderView>()
     private val viewCoordinates = java.util.WeakHashMap<DanmakuRenderView, androidx.compose.ui.layout.LayoutCoordinates>()
     private val renderPauseState = DanmakuRenderPauseState<DanmakuRenderView>()
@@ -163,6 +176,7 @@ class DanmakuManager private constructor(
     /** Pause a retained target without clearing its timeline or changing the user's setting. */
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun setRenderingPaused(view: DanmakuRenderView, paused: Boolean) {
         val changed = renderPauseState.setPaused(view, paused)
         if (!changed || danmakuView !== view) return
@@ -177,6 +191,8 @@ class DanmakuManager private constructor(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun setRenderingPaused(
         view: DanmakuRenderView,
         paused: Boolean,
@@ -202,9 +218,12 @@ class DanmakuManager private constructor(
             view.visibility = android.view.View.VISIBLE
             if (reloadReleasedDanmakuForForeground()) return
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             requestWebMask()
             softResyncDanmakuTimeline(
                 positionMs = player?.currentPosition ?: 0L,
@@ -287,6 +306,7 @@ class DanmakuManager private constructor(
     private var specialLoadingPausedForBackground = false
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private var releasedParsedDataForBackground = false
 =======
     private var pendingReload: DanmakuReloadSource? = null
@@ -294,6 +314,9 @@ class DanmakuManager private constructor(
 =======
     private var pendingReload: DanmakuReloadSource? = null
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    private var pendingReload: DanmakuReloadSource? = null
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private val specialWindowMutex = Mutex()
     private val cacheUpdateMutex = Mutex()
     private var localSegmentPaths: List<String> = emptyList()
@@ -371,6 +394,7 @@ class DanmakuManager private constructor(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
     fun hasCachedDanmaku(cid: Long): Boolean =
@@ -381,6 +405,11 @@ class DanmakuManager private constructor(
     fun hasCachedDanmaku(cid: Long): Boolean =
         cid > 0L && cachedCid == cid && cachedDanmakuList != null
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+
+    fun hasCachedDanmaku(cid: Long): Boolean =
+        cid > 0L && cachedCid == cid && cachedDanmakuList != null
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     
     /** 悬浮条观察当前分 P 合并前的候选索引，暂停时也能收到新分段。 */
     internal fun getHotDanmakuIndex(expectedCid: Long): HotDanmakuIndex? =
@@ -1574,12 +1603,16 @@ class DanmakuManager private constructor(
         danmakuView = view
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         danmakuRenderLoad = view.danmakuRenderLoad
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         danmakuRenderLoad = view.danmakuRenderLoad
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        danmakuRenderLoad = view.danmakuRenderLoad
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         controller = view.engine
         controller?.setPlaybackPositionProvider(if (player != null) playbackPositionProvider else null)
         controller?.upOwnerUserHash = pendingUpOwnerUserHash
@@ -1740,12 +1773,16 @@ class DanmakuManager private constructor(
         danmakuView = null
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         danmakuRenderLoad = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         danmakuRenderLoad = null
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        danmakuRenderLoad = null
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         renderTargets.lastOrNull()?.let { attachView(it) }
     }
     
@@ -2146,6 +2183,7 @@ class DanmakuManager private constructor(
         isSeekScrubbing = false
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         releasedParsedDataForBackground = false
 =======
         pendingReload = null
@@ -2153,6 +2191,9 @@ class DanmakuManager private constructor(
 =======
         pendingReload = null
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        pendingReload = null
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         cachedCid = cid
         cachedAid = aid
         cachedBvid = bvid
@@ -2178,12 +2219,16 @@ class DanmakuManager private constructor(
         localSegmentPaths = emptyList()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         localSpecialSegmentPaths = emptyList()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         localSpecialSegmentPaths = emptyList()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        localSpecialSegmentPaths = emptyList()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         isLocalSegmentSession = false
         clearWebMaskSource()
         _advancedDanmakuFlow.value = emptyList()
@@ -2591,6 +2636,7 @@ class DanmakuManager private constructor(
     ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (isPreparingSegmentWindow) return
 =======
         if (isPreparingSegmentWindow || pendingReload != null) return
@@ -2598,6 +2644,9 @@ class DanmakuManager private constructor(
 =======
         if (isPreparingSegmentWindow || pendingReload != null) return
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        if (isPreparingSegmentWindow || pendingReload != null) return
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         cancelObsoleteWindowRequest(positionMs)
         val requestedSegments = segmentWindowForPosition(positionMs, totalSegmentCount)
         val hasMissingSegments = !isLocalSegmentSession && loadJob?.isActive != true &&
@@ -2932,6 +2981,7 @@ class DanmakuManager private constructor(
         isSeekScrubbing = false
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         releasedParsedDataForBackground = false
 =======
         pendingReload = null
@@ -2939,6 +2989,9 @@ class DanmakuManager private constructor(
 =======
         pendingReload = null
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        pendingReload = null
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         cachedCid = cid
         cachedAid = 0L
         cachedBvid = ""
@@ -3075,12 +3128,16 @@ class DanmakuManager private constructor(
         loadGeneration++
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         pendingReload = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         pendingReload = null
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        pendingReload = null
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         cachedCid = 0L
         cachedAid = 0L
         cachedBvid = ""
@@ -3093,12 +3150,16 @@ class DanmakuManager private constructor(
         localSegmentPaths = emptyList()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         localSpecialSegmentPaths = emptyList()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         localSpecialSegmentPaths = emptyList()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        localSpecialSegmentPaths = emptyList()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         isLocalSegmentSession = false
         cachedDanmakuList = null
         hotDanmakuIndex = null
@@ -3242,6 +3303,7 @@ class DanmakuManager private constructor(
     private fun reloadReleasedDanmakuForForeground(): Boolean {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (!releasedParsedDataForBackground || cachedCid <= 0L || isLoading) return false
         releasedParsedDataForBackground = false
         if (isLocalSegmentSession && localSegmentPaths.isNotEmpty()) {
@@ -3255,6 +3317,11 @@ class DanmakuManager private constructor(
         if (cachedCid <= 0L || isLoading || BackgroundManager.isInBackground) return false
         if (source == DanmakuReloadSource.LOCAL) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        val source = pendingReload ?: return false
+        if (cachedCid <= 0L || isLoading || BackgroundManager.isInBackground) return false
+        if (source == DanmakuReloadSource.LOCAL) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             loadLocalDanmaku(
                 cid = cachedCid,
                 standardSegmentPaths = localSegmentPaths,
@@ -3351,6 +3418,7 @@ class DanmakuManager private constructor(
         
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         Log.d(TAG, "📝 addLocalDanmaku: text=$text, color=$color, mode=$mode, fontSize=$fontSize, position=${currentPosition}ms")
         
         val danmakuData = DanmakuItem().apply {
@@ -3368,6 +3436,11 @@ class DanmakuManager private constructor(
             showAtTime = applyDanmakuTimeOffsetMs(currentPosition, timeOffsetMs)
 
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        val danmakuData = DanmakuItem().apply {
+            showAtTime = applyDanmakuTimeOffsetMs(currentPosition, timeOffsetMs)
+
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             // 设置弹幕内容 - [修改] 使用『』包裹作为标记，更美观
             this.text = "『 $text 』"
             
@@ -3375,6 +3448,7 @@ class DanmakuManager private constructor(
             textColor = color or 0xFF000000.toInt()
             this.isVipGradualColor = isVipGradualColor
             isSelf = true
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3418,6 +3492,9 @@ class DanmakuManager private constructor(
 =======
 
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             // 设置弹幕类型 - 使用库的常量
             layerType = resolveDanmakuRenderLayerType(
                 type = mode,
@@ -3425,6 +3502,7 @@ class DanmakuManager private constructor(
             )
             textSizeScale = resolveBilibiliDanmakuFontScale(fontSize.toFloat())
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3448,6 +3526,8 @@ class DanmakuManager private constructor(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
         // 添加到有序缓存列表（二分查找插入点，避免发送本地弹幕时在主线程重排全量弹幕表）
         sourceDanmakuList = insertDanmakuSorted(sourceDanmakuList, danmakuData)
@@ -3456,13 +3536,17 @@ class DanmakuManager private constructor(
         cachedDanmakuList = insertDanmakuSorted(cachedDanmakuList, visibleItem)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val ctrl = controller
         if (isSeekScrubbing) {
             pendingTimelineResync = true
         } else if (ctrl != null && timelineSyncedController === ctrl && !pendingTimelineResync) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             // Append only this new item to the sorted timeline. Keep active render
@@ -3476,6 +3560,10 @@ class DanmakuManager private constructor(
             // 输入框暂停期间也能排队，恢复后的首帧消费。回看由上方缓存负责，避免重复投递。
             ctrl.addImmediate(visibleItem)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            // 输入框暂停期间也能排队，恢复后的首帧消费。回看由上方缓存负责，避免重复投递。
+            ctrl.addImmediate(visibleItem)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             ctrl.invalidate()
         } else cachedDanmakuList?.let { list ->
             // First data/late attachment still needs an initial timeline installation.
@@ -3489,12 +3577,15 @@ class DanmakuManager private constructor(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         
         Log.d(TAG, "📝 Local danmaku added and displayed")
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
     
     /**
@@ -3521,12 +3612,16 @@ class DanmakuManager private constructor(
         danmakuView = null
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         danmakuRenderLoad = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         danmakuRenderLoad = null
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        danmakuRenderLoad = null
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         
         //  [修复] 重置尺寸记录
         lastAppliedWidth = 0
@@ -3560,16 +3655,20 @@ class DanmakuManager private constructor(
         Log.d(TAG, " trimCachesForBackground: pausing drawing and prefetch (releaseParsedData=$releaseParsedData)")
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         specialLoadingPausedForBackground = true
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         windowLoadJob?.cancel()
         windowLoadJob = null
         ++windowGeneration
         pendingSegmentIndices = emptyList()
         configRebuildJob?.cancel()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         ++specialWindowGeneration
@@ -3589,6 +3688,8 @@ class DanmakuManager private constructor(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         if (releaseParsedData) {
             pendingReload = pendingDanmakuReload(
                 previous = pendingReload,
@@ -3605,9 +3706,12 @@ class DanmakuManager private constructor(
             // 仅清除已解析程序仍会保留全部索引和源文件引用。
             clearSpecialDanmakuWindow()
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             parsedSegments.clear()
             activeSegmentIndices = emptyList()
             cachedDanmakuList = null
@@ -3620,11 +3724,14 @@ class DanmakuManager private constructor(
             updateHotDanmakuPresentation(emptyList())
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             releasedParsedDataForBackground = hadLoadedVideo
         } else {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         } else {
             ++specialWindowGeneration
             specialWindowLoadJob?.cancel()
@@ -3633,9 +3740,12 @@ class DanmakuManager private constructor(
             specialWindowEndMs = Long.MIN_VALUE
             specialDanmaku = ParsedDanmaku(emptyList(), emptyList())
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             sourceAdvancedDanmakuList = activeSegmentIndices.mapNotNull(parsedSegments::get).flatMap { it.advancedList }
             sourceBasDanmakuList = activeSegmentIndices.mapNotNull(parsedSegments::get).flatMap { it.basList }
         }
@@ -3644,12 +3754,16 @@ class DanmakuManager private constructor(
         _commandDanmakuFlow.value = emptyList()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         specialLoadingPausedForBackground = true
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         specialLoadingPausedForBackground = true
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        specialLoadingPausedForBackground = true
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val window = specialWindow
         if (window != null) scope.launch { specialWindowMutex.withLock { window.clearPrograms() } }
         clearWebMaskSource()
@@ -3672,6 +3786,16 @@ class DanmakuManager private constructor(
         val view = danmakuView ?: return null
         val listener = danmakuClickListener ?: return null
         if (source == null || !source.isAttached || !view.isShown || !isRenderingEnabled) return null
+<<<<<<< HEAD
+=======
+        // captureClick runs synchronously on the input thread. Dense long-video windows can
+        // contain tens of thousands of items, making a single tap scan exceed the ANR budget.
+        // Playback and ordinary player gestures remain available when click hit testing is
+        // skipped for that pathological window.
+        val visibleItemCount = (cachedDanmakuList?.size ?: 0) +
+            _advancedDanmakuFlow.value.size + _basDanmakuFlow.value.size
+        if (!shouldPerformDanmakuClickHitTest(visibleItemCount)) return null
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         // 优先在同棵 Compose 布局树内做相对坐标转换，避免横屏沉浸切换期间
         // AndroidComposeView 缓存的窗口偏移与 View.getLocationInWindow 短暂失步。
         val targetCoordinates = viewCoordinates[view]?.takeIf { it.isAttached }
@@ -3802,12 +3926,16 @@ class DanmakuManager private constructor(
         _commandDanmakuFlow.value = emptyList()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         pendingReload = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         pendingReload = null
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        pendingReload = null
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         cachedCid = 0L
         cachedAid = 0L
         cachedBvid = ""
@@ -3820,12 +3948,16 @@ class DanmakuManager private constructor(
         localSegmentPaths = emptyList()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         localSpecialSegmentPaths = emptyList()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         localSpecialSegmentPaths = emptyList()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        localSpecialSegmentPaths = emptyList()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         isLocalSegmentSession = false
         clearExplicitSeekResyncMarker()
         scope.coroutineContext[Job]?.cancel()
@@ -3879,11 +4011,14 @@ fun rememberIsolatedDanmakuManager(sessionKey: Any): DanmakuManager {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun insertDanmakuSorted(
     existing: List<DanmakuItem>?,
     item: DanmakuItem,
@@ -3913,11 +4048,14 @@ internal fun insertDanmakuSorted(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun resolveDanmakuRenderLayerType(
     type: Int,
     staticDanmakuToScroll: Boolean

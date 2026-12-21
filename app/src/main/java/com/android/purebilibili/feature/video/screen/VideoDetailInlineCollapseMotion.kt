@@ -7,12 +7,16 @@ import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.DisposableEffect
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.compose.runtime.DisposableEffect
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.runtime.DisposableEffect
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
@@ -48,6 +52,7 @@ internal fun rememberPhoneInlinePlayerHeight(
             targetValue = resolvePhoneTheaterStageHeightDp(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 baseInlineHeightDp = collapseMotion.viewportHeight.value.value,
                 screenHeightDp = windowHeightDp.toInt(),
                 isTheaterMode = !expandForSharedReturn && collapseMotion.progress.value == 0f,
@@ -61,6 +66,11 @@ internal fun rememberPhoneInlinePlayerHeight(
                 screenHeightDp = windowHeightDp.toInt(),
                 isTheaterMode = !expandForSharedReturn,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                baseInlineHeightDp = targetExpandedHeight.value,
+                screenHeightDp = windowHeightDp.toInt(),
+                isTheaterMode = !expandForSharedReturn,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             ).dp,
             label = "phoneTheaterStageHeight",
         )
@@ -73,6 +83,7 @@ internal fun rememberPhoneInlinePlayerHeight(
             val collapseProgress = collapseMotion.progress.value
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             if (theaterStageHeight != null && !expandForSharedReturn && collapseProgress == 0f) {
                 theaterStageHeight.value + topInset
             } else {
@@ -82,6 +93,8 @@ internal fun rememberPhoneInlinePlayerHeight(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val expanded = if (theaterStageHeight != null && !expandForSharedReturn) {
                 theaterStageHeight.value
             } else displayedExpandedHeight.value
@@ -89,9 +102,12 @@ internal fun rememberPhoneInlinePlayerHeight(
             val viewportAdjustment = expanded - targetExpandedHeight
             collapseMotion.viewportHeight.value + viewportAdjustment * (1f - collapseProgress) + topInset
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
     }
 }
@@ -124,6 +140,7 @@ internal fun rememberInlinePlayerCollapseMotion(
         collapseState, expandedHeight, collapseRangePx, hidePausedPlayerForComments,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         isPortraitFullscreen, expandForSharedReturn, density, commentProgress,
     ) {
         derivedStateOf {
@@ -131,6 +148,8 @@ internal fun rememberInlinePlayerCollapseMotion(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         isPortraitFullscreen, expandForSharedReturn, density, commentProgress, durationMillis,
     ) {
         derivedStateOf {
@@ -143,9 +162,12 @@ internal fun rememberInlinePlayerCollapseMotion(
                 )
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             InlinePlayerCollapseTarget(
                 progress = resolvePlayerCollapseProgressForLayout(
                     manualOrCompactCollapseProgress = resolveInlinePortraitPlayerCollapseProgress(
@@ -165,6 +187,7 @@ internal fun rememberInlinePlayerCollapseMotion(
                         .coerceIn(0.dp, expandedHeight).value,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 animate = !expandForSharedReturn && !isPortraitFullscreen &&
 =======
                 animate = durationMillis > 0 && !expandForSharedReturn && !isPortraitFullscreen &&
@@ -172,10 +195,14 @@ internal fun rememberInlinePlayerCollapseMotion(
 =======
                 animate = durationMillis > 0 && !expandForSharedReturn && !isPortraitFullscreen &&
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                animate = durationMillis > 0 && !expandForSharedReturn && !isPortraitFullscreen &&
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     (collapseState.restoreRequested || collapseState.layoutReconciled),
             )
         }
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     val progress = remember(collapseState) {
@@ -187,6 +214,8 @@ internal fun rememberInlinePlayerCollapseMotion(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val progress = remember(collapseState, expandedHeight, density) {
         Animatable(Snapshot.withoutReadObservation { target.value.progress })
     }
@@ -202,9 +231,12 @@ internal fun rememberInlinePlayerCollapseMotion(
         onDispose { collapseState.visibleOffset = null }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     LaunchedEffect(target, durationMillis) {
         snapshotFlow { target.value }.collectLatest { next ->
             if (next.animate) {

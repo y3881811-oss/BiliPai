@@ -20,4 +20,14 @@ class DanmakuClickPolicyTest {
         assertTrue(resolveDanmakuClickIsSelf(userHash = "12345", currentMid = 12345L))
         assertFalse(resolveDanmakuClickIsSelf(userHash = "abc123", currentMid = 123L))
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun clickHitTest_isBoundedForDenseWindows() {
+        assertTrue(shouldPerformDanmakuClickHitTest(8_000))
+        assertFalse(shouldPerformDanmakuClickHitTest(8_001))
+        assertFalse(shouldPerformDanmakuClickHitTest(-1))
+    }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }

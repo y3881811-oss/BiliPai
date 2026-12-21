@@ -33,12 +33,16 @@ internal fun ImageRequest.withBiliImageQuality(
     targetWidthPx: Int? = null,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     maxWidthPx: Int? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     maxWidthPx: Int? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    maxWidthPx: Int? = null,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     disableCrossfade: Boolean = false,
 ): ImageRequest {
     if (extras[OriginalBiliImage] == true) {
@@ -52,12 +56,16 @@ internal fun ImageRequest.withBiliImageQuality(
         targetWidthPx = targetWidthPx,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         maxWidthPx = maxWidthPx,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         maxWidthPx = maxWidthPx,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        maxWidthPx = maxWidthPx,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         disableCrossfade = disableCrossfade,
     )
 }
@@ -67,12 +75,16 @@ private fun ImageRequest.applyBiliImageQualityTransform(
     targetWidthPx: Int?,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     maxWidthPx: Int? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     maxWidthPx: Int? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    maxWidthPx: Int? = null,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     disableCrossfade: Boolean = false,
 ): ImageRequest {
     val url = when (val value = data) {
@@ -82,10 +94,13 @@ private fun ImageRequest.applyBiliImageQualityTransform(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val resolution = BiliImageQualityPolicy.resolveUrlWithMetadata(url, selectedQuality, targetWidthPx)
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val resolution = BiliImageQualityPolicy.resolveUrlWithMetadata(
         url = url,
         quality = selectedQuality,
@@ -93,9 +108,12 @@ private fun ImageRequest.applyBiliImageQualityTransform(
         maxWidthPx = maxWidthPx,
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val resolved = resolution.url
     val quality = selectedQuality.toString()
     // 仅当本次 URL 变换实际追加了宽度桶（或请求上一次已记录该宽度桶）时才写入宽度缓存维度；

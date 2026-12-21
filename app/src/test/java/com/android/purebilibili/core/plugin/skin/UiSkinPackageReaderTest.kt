@@ -332,21 +332,30 @@ class UiSkinPackageReaderTest {
         assertEquals("assets/tail_icon_selected_shop.png", preview.manifest.assets.bottomBarIcons["member_selected"])
         assertEquals("assets/tail_icon_myself.png", preview.manifest.assets.bottomBarIcons["profile"])
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("#6bb4ff", preview.manifest.colors.bottomBarTrimTint)
 =======
         assertEquals("#4e536a", preview.manifest.colors.bottomBarTrimTint)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        assertEquals("#4e536a", preview.manifest.colors.bottomBarTrimTint)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         assertEquals("#778899", preview.manifest.colors.bottomBarIconTint)
         assertEquals("#AABBCC", preview.manifest.colors.bottomBarIconDarkTint)
         assertEquals("#336699", preview.manifest.colors.bottomBarSelectedTint)
         assertEquals("#654321", preview.manifest.colors.bottomBarSelectedDarkTint)
         assertEquals("#4e536a", preview.manifest.colors.topAtmosphereTint)
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("#ffffff", preview.manifest.colors.searchCapsuleTint)
 =======
         assertEquals("#ffffff", preview.manifest.colors.topForegroundTint)
         assertEquals("#4e536a", preview.manifest.colors.searchCapsuleTint)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        assertEquals("#ffffff", preview.manifest.colors.topForegroundTint)
+        assertEquals("#4e536a", preview.manifest.colors.searchCapsuleTint)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         assertEquals("#112233", preview.manifest.colors.sideBackgroundTint)
         assertEquals("#FFFFFF", preview.manifest.colors.dynamicPublishIconTint)
         assertEquals("#446688", preview.manifest.colors.dynamicPublishShadeTop)
@@ -571,16 +580,22 @@ class UiSkinPackageReaderTest {
         assertEquals("assets/tail_icon_main.png", preview.manifest.assets.bottomBarIcons["home"])
         assertEquals("assets/tail_icon_selected_main.png", preview.manifest.assets.bottomBarIcons["home_selected"])
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("#BEFFE4", preview.manifest.colors.bottomBarTrimTint)
         assertEquals("#51A2F0", preview.manifest.colors.topAtmosphereTint)
         assertEquals("#000000", preview.manifest.colors.searchCapsuleTint)
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         assertEquals("#51A2F0", preview.manifest.colors.bottomBarTrimTint)
         assertEquals("#BEFFE4", preview.manifest.colors.bottomBarIconTint)
         assertEquals("#51A2F0", preview.manifest.colors.topAtmosphereTint)
         assertEquals("#000000", preview.manifest.colors.topForegroundTint)
         assertEquals("#51A2F0", preview.manifest.colors.searchCapsuleTint)
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     @Test
@@ -605,11 +620,16 @@ class UiSkinPackageReaderTest {
         assertEquals("assets/tail_bg.png", preview.manifest.assets.bottomBarTrim)
         assertEquals("assets/head_bg.jpg", preview.manifest.assets.topAtmosphere)
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("#223344", preview.manifest.colors.bottomBarTrimTint)
 =======
         assertEquals("#445566", preview.manifest.colors.bottomBarTrimTint)
         assertEquals("#223344", preview.manifest.colors.bottomBarIconTint)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        assertEquals("#445566", preview.manifest.colors.bottomBarTrimTint)
+        assertEquals("#223344", preview.manifest.colors.bottomBarIconTint)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     @Test
@@ -652,11 +672,16 @@ class UiSkinPackageReaderTest {
         assertEquals("弥咔Mika", preview.manifest.displayName)
         assertEquals("1782718438", preview.manifest.version)
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("#503B3B", preview.manifest.colors.bottomBarTrimTint)
 =======
         assertEquals("#DBBEC1", preview.manifest.colors.bottomBarTrimTint)
         assertEquals("#503B3B", preview.manifest.colors.bottomBarIconTint)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        assertEquals("#DBBEC1", preview.manifest.colors.bottomBarTrimTint)
+        assertEquals("#503B3B", preview.manifest.colors.bottomBarIconTint)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         assertEquals("#C48E8F", preview.manifest.colors.bottomBarSelectedTint)
         assertEquals("#DBBEC1", preview.manifest.colors.topAtmosphereTint)
         assertEquals("assets/head_myself_squared_bg.jpg", preview.manifest.assets.homeProfileSquaredBackground)
@@ -788,27 +813,37 @@ class UiSkinPackageReaderTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun bilibiliSkinThemeArchive_missingThemeJsonReturnsReadableError() {
 =======
     fun bilibiliSkinThemeArchive_missingThemeJsonFallsBackToLocalPackageMetadata() {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    fun bilibiliSkinThemeArchive_missingThemeJsonFallsBackToLocalPackageMetadata() {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val bytes = bilibiliThemeArchive(
             "萧逸/萧逸_package.zip" to skinPackage("tail_bg.png" to pngBytes())
         )
 
+<<<<<<< HEAD
 <<<<<<< HEAD
         val error = UiSkinImportPackageResolver.resolve(bytes).exceptionOrNull()
 
         assertNotNull(error)
         assertEquals("装扮存档缺少主题 JSON", error.message)
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val importPackage = UiSkinImportPackageResolver.resolve(bytes).getOrThrow()
         val preview = UiSkinPackageReader.preview(importPackage.packageBytes).getOrThrow()
 
         assertEquals(UiSkinImportSource.BILIBILI_SKIN_ARCHIVE, importPackage.source)
         assertEquals("local.bilibili_skin.local_package", preview.manifest.skinId)
         assertEquals("assets/tail_bg.png", preview.manifest.assets.bottomBarTrim)
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     @Test
@@ -821,10 +856,14 @@ class UiSkinPackageReaderTest {
 
         assertNotNull(error)
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("装扮存档缺少 _package.zip", error.message)
 =======
         assertEquals("装扮资源包缺少可转换资源", error.message)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        assertEquals("装扮资源包缺少可转换资源", error.message)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     @Test

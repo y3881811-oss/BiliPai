@@ -65,6 +65,7 @@ class BiliPaiFeedFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
     override val description: String get() = localizedString(R.string.w15_ff_plugin_desc, "管理视频、评论、弹幕、动态共享屏蔽词，以及视频时长、播放量、点赞率与过滤范围")
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     override val version = "1.0.0"
     override val author = "qyo123oyq"
 =======
@@ -75,6 +76,10 @@ class BiliPaiFeedFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
     override val version = "1.1.0"
     override val author = "qyo123oyq, elegantland"
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    override val version = "1.1.0"
+    override val author = "qyo123oyq, elegantland"
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     override val icon: ImageVector = ContentFilterEntryIcon
 
     private var config = BiliPaiFeedFilterConfig()

@@ -49,12 +49,16 @@ import androidx.compose.foundation.shape.CircleShape
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.navigation3.resolveDynamicCollectionTarget
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.navigation3.resolveDynamicCollectionTarget
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.navigation3.resolveDynamicCollectionTarget
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.navigation3.rememberSystemWindowNavigationControl
 import androidx.compose.foundation.shape.RoundedCornerShape
 //  Material Icons
@@ -157,12 +161,16 @@ import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogActionTone
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.AppDialogActionTone
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.AppDialogActionTone
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 internal fun shareDynamicLink(context: android.content.Context, item: DynamicItem) {
     val dynamicUrl = "https://t.bilibili.com/${item.id_str}"
@@ -227,12 +235,16 @@ data class DynamicCardPresentation(
     val allowCopyFullText: Boolean = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val wallpaperColor: androidx.compose.ui.graphics.Color? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     val wallpaperColor: androidx.compose.ui.graphics.Color? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val wallpaperColor: androidx.compose.ui.graphics.Color? = null,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 )
 
 /** 信息流正文最多展示 6 行，溢出后通过「展开更多」进入详情。 */
@@ -483,6 +495,7 @@ fun DynamicCardV2(
                     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 ) {
                     AppText(action.confirmText, color = AppContentColors.error())
 =======
@@ -493,6 +506,10 @@ fun DynamicCardV2(
                 , tone = AppDialogActionTone.DESTRUCTIVE) {
                     AppText(action.confirmText)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                , tone = AppDialogActionTone.DESTRUCTIVE) {
+                    AppText(action.confirmText)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 }
             },
             dismissButton = {
@@ -516,6 +533,7 @@ fun DynamicCardV2(
                     },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 ) { AppText(stringResource(R.string.w11_block), color = AppContentColors.error()) }
 =======
                  tone = AppDialogActionTone.DESTRUCTIVE) { AppText(stringResource(R.string.w11_block)) }
@@ -523,6 +541,9 @@ fun DynamicCardV2(
 =======
                  tone = AppDialogActionTone.DESTRUCTIVE) { AppText(stringResource(R.string.w11_block)) }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                 tone = AppDialogActionTone.DESTRUCTIVE) { AppText(stringResource(R.string.w11_block)) }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             },
             dismissButton = {
                 AppDialogAction(onClick = { pendingBlockAuthor = null }) { AppText(stringResource(R.string.w11_cancel)) }
@@ -538,6 +559,7 @@ fun DynamicCardV2(
         onDismissRequest = { showReplyInteractionDialog = null },
     )
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     val wallpaperSurface = if (!isDetail && LocalGlobalWallpaperBackdropVisible.current) {
@@ -556,6 +578,8 @@ fun DynamicCardV2(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val hasOuterWallpaperCard = !isDetail && LocalGlobalWallpaperBackdropVisible.current
     val wallpaperSurface = if (hasOuterWallpaperCard) {
         val shape = AppShapes.container(ContainerLevel.Card)
@@ -570,9 +594,12 @@ fun DynamicCardV2(
             .border(AppSurfaceTokens.OutlineWidth, AppContentColors.primaryText().copy(alpha = 0.10f), shape)
     } else Modifier
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val outerCardCornerDp = AppShapes.containerCornerDp(ContainerLevel.Card)
     androidx.compose.runtime.CompositionLocalProvider(
         com.android.purebilibili.core.ui.LocalContainerOuterCornerDp provides
@@ -627,12 +654,16 @@ fun DynamicCardV2(
         DynamicCardHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             wallpaperCard = hasOuterWallpaperCard,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
             wallpaperCard = hasOuterWallpaperCard,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            wallpaperCard = hasOuterWallpaperCard,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             item = item,
             author = author,
             authorTimeText = authorTimeText,
@@ -716,6 +747,7 @@ fun DynamicCardV2(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         content?.topic?.takeIf { it.name.isNotBlank() }?.let { topic ->
             DynamicTopicLabel(
                 topicName = topic.name,
@@ -738,6 +770,8 @@ fun DynamicCardV2(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         //  动态内容文字（支持@高亮 / 表情）；优先可渲染表情的 desc 或 opus summary
         val visibleOpusSummaryDescForBody = remember(opus?.summary, renderableOpusPics) {
             val currentOpus = opus ?: return@remember null
@@ -777,9 +811,12 @@ fun DynamicCardV2(
                 onTopicClick = onTopicClick,
                 onTopicKeywordClick = onTopicKeywordClick,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 modifier = Modifier.padding(bottom = AppSpacingTokens.Micro),
             )
         }
@@ -833,6 +870,7 @@ fun DynamicCardV2(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         //  动态内容文字（支持@高亮 / 表情）；优先可渲染表情的 desc 或 opus summary
         val visibleOpusSummaryDescForBody = remember(opus?.summary, renderableOpusPics) {
             val currentOpus = opus ?: return@remember null
@@ -852,6 +890,8 @@ fun DynamicCardV2(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val dynamicCardEmoteMap = remember(content?.desc, opus?.summary, preferredBodyDesc, fullOpusContentBlocks) {
             buildMap {
                 putAll(collectDynamicEmojiUrlMap(content?.desc?.rich_text_nodes.orEmpty()))
@@ -868,6 +908,7 @@ fun DynamicCardV2(
             item = item,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             preferredBodyDesc = preferredBodyDesc,
 =======
             preferredBodyDesc = bodyDescForCard,
@@ -875,6 +916,9 @@ fun DynamicCardV2(
 =======
             preferredBodyDesc = bodyDescForCard,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            preferredBodyDesc = bodyDescForCard,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             hasFullOpusDetailContent = hasFullOpusDetailContent,
             isDetail = isDetail,
             showWebLinkPreviews = !menuCapabilities.isPrivate,
@@ -898,6 +942,7 @@ fun DynamicCardV2(
                 archive = archive,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 publishTs = author?.pub_ts ?: 0L,
                 cornerBadgeText = resolveDynamicArchiveBadgeLabel(archive),
 =======
@@ -908,6 +953,10 @@ fun DynamicCardV2(
                 sourceIdentity = playableBvid ?: archive.bvid,
                 publishTs = author?.pub_ts ?: 0L,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                sourceIdentity = playableBvid ?: archive.bvid,
+                publishTs = author?.pub_ts ?: 0L,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 onClick = {
                     playableBvid?.let(onVideoClick)
                         ?: openDynamicDetail?.invoke(item.id_str)
@@ -954,6 +1003,7 @@ fun DynamicCardV2(
             renderableOpusPics = renderableOpusPics,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             fullOpusContentBlocks = fullOpusContentBlocks,
             preferredBodyDesc = preferredBodyDesc,
 =======
@@ -964,6 +1014,10 @@ fun DynamicCardV2(
             fullOpusContentBlocks = effectiveOpusContentBlocks,
             preferredBodyDesc = bodyDescForCard,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            fullOpusContentBlocks = effectiveOpusContentBlocks,
+            preferredBodyDesc = bodyDescForCard,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             gifImageLoader = gifImageLoader,
             isDetail = isDetail,
             detailImageLayout = detailImageLayout,
@@ -993,9 +1047,12 @@ fun DynamicCardV2(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val hasVisibleBodyContent = shouldRenderDynamicRichText(bodyDescForCard) ||
             (hasFullOpusDetailContent && effectiveOpusContentBlocks.isNotEmpty()) ||
             dynamicCardTitle != null ||
@@ -1010,9 +1067,12 @@ fun DynamicCardV2(
             item.orig != null
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         DynamicCardAttachedMedia(
             item = item,
             content = content,
@@ -1022,12 +1082,16 @@ fun DynamicCardV2(
             openContentUrl = openContentUrl,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             hasVisibleBodyContent = hasVisibleBodyContent,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
             hasVisibleBodyContent = hasVisibleBodyContent,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            hasVisibleBodyContent = hasVisibleBodyContent,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
 
         //  转发动态 - 嵌套显示原始内容
@@ -1099,18 +1163,24 @@ private fun DynamicCardFeedFooter(
                 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .padding(vertical = AppSpacingTokens.Small),
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 .padding(
                     horizontal = AppSpacingTokens.Small,
                     vertical = AppSpacingTokens.Small,
                 ),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -1158,12 +1228,16 @@ private fun DynamicCardFeedFooter(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     if (LocalGlobalWallpaperBackdropVisible.current) return
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     if (LocalGlobalWallpaperBackdropVisible.current) return
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    if (LocalGlobalWallpaperBackdropVisible.current) return
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     AppHorizontalDivider(
         modifier = Modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.32f),
@@ -1206,18 +1280,24 @@ private fun DynamicReplySettingsDialog(
                             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             .padding(vertical = AppSpacingTokens.Medium),
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             .padding(
                                 horizontal = AppSpacingTokens.Medium,
                                 vertical = AppSpacingTokens.Medium,
                             ),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         AppIcon(
@@ -1252,18 +1332,24 @@ private fun DynamicReplySettingsDialog(
                             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             .padding(vertical = AppSpacingTokens.Medium),
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             .padding(
                                 horizontal = AppSpacingTokens.Medium,
                                 vertical = AppSpacingTokens.Medium,
                             ),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         AppIcon(
@@ -1298,12 +1384,16 @@ private fun DynamicReplySettingsDialog(
 private fun DynamicCardHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     wallpaperCard: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     wallpaperCard: Boolean,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    wallpaperCard: Boolean,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     item: DynamicItem,
     author: DynamicAuthorModule?,
     authorTimeText: String,
@@ -1358,12 +1448,15 @@ private fun DynamicCardHeader(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val authorControl = authorClickMid?.let {
             rememberSystemWindowNavigationControl(
                 BiliPaiNavKey.Space(it),
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val authorTarget = when {
             authorClickMid != null -> BiliPaiNavKey.Space(authorClickMid)
             ugcSeason != null && ugcSeason.id > 0L && onCollectionClick != null ->
@@ -1374,9 +1467,12 @@ private fun DynamicCardHeader(
             rememberSystemWindowNavigationControl(
                 it,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 AppShapes.container(ContainerLevel.Card),
                 onAuthorHeaderClick,
             )
@@ -1427,6 +1523,7 @@ private fun DynamicCardHeader(
                             fontSize = MaterialTheme.typography.labelSmall.fontSize,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             color = AppContentColors.secondaryText().copy(0.6f),
 =======
                             color = if (wallpaperCard) AppContentColors.primaryText() else AppContentColors.secondaryText().copy(0.6f),
@@ -1434,6 +1531,9 @@ private fun DynamicCardHeader(
 =======
                             color = if (wallpaperCard) AppContentColors.primaryText() else AppContentColors.secondaryText().copy(0.6f),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                            color = if (wallpaperCard) AppContentColors.primaryText() else AppContentColors.secondaryText().copy(0.6f),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             maxLines = 1,
                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false),
@@ -1747,6 +1847,7 @@ private fun DynamicCardHeader(
                     contentDescription = stringResource(R.string.w11_more),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     tint = AppContentColors.secondaryText().copy(0.5f)
 =======
                     tint = if (wallpaperCard) AppContentColors.primaryText() else AppContentColors.secondaryText().copy(0.5f)
@@ -1754,6 +1855,9 @@ private fun DynamicCardHeader(
 =======
                     tint = if (wallpaperCard) AppContentColors.primaryText() else AppContentColors.secondaryText().copy(0.5f)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    tint = if (wallpaperCard) AppContentColors.primaryText() else AppContentColors.secondaryText().copy(0.5f)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 )
             }
         }
@@ -2659,12 +2763,16 @@ private fun DynamicCardAttachedMedia(
     openContentUrl: (String) -> Unit,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     hasVisibleBodyContent: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     hasVisibleBodyContent: Boolean = false,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    hasVisibleBodyContent: Boolean = false,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ) {
     val onArticleClick = navigation.onArticleClick
     val onBangumiClick = navigation.onBangumiClick
@@ -2684,12 +2792,16 @@ private fun DynamicCardAttachedMedia(
                 archive = seasonArchive,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 sourceIdentity = playableBvid ?: seasonArchive.bvid,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                 sourceIdentity = playableBvid ?: seasonArchive.bvid,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                sourceIdentity = playableBvid ?: seasonArchive.bvid,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 publishTs = author?.pub_ts ?: 0L,
                 onClick = {
                     playableBvid?.let(onVideoClick)
@@ -2793,10 +2905,13 @@ private fun DynamicCardAttachedMedia(
     content?.major?.medialist?.takeIf { it.title.isNotBlank() }?.let { mediaList ->
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         DynamicNativeLinkCard(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val mediaId = mediaList.id.toLongOrNull() ?: 0L
         val ownerMid = item.modules.module_author?.mid ?: 0L
         DynamicNativeLinkCard(
@@ -2804,9 +2919,12 @@ private fun DynamicCardAttachedMedia(
                 resolveDynamicCollectionTarget(mediaId, ownerMid, mediaList.title, mediaList.jump_url)
             } else null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             title = mediaList.title,
             subtitle = mediaList.sub_title.ifBlank { stringResource(R.string.w11_favorites_folder) },
             cover = mediaList.cover,
@@ -2815,6 +2933,7 @@ private fun DynamicCardAttachedMedia(
             enabled = mediaList.id.toLongOrNull() != null || mediaList.jump_url.isNotBlank(),
             onClick = {
                 onCollectionClick?.invoke(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                     mediaList.id.toLongOrNull() ?: 0L,
@@ -2827,6 +2946,10 @@ private fun DynamicCardAttachedMedia(
                     mediaId,
                     ownerMid,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    mediaId,
+                    ownerMid,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     mediaList.title,
                     mediaList.jump_url,
                 )
@@ -2863,6 +2986,7 @@ private fun DynamicCardAttachedMedia(
         darkTheme = com.android.purebilibili.core.ui.isAppInDarkTheme(),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         isOnlyFans = item.basic?.is_only_fans == true,
         hasVisibleBodyContent = hasVisibleBodyContent,
@@ -2871,6 +2995,10 @@ private fun DynamicCardAttachedMedia(
         isOnlyFans = item.basic?.is_only_fans == true,
         hasVisibleBodyContent = hasVisibleBodyContent,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        isOnlyFans = item.basic?.is_only_fans == true,
+        hasVisibleBodyContent = hasVisibleBodyContent,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     )?.let { majorCard ->
         DynamicNativeLinkCard(
             title = majorCard.title,
@@ -3039,6 +3167,7 @@ internal fun DynamicNativeLinkCard(
     onActionClick: (() -> Unit)? = null,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onClick: () -> Unit,
 ) {
     AppContentCard(
@@ -3048,6 +3177,8 @@ internal fun DynamicNativeLinkCard(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     transitionTarget: BiliPaiNavKey? = null,
     onClick: () -> Unit,
 ) {
@@ -3058,9 +3189,12 @@ internal fun DynamicNativeLinkCard(
             .then(control.modifier)
             .appActionClickable(enabled = enabled, onClick = control.onClick),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         contentPadding = PaddingValues(horizontal = AppSpacingTokens.ExtraSmall)
     ) {
         AppListItem(
@@ -3130,9 +3264,12 @@ internal fun DynamicNativeLinkCard(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun DynamicTopicLabelRow(
@@ -3173,9 +3310,12 @@ internal fun DynamicTopicLabelRow(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 @Composable
 internal fun DynamicTopicLabel(
     topicName: String,

@@ -109,6 +109,7 @@ class SettingsSearchPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun queryByGlassKeyword_hitsAppearanceEntry() {
         val results = resolveSettingsSearchResults("玻璃")
 
@@ -116,14 +117,19 @@ class SettingsSearchPolicyTest {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun queryByGlassKeyword_hitsAnimationOrAppearanceEntry() {
         val results = resolveSettingsSearchResults("玻璃")
 
         assertTrue(results.any { it.target == SettingsSearchTarget.ANIMATION || it.target == SettingsSearchTarget.APPEARANCE })
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     @Test
@@ -184,6 +190,7 @@ class SettingsSearchPolicyTest {
                 it.target == SettingsSearchTarget.APPEARANCE &&
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     it.focusId == SettingsSearchFocusIds.APPEARANCE_THEME
 =======
                     it.focusId == "appearance_theme_color"
@@ -191,6 +198,9 @@ class SettingsSearchPolicyTest {
 =======
                     it.focusId == "appearance_theme_color"
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    it.focusId == "appearance_theme_color"
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             }
         )
     }
@@ -211,6 +221,7 @@ class SettingsSearchPolicyTest {
         assertEquals(SettingsSearchTarget.APPEARANCE, result?.target)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(SettingsSearchFocusIds.APPEARANCE_THEME, result?.focusId)
 =======
         assertEquals("appearance_screen", result?.focusId)
@@ -218,6 +229,9 @@ class SettingsSearchPolicyTest {
 =======
         assertEquals("appearance_screen", result?.focusId)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        assertEquals("appearance_screen", result?.focusId)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     @Test

@@ -4,12 +4,16 @@ package com.android.purebilibili.navigation3.predictiveback
 import androidx.compose.ui.unit.Density
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.unit.LayoutDirection
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.compose.ui.unit.LayoutDirection
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.ui.unit.LayoutDirection
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.nav.transition.NavGesture
 import top.yukonga.miuix.kmp.nav.transition.NavMotion
@@ -43,9 +47,12 @@ private val ClassicActivityMotion = NavMotion(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun resolveAospPredictiveHorizontalSign(
     swipeEdge: NavSwipeEdge?,
     isRtl: Boolean,
@@ -57,14 +64,18 @@ internal fun resolveAospPredictiveHorizontalSign(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private val ClassicActivityOpen: NavTransition = navGraphicsTransition(
     motion = ClassicActivityMotion,
     scrim = { 0f },
 ) { scope ->
     val depth = scope.relativeDepth
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     val driftPx = with(scope.density) { CrossActivityDrift.toPx() }
@@ -74,15 +85,20 @@ private val ClassicActivityOpen: NavTransition = navGraphicsTransition(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val direction = if (scope.layoutDirection == LayoutDirection.Rtl) -1f else 1f
     val driftPx = with(scope.density) { CrossActivityDrift.toPx() }
     if (depth <= 0f) {
         val progress = topProgress(depth)
         translationX = direction * (1f - progress) * driftPx
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         alpha = if (scope.role == NavRole.Incoming) {
             val settle = scope.settle
             if (settle != null) {
@@ -97,6 +113,7 @@ private val ClassicActivityOpen: NavTransition = navGraphicsTransition(
     } else {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         translationX = -coverProgress(depth) * driftPx
 =======
         translationX = -direction * coverProgress(depth) * driftPx
@@ -104,6 +121,9 @@ private val ClassicActivityOpen: NavTransition = navGraphicsTransition(
 =======
         translationX = -direction * coverProgress(depth) * driftPx
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        translationX = -direction * coverProgress(depth) * driftPx
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 }
 
@@ -114,6 +134,7 @@ private val ClassicActivityClose: NavTransition = navGraphicsTransition(
     val depth = scope.relativeDepth
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val driftPx = with(scope.density) { CrossActivityDrift.toPx() }
     if (depth <= 0f) {
         val progress = topProgress(depth)
@@ -121,15 +142,20 @@ private val ClassicActivityClose: NavTransition = navGraphicsTransition(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val direction = if (scope.layoutDirection == LayoutDirection.Rtl) -1f else 1f
     val driftPx = with(scope.density) { CrossActivityDrift.toPx() }
     if (depth <= 0f) {
         val progress = topProgress(depth)
         translationX = direction * (1f - progress) * driftPx
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         alpha = if (scope.role == NavRole.Outgoing) {
             val settle = scope.settle
             if (settle != null) {
@@ -144,6 +170,7 @@ private val ClassicActivityClose: NavTransition = navGraphicsTransition(
     } else {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         translationX = -coverProgress(depth) * driftPx
 =======
         translationX = -direction * coverProgress(depth) * driftPx
@@ -151,6 +178,9 @@ private val ClassicActivityClose: NavTransition = navGraphicsTransition(
 =======
         translationX = -direction * coverProgress(depth) * driftPx
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        translationX = -direction * coverProgress(depth) * driftPx
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 }
 
@@ -192,18 +222,24 @@ private val CrossActivityPredictive: NavTransition = navGraphicsTransition(
         ).coerceAtLeast(0f)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val hugs = gesture?.swipeEdge != NavSwipeEdge.Right
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val edgeSign = resolveAospPredictiveHorizontalSign(
         swipeEdge = gesture?.swipeEdge,
         isRtl = scope.layoutDirection == LayoutDirection.Rtl,
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     if (depth <= 0f) {
         val progress = topProgress(depth)
         if (scope.role == NavRole.Outgoing && committing && gesture != null) {
@@ -217,6 +253,7 @@ private val CrossActivityPredictive: NavTransition = navGraphicsTransition(
             scaleY = scaleX
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             var tx = if (hugs) (1f - releaseEasedProgress) * hugMax else 0f
             tx += post * driftPx
 =======
@@ -227,6 +264,10 @@ private val CrossActivityPredictive: NavTransition = navGraphicsTransition(
             var tx = edgeSign * (1f - releaseEasedProgress) * hugMax
             tx += edgeSign * post * driftPx
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            var tx = edgeSign * (1f - releaseEasedProgress) * hugMax
+            tx += edgeSign * post * driftPx
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             alpha = (1f - settle.elapsedMillis / AOSP_PREDICTIVE_FADE_DURATION_MILLIS)
                 .coerceAtLeast(0f)
             translationX = snapTranslationToPixelEdge(tx, scaleX, widthPx)
@@ -252,6 +293,7 @@ private val CrossActivityPredictive: NavTransition = navGraphicsTransition(
             translationX = snapTranslationToPixelEdge(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 translation = if (hugs) (1f - easedProgress) * hugMax else 0f,
 =======
                 translation = edgeSign * (1f - easedProgress) * hugMax,
@@ -259,6 +301,9 @@ private val CrossActivityPredictive: NavTransition = navGraphicsTransition(
 =======
                 translation = edgeSign * (1f - easedProgress) * hugMax,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                translation = edgeSign * (1f - easedProgress) * hugMax,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 scale = scaleX,
                 extent = widthPx,
             )
@@ -297,6 +342,7 @@ private val CrossActivityPredictive: NavTransition = navGraphicsTransition(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val rawTranslationX = -(1f - post) * driftPx
 =======
         val rawTranslationX = -edgeSign * (1f - post) * driftPx
@@ -304,6 +350,9 @@ private val CrossActivityPredictive: NavTransition = navGraphicsTransition(
 =======
         val rawTranslationX = -edgeSign * (1f - post) * driftPx
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        val rawTranslationX = -edgeSign * (1f - post) * driftPx
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         if (gesture != null) {
             val travel = if (committing) gesture.progress else (1f - cover)
             val eased = BackGestureEasing.transform(travel.coerceIn(0f, 1f))

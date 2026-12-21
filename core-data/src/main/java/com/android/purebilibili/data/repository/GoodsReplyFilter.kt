@@ -5,12 +5,16 @@ import com.android.purebilibili.data.model.response.ReplyData
 import com.android.purebilibili.data.model.response.ReplyItem
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.model.response.ReplyMember
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.data.model.response.ReplyMember
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.data.model.response.ReplyMember
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlinx.serialization.json.contentOrNull
 import com.android.purebilibili.core.store.ContentFilterRules
 import com.android.purebilibili.core.store.ContentFilterScope
@@ -46,6 +50,7 @@ class ReplyContentFilter(
     repeatedDetector: RepeatedReplyDetector = RepeatedReplyDetector(),
     private val recordHits: Boolean = false,
     private val foldAiReplies: Boolean = foldDetectedReplies,
+<<<<<<< HEAD
 ) {
     private val historySession = TokenManager.accountIdentity.value
 <<<<<<< HEAD
@@ -59,6 +64,32 @@ class ReplyContentFilter(
     private val aiFilterEnabled = rules.hideAiReplies
     private val exemptAiAuthors = if (aiFilterEnabled) rules.aiReplyAllowedMids + upMid + currentMid else emptySet()
     private val aiAuthors = if (aiFilterEnabled) {
+=======
+    private val runDualEngineAiBlocking: Boolean = false,
+) {
+    private val historySession = TokenManager.accountIdentity.value
+    private val unknownNickname = ReplyMember().uname
+    private val aiFilterEnabled = rules.hideAiReplies
+    private val hideAiDirectly = aiFilterEnabled &&
+        rules.aiReplyDisplayMode == com.android.purebilibili.core.store.AiReplyDisplayMode.HIDE
+    private val dualEngineEnabled = aiFilterEnabled &&
+        rules.aiReplyEngineMode == com.android.purebilibili.core.store.AiReplyEngineMode.DUAL_ENGINE
+    private val exemptAiAuthors = if (aiFilterEnabled) rules.aiReplyAllowedMids + upMid + currentMid else emptySet()
+    private val dualEngineHits = if (dualEngineEnabled) {
+        detector.clear()
+        com.android.purebilibili.data.repository.dualengine.DualEngineReplyDetector.scan(
+            evidence,
+            exemptAiAuthors,
+            blockingAi = runDualEngineAiBlocking,
+            config = com.android.purebilibili.data.repository.dualengine.DualEngineFilterConfig(
+                aiThreshold = rules.dualEngineAiThreshold,
+            ),
+        ).foldedRpids
+    } else {
+        emptySet()
+    }
+    private val aiAuthors = if (aiFilterEnabled && !dualEngineEnabled) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         detector.detectAuthors(evidence, exemptAiAuthors)
     } else {
         detector.clear()
@@ -86,10 +117,13 @@ class ReplyContentFilter(
     ): ReplyItem? {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val hardReason = when {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val mid = reply.authorMid()
         val nickname = reply.member.uname.takeUnless { mid <= 0L && it == unknownNickname }.orEmpty()
         val hardReason = when {
@@ -98,9 +132,12 @@ class ReplyContentFilter(
                     reply.content.isPureEmoteComment()) ->
                 ContentFilterReason.LOCAL_COMMENT_RULE
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             rules.blocksUser(reply.member.mid.toLongOrNull() ?: 0L) -> ContentFilterReason.BLOCKED_USER
             rules.blocksText(reply.content.message, ContentFilterScope.COMMENT) -> ContentFilterReason.KEYWORD
             rules.blockGoodsReplies && !isThreadRoot && isGoodsReply(reply) -> ContentFilterReason.GOODS
@@ -110,6 +147,7 @@ class ReplyContentFilter(
             record(reply, hardReason)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             return null
         }
 
@@ -117,6 +155,8 @@ class ReplyContentFilter(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             return if (hardReason == ContentFilterReason.LOCAL_COMMENT_RULE && keepThreadContext) {
                 ReplyItem(
                     rpid = reply.rpid,
@@ -134,13 +174,17 @@ class ReplyContentFilter(
         }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val aiEligible = aiFilterEnabled && mid !in exemptAiAuthors
         val aiManualMatch = aiEligible && mid in rules.aiReplyConfirmedMids
         // 从已投影的预览进入楼中楼时，手动标记仍以当前设置为准。
         val inheritedAiMatch = reply.aiBotFolded && !reply.aiManuallyFolded
+<<<<<<< HEAD
         val isAiBot = aiEligible && (aiManualMatch || mid in aiAuthors || inheritedAiMatch)
         val isRepeated = repeatedFilterEnabled && (
             reply.rpid in repeatedReplies || (reply.repeatedReplyFolded && mid !in exemptRepeatedAuthors)
@@ -148,13 +192,34 @@ class ReplyContentFilter(
         if (isAiBot && (foldAiReplies || !keepThreadContext)) {
             record(reply, ContentFilterReason.AI_BOT)
             if (!foldAiReplies) return null
+=======
+        val dualEngineMatch = dualEngineEnabled && reply.rpid in dualEngineHits
+        val heuristicMatch = !dualEngineEnabled && mid in aiAuthors
+        val isAiBot = aiEligible && (aiManualMatch || dualEngineMatch || heuristicMatch || inheritedAiMatch)
+        val isRepeated = repeatedFilterEnabled && (
+            reply.rpid in repeatedReplies || (reply.repeatedReplyFolded && mid !in exemptRepeatedAuthors)
+        )
+        if (isAiBot) {
+            val keepThreadRoot = keepThreadContext && isThreadRoot
+            if (hideAiDirectly) {
+                record(reply, ContentFilterReason.AI_BOT)
+                if (!keepThreadRoot) return null
+            } else if (foldAiReplies || !keepThreadContext) {
+                record(reply, ContentFilterReason.AI_BOT)
+                if (!foldAiReplies) return null
+            }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
         if (isRepeated && (foldDetectedReplies || !keepThreadContext)) {
             if (!isAiBot) record(reply, ContentFilterReason.REPEATED_REPLY)
             if (!foldDetectedReplies) return null
         }
 
+<<<<<<< HEAD
         val aiFolded = foldAiReplies && isAiBot
+=======
+        val aiFolded = !hideAiDirectly && foldAiReplies && isAiBot
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val aiManuallyFolded = aiFolded && aiManualMatch
         val repeatedFolded = foldDetectedReplies && isRepeated
         val children = reply.replies?.let(::filter)
@@ -218,6 +283,7 @@ internal suspend fun filterCommentRepliesIfEnabled(data: ReplyData): ReplyData {
     val context = NetworkModule.appContext ?: return data
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val rules = ContentFilterRules.snapshot(context)
     return withContext(Dispatchers.Default) {
         val active = rules.blockGoodsReplies || rules.blockedMids.isNotEmpty() || rules.hideAiReplies ||
@@ -231,6 +297,11 @@ internal suspend fun filterCommentRepliesIfEnabled(data: ReplyData): ReplyData {
     return withContext(Dispatchers.Default) {
         val active = rules.commentBlockRules.active || rules.blockGoodsReplies || rules.blockedMids.isNotEmpty() || rules.hideAiReplies ||
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val rules = ContentFilterRules.commentSnapshot(context)
+    return withContext(Dispatchers.Default) {
+        val active = rules.commentBlockRules.active || rules.blockGoodsReplies || rules.blockedMids.isNotEmpty() || rules.hideAiReplies ||
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             (rules.keywordFilteringEnabled && (rules.filterRepeatedReplies ||
                 (ContentFilterScope.COMMENT in rules.scopes && rules.keywords.isNotEmpty())))
         if (!active) return@withContext data
@@ -238,7 +309,13 @@ internal suspend fun filterCommentRepliesIfEnabled(data: ReplyData): ReplyData {
             data.replies.orEmpty().asSequence() + data.hots.orEmpty().asSequence() +
             data.collectTopReplies().asSequence()
         val filter = ReplyContentFilter(
+<<<<<<< HEAD
             rules, evidence, upMid = data.upper?.mid ?: 0L, recordHits = true, foldAiReplies = true,
+=======
+            rules, evidence, upMid = data.upper?.mid ?: 0L, recordHits = true,
+            foldAiReplies = rules.aiReplyDisplayMode == com.android.purebilibili.core.store.AiReplyDisplayMode.FOLD,
+            runDualEngineAiBlocking = true,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
         data.copy(
             replies = data.replies?.let(filter::filter),

@@ -85,6 +85,7 @@ private fun realtimeCoveredBlurTransition(
             if (!blurEnabled || scope.role != NavRole.Covered) return transformed
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             return transformed.navigationBlurBlend {
 =======
             return transformed.navigationBlurBlend(freezeOpaqueSource = true) {
@@ -92,6 +93,9 @@ private fun realtimeCoveredBlurTransition(
 =======
             return transformed.navigationBlurBlend(freezeOpaqueSource = true) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            return transformed.navigationBlurBlend(freezeOpaqueSource = true) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 val progress = if (scope.gesture != null || scope.settle != null) {
                     val coveredDepth = if (progressControlEnabled && scope.relativeDepth > 0f) {
                         resolveMiuixPredictiveBackCoveredDepth(scope, maxPreviewFraction)

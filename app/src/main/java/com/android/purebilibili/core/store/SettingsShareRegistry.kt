@@ -4,6 +4,7 @@ import android.content.Context
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.audio.player.SLEEP_TIMER_FADE_DURATION_DEFAULT_SEC
 import com.android.purebilibili.feature.audio.player.normalizeSleepTimerFadeDurationSec
@@ -16,6 +17,10 @@ import com.android.purebilibili.feature.audio.player.normalizeSleepTimerFadeDura
 import com.android.purebilibili.feature.audio.player.SLEEP_TIMER_FADE_DURATION_DEFAULT_SEC
 import com.android.purebilibili.feature.audio.player.normalizeSleepTimerFadeDurationSec
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.feature.audio.player.SLEEP_TIMER_FADE_DURATION_DEFAULT_SEC
+import com.android.purebilibili.feature.audio.player.normalizeSleepTimerFadeDurationSec
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.Preferences
@@ -305,11 +310,14 @@ internal fun encodeCollectionSortPreferences(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun reconcileImportedSpeedGestures(preferences: MutablePreferences, appliedKeys: Collection<String>) {
     val vertical = SettingsManager.KEY_TWO_FINGER_VERTICAL_SPEED_ENABLED
     val horizontal = SettingsManager.KEY_TWO_FINGER_HORIZONTAL_SPEED_ENABLED
@@ -322,11 +330,14 @@ internal fun reconcileImportedSpeedGestures(preferences: MutablePreferences, app
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal object SettingsShareRegistry {
     private val shareableSettingDefinitions: List<ShareablePreferenceDefinition> by lazy {
         with(SettingsManager) {
@@ -399,6 +410,7 @@ internal object SettingsShareRegistry {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             BooleanShareablePreferenceDefinition(KEY_HEADER_BLUR_ENABLED, SettingsShareSection.APPEARANCE),
             BooleanShareablePreferenceDefinition(KEY_BOTTOM_BAR_BLUR_ENABLED, SettingsShareSection.APPEARANCE),
 =======
@@ -406,6 +418,8 @@ internal object SettingsShareRegistry {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             StringShareablePreferenceDefinition(KEY_DYNAMIC_TAB_ORDER, SettingsShareSection.APPEARANCE),
             IntShareablePreferenceDefinition(KEY_DYNAMIC_DETAIL_IMAGE_LAYOUT, SettingsShareSection.APPEARANCE),
             IntShareablePreferenceDefinition(KEY_DYNAMIC_FEED_LAYOUT_MODE, SettingsShareSection.APPEARANCE),
@@ -419,11 +433,14 @@ internal object SettingsShareRegistry {
             BooleanShareablePreferenceDefinition(KEY_BOTTOM_BAR_SEARCH_ENABLED, SettingsShareSection.APPEARANCE),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             BooleanShareablePreferenceDefinition(
                 KEY_TOP_BAR_LIQUID_GLASS_ENABLED,
                 SettingsShareSection.APPEARANCE,
@@ -518,6 +535,7 @@ internal object SettingsShareRegistry {
             BooleanShareablePreferenceDefinition(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 com.android.purebilibili.core.store.navigation.liquidIndicatorDynamicLengthPreferencesKey,
                 SettingsShareSection.APPEARANCE,
             ),
@@ -526,6 +544,8 @@ internal object SettingsShareRegistry {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 com.android.purebilibili.core.store.navigation.liquidIndicatorWobblePreferencesKey,
                 SettingsShareSection.APPEARANCE,
             ),
@@ -541,11 +561,14 @@ internal object SettingsShareRegistry {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             StringShareablePreferenceDefinition(KEY_CARD_TRANSITION_MOTION_RETURN_BEZIER, SettingsShareSection.APPEARANCE),
             BooleanShareablePreferenceDefinition(KEY_CARD_TRANSITION_MOTION_SPRING_ENABLED, SettingsShareSection.APPEARANCE),
             FloatShareablePreferenceDefinition(KEY_CARD_TRANSITION_MOTION_SPRING_DAMPING, SettingsShareSection.APPEARANCE),
@@ -553,11 +576,14 @@ internal object SettingsShareRegistry {
             StringShareablePreferenceDefinition(KEY_CARD_TRANSITION_MOTION_CUSTOM_DRAFT, SettingsShareSection.APPEARANCE),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             StringShareablePreferenceDefinition(KEY_CARD_TRANSITION_MOTION_BLUR_RHYTHM, SettingsShareSection.APPEARANCE),
             BooleanShareablePreferenceDefinition(KEY_CARD_TRANSITION_MOTION_LARGE_SCREEN_SCALING, SettingsShareSection.APPEARANCE),
             StringShareablePreferenceDefinition(KEY_CARD_TRANSITION_SAVED_PRESETS, SettingsShareSection.APPEARANCE),
@@ -629,12 +655,15 @@ internal object SettingsShareRegistry {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             BooleanShareablePreferenceDefinition(KEY_AUTO_PLAY, SettingsShareSection.PLAYBACK),
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             BooleanShareablePreferenceDefinition(KEY_FOCUS_VIEWING_HIDE_STATS_ENABLED, SettingsShareSection.APPEARANCE),
             BooleanShareablePreferenceDefinition(KEY_AUTO_PLAY, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_EXTERNAL_PLAYLIST_AUTO_CONTINUE, SettingsShareSection.PLAYBACK),
@@ -645,16 +674,21 @@ internal object SettingsShareRegistry {
             BooleanShareablePreferenceDefinition(KEY_AUDIO_SPECTRUM_ENABLED, SettingsShareSection.PLAYBACK),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             BooleanShareablePreferenceDefinition(KEY_LISTEN_VIDEO_AUTO_RESUME, SettingsShareSection.PLAYBACK),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
             BooleanShareablePreferenceDefinition(KEY_LISTEN_VIDEO_AUTO_RESUME, SettingsShareSection.PLAYBACK),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            BooleanShareablePreferenceDefinition(KEY_LISTEN_VIDEO_AUTO_RESUME, SettingsShareSection.PLAYBACK),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             BooleanShareablePreferenceDefinition(KEY_AUDIO_NOW_PLAYING_BAR_ENABLED, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_VIDEO_AMBIENT_ENABLED, SettingsShareSection.PLAYBACK),
             IntShareablePreferenceDefinition(KEY_VIDEO_AMBIENT_STRENGTH, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_VIDEO_AMBIENT_SAVING, SettingsShareSection.PLAYBACK),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -662,6 +696,8 @@ internal object SettingsShareRegistry {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             BooleanShareablePreferenceDefinition(KEY_RESILIENT_VIDEO_BUFFER, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_WEAK_NETWORK_DEGRADE_PROMPT_ENABLED, SettingsShareSection.PLAYBACK),
             IntShareablePreferenceDefinition(KEY_PLAYBACK_COMPLETION_BEHAVIOR, SettingsShareSection.PLAYBACK),
@@ -670,6 +706,7 @@ internal object SettingsShareRegistry {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             IntShareablePreferenceDefinition(KEY_MINI_PLAYER_MODE, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_AUDIO_MODE_AUTO_PIP_ENABLED, SettingsShareSection.PLAYBACK),
@@ -682,6 +719,10 @@ internal object SettingsShareRegistry {
             IntShareablePreferenceDefinition(KEY_MINI_PLAYER_MODE, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_AUDIO_MODE_AUTO_PIP_ENABLED, SettingsShareSection.PLAYBACK),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            IntShareablePreferenceDefinition(KEY_MINI_PLAYER_MODE, SettingsShareSection.PLAYBACK),
+            BooleanShareablePreferenceDefinition(KEY_AUDIO_MODE_AUTO_PIP_ENABLED, SettingsShareSection.PLAYBACK),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             FloatShareablePreferenceDefinition(KEY_DEFAULT_PLAYBACK_SPEED, SettingsShareSection.PLAYBACK),
             StringShareablePreferenceDefinition(playbackSpeedOptionsPreferenceKey, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_REMEMBER_LAST_PLAYBACK_SPEED, SettingsShareSection.PLAYBACK),
@@ -735,12 +776,16 @@ internal object SettingsShareRegistry {
             BooleanShareablePreferenceDefinition(KEY_PORTRAIT_FULLSCREEN_ENABLED, SettingsShareSection.PLAYBACK),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             BooleanShareablePreferenceDefinition(KEY_VIDEO_PAGE_STORY, SettingsShareSection.PLAYBACK),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
             BooleanShareablePreferenceDefinition(KEY_VIDEO_PAGE_STORY, SettingsShareSection.PLAYBACK),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            BooleanShareablePreferenceDefinition(KEY_VIDEO_PAGE_STORY, SettingsShareSection.PLAYBACK),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             BooleanShareablePreferenceDefinition(KEY_AUTO_PORTRAIT_FULLSCREEN, SettingsShareSection.PLAYBACK),
             FloatShareablePreferenceDefinition(KEY_VERTICAL_VIDEO_RATIO, SettingsShareSection.PLAYBACK),
             IntShareablePreferenceDefinition(KEY_FULLSCREEN_MODE, SettingsShareSection.PLAYBACK),
@@ -830,6 +875,7 @@ internal object SettingsShareRegistry {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             BooleanShareablePreferenceDefinition(KEY_TWO_FINGER_VERTICAL_SPEED_ENABLED, SettingsShareSection.GESTURE),
             BooleanShareablePreferenceDefinition(KEY_TWO_FINGER_HORIZONTAL_SPEED_ENABLED, SettingsShareSection.GESTURE),
@@ -842,6 +888,10 @@ internal object SettingsShareRegistry {
             BooleanShareablePreferenceDefinition(KEY_TWO_FINGER_VERTICAL_SPEED_ENABLED, SettingsShareSection.GESTURE),
             BooleanShareablePreferenceDefinition(KEY_TWO_FINGER_HORIZONTAL_SPEED_ENABLED, SettingsShareSection.GESTURE),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            BooleanShareablePreferenceDefinition(KEY_TWO_FINGER_VERTICAL_SPEED_ENABLED, SettingsShareSection.GESTURE),
+            BooleanShareablePreferenceDefinition(KEY_TWO_FINGER_HORIZONTAL_SPEED_ENABLED, SettingsShareSection.GESTURE),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             BooleanShareablePreferenceDefinition(KEY_TWO_FINGER_CHAPTER_SKIP_ENABLED, SettingsShareSection.GESTURE),
             BooleanShareablePreferenceDefinition(KEY_PORTRAIT_SWIPE_DOWN_MINIMIZE_ENABLED, SettingsShareSection.GESTURE),
 
@@ -1014,6 +1064,7 @@ internal object SettingsShareRegistry {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 preferences[KEY_ANDROID_NATIVE_LIQUID_GLASS_ENABLED] ?: true
 =======
                 preferences[KEY_ANDROID_NATIVE_LIQUID_GLASS_ENABLED] ?: false
@@ -1024,6 +1075,9 @@ internal object SettingsShareRegistry {
 =======
                 preferences[KEY_ANDROID_NATIVE_LIQUID_GLASS_ENABLED] ?: false
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                preferences[KEY_ANDROID_NATIVE_LIQUID_GLASS_ENABLED] ?: false
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             ),
             KEY_LIQUID_GLASS_ENABLED.name to JsonPrimitive(bottomBarEnabled),
             KEY_TOP_BAR_LIQUID_GLASS_ENABLED.name to JsonPrimitive(topBarEnabled),
@@ -1100,6 +1154,7 @@ internal object SettingsShareRegistry {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             reconcileImportedSpeedGestures(preferences, appliedKeys)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -1109,6 +1164,9 @@ internal object SettingsShareRegistry {
 =======
             reconcileImportedSpeedGestures(preferences, appliedKeys)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            reconcileImportedSpeedGestures(preferences, appliedKeys)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             if (playbackSpeedChanged) {
                 PlayerSettingsStore.reconcilePlaybackSpeedSelections(preferences)
             }
@@ -1216,11 +1274,14 @@ internal object SettingsShareRegistry {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             imported(KEY_LOUDNESS_NORMALIZATION_ENABLED, false)?.let { putBoolean(KEY_LOUDNESS_NORMALIZATION_ENABLED.name, it) }
             imported(KEY_SLEEP_TIMER_FADE_OUT_ENABLED, true)?.let { putBoolean(KEY_SLEEP_TIMER_FADE_OUT_ENABLED.name, it) }
             imported(KEY_SLEEP_TIMER_FADE_DURATION_SEC, SLEEP_TIMER_FADE_DURATION_DEFAULT_SEC)?.let {
@@ -1230,15 +1291,19 @@ internal object SettingsShareRegistry {
             imported(KEY_AUDIO_NOW_PLAYING_BAR_ENABLED, true)?.let { putBoolean(KEY_AUDIO_NOW_PLAYING_BAR_ENABLED.name, it) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             imported(KEY_AUDIO_FOCUS_ENABLED, true)?.let { putBoolean("audio_focus_enabled", it) }
             imported(KEY_AUDIO_MODE_AUTO_PIP_ENABLED, false)?.let { putBoolean("audio_mode_auto_pip_enabled", it) }
         }.apply()
         context.getSharedPreferences("auto_play_cache", Context.MODE_PRIVATE).edit().apply {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1250,6 +1315,8 @@ internal object SettingsShareRegistry {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             imported(KEY_AUTO_PLAY, true)?.let { putBoolean("auto_play_enabled", it) }
             imported(KEY_EXTERNAL_PLAYLIST_AUTO_CONTINUE, true)?.let { putBoolean(CACHE_KEY_EXTERNAL_PLAYLIST_AUTO_CONTINUE, it) }
             imported(KEY_SPACE_COLLECTION_CONTINUE_TO_UPLOADS, false)?.let { putBoolean(CACHE_KEY_SPACE_COLLECTION_CONTINUE_TO_UPLOADS, it) }
@@ -1285,11 +1352,14 @@ internal object SettingsShareRegistry {
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         context.getSharedPreferences("theme_cache", Context.MODE_PRIVATE).edit().apply {
             imported(KEY_THEME_MODE, AppThemeMode.FOLLOW_SYSTEM.value)?.let { putInt("theme_mode", it) }
             imported(KEY_DARK_THEME_STYLE, DarkThemeStyle.DEFAULT.value)?.let { putInt("dark_theme_style", it) }
