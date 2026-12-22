@@ -1,6 +1,7 @@
 package com.android.purebilibili.core.plugin.js
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertFalse
@@ -52,6 +53,8 @@ class BiliPaiJsRuntimeScriptPolicyTest {
         assertContains(expression, "plugin[functionName]")
         assertContains(expression, "loadChannels")
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.dokar.quickjs.QuickJs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -81,6 +84,9 @@ class BiliPaiJsRuntimeScriptPolicyTest {
         } finally {
             js.close()
         }
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 }

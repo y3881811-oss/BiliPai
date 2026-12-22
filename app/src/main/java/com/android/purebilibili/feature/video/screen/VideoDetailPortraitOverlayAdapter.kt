@@ -175,12 +175,16 @@ internal fun VideoDetailPortraitOverlayAdapter(
                 ownsSystemBars = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 collectDanmakuReceipts = showPortraitFullscreen,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                 collectDanmakuReceipts = showPortraitFullscreen,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                collectDanmakuReceipts = showPortraitFullscreen,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 onBack = onExitFullscreen,
                 onHomeClick = onHomeClick,
                 onVideoChange = onVideoChange,

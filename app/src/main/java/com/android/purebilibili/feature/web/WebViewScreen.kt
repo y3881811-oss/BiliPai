@@ -11,12 +11,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.flow.first
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import kotlinx.coroutines.flow.first
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import kotlinx.coroutines.flow.first
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.mutableIntStateOf
@@ -183,11 +187,14 @@ fun WebViewScreen(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         LaunchedEffect(active, launchRequest) {
             if (!active || launched) return@LaunchedEffect
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val annualReport = isAnnualReportUrl(url)
         val transition = com.android.purebilibili.core.ui.LocalVideoDetailNavigationTransitionScope.current
         LaunchedEffect(active, launchRequest) {
@@ -197,9 +204,12 @@ fun WebViewScreen(
                 if (transition.isRemoving) return@LaunchedEffect
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val component = if (sheetHeightFraction == null) {
                 IsolatedWebBrowserActivity::class.java
             } else IsolatedWebSheetActivity::class.java
@@ -219,18 +229,24 @@ fun WebViewScreen(
                 putExtra(EXTRA_URL, url)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 if (annualReport) {
                     val session = com.android.purebilibili.core.store.TokenManager.accountIdentity.value
                     putExtra(WebHostBridgeProvider.REPORT_MID, session.mid ?: 0L)
                     putExtra(WebHostBridgeProvider.REPORT_GENERATION, session.generation)
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 putExtra(EXTRA_TITLE, title)
                 putExtra(EXTRA_MOBILE_UA, mobileUserAgent)
                 putExtra(EXTRA_DARK_THEME, darkTheme)
@@ -254,6 +270,7 @@ fun WebViewScreen(
             try {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 launcher.launch(intent)
 =======
                 if (annualReport) {
@@ -265,6 +282,11 @@ fun WebViewScreen(
                     launcher.launch(intent, androidx.core.app.ActivityOptionsCompat.makeCustomAnimation(context, 0, 0))
                 } else launcher.launch(intent)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                if (annualReport) {
+                    launcher.launch(intent, androidx.core.app.ActivityOptionsCompat.makeCustomAnimation(context, 0, 0))
+                } else launcher.launch(intent)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             } catch (_: android.content.ActivityNotFoundException) {
                 if (sheetHost != null) WebSheetWindows.remove(sheetHost, sheetToken)
                 launched = false
@@ -277,12 +299,16 @@ fun WebViewScreen(
             Box(Modifier.fillMaxSize().background(surface), contentAlignment = Alignment.Center) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 if (annualReport) AppText(stringResource(R.string.annual_report_title), color = text)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                 if (annualReport) AppText(stringResource(R.string.annual_report_title), color = text)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                if (annualReport) AppText(stringResource(R.string.annual_report_title), color = text)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 if (active && !launched && resumeUrl != null) {
                     AppTextButton(onClick = { launchRequest++ }) {
                         AppText(stringResource(R.string.w15_web_open_orig))

@@ -6,6 +6,7 @@ import kotlin.math.roundToInt
 internal enum class LiveDanmakuStyleOption {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     NormalFontScale, FullscreenFontScale, Opacity, Speed,
 =======
     NormalFontScale, FullscreenFontScale, Opacity, Speed, DisplayArea,
@@ -13,6 +14,9 @@ internal enum class LiveDanmakuStyleOption {
 =======
     NormalFontScale, FullscreenFontScale, Opacity, Speed, DisplayArea,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    NormalFontScale, FullscreenFontScale, Opacity, Speed, DisplayArea,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     FontWeight, StrokeWidth, LineHeight, ScrollDuration, StaticDuration,
     SuperChatWidth, SuperChatOpacity, SuperChatScale,
 }
@@ -38,12 +42,16 @@ internal fun applyLiveDanmakuStylePreview(
     fontScale = preview[if (isFullscreen) LiveDanmakuStyleOption.FullscreenFontScale else LiveDanmakuStyleOption.NormalFontScale] ?: saved.fontScale,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     displayArea = preview[LiveDanmakuStyleOption.DisplayArea] ?: saved.displayArea,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     displayArea = preview[LiveDanmakuStyleOption.DisplayArea] ?: saved.displayArea,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    displayArea = preview[LiveDanmakuStyleOption.DisplayArea] ?: saved.displayArea,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     opacity = preview[LiveDanmakuStyleOption.Opacity] ?: saved.opacity,
     speed = preview[LiveDanmakuStyleOption.Speed] ?: saved.speed,
     fontWeight = preview[LiveDanmakuStyleOption.FontWeight]?.roundToInt() ?: saved.fontWeight,
@@ -68,12 +76,16 @@ internal fun savedLiveDanmakuStyleValue(
         LiveDanmakuStyleOption.FullscreenFontScale -> fullscreen.fontScale
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         LiveDanmakuStyleOption.DisplayArea -> window.displayArea
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         LiveDanmakuStyleOption.DisplayArea -> window.displayArea
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        LiveDanmakuStyleOption.DisplayArea -> window.displayArea
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         LiveDanmakuStyleOption.Opacity -> window.opacity
         LiveDanmakuStyleOption.Speed -> window.speed
         LiveDanmakuStyleOption.FontWeight -> window.fontWeight.toFloat()

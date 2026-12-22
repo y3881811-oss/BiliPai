@@ -19,12 +19,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.text.TextStyle
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.compose.ui.text.TextStyle
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.ui.text.TextStyle
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import com.android.purebilibili.core.ui.components.AppText
@@ -92,6 +96,7 @@ fun AnimatedGesturePercentText(
     label: String = "gesture-percent-scroll",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     enableHaptic: Boolean = true
 =======
     enableHaptic: Boolean = true,
@@ -101,6 +106,10 @@ fun AnimatedGesturePercentText(
     enableHaptic: Boolean = true,
     showPercentSign: Boolean = true,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    enableHaptic: Boolean = true,
+    showPercentSign: Boolean = true,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ) {
     val normalizedPercent = percent.coerceIn(0, 100)
     val motionEnabled = com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current &&
@@ -161,6 +170,7 @@ fun AnimatedGesturePercentText(
         AppText(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             text = "$targetPercent%",
             color = color,
             fontSize = fontSize,
@@ -168,6 +178,8 @@ fun AnimatedGesturePercentText(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             text = if (showPercentSign) "$targetPercent%" else "$targetPercent",
             color = color,
             fontSize = fontSize,
@@ -176,9 +188,12 @@ fun AnimatedGesturePercentText(
             maxLines = 1,
             tapToCopyEnabled = false,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             modifier = modifier
         )
     }

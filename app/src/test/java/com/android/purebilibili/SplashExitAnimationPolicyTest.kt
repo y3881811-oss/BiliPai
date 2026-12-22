@@ -16,6 +16,7 @@ class SplashExitAnimationPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun enablesRealtimeBlurForSmallDedicatedIconLayersOnAndroid12Through15() {
         assertTrue(shouldUseRealtimeSplashBlur(31))
         assertTrue(shouldUseRealtimeSplashBlur(33))
@@ -23,15 +24,20 @@ class SplashExitAnimationPolicyTest {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun enablesRealtimeBlurFromAndroid12() {
         assertTrue(shouldUseRealtimeSplashBlur(31))
         assertTrue(shouldUseRealtimeSplashBlur(33))
         assertTrue(shouldUseRealtimeSplashBlur(34))
         assertTrue(shouldUseRealtimeSplashBlur(36))
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     @Test
@@ -46,11 +52,14 @@ class SplashExitAnimationPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun disablesRealtimeBlurOnAndroid16RenderThread() {
         assertFalse(shouldUseRealtimeSplashBlur(36))
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun android16AndLaterOnlyBlurADedicatedIcon() {
         assertEquals(SplashBlurMode.ICON, resolveSplashBlurMode(35, "Google", true, false))
         for (sdk in listOf(36, 37)) {
@@ -60,9 +69,12 @@ class SplashExitAnimationPolicyTest {
         }
         assertEquals(SplashBlurMode.TRAILS, resolveSplashBlurMode(33, "Samsung", true, false))
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     @Test
@@ -117,6 +129,7 @@ class SplashExitAnimationPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun appliesRealtimeBlurOnlyAfterAnimationProgressStarts() {
         assertFalse(shouldApplySplashRealtimeBlur(useRealtimeBlur = true, progress = 0f))
         assertFalse(shouldApplySplashRealtimeBlur(useRealtimeBlur = true, progress = 0.1f))
@@ -125,6 +138,8 @@ class SplashExitAnimationPolicyTest {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun blurStepsStaySharpAtLaunchAndReachFullStrengthBeforeExit() {
         assertEquals(0, splashBlurLevel(0.1f))
         assertTrue(splashBlurLevel(0.5f) in 1 until SPLASH_BLUR_STEPS)
@@ -133,8 +148,11 @@ class SplashExitAnimationPolicyTest {
         assertTrue(levels.zipWithNext().all { (previous, next) -> next >= previous })
         assertTrue(levels.distinct().size <= SPLASH_BLUR_STEPS + 1)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 }

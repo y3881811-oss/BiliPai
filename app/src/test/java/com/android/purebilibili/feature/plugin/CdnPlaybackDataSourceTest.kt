@@ -464,6 +464,7 @@ class CdnPlaybackDataSourceTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val client = mockk<OkHttpClient>()
         every { client.newCall(any()) } answers {
 =======
@@ -471,10 +472,13 @@ class CdnPlaybackDataSourceTest {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val probes = AtomicInteger()
         val client = mockk<OkHttpClient>()
         every { client.newCall(any()) } answers {
             probes.incrementAndGet()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -482,6 +486,8 @@ class CdnPlaybackDataSourceTest {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val request = firstArg<Request>()
             FakeCall(request, { response(request, 200, "", ByteArray(0)) })
         }
@@ -504,16 +510,20 @@ class CdnPlaybackDataSourceTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             assertContentEquals(bytes.copyOfRange(200, bytes.size), readAll(source))
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val initialProbes = probes.get()
             assertTrue(initialProbes > 0)
             assertContentEquals(bytes.copyOfRange(200, bytes.size), readAll(source))
             assertEquals(initialProbes, probes.get())
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -521,6 +531,8 @@ class CdnPlaybackDataSourceTest {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             assertEquals(1, upstream.opens)
             assertEquals(200L, upstream.openPosition)
             assertEquals(8, CdnTransferRuntime.permits.availablePermits())

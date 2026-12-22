@@ -21,19 +21,25 @@ internal class VideoLoadTimeline(private val nowMs: () -> Long) {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun start(token: Long) {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private var entryClickNs: Long? = null
 
     @Synchronized
     fun start(token: Long, clickNs: Long? = null) {
         entryClickNs = clickNs
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         requestToken = token
         startedAtMs = nowMs()
         stages.clear()
@@ -41,17 +47,23 @@ internal class VideoLoadTimeline(private val nowMs: () -> Long) {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     @Synchronized
     fun clickFor(token: Long): Long? = entryClickNs.takeIf { token == requestToken }
 
     @Synchronized
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun mark(stage: VideoLoadStage, token: Long): Long? {
         if (token != requestToken) return null
         if (stage == VideoLoadStage.FIRST_FRAME && VideoLoadStage.PLAYER_PREPARE_REQUESTED !in stages) {

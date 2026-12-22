@@ -307,6 +307,7 @@ private fun ShortcutGroupCard(
             .clip(AppShapes.container(ContainerLevel.Field))
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .background(AppSurfaceTokens.cardContainer())
 =======
             .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
@@ -314,6 +315,9 @@ private fun ShortcutGroupCard(
 =======
             .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     ) {
         rows.forEachIndexed { index, row ->
             ShortcutRow(
@@ -489,6 +493,7 @@ private fun ShortcutKeyCaptureDialog(
         confirmButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(
 =======
             com.android.purebilibili.core.ui.AppDialogAction(
@@ -496,6 +501,9 @@ private fun ShortcutKeyCaptureDialog(
 =======
             com.android.purebilibili.core.ui.AppDialogAction(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            com.android.purebilibili.core.ui.AppDialogAction(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 enabled = capturedBinding != null && validationError == null,
                 onClick = { capturedBinding?.let(onSave) },
             ) {
@@ -503,6 +511,7 @@ private fun ShortcutKeyCaptureDialog(
             }
         },
         dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -515,6 +524,8 @@ private fun ShortcutKeyCaptureDialog(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -532,9 +543,12 @@ private fun ShortcutKeyCaptureDialog(
                     modifier = Modifier.weight(1f),
                 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     AppText(stringResource(R.string.common_cancel))
                 }
             }

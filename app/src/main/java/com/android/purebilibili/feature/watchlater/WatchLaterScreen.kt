@@ -17,12 +17,16 @@ import com.android.purebilibili.core.ui.components.VideoStatusBadges
 import com.android.purebilibili.core.ui.AppContentColors
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.rememberPlatformIcon
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.rememberPlatformIcon
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.rememberPlatformIcon
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 import com.android.purebilibili.core.ui.components.AppFloatingToolbar
 import android.os.Build
@@ -87,6 +91,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.boundsInRoot
@@ -101,6 +106,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.ContentScale
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -143,6 +153,7 @@ import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.AppSurfaceTokens
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
 import com.android.purebilibili.core.ui.globalWallpaperAwareChromeColor
@@ -151,6 +162,10 @@ import com.android.purebilibili.core.ui.globalWallpaperAwareChromeColor
 import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
 import com.android.purebilibili.core.ui.globalWallpaperAwareChromeColor
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
+import com.android.purebilibili.core.ui.globalWallpaperAwareChromeColor
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.globalWallpaperAwareBackground
 import com.android.purebilibili.core.ui.components.AppIconButton
 import com.android.purebilibili.core.ui.components.AppWindowAction
@@ -198,6 +213,7 @@ import com.android.purebilibili.feature.plugin.rememberSponsorFeedBadgeLabel
 import com.android.purebilibili.core.util.CardPositionManager
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.transition.videoCardSourceBoundsInRoot
 =======
 import com.android.purebilibili.feature.personal.PersonalCardBoundsHolder
@@ -205,6 +221,9 @@ import com.android.purebilibili.feature.personal.PersonalCardBoundsHolder
 =======
 import com.android.purebilibili.feature.personal.PersonalCardBoundsHolder
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.feature.personal.PersonalCardBoundsHolder
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -214,12 +233,15 @@ import kotlinx.coroutines.withContext
 import androidx.compose.material.icons.Icons
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.CardGiftcard
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.CardGiftcard
 import androidx.compose.material.icons.outlined.History
@@ -227,9 +249,12 @@ import androidx.compose.material.icons.outlined.PlayCircleOutline
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Timer
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.material.icons.rounded.Close
 import com.android.purebilibili.feature.personal.MealtimeGachaSheet
 import com.android.purebilibili.feature.personal.toMealtimeGachaCandidate
@@ -244,12 +269,16 @@ import com.android.purebilibili.core.util.localizedString
 import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 // 辅助函数：格式化时长
 private fun formatDuration(seconds: Int): String {
@@ -271,9 +300,12 @@ private const val WATCH_LATER_DELETE_RETRY_BASE_DELAY_MS = 850L
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private fun resolveWatchLaterSortIcon(order: WatchLaterSortOrder): ImageVector = when (order) {
     WatchLaterSortOrder.FORWARD -> Icons.Outlined.Schedule
     WatchLaterSortOrder.REVERSE -> Icons.Outlined.History
@@ -284,9 +316,12 @@ private fun resolveWatchLaterSortIcon(order: WatchLaterSortOrder): ImageVector =
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun isRetryableWatchLaterDeleteError(code: Int, message: String): Boolean {
     if (code in setOf(-412, -352, -509, 22015, 34004)) return true
     if (message.isBlank()) return false
@@ -742,6 +777,7 @@ class WatchLaterViewModel(application: Application) : AndroidViewModel(applicati
         accountRequests.launch {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val result = com.android.purebilibili.data.repository.ActionRepository.toggleWatchLater(
 =======
             val result = com.android.purebilibili.data.repository.ActionRepository.updateOfficialWatchLater(
@@ -749,6 +785,9 @@ class WatchLaterViewModel(application: Application) : AndroidViewModel(applicati
 =======
             val result = com.android.purebilibili.data.repository.ActionRepository.updateOfficialWatchLater(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            val result = com.android.purebilibili.data.repository.ActionRepository.updateOfficialWatchLater(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 aid = item.id,
                 add = true,
             )
@@ -1232,18 +1271,24 @@ fun WatchLaterScreen(
     val gridState = filterGridStates.getValue(state.filter)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     com.android.purebilibili.core.ui.transition.StaggeredGridReturnScrollAnchorEffect(
         isActive = isCurrentPage,
         sessionGeneration = accountIdentity.generation,
         gridStateProvider = { gridState },
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val filterPagerState = key(accountIdentity) {
         rememberContentTabPager(
             pageCount = filters.size,
@@ -1527,6 +1572,7 @@ fun WatchLaterScreen(
     AppScaffold(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         topBarBlurHandledExternally = true,
         topBarIconBackdropSource = watchLaterChromeSource,
@@ -1535,6 +1581,10 @@ fun WatchLaterScreen(
         topBarBlurHandledExternally = true,
         topBarIconBackdropSource = watchLaterChromeSource,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        topBarBlurHandledExternally = true,
+        topBarIconBackdropSource = watchLaterChromeSource,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         modifier = Modifier
             .nestedScroll(bottomBarScrollHideConnection)
             .nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -1551,6 +1601,7 @@ fun WatchLaterScreen(
                 headerBlurActive = headerBlurActive,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 surfaceColor = AppSurfaceTokens.groupedListContainer(),
                 fadeEnabled = fadeActive,
                 extendBelowBounds = false,
@@ -1561,6 +1612,8 @@ fun WatchLaterScreen(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 wallpaperBackgroundFallback = LocalGlobalWallpaperBackdropVisible.current,
                 surfaceColor = globalWallpaperAwareChromeColor(AppSurfaceTokens.groupedListContainer()),
                 fadeEnabled = fadeActive,
@@ -1568,9 +1621,12 @@ fun WatchLaterScreen(
                 modifier = Modifier.fillMaxWidth().then(
                     if (headerBlurActive && hazeState != null) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         Modifier
                             .unifiedBlur(
                                 hazeState = hazeState,
@@ -1582,6 +1638,7 @@ fun WatchLaterScreen(
                             )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     } else {
                         Modifier.background(AppSurfaceTokens.groupedListContainer())
                     }
@@ -1591,12 +1648,16 @@ fun WatchLaterScreen(
 =======
                     } else Modifier
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    } else Modifier
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 ),
             ) {
                 Column {
                 AppTopBar(
                     title = if (isBatchMode) stringResource(R.string.w13_wl_selected_fmt, selectedBvids.size) else stringResource(R.string.w13_wl_title),
                     navigationIcon = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                         AppIconButton(
@@ -1606,6 +1667,9 @@ fun WatchLaterScreen(
 =======
                         com.android.purebilibili.core.ui.transition.AppTopBarBackCapsule(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                        com.android.purebilibili.core.ui.transition.AppTopBarBackCapsule(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             onClick = {
                                 if (isBatchMode) {
                                     isBatchMode = false
@@ -1613,6 +1677,7 @@ fun WatchLaterScreen(
                                 } else {
                                     onBack()
                                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                             }
@@ -1625,6 +1690,8 @@ fun WatchLaterScreen(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             },
                             contentDescription = stringResource(if (isBatchMode) R.string.w13_wl_exit_batch else R.string.w13_back),
                             allowAutoLabel = !isBatchMode,
@@ -1632,9 +1699,12 @@ fun WatchLaterScreen(
                             isCloseIcon = isBatchMode,
                         )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     },
                     actions = {
                         if (state.items.isNotEmpty() && !isBatchMode) {
@@ -1655,12 +1725,16 @@ fun WatchLaterScreen(
                                             label = stringResource(order.labelRes),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                             icon = resolveWatchLaterSortIcon(order),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                                             icon = resolveWatchLaterSortIcon(order),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                            icon = resolveWatchLaterSortIcon(order),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                             selected = state.sortOrder == order,
                                             onClick = { viewModel.updateSortOrder(order) },
                                         )
@@ -1668,6 +1742,7 @@ fun WatchLaterScreen(
                                 ),
                             ) {
                                 AppIcon(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                                     imageVector = Icons.AutoMirrored.Outlined.Sort,
@@ -1681,6 +1756,11 @@ fun WatchLaterScreen(
                                         resolveWatchLaterSortIcon(state.sortOrder)
                                     ),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                    imageVector = rememberPlatformIcon(
+                                        resolveWatchLaterSortIcon(state.sortOrder)
+                                    ),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                     contentDescription = stringResource(R.string.w13_wl_sort_cd_fmt, stringResource(state.sortOrder.labelRes)),
                                 )
                             }
@@ -1850,6 +1930,7 @@ fun WatchLaterScreen(
         },
         containerColor = AppSurfaceTokens.groupedListContainer()
     ) { padding ->
+<<<<<<< HEAD
         // 听视频小横条悬浮在内容上方时，列表上浮避让（与首页 76dp 预留一致）
         val nowPlayingBarOverlayVisible = com.android.purebilibili.core.ui
             .rememberNowPlayingBarOverlayVisible()
@@ -1859,6 +1940,10 @@ fun WatchLaterScreen(
             } else {
                 0.dp
             }
+=======
+        // LocalBottomBarContentPadding 已统一包含悬浮播放条避让高度。
+        val bottomOverlayPadding = watchLaterBottomPadding
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val bottomContentPadding = bottomOverlayPadding + if (isBatchMode) 80.dp else 0.dp
         val pagerDensity = LocalDensity.current
         val activeState = state
@@ -2154,6 +2239,7 @@ fun WatchLaterScreen(
             confirmButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -2161,6 +2247,9 @@ fun WatchLaterScreen(
 =======
                 AppDialogAction(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     onClick = {
                         val aidList = state.items
                             .filter { it.bvid in selectedBvids }
@@ -2177,6 +2266,7 @@ fun WatchLaterScreen(
             dismissButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { showBatchDeleteConfirm = false }) {
 =======
                 AppDialogAction(onClick = { showBatchDeleteConfirm = false }) {
@@ -2184,6 +2274,9 @@ fun WatchLaterScreen(
 =======
                 AppDialogAction(onClick = { showBatchDeleteConfirm = false }) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(onClick = { showBatchDeleteConfirm = false }) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     AppText(stringResource(R.string.w13_cancel))
                 }
             }
@@ -2214,6 +2307,7 @@ fun WatchLaterScreen(
             confirmButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -2221,6 +2315,9 @@ fun WatchLaterScreen(
 =======
                 AppDialogAction(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     enabled = selectedTransferFolderId != null && !state.isTransferLoading,
                     onClick = {
                         val aids = state.items
@@ -2240,6 +2337,7 @@ fun WatchLaterScreen(
             dismissButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { pendingTransferCopy = null }) { AppText(stringResource(R.string.w13_cancel)) }
 =======
                 AppDialogAction(onClick = { pendingTransferCopy = null }) { AppText(stringResource(R.string.w13_cancel)) }
@@ -2247,6 +2345,9 @@ fun WatchLaterScreen(
 =======
                 AppDialogAction(onClick = { pendingTransferCopy = null }) { AppText(stringResource(R.string.w13_cancel)) }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(onClick = { pendingTransferCopy = null }) { AppText(stringResource(R.string.w13_cancel)) }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             },
         )
     }
@@ -2273,6 +2374,7 @@ fun WatchLaterScreen(
             confirmButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -2280,6 +2382,9 @@ fun WatchLaterScreen(
 =======
                 AppDialogAction(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     onClick = {
                         viewModel.runManagementAction(action)
                         pendingManagementAction = null
@@ -2291,6 +2396,7 @@ fun WatchLaterScreen(
             dismissButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { pendingManagementAction = null }) {
 =======
                 AppDialogAction(onClick = { pendingManagementAction = null }) {
@@ -2298,6 +2404,9 @@ fun WatchLaterScreen(
 =======
                 AppDialogAction(onClick = { pendingManagementAction = null }) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(onClick = { pendingManagementAction = null }) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     AppText(stringResource(R.string.w13_cancel))
                 }
             }
@@ -2376,6 +2485,7 @@ private fun WatchLaterVideoCard(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val cardBoundsRef = remember { object { var value: androidx.compose.ui.geometry.Rect? = null } }
     val coverBoundsRef = remember { object { var value: androidx.compose.ui.geometry.Rect? = null } }
 =======
@@ -2384,6 +2494,9 @@ private fun WatchLaterVideoCard(
 =======
     val sourceBounds = remember(item.bvid) { PersonalCardBoundsHolder() }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val sourceBounds = remember(item.bvid) { PersonalCardBoundsHolder() }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val nativeCardSnapshot = rememberNativeVideoCardSnapshotController(item.bvid)
     val sourceRoute = LocalVideoCardSharedElementSourceRoute.current
     val sharedTransitionSpeedSettings = LocalVideoSharedTransitionSpeedSettings.current
@@ -2430,6 +2543,7 @@ private fun WatchLaterVideoCard(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val bounds = cardBoundsRef.value ?: run {
             onClick()
             return@watchLaterCardClick
@@ -2438,15 +2552,20 @@ private fun WatchLaterVideoCard(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val bounds = sourceBounds.cardBounds ?: run {
             onClick()
             return@watchLaterCardClick
         }
         val sourceCoverBounds = sourceBounds.coverBounds
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         CardPositionManager.recordVideoCardPosition(
             bvid = item.bvid,
             sourceRoute = sourceRoute,
@@ -2474,12 +2593,16 @@ private fun WatchLaterVideoCard(
                     usePersonalCoverMetadata = true,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     keepStatsAtBottom = stacked,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                     keepStatsAtBottom = stacked,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    keepStatsAtBottom = stacked,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     showDurationOnCover = true,
                     showHistoryProgressBar = progressState.showProgressBar,
                     historyProgressFraction = progressState.progressFraction,
@@ -2504,6 +2627,7 @@ private fun WatchLaterVideoCard(
         enabled = enabled,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         coverModifier = Modifier.onGloballyPositioned { coordinates ->
             coverBoundsRef.value = coordinates.videoCardSourceBoundsInRoot()
         },
@@ -2516,6 +2640,8 @@ private fun WatchLaterVideoCard(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         coverModifier = sourceBounds.coverModifier,
         selected = isSelected,
         modifier = modifier
@@ -2527,9 +2653,12 @@ private fun WatchLaterVideoCard(
             )
             .then(sourceBounds.cardModifier),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         nativeSnapshotModifier = nativeCardSnapshot.modifier,
         coverOverlayModifier = nativeCardSnapshot.coverOverlayModifier,
         headlineContent = {
@@ -2615,6 +2744,7 @@ private fun WatchLaterVideoCard(
                 contentDescription = item.title,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 contentScale = ContentScale.Crop,
 =======
                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(
@@ -2626,6 +2756,11 @@ private fun WatchLaterVideoCard(
                     com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
                 ),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(
+                    com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+                ),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 modifier = Modifier.fillMaxSize(),
             )
         },
@@ -2640,12 +2775,16 @@ private fun WatchLaterVideoCard(
                 textStyle = coverStatStyle,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 keepStatsAtBottom = stacked,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                 keepStatsAtBottom = stacked,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                keepStatsAtBottom = stacked,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()

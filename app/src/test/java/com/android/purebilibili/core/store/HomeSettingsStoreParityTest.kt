@@ -46,6 +46,7 @@ class HomeSettingsStoreParityTest {
         assertEquals(HomeWallpaperEffectMode.OFF, result.homeWallpaperEffectMode)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(HomeWallpaperEffectScope.GLOBAL, result.homeWallpaperEffectScope)
 =======
         assertEquals(HomeWallpaperEffectScope.BROWSING, result.homeWallpaperEffectScope)
@@ -53,6 +54,9 @@ class HomeSettingsStoreParityTest {
 =======
         assertEquals(HomeWallpaperEffectScope.BROWSING, result.homeWallpaperEffectScope)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        assertEquals(HomeWallpaperEffectScope.BROWSING, result.homeWallpaperEffectScope)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         assertFalse(result.showHomeUpBadges)
         assertFalse(result.showHomeUpAvatars)
         assertTrue(result.showHomePublishTime)

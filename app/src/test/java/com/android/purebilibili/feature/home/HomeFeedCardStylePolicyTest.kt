@@ -56,6 +56,7 @@ class HomeFeedCardStylePolicyTest {
         assertEquals(8, layout.storyCardHorizontalPaddingDp)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(true, layout.compactMetadata)
 =======
         assertEquals(false, layout.compactMetadata)
@@ -63,6 +64,9 @@ class HomeFeedCardStylePolicyTest {
 =======
         assertEquals(false, layout.compactMetadata)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        assertEquals(false, layout.compactMetadata)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         assertEquals("16:10", HomeFeedCardStyle.BILIPAI.label)
         assertTrue(HomeFeedCardStyle.BILIPAI.subtitle.contains("封面"))
         assertEquals(2, HomeFeedCardStyle.BILIPAI.value)
@@ -113,9 +117,12 @@ class HomeFeedCardStylePolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun defaultStyle_alignsWithSixteenByTenAndLeadsDisplayOrder() {
         assertEquals(HomeFeedCardStyle.BILIPAI, HomeFeedCardStyle.DEFAULT)
         assertEquals(16f / 10f, resolveHomeFeedCoverAspectRatio(HomeFeedCardStyle.DEFAULT), 0.0001f)
@@ -150,9 +157,12 @@ class HomeFeedCardStylePolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun singleColumnUsesHorizontalCardsUntilLargeCoverIsSelected() {
         assertTrue(useHorizontalSingleColumnCard(1, SingleColumnCardStyle.HORIZONTAL))
         assertFalse(useHorizontalSingleColumnCard(1, SingleColumnCardStyle.LARGE_COVER))

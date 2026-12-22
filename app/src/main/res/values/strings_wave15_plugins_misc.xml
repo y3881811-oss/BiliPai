@@ -147,6 +147,7 @@
     <string name="w15_ff_zone_kw_title">分区关键词</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w15_ff_zone_kw_sub">按视频分区名(tname)过滤, 每行一个, 支持正则</string>
 =======
     <string name="w15_ff_zone_kw_sub">按视频分区名(tname)过滤，如「手机游戏」「单机游戏」；不是标题或标签。每行一个，支持正则</string>
@@ -154,6 +155,9 @@
 =======
     <string name="w15_ff_zone_kw_sub">按视频分区名(tname)过滤，如「手机游戏」「单机游戏」；不是标题或标签。每行一个，支持正则</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="w15_ff_zone_kw_sub">按视频分区名(tname)过滤，如「手机游戏」「单机游戏」；不是标题或标签。每行一个，支持正则</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w15_ff_sec_users">屏蔽用户 / 白名单</string>
     <string name="w15_ff_whitelist_title">白名单用户</string>
     <string name="w15_ff_whitelist_sub">每行一个 UID, 白名单用户完全豁免过滤</string>
@@ -630,6 +634,7 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_sec_privacy">社区与隐私</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w15_sb_sec_privacy_sub">投稿与跳过贡献默认关闭，提交片段需要逐次确认</string>
     <string name="w15_sb_upload_skip">上传跳过贡献</string>
     <string name="w15_sb_upload_skip_sub">仅在实际跳过远程片段时上传匿名 UUID；不会上传本地片段或观看轨迹</string>
@@ -640,6 +645,8 @@ https://meta.appinn.net/t/topic/85526</string>
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w15_sb_sec_privacy_sub">贡献默认关闭，每次提交片段前均会确认</string>
     <string name="w15_sb_upload_skip">上传跳过贡献</string>
     <string name="w15_sb_upload_skip_sub">仅在跳过远程片段时上报匿名 UUID，不上传观看记录</string>
@@ -657,9 +664,12 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_user_stat_minutes_fmt">%1$d 分钟</string>
     <string name="w15_sb_user_regen_hint">重新生成将更换本地匿名 ID，旧 ID 下的贡献与年度回顾不会迁移，建议先复制备份。</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w15_sb_user_read_err">无法读取社区用户信息</string>
     <string name="w15_sb_about_sec">关于</string>
     <string name="w15_sb_local_lib_dialog">本地空降库</string>
@@ -706,9 +716,12 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_server_check">检测连接</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w15_sb_server_speedtest_all">全部测速</string>
     <string name="w15_sb_server_speedtest_stop">停止测速</string>
     <string name="w15_sb_server_speedtest_progress_fmt">测速中（%1$d/%2$d）…</string>
@@ -758,9 +771,12 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_server_ref_latency_fmt">参考 %1$d ms</string>
     <string name="w15_sb_server_testing_short">测速中…</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w15_sb_server_backup_available">可切换备用</string>
     <string name="w15_sb_server_primary_failed">%1$s。可选择备用服务器后保存。</string>
     <string name="w15_sb_server_fallback_note">主服务器出现连接或服务故障时，片段查询会尝试备用服务器。</string>
@@ -783,9 +799,12 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_share_stats_img">分享统计图片</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w15_sb_share_short">分享</string>
     <string name="w15_sb_clear_history">清空记录</string>
     <string name="w15_sb_clear_history_q">清空本地跳过统计？</string>
@@ -796,9 +815,12 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_sb_bvid_copied">已复制 BVID</string>
     <string name="w15_sb_tap_for_detail">点击条目可查看详情</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w15_sb_today_saved">今日节省</string>
     <string name="w15_sb_total_saved">累计节省</string>
     <string name="w15_sb_skip_count_title">次数</string>
@@ -918,6 +940,7 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_tw_clear_dialog_title">清空推荐画像</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w15_tw_clear_dialog_desc">确定清空本地推荐画像与不感兴趣反馈吗？该操作不可恢复。</string>
     <string name="w15_tw_cleared_msg">已清空，本地推荐将重新学习</string>
 =======
@@ -930,6 +953,11 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_tw_learning_disabled">插件已关闭，已停止学习观看偏好。已有数据会保留，仍可在下方清空。</string>
     <string name="w15_tw_cleared_msg">已清空本地推荐画像与反馈</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="w15_tw_clear_dialog_desc">确定清空当前观看账号的推荐画像、旧版共享画像和首页共用的不感兴趣反馈吗？该操作不可恢复。</string>
+    <string name="w15_tw_learning_disabled">插件已关闭，已停止学习观看偏好。已有数据会保留，仍可在下方清空。</string>
+    <string name="w15_tw_cleared_msg">已清空本地推荐画像与反馈</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w15_tw_mode_relax">今晚轻松看</string>
     <string name="w15_tw_mode_learn">深度学习看</string>
     <string name="w15_tw_basis">推荐依据</string>
@@ -948,9 +976,13 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_tw_learn_summary">优先教程、科普、技术、复盘和中长时长内容；降低短平快娱乐内容。</string>
     <string name="w15_bpx_exec_err">扩展执行失败</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w15_bpx_callback_limit_fmt">已达到单次交互轮次上限（%1$d）</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="w15_bpx_callback_limit_fmt">已达到单次交互轮次上限（%1$d）</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w15_bpx_sandbox_fmt">%1$s · Beta 扩展沙盒</string>
     <string name="w15_bpx_copied_fmt">已复制：%1$s</string>
     <string name="w15_bpx_extract_title">扩展提炼</string>
@@ -1449,6 +1481,7 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_ob_preset_smooth">流畅优先</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w15_ob_preset_smooth_sub">原生材质与底栏，关闭卡片展开与加载占位动效</string>
     <string name="w15_ob_preset_saver">省流量</string>
     <string name="w15_ob_preset_saver_sub">移动网络自动省流量，首页封面更克制</string>
@@ -1460,6 +1493,8 @@ https://meta.appinn.net/t/topic/85526</string>
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w15_ob_preset_smooth_sub">原生材质与底栏，开启一镜到底，关闭加载占位动效</string>
     <string name="w15_ob_preset_saver">省流量</string>
     <string name="w15_ob_preset_saver_sub">移动网络自动省流量，封面更克制</string>
@@ -1469,9 +1504,12 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_ob_s_nomotion">开启一镜到底，关闭直播实时画面过渡和加载占位动效</string>
     <string name="w15_ob_s_lowres">省流量时封面使用低清晰度</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w15_ua_title1">开源免费</string>
     <string name="w15_ua_body1">本应用为开源免费项目，仅供学习与交流，不提供商业服务，也与哔哩哔哩官方无关。</string>
     <string name="w15_ua_title2">禁止国内平台宣传</string>
@@ -1531,10 +1569,14 @@ https://meta.appinn.net/t/topic/85526</string>
     <string name="w15_scr_watermark_share">带 BiliPai 水印分享</string>
     <string name="w15_scr_attach_fmt">附带：%1$s</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w15_scr_auto_header">自动拼接顶部客户端标识</string>
 =======
     <string name="w15_scr_auto_header">自动叠加顶部灵动岛品牌胶囊</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="w15_scr_auto_header">自动叠加顶部灵动岛品牌胶囊</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w15_generating_dots">生成中...</string>
     <string name="w15_wgt_quote_1">慢慢看，喜欢的作品值得留一点安静的时间。</string>
     <string name="w15_wgt_quote_2">挑一部下饭视频，或者接着听完昨晚没听完的那一期。</string>

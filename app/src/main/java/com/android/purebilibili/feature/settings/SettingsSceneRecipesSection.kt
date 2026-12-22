@@ -3,6 +3,7 @@ package com.android.purebilibili.feature.settings
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import android.os.Build
 import com.android.purebilibili.core.ui.components.appHorizontalScroll as horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -11,10 +12,13 @@ import androidx.compose.foundation.layout.Arrangement
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.components.appHorizontalScroll as horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import com.android.purebilibili.core.ui.components.appVerticalScroll as verticalScroll
 import com.android.purebilibili.core.store.PlaybackCompletionBehavior
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -22,6 +26,8 @@ import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -85,12 +91,16 @@ import com.android.purebilibili.core.util.localizedString
 import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 private fun AppearanceSceneRecipe.semanticIcon(): ImageVector = when (this) {
     AppearanceSceneRecipe.NATIVE_MD3 -> Icons.Outlined.Palette
@@ -113,6 +123,7 @@ internal fun AppearanceSceneRecipesSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     viewModel: SettingsViewModel,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -124,6 +135,10 @@ internal fun AppearanceSceneRecipesSection(
     viewModel: SettingsViewModel,
     palettes: ThemeOptionPreviewPalettes,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    viewModel: SettingsViewModel,
+    palettes: ThemeOptionPreviewPalettes,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -132,19 +147,25 @@ internal fun AppearanceSceneRecipesSection(
     }.collectAsStateWithLifecycle(initialValue = true)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (!guidesEnabled) return
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val undo by viewModel.appearanceUndo.collectAsStateWithLifecycle()
     if (!guidesEnabled) {
         undo?.let { AppearanceUndoButton(viewModel, it) }
         return
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     val scope = rememberCoroutineScope()
     val haptics = rememberAppHapticFeedback(AppHapticScene.CONTROLS)
@@ -158,6 +179,7 @@ internal fun AppearanceSceneRecipesSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val dynamicColorEnabled by remember(context) { SettingsManager.getDynamicColor(context) }
         .collectAsStateWithLifecycle(initialValue = true)
     val customizedItems = remember(uiStyle, themeMode, darkThemeStyle, themeConfig.liquidGlassEnabled, dynamicColorEnabled, themeConfig.focusViewingHideStatsEnabled) {
@@ -166,6 +188,8 @@ internal fun AppearanceSceneRecipesSection(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val colorSource by remember(context) { SettingsManager.getMd3ColorSource(context) }
         .collectAsStateWithLifecycle(initialValue = Md3ColorSource.FOLLOW_WALLPAPER)
     val schedule by remember(context) { SettingsManager.getDarkThemeSchedule(context) }
@@ -173,11 +197,14 @@ internal fun AppearanceSceneRecipesSection(
     val customizedItems = remember(schedule.enabled, uiStyle, themeMode, darkThemeStyle, themeConfig.liquidGlassEnabled, colorSource, themeConfig.focusViewingHideStatsEnabled) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         collectCustomizedAppearanceSettings(
             uiStyleLabel = if (uiStyle == AppUiStyle.MIUIX) "Miuix" else "Material 3",
             isDefaultUiStyle = uiStyle == AppUiStyle.MATERIAL3,
@@ -185,6 +212,7 @@ internal fun AppearanceSceneRecipesSection(
             isFollowSystemTheme = themeMode == AppThemeMode.FOLLOW_SYSTEM,
             amoledDarkEnabled = darkThemeStyle == DarkThemeStyle.AMOLED,
             liquidGlassEnabled = themeConfig.liquidGlassEnabled,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -198,6 +226,8 @@ internal fun AppearanceSceneRecipesSection(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             colorSource = colorSource,
             focusViewingHideStatsEnabled = themeConfig.focusViewingHideStatsEnabled,
             scheduleEnabled = schedule.enabled,
@@ -207,6 +237,7 @@ internal fun AppearanceSceneRecipesSection(
     var confirmReset by remember { mutableStateOf(false) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
     var pendingRecipe by rememberSaveable { mutableStateOf<AppearanceSceneRecipe?>(null) }
@@ -214,6 +245,9 @@ internal fun AppearanceSceneRecipesSection(
 =======
     var pendingRecipe by rememberSaveable { mutableStateOf<AppearanceSceneRecipe?>(null) }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    var pendingRecipe by rememberSaveable { mutableStateOf<AppearanceSceneRecipe?>(null) }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     Column(modifier = modifier.fillMaxWidth()) {
         RecipeSectionHeader(
@@ -241,6 +275,7 @@ internal fun AppearanceSceneRecipesSection(
                     subtitle = recipe.subtitle,
                     onClick = {
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -295,6 +330,11 @@ internal fun AppearanceSceneRecipesSection(
                     },
                     preview = { RecipeThumbnail(recipe, palettes) },
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                        pendingRecipe = recipe
+                    },
+                    preview = { RecipeThumbnail(recipe, palettes) },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 )
             }
             SceneRecipeCard(
@@ -303,6 +343,7 @@ internal fun AppearanceSceneRecipesSection(
                 subtitle = stringResource(R.string.w16b_recipe_m3_sys),
                 onClick = {
                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -330,6 +371,8 @@ internal fun AppearanceSceneRecipesSection(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     confirmReset = true
                 },
             )
@@ -349,9 +392,12 @@ internal fun AppearanceSceneRecipesSection(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     if (confirmReset) {
         CustomizedSettingsSummaryDialog(
             title = stringResource(R.string.w16b_recipe_reset_app),
@@ -370,12 +416,16 @@ internal fun AppearanceSceneRecipesSection(
                     SettingsManager.setFocusViewingHideStatsEnabled(context, false)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     viewModel.clearAppearanceUndo()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                     viewModel.clearAppearanceUndo()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    viewModel.clearAppearanceUndo()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     AppStatusPillBus.showOrToast(context, localizedString(R.string.w16b_recipe_reset_app_msg, "已恢复默认外观风格"))
                 }
             },
@@ -384,11 +434,14 @@ internal fun AppearanceSceneRecipesSection(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     if (showCustomizedDialog) {
         CustomizedSettingsSummaryDialog(
             title = stringResource(R.string.w16b_recipe_custom_app),
@@ -400,9 +453,12 @@ internal fun AppearanceSceneRecipesSection(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 @Composable
 private fun RecipeThumbnail(recipe: AppearanceSceneRecipe, palettes: ThemeOptionPreviewPalettes) {
     when (recipe) {
@@ -427,14 +483,18 @@ private fun AppearanceUndoButton(viewModel: SettingsViewModel, change: Appearanc
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /**
  * 播放设置顶部高频场景配方栏（受「配方与玩法引导」开关控制，默认开启）。
  */
 @Composable
 internal fun PlaybackSceneRecipesSection(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -447,6 +507,9 @@ internal fun PlaybackSceneRecipesSection(
 =======
     viewModel: SettingsViewModel,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    viewModel: SettingsViewModel,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -462,6 +525,7 @@ internal fun PlaybackSceneRecipesSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val completion by remember(context) { SettingsManager.getPlaybackCompletionBehavior(context) }
         .collectAsStateWithLifecycle(initialValue = PlaybackCompletionBehavior.STOP_AFTER_CURRENT)
@@ -474,6 +538,10 @@ internal fun PlaybackSceneRecipesSection(
     val completion by remember(context) { SettingsManager.getPlaybackCompletionBehavior(context) }
         .collectAsStateWithLifecycle(initialValue = PlaybackCompletionBehavior.STOP_AFTER_CURRENT)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val completion by remember(context) { SettingsManager.getPlaybackCompletionBehavior(context) }
+        .collectAsStateWithLifecycle(initialValue = PlaybackCompletionBehavior.STOP_AFTER_CURRENT)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val bgPlayEnabled by remember(context) { SettingsManager.getBackgroundPlaybackEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = remember(context) { SettingsManager.getBackgroundPlaybackEnabledSync(context) })
     val loudnessEnabled by remember(context) { SettingsManager.getLoudnessNormalizationEnabled(context) }
@@ -489,12 +557,15 @@ internal fun PlaybackSceneRecipesSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val customizedItems = remember(
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val twoFingerHorizontalSpeedEnabled by remember(context) { SettingsManager.getTwoFingerHorizontalSpeedEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = false)
     val stopOnExit by remember(context) { SettingsManager.getStopPlaybackOnExit(context) }
@@ -507,11 +578,14 @@ internal fun PlaybackSceneRecipesSection(
         ambient.enabled,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         autoPlayEnabled,
         bgPlayEnabled,
         loudnessEnabled,
@@ -522,6 +596,7 @@ internal fun PlaybackSceneRecipesSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         twoFingerHorizontalSpeedEnabled,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -531,6 +606,9 @@ internal fun PlaybackSceneRecipesSection(
 =======
         twoFingerHorizontalSpeedEnabled,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        twoFingerHorizontalSpeedEnabled,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     ) {
         collectCustomizedPlaybackSettings(
             autoPlayEnabled = autoPlayEnabled,
@@ -538,6 +616,7 @@ internal fun PlaybackSceneRecipesSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             completion = completion,
             stopOnExit = stopOnExit,
@@ -553,6 +632,11 @@ internal fun PlaybackSceneRecipesSection(
             stopOnExit = stopOnExit,
             ambientEnabled = ambient.enabled,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            completion = completion,
+            stopOnExit = stopOnExit,
+            ambientEnabled = ambient.enabled,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             loudnessEnabled = loudnessEnabled,
             sleepFadeEnabled = sleepFadeEnabled,
             sleepFadeDurationSec = sleepFadeDurationSec,
@@ -561,6 +645,7 @@ internal fun PlaybackSceneRecipesSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         )
     }
     var showCustomizedDialog by remember { mutableStateOf(false) }
@@ -569,6 +654,8 @@ internal fun PlaybackSceneRecipesSection(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             twoFingerHorizontalSpeedEnabled = twoFingerHorizontalSpeedEnabled,
         )
     }
@@ -576,11 +663,14 @@ internal fun PlaybackSceneRecipesSection(
     var confirmReset by remember { mutableStateOf(false) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     Column(modifier = modifier.fillMaxWidth()) {
         RecipeSectionHeader(
@@ -611,6 +701,7 @@ internal fun PlaybackSceneRecipesSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         scope.launch {
                             when (recipe) {
                                 PlaybackSceneRecipe.BINGE_IMMERSIVE -> {
@@ -619,10 +710,13 @@ internal fun PlaybackSceneRecipesSection(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         viewModel.applySceneRecipe { context ->
                             when (recipe) {
                                 PlaybackSceneRecipe.BINGE_IMMERSIVE -> {
                                     SettingsManager.setPlaybackCompletionBehavior(context, PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -630,6 +724,8 @@ internal fun PlaybackSceneRecipesSection(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                     SettingsManager.setAutoPlay(context, true)
                                     SettingsManager.setVideoAmbientEnabled(context, true)
                                 }
@@ -644,6 +740,7 @@ internal fun PlaybackSceneRecipesSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                     SettingsManager.setPlaybackCompletionBehavior(context, PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -653,6 +750,9 @@ internal fun PlaybackSceneRecipesSection(
 =======
                                     SettingsManager.setPlaybackCompletionBehavior(context, PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                    SettingsManager.setPlaybackCompletionBehavior(context, PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                     SettingsManager.setAutoPlay(context, true)
                                     SettingsManager.setLongPressSpeedLockEnabled(context, true)
                                     SettingsManager.setTwoFingerVerticalSpeedEnabled(context, true)
@@ -676,6 +776,7 @@ internal fun PlaybackSceneRecipesSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     scope.launch {
                         SettingsManager.setVideoAmbientEnabled(context, false)
                         SettingsManager.setLoudnessNormalizationEnabled(context, false)
@@ -694,6 +795,9 @@ internal fun PlaybackSceneRecipesSection(
 =======
                     confirmReset = true
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    confirmReset = true
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 },
             )
         }
@@ -702,11 +806,14 @@ internal fun PlaybackSceneRecipesSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     if (confirmReset) {
         CustomizedSettingsSummaryDialog(
             title = stringResource(R.string.w16b_recipe_reset_pb),
@@ -732,11 +839,14 @@ internal fun PlaybackSceneRecipesSection(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     if (showCustomizedDialog) {
         CustomizedSettingsSummaryDialog(
             title = stringResource(R.string.w16b_recipe_custom_pb),
@@ -790,6 +900,7 @@ private fun CustomizedSettingsSummaryDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onReset: (() -> Unit)? = null,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -799,11 +910,15 @@ private fun CustomizedSettingsSummaryDialog(
 =======
     onReset: (() -> Unit)? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    onReset: (() -> Unit)? = null,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ) {
     AppAlertDialog(
         onDismissRequest = onDismiss,
         title = { AppText(title) },
         text = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -817,6 +932,9 @@ private fun CustomizedSettingsSummaryDialog(
 =======
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 if (items.isEmpty()) {
                     AppText(
                         text = localizedString(R.string.w16b_all_common_default, "当前常用设置均为默认值。"),
@@ -847,6 +965,7 @@ private fun CustomizedSettingsSummaryDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss) { AppText(localizedString(R.string.w11_got_it, "知道了")) }
 =======
             if (onReset != null && items.isNotEmpty()) {
@@ -859,10 +978,15 @@ private fun CustomizedSettingsSummaryDialog(
             if (onReset != null && items.isNotEmpty()) {
                 AppDialogAction(onClick = {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            if (onReset != null && items.isNotEmpty()) {
+                AppDialogAction(onClick = {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     onDismiss()
                     onReset()
                 }) { AppText(title) }
             } else {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w11_got_it)) }
@@ -872,10 +996,14 @@ private fun CustomizedSettingsSummaryDialog(
 =======
                 AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w11_got_it)) }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w11_got_it)) }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             }
         },
         dismissButton = {
             if (onReset != null && items.isNotEmpty()) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.common_cancel)) }
@@ -889,6 +1017,10 @@ private fun CustomizedSettingsSummaryDialog(
                 AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.common_cancel)) }
             }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.common_cancel)) }
+            }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         },
     )
 }
@@ -901,16 +1033,21 @@ private fun SceneRecipeCard(
     onClick: () -> Unit,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     preview: (@Composable () -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     preview: (@Composable () -> Unit)? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    preview: (@Composable () -> Unit)? = null,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ) {
     AppSurface(
         onClick = onClick,
         shape = AppShapes.container(ContainerLevel.Card),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         color = AppSurfaceTokens.cardContainer(),
@@ -920,6 +1057,9 @@ private fun SceneRecipeCard(
 =======
         color = com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor(),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        color = com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor(),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         modifier = Modifier
             .width(172.dp)
             .heightIn(min = 82.dp),
@@ -930,16 +1070,21 @@ private fun SceneRecipeCard(
         ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             preview?.invoke()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
             preview?.invoke()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            preview?.invoke()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 AppIcon(
@@ -949,6 +1094,9 @@ private fun SceneRecipeCard(
 =======
                 if (preview == null) AppIcon(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                if (preview == null) AppIcon(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     imageVector = icon,
                     contentDescription = null,
                     tint = AppContentColors.accent(),
@@ -999,6 +1147,7 @@ internal fun SettingsHiddenGemsSpotlightCard(
         shape = AppShapes.container(ContainerLevel.Card),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         color = AppSurfaceTokens.cardContainer(),
 =======
         color = com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor(),
@@ -1006,6 +1155,9 @@ internal fun SettingsHiddenGemsSpotlightCard(
 =======
         color = com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor(),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        color = com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor(),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp),

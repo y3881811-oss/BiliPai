@@ -9,12 +9,16 @@ import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 @Composable
 internal fun RemoveFanConfirmDialog(
@@ -30,6 +34,7 @@ internal fun RemoveFanConfirmDialog(
         text = { AppText(stringResource(R.string.w14_remove_fan_confirm_fmt, name.ifBlank { stringResource(R.string.w14_that_user) })) },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         confirmButton = { AppTextButton(onClick = onConfirm) { AppText(stringResource(R.string.w14_remove)) } },
         dismissButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w14_cancel)) } },
 =======
@@ -40,5 +45,9 @@ internal fun RemoveFanConfirmDialog(
         confirmButton = { AppDialogAction(onClick = onConfirm) { AppText(stringResource(R.string.w14_remove)) } },
         dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w14_cancel)) } },
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        confirmButton = { AppDialogAction(onClick = onConfirm) { AppText(stringResource(R.string.w14_remove)) } },
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w14_cancel)) } },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     )
 }

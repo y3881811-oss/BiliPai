@@ -326,12 +326,16 @@ class VideoCommentViewModel : ViewModel() {
         replies: List<ReplyItem>,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         cacheGeneration: Long,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         cacheGeneration: Long,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        cacheGeneration: Long,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         sortModeApiMode: Int = _commentState.value.sortMode.apiMode,
     ) {
         val subject = currentSubject
@@ -339,6 +343,7 @@ class VideoCommentViewModel : ViewModel() {
         val state = _commentState.value
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         commentCache.put(
 =======
         if (com.android.purebilibili.core.lifecycle.BackgroundManager.isInBackground) return
@@ -350,6 +355,11 @@ class VideoCommentViewModel : ViewModel() {
         commentCache.put(
             expectedGeneration = cacheGeneration,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        if (com.android.purebilibili.core.lifecycle.BackgroundManager.isInBackground) return
+        commentCache.put(
+            expectedGeneration = cacheGeneration,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             key = videoCommentCacheKey(
                 oid = subject.oid,
                 type = subject.type,
@@ -552,16 +562,21 @@ class VideoCommentViewModel : ViewModel() {
         // 为 true，否则列表底部的自动翻页会在刷新途中把这次请求取消掉。
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         val cacheGeneration = commentCache.generation
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         val cacheGeneration = commentCache.generation
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        val cacheGeneration = commentCache.generation
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val cached = if (pageToLoad == 1 && !refresh) commentCache.get(cacheKey) else null
         if (cached != null && shouldApplyCommentSubjectResult(requestSubject, currentSubject)) {
             allReplies = sentReplies.merge(cached.replies)
             val cachedRepliesList = allReplies.toImmutableList()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             val flattenedCached = allReplies.flatMap { listOf(it) + it.replies.orEmpty() }
@@ -577,6 +592,11 @@ class VideoCommentViewModel : ViewModel() {
             val cachedLiked = reactions.resolve(emptySet(), reactionOverrides, 1)
             val cachedHated = reactions.resolve(emptySet(), reactionOverrides, 2)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            val reactions = VideoCommentReactions(allReplies)
+            val cachedLiked = reactions.resolve(emptySet(), reactionOverrides, 1)
+            val cachedHated = reactions.resolve(emptySet(), reactionOverrides, 2)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val cachedPinned = cached.pinnedReplyIds.toImmutableSet()
             _commentState.update { latest ->
                 latest.copy(
@@ -597,6 +617,7 @@ class VideoCommentViewModel : ViewModel() {
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         var preparedPage: VideoCommentPage? = null
         val requestAccount = commentAccount
@@ -605,12 +626,17 @@ class VideoCommentViewModel : ViewModel() {
         var preparedPage: VideoCommentPage? = null
         val requestAccount = commentAccount
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        var preparedPage: VideoCommentPage? = null
+        val requestAccount = commentAccount
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         var initialPageApplied = false
         lateinit var session: CommentPagingSession
         session = CommentPagingSession(
             initial = CommentPageRequest(pageToLoad, if (pageToLoad == 1) null else currentState.mainListContinuation),
             mainList = true,
             load = { request ->
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 CommentRepository.getMobileCommentsForSubject(applyDisplayFilter = false,
@@ -620,12 +646,16 @@ class VideoCommentViewModel : ViewModel() {
 =======
                 val data = CommentRepository.getMobileCommentsForSubject(applyDisplayFilter = false,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                val data = CommentRepository.getMobileCommentsForSubject(applyDisplayFilter = false,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     oid = requestSubject.oid, type = requestSubject.type, page = request.page,
                     ps = VIDEO_COMMENT_PAGE_SIZE, mode = currentState.sortMode.apiMode,
                     continuation = request.continuation, fallbackOnMissingLocation = requestSubject.type == 1,
                     expectedCount = currentState.replyCount.takeIf { currentState.replyCountSubject == requestSubject } ?: 0,
                     continueAfterGoodsFilter = true,
                 ).getOrThrow()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             },
@@ -685,6 +715,8 @@ class VideoCommentViewModel : ViewModel() {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 withContext(Dispatchers.Main.immediate) {
                     val previous = allReplies
                     preparedPage = withContext(Dispatchers.Default) {
@@ -715,9 +747,12 @@ class VideoCommentViewModel : ViewModel() {
                 val isEnd = data.cursor.isEnd || combinedReplies.size >= VIDEO_COMMENT_MAX_ITEMS
                 val overrides = reactionOverrides.toMap()
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 _commentState.update { latest ->
                     val resolvedTotalCount = resolveCommentPageResolution(
                         data = data,
@@ -730,6 +765,7 @@ class VideoCommentViewModel : ViewModel() {
                     latest.copy(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         replies = immutableCombinedReplies,
                         upMid = latest.upMid.takeIf { it > 0L } ?: data.upper?.mid?.takeIf { it > 0L } ?: 0L,
                         voteCard = if (pageToLoad == 1) data.voteCard else latest.voteCard,
@@ -739,6 +775,8 @@ class VideoCommentViewModel : ViewModel() {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         replies = combinedReplies,
                         upMid = latest.upMid.takeIf { it > 0L } ?: data.upper?.mid?.takeIf { it > 0L } ?: 0L,
                         voteCard = if (pageToLoad == 1) data.voteCard else latest.voteCard,
@@ -746,9 +784,12 @@ class VideoCommentViewModel : ViewModel() {
                         likedComments = reactions.resolve(latest.likedComments, overrides, 1),
                         hatedComments = reactions.resolve(latest.hatedComments, overrides, 2),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         replyCount = resolvedTotalCount,
                         replyCountSubject = requestSubject,
                         replyCountIsAuthoritative = true,
@@ -765,6 +806,7 @@ class VideoCommentViewModel : ViewModel() {
                         showUpFlag = data.config?.showUpFlag ?: latest.showUpFlag,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         pinnedReplyIds = firstPagePinnedIds ?: latest.pinnedReplyIds,
 =======
                         pinnedReplyIds = page.pinned ?: latest.pinnedReplyIds,
@@ -772,12 +814,16 @@ class VideoCommentViewModel : ViewModel() {
 =======
                         pinnedReplyIds = page.pinned ?: latest.pinnedReplyIds,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                        pinnedReplyIds = page.pinned ?: latest.pinnedReplyIds,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         grpcNextOffset = data.grpcNextOffset.takeIf { it.isNotBlank() },
                         mainListContinuation = data.mainListContinuation,
                     )
                 }
                 // 只缓存首页：后续页没有缓存时也能从首页继续翻，缓存整段会让内存迅速膨胀。
                 if (pageToLoad == 1) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                     cacheCurrentComments(combinedReplies)
@@ -787,10 +833,14 @@ class VideoCommentViewModel : ViewModel() {
 =======
                     cacheCurrentComments(combinedReplies, cacheGeneration)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    cacheCurrentComments(combinedReplies, cacheGeneration)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 }
             },
             onState = { loading, end, failure ->
                 if (mainPagingSession === session && requestId == commentLoadRequestId &&
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -799,6 +849,9 @@ class VideoCommentViewModel : ViewModel() {
 =======
                     requestAccount == TokenManager.accountIdentity.value &&
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    requestAccount == TokenManager.accountIdentity.value &&
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     shouldApplyCommentSubjectResult(requestSubject, currentSubject)) {
                     val blocked = (failure as? CommentReadException)?.commentInputBlocked == true
                     _commentState.update { it.copy(

@@ -8,12 +8,16 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlin.test.assertFalse
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import kotlin.test.assertFalse
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import kotlin.test.assertFalse
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlin.test.assertTrue
 
 class VideoCardLandingFeedbackPolicyTest {
@@ -41,6 +45,7 @@ class VideoCardLandingFeedbackPolicyTest {
     fun dualColumnTileHasPerceptibleTravelWhileWideCardsStayRestrained() {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val tile = resolveVideoCardLandingScale(180f, 240f, 1f, 1.1f, stacked)
         val wide = resolveVideoCardLandingScale(400f, 120f, 1f, 1.25f, horizontal)
         val tablet = resolveVideoCardLandingScale(800f, 200f, 1f, 1.25f, horizontal)
@@ -50,6 +55,8 @@ class VideoCardLandingFeedbackPolicyTest {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val tile = resolveVideoCardLandingScale(180f, 240f, 1f, 1.45f, stacked)
         val wide = resolveVideoCardLandingScale(400f, 120f, 1f, 1.35f, horizontal)
         val tablet = resolveVideoCardLandingScale(800f, 200f, 1f, 1.35f, horizontal)
@@ -57,14 +64,18 @@ class VideoCardLandingFeedbackPolicyTest {
         assertEquals(1.35f, (1f - wide) * 400f / 2f, 0.0001f)
         assertEquals(1.35f, (1f - tablet) * 800f / 2f, 0.0001f)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         assertTrue(tile < wide && wide < tablet)
     }
 
     @Test
     fun densityAndGeometryDoNotChangeTheLayoutSpecificTravelBudget() {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         val expected = resolveVideoCardLandingScale(180f, 240f, 1f, 1.1f, stacked)
@@ -80,6 +91,8 @@ class VideoCardLandingFeedbackPolicyTest {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val expected = resolveVideoCardLandingScale(180f, 240f, 1f, 1.45f, stacked)
         for (density in listOf(1f, 2f, 2.75f, 3f, 4f)) {
             assertEquals(expected, resolveVideoCardLandingScale(180f * density, 240f * density, density, 1.45f, stacked))
@@ -91,9 +104,12 @@ class VideoCardLandingFeedbackPolicyTest {
     @Test
     fun handoffStartsCompressedAndOnlyExpandsTowardRest() {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         for (layout in VideoCardSourceLayout.entries) {
             val motion = resolveVideoCardLandingMotion(layout)
             val compressionSpring = FloatSpringSpec(
@@ -102,6 +118,7 @@ class VideoCardLandingFeedbackPolicyTest {
             for (width in listOf(100f, 180f, 400f, 800f)) {
                 val height = if (layout == stacked) width * 4f / 3f else width / 3f
                 val budget = resolveVideoCardLandingEdgeCompressionDp(width, height, 1f, layout)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 val velocity = resolveVideoCardLandingImpulseVelocity(budget, layout)
@@ -117,6 +134,8 @@ class VideoCardLandingFeedbackPolicyTest {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 val handoff = resolveVideoCardLandingHandoffTravelDp(budget, releaseVelocity = 0f)
                 assertEquals(budget, handoff, 0.0001f)
                 var previous = handoff
@@ -135,9 +154,12 @@ class VideoCardLandingFeedbackPolicyTest {
                     if (ms >= 300) assertTrue(abs(edge) < 0.02f)
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             }
         }
     }
@@ -158,6 +180,7 @@ class VideoCardLandingFeedbackPolicyTest {
             )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val velocity = resolveVideoCardLandingImpulseVelocity(compression, layout)
             val compressionSpring = FloatSpringSpec(
                 dampingRatio = motion.dampingRatio, stiffness = motion.stiffness,
@@ -165,24 +188,32 @@ class VideoCardLandingFeedbackPolicyTest {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val compressionSpring = FloatSpringSpec(
                 dampingRatio = motion.dampingRatio, stiffness = motion.stiffness,
             )
             val handoff = resolveVideoCardLandingHandoffTravelDp(compression, releaseVelocity = 1f)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             var outwardIntervals = 0
             var wasOutward = false
             var peakOutwardDp = 0f
             for (ms in 0..500) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val spring = compressionSpring.getValueFromNanos(ms * 1_000_000L, 0f, 0f, velocity)
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 val spring = compressionSpring.getValueFromNanos(
                     playTimeNanos = ms * 1_000_000L,
                     initialValue = handoff,
@@ -190,9 +221,12 @@ class VideoCardLandingFeedbackPolicyTest {
                     initialVelocity = 0f,
                 )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 val releaseValue = releaseAnimation.getValueFromNanos(ms * 1_000_000L)
                 val travel = spring.coerceAtLeast(0f) - releaseValue
                 val scale = resolveVideoCardLandingScale(width, height, 1f, travel, layout)
@@ -202,6 +236,7 @@ class VideoCardLandingFeedbackPolicyTest {
                 peakOutwardDp = maxOf(peakOutwardDp, -travel)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 assertTrue(scale in 0.988f..1.003001f)
 =======
                 assertTrue(scale in 0.984f..1.0045f)
@@ -209,6 +244,9 @@ class VideoCardLandingFeedbackPolicyTest {
 =======
                 assertTrue(scale in 0.984f..1.0045f)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                assertTrue(scale in 0.984f..1.0045f)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 if (ms <= 100) assertEquals(0f, releaseValue)
                 if (ms >= 350) assertEquals(1f, scale, 0.00001f)
             }
@@ -242,6 +280,7 @@ class VideoCardLandingFeedbackPolicyTest {
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         // 双列瓦片在 360dp 最长边下取 1.1dp 布局预算，而不是旧系统接口的固定 3dp。
         assertEquals(1.1f, resolveVideoCardLandingEdgeTravelDp(360f, stacked), 0.0001f)
 =======
@@ -252,6 +291,10 @@ class VideoCardLandingFeedbackPolicyTest {
         // 双列瓦片在 360dp 最长边下取 1.45dp 布局预算，而不是旧系统接口的固定 3dp。
         assertEquals(1.45f, resolveVideoCardLandingEdgeTravelDp(360f, stacked), 0.0001f)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        // 双列瓦片在 360dp 最长边下取 1.45dp 布局预算，而不是旧系统接口的固定 3dp。
+        assertEquals(1.45f, resolveVideoCardLandingEdgeTravelDp(360f, stacked), 0.0001f)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     @Test
@@ -270,6 +313,7 @@ class VideoCardLandingFeedbackPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     fun scaledImpulseProportionallyScalesTheCompressionPeak() {
@@ -294,6 +338,8 @@ class VideoCardLandingFeedbackPolicyTest {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun handoffCompressionScalesWithReleaseVelocityWithoutExceedingItsCap() {
         val budget = resolveVideoCardLandingEdgeCompressionDp(360f, 480f, 1f, stacked)
         assertEquals(budget, resolveVideoCardLandingHandoffTravelDp(budget, 0f), 0.0001f)
@@ -363,8 +409,11 @@ class VideoCardLandingFeedbackPolicyTest {
             ),
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 }

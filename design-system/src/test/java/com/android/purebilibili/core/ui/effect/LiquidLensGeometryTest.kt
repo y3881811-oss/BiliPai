@@ -2,6 +2,7 @@ package com.android.purebilibili.core.ui.effect
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -10,6 +11,8 @@ class LiquidLensGeometryTest {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.adaptive.DeviceThermalTier
 import com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier
 import kotlin.test.Test
@@ -55,9 +58,12 @@ class LiquidLensGeometryTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun smallConfiguredRefractionIsPreservedAndVerticalCapsulesUseTheirWidth() {
         assertEquals(8f, resolveLiquidLensRefractionHeight(8f, 260f, 46f))
         assertEquals(23f, resolveLiquidLensRefractionHeight(24f, 46f, 260f))

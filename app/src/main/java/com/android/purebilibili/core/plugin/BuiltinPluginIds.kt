@@ -13,5 +13,9 @@ internal object BuiltinPluginIds {
     const val GOOGLE_CAST = "google_cast"
     const val FEED_FILTER = "bilipai_feed_filter"
     const val SUBSCRIPTION_FEED = "subscription_feed"
+<<<<<<< HEAD
+=======
+    const val SETTINGS_ASSISTANT = "settings_assistant"
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     const val GAMEPAD_CONTROL = "gamepad_control"
 }

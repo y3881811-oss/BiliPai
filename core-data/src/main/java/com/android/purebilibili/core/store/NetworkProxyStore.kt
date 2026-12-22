@@ -37,6 +37,7 @@ object NetworkProxyStore {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Synchronized
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -46,6 +47,9 @@ object NetworkProxyStore {
 =======
     @Synchronized
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    @Synchronized
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun init(context: Context) {
         if (initialized) return
         val loaded = load(context.applicationContext)
@@ -57,12 +61,15 @@ object NetworkProxyStore {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun getSync(): AppHttpProxySettings = cached
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     /** 网络工作线程首个请求可能早于后台预热，必须先恢复配置再选路。UI 订阅 settings。 */
     fun getSync(): AppHttpProxySettings {
         if (!initialized) com.android.purebilibili.core.network.NetworkModule.appContext?.let(::init)
@@ -70,11 +77,14 @@ object NetworkProxyStore {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     fun getSync(context: Context): AppHttpProxySettings {
         if (!initialized) {
@@ -86,6 +96,7 @@ object NetworkProxyStore {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Synchronized
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -95,6 +106,9 @@ object NetworkProxyStore {
 =======
     @Synchronized
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    @Synchronized
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun save(context: Context, settings: AppHttpProxySettings) {
         val appContext = context.applicationContext
         val normalized = settings.copy(
@@ -116,6 +130,7 @@ object NetworkProxyStore {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         initialized = true
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -125,6 +140,9 @@ object NetworkProxyStore {
 =======
         initialized = true
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        initialized = true
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         proxyRevision.incrementAndGet()
         com.android.purebilibili.core.network.NetworkModule.onProxySettingsChanged()
     }

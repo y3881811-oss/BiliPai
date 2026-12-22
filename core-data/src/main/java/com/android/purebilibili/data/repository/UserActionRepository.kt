@@ -105,10 +105,13 @@ object UserActionRepository {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     suspend fun favorite(aid: Long, add: Set<Long>, remove: Set<Long>): Result<Boolean> = dataRequest {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     suspend fun favorite(
         aid: Long,
         add: Set<Long>,
@@ -117,21 +120,28 @@ object UserActionRepository {
     ): Result<Boolean> = dataRequest {
         check(identity == TokenManager.accountIdentity.value) { "账号已切换，请重试" }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         check(add.intersect(remove).isEmpty()) { coreDataLocalizedString(R.string.cd_fav_conflict, "收藏夹操作冲突") }
         val response = NetworkModule.api.dealFavorite(rid = aid, addIds = add.sorted().joinToString(","),
             delIds = remove.sorted().joinToString(","), csrf = csrf())
         if (response.code != 0) throw ContentRequestException(response.code, response.message)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         check(identity == TokenManager.accountIdentity.value) { "账号已切换，请重试" }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         check(identity == TokenManager.accountIdentity.value) { "账号已切换，请重试" }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        check(identity == TokenManager.accountIdentity.value) { "账号已切换，请重试" }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         invalidateFolders(aid)
         true
     }

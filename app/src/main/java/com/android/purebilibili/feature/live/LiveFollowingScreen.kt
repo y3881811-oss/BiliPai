@@ -2,6 +2,7 @@ package com.android.purebilibili.feature.live
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.toUserFriendlyMessage
 
@@ -10,6 +11,10 @@ import com.android.purebilibili.core.util.toUserFriendlyMessage
 import com.android.purebilibili.core.util.toUserFriendlyMessage
 
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.util.toUserFriendlyMessage
+
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.app.StatusBarScrollableContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -76,12 +81,16 @@ import com.android.purebilibili.core.util.localizedString
 fun LiveFollowingScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onLogin: () -> Unit,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     onLogin: () -> Unit,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    onLogin: () -> Unit,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     onBack: () -> Unit,
     onLiveClick: (Long, String, String) -> Unit
 ) {
@@ -115,12 +124,16 @@ fun LiveFollowingScreen(
     val requests = remember { LiveBrowseRequestPolicy() }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     var pagesWithoutProgress by remember { mutableIntStateOf(0) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     var pagesWithoutProgress by remember { mutableIntStateOf(0) }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    var pagesWithoutProgress by remember { mutableIntStateOf(0) }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     fun mergeRooms(current: List<LiveRoom>, next: List<LiveRoom>, refresh: Boolean): List<LiveRoom> {
         return if (refresh) {
@@ -144,6 +157,7 @@ fun LiveFollowingScreen(
                     val merged = mergeRooms(items, page.items, refresh)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     val advanced = refresh || page.items.isEmpty() || merged.size > items.size
                     items = merged
                     totalCount = page.totalCount
@@ -153,6 +167,8 @@ fun LiveFollowingScreen(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     val previousSize = if (refresh) 0 else items.size
                     pagesWithoutProgress = when {
                         merged.size > previousSize -> 0
@@ -165,9 +181,12 @@ fun LiveFollowingScreen(
                     val reachedLiveTotal = page.totalCount?.let { merged.size >= it } == true
                     hasMore = page.hasMore && pagesWithoutProgress < 2 && !reachedLiveTotal
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     nextPage = page.nextPage
                     isLoading = false
                     isRefreshing = false
@@ -175,6 +194,7 @@ fun LiveFollowingScreen(
                 }
                 .onFailure {
                     if (!requests.fail(request)) return@onFailure
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                     if (refresh) error = it.message ?: localizedString(R.string.w12_live_following_load_failed, "加载关注直播失败")
@@ -187,6 +207,10 @@ fun LiveFollowingScreen(
                     if (refresh) error = it.toUserFriendlyMessage(localizedString(R.string.w12_live_following_load_failed, "加载关注直播失败"))
                     else loadMoreError = it.toUserFriendlyMessage(localizedString(R.string.w12_load_more_failed, "加载更多失败"))
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    if (refresh) error = it.toUserFriendlyMessage(localizedString(R.string.w12_live_following_load_failed, "加载关注直播失败"))
+                    else loadMoreError = it.toUserFriendlyMessage(localizedString(R.string.w12_load_more_failed, "加载更多失败"))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     isLoading = false
                     isRefreshing = false
                     isLoadingMore = false
@@ -203,11 +227,14 @@ fun LiveFollowingScreen(
         nextPage = 1
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         isLoading = true
         loadPage(refresh = true)
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         error = null
         loadMoreError = null
         isLoadingMore = false
@@ -215,9 +242,12 @@ fun LiveFollowingScreen(
         isLoading = accountIdentity.mid != null
         if (isLoading) loadPage(refresh = true)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     LiveGridPagination(
@@ -252,6 +282,7 @@ fun LiveFollowingScreen(
             isRefreshing = isRefreshing,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             onRefresh = { loadPage(refresh = true) },
 =======
             onRefresh = { if (accountIdentity.mid != null) loadPage(refresh = true) },
@@ -259,10 +290,14 @@ fun LiveFollowingScreen(
 =======
             onRefresh = { if (accountIdentity.mid != null) loadPage(refresh = true) },
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            onRefresh = { if (accountIdentity.mid != null) loadPage(refresh = true) },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             indicatorTopInset = innerPadding.calculateTopPadding(),
             modifier = Modifier.fillMaxSize(),
         ) {
         when {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -275,6 +310,11 @@ fun LiveFollowingScreen(
                 AppButton(onClick = onLogin) { AppText(stringResource(R.string.w12_go_login)) }
             }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            accountIdentity.mid == null -> Box(Modifier.fillMaxSize().padding(innerPadding), contentAlignment = Alignment.Center) {
+                AppButton(onClick = onLogin) { AppText(stringResource(R.string.w12_go_login)) }
+            }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             isLoading -> ContentVideoGridSkeletonFixedColumns(
                 columns = gridColumns,
                 modifier = Modifier
@@ -313,6 +353,7 @@ fun LiveFollowingScreen(
                     items(items, key = { it.roomid }, contentType = { "live_room" }) { item ->
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         val card = LiveRoomCardUiModel(
                             roomId = item.roomid,
                             title = item.title,
@@ -325,6 +366,8 @@ fun LiveFollowingScreen(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         val card = remember(item) {
                             LiveRoomCardUiModel(
                                 roomId = item.roomid,
@@ -337,13 +380,17 @@ fun LiveFollowingScreen(
                             )
                         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         LiveRoomCard(
                             model = card,
                             enableSharedCoverTransition = true,
                             onClick = { onLiveClick(item.roomid, item.title, item.uname) },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                             onLongPress = { coverToSave = card },
@@ -353,6 +400,9 @@ fun LiveFollowingScreen(
 =======
                             onLongPress = { _ -> coverToSave = card },
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                            onLongPress = { _ -> coverToSave = card },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         )
                     }
                     item(key = LIVE_GRID_LOAD_MORE_KEY, contentType = "live_grid_footer", span = { GridItemSpan(maxLineSpan) }) {

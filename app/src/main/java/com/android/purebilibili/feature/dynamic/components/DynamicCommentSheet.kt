@@ -9,6 +9,7 @@ import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppText
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.AsyncListMotionPhase
 import com.android.purebilibili.core.ui.components.asyncListItemMotion
@@ -19,6 +20,11 @@ import com.android.purebilibili.core.ui.components.AsyncListMotionPhase
 import com.android.purebilibili.core.ui.components.asyncListItemMotion
 import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.components.AsyncListMotionPhase
+import com.android.purebilibili.core.ui.components.asyncListItemMotion
+import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.components.AppHorizontalDivider
 
 import com.android.purebilibili.core.ui.AppSpacingTokens
@@ -34,11 +40,14 @@ import android.content.Context
 import androidx.compose.animation.core.Spring
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.animation.core.spring
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.animation.core.tween
 import com.android.purebilibili.feature.video.ui.components.resolveCommentThreadCoveredBlurProgress
 import com.android.purebilibili.feature.video.ui.components.resolveCommentThreadPredictiveBackOffsetY
@@ -332,6 +341,7 @@ fun DynamicCommentSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -339,6 +349,8 @@ fun DynamicCommentSheet(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val listState = rememberLazyListState()
     val avatarPushEnabled = rememberCommentAvatarPushEnabled()
     // 骨架槽位数按可视高度估算：铺满首屏，数据到达时列表不会被撑长或缩短。
@@ -408,6 +420,7 @@ fun DynamicCommentSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         sheetState = sheetState,
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -415,6 +428,8 @@ fun DynamicCommentSheet(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         dismissOnBackPress = false,
         dragHandle = null,
         // 内容自己绘制底部安全区，避免弹层默认底色在评论页下方露出一条异色带。
@@ -566,18 +581,24 @@ fun DynamicCommentSheet(
                     ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         val listMotionPhase = rememberAsyncListMotionPhase(
                             scopeKey = Unit,
                             showSkeleton = isLoading && comments.isEmpty(),
                             contentAvailable = comments.isNotEmpty(),
                         )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         LazyColumn(
                             state = listState,
                             modifier = Modifier.fillMaxSize(),
@@ -593,12 +614,16 @@ fun DynamicCommentSheet(
                                     keyPrefix = "dynamic_comment_skeleton_",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                     motionPhase = listMotionPhase,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                                     motionPhase = listMotionPhase,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                    motionPhase = listMotionPhase,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 )
 
                                 comments.isEmpty() -> item(
@@ -664,6 +689,7 @@ fun DynamicCommentSheet(
                                         ReplyItemView(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                             modifier = dynamicCommentItemModifier(),
 =======
                                             modifier = dynamicCommentItemModifier(listMotionPhase),
@@ -671,6 +697,9 @@ fun DynamicCommentSheet(
 =======
                                             modifier = dynamicCommentItemModifier(listMotionPhase),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                            modifier = dynamicCommentItemModifier(listMotionPhase),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                             avatarListState = listState.takeIf { avatarPushEnabled },
                                             item = reply,
                                             animateSupplementedSubReplies = true,
@@ -927,6 +956,7 @@ internal const val DYNAMIC_COMMENT_ITEM_CONTENT_TYPE = "dynamic_comment_item"
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private const val DYNAMIC_COMMENT_FADE_IN_MILLIS = 220
 private const val DYNAMIC_COMMENT_FADE_OUT_MILLIS = 160
 private const val DYNAMIC_COMMENT_PLACEMENT_DAMPING = 0.9f
@@ -952,6 +982,8 @@ internal fun LazyItemScope.dynamicCommentItemModifier(): Modifier =
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /**
  * 评论沿用共享异步列表阶段：首屏直接显示，后续新增/排序才做位移。
  */
@@ -960,9 +992,12 @@ internal fun LazyItemScope.dynamicCommentItemModifier(
     phase: AsyncListMotionPhase = AsyncListMotionPhase.SubsequentContent,
 ): Modifier = asyncListItemMotion(phase)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 /**
  * 骨架「稳定槽位」：拆成多个独立 lazy item，而不是以前那种「1 个 item 里塞 N 行」。
@@ -974,12 +1009,16 @@ internal fun LazyListScope.dynamicCommentSkeletonItems(
     keyPrefix: String,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     motionPhase: AsyncListMotionPhase = AsyncListMotionPhase.Skeleton,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     motionPhase: AsyncListMotionPhase = AsyncListMotionPhase.Skeleton,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    motionPhase: AsyncListMotionPhase = AsyncListMotionPhase.Skeleton,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ) {
     val slots = List(slotCount.coerceAtLeast(1)) { it }
     items(
@@ -990,6 +1029,7 @@ internal fun LazyListScope.dynamicCommentSkeletonItems(
         CommentListItemSkeleton(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             // 不给临时骨架保留离场图层；真实评论仍保留原有进场和位移动画。
             modifier = Modifier,
 =======
@@ -998,6 +1038,9 @@ internal fun LazyListScope.dynamicCommentSkeletonItems(
 =======
             modifier = asyncListItemMotion(motionPhase),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            modifier = asyncListItemMotion(motionPhase),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             slotIndex = slotIndex,
         )
     }
@@ -1025,12 +1068,16 @@ fun LazyListScope.dynamicInlineCommentItems(
     menuCallbacks: ReplyMenuCallbacks? = null,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     commentsSupported: Boolean = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     commentsSupported: Boolean = true,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    commentsSupported: Boolean = true,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ) {
     when {
         isLoading && comments.isEmpty() -> dynamicCommentSkeletonItems(
@@ -1048,19 +1095,25 @@ fun LazyListScope.dynamicInlineCommentItems(
                 AppText(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     resolveDynamicCommentEmptyLabel(),
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     if (commentsSupported) {
                         resolveDynamicCommentEmptyLabel()
                     } else {
                         stringResource(R.string.w11_dynamic_comments_unsupported)
                     },
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     color = AppContentColors.secondaryText()
                 )
             }

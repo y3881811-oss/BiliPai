@@ -89,6 +89,7 @@ class WebDavBackupPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 href = "/a.zip",
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -96,11 +97,14 @@ class WebDavBackupPolicyTest {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 sizeBytes = 2048,
                 lastModifiedEpochMs = 1000
             ),
             WebDavBackupEntry(
                 fileName = "bilipai-backup-20260223-100000.zip",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -111,6 +115,8 @@ class WebDavBackupPolicyTest {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 sizeBytes = 4096,
                 lastModifiedEpochMs = 2000
             )
@@ -122,6 +128,7 @@ class WebDavBackupPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -139,6 +146,8 @@ class WebDavBackupPolicyTest {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun `snapshot paths stay in the configured directory and encode folder names`() {
         val config = WebDavBackupConfig(baseUrl = "https://dav.example.com/files/user/", remoteDir = "/My backups/视频")
         assertEquals(
@@ -146,11 +155,14 @@ class WebDavBackupPolicyTest {
             webDavSnapshotUrl(config, buildWebDavBackupFileName(0)),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
     }
 
@@ -158,11 +170,14 @@ class WebDavBackupPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun `retention ignores unrelated zip files and duplicate rows`() {
         val xml = listOf("other.zip", "bilipai-backup-notes.zip", buildWebDavBackupFileName(0), buildWebDavBackupFileName(0))
             .joinToString("") { "<d:response><d:href>/files/$it</d:href></d:response>" }
@@ -184,11 +199,14 @@ class WebDavBackupPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun `directory action skips existing dirs and only creates missing ones`() {
         assertEquals(WebDavDirectoryAction.EXISTS, resolveWebDavDirectoryAction(200))
         assertEquals(WebDavDirectoryAction.EXISTS, resolveWebDavDirectoryAction(207))
@@ -213,6 +231,7 @@ class WebDavBackupPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             WebDavBackupEntry("a.zip", "/a.zip", 100, 1000L),
             WebDavBackupEntry("b.zip", "/b.zip", 100, 3000L),
             WebDavBackupEntry("c.zip", "/c.zip", 100, 2000L),
@@ -222,10 +241,13 @@ class WebDavBackupPolicyTest {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             WebDavBackupEntry("a.zip", 100, 1000L),
             WebDavBackupEntry("b.zip", 100, 3000L),
             WebDavBackupEntry("c.zip", 100, 2000L),
             WebDavBackupEntry("d.zip", 100, 4000L),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -233,6 +255,8 @@ class WebDavBackupPolicyTest {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
         val pruned = selectWebDavBackupsToPrune(entries, maxRetained = 2)
         assertEquals(listOf("c.zip", "a.zip"), pruned.map { it.fileName })

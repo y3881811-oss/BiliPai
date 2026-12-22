@@ -210,6 +210,7 @@ fun CategoryScreen(
         .getHomeFeedCardStyle(context)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.CURRENT)
 =======
         .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
@@ -217,6 +218,9 @@ fun CategoryScreen(
 =======
         .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val showOnlineCount by SettingsManager.getShowCardOnlineCount(context).collectAsStateWithLifecycle(initialValue = false)
     val displayMode = homeSettings.displayMode
     val windowSizeClass = LocalWindowSizeClass.current

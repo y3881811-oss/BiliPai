@@ -28,6 +28,7 @@ import com.android.purebilibili.core.theme.LocalAppUiStyle
 import com.android.purebilibili.core.ui.AppContentColors
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogActionTone
 import com.android.purebilibili.core.ui.ProvideAppButtonSlotPalette
@@ -36,6 +37,10 @@ import com.android.purebilibili.core.ui.ProvideAppButtonSlotPalette
 import com.android.purebilibili.core.ui.AppDialogActionTone
 import com.android.purebilibili.core.ui.ProvideAppButtonSlotPalette
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.AppDialogActionTone
+import com.android.purebilibili.core.ui.ProvideAppButtonSlotPalette
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.ProvideAppTextStyle
 import com.android.purebilibili.core.ui.components.ProvideAppActionContentColor
 import com.android.purebilibili.core.ui.isAppInDarkTheme
@@ -151,6 +156,7 @@ internal fun AppGlassDialogPillAction(
     modifier: Modifier = Modifier,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     enabled: Boolean = true,
     tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
@@ -159,10 +165,15 @@ internal fun AppGlassDialogPillAction(
     enabled: Boolean = true,
     tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    enabled: Boolean = true,
+    tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     content: @Composable () -> Unit,
 ) {
     val dark = isAppInDarkTheme()
     val accent = liquidControlThemeColor()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     val containerColor = if (isConfirm) {
@@ -186,6 +197,8 @@ internal fun AppGlassDialogPillAction(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val isDestructive = tone == AppDialogActionTone.DESTRUCTIVE
     val baseContainerColor = when {
         isDestructive -> MaterialTheme.colorScheme.error.copy(alpha = if (dark) 0.88f else 0.92f)
@@ -213,9 +226,12 @@ internal fun AppGlassDialogPillAction(
         isDestructive || isConfirm -> Color.White.copy(alpha = if (dark) 0.28f else 0.42f)
         else -> Color.White.copy(alpha = if (dark) 0.14f else 0.55f)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     Box(
@@ -227,6 +243,7 @@ internal fun AppGlassDialogPillAction(
             .border(AppGlassTokens.SpecularBorderWidth, borderColor, CircleShape)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .clickable(role = Role.Button, onClick = onClick)
 =======
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
@@ -234,11 +251,15 @@ internal fun AppGlassDialogPillAction(
 =======
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             .padding(horizontal = 16.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
         ProvideAppTextStyle(
             MaterialTheme.typography.labelLarge.copy(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 fontWeight = if (isConfirm) FontWeight.SemiBold else FontWeight.Medium,
@@ -252,6 +273,8 @@ internal fun AppGlassDialogPillAction(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 fontWeight = if (isConfirm || isDestructive) FontWeight.SemiBold else FontWeight.Medium,
                 color = contentColor,
             )
@@ -278,6 +301,9 @@ internal fun resolveGlassDialogActionContentColor(
     return if (enabled) foreground else foreground.copy(alpha = 0.62f)
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120

@@ -82,6 +82,7 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
     private val entries = LinkedHashMap<String, VideoCommentCacheSnapshot>()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Volatile
     internal var generation = 0L
@@ -92,6 +93,11 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
     internal var generation = 0L
         private set
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    @Volatile
+    internal var generation = 0L
+        private set
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     @Synchronized
     internal fun get(key: String): VideoCommentCacheSnapshot? {
@@ -102,6 +108,7 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
     }
 
     @Synchronized
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     internal fun put(key: String, snapshot: VideoCommentCacheSnapshot) {
@@ -119,6 +126,8 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     internal fun put(
         key: String,
         snapshot: VideoCommentCacheSnapshot,
@@ -129,9 +138,12 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
         if (snapshot.replies.size > VIDEO_COMMENT_CACHE_MAX_REPLIES) return
         entries[key] = snapshot
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         while (entries.size > maxEntries) {
             val oldestKey = entries.keys.firstOrNull() ?: break
             entries.remove(oldestKey)
@@ -145,12 +157,16 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
     internal fun clear() {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         generation++
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         generation++
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        generation++
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         entries.clear()
     }
 }

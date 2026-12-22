@@ -30,7 +30,10 @@ class CompiledRegexCacheTest {
         assertEquals(4, compilations)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     @Test fun oversizedPatternIsRejectedWithoutCompiling() {
         var compilations = 0
@@ -54,5 +57,8 @@ class CompiledRegexCacheTest {
         assertEquals(longTitle, RuleRegexBudget.replace(Regex("prefix "), longTitle, ""))
         assertFalse(RuleRegexBudget.containsMatch(Regex("tail$"), "x".repeat(RuleRegexBudget.MAX_INPUT_LENGTH) + "tail"))
     }
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }

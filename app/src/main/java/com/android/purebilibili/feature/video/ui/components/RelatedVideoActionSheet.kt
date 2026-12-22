@@ -1,11 +1,17 @@
 package com.android.purebilibili.feature.video.ui.components
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.plugin.bpx.BpxActionTarget
 import com.android.purebilibili.feature.plugin.bpx.rememberBpxMenu
 import com.android.purebilibili.core.plugin.bpx.relatedActionContext
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.plugin.bpx.BpxActionTarget
+import com.android.purebilibili.feature.plugin.bpx.rememberBpxMenu
+import com.android.purebilibili.core.plugin.bpx.relatedActionContext
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.AppContentColors
 import com.android.purebilibili.core.ui.components.AppHorizontalDivider
 
@@ -62,12 +68,18 @@ fun RelatedVideoActionSheet(
     source: AppGlassMenuSource? = null,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val extensions = if (video.bvid.isNotBlank()) {
         rememberBpxMenu(BpxActionTarget.RELATED, video.bvid to video.cid, onDismissRequest) { video.relatedActionContext() }
     } else null
     if (extensions?.showing == true) return
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val lfmtSheetCtx = LocalContext.current
     val model = remember(video.bvid, video.owner.mid, video.owner.name, lfmtSheetCtx) {
         resolveRelatedVideoActionSheetModel(video, lfmtSheetCtx)
@@ -155,11 +167,17 @@ fun RelatedVideoActionSheet(
                 color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
             )
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             if (extensions != null) {
                 SheetActionRow(text = stringResource(R.string.bpx_actions), onClick = extensions.showPicker)
             }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            if (extensions != null) {
+                SheetActionRow(text = stringResource(R.string.bpx_actions), onClick = extensions.showPicker)
+            }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             SheetSectionHeader(
                 title = stringResource(R.string.w10v_feedback),
                 subtitle = stringResource(R.string.w10v_feedback_sub)

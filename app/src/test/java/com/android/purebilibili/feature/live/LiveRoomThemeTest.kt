@@ -2,6 +2,7 @@ package com.android.purebilibili.feature.live
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.graphics.Color
@@ -10,6 +11,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.graphics.Color
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.ui.graphics.Color
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.AppThemeConfig
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -31,9 +36,12 @@ class LiveRoomThemeTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     @Test
     fun `room dark scheme keeps host accent and dark surfaces`() {
@@ -54,7 +62,10 @@ class LiveRoomThemeTest {
         assertEquals(darkColorScheme().background, room.background)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }

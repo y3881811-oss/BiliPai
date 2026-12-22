@@ -209,9 +209,12 @@ class VideoDetailReturnCoverDrawingUiRegressionTest {
     fun tallerCoverPaintsBelowThePlayerViewportThroughReturnAndCancellation() {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         assertCoverHandoffPixels(opaque = false)
     }
 
@@ -222,9 +225,12 @@ class VideoDetailReturnCoverDrawingUiRegressionTest {
 
     private fun assertCoverHandoffPixels(opaque: Boolean) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val ratio = mutableFloatStateOf(4f / 3f)
         val progress = mutableFloatStateOf(0f)
         val decoded = mutableIntStateOf(0)
@@ -233,12 +239,16 @@ class VideoDetailReturnCoverDrawingUiRegressionTest {
             eraseColor(android.graphics.Color.BLUE)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             setHasAlpha(!opaque)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
             setHasAlpha(!opaque)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            setHasAlpha(!opaque)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
         rule.setContent {
             val context = LocalContext.current
@@ -281,6 +291,7 @@ class VideoDetailReturnCoverDrawingUiRegressionTest {
                 assertTrue("Missing cover below player: ratio=$coverRatio progress=$handoff", lowerEdge.blue > 0.4f)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 assertTrue("Unpainted cover shows background: ratio=$coverRatio progress=$handoff", lowerEdge.red < 0.7f)
 =======
                 assertTrue("Video should remain visible: ratio=$coverRatio progress=$handoff", lowerEdge.red in 0.4f..0.6f)
@@ -288,6 +299,9 @@ class VideoDetailReturnCoverDrawingUiRegressionTest {
 =======
                 assertTrue("Video should remain visible: ratio=$coverRatio progress=$handoff", lowerEdge.red in 0.4f..0.6f)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                assertTrue("Video should remain visible: ratio=$coverRatio progress=$handoff", lowerEdge.red in 0.4f..0.6f)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             }
         }
     }

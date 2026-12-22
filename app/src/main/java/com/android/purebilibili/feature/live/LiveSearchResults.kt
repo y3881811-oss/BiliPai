@@ -9,12 +9,16 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.toUserFriendlyMessage
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.util.toUserFriendlyMessage
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.util.toUserFriendlyMessage
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlinx.coroutines.launch
 import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
@@ -75,6 +79,7 @@ internal class LiveSearchResults<T> {
                     requests.succeed(request)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     items = (if (reset) newItems else items + newItems).distinctBy(itemKey)
                     if (reset || count != null) total = count
                     nextPage = request.page + 1
@@ -82,21 +87,27 @@ internal class LiveSearchResults<T> {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     val previousSize = items.size
                     items = (if (reset) newItems else items + newItems).distinctBy(itemKey)
                     if (reset || count != null) total = count
                     nextPage = request.page + 1
                     hasMore = newItems.isNotEmpty() && (reset || items.size > previousSize) && (
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         total?.let { items.size < it }
                             ?: (newItems.size == LIVE_SEARCH_PAGE_SIZE)
                         )
                 }
                 .onFailure {
                     requests.fail(request)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                     if (reset) error = it.message ?: localizedString(R.string.w12_live_search_failed, "直播搜索失败")
@@ -109,6 +120,10 @@ internal class LiveSearchResults<T> {
                     if (reset) error = it.toUserFriendlyMessage(localizedString(R.string.w12_live_search_failed, "直播搜索失败"))
                     else moreError = it.toUserFriendlyMessage(localizedString(R.string.w12_load_more_failed, "加载更多失败"))
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    if (reset) error = it.toUserFriendlyMessage(localizedString(R.string.w12_live_search_failed, "直播搜索失败"))
+                    else moreError = it.toUserFriendlyMessage(localizedString(R.string.w12_load_more_failed, "加载更多失败"))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 }
             loading = false
             loadingMore = false

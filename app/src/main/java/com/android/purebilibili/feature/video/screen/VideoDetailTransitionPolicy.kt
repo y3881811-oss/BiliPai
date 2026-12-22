@@ -279,12 +279,16 @@ internal data class VideoDetailReturnMediaFrame(
  */
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 @Suppress("UNUSED_PARAMETER")
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 @Suppress("UNUSED_PARAMETER")
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+@Suppress("UNUSED_PARAMETER")
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun resolveVideoDetailReturnMediaFrame(
     transitionProgress: Float,
     isCommittedCardReturn: Boolean,
@@ -303,6 +307,7 @@ internal fun resolveVideoDetailReturnMediaFrame(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val returnActive = isCommittedCardReturn || isReturnGestureInProgress
 =======
     // 未提交的预测手势只由导航层冻结整页绘制，媒体层保持当前帧与原布局。
@@ -312,6 +317,10 @@ internal fun resolveVideoDetailReturnMediaFrame(
     // 未提交的预测手势只由导航层冻结整页绘制，媒体层保持当前帧与原布局。
     val returnActive = isCommittedCardReturn
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    // 未提交的预测手势只由导航层冻结整页绘制，媒体层保持当前帧与原布局。
+    val returnActive = isCommittedCardReturn
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     if (!returnActive) {
         // First frame is already rendered: keep it opaque beneath the fading cover.
         // Return/seek ownership below deliberately ignores this entry-only effect.
@@ -506,22 +515,29 @@ internal fun shouldTreatVideoDetailCardExitAsReturning(
     entryOwnsCardTransition: Boolean = true,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isCommittedCardReturn: Boolean = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     isCommittedCardReturn: Boolean = true,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    isCommittedCardReturn: Boolean = true,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ): Boolean {
     return entryOwnsCardTransition &&
         isExitTransitionInProgress &&
         sharedBoundsActive &&
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         !keepLoadedContentForBackPreview
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         !keepLoadedContentForBackPreview &&
         isCommittedCardReturn
 }
@@ -534,9 +550,12 @@ internal fun shouldFreezeVideoDetailSecondaryContentDuringBackGesture(
     return !isCommittedCardReturn &&
         (isExitTransitionInProgress || predictiveBackFrozen)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }
 
 /**
@@ -584,18 +603,23 @@ internal fun shouldExpandPlayerViewportForSharedReturn(
     navigationOwnsSharedContainer: Boolean = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isPredictiveBackGestureInProgress: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     isPredictiveBackGestureInProgress: Boolean = false,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    isPredictiveBackGestureInProgress: Boolean = false,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ): Boolean {
     if (navigationOwnsSharedContainer || !sharedReturnLikely || keepLoadedContentForBackPreview) {
         return false
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     if (isPredictiveBackGestureInProgress && !isCommittedCardReturn) {
         return false
@@ -606,6 +630,11 @@ internal fun shouldExpandPlayerViewportForSharedReturn(
         return false
     }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    if (isPredictiveBackGestureInProgress && !isCommittedCardReturn) {
+        return false
+    }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     return isCommittedCardReturn || isExitTransitionInProgress ||
         isReturnGestureInProgress ||
         isGestureRestoreInProgress
@@ -688,9 +717,12 @@ internal fun shouldShowVideoDetailContent(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 详情页在入场、预测返回或被覆盖页回退落稳期间暂停玻璃/渐进模糊背景录制，避免与外层缩放/降采样图层叠加。 */
 internal fun shouldAllowVideoDetailChromeBackdropRecording(
     parentAllowed: Boolean,
@@ -707,9 +739,12 @@ internal fun shouldAllowVideoDetailChromeBackdropRecording(
     !navigationRemoving
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun resolveCoverTakeoverDelayBeforeBackNavigationMillis(): Long {
     // 封面常驻并直接读取根过渡进度，不再需要先抢一帧切换封面再导航。
     return COVER_TAKEOVER_PRE_BACK_DELAY_MILLIS
@@ -803,21 +838,27 @@ internal fun resolveVideoDetailRouteSheetMotion(
     sourceRoute: String?,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     transitionEnabled: Boolean
 ): VideoDetailRouteSheetMotion {
     val enabled = transitionEnabled &&
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     transitionEnabled: Boolean,
     navigationOwnsSharedContainer: Boolean = false,
 ): VideoDetailRouteSheetMotion {
     // 安卓共享容器独立于 Compose sharedBounds，取消预览后也不能接回局部缩放。
     val enabled = transitionEnabled && !navigationOwnsSharedContainer &&
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         com.android.purebilibili.navigation.isVideoCardReturnTargetRoute(sourceRoute)
     return VideoDetailRouteSheetMotion(
         enabled = enabled,

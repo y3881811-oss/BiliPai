@@ -64,6 +64,7 @@ internal fun VideoDetailScreen(
     onRedirectToBangumi: ((String) -> Unit)? = onOpenBilibiliLink,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onVideoClick: (String, android.os.Bundle?) -> Unit,
 =======
     onVideoClick: (bvid: String, options: android.os.Bundle?, onCommitted: () -> Unit) -> Unit,
@@ -71,6 +72,9 @@ internal fun VideoDetailScreen(
 =======
     onVideoClick: (bvid: String, options: android.os.Bundle?, onCommitted: () -> Unit) -> Unit,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    onVideoClick: (bvid: String, options: android.os.Bundle?, onCommitted: () -> Unit) -> Unit,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     onReplaceVideoDetail: (String, Long, String, Long) -> Boolean = { _, _, _, _ -> false },
     onUpClick: (Long) -> Unit = {},
     onUpClickWithVideo: ((Long, String) -> Unit)? = null,
@@ -83,6 +87,7 @@ internal fun VideoDetailScreen(
     onPlaybackIdentityChanged: (String, Long) -> Unit = { _, _ -> },
     onBgmClick: (BgmInfo) -> Unit = {},
     preparedPlayer: PendingResource<ExoPlayer>? = null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 ) {
@@ -112,6 +117,11 @@ internal fun VideoDetailScreen(
 ) {
     val context = LocalContext.current
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    sourceClickNs: Long? = null,
+) {
+    val context = LocalContext.current
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val reuseAtEntry = remember(context, bvid, cid) {
         val manager = miniPlayerManager ?: MiniPlayerManager.getInstance(context)
         shouldReuseMiniPlayerAtEntry(
@@ -140,18 +150,24 @@ internal fun VideoDetailScreen(
         )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val entryCover = rememberVideoDetailEntryCover(bvid)
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val openingSeed = com.android.purebilibili.feature.video.LocalVideoDetailOpeningSeed.current
     val entryCover = rememberVideoDetailEntryCover(
         bvid, sourceClickNs ?: openingSeed?.takeIf { it.bvid == bvid }?.clickNs,
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     if (!reuseAtEntry && pending == null) {
         VideoDetailOpeningPreview(
             entryCover = entryCover,
@@ -173,9 +189,12 @@ internal fun VideoDetailScreen(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val miniPlayerMode by remember(context) {
         SettingsManager.getMiniPlayerMode(context)
     }.collectAsStateWithLifecycle(
@@ -192,9 +211,12 @@ internal fun VideoDetailScreen(
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val viewModel: VideoPlaybackViewModel = viewModel()
     val takePreparedPlayer = remember(pending) { pending?.let { it::take } }
     val visualWorkAllowed = LocalVisualWorkAllowed.current && isVisible && !keepLoadedContentForBackPreview

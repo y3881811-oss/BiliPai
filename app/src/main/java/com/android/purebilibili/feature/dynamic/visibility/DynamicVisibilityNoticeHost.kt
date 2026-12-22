@@ -21,12 +21,16 @@ import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 /** 发布入口共用结果提示，账号变化时丢弃旧结果，后台不弹出。 */
 @Composable
@@ -52,6 +56,7 @@ internal fun DynamicVisibilityNoticeHost() {
             confirmButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { DynamicVisibilityFeedback.dismiss(notice) }) { AppText(stringResource(R.string.w11_got_it)) }
 =======
                 AppDialogAction(onClick = { DynamicVisibilityFeedback.dismiss(notice) }) { AppText(stringResource(R.string.w11_got_it)) }
@@ -59,6 +64,9 @@ internal fun DynamicVisibilityNoticeHost() {
 =======
                 AppDialogAction(onClick = { DynamicVisibilityFeedback.dismiss(notice) }) { AppText(stringResource(R.string.w11_got_it)) }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(onClick = { DynamicVisibilityFeedback.dismiss(notice) }) { AppText(stringResource(R.string.w11_got_it)) }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             },
             dismissButton = if (notice.status == DynamicVisibilityStatus.UNAVAILABLE) {
                 {

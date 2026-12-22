@@ -379,6 +379,7 @@ enum class PlaybackCompletionBehavior(val value: Int, private val defaultLabel: 
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 enum class PortraitPlayerCollapseMode(val value: Int, private val defaultLabel: String, private val defaultDescription: String) {
     OFF(0, "关闭", "浏览简介或评论时保持播放器大小"),
     INTRO_ONLY(1, "竖屏", "竖屏视频评论区或简介上滑时缩小播放器"),
@@ -423,6 +424,8 @@ enum class PortraitPlayerCollapseMode(val value: Int, private val defaultLabel: 
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 enum class PlayerCollapseRule(val labelRes: Int, private val fallback: String) {
     OFF(R.string.pb_opt_collapse_off, "关闭"),
     PAUSED(R.string.pb_collapse_only_paused, "仅暂停时"),
@@ -470,9 +473,12 @@ enum class PortraitPlayerCollapseMode(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     companion object {
         fun fromValue(value: Int): PortraitPlayerCollapseMode {
             return entries.find { it.value == value } ?: OFF
@@ -742,6 +748,7 @@ enum class HomeFeedCardWidthPreset(
 /**
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
  * 视频卡封面框三档：
  * - [CURRENT] 16:9：完整容纳封面
  * - [OFFICIAL] 4:3：较高的框，等比铺满
@@ -749,14 +756,19 @@ enum class HomeFeedCardWidthPreset(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
  * 全局视频卡片封面框三档：
  * - [BILIPAI] 16:10（默认）：介于 16:9 与 4:3 之间，居中铺满
  * - [CURRENT] 16:9：完整容纳封面
  * - [OFFICIAL] 4:3：较高的框，等比铺满
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
  */
 enum class HomeFeedCardStyle(val value: Int, private val defaultLabel: String, private val defaultSubtitle: String) {
     CURRENT(0, "16:9", "等比完整显示，比例不同时留边"),
@@ -774,11 +786,14 @@ enum class HomeFeedCardStyle(val value: Int, private val defaultLabel: String, p
     companion object {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         fun fromValue(value: Int): HomeFeedCardStyle =
             entries.find { it.value == value } ?: CURRENT
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val DEFAULT: HomeFeedCardStyle = BILIPAI
 
         val displayOrder: List<HomeFeedCardStyle> = listOf(BILIPAI, CURRENT, OFFICIAL)
@@ -786,9 +801,12 @@ enum class HomeFeedCardStyle(val value: Int, private val defaultLabel: String, p
         fun fromValue(value: Int): HomeFeedCardStyle =
             entries.find { it.value == value } ?: DEFAULT
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 }
 
@@ -941,6 +959,7 @@ enum class CardRemovalDissolveMode {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 // 设置流加载前使用相同的轻量视觉默认值，避免首帧短暂启用模糊或卡片展开。
 =======
 internal const val DEFAULT_CARD_TRANSITION_ENABLED = true
@@ -950,6 +969,10 @@ internal const val DEFAULT_CARD_TRANSITION_ENABLED = true
 internal const val DEFAULT_CARD_TRANSITION_ENABLED = true
 
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+internal const val DEFAULT_CARD_TRANSITION_ENABLED = true
+
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 enum class CardTransitionMethod(val storageValue: String) {
     AUTO("auto"),
     OFFICIAL("official"),
@@ -962,19 +985,25 @@ enum class CardTransitionMethod(val storageValue: String) {
     companion object {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         fun fromStorageValue(value: String?): CardTransitionMethod =
             entries.firstOrNull { it.storageValue == value } ?: AUTO
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val Default = ANDROID_SHARED
 
         fun fromStorageValue(value: String?): CardTransitionMethod =
             entries.firstOrNull { it.storageValue == value } ?: Default
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 }
 
@@ -983,6 +1012,7 @@ enum class CardTransitionMotionPreset(val storageValue: String) {
     ELEGANT("elegant"),
     SNAPPY("snappy"),
     FLUID("fluid"),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -998,6 +1028,10 @@ enum class CardTransitionMotionPreset(val storageValue: String) {
     LIVELY("lively"),
     MINIMAL("minimal"),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    LIVELY("lively"),
+    MINIMAL("minimal"),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     CUSTOM("custom");
 
     companion object {
@@ -1041,11 +1075,14 @@ enum class CardTransitionBlurRhythm(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 data class CardBezier(val x1: Float, val y1: Float, val x2: Float, val y2: Float) {
     fun points() = floatArrayOf(x1, y1, x2, y2)
     fun css() = "cubic-bezier($x1, $y1, $x2, $y2)"
@@ -1067,11 +1104,14 @@ data class CardBezier(val x1: Float, val y1: Float, val x2: Float, val y2: Float
 @androidx.compose.runtime.Immutable
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 data class CardTransitionMotionConfig(
     val preset: CardTransitionMotionPreset = CardTransitionMotionPreset.STANDARD,
     val curve: CardTransitionCurve = CardTransitionCurve.STANDARD,
@@ -1086,6 +1126,7 @@ data class CardTransitionMotionConfig(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ) {
     val isDefaultStandard: Boolean
         get() = curve == CardTransitionCurve.STANDARD &&
@@ -1094,6 +1135,8 @@ data class CardTransitionMotionConfig(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val returnBezier: CardBezier? = null,
     val springEnabled: Boolean = false,
     val springDamping: Float = 1f,
@@ -1103,11 +1146,14 @@ data class CardTransitionMotionConfig(
         get() = !springEnabled && returnBezier == null && curve == CardTransitionCurve.STANDARD &&
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             durationMillis == DEFAULT_DURATION_MILLIS &&
             kotlin.math.abs(returnDurationRatio - DEFAULT_RETURN_RATIO) < 0.005f &&
             blurRhythm == CardTransitionBlurRhythm.FOLLOW_PRESET &&
@@ -1134,6 +1180,7 @@ data class CardTransitionMotionConfig(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         )
     }
 
@@ -1142,6 +1189,8 @@ data class CardTransitionMotionConfig(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             returnBezier = returnBezier?.takeIf {
                 it.x1 in 0f..1f && it.y1 in 0f..1f &&
                     it.x2 in 0f..1f && it.y2 in 0f..1f
@@ -1162,11 +1211,14 @@ data class CardTransitionMotionConfig(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun effectiveControlPoints(): FloatArray = when (curve) {
         CardTransitionCurve.STANDARD -> floatArrayOf(0.24f, 0.60f, 0.32f, 1.00f)
         CardTransitionCurve.ELEGANT -> floatArrayOf(0.22f, 0.14f, 0.18f, 1.00f)
@@ -1234,11 +1286,14 @@ data class CardTransitionMotionConfig(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             CardTransitionMotionPreset.LIVELY -> Standard.copy(
                 preset = preset, durationMillis = 380, returnDurationRatio = 310f / 380f,
                 springEnabled = true, springDamping = 0.88f, springStiffness = 420f,
@@ -1250,11 +1305,14 @@ data class CardTransitionMotionConfig(
             )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             CardTransitionMotionPreset.CUSTOM -> Standard.copy(preset = CardTransitionMotionPreset.CUSTOM)
         }
     }
@@ -1341,15 +1399,19 @@ object CardTransitionPresetCodec {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             safe.returnBezier?.let { put("returnBezier", it.css()) }
             put("springEnabled", safe.springEnabled)
             put("springDamping", safe.springDamping.toDouble())
             put("springStiffness", safe.springStiffness.toDouble())
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -1357,6 +1419,8 @@ object CardTransitionPresetCodec {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             put("blurRhythm", safe.blurRhythm.storageValue)
             put("largeScreenDurationScalingEnabled", safe.largeScreenDurationScalingEnabled)
         }
@@ -1378,15 +1442,19 @@ object CardTransitionPresetCodec {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             returnBezier = CardBezier.parse(obj.optString("returnBezier", "")),
             springEnabled = obj.optBoolean("springEnabled", false),
             springDamping = obj.optDouble("springDamping", 1.0).toFloat(),
             springStiffness = obj.optDouble("springStiffness", 360.0).toFloat(),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -1394,6 +1462,8 @@ object CardTransitionPresetCodec {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             blurRhythm = CardTransitionBlurRhythm.fromStorageValue(obj.optString("blurRhythm", defaults.blurRhythm.storageValue)),
             largeScreenDurationScalingEnabled = obj.optBoolean("largeScreenDurationScalingEnabled", true),
         ).normalized()
@@ -1455,6 +1525,7 @@ data class HomeSettings(
     val homeFeedCardWidthPreset: HomeFeedCardWidthPreset = HomeFeedCardWidthPreset.AUTO,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val homeFeedCardStyle: HomeFeedCardStyle = HomeFeedCardStyle.CURRENT,
 =======
     val homeFeedCardStyle: HomeFeedCardStyle = HomeFeedCardStyle.DEFAULT,
@@ -1462,6 +1533,9 @@ data class HomeSettings(
 =======
     val homeFeedCardStyle: HomeFeedCardStyle = HomeFeedCardStyle.DEFAULT,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val homeFeedCardStyle: HomeFeedCardStyle = HomeFeedCardStyle.DEFAULT,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val singleColumnCardStyle: SingleColumnCardStyle = SingleColumnCardStyle.HORIZONTAL,
     val homeHeroCarouselEnabled: Boolean = false,
     val homeHeroCarouselAutoplayEnabled: Boolean = false,
@@ -1475,6 +1549,7 @@ data class HomeSettings(
     val cardAnimationEnabled: Boolean = false,    //  卡片进场动画（默认关闭）
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val cardTransitionEnabled: Boolean = false,   // 卡片展开过渡按需开启
     val cardTransitionMethod: CardTransitionMethod = CardTransitionMethod.AUTO,
 =======
@@ -1485,6 +1560,10 @@ data class HomeSettings(
     val cardTransitionEnabled: Boolean = DEFAULT_CARD_TRANSITION_ENABLED,
     val cardTransitionMethod: CardTransitionMethod = CardTransitionMethod.Default,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val cardTransitionEnabled: Boolean = DEFAULT_CARD_TRANSITION_ENABLED,
+    val cardTransitionMethod: CardTransitionMethod = CardTransitionMethod.Default,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val cardTransitionMotionConfig: CardTransitionMotionConfig = CardTransitionMotionConfig.Standard,
     val cardRemovalDissolveMode: CardRemovalDissolveMode = CardRemovalDissolveMode.STANDARD,
     // [Retired] 旧的首页 feed「智能流畅优先」，固定关闭。
@@ -1496,6 +1575,7 @@ data class HomeSettings(
     val compactVideoStatsOnCover: Boolean = false, // 播放/弹幕位于信息区，不叠加在封面上
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val lowQualityHomeCoverInDataSaver: Boolean = false, // 省流量时首页封面使用低清晰度
 =======
     val lowQualityHomeCoverInDataSaver: Boolean = false, // 省流量时全局封面使用低清晰度
@@ -1503,6 +1583,9 @@ data class HomeSettings(
 =======
     val lowQualityHomeCoverInDataSaver: Boolean = false, // 省流量时全局封面使用低清晰度
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val lowQualityHomeCoverInDataSaver: Boolean = false, // 省流量时全局封面使用低清晰度
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     // 卡片标签 / 信息区玻璃效果已下线，保留字段仅为兼容旧数据结构。
     val showHomeCoverGlassBadges: Boolean = false,
     val showHomeInfoGlassBadges: Boolean = false,
@@ -1693,6 +1776,7 @@ enum class HomeWallpaperEffectScope(val value: Int, private val defaultLabel: St
     HOME_ONLY(0, "仅首页"),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     GLOBAL(1, "全局页面");
     val label: String
         get() = when (this) {
@@ -1700,6 +1784,8 @@ enum class HomeWallpaperEffectScope(val value: Int, private val defaultLabel: St
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     BROWSING(2, "浏览页面"),
     GLOBAL(1, "全局页面");
 
@@ -1711,14 +1797,18 @@ enum class HomeWallpaperEffectScope(val value: Int, private val defaultLabel: St
             HOME_ONLY -> R.string.appearance_wallpaper_scope_home
             BROWSING -> R.string.appearance_wallpaper_scope_browsing
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             GLOBAL -> R.string.appearance_wallpaper_scope_global
             else -> null
         }?.let { localizedString(it, defaultLabel) } ?: defaultLabel
 
     companion object {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         val DEFAULT = GLOBAL
@@ -1728,6 +1818,9 @@ enum class HomeWallpaperEffectScope(val value: Int, private val defaultLabel: St
 =======
         val DEFAULT = BROWSING
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        val DEFAULT = BROWSING
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
         fun fromValue(value: Int): HomeWallpaperEffectScope =
             entries.find { it.value == value } ?: DEFAULT
@@ -2067,11 +2160,14 @@ data class AppNavigationSettings(
     val liquidIndicatorWobbleEnabled: Boolean = true,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val liquidIndicatorDynamicLengthEnabled: Boolean = true,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     // 编辑器保留原始配置，不能用运行时过滤后的可见项或生效策略反写用户选择。
     val bottomBarOrder: List<String> = listOf("HOME", "DYNAMIC", "HISTORY", "LISTEN_VIDEO", "PROFILE"),
     val bottomBarVisibleTabs: Set<String> = setOf("HOME", "DYNAMIC", "HISTORY", "LISTEN_VIDEO", "PROFILE"),
@@ -2236,12 +2332,16 @@ data class PlayerInteractionSettings(
     val hiResLongPressCompatHintShown: Boolean = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val videoPageStoryEnabled: Boolean = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     val videoPageStoryEnabled: Boolean = true,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val videoPageStoryEnabled: Boolean = true,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val directPortraitStoryEntry: Boolean = false,
     val launchToPortraitFeedOnStartup: Boolean = false,
     val longPressSpeedSlideAdjustEnabled: Boolean = true,

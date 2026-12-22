@@ -10,18 +10,24 @@ internal class CardMotionTiming(input: CardTransitionMotionConfig, val enterMs: 
     val config = input.normalized()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     // 仅调节散焦或屏幕适配时，设置行、直播等入口继续使用各自的默认手感。
     val hasCustomTiming = !config.copy(
         blurRhythm = CardTransitionMotionConfig.Standard.blurRhythm,
         largeScreenDurationScalingEnabled = true,
     ).isDefaultStandard
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val returnMs = (enterMs * this.config.returnDurationRatio).roundToInt()
         .coerceAtLeast(VideoHeroMotionTokens.RETURN_MIN_MS)
     private val response = (300f / returnMs).coerceIn(0.65f, 1.35f)
@@ -40,6 +46,7 @@ internal class CardMotionTiming(input: CardTransitionMotionConfig, val enterMs: 
 internal class CardSpringEasing(config: CardTransitionMotionConfig) : Easing {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private val response = FloatSpringSpec(
         dampingRatio = config.springDamping.coerceAtLeast(1f),
         stiffness = config.springStiffness,
@@ -48,6 +55,8 @@ internal class CardSpringEasing(config: CardTransitionMotionConfig) : Easing {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private val effectiveDamping = config.springDamping.coerceAtLeast(1f)
     private val rawDamping = config.springDamping.coerceAtMost(1f)
     private val stiffness = config.springStiffness
@@ -57,9 +66,12 @@ internal class CardSpringEasing(config: CardTransitionMotionConfig) : Easing {
     )
     private val window = (360f / rawDamping).roundToInt() * 1_000_000L
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private val end = response.getValueFromNanos(window, 0f, 1f, 0f)
 
     override fun transform(fraction: Float): Float {
@@ -72,9 +84,12 @@ internal class CardSpringEasing(config: CardTransitionMotionConfig) : Easing {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     override fun equals(other: Any?): Boolean =
         this === other || (
@@ -91,9 +106,12 @@ internal class CardSpringEasing(config: CardTransitionMotionConfig) : Easing {
         return result
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }
 
 internal fun cardMotionInnerScale(config: CardTransitionMotionConfig, open: Float): Float {

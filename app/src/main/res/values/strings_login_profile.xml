@@ -263,6 +263,7 @@
     <string name="profile_triple_unlock_4k">4K 画质</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="annual_report_title">2026 年度报告</string>
     <string name="annual_report_subtitle">限时查看你的哔哩哔哩官方报告</string>
@@ -270,6 +271,8 @@
     <string name="annual_report_view">立即查看</string>
     <string name="annual_report_skip">暂不查看</string>
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="annual_report_title">2026 年度报告</string>
     <string name="annual_report_badge">限时开放至 2027.01.31</string>
     <string name="annual_report_subtitle">限时查看你的哔哩哔哩官方报告</string>
@@ -277,14 +280,20 @@
     <string name="annual_report_hint">将在内置隔离窗口打开哔哩哔哩官方页面；暂不查看也可随时从「我的 → 2026 年度报告」进入。</string>
     <string name="annual_report_view">立即查看</string>
     <string name="annual_report_skip">稍后再看</string>
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="annual_report_replay">重新观看</string>
     <string name="annual_report_error">报告加载失败，请重试或在哔哩哔哩中打开。</string>
     <string name="annual_report_changed">账号已变更，请重新打开年度报告。</string>
     <string name="annual_report_unsupported">请更新 Android 系统 WebView，或在哔哩哔哩中打开报告。</string>
     <string name="annual_report_login">登录后查看你的哔哩哔哩年度报告</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 </resources>

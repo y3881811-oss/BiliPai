@@ -11,6 +11,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 <img src="https://img.shields.io/badge/Source-0.13.0%20%28664%29-007AFF?style=flat-square" alt="Source 0.13.0 (664)" />
 =======
 <img src="https://img.shields.io/badge/Source-0.13.2%20%28666%29-007AFF?style=flat-square" alt="Source 0.13.2 (666)" />
@@ -21,6 +22,9 @@
 =======
 <img src="https://img.shields.io/badge/Source-0.14.6%20%28687%29-007AFF?style=flat-square" alt="Source 0.14.6 (687)" />
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+<img src="https://img.shields.io/badge/Source-0.14.8%20%28689%29-007AFF?style=flat-square" alt="Source 0.14.8 (689)" />
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 <img src="https://img.shields.io/badge/Android-8.0%2B-34C759?style=flat-square" alt="Android 8.0+" />
 <img src="https://img.shields.io/badge/License-GPLv3-FF3B30?style=flat-square" alt="GPLv3" />
 
@@ -79,6 +83,7 @@ Built-in plugins cover sponsor skipping, ad filtering, Anime4K, danmaku, eye car
 
 - JSON / `.bp` rules: import by URL for content filtering, danmaku processing and more.
 <<<<<<< HEAD
+<<<<<<< HEAD
 - `.bilipai.js` plugins: add content sources such as live streams, video catalogs and scraped web content.
 - `.bpskin` skin packs: import backgrounds, colors and selected motion assets without executing code.
 - `.bpplugin` Kotlin packages: package previews and capability authorization are supported; external Dex execution is not yet available.
@@ -91,6 +96,8 @@ Enable **去广告增强** (ad filtering) in the plugin center and edit **视频
 
 Review the source and declared permissions before importing third-party plugins. See the [plugin development guide](docs/PLUGIN_DEVELOPMENT.md), [Kotlin plugin SDK](plugins/sdk/README.md) and [JS plugin examples](examples/plugins/README.md).
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 - `.bpx.js` / `.bpx.json` extensions (BPX v2): run in an isolated QuickJS process (cookie-free HTTP, exact domain allowlist, automatic circuit breaker) across eight host slots (`detail.companion`, `action.menu`, `player.track`, `home.lens`, `community.craft`, `comment.composer`, `feed.pipe`, `theme.skin`), installable via signed registries, local files, local `.zip` sticker packs, or pasted source / preview links.
 - `.bilipai.js` plugins: add content sources such as live streams, video catalogs and scraped web content inside QuickJS.
 - `.bpskin` skin packs: import backgrounds, colors and selected motion assets without executing code.
@@ -98,7 +105,10 @@ Review the source and declared permissions before importing third-party plugins.
 Enable **去广告增强** (ad filtering) in the plugin center and edit **视频标签屏蔽词** to block keywords in actual video tags across home recommendations, search results and related videos. Refresh the list after changing rules. With no tag keywords, no extra tag requests are made. Tag lookups coalesce requests for the same video, cap concurrency and back off after failures or rate limits; completed lookups backfill active home and related lists, while failed or timed-out lookups keep videos whose tags could not be checked.
 
 Review the source and declared permissions before importing third-party extensions. The official plugin marketplace and developer documentation live in [BiliPai-Plugins](https://github.com/jay3-yy/BiliPai-Plugins) (default signed registry: `https://jay3-yy.github.io/BiliPai-Plugins/registry.json`). In-repo references: [extension development guide](docs-site/reference/spec.md), [official cookbook](plugins/bpx-cookbook/), [standalone community registry template](plugins/community-registry/README.md), and [legacy JS plugin generator](plugins/tools/create-plugin.js).
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 ## Recent updates
 
@@ -163,6 +173,7 @@ This is an unofficial client and is not affiliated with BiliBili. Content belong
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 <sub>Source version 0.13.0 (664) · Updated 2026-12-11 · Made by [YangY](https://x.com/YangY_0x00)</sub>
 =======
 <sub>Source version 0.13.2 (666) · Updated 2026-12-13 · Made by [YangY](https://x.com/YangY_0x00)</sub>
@@ -173,5 +184,8 @@ This is an unofficial client and is not affiliated with BiliBili. Content belong
 =======
 <sub>Source version 0.14.6 (687) · Updated 2026-12-19 · Made by [YangY](https://x.com/YangY_0x00)</sub>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+<sub>Source version 0.14.8 (689) · Updated 2026-12-20 · Made by [YangY](https://x.com/YangY_0x00)</sub>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 </div>

@@ -2,6 +2,7 @@ package com.android.purebilibili.feature.live
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.toUserFriendlyMessage
 
@@ -10,6 +11,10 @@ import com.android.purebilibili.core.util.toUserFriendlyMessage
 import com.android.purebilibili.core.util.toUserFriendlyMessage
 
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.util.toUserFriendlyMessage
+
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.app.StatusBarScrollToTopHandler
 
 import com.android.purebilibili.core.ui.components.rememberContentImageDimFilter
@@ -18,11 +23,14 @@ import com.android.purebilibili.navigation.tabIndicatorPosition
 import com.android.purebilibili.core.ui.AppContentColors
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.animation.LocalLiquidIndicatorDynamicLengthEnabled
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -43,12 +51,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.platform.LocalContext
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.compose.ui.platform.LocalContext
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.ui.platform.LocalContext
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.style.TextOverflow
@@ -68,6 +80,7 @@ import com.android.purebilibili.data.model.response.LiveAreaNavigationTab
 import com.android.purebilibili.data.model.response.LiveSecondSortTag
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.LiveBlockField
 import com.android.purebilibili.core.store.ContentFilterRules
@@ -76,6 +89,10 @@ import com.android.purebilibili.core.store.ContentFilterRules
 import com.android.purebilibili.core.store.LiveBlockField
 import com.android.purebilibili.core.store.ContentFilterRules
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.store.LiveBlockField
+import com.android.purebilibili.core.store.ContentFilterRules
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.data.repository.LiveRepository
 import com.android.purebilibili.navigation.animatePagerSelection
 import com.android.purebilibili.navigation3.BiliPaiNavKey
@@ -88,12 +105,16 @@ import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.util.localizedString
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 private data class LiveAreaTab(val id: Int, val parentId: Int, val title: String, val cover: String = "")
 
@@ -150,6 +171,7 @@ fun LiveAreaDetailScreen(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val pageStates = remember(parentAreaId) { mutableMapOf<Int, LiveAreaRoomPageState>() }
 =======
     val pageStates = remember(parentAreaId) { object : LinkedHashMap<Int, LiveAreaRoomPageState>(12, 0.75f, true) {
@@ -161,6 +183,11 @@ fun LiveAreaDetailScreen(
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Int, LiveAreaRoomPageState>?): Boolean = size > 8
     } }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val pageStates = remember(parentAreaId) { object : LinkedHashMap<Int, LiveAreaRoomPageState>(12, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Int, LiveAreaRoomPageState>?): Boolean = size > 8
+    } }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     suspend fun scrollAreaToTop(areaId: Int) {
         val grid = pageStates[areaId]?.grid ?: return
         if (grid.canScrollBackward) grid.animateScrollToTop()
@@ -200,6 +227,7 @@ fun LiveAreaDetailScreen(
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         CompositionLocalProvider(LocalLiquidIndicatorDynamicLengthEnabled provides false) {
                             AppThemeAdaptiveTabRow(
                                 // Glass indicator fills the measured slot; native geometry keeps its defaults.
@@ -226,6 +254,8 @@ fun LiveAreaDetailScreen(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         AppThemeAdaptiveTabRow(
                             liquidGlassAdaptIndicatorToLabel = true,
                             role = AppTabRowRole.SECONDARY,
@@ -247,9 +277,12 @@ fun LiveAreaDetailScreen(
                             modifier = Modifier.weight(1f),
                         )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         AppIconButton(onClick = { showFirstFrame = !showFirstFrame }) {
                             AppIcon(
                                 if (showFirstFrame) LiveFirstFrameIcon else Icons.Outlined.Image,
@@ -281,10 +314,13 @@ fun LiveAreaDetailScreen(
             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         } else if (navigation != null) {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         } else if (navigation == null) {
             val window = LocalWindowSizeClass.current
             ContentVideoGridSkeletonFixedColumns(
@@ -293,14 +329,18 @@ fun LiveAreaDetailScreen(
             )
         } else {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             Column(
                 modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 AppText(navigation?.exceptionOrNull()?.message ?: stringResource(R.string.w12_live_area_no_tags))
@@ -310,6 +350,9 @@ fun LiveAreaDetailScreen(
 =======
                 AppText(navigation?.exceptionOrNull()?.toUserFriendlyMessage(stringResource(R.string.w12_load_failed)) ?: stringResource(R.string.w12_live_area_no_tags))
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppText(navigation?.exceptionOrNull()?.toUserFriendlyMessage(stringResource(R.string.w12_load_failed)) ?: stringResource(R.string.w12_live_area_no_tags))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 AppTextButton(onClick = {
                     navigation = null
                     reload++
@@ -374,6 +417,7 @@ private fun LiveAreaMenuSheet(
             ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 itemsIndexed(tabs, key = { _, tab -> tab.id }) { index, tab ->
 =======
                 itemsIndexed(tabs, key = { _, tab -> tab.id }, contentType = { _, _ -> "area_tab" }) { index, tab ->
@@ -381,6 +425,9 @@ private fun LiveAreaMenuSheet(
 =======
                 itemsIndexed(tabs, key = { _, tab -> tab.id }, contentType = { _, _ -> "area_tab" }) { index, tab ->
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                itemsIndexed(tabs, key = { _, tab -> tab.id }, contentType = { _, _ -> "area_tab" }) { index, tab ->
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     Column(
                         modifier = Modifier.fillMaxWidth().height(80.dp)
                             .semantics { selected = index == selectedIndex }
@@ -414,6 +461,7 @@ private fun LiveAreaRoomPage(
     val grid = state.grid
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val spec = resolveLiveVisualSpec(rememberAppTopChromePolicy().tabPresentation)
     val window = LocalWindowSizeClass.current
     val columns = resolveLiveBiliPaiGridColumns(window.widthDp.value.toInt(), window.isTablet)
@@ -423,6 +471,8 @@ private fun LiveAreaRoomPage(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val context = LocalContext.current
     val filterSnapshot by remember(context) { ContentFilterRules.observeSettings(context) }
         .collectAsStateWithLifecycle(initialValue = null)
@@ -449,9 +499,12 @@ private fun LiveAreaRoomPage(
     fun load(reset: Boolean) {
         val request = if (reset) state.requests.refresh(replace = true) else state.requests.loadMore(state.hasMore)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         if (request == null) return
         state.loading = reset
         state.loadingMore = !reset
@@ -474,6 +527,7 @@ private fun LiveAreaRoomPage(
                         if (!state.requests.fail(request)) return@onFailure
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         if (reset) state.error = it.message ?: localizedString(R.string.w12_load_failed, "加载失败") else state.moreError = it.message ?: localizedString(R.string.w12_load_more_failed, "加载更多失败")
 =======
                         if (reset) state.error = it.toUserFriendlyMessage(localizedString(R.string.w12_load_failed, "加载失败")) else state.moreError = it.toUserFriendlyMessage(localizedString(R.string.w12_load_more_failed, "加载更多失败"))
@@ -481,6 +535,9 @@ private fun LiveAreaRoomPage(
 =======
                         if (reset) state.error = it.toUserFriendlyMessage(localizedString(R.string.w12_load_failed, "加载失败")) else state.moreError = it.toUserFriendlyMessage(localizedString(R.string.w12_load_more_failed, "加载更多失败"))
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                        if (reset) state.error = it.toUserFriendlyMessage(localizedString(R.string.w12_load_failed, "加载失败")) else state.moreError = it.toUserFriendlyMessage(localizedString(R.string.w12_load_more_failed, "加载更多失败"))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         state.loading = false
                         state.loadingMore = false
                     }
@@ -526,6 +583,7 @@ private fun LiveAreaRoomPage(
                 stickyHeader(key = "area_sort_tags") {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     Box(Modifier.fillMaxWidth().background(rememberLiveChromePalette().backgroundTop)) {
                         LiveSortTagChipRow(state.tags, state.sortType) { sort ->
                             if (!state.loading) {
@@ -534,6 +592,8 @@ private fun LiveAreaRoomPage(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     val background = rememberLiveChromePalette().backgroundTop
                     val surface = if (com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible.current) {
                         com.android.purebilibili.core.ui.resolveGlobalWallpaperProtectiveColor(background, lightAlpha = 0.82f, darkAlpha = 0.86f)
@@ -546,9 +606,12 @@ private fun LiveAreaRoomPage(
                                 state.initialized = false
                                 state.hasMore = false
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 load(true)
                                 grid.requestScrollToItem(0)
                             }
@@ -562,6 +625,7 @@ private fun LiveAreaRoomPage(
                 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 state.error != null || state.rooms.isEmpty() -> item(key = "live_area_status", contentType = "live_area_status", span = { GridItemSpan(maxLineSpan) }) {
 =======
                 state.error != null || visibleRooms.isEmpty() -> item(key = "live_area_status", contentType = "live_area_status", span = { GridItemSpan(maxLineSpan) }) {
@@ -569,11 +633,15 @@ private fun LiveAreaRoomPage(
 =======
                 state.error != null || visibleRooms.isEmpty() -> item(key = "live_area_status", contentType = "live_area_status", span = { GridItemSpan(maxLineSpan) }) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                state.error != null || visibleRooms.isEmpty() -> item(key = "live_area_status", contentType = "live_area_status", span = { GridItemSpan(maxLineSpan) }) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     Column(Modifier.fillMaxWidth().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         AppText(state.error ?: stringResource(R.string.w12_live_area_no_streams), color = AppContentColors.secondaryText())
                         AppTextButton(onClick = { load(true) }) { AppText(stringResource(R.string.w12_reload)) }
                     }
                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 else -> items(state.rooms, key = { it.roomid }, contentType = { "live_room" }) { room ->
@@ -582,6 +650,8 @@ private fun LiveAreaRoomPage(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 else -> items(visibleRooms, key = { it.roomid }, contentType = { "live_room" }) { room ->
                     val card = remember(room, showFirstFrame) {
                         LiveRoomCardUiModel(room.roomid, room.title, room.displayCover(showFirstFrame), room.uname, room.viewerCount(), room.areaName, room.watchedShow?.textLarge.orEmpty())
@@ -599,13 +669,17 @@ private fun LiveAreaRoomPage(
                         onBoundsChanged = { cardBounds.value = it },
                     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 }
             }
             if (state.error == null && (state.hasMore || state.moreError != null)) {
                 item(key = LIVE_GRID_LOAD_MORE_KEY, contentType = "live_grid_footer", span = { GridItemSpan(maxLineSpan) }) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                     LiveHomeLoadMoreFooter(state.loadingMore, state.rooms.size, state.hasMore, state.moreError, autoLoad = false) { load(false) }
@@ -615,15 +689,21 @@ private fun LiveAreaRoomPage(
 =======
                     LiveHomeLoadMoreFooter(state.loadingMore, visibleRooms.size, state.hasMore, state.moreError, autoLoad = false) { load(false) }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    LiveHomeLoadMoreFooter(state.loadingMore, visibleRooms.size, state.hasMore, state.moreError, autoLoad = false) { load(false) }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 }
             }
         }
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     actionCard?.let { card ->
         LiveCardActionMenu(
             card = card,
@@ -644,8 +724,11 @@ private fun LiveAreaRoomPage(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     saveCover?.let { card -> LiveCoverSaveDialog(card) { saveCover = null } }
 }

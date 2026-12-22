@@ -1,5 +1,9 @@
 package com.android.purebilibili.feature.video.ui.components
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterExitState
@@ -450,6 +454,7 @@ internal fun FullscreenSwipeUpRelatedDrawer(
                             ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -457,15 +462,20 @@ internal fun FullscreenSwipeUpRelatedDrawer(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .aspectRatio(coverAspectRatio)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                         .clip(RoundedCornerShape(10.dp))
                                         .background(Color.White.copy(alpha = 0.08f))
                                         .then(
@@ -481,6 +491,7 @@ internal fun FullscreenSwipeUpRelatedDrawer(
                                         contentDescription = item.title,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         contentScale = ContentScale.Crop,
 =======
                                         contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
@@ -488,6 +499,9 @@ internal fun FullscreenSwipeUpRelatedDrawer(
 =======
                                         contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                        contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                     if (isCurrent) {
@@ -527,6 +541,14 @@ internal fun FullscreenSwipeUpRelatedDrawer(
                                             )
                                         }
                                     }
+<<<<<<< HEAD
+=======
+                                    FeedVideoStatusBadges(
+                                        bvid = item.bvid,
+                                        labels = emptyList(),
+                                        modifier = Modifier.align(Alignment.BottomStart).padding(5.dp),
+                                    )
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                     if (item.duration > 0L) {
                                         Box(
                                             modifier = Modifier
@@ -588,6 +610,7 @@ internal fun FullscreenSwipeUpRelatedDrawer(
                             ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -595,21 +618,27 @@ internal fun FullscreenSwipeUpRelatedDrawer(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .aspectRatio(coverAspectRatio)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                         .clip(RoundedCornerShape(10.dp))
                                         .background(Color.White.copy(alpha = 0.08f))
                                 ) {
                                     PageAwareAsyncImage(
                                         model = FormatUtils.fixImageUrl(video.pic),
                                         contentDescription = video.title,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                                         contentScale = ContentScale.Crop,
@@ -622,6 +651,13 @@ internal fun FullscreenSwipeUpRelatedDrawer(
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                     com.android.purebilibili.core.ui.components.VideoStatusBadges(
+=======
+                                        contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+                                        modifier = Modifier.fillMaxSize(),
+                                    )
+                                    FeedVideoStatusBadges(
+                                        bvid = video.bvid,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                         labels = video.statusLabels,
                                         modifier = Modifier
                                             .align(Alignment.TopEnd)
@@ -734,6 +770,7 @@ internal fun EndScreenUpNextCountdownCard(
                     ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         Box(
                             modifier = Modifier
                                 .width(thumbWidth)
@@ -741,21 +778,27 @@ internal fun EndScreenUpNextCountdownCard(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
                         Box(
                             modifier = Modifier
                                 .width(thumbWidth)
                                 .aspectRatio(coverAspectRatio)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 .clip(thumbShape)
                                 .background(Color.White.copy(alpha = 0.08f))
                         ) {
                             PageAwareAsyncImage(
                                 model = FormatUtils.fixImageUrl(nextVideo.pic),
                                 contentDescription = nextVideo.title,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                                 contentScale = ContentScale.Crop,
@@ -769,6 +812,14 @@ internal fun EndScreenUpNextCountdownCard(
                             )
                             if (!compact) {
                                 com.android.purebilibili.core.ui.components.VideoStatusBadges(
+=======
+                                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                            if (!compact) {
+                                FeedVideoStatusBadges(
+                                    bvid = nextVideo.bvid,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                     labels = nextVideo.statusLabels,
                                     modifier = Modifier
                                         .align(Alignment.TopEnd)

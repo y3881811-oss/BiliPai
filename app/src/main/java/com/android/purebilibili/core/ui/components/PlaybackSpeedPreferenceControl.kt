@@ -44,6 +44,7 @@ import com.android.purebilibili.core.ui.AppAlertDialog
 import com.android.purebilibili.core.ui.ContainerLevel
 import com.android.purebilibili.core.ui.currentAppSemanticIconFamily
 import com.android.purebilibili.core.ui.rememberAppPhosphorIconOrNull
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.basic.ArrowUpDown
 import top.yukonga.miuix.kmp.icon.basic.Check as NativeCheck
@@ -56,6 +57,15 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.toCachedImageVector
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.CallOutMenu
+import top.yukonga.miuix.kmp.icon.symbol.Ok as NativeCheck
+import top.yukonga.miuix.kmp.symbol.SymbolWeights
+import kotlin.math.roundToInt
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 fun formatPlaybackSpeed(speed: Float): String {
     val hundredths = (speed * 100f).roundToInt()
@@ -155,7 +165,11 @@ fun LongPressSpeedPreferenceControl(
                         val useMiuixIcons = phosphorUnfold == null && currentAppSemanticIconFamily() == AppSemanticIconFamily.MIUIX
                         Icon(
                             imageVector = phosphorUnfold
+<<<<<<< HEAD
                                 ?: if (useMiuixIcons) MiuixIcons.Basic.ArrowUpDown else Icons.Default.UnfoldMore,
+=======
+                                ?: if (useMiuixIcons) MiuixIcons.Symbol.CallOutMenu.toCachedImageVector(SymbolWeights.Light) else Icons.Default.UnfoldMore,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             contentDescription = null,
                             tint = valueTint,
                             modifier = if (useMiuixIcons) Modifier.size(width = 10.dp, height = 16.dp) else Modifier.size(16.dp),
@@ -179,7 +193,11 @@ fun LongPressSpeedPreferenceControl(
                                             val useMiuixIcons = phosphorCheck == null && currentAppSemanticIconFamily() == AppSemanticIconFamily.MIUIX
                                             Icon(
                                                 imageVector = phosphorCheck
+<<<<<<< HEAD
                                                     ?: if (useMiuixIcons) MiuixIcons.Basic.NativeCheck else Icons.Default.Check,
+=======
+                                                    ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeCheck.toCachedImageVector() else Icons.Default.Check,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                                 contentDescription = null,
                                                 modifier = Modifier.size(18.dp),
                                             )
@@ -204,7 +222,11 @@ fun LongPressSpeedPreferenceControl(
                                         val useMiuixIcons = phosphorCheck == null && currentAppSemanticIconFamily() == AppSemanticIconFamily.MIUIX
                                         Icon(
                                             imageVector = phosphorCheck
+<<<<<<< HEAD
                                                 ?: if (useMiuixIcons) MiuixIcons.Basic.NativeCheck else Icons.Default.Check,
+=======
+                                                ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeCheck.toCachedImageVector() else Icons.Default.Check,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                             contentDescription = null,
                                             modifier = Modifier.size(18.dp),
                                         )
@@ -291,6 +313,7 @@ fun LongPressSpeedPreferenceControl(
             confirmButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -298,6 +321,9 @@ fun LongPressSpeedPreferenceControl(
 =======
                 AppDialogAction(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     onClick = {
                         candidate?.let { speed ->
                             onSpeedChange(speed)
@@ -312,6 +338,7 @@ fun LongPressSpeedPreferenceControl(
             dismissButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { showSpeedEditor = false }) {
 =======
                 AppDialogAction(onClick = { showSpeedEditor = false }) {
@@ -319,6 +346,9 @@ fun LongPressSpeedPreferenceControl(
 =======
                 AppDialogAction(onClick = { showSpeedEditor = false }) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(onClick = { showSpeedEditor = false }) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     AppText(stringResource(R.string.w8s_action_cancel))
                 }
             }

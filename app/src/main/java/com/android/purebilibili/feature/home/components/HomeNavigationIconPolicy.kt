@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.LocalAppPhosphorDrawableResolver
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Community
 import top.yukonga.miuix.kmp.icon.extended.Contacts
@@ -23,6 +24,28 @@ import top.yukonga.miuix.kmp.icon.extended.Store
 import top.yukonga.miuix.kmp.icon.extended.Tasks
 import top.yukonga.miuix.kmp.icon.extended.Theme
 import top.yukonga.miuix.kmp.icon.extended.TopDownloads
+=======
+import com.android.purebilibili.core.ui.toCachedImageVector
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Community
+import top.yukonga.miuix.kmp.icon.symbol.Contacts
+import top.yukonga.miuix.kmp.icon.symbol.ContactsCircle
+import top.yukonga.miuix.kmp.icon.symbol.Favorites
+import top.yukonga.miuix.kmp.icon.symbol.Folder
+import top.yukonga.miuix.kmp.icon.symbol.GridView
+import top.yukonga.miuix.kmp.icon.symbol.HomeScreen
+import top.yukonga.miuix.kmp.icon.symbol.Music1
+import top.yukonga.miuix.kmp.icon.symbol.Notes
+import top.yukonga.miuix.kmp.icon.symbol.Play
+import top.yukonga.miuix.kmp.icon.symbol.Recording
+import top.yukonga.miuix.kmp.icon.symbol.Settings
+import top.yukonga.miuix.kmp.icon.symbol.Stopwatch
+import top.yukonga.miuix.kmp.icon.symbol.Store
+import top.yukonga.miuix.kmp.icon.symbol.Tasks
+import top.yukonga.miuix.kmp.icon.symbol.Theme
+import top.yukonga.miuix.kmp.icon.symbol.TopDownloads
+import top.yukonga.miuix.kmp.symbol.SymbolWeights
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 private enum class HomeNavigationIconRole {
     HOME,
@@ -188,6 +211,7 @@ internal fun resolveMiuixBottomNavigationIcon(
         return ImageVector.vectorResource(resolvePhosphorBottomNavigationResource(item, selected))
     }
     return when (item) {
+<<<<<<< HEAD
     BottomNavItem.HOME -> MiuixIcons.Regular.Home
     BottomNavItem.DYNAMIC -> MiuixIcons.Regular.Community
     BottomNavItem.STORY -> MiuixIcons.Regular.Play
@@ -201,6 +225,21 @@ internal fun resolveMiuixBottomNavigationIcon(
     BottomNavItem.WATCHLATER -> MiuixIcons.Regular.Stopwatch
     BottomNavItem.SETTINGS -> MiuixIcons.Regular.Settings
     BottomNavItem.PLUGINS -> MiuixIcons.Regular.Folder
+=======
+    BottomNavItem.HOME -> MiuixIcons.Symbol.HomeScreen.toCachedImageVector(SymbolWeights.Regular)
+    BottomNavItem.DYNAMIC -> MiuixIcons.Symbol.Community.toCachedImageVector(SymbolWeights.Regular)
+    BottomNavItem.STORY -> MiuixIcons.Symbol.Play.toCachedImageVector(SymbolWeights.Regular)
+    BottomNavItem.HISTORY -> ImageVector.vectorResource(R.drawable.bp_nav_history_outline_24)
+    BottomNavItem.LISTEN_VIDEO -> MiuixIcons.Symbol.Music1.toCachedImageVector(SymbolWeights.Regular)
+    BottomNavItem.PROFILE -> MiuixIcons.Symbol.ContactsCircle.toCachedImageVector(SymbolWeights.Regular)
+    BottomNavItem.FAVORITE -> MiuixIcons.Symbol.Favorites.toCachedImageVector(SymbolWeights.Regular)
+    BottomNavItem.FAVORITE_SUBSCRIBED -> MiuixIcons.Symbol.Tasks.toCachedImageVector(SymbolWeights.Regular)
+    BottomNavItem.SUBSCRIPTIONS -> MiuixIcons.Symbol.Notes.toCachedImageVector(SymbolWeights.Regular)
+    BottomNavItem.LIVE -> MiuixIcons.Symbol.Recording.toCachedImageVector(SymbolWeights.Regular)
+    BottomNavItem.WATCHLATER -> MiuixIcons.Symbol.Stopwatch.toCachedImageVector(SymbolWeights.Regular)
+    BottomNavItem.SETTINGS -> MiuixIcons.Symbol.Settings.toCachedImageVector(SymbolWeights.Regular)
+    BottomNavItem.PLUGINS -> MiuixIcons.Symbol.Folder.toCachedImageVector(SymbolWeights.Regular)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 }
 
@@ -215,6 +254,7 @@ private fun resolveMiuixHomeNavigationIcon(
     }
     return when (role) {
         HomeNavigationIconRole.HOME -> ImageVector.vectorResource(R.drawable.bp_nav_home_outline_24)
+<<<<<<< HEAD
         HomeNavigationIconRole.DYNAMIC -> MiuixIcons.Light.Community
         HomeNavigationIconRole.STORY -> MiuixIcons.Light.Play
         HomeNavigationIconRole.HISTORY -> ImageVector.vectorResource(R.drawable.bp_nav_history_outline_24)
@@ -233,6 +273,28 @@ private fun resolveMiuixHomeNavigationIcon(
         HomeNavigationIconRole.PARTITION -> MiuixIcons.Light.GridView
         HomeNavigationIconRole.KNOWLEDGE -> MiuixIcons.Light.Notes
         HomeNavigationIconRole.TECH -> MiuixIcons.Light.Theme
+=======
+        HomeNavigationIconRole.DYNAMIC -> MiuixIcons.Symbol.Community.toCachedImageVector(SymbolWeights.Light)
+        HomeNavigationIconRole.STORY -> MiuixIcons.Symbol.Play.toCachedImageVector(SymbolWeights.Light)
+        HomeNavigationIconRole.HISTORY -> ImageVector.vectorResource(R.drawable.bp_nav_history_outline_24)
+        HomeNavigationIconRole.LISTEN_VIDEO -> MiuixIcons.Symbol.Music1.toCachedImageVector(SymbolWeights.Light)
+        HomeNavigationIconRole.PROFILE -> MiuixIcons.Symbol.ContactsCircle.toCachedImageVector(SymbolWeights.Light)
+        HomeNavigationIconRole.FAVORITE -> MiuixIcons.Symbol.Favorites.toCachedImageVector(SymbolWeights.Light)
+        HomeNavigationIconRole.FAVORITE_SUBSCRIBED -> MiuixIcons.Symbol.Tasks.toCachedImageVector(SymbolWeights.Light)
+        HomeNavigationIconRole.LIVE -> MiuixIcons.Symbol.Recording.toCachedImageVector(SymbolWeights.Light)
+        HomeNavigationIconRole.WATCH_LATER -> MiuixIcons.Symbol.Stopwatch.toCachedImageVector(SymbolWeights.Light)
+        HomeNavigationIconRole.SETTINGS -> MiuixIcons.Symbol.Settings.toCachedImageVector(
+            if (selected) SymbolWeights.Demibold else SymbolWeights.Light
+        )
+        HomeNavigationIconRole.PLUGINS -> MiuixIcons.Symbol.Folder.toCachedImageVector(SymbolWeights.Light)
+        HomeNavigationIconRole.FOLLOW -> MiuixIcons.Symbol.Contacts.toCachedImageVector(SymbolWeights.Light)
+        HomeNavigationIconRole.POPULAR -> MiuixIcons.Symbol.TopDownloads.toCachedImageVector(SymbolWeights.Light)
+        HomeNavigationIconRole.ANIME -> MiuixIcons.Symbol.Play.toCachedImageVector(SymbolWeights.Light)
+        HomeNavigationIconRole.GAME -> MiuixIcons.Symbol.Store.toCachedImageVector(SymbolWeights.Light)
+        HomeNavigationIconRole.PARTITION -> MiuixIcons.Symbol.GridView.toCachedImageVector(SymbolWeights.Light)
+        HomeNavigationIconRole.KNOWLEDGE -> MiuixIcons.Symbol.Notes.toCachedImageVector(SymbolWeights.Light)
+        HomeNavigationIconRole.TECH -> MiuixIcons.Symbol.Theme.toCachedImageVector(SymbolWeights.Light)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         HomeNavigationIconRole.SUBSCRIPTIONS -> ImageVector.vectorResource(R.drawable.ms_rss_feed_24)
     }
 }

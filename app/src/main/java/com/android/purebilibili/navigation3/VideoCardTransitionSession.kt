@@ -6,6 +6,7 @@ import com.android.purebilibili.core.ui.transition.VideoCardSourceChromeSnapshot
 import com.android.purebilibili.core.ui.transition.VideoCardSourceLayout
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.HomeCoverReturnPrefetchEntry
 import com.android.purebilibili.core.util.resolveHomeCoverReturnPrefetchCandidates
@@ -14,6 +15,10 @@ import com.android.purebilibili.core.util.resolveHomeCoverReturnPrefetchCandidat
 import com.android.purebilibili.core.util.HomeCoverReturnPrefetchEntry
 import com.android.purebilibili.core.util.resolveHomeCoverReturnPrefetchCandidates
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.util.HomeCoverReturnPrefetchEntry
+import com.android.purebilibili.core.util.resolveHomeCoverReturnPrefetchCandidates
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.util.VideoCardPixelOwner
 
 private const val MAX_RETURN_ASPECT_DRIFT_RATIO = 1.35f
@@ -91,12 +96,16 @@ internal data class VideoCardTransitionSession(
     val hasCompleteSourcePixels: Boolean = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val returnCovers: List<HomeCoverReturnPrefetchEntry> = emptyList(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     val returnCovers: List<HomeCoverReturnPrefetchEntry> = emptyList(),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val returnCovers: List<HomeCoverReturnPrefetchEntry> = emptyList(),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     // Keep the measured proportions when the source is temporarily outside the resized viewport.
     private val recordedGeometry: VideoCardSourceGeometry =
         VideoCardSourceGeometry(cardBounds, coverBounds, infoBounds),
@@ -160,12 +169,16 @@ internal data class VideoCardTransitionSession(
             hasCompleteSourcePixels: Boolean = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             visibleCovers: List<HomeCoverReturnPrefetchEntry> = emptyList(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
             visibleCovers: List<HomeCoverReturnPrefetchEntry> = emptyList(),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            visibleCovers: List<HomeCoverReturnPrefetchEntry> = emptyList(),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         ): VideoCardTransitionSession {
             val normalizedBvid = bvid.trim()
             val sourceBvid = source.key
@@ -176,9 +189,12 @@ internal data class VideoCardTransitionSession(
                 source.key != null && source.key == recordedSourceKey
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val chrome = sourceChromeSnapshot.takeIf { ownsRecordedGeometry }
             val clickedCover = chrome?.let {
                 HomeCoverReturnPrefetchEntry(
@@ -186,9 +202,12 @@ internal data class VideoCardTransitionSession(
                 )
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             return VideoCardTransitionSession(
                 bvid = normalizedBvid,
                 sourceAnchor = sourceAnchor,
@@ -215,10 +234,13 @@ internal data class VideoCardTransitionSession(
                 sourceLayout = sourceLayout,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 sourceChromeSnapshot = sourceChromeSnapshot.takeIf { ownsRecordedGeometry },
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 sourceChromeSnapshot = chrome,
                 returnCovers = resolveHomeCoverReturnPrefetchCandidates(
                     visibleEntries = visibleCovers,
@@ -226,9 +248,12 @@ internal data class VideoCardTransitionSession(
                     clickedCover = clickedCover,
                 ),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 hostOriginInRoot = hostOriginInRoot,
                 sourcePixelOwner = sourcePixelOwner.takeIf {
                     ownsRecordedGeometry && it?.sourceKey == source.key

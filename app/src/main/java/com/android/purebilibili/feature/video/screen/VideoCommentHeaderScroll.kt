@@ -8,9 +8,12 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 原生浮动行与列表共用同一段顶部留白，不在播放器与列表之间额外消费一段拖动。 */
 internal fun visibleCommentHeaderHeightPx(
     fullHeightPx: Int,
@@ -20,9 +23,12 @@ internal fun visibleCommentHeaderHeightPx(
     (fullHeightPx - firstItemOffsetPx.coerceAtLeast(0)).coerceAtLeast(0)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 顶部栏保留时，标题淡出由列表实际滚动驱动。 */
 internal fun LazyListState.commentTitleScrollProgress(headerHeightPx: Float): Float {
     if (headerHeightPx <= 0f) return 0f

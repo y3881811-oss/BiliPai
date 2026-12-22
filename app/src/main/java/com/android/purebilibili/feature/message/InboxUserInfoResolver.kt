@@ -6,6 +6,7 @@ import com.android.purebilibili.core.util.localizedString
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 data class UserBasicInfo(val mid: Long, val name: String, val face: String)
 
 internal object InboxUserInfoResolver {
@@ -21,6 +22,8 @@ internal object InboxUserInfoResolver {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 data class UserBasicInfo(
     val mid: Long,
     val name: String,
@@ -51,9 +54,12 @@ internal object InboxUserInfoResolver {
                 face = session.account_info?.avatarUrl.orEmpty(),
                 hasSpaceProfile = spaceAvailability,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             ),
         )
     }
@@ -110,6 +116,7 @@ internal object InboxUserInfoResolver {
         val mergedFace = normalizeAvatarUrl(fetched.face).ifEmpty { normalizeAvatarUrl(existing?.face) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
         if (mergedName.isEmpty() && mergedFace.isEmpty()) {
 =======
@@ -122,12 +129,18 @@ internal object InboxUserInfoResolver {
 
         if (mergedName.isEmpty() && mergedFace.isEmpty() && mergedHasSpaceProfile == null) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        val mergedHasSpaceProfile = fetched.hasSpaceProfile ?: existing?.hasSpaceProfile
+
+        if (mergedName.isEmpty() && mergedFace.isEmpty() && mergedHasSpaceProfile == null) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             return existing
         }
 
         return UserBasicInfo(
             mid = mergedMid,
             name = mergedName,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             face = mergedFace
@@ -139,6 +152,10 @@ internal object InboxUserInfoResolver {
             face = mergedFace,
             hasSpaceProfile = mergedHasSpaceProfile,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            face = mergedFace,
+            hasSpaceProfile = mergedHasSpaceProfile,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
     }
 

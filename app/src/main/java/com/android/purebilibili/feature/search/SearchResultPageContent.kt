@@ -315,6 +315,7 @@ internal fun SearchResultPageContent(
         if (copy != null) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             Box(
                 Modifier
                     .fillMaxSize()
@@ -327,6 +328,9 @@ internal fun SearchResultPageContent(
 =======
             com.android.purebilibili.core.ui.ContentStateViewport(Modifier.fillMaxSize().padding(resultPadding)) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            com.android.purebilibili.core.ui.ContentStateViewport(Modifier.fillMaxSize().padding(resultPadding)) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -339,12 +343,16 @@ internal fun SearchResultPageContent(
                     )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     ExternalVideoSearch(pageResultState.emptyStateReason, targetSearchType, pageResultState.query)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                     ExternalVideoSearch(pageResultState.emptyStateReason, targetSearchType, pageResultState.query)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    ExternalVideoSearch(pageResultState.emptyStateReason, targetSearchType, pageResultState.query)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     if (onSwitchSearchType != null) {
                         val alternativeTypes = remember(targetSearchType) {
                             listOf(
@@ -628,9 +636,12 @@ internal fun SearchResultPageContent(
                 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 if (pageResultState.activityResults.isNotEmpty()) {
                     itemsIndexed(
                         items = pageResultState.activityResults,
@@ -650,9 +661,12 @@ internal fun SearchResultPageContent(
                     }
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 if (pageResultState.upResults.isNotEmpty()) {
                     itemsIndexed(
                         items = pageResultState.upResults,
@@ -880,6 +894,7 @@ internal fun SearchResultPageContent(
                     item(key = "search_empty", contentType = "search_empty", span = StaggeredGridItemSpan.FullLine) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -895,11 +910,17 @@ internal fun SearchResultPageContent(
                             modifier = Modifier.fillMaxWidth().padding(vertical = 64.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 64.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         ) {
                             com.android.purebilibili.core.ui.EmptyState(
                                 message = pageEmptyStateCopy.title,
                                 subtitle = pageEmptyStateCopy.subtitle,
                             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -908,6 +929,9 @@ internal fun SearchResultPageContent(
 =======
                             ExternalVideoSearch(pageResultState.emptyStateReason, targetSearchType, pageResultState.query)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                            ExternalVideoSearch(pageResultState.emptyStateReason, targetSearchType, pageResultState.query)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         }
                     }
                 }
@@ -1544,9 +1568,12 @@ private fun SearchRelatedQueriesSection(
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 @Composable
 private fun ExternalVideoSearch(reason: SearchEmptyStateReason, type: SearchType, query: String) {
@@ -1561,6 +1588,9 @@ private fun ExternalVideoSearch(reason: SearchEmptyStateReason, type: SearchType
     }) { AppText("用必应搜索 B 站视频（将发送搜索词）") }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120

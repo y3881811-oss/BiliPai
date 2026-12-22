@@ -114,6 +114,7 @@ internal fun LiveStreamSourceSheet(
                     ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         AppText(if (isProbing) "测速中..." else "线路测速")
 =======
                         AppText(if (isProbing) stringResource(R.string.live_probing) else stringResource(R.string.live_probe))
@@ -121,10 +122,14 @@ internal fun LiveStreamSourceSheet(
 =======
                         AppText(if (isProbing) stringResource(R.string.live_probing) else stringResource(R.string.live_probe))
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                        AppText(if (isProbing) stringResource(R.string.live_probing) else stringResource(R.string.live_probe))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     }
                     if (!isProbing && fastestTarget != null && onApplyFastest != null) {
                         if (isAlreadyFastest) {
                             AppText(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                                 text = "当前已是最快 (${fastestTarget.latencyMs}ms)",
@@ -134,11 +139,15 @@ internal fun LiveStreamSourceSheet(
 =======
                                 text = stringResource(R.string.live_fastest, fastestTarget.latencyMs),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                text = stringResource(R.string.live_fastest, fastestTarget.latencyMs),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 color = AppContentColors.secondaryText(),
                                 style = MaterialTheme.typography.labelSmall,
                             )
                         } else {
                             AppTextButton(onClick = onApplyFastest) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                                 AppText("切到最快 (${fastestTarget.latencyMs}ms)")
@@ -148,10 +157,14 @@ internal fun LiveStreamSourceSheet(
 =======
                                 AppText(stringResource(R.string.live_switch_fastest, fastestTarget.latencyMs))
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                AppText(stringResource(R.string.live_switch_fastest, fastestTarget.latencyMs))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             }
                         }
                     } else if (!isProbing && probeResults.isNotEmpty() && fastestTarget == null) {
                         AppText(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                             text = "暂未探测到可用线路",
@@ -161,6 +174,9 @@ internal fun LiveStreamSourceSheet(
 =======
                             text = stringResource(R.string.live_no_route),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                            text = stringResource(R.string.live_no_route),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             color = AppContentColors.secondaryText(),
                             style = MaterialTheme.typography.labelSmall,
                         )
@@ -206,6 +222,7 @@ internal fun LiveStreamSourceSheet(
                                                         probe != null && probe.reachable && probe.latencyMs != null -> "${probe.latencyMs}ms"
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                         probe != null && !probe.reachable -> "连接失败"
                                                         cooling -> "冷却中"
 =======
@@ -216,6 +233,10 @@ internal fun LiveStreamSourceSheet(
                                                         probe != null && !probe.reachable -> stringResource(R.string.live_connect_failed)
                                                         cooling -> stringResource(R.string.live_cooling)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                                        probe != null && !probe.reachable -> stringResource(R.string.live_connect_failed)
+                                                        cooling -> stringResource(R.string.live_cooling)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                                         else -> null
                                                     }
                                                     LiveSourceRow(

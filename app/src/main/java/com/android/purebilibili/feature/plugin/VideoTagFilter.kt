@@ -3,6 +3,7 @@ package com.android.purebilibili.feature.plugin
 import kotlinx.coroutines.CancellationException
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -13,6 +14,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -40,9 +43,12 @@ internal class VideoTagLookupException(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** Looks up actual archive tags only when the user has configured tag keywords. */
 internal class VideoTagFilter(
     private val loadTags: suspend (String) -> List<String>,
@@ -53,6 +59,7 @@ internal class VideoTagFilter(
     private val batchTimeoutMs: Long = 4_000L,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ) {
     private data class Entry(val tags: List<String>, val loadedAtMs: Long)
 
@@ -61,6 +68,8 @@ internal class VideoTagFilter(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private val maxConcurrentRequests: Int = 2,
     private val requestIntervalMs: Long = 250L,
     private val failureBaseCooldownMs: Long = 30_000L,
@@ -97,9 +106,12 @@ internal class VideoTagFilter(
     private var circuitOpenUntilMs = 0L
     private var consecutiveRateLimits = 0
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     suspend fun <T> filter(
         items: List<T>,
@@ -122,6 +134,7 @@ internal class VideoTagFilter(
                         if (id.isNotBlank()) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             val tags = tagsFor(id)
 =======
                             val tags = tagsFor(id) ?: return@async
@@ -129,6 +142,9 @@ internal class VideoTagFilter(
 =======
                             val tags = tagsFor(id) ?: return@async
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                            val tags = tagsFor(id) ?: return@async
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             matches[index] = normalizedKeywords.firstOrNull { keyword ->
                                 tags.any { tag -> tag.contains(keyword, ignoreCase = true) }
                             }
@@ -145,6 +161,7 @@ internal class VideoTagFilter(
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     private fun cachedTags(bvid: String): List<String>? = synchronized(cache) {
@@ -174,6 +191,8 @@ internal class VideoTagFilter(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     suspend fun <T> filterCached(
         items: List<T>,
         keywords: List<String>,
@@ -341,13 +360,17 @@ internal class VideoTagFilter(
                 cache[bvid] = CacheEntry(tags, now)
                 while (cache.size > maxCacheEntries.coerceAtLeast(1)) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     val oldest = cache.entries.iterator()
                     oldest.next()
                     oldest.remove()
                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             }
@@ -357,6 +380,8 @@ internal class VideoTagFilter(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 failures.remove(bvid)
                 if (now >= circuitOpenUntilMs) {
                     consecutiveRateLimits = 0
@@ -431,7 +456,10 @@ internal class VideoTagFilter(
         const val MAX_FAILURE_ENTRIES = 256
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }

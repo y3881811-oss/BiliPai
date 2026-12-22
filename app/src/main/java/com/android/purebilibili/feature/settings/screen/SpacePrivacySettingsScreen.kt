@@ -28,12 +28,16 @@ import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 @Composable
 internal fun SpacePrivacySettingsScreen(
@@ -135,6 +139,7 @@ internal fun SpacePrivacySettingsContent(
             text = { AppText(stringResource(R.string.w16b_priv_unsaved_desc)) },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = { confirmDiscard = false; onBack() }) { AppText(localizedString(R.string.w9v_menu_discard, "放弃修改")) } },
             dismissButton = { AppTextButton(onClick = { confirmDiscard = false }) { AppText(localizedString(R.string.w11_continue_edit, "继续编辑")) } },
 =======
@@ -145,6 +150,10 @@ internal fun SpacePrivacySettingsContent(
             confirmButton = { AppDialogAction(onClick = { confirmDiscard = false; onBack() }) { AppText(localizedString(R.string.w9v_menu_discard, "放弃修改")) } },
             dismissButton = { AppDialogAction(onClick = { confirmDiscard = false }) { AppText(localizedString(R.string.w11_continue_edit, "继续编辑")) } },
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            confirmButton = { AppDialogAction(onClick = { confirmDiscard = false; onBack() }) { AppText(localizedString(R.string.w9v_menu_discard, "放弃修改")) } },
+            dismissButton = { AppDialogAction(onClick = { confirmDiscard = false }) { AppText(localizedString(R.string.w11_continue_edit, "继续编辑")) } },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
     }
 }

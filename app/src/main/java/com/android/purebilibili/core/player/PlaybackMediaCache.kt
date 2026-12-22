@@ -306,6 +306,7 @@ internal object PlaybackMediaCache {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     ) {
         if (length <= 0L) return
         val cache = getOrCreateCache(context) ?: return
@@ -316,6 +317,8 @@ internal object PlaybackMediaCache {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         entryHead: Boolean = false,
     ) {
         if (length <= 0L) return
@@ -328,11 +331,14 @@ internal object PlaybackMediaCache {
         val cancelableFactory = if (entryHead) upstreamFactory else DataSource.Factory {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             CdnPlaybackDataSource(
                 upstream = upstreamFactory.createDataSource(),
                 background = true,

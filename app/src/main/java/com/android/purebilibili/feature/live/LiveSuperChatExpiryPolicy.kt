@@ -6,12 +6,15 @@ package com.android.purebilibili.feature.live
 internal const val DEFAULT_LIVE_SUPER_CHAT_DURATION_SEC = 60
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 internal fun resolveLiveSuperChatDurationSec(durationSec: Int): Int {
     return durationSec.takeIf { it > 0 } ?: DEFAULT_LIVE_SUPER_CHAT_DURATION_SEC
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal const val SHORT_LIVE_SUPER_CHAT_DURATION_SEC = 5
 private const val SHORT_LIVE_SUPER_CHAT_PRICE = 2
 
@@ -22,9 +25,12 @@ internal fun resolveLiveSuperChatDurationSec(durationSec: Int, price: String = "
     }
     return DEFAULT_LIVE_SUPER_CHAT_DURATION_SEC
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }
 
 internal fun resolveLiveSuperChatEndTime(
@@ -32,6 +38,7 @@ internal fun resolveLiveSuperChatEndTime(
     startTime: Long,
     duration: Int,
     nowEpochSeconds: Long,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 ): Long {
@@ -43,6 +50,8 @@ internal fun resolveLiveSuperChatEndTime(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     price: String = "",
 ): Long {
     if (endTime > 0L) return endTime
@@ -55,9 +64,12 @@ private fun parseLiveSuperChatPrice(price: String): Int? =
     price.trim().removePrefix("¥").removePrefix("￥").toIntOrNull()
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun remainingLiveSuperChatSeconds(
     endTime: Long,
     nowEpochSeconds: Long,

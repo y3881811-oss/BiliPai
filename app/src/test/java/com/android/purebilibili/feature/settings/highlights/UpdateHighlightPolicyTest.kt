@@ -13,8 +13,32 @@ import kotlin.test.assertTrue
 class UpdateHighlightPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
+=======
+    @Test
+    fun upgradeFrom687ShowsSupportFirstAndFeatureHighlightsFor0147() {
+        val upgraded = prepareUpdateHighlights(
+            history = UpdateHighlightHistory(
+                lastVersionCode = 687,
+                pendingIds = emptySet(),
+            ),
+            currentVersionCode = 688,
+            isExistingInstall = true,
+        )
+        val entries = latestReleaseHighlights(688)
+        assertEquals(6, entries.size)
+        assertEquals(entries.size, entries.map { it.id }.distinct().size)
+        assertTrue(entries.all { it.introducedVersionCode == 688 })
+        assertEquals(UpdateHighlightAction.OPEN_DONATE, entries.first().action)
+        assertTrue(entries.drop(1).none { it.action == UpdateHighlightAction.OPEN_DONATE })
+        assertTrue(entries.any { it.id.startsWith("ai_settings_assistant_") })
+        assertTrue(entries.any { it.id.startsWith("dual_engine_filter_") })
+        assertEquals(entries, resolveAutomaticReleaseHighlights(688, upgraded.pendingIds, AppThemeSettings()))
+    }
+
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     @Test
     fun upgradeFrom686ShowsSupportFirstAndFeatureHighlightsFor0146() {
         val upgraded = prepareUpdateHighlights(
@@ -57,7 +81,10 @@ class UpdateHighlightPolicyTest {
         assertEquals(entries, resolveAutomaticReleaseHighlights(686, upgraded.pendingIds, AppThemeSettings()))
     }
 
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     @Test
     fun upgradeFrom682ShowsSupportFirstAndFeatureHighlightsFor0143() {
         val upgraded = prepareUpdateHighlights(
@@ -179,9 +206,12 @@ class UpdateHighlightPolicyTest {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private val feature = updateHighlightCatalog.first { it.id == "cmf_spec_2026" }
 
     @Test
@@ -448,6 +478,7 @@ class UpdateHighlightPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         for (versionCode in listOf(661, 662, 663, 664)) {
 =======
         for (versionCode in listOf(661, 662, 663, 664, 665)) {
@@ -458,6 +489,9 @@ class UpdateHighlightPolicyTest {
 =======
         for (versionCode in listOf(661, 662, 663, 664, 665, 669)) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        for (versionCode in listOf(661, 662, 663, 664, 665, 669)) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val highlights = latestReleaseHighlights(versionCode)
             assertEquals(UpdateHighlightAction.OPEN_DONATE, highlights.first().action)
             assertTrue(highlights.all { it.introducedVersionCode == versionCode })

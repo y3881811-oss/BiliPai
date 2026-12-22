@@ -4,6 +4,7 @@ import android.os.Build
 import com.android.purebilibili.core.ui.adaptive.DeviceThermalTier
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.danmaku.engine.DanmakuRefreshPreference
 import com.android.purebilibili.danmaku.engine.DanmakuRenderLoad
@@ -12,6 +13,10 @@ import com.android.purebilibili.danmaku.engine.DanmakuRenderLoad
 import com.android.purebilibili.danmaku.engine.DanmakuRefreshPreference
 import com.android.purebilibili.danmaku.engine.DanmakuRenderLoad
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.danmaku.engine.DanmakuRefreshPreference
+import com.android.purebilibili.danmaku.engine.DanmakuRenderLoad
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -27,11 +32,14 @@ class DanmakuSurfacePolicyTest {
                 anime4kActive = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 capturePlayerPage = false,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.R,
                 preferCompatibleTextureSurface = false,
@@ -42,6 +50,7 @@ class DanmakuSurfacePolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun `disables independent SurfaceView when incompatible with TextureView, Anime4K, backdrop capture, PiP, or older SDK`() {
 =======
     fun `disables independent SurfaceView when incompatible with TextureView, Anime4K, PiP, or older SDK`() {
@@ -49,10 +58,14 @@ class DanmakuSurfacePolicyTest {
 =======
     fun `disables independent SurfaceView when incompatible with TextureView, Anime4K, PiP, or older SDK`() {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    fun `disables independent SurfaceView when incompatible with TextureView, Anime4K, PiP, or older SDK`() {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         assertFalse(
             shouldUseIndependentDanmakuSurface(
                 useTextureVideoSurface = true,
                 anime4kActive = false,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 capturePlayerPage = false,
@@ -60,6 +73,8 @@ class DanmakuSurfacePolicyTest {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
                 preferCompatibleTextureSurface = false,
@@ -71,11 +86,14 @@ class DanmakuSurfacePolicyTest {
                 anime4kActive = true,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 capturePlayerPage = false,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
                 preferCompatibleTextureSurface = false,
@@ -85,6 +103,7 @@ class DanmakuSurfacePolicyTest {
             shouldUseIndependentDanmakuSurface(
                 useTextureVideoSurface = false,
                 anime4kActive = false,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 capturePlayerPage = true,
@@ -102,6 +121,8 @@ class DanmakuSurfacePolicyTest {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 isInPipMode = true,
                 sdkInt = Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
                 preferCompatibleTextureSurface = false,
@@ -113,11 +134,14 @@ class DanmakuSurfacePolicyTest {
                 anime4kActive = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 capturePlayerPage = false,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.Q,
                 preferCompatibleTextureSurface = false,
@@ -129,11 +153,14 @@ class DanmakuSurfacePolicyTest {
                 anime4kActive = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 capturePlayerPage = false,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.TIRAMISU,
                 preferCompatibleTextureSurface = true,
@@ -149,11 +176,14 @@ class DanmakuSurfacePolicyTest {
                 anime4kActive = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 capturePlayerPage = false,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
                 preferCompatibleTextureSurface = false,
@@ -198,6 +228,7 @@ class DanmakuSurfacePolicyTest {
                 pinnedDisplayRefreshRateHz = 120f,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 preference = com.android.purebilibili.danmaku.engine.DanmakuRefreshPreference.POWER_SAVING,
 =======
                 preference = DanmakuRefreshPreference.POWER_SAVING,
@@ -205,6 +236,9 @@ class DanmakuSurfacePolicyTest {
 =======
                 preference = DanmakuRefreshPreference.POWER_SAVING,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                preference = DanmakuRefreshPreference.POWER_SAVING,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             ),
         )
         assertEquals(
@@ -217,6 +251,7 @@ class DanmakuSurfacePolicyTest {
                 pinnedDisplayRefreshRateHz = 120f,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 preference = com.android.purebilibili.danmaku.engine.DanmakuRefreshPreference.SMOOTH,
 =======
                 preference = DanmakuRefreshPreference.SMOOTH,
@@ -224,6 +259,9 @@ class DanmakuSurfacePolicyTest {
 =======
                 preference = DanmakuRefreshPreference.SMOOTH,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                preference = DanmakuRefreshPreference.SMOOTH,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             ),
         )
         assertEquals(
@@ -292,9 +330,12 @@ class DanmakuSurfacePolicyTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     @Test
     fun `auto preserves even video pacing and smooth ignores jank but respects thermal caps`() {
@@ -349,8 +390,11 @@ class DanmakuSurfacePolicyTest {
         assertEquals(120f, rate(DanmakuRenderLoad.IDLE, DanmakuRefreshPreference.SMOOTH))
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     @Test
     fun `display mode lock holds briefly across pause and releases immediately on hard boundaries`() {
@@ -472,5 +516,8 @@ class DanmakuSurfacePolicyTest {
             )
         )
     }
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }

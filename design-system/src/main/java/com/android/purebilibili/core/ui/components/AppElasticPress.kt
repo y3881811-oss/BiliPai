@@ -47,12 +47,16 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.CoroutineStart
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import kotlinx.coroutines.CoroutineStart
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import kotlinx.coroutines.CoroutineStart
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -166,12 +170,16 @@ fun Modifier.appElasticPress(
     highlightEnabled: Boolean = true,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     immediatePress: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     immediatePress: Boolean = false,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    immediatePress: Boolean = false,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     /** Only true while a caller-owned gesture has consumed the movement. */
     allowConsumedDrag: () -> Boolean = { false },
     /** 退出接管几何时冻结当前反馈，避免再叠加一次松手回弹。 */
@@ -205,6 +213,7 @@ fun Modifier.appElasticPress(
         this
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .pointerInput(elasticState, effectiveDragEnabled) {
 =======
             .pointerInput(elasticState, effectiveDragEnabled, immediatePress) {
@@ -212,6 +221,9 @@ fun Modifier.appElasticPress(
 =======
             .pointerInput(elasticState, effectiveDragEnabled, immediatePress) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            .pointerInput(elasticState, effectiveDragEnabled, immediatePress) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 // Pointer-down starts feedback; Final-pass observation gives native business
                 // gestures first refusal. Multi-touch cancels feedback instead of changing fingers.
                 awaitEachGesture {
@@ -223,6 +235,7 @@ fun Modifier.appElasticPress(
                     elasticState.startPosition = down.position
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     pressJob = scope.launch {
                         press.animateTo(1f, appPressHighlightPressSpec())
                     }
@@ -230,6 +243,8 @@ fun Modifier.appElasticPress(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     // 快速抬手可能早于弹簧首帧，先让触点可见，再继续原有形变。
                     val start = if (immediatePress) CoroutineStart.UNDISPATCHED else CoroutineStart.DEFAULT
                     pressJob = scope.launch(start = start) {
@@ -240,9 +255,12 @@ fun Modifier.appElasticPress(
                         position.snapTo(down.position)
                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     val pointerId = down.id
                     try {
                         while (true) {
@@ -257,6 +275,7 @@ fun Modifier.appElasticPress(
                                     positionJob?.cancel()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     positionJob = scope.launch { position.snapTo(change.position) }
 =======
                                     positionJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
@@ -268,6 +287,11 @@ fun Modifier.appElasticPress(
                                         position.snapTo(change.position)
                                     }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                    positionJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
+                                        position.snapTo(change.position)
+                                    }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 }
                             }
                         }

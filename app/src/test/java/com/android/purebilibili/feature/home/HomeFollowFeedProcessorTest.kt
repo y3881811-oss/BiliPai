@@ -10,12 +10,16 @@ import com.android.purebilibili.data.model.response.DynamicModules
 import com.android.purebilibili.data.model.response.VideoItem
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.serialization.json.Json
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import kotlinx.serialization.json.Json
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import kotlinx.serialization.json.Json
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -25,9 +29,12 @@ class HomeFollowFeedProcessorTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun followCardsRecognizeExclusiveFieldsAndExactServerBadgesWithoutDuplicateLabels() {
         fun labels(payload: String): List<String> {
             val archive = Json.decodeFromString<ArchiveMajor>(payload).copy(bvid = "BV42")
@@ -69,9 +76,12 @@ class HomeFollowFeedProcessorTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun mappingKeepsVideoIdentityAndStatsWhileExcludingBlockedAndNonVideoItems() {
         val archive = ArchiveMajor(aid = "42", bvid = "BV42", duration_text = "01:02:03", stat = ArchiveStat(play = "1.2万", danmaku = "23"))
         val item = DynamicItem(

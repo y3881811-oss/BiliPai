@@ -186,12 +186,16 @@
     <string name="w11_hide_live_rcmd">Hide Live Picks</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w11_hide_charging_exclusive">Hide charging-exclusive dynamics</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     <string name="w11_hide_charging_exclusive">Hide charging-exclusive dynamics</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="w11_hide_charging_exclusive">Hide charging-exclusive dynamics</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w11_filter_keyword_tip">Keyword filters moved to Plugin Center → Content Filter → Shared Blocked Words (check Feed Content).</string>
     <string name="w11_img_load_failed_retry">Failed to load image. Please try again.</string>
     <string name="w11_crop_image">Crop Image</string>
@@ -472,6 +476,7 @@
     <string name="w11_appeal">Appeal</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w11_charging_dynamic_title">Charging-exclusive post</string>
     <string name="w11_charging_dynamic_hint">This is a charging-exclusive post. Charge to view full content.</string>
@@ -482,4 +487,9 @@
     <string name="w11_charging_dynamic_hint">This is a charging-exclusive post. Charge to view full content.</string>
     <string name="w11_dynamic_comments_unsupported">Comments are not supported for this post</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="w11_charging_dynamic_title">Charging-exclusive post</string>
+    <string name="w11_charging_dynamic_hint">This is a charging-exclusive post. Charge to view full content.</string>
+    <string name="w11_dynamic_comments_unsupported">Comments are not supported for this post</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 </resources>

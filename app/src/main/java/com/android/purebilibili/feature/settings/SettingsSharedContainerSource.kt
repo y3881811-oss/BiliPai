@@ -20,20 +20,26 @@ import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.ui.transition.NavigationReturnLanding
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 import com.android.purebilibili.navigation3.SettingsSharedContainerBounds
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.transition.VideoCardSourceLayout
 import com.android.purebilibili.core.ui.transition.sameVideoCardBounds
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 import com.android.purebilibili.navigation3.SettingsSharedContainerBounds
 import com.android.purebilibili.navigation3.SystemWindowControlNeighbors
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlin.math.abs
 
 internal class SettingsSharedContainerOrigin(
@@ -52,6 +58,7 @@ internal class SettingsSharedContainerOrigin(
     var capturedRectInHost: Rect? = null
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     var capturedHostSize: IntSize = IntSize.Zero
     var resolveSourceRectInHost: (() -> Rect?)? = null
     var captureGeneration by mutableIntStateOf(0)
@@ -62,6 +69,8 @@ internal class SettingsSharedContainerOrigin(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     var pressedRectInHost: Rect? = null
     var capturedHostSize: IntSize = IntSize.Zero
     var depthZoomPivot: Offset = Offset(0.5f, 0.5f)
@@ -69,9 +78,12 @@ internal class SettingsSharedContainerOrigin(
     var captureGeneration by mutableIntStateOf(0)
     var releaseCapturedLayer: (() -> Unit)? = null
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     var capturedSourceLayer by mutableStateOf<GraphicsLayer?>(null)
     var capturedSourceBitmap by mutableStateOf<ImageBitmap?>(null)
     var capturedSourceLayerWidth: Float = 0f
@@ -79,6 +91,7 @@ internal class SettingsSharedContainerOrigin(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
     var coverFractionInSource: Rect? = null
@@ -88,6 +101,10 @@ internal class SettingsSharedContainerOrigin(
     var coverFractionInSource: Rect? = null
     var videoCardSourceLayout: VideoCardSourceLayout? = null
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    var coverFractionInSource: Rect? = null
+    var videoCardSourceLayout: VideoCardSourceLayout? = null
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     /** 只允许当前目的地结束这次捕获。来源仍在列表中时，普通重绘不应再次录制。 */
     fun finishNavigationCapture(bounds: SettingsSharedContainerBounds) {
@@ -100,6 +117,7 @@ internal class SettingsSharedContainerOrigin(
         if (sharedBounds != null) return
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         SystemWindowControlNeighbors.clearSharedOrigin(this)
         pressedRectInHost = null
@@ -108,6 +126,10 @@ internal class SettingsSharedContainerOrigin(
         SystemWindowControlNeighbors.clearSharedOrigin(this)
         pressedRectInHost = null
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        SystemWindowControlNeighbors.clearSharedOrigin(this)
+        pressedRectInHost = null
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         captureGeneration = 0
         releaseCapturedLayer?.invoke()
         releaseCapturedLayer = null
@@ -116,11 +138,14 @@ internal class SettingsSharedContainerOrigin(
         capturedSourceLayerHeight = 0f
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         coverFractionInSource = null
         videoCardSourceLayout = null
     }
@@ -177,13 +202,17 @@ internal fun resolveSourceBiasedDepthPivot(
         y = (0.5f + (centerY - 0.5f) * 0.35f).coerceIn(0.25f, 0.75f),
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }
 
 /**
  * 恢复来源节点在宿主坐标系下的静止未裁切矩形。
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
  * 被覆盖父页在过渡期间会围绕宿主中心缩放（> 1f），这里按实测缩放比反算静止落点，
@@ -193,6 +222,9 @@ internal fun resolveSourceBiasedDepthPivot(
 =======
  * 被覆盖父页在过渡期间会围绕景深锚点缩放（> 1f），这里按实测缩放比与真实偏置锚点反算静止落点，
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+ * 被覆盖父页在过渡期间会围绕景深锚点缩放（> 1f），这里按实测缩放比与真实偏置锚点反算静止落点，
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
  * 同时避免卡片按压缩放（< 1f）偏移左上角。
  */
 internal fun resolveUnscaledSharedSourceRectInHost(
@@ -201,12 +233,16 @@ internal fun resolveUnscaledSharedSourceRectInHost(
     hostSize: IntSize,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     pivotFraction: Offset = Offset(0.5f, 0.5f),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     pivotFraction: Offset = Offset(0.5f, 0.5f),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    pivotFraction: Offset = Offset(0.5f, 0.5f),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ): Rect? {
     if (!coordinates.isAttached) return null
     val width = coordinates.size.width.toFloat()
@@ -214,6 +250,7 @@ internal fun resolveUnscaledSharedSourceRectInHost(
     if (width <= 1f || height <= 1f) return null
     val p0 = coordinates.localToRoot(Offset.Zero)
     val p1 = coordinates.localToRoot(Offset(width, height))
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -225,6 +262,8 @@ private fun restingSharedSourceRect(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     return restingSharedSourceRect(p0, p1, width, height, hostOrigin, hostSize, pivotFraction)
 }
 
@@ -239,15 +278,19 @@ internal fun pressedSharedSourceRect(rest: Rect, visual: Offset): Rect? {
 
 internal fun restingSharedSourceRect(
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     p0: Offset,
     p1: Offset,
     width: Float,
     height: Float,
     hostOrigin: Offset,
     hostSize: IntSize,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 ): Rect {
@@ -263,6 +306,8 @@ internal fun restingSharedSourceRect(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     pivotFraction: Offset = Offset(0.5f, 0.5f),
 ): Rect {
     val centerInRoot = Offset((p0.x + p1.x) * 0.5f, (p0.y + p1.y) * 0.5f)
@@ -276,9 +321,12 @@ internal fun restingSharedSourceRect(
             (centerInRoot.x - pivotInRootX) / scaleX + hostSize.width * px,
             (centerInRoot.y - pivotInRootY) / scaleX + hostSize.height * py,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
     } else {
         centerInRoot - hostOrigin
@@ -336,12 +384,15 @@ internal fun isSettingsSharedContainerAvailableInHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val visible = boundsInRoot.translate(-hostOrigin)
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         // 父层放大可将仅露出一部分的卡片完全推出窗口。仅在放大时用静止落点，
         // 普通滚动仍服从列表和祖先的真实裁切。
         val visible = if (isParentZoomed && unscaledRestingRectInHost != null) {
@@ -349,11 +400,14 @@ internal fun isSettingsSharedContainerAvailableInHost(
         } else boundsInRoot.translate(-hostOrigin)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         return minOf(visible.right, hostSize.width.toFloat()) - maxOf(visible.left, 0f) > 1f &&
             minOf(visible.bottom, hostSize.height.toFloat()) - maxOf(visible.top, 0f) > 1f
     }
@@ -375,9 +429,12 @@ internal fun isSettingsSharedContainerAvailableInHost(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 内容卡片有完整录制像素时允许部分可见；设置行保留完整可见要求。 */
 internal fun resolveSettingsContainerCaptureBounds(
     boundsInRoot: Rect?,
@@ -402,9 +459,12 @@ internal fun resolveSettingsContainerCaptureBounds(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal class SettingsSharedContainerSources(
     private val allowPartial: Boolean = false,
 ) {
@@ -415,11 +475,14 @@ internal class SettingsSharedContainerSources(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun detachedOrigin(owner: BiliPaiNavKey, identity: Any): SettingsSharedContainerOrigin? =
         sources.values.singleOrNull {
             it.owner == owner && it.sourceIdentity == identity && it.coordinates?.isAttached != true
@@ -427,19 +490,25 @@ internal class SettingsSharedContainerSources(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
     fun isAvailable(coordinates: LayoutCoordinates): Boolean {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun isAvailable(
         coordinates: LayoutCoordinates,
         pivotFraction: Offset = Offset(0.5f, 0.5f),
     ): Boolean {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         if (!coordinates.isAttached || coordinates.size.width <= 1 || coordinates.size.height <= 1 ||
             hostSize.width <= 1 || hostSize.height <= 1
         ) return false
@@ -451,6 +520,7 @@ internal class SettingsSharedContainerSources(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val restingRect = if (!allowPartial && isParentZoomed) {
             resolveUnscaledSharedSourceRectInHost(coordinates, hostOrigin, hostSize)
 =======
@@ -458,10 +528,13 @@ internal class SettingsSharedContainerSources(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         // 部分可见的列表卡片只补偿宿主边缘的缩放，不绕过嵌套列表在宿主内部的裁切。
         val atHostEdge = p0.x <= hostOrigin.x || p0.y <= hostOrigin.y ||
             p1.x >= hostOrigin.x + hostSize.width || p1.y >= hostOrigin.y + hostSize.height
         val restingRect = if (isParentZoomed && (!allowPartial || atHostEdge)) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             restingSharedSourceRect(p0, p1, width, coordinates.size.height.toFloat(), hostOrigin, hostSize)
@@ -469,6 +542,8 @@ internal class SettingsSharedContainerSources(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             restingSharedSourceRect(
                 p0,
                 p1,
@@ -479,9 +554,12 @@ internal class SettingsSharedContainerSources(
                 pivotFraction,
             )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         } else null
         return isSettingsSharedContainerAvailableInHost(
             boundsInRoot = visibleBounds,
@@ -499,6 +577,7 @@ internal class SettingsSharedContainerSources(
         val coordinates = origin.coordinates
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (coordinates != null && coordinates.isAttached) {
             origin.radiusUpdater?.invoke(coordinates)
             origin.capturedRectInHost = resolveUnscaledSharedSourceRectInHost(coordinates, hostOrigin, hostSize)
@@ -512,6 +591,8 @@ internal class SettingsSharedContainerSources(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         origin.pressedRectInHost = null
         if (coordinates != null && coordinates.isAttached) {
             origin.radiusUpdater?.invoke(coordinates)
@@ -535,9 +616,12 @@ internal class SettingsSharedContainerSources(
                 resolveUnscaledSharedSourceRectInHost(it, hostOrigin, hostSize, origin.depthZoomPivot)
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val validated = resolveValidatedSharedSourceRectInHost(
                 liveRect = live,
                 capturedRect = origin.capturedRectInHost,
@@ -552,6 +636,7 @@ internal class SettingsSharedContainerSources(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         origin.available = coordinates != null && isAvailable(coordinates)
 =======
         origin.available = coordinates != null && isAvailable(coordinates, origin.depthZoomPivot)
@@ -559,6 +644,9 @@ internal class SettingsSharedContainerSources(
 =======
         origin.available = coordinates != null && isAvailable(coordinates, origin.depthZoomPivot)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        origin.available = coordinates != null && isAvailable(coordinates, origin.depthZoomPivot)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         if (origin.available) {
             origin.captureGeneration += 1
             sources[target] = origin

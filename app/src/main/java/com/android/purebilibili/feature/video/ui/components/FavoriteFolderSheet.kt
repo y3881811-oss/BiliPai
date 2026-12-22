@@ -41,12 +41,16 @@ import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -245,6 +249,7 @@ fun CreateFolderDialog(
         confirmButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppButton(
 =======
             AppDialogAction(
@@ -252,6 +257,9 @@ fun CreateFolderDialog(
 =======
             AppDialogAction(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            AppDialogAction(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 onClick = {
                     if (title.isNotBlank()) {
                         onConfirm(title, intro, isPrivate)
@@ -265,6 +273,7 @@ fun CreateFolderDialog(
         dismissButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss) {
 =======
             AppDialogAction(onClick = onDismiss) {
@@ -272,6 +281,9 @@ fun CreateFolderDialog(
 =======
             AppDialogAction(onClick = onDismiss) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            AppDialogAction(onClick = onDismiss) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 AppText(stringResource(R.string.w10v_cancel))
             }
         }

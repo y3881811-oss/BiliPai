@@ -3,6 +3,7 @@ package com.android.purebilibili.feature.video.ui.pager
 import androidx.compose.animation.AnimatedVisibility
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
@@ -13,6 +14,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.RepeatMode
@@ -44,14 +47,18 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.MaterialTheme
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 import androidx.compose.ui.Modifier
@@ -65,6 +72,8 @@ import com.android.purebilibili.R
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -95,9 +104,12 @@ import com.android.purebilibili.feature.video.ui.section.formatPinchZoomRestoreL
 import com.android.purebilibili.feature.video.ui.section.shouldShowLongPressSpeedHintCloseButton
 import top.yukonga.miuix.kmp.blur.Backdrop
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 internal const val PORTRAIT_MAX_CACHED_PAGE_METADATA = 160
 
@@ -170,12 +182,16 @@ internal fun PortraitZoomResetPill(
     modifier: Modifier = Modifier,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     showScaleBadge: Boolean = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     showScaleBadge: Boolean = true,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    showScaleBadge: Boolean = true,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ) {
     AnimatedVisibility(
         visible = visible,
@@ -188,12 +204,15 @@ internal fun PortraitZoomResetPill(
         val currentScale by rememberUpdatedState(scale)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val percent by remember { derivedStateOf { (currentScale() * 100f).toInt().coerceAtLeast(100) } }
         AppText(
             text = stringResource(R.string.w10v_zoom_reset_pct_fmt, percent),
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val context = LocalContext.current
         val label by remember(showScaleBadge, context) {
             derivedStateOf {
@@ -207,9 +226,12 @@ internal fun PortraitZoomResetPill(
         AppText(
             text = label,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             color = Color.White,
             fontSize = 12.sp,
             modifier = Modifier
@@ -222,9 +244,12 @@ internal fun PortraitZoomResetPill(
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 /**
  * 竖屏流长按倍速顶部胶囊（支持液态玻璃/原生两条路径及横滑调速刻度尺）。
@@ -415,6 +440,9 @@ internal fun PortraitLongPressSpeedFeedback(
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120

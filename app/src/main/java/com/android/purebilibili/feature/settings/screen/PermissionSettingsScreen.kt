@@ -52,16 +52,20 @@ import androidx.lifecycle.Lifecycle
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.lifecycle.LifecycleEventObserver
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.core.app.NotificationManagerCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -69,6 +73,8 @@ import kotlinx.coroutines.withContext
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 /**
  *  权限管理页面
@@ -142,6 +148,7 @@ fun PermissionSettingsContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 alwaysGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
 =======
                 customCheck = { NotificationManagerCompat.from(it).areNotificationsEnabled() }
@@ -152,6 +159,9 @@ fun PermissionSettingsContent(
 =======
                 customCheck = { NotificationManagerCompat.from(it).areNotificationsEnabled() }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                customCheck = { NotificationManagerCompat.from(it).areNotificationsEnabled() }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             ),
             PermissionInfo(
                 nameResId = R.string.permission_background_service,
@@ -203,6 +213,7 @@ fun PermissionSettingsContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun refreshPermissionStates() {
         permissionStates = permissions.associate { info ->
             info.permission to if (info.alwaysGranted) {
@@ -227,6 +238,8 @@ fun PermissionSettingsContent(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(lifecycleOwner, permissions, context) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -240,11 +253,14 @@ fun PermissionSettingsContent(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val scrollState = rememberScrollState()
     StatusBarScrollableContent(scrollState)
     Column(
@@ -274,6 +290,7 @@ fun PermissionSettingsContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             isGranted = permissionStates[info.permission] ?: false,
                             onOpenSettings = { openAppSettings(context) },
 =======
@@ -281,6 +298,8 @@ fun PermissionSettingsContent(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             isGranted = permissionStates[info.permission],
                             onOpenSettings = {
                                 if (info.nameResId == R.string.permission_notifications) openSystemNotificationSettings(context)
@@ -288,11 +307,14 @@ fun PermissionSettingsContent(
                             },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         )
                     }
                 }
@@ -348,6 +370,7 @@ private fun PermissionItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     isGranted: Boolean,
 =======
     isGranted: Boolean?,
@@ -358,6 +381,9 @@ private fun PermissionItem(
 =======
     isGranted: Boolean?,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    isGranted: Boolean?,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     onOpenSettings: (() -> Unit)?
 ) {
     val permissionIcon = rememberSettingsVector(info.iconResId)
@@ -421,6 +447,7 @@ private fun PermissionItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (isGranted) {
 =======
         if (isGranted == true) {
@@ -431,12 +458,16 @@ private fun PermissionItem(
 =======
         if (isGranted == true) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        if (isGranted == true) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             AppIcon(
                 rememberSettingsVector(R.drawable.ph_check_circle_24, R.drawable.ms_check_circle_outline_24),
                 contentDescription = grantedLabel,
                 tint = grantedTint,
                 modifier = Modifier.size(22.dp)
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -450,6 +481,9 @@ private fun PermissionItem(
 =======
         } else if (isGranted == false) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        } else if (isGranted == false) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             // 未授权时显示红色的 X
             AppIcon(
                 rememberSettingsVector(R.drawable.ph_x_circle_24, R.drawable.ms_cancel_24),
@@ -472,12 +506,15 @@ private fun openAppSettings(context: Context) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     context.startActivity(intent)
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     try {
         context.startActivity(intent)
     } catch (_: android.content.ActivityNotFoundException) {
@@ -497,9 +534,12 @@ internal fun openSystemNotificationSettings(context: Context) {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }

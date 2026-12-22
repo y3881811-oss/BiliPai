@@ -50,9 +50,12 @@ internal class VideoActionCountRequests {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun shouldAnimateVideoActionActivation(
     wasActive: Boolean,
     isActive: Boolean,
@@ -62,9 +65,12 @@ internal fun shouldAnimateVideoActionActivation(
 ): Boolean = !wasActive && isActive && !reducedMotion && request != 0 && request != consumedRequest
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun shouldAnimateVideoActionCountChange(
     before: String,
     after: String,

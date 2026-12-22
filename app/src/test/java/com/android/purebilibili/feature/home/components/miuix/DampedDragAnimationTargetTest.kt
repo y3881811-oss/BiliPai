@@ -9,12 +9,16 @@ import kotlin.test.assertTrue
 import androidx.compose.runtime.BroadcastFrameClock
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.snapshots.Snapshot
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.compose.runtime.snapshots.Snapshot
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.runtime.snapshots.Snapshot
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.geometry.Offset
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -249,12 +253,16 @@ class DampedDragAnimationTargetTest {
                 clock.sendFrame((frame + 90) * 16_000_000L)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                Snapshot.sendApplyNotifications()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 testScheduler.runCurrent()
                 assertTrue(animation.scaleX >= 1f)
                 assertTrue(animation.scaleY >= 1f)
@@ -277,12 +285,16 @@ class DampedDragAnimationTargetTest {
                 clock.sendFrame(frame * 16_000_000L)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                Snapshot.sendApplyNotifications()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 testScheduler.runCurrent()
                 peak = maxOf(peak, animation.scaleX)
             }
@@ -314,12 +326,16 @@ class DampedDragAnimationTargetTest {
                 clock.sendFrame(frame * 16_000_000L)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                Snapshot.sendApplyNotifications()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 testScheduler.runCurrent()
             }
             assertEquals(1f, animation.value, 0.001f)
@@ -341,12 +357,16 @@ class DampedDragAnimationTargetTest {
                 clock.sendFrame(frame * 16_000_000L)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                Snapshot.sendApplyNotifications()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 testScheduler.runCurrent()
                 peak = maxOf(peak, animation.scaleX)
             }
@@ -467,9 +487,12 @@ class DampedDragAnimationTargetTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     @Test
     fun `horizontal dock drag ignores tap jitter and cancels on vertical-dominant movement`() {
@@ -564,7 +587,10 @@ class DampedDragAnimationTargetTest {
         assertEquals(Offset(42f, 26f), highlight.currentPosition)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }

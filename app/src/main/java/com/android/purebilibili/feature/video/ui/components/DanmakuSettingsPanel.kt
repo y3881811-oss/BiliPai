@@ -82,12 +82,16 @@ import com.android.purebilibili.core.ui.ContainerLevel
 import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 
 enum class DanmakuSettingsPanelAnchor {
@@ -1327,6 +1331,7 @@ private fun DanmakuBlockManagerDialog(
             confirmButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = {
 =======
                 AppDialogAction(onClick = {
@@ -1334,10 +1339,14 @@ private fun DanmakuBlockManagerDialog(
 =======
                 AppDialogAction(onClick = {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(onClick = {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     updateCurrentRules { rules -> rules.filterIndexed { ruleIndex, _ -> ruleIndex != index } }
                     pendingDeleteIndex = null
                 }) { AppText(stringResource(R.string.common_confirm)) }
             },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             dismissButton = { AppTextButton(onClick = { pendingDeleteIndex = null }) { AppText(stringResource(R.string.common_cancel)) } },
@@ -1347,6 +1356,9 @@ private fun DanmakuBlockManagerDialog(
 =======
             dismissButton = { AppDialogAction(onClick = { pendingDeleteIndex = null }) { AppText(stringResource(R.string.common_cancel)) } },
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            dismissButton = { AppDialogAction(onClick = { pendingDeleteIndex = null }) { AppText(stringResource(R.string.common_cancel)) } },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
     }
     pendingEditIndex?.let { index ->
@@ -1357,6 +1369,7 @@ private fun DanmakuBlockManagerDialog(
             confirmButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = {
 =======
                 AppDialogAction(onClick = {
@@ -1364,6 +1377,9 @@ private fun DanmakuBlockManagerDialog(
 =======
                 AppDialogAction(onClick = {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(onClick = {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     val candidate = editRuleValue.trim()
                     val normalized = if (selectedTabIndex == 1) normalizeDanmakuRegexManagerInput(candidate) ?: candidate else candidate
                     if (candidate.isBlank() || normalized == currentRules.getOrNull(index)) {
@@ -1376,6 +1392,7 @@ private fun DanmakuBlockManagerDialog(
             },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             dismissButton = { AppTextButton(onClick = { pendingEditIndex = null }) { AppText(stringResource(R.string.common_cancel)) } },
 =======
             dismissButton = { AppDialogAction(onClick = { pendingEditIndex = null }) { AppText(stringResource(R.string.common_cancel)) } },
@@ -1383,6 +1400,9 @@ private fun DanmakuBlockManagerDialog(
 =======
             dismissButton = { AppDialogAction(onClick = { pendingEditIndex = null }) { AppText(stringResource(R.string.common_cancel)) } },
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            dismissButton = { AppDialogAction(onClick = { pendingEditIndex = null }) { AppText(stringResource(R.string.common_cancel)) } },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
     }
 
@@ -1420,6 +1440,7 @@ private fun DanmakuBlockManagerDialog(
             confirmButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppButton(
 =======
                 AppDialogAction(
@@ -1427,6 +1448,9 @@ private fun DanmakuBlockManagerDialog(
 =======
                 AppDialogAction(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     onClick = {
                         keywordRules = (keywordRules + sections.keywordRules).distinct()
                         regexRules = (regexRules + sections.regexRules).distinct()
@@ -1441,6 +1465,7 @@ private fun DanmakuBlockManagerDialog(
             dismissButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { pendingImportResult = null }) {
 =======
                 AppDialogAction(onClick = { pendingImportResult = null }) {
@@ -1448,6 +1473,9 @@ private fun DanmakuBlockManagerDialog(
 =======
                 AppDialogAction(onClick = { pendingImportResult = null }) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(onClick = { pendingImportResult = null }) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     AppText(stringResource(R.string.common_cancel))
                 }
             }

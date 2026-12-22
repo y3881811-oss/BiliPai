@@ -179,6 +179,7 @@ internal suspend fun prewarmNextContinuationPlayback(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             prefetchEntryPlaybackHead(appContext, headTargets)
 =======
             prefetchEntryPlaybackHead(appContext, headTargets, entryHead = false)
@@ -189,6 +190,9 @@ internal suspend fun prewarmNextContinuationPlayback(
 =======
             prefetchEntryPlaybackHead(appContext, headTargets, entryHead = false)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            prefetchEntryPlaybackHead(appContext, headTargets, entryHead = false)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
         Logger.d(
             "NextContinuationPrewarm",

@@ -2,12 +2,16 @@ package com.Android.purebilibili.feature.video
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.SettingsManager
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.store.SettingsManager
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.store.SettingsManager
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -68,9 +72,12 @@ class VideoStatsActionsLayoutUiTest {
                             VideoTitleWithDesc(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 headerSettings = SettingsManager.VideoDetailHeaderSettings(
                                     showCommentCount = true,
                                     showOnlineCount = true,
@@ -79,9 +86,12 @@ class VideoStatsActionsLayoutUiTest {
                                 ),
                                 showOnlineCount = true,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 info = ViewInfo(
                                     bvid = "stats-actions", title = "统计与操作入口",
                                     pubdate = 1_793_588_400L,
@@ -112,12 +122,16 @@ class VideoStatsActionsLayoutUiTest {
                     Triple(360, 1.5f, "99.9万人正在看"),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     Triple(380, 1f, "1人正在看"),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                     Triple(380, 1f, "1人正在看"),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    Triple(380, 1f, "1人正在看"),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     Triple(840, 1f, "0人正在看"),
                 )) {
                     for ((ai, note) in listOf(true to true, true to false, false to true)) {
@@ -133,6 +147,7 @@ class VideoStatsActionsLayoutUiTest {
                         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         rule.runOnIdle { online.value = count }
                         val countBounds = rule.onNodeWithText(count, useUnmergedTree = true)
                             .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
@@ -142,6 +157,8 @@ class VideoStatsActionsLayoutUiTest {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         val publishText = FormatUtils.formatPrecisePublishTime(timestampSeconds = 1_793_588_400L)
                         val publishBefore = rule.onNodeWithText(publishText, useUnmergedTree = true)
                             .fetchSemanticsNode().boundsInRoot
@@ -154,9 +171,12 @@ class VideoStatsActionsLayoutUiTest {
                             assertEquals("Short count must not move the date", publishBefore, publishBounds)
                         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         for (label in labels) {
                             val action = rule.onNodeWithContentDescription(label).assertIsDisplayed()
                             val actionBounds = action.fetchSemanticsNode().boundsInRoot

@@ -4,12 +4,16 @@ import java.io.IOException
 import java.security.KeyStore
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import javax.net.ssl.HostnameVerifier
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import javax.net.ssl.HostnameVerifier
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import javax.net.ssl.HostnameVerifier
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import javax.net.ssl.SSLContext
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
@@ -19,17 +23,23 @@ import com.android.purebilibili.core.util.coreDataLocalizedString
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private val defaultStrictHostnameVerifier: HostnameVerifier by lazy {
     OkHttpClient.Builder().build().hostnameVerifier
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** Authorization must not inherit the general client's Debug trust-all configuration. */
 fun createQrAuthorizationClient(base: OkHttpClient): OkHttpClient {
     val factory = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm())
@@ -40,6 +50,7 @@ fun createQrAuthorizationClient(base: OkHttpClient): OkHttpClient {
         .sslSocketFactory(context.socketFactory, trustManager)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         .hostnameVerifier(OkHttpClient().hostnameVerifier)
 =======
         .hostnameVerifier(defaultStrictHostnameVerifier)
@@ -47,6 +58,9 @@ fun createQrAuthorizationClient(base: OkHttpClient): OkHttpClient {
 =======
         .hostnameVerifier(defaultStrictHostnameVerifier)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        .hostnameVerifier(defaultStrictHostnameVerifier)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         .retryOnConnectionFailure(false)
         .followRedirects(false)
         .followSslRedirects(false)

@@ -35,6 +35,7 @@ internal fun <T> glassDockHorizontalMorphSpring(
     expanding: Boolean,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): SpringSpec<T> = if (!glassEnabled) {
     bottomBarSearchMorphSpring()
 } else {
@@ -42,6 +43,8 @@ internal fun <T> glassDockHorizontalMorphSpring(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     visibilityThreshold: T? = null,
 ): SpringSpec<T> = if (!glassEnabled) {
     bottomBarSearchMorphSpring(visibilityThreshold)
@@ -49,9 +52,12 @@ internal fun <T> glassDockHorizontalMorphSpring(
     (if (expanding) GlassMorphSprings.DockExpandX else GlassMorphSprings.DockCollapseX)
         .asComposeSpring(visibilityThreshold)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }
 
 /** 液态玻璃底栏垂直轴（播放条上浮/落槽）默认弹簧；收起略慢于水平轴，展开略快于水平轴以形成自然弧线。 */
@@ -61,6 +67,7 @@ internal fun <T> glassDockVerticalMorphSpring(
     expanding: Boolean,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): SpringSpec<T> = if (!glassEnabled) {
     bottomBarSearchMorphSpring()
 } else {
@@ -68,6 +75,8 @@ internal fun <T> glassDockVerticalMorphSpring(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     visibilityThreshold: T? = null,
 ): SpringSpec<T> = if (!glassEnabled) {
     bottomBarSearchMorphSpring(visibilityThreshold)
@@ -75,9 +84,12 @@ internal fun <T> glassDockVerticalMorphSpring(
     (if (expanding) GlassMorphSprings.DockExpandY else GlassMorphSprings.DockCollapseY)
         .asComposeSpring(visibilityThreshold)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }
 
 /** 两行收为一行时先按外壳方向选节奏；同一行内再由搜索框展开方向决定。 */

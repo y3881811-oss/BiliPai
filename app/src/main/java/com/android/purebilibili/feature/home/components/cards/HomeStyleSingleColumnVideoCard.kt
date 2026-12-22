@@ -9,11 +9,14 @@ import com.android.purebilibili.core.ui.adaptive.adaptiveExternalTextDragSource
 import com.android.purebilibili.core.ui.adaptive.buildVideoDragShareText
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.VideoStatusBadges
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.components.wallpaperAwareMediaCardBackground
 import com.android.purebilibili.core.ui.AppContentColors
 
@@ -25,12 +28,16 @@ import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.foundation.background
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.systemGestureExclusion
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.compose.foundation.systemGestureExclusion
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.foundation.systemGestureExclusion
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.components.appActionClickable
 import com.android.purebilibili.core.ui.components.appActionWithFeedback
 import com.android.purebilibili.core.ui.components.appCombinedClickable
@@ -67,11 +74,14 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.layout.onVisibilityChanged
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -83,12 +93,15 @@ import androidx.compose.ui.unit.dp
 import coil3.request.ImageRequest
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.LocalAnimatedVisibilityScope
 import com.android.purebilibili.core.ui.LocalSharedTransitionScope
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.FeedTitleHierarchy
 import com.android.purebilibili.core.ui.feedContentTypography
 import com.android.purebilibili.core.ui.AppShapes
@@ -110,12 +123,16 @@ import com.android.purebilibili.core.util.homeCoverDecodePolicy
 import com.android.purebilibili.core.util.CardPositionManager
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.VideoCardPixelOwner
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.util.VideoCardPixelOwner
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.util.VideoCardPixelOwner
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.transition.videoCardSourceBoundsInRoot
 import com.android.purebilibili.core.util.FormatUtils
 import com.android.purebilibili.core.util.HapticType
@@ -123,11 +140,14 @@ import com.android.purebilibili.core.util.rememberHapticFeedback
 import com.android.purebilibili.data.model.response.VideoItem
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.plugin.rememberSponsorFeedBadgeLabel
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.feature.home.resolveHomeCoverRequestSpec
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MoreVert
@@ -160,6 +180,7 @@ internal fun HomeStyleSingleColumnVideoCard(
     cardCornerRadiusDp: Int? = null,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ) {
     val lfmtContext = androidx.compose.ui.platform.LocalContext.current
     val context = LocalContext.current
@@ -167,14 +188,19 @@ internal fun HomeStyleSingleColumnVideoCard(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     coverAspectRatio: Float = com.android.purebilibili.core.ui.videoCardCoverAspectRatio(),
 ) {
     val lfmtContext = androidx.compose.ui.platform.LocalContext.current
     val context = LocalContext.current
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val premiumBadgeLabel = remember(
         video.rights, video.isChargingArc, video.isUpowerExclusive,
         video.isUpowerExclusiveWithQa, video.elecArcType, video.chargingPay,
@@ -195,6 +221,7 @@ internal fun HomeStyleSingleColumnVideoCard(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     var cardVisibleInWindow by remember(video.bvid, video.aid) { mutableStateOf(false) }
     val publishTimeText = rememberVideoCardPublishTimeText(
         video,
@@ -203,15 +230,20 @@ internal fun HomeStyleSingleColumnVideoCard(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val cardVisibility = rememberVideoCardVisibility(video.bvid, video.cid)
     val publishTimeText = rememberVideoCardPublishTimeText(
         video,
         showPublishTime || replaceOwnerWithPublishTime,
         rememberCardImageWorkAllowed(cardVisibility),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     )
     val isLongPressEnabled = com.android.purebilibili.core.ui.LocalVideoCardLongPressEnabled.current
     val contentTypography = horizontalVideoCardTypography()
@@ -225,6 +257,7 @@ internal fun HomeStyleSingleColumnVideoCard(
         with(density) { configuration.screenHeightDp.dp.toPx() }
     }
     val latestOnClick = rememberUpdatedState(onClick)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     val clickScope = rememberCoroutineScope()
@@ -254,15 +287,20 @@ internal fun HomeStyleSingleColumnVideoCard(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val clickIdentity = remember(video.bvid, video.cid, sourceRoute) { Any() }
     val currentIdentity = rememberUpdatedState(clickIdentity)
     val clickScope = rememberCoroutineScope()
     var forcedTransitionOwner by remember(clickIdentity) { mutableStateOf<VideoCardPixelOwner?>(null) }
     val effectiveTransitionEnabled = transitionEnabled || forcedTransitionOwner != null
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     // 只保存坐标引用，滚动时不计算全局矩形；点击时读取当前布局，适用于所有材质。
     val cardCoordinates = remember { object { var value: LayoutCoordinates? = null } }
     val coverCoordinates = remember { object { var value: LayoutCoordinates? = null } }
@@ -280,6 +318,7 @@ internal fun HomeStyleSingleColumnVideoCard(
     )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val useCardShellSharedBounds = shouldUseVideoCardShellSharedBounds(
         sourceRoute = sourceRoute,
         transitionEnabled = sharedReady,
@@ -291,10 +330,14 @@ internal fun HomeStyleSingleColumnVideoCard(
 =======
     val coverRequestSpec = remember(densityValue, useLowQualityCover, coverAspectRatio) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val coverRequestSpec = remember(densityValue, useLowQualityCover, coverAspectRatio) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         resolveHomeCoverRequestSpec(
             cardWidthDp = HORIZONTAL_VIDEO_CARD_COVER_WIDTH_DP.toFloat(),
             density = densityValue,
             useLowQualityCover = useLowQualityCover,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             coverAspectRatio = HORIZONTAL_VIDEO_CARD_COVER_ASPECT_RATIO,
@@ -305,6 +348,8 @@ internal fun HomeStyleSingleColumnVideoCard(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             coverAspectRatio = coverAspectRatio,
         )
     }
@@ -316,9 +361,12 @@ internal fun HomeStyleSingleColumnVideoCard(
         }
         coverRequestSpec.resolveUrl(rawCoverUrl)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
     val stationaryCoverCacheKey = remember(stationaryCoverUrl, coverRequestSpec) {
         "${stationaryCoverUrl}_${coverRequestSpec.cacheKeySuffix}"
@@ -335,6 +383,7 @@ internal fun HomeStyleSingleColumnVideoCard(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val continueNavigation: () -> Unit = {
         if (sharedTransitionEnabled && !transitionEnabled) {
             forceSharedTransitionForClick = true
@@ -344,6 +393,8 @@ internal fun HomeStyleSingleColumnVideoCard(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val continueNavigation: () -> Unit = navigate@{
         if (currentIdentity.value !== clickIdentity) return@navigate
         val owner = CardPositionManager.lastClickedVideoPixelOwner
@@ -360,9 +411,12 @@ internal fun HomeStyleSingleColumnVideoCard(
                     return@launch
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 latestOnClick.value()
             }
         } else {
@@ -378,6 +432,7 @@ internal fun HomeStyleSingleColumnVideoCard(
             ?: run {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 continueNavigation()
 =======
                 // 无可用来源时直接打开，不能等待另一张卡的共享边界。
@@ -387,6 +442,10 @@ internal fun HomeStyleSingleColumnVideoCard(
                 // 无可用来源时直接打开，不能等待另一张卡的共享边界。
                 latestOnClick.value()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                // 无可用来源时直接打开，不能等待另一张卡的共享边界。
+                latestOnClick.value()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 return@appActionWithFeedback
             }
         val bounds = coordinates.videoCardSourceBoundsInRoot()
@@ -439,6 +498,7 @@ internal fun HomeStyleSingleColumnVideoCard(
         compactPartition = compactPartition,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         coverShapeOverride = overrideShape,
         modifier = modifier
             .padding(vertical = if (compactPartition) 0.dp else HORIZONTAL_VIDEO_CARD_VERTICAL_PADDING_DP.dp)
@@ -448,15 +508,20 @@ internal fun HomeStyleSingleColumnVideoCard(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         coverAspectRatio = coverAspectRatio,
         coverShapeOverride = overrideShape,
         modifier = modifier
             .padding(vertical = if (compactPartition) 0.dp else HORIZONTAL_VIDEO_CARD_VERTICAL_PADDING_DP.dp)
             .then(cardVisibility.observerModifier)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             .adaptiveCardHoverEffect(shape = cardShape)
             .onPlaced { coordinates ->
                 cardCoordinates.value = coordinates
@@ -503,6 +568,7 @@ internal fun HomeStyleSingleColumnVideoCard(
                 contentDescription = null,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 contentScale = ContentScale.Crop,
 =======
                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
@@ -510,10 +576,14 @@ internal fun HomeStyleSingleColumnVideoCard(
 =======
                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 modifier = Modifier.fillMaxSize(),
             )
         },
         coverOverlayContent = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             VideoStatusBadges(
@@ -529,6 +599,11 @@ internal fun HomeStyleSingleColumnVideoCard(
                 video = video,
                 premiumBadgeLabel = premiumBadgeLabel,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            VideoCardStatusBadges(
+                video = video,
+                premiumBadgeLabel = premiumBadgeLabel,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 modifier = Modifier.align(Alignment.TopEnd).padding(AppSpacingTokens.ExtraSmall),
             )
             if (historyProgressState.showProgressBar) {
@@ -707,12 +782,16 @@ internal fun HomeStyleSingleColumnVideoCard(
                             .size(29.dp)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             .systemGestureExclusion()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                             .systemGestureExclusion()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                            .systemGestureExclusion()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             .clip(CircleShape)
                             .let { mod ->
                                 val moreActionsDesc = stringResource(R.string.w8h_more_actions)

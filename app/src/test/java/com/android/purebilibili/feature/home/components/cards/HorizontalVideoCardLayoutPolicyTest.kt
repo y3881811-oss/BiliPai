@@ -21,11 +21,14 @@ class HorizontalVideoCardLayoutPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun minimumHeightAccommodatesSelectedCoverAndLargeText() {
         assertEquals(105f, resolveHorizontalVideoCardMinimumHeightDp(1f, 4f / 3f))
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun horizontalAspectRatio_followsGlobalRatioUnlessExplicitOverrideIsProvided() {
         assertEquals(16f / 10f, HORIZONTAL_VIDEO_CARD_COVER_ASPECT_RATIO, absoluteTolerance = 0.0001f)
         assertEquals(16f / 10f, resolveHorizontalVideoCardAspectRatio(null, 16f / 10f), absoluteTolerance = 0.0001f)
@@ -47,18 +50,24 @@ class HorizontalVideoCardLayoutPolicyTest {
     fun minimumHeightAccommodatesSelectedCoverAndLargeText() {
         assertEquals(92f, resolveHorizontalVideoCardMinimumHeightDp(1f, 4f / 3f), absoluteTolerance = 0.01f)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         assertEquals(90f, resolveHorizontalVideoCardMinimumHeightDp(1f, 16f / 10f))
         assertEquals(90f, resolveHorizontalVideoCardMinimumHeightDp(1f, 16f / 9f))
         assertEquals(180f, resolveHorizontalVideoCardMinimumHeightDp(2f, 4f / 3f))
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     @Test
     fun fourByThreeHorizontalCoverWidthCapsHeightWithoutShrinkingWideRatios() {
@@ -69,7 +78,10 @@ class HorizontalVideoCardLayoutPolicyTest {
         assertEquals(138f * (4f / 3f), resolveHorizontalVideoCoverWidthDp(700f, 4f / 3f), absoluteTolerance = 0.01f)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }

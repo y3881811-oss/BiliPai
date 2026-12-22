@@ -3,12 +3,16 @@ package com.android.purebilibili.core.store.player
 import android.content.Context
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.datastore.preferences.core.Preferences
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.datastore.preferences.core.Preferences
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.datastore.preferences.core.Preferences
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
@@ -57,6 +61,7 @@ internal enum class PlayerMenuStore(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun configuration(context: Context) = context.settingsDataStore.data.map { preferences ->
 =======
     fun configuration(context: Context) = context.settingsDataStore.data.map(::readConfiguration)
@@ -68,6 +73,11 @@ internal enum class PlayerMenuStore(
 
     internal fun readConfiguration(preferences: Preferences): PlayerMenuConfiguration =
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    fun configuration(context: Context) = context.settingsDataStore.data.map(::readConfiguration)
+
+    internal fun readConfiguration(preferences: Preferences): PlayerMenuConfiguration =
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         PlayerMenuConfiguration(
             order = preferences[orderKey]?.split(',').orEmpty(),
             hidden = preferences[hiddenKey] ?: defaultHidden,
@@ -80,11 +90,14 @@ internal enum class PlayerMenuStore(
         )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     suspend fun save(context: Context, configuration: PlayerMenuConfiguration) {
         context.settingsDataStore.edit { preferences ->

@@ -42,11 +42,14 @@ import com.android.purebilibili.core.ui.components.appVerticalScroll as vertical
 import androidx.compose.foundation.layout.*
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.lazy.rememberLazyListState
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.components.AppLazyColumn as LazyColumn
 import com.android.purebilibili.core.ui.components.AppLazyRow as LazyRow
 import androidx.compose.foundation.shape.CircleShape
@@ -121,12 +124,16 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 /**
  *  外观设置二级页面
@@ -165,6 +172,7 @@ fun AppearanceSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val displayLevel = when (state.displayMode) {
         0 -> 0.35f
         1 -> 0.6f
@@ -182,6 +190,8 @@ fun AppearanceSettingsScreen(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     val bottomContentPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
@@ -204,12 +214,15 @@ fun AppearanceSettingsScreen(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     SettingsPageScaffold(
         title = screenTitle,
         onBack = onBack,
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val navigation = rememberDetailNavigation(
         if (contentMode == AppearanceSettingsContentMode.HOME) SettingsSearchTarget.HOME_FEED else SettingsSearchTarget.APPEARANCE,
         onBack,
@@ -219,9 +232,12 @@ fun AppearanceSettingsScreen(
         title = navigation.page?.let { stringResource(it.title) } ?: screenTitle,
         onBack = navigation.back,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         backContentDescription = backLabel,
         bottomContentPadding = bottomContentPadding,
         scrollHost = SettingsPageScrollHost.External,
@@ -232,12 +248,16 @@ fun AppearanceSettingsScreen(
             AppearanceSettingsContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 navigation = navigation,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                 navigation = navigation,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                navigation = navigation,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 state = state,
                 onNavigateToIconSettings = onNavigateToIconSettings,
                 contentMode = contentMode,
@@ -260,6 +280,7 @@ fun AppearanceSettingsScreen(
             confirmButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -267,6 +288,9 @@ fun AppearanceSettingsScreen(
 =======
                 AppDialogAction(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     onClick = {
                         pendingLanguageRestart = null
                         coroutineScope.launch {
@@ -284,6 +308,7 @@ fun AppearanceSettingsScreen(
             dismissButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { pendingLanguageRestart = null }) {
 =======
                 AppDialogAction(onClick = { pendingLanguageRestart = null }) {
@@ -291,6 +316,9 @@ fun AppearanceSettingsScreen(
 =======
                 AppDialogAction(onClick = { pendingLanguageRestart = null }) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(onClick = { pendingLanguageRestart = null }) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     AppText(stringResource(R.string.common_cancel))
                 }
             }
@@ -313,6 +341,7 @@ fun HomeSettingsScreen(
 @Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 fun AppearanceSettingsContent(
 =======
 private fun AppearanceSettingsContent(
@@ -322,6 +351,10 @@ private fun AppearanceSettingsContent(
 private fun AppearanceSettingsContent(
     navigation: DetailNavigation,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+private fun AppearanceSettingsContent(
+    navigation: DetailNavigation,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     modifier: Modifier = Modifier,
     state: SettingsUiState,
     onNavigateToIconSettings: () -> Unit,
@@ -397,6 +430,7 @@ private fun AppearanceSettingsContent(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val listState = rememberLazyListState()
     StatusBarScrollableContent(listState)
     val focusRequest by SettingsSearchFocusController.request.collectAsStateWithLifecycle()
@@ -410,12 +444,18 @@ private fun AppearanceSettingsContent(
     val listState = navigation.list
     StatusBarScrollableContent(listState)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val page = navigation.page
+    val listState = navigation.list
+    StatusBarScrollableContent(listState)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     // Animation Trigger
     val displayModeTint = rememberAdaptiveSemanticIconTint(AppContentColors.accent())
 
     val displayMetricsSnapshot = LocalDisplayMetricsSnapshot.current
     val windowSizeClass = LocalWindowSizeClass.current
     val isTablet = windowSizeClass.isTablet
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     val sectionKeys = when (contentMode) {
@@ -432,20 +472,26 @@ private fun AppearanceSettingsContent(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val sectionKeys = page?.keys ?: when (contentMode) {
         AppearanceSettingsContentMode.APPEARANCE -> listOf(
             "appearance_scene_recipes", "appearance_display_mode_title", "appearance_display_mode", "appearance_links",
         )
         AppearanceSettingsContentMode.HOME -> listOf("home_list_title", "home_mode")
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
     SettingsSectionFocusEffect(
         listState = listState,
         target = if (contentMode == AppearanceSettingsContentMode.HOME) SettingsSearchTarget.HOME_FEED else SettingsSearchTarget.APPEARANCE,
         sectionKeys = sectionKeys,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         legacyKeys = mapOf(
@@ -460,6 +506,8 @@ private fun AppearanceSettingsContent(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     )
     val deviceUiProfile = remember(windowSizeClass.widthSizeClass) {
         resolveDeviceUiProfile(
@@ -469,11 +517,14 @@ private fun AppearanceSettingsContent(
     val scope = rememberCoroutineScope()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val themeSectionTitle = stringResource(R.string.appearance_theme_color_section)
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val themeModeTitle = stringResource(R.string.appearance_theme_mode_title)
     val themeModeSubtitle = stringResource(R.string.appearance_theme_mode_subtitle)
     val themeModeFollowSystemLabel = stringResource(R.string.theme_mode_follow_system)
@@ -588,6 +639,7 @@ private fun AppearanceSettingsContent(
     val resolvedHomeWallpaperUri = remember(dedicatedHomeWallpaperUri, splashWallpaperFallbackUri) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         dedicatedHomeWallpaperUri.ifBlank { splashWallpaperFallbackUri }.trim()
     }
     val homeWallpaperFollowsSplash = dedicatedHomeWallpaperUri.isBlank() && splashWallpaperFallbackUri.isNotBlank()
@@ -595,6 +647,8 @@ private fun AppearanceSettingsContent(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         com.android.purebilibili.feature.home.resolveHomeWallpaperUri(dedicatedHomeWallpaperUri, splashWallpaperFallbackUri)
     }
     val homeWallpaperFollowsSplash = dedicatedHomeWallpaperUri.isBlank() && splashWallpaperFallbackUri.isNotBlank()
@@ -603,9 +657,12 @@ private fun AppearanceSettingsContent(
     }
     val previewWallpaper = PreviewWallpaper(resolvedHomeWallpaperUri, homeWallpaperSelection, homeWallpaperIsStatic)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val homeWallpaperEffectMode = homeConfiguration.homeWallpaperEffectMode
     val homeWallpaperEffectScope = homeConfiguration.homeWallpaperEffectScope
     val homeWallpaperEffectOptions = remember {
@@ -621,12 +678,16 @@ private fun AppearanceSettingsContent(
             AppSegmentOption(HomeWallpaperEffectScope.HOME_ONLY, context.getString(R.string.appearance_wallpaper_scope_home)),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             AppSegmentOption(HomeWallpaperEffectScope.BROWSING, context.getString(R.string.appearance_wallpaper_scope_browsing)),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
             AppSegmentOption(HomeWallpaperEffectScope.BROWSING, context.getString(R.string.appearance_wallpaper_scope_browsing)),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            AppSegmentOption(HomeWallpaperEffectScope.BROWSING, context.getString(R.string.appearance_wallpaper_scope_browsing)),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             AppSegmentOption(HomeWallpaperEffectScope.GLOBAL, context.getString(R.string.appearance_wallpaper_scope_global))
         )
     }
@@ -753,6 +814,7 @@ private fun AppearanceSettingsContent(
         seedPaletteStyle = state.seedPaletteStyle,
         configuration = palettePreviewConfiguration,
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -988,6 +1050,8 @@ private fun AppearanceSettingsContent(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val pickFont = rememberAppFontPicker(viewModel)
 
     var previewWindow by rememberSaveable(contentMode, windowSizeClass.widthDp, windowSizeClass.heightDp) {
@@ -1092,14 +1156,18 @@ private fun AppearanceSettingsContent(
                                     onAppLanguageChange(language)
                                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             )
                         }
                     }
                 }
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         }
@@ -1644,6 +1712,8 @@ private fun AppearanceSettingsContent(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             item(key = "appearance_links", contentType = "settings_links") {
                 SettingsDetailLinks(navigation.links, navigation.open) { detail ->
                     when (detail) {
@@ -2294,9 +2364,12 @@ private fun AppearanceSettingsContent(
                                                         Spacer(modifier = Modifier.weight(1f))
                                                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                                 }
                                             }
                                         }
@@ -2305,6 +2378,7 @@ private fun AppearanceSettingsContent(
                             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         }
 =======
                                 }
@@ -2312,11 +2386,15 @@ private fun AppearanceSettingsContent(
 =======
                                 }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             }
                         }
                     }
                 }
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         }
@@ -2466,6 +2544,8 @@ private fun AppearanceSettingsContent(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
             //  首页配色预览：不依赖颜色来源，始终展示当前主题的实际取色
             item(key = "appearance_theme_home_preview") {
@@ -2700,14 +2780,18 @@ private fun AppearanceSettingsContent(
                                 onClick = navigate,
                                 iconTint = AppContentColors.secondaryText()
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             )
                         }
 
                         AppPreferenceDivider()
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 	                        AppSwitchPreference(
@@ -3001,6 +3085,8 @@ private fun AppearanceSettingsContent(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         // 开关项
                         SettingsItemAnchor("appearance.is_splash_enabled") {
                             AppSwitchPreference(
@@ -3182,15 +3268,19 @@ private fun AppearanceSettingsContent(
                                     )
                                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             }
                         }
                     }
                 }
             }
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 
@@ -3236,12 +3326,16 @@ private fun AppearanceSettingsContent(
 =======
         if (page == null && contentMode == AppearanceSettingsContentMode.HOME) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        if (page == null && contentMode == AppearanceSettingsContentMode.HOME) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             //  首页与列表
             item(key = "home_list_title") {
                 Box(modifier = Modifier.entrance()) {
                     AppPreferenceSectionTitle(context.getString(R.string.home_settings_section_list))
                 }
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             // 标题负责页面入场，滚动到卡片中段时直接显示。
@@ -3258,6 +3352,11 @@ private fun AppearanceSettingsContent(
                 AppPreferenceGroup(modifier = Modifier.padding(bottom = 16.dp)) {
                     val displayMode = homeConfiguration.displayMode
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            item(key = "home_mode", contentType = "settings_preference_group") {
+                AppPreferenceGroup(modifier = Modifier.padding(bottom = 16.dp)) {
+                    val displayMode = homeConfiguration.displayMode
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     val currentDisplayMode = DisplayMode.entries
                         .firstOrNull { it.value == displayMode }
                     SettingsSingleChoicePreference(
@@ -3276,6 +3375,7 @@ private fun AppearanceSettingsContent(
                         selectedValue = displayMode,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         optionLeading = { value -> SettingsOptionPreviewThumb(SettingsOptionPreview.Feed(
                             columns = if (value == DisplayMode.SingleColumn.value) 1 else 2,
                             horizontalCards = value == DisplayMode.SingleColumn.value,
@@ -3283,6 +3383,8 @@ private fun AppearanceSettingsContent(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         optionLeading = { value ->
                             val sample = resolveHomePreviewLayout(
                                 homeConfiguration.copy(displayMode = value), previewWindow.resolve(windowSizeClass),
@@ -3291,13 +3393,17 @@ private fun AppearanceSettingsContent(
                             SettingsOptionPreviewThumb(SettingsOptionPreview.Feed(sample.columns, sample.horizontal))
                         },
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         icon = rememberSettingsSemanticIcon(SettingsIconRole.HOME_FEED),
                         iconTint = displayModeTint,
                         onSelectionChange = viewModel::setDisplayMode,
                     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 
@@ -3305,6 +3411,8 @@ private fun AppearanceSettingsContent(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     SettingsDetailRows(navigation.links, navigation.open, hasLeadingRow = true) { detail ->
                         when (detail) {
                             SettingsDetail.Layout -> context.getString(
@@ -3337,14 +3445,18 @@ private fun AppearanceSettingsContent(
                         AppPreferenceDivider()
                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     SettingsItemAnchor("appearance.single_column_card_style") {
                         val singleColumnCardStyle = homeConfiguration.singleColumnCardStyle
                         SettingsSingleChoicePreference(
                             icon = rememberSettingsSemanticIcon(SettingsIconRole.SINGLE_COLUMN_CARD_STYLE),
                             title = context.getString(R.string.home_settings_single_column_style_title),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                             subtitle = context.getString(when (singleColumnCardStyle) {
@@ -3358,6 +3470,11 @@ private fun AppearanceSettingsContent(
                                 context.getString(R.string.home_sample_horizontal_hint)
                             } else context.getString(when (singleColumnCardStyle) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                            subtitle = if (homeConfiguration.displayMode == DisplayMode.SingleColumn.value) {
+                                context.getString(R.string.home_sample_horizontal_hint)
+                            } else context.getString(when (singleColumnCardStyle) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 SingleColumnCardStyle.HORIZONTAL -> R.string.home_settings_single_column_style_horizontal_desc
                                 SingleColumnCardStyle.LARGE_COVER -> R.string.home_settings_single_column_style_large_cover_desc
                             }),
@@ -3429,18 +3546,24 @@ private fun AppearanceSettingsContent(
                             optionLeading = { value -> SettingsOptionPreviewThumb(SettingsOptionPreview.Feed(columns = value)) },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             onSelectionChange = { count -> scope.launch { SettingsManager.setGridColumnCountCompact(context, count) } },
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             onSelectionChange = { count ->
                                 scope.launch { SettingsManager.setGridColumnCountCompact(context, count) }
                                 previewWindow = PreviewWindow.Compact.forEditing(windowSizeClass)
                             },
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         )
                     }
                     AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
@@ -3461,18 +3584,24 @@ private fun AppearanceSettingsContent(
                             optionLeading = { value -> SettingsOptionPreviewThumb(SettingsOptionPreview.Feed(columns = value)) },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             onSelectionChange = { count -> scope.launch { SettingsManager.setGridColumnCountWidePortrait(context, count) } },
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             onSelectionChange = { count ->
                                 scope.launch { SettingsManager.setGridColumnCountWidePortrait(context, count) }
                                 previewWindow = PreviewWindow.Portrait.forEditing(windowSizeClass)
                             },
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         )
                     }
                     AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
@@ -3493,6 +3622,7 @@ private fun AppearanceSettingsContent(
                             optionLeading = { value -> SettingsOptionPreviewThumb(SettingsOptionPreview.Feed(columns = value)) },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             onSelectionChange = { count -> scope.launch { SettingsManager.setGridColumnCount(context, count) } },
                         )
                     }
@@ -3500,6 +3630,8 @@ private fun AppearanceSettingsContent(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             onSelectionChange = { count ->
                                 scope.launch { SettingsManager.setGridColumnCount(context, count) }
                                 previewWindow = PreviewWindow.Landscape.forEditing(windowSizeClass)
@@ -3508,9 +3640,12 @@ private fun AppearanceSettingsContent(
                     }
                     if (isTablet && homeConfiguration.displayMode == 0) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
                         SettingsItemAnchor("appearance.home_feed_card_width_preset") {
                             SettingsSingleChoicePreference(
@@ -3532,6 +3667,7 @@ private fun AppearanceSettingsContent(
                                 },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 selectedValue = state.homeFeedCardWidthPreset,
 =======
                                 selectedValue = homeConfiguration.homeFeedCardWidthPreset,
@@ -3539,6 +3675,9 @@ private fun AppearanceSettingsContent(
 =======
                                 selectedValue = homeConfiguration.homeFeedCardWidthPreset,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                selectedValue = homeConfiguration.homeFeedCardWidthPreset,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 onSelectionChange = viewModel::setHomeFeedCardWidthPreset,
                             )
                         }
@@ -3547,11 +3686,14 @@ private fun AppearanceSettingsContent(
             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             item(key = HOME_LIST_CARD_ITEMS, contentType = "settings_preference_group") {
                 AppPreferenceGroup(segment = AppPreferenceGroupSegment.MIDDLE) {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
         if (page == SettingsDetail.Cards) {
             item(key = HOME_LIST_CARD_ITEMS, contentType = "settings_preference_group") {
@@ -3561,9 +3703,12 @@ private fun AppearanceSettingsContent(
                         AppPreferenceDivider()
                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     SettingsItemAnchor("appearance.full_video_card_content_visible") {
                         AppSwitchPreference(
                             icon = rememberSettingsSemanticIcon(SettingsIconRole.FULL_VIDEO_CARD_CONTENT),
@@ -3593,6 +3738,7 @@ private fun AppearanceSettingsContent(
                                 HomeFeedCardStyle.BILIPAI -> R.string.home_settings_card_ratio_bilipai
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             }) + context.getString(R.string.home_settings_card_ratio_horizontal_fixed),
                             options = HomeFeedCardStyle.entries.map {
 =======
@@ -3603,6 +3749,10 @@ private fun AppearanceSettingsContent(
                             }) + context.getString(R.string.home_settings_card_ratio_global_scope),
                             options = HomeFeedCardStyle.displayOrder.map {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                            }) + context.getString(R.string.home_settings_card_ratio_global_scope),
+                            options = HomeFeedCardStyle.displayOrder.map {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 AppSegmentOption(it, context.getString(when (it) {
                                     HomeFeedCardStyle.CURRENT -> R.string.appearance_home_card_ratio_current_label
                                     HomeFeedCardStyle.OFFICIAL -> R.string.appearance_home_card_ratio_official_label
@@ -3721,6 +3871,7 @@ private fun AppearanceSettingsContent(
                     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 }
             }
             item(key = HOME_LIST_REFRESH_ITEMS, contentType = "settings_preference_group") {
@@ -3728,6 +3879,8 @@ private fun AppearanceSettingsContent(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
                     AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
                     SettingsItemAnchor("appearance.show_online_count") {
@@ -3755,9 +3908,12 @@ private fun AppearanceSettingsContent(
             item(key = HOME_LIST_REFRESH_ITEMS, contentType = "settings_preference_group") {
                 AppPreferenceGroup {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     com.android.purebilibili.feature.settings.RecommendRetentionPreference()
                     AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
                     com.android.purebilibili.feature.settings.HomeBackgroundAutoRefreshPreference()
@@ -3840,6 +3996,7 @@ private fun AppearanceSettingsContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             enabled = homeConfiguration.refreshLocatorButtonVisible,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -3849,6 +4006,9 @@ private fun AppearanceSettingsContent(
 =======
                             enabled = homeConfiguration.refreshLocatorButtonVisible,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                            enabled = homeConfiguration.refreshLocatorButtonVisible,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             onSelectionChange = { seconds ->
                                 scope.launch {
                                     SettingsManager.setRefreshLocatorDurationSeconds(context, seconds)
@@ -3873,6 +4033,7 @@ private fun AppearanceSettingsContent(
                         )
                     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                     AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
@@ -3900,15 +4061,20 @@ private fun AppearanceSettingsContent(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
                 }
             }
         }
         if (page == SettingsDetail.Wallpaper) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             //  首页壁纸与氛围
             item(key = "home_wallpaper_title") {
                 Box(modifier = Modifier.entrance()) {
@@ -3920,17 +4086,23 @@ private fun AppearanceSettingsContent(
                     AppPreferenceGroup {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         if (!pinPreview) {
                             HomeCardSettingsPreview(homeConfiguration, showOnlineCount, previewWindow, previewWallpaper) { previewWindow = it }
                             AppPreferenceDivider()
                         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         var showHomeWallpaperPicker by remember { mutableStateOf(false) }
                         var editingWallpaper by remember {
                             mutableStateOf<com.android.purebilibili.core.store.home.HomeWallpaperSelection?>(null)
@@ -3953,6 +4125,7 @@ private fun AppearanceSettingsContent(
                             ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 if (resolvedHomeWallpaperUri.isNotBlank()) {
 =======
                                 if (resolvedHomeWallpaperUri.isNotBlank() && homeWallpaperIsStatic) {
@@ -3960,6 +4133,9 @@ private fun AppearanceSettingsContent(
 =======
                                 if (resolvedHomeWallpaperUri.isNotBlank() && homeWallpaperIsStatic) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                if (resolvedHomeWallpaperUri.isNotBlank() && homeWallpaperIsStatic) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                     com.android.purebilibili.core.ui.wallpaper.WallpaperMedia(
                                         uri = resolvedHomeWallpaperUri,
                                         playbackEnabled = false,
@@ -4103,18 +4279,24 @@ private fun AppearanceSettingsContent(
                                             HomeWallpaperEffectScope.HOME_ONLY -> context.getString(R.string.appearance_wallpaper_scope_home_summary)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                             HomeWallpaperEffectScope.BROWSING -> if (homeWallpaperIsStatic) {
                                                 context.getString(R.string.appearance_wallpaper_scope_browsing_summary)
                                             } else {
                                                 context.getString(R.string.appearance_wallpaper_motion_summary)
                                             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                             HomeWallpaperEffectScope.GLOBAL -> if (
                                                 homeWallpaperIsStatic
                                             ) {
@@ -4137,6 +4319,7 @@ private fun AppearanceSettingsContent(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         // 「卡片背景模糊」位于「动效与反馈」页的液态玻璃与磨砂分组。
 =======
                         // 「卡片背景模糊」位于「动效与反馈」的模糊效果页。
@@ -4144,6 +4327,9 @@ private fun AppearanceSettingsContent(
 =======
                         // 「卡片背景模糊」位于「动效与反馈」的模糊效果页。
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                        // 「卡片背景模糊」位于「动效与反馈」的模糊效果页。
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
                         SettingsItemAnchor("appearance.home_card_dynamic_tint_enabled") {
                             SettingsSingleChoicePreference(
@@ -4166,6 +4352,7 @@ private fun AppearanceSettingsContent(
             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
         }
@@ -4175,6 +4362,10 @@ private fun AppearanceSettingsContent(
         }
         if (page == SettingsDetail.Modules) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        }
+        if (page == SettingsDetail.Modules) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             //  内容与推荐流
             item(key = "home_recommendation_title") {
                 Box(modifier = Modifier.entrance()) {
@@ -4186,17 +4377,23 @@ private fun AppearanceSettingsContent(
                     AppPreferenceGroup {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         if (!pinPreview) {
                             HomeCardSettingsPreview(homeConfiguration, showOnlineCount, previewWindow, previewWallpaper) { previewWindow = it }
                             AppPreferenceDivider()
                         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         SettingsItemAnchor("appearance.home_hero_carousel_enabled") {
                             AppSwitchPreference(
                                 icon = rememberSettingsSemanticIcon(SettingsIconRole.HOME_HERO_CAROUSEL),
@@ -4260,6 +4457,7 @@ private fun AppearanceSettingsContent(
             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
         }
@@ -4269,6 +4467,10 @@ private fun AppearanceSettingsContent(
         }
         if (page == SettingsDetail.Browse) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        }
+        if (page == SettingsDetail.Browse) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             //  浏览交互与手势
             item(key = "home_browsing_title") {
                 Box(modifier = Modifier.entrance()) {
@@ -4431,6 +4633,7 @@ private fun AppearanceSettingsContent(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (contentMode == AppearanceSettingsContentMode.HOME) {
 =======
         if (page == SettingsDetail.Dynamic) {
@@ -4438,6 +4641,9 @@ private fun AppearanceSettingsContent(
 =======
         if (page == SettingsDetail.Dynamic) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        if (page == SettingsDetail.Dynamic) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             item(key = "home_options") {
                 Column {
                     AppPreferenceSectionTitle(context.getString(R.string.appearance_recommend_dynamic_section))
@@ -4450,12 +4656,16 @@ private fun AppearanceSettingsContent(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     if (showSleepReminderDialog) {
         val isDarkTheme = com.android.purebilibili.core.ui.isAppInDarkTheme()
@@ -4506,6 +4716,7 @@ private fun AppearanceSettingsContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             colorSpec = state.colorSpec,
 =======
             colorSpec = effectiveColorSpec,
@@ -4516,6 +4727,9 @@ private fun AppearanceSettingsContent(
 =======
             colorSpec = effectiveColorSpec,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            colorSpec = effectiveColorSpec,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             colorContrast = state.colorContrast,
             seedPaletteStyle = state.seedPaletteStyle,
             previewConfiguration = palettePreviewConfiguration,
@@ -4536,6 +4750,7 @@ private fun AppearanceSettingsContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             colorSpec = state.colorSpec,
 =======
             colorSpec = effectiveColorSpec,
@@ -4546,6 +4761,9 @@ private fun AppearanceSettingsContent(
 =======
             colorSpec = effectiveColorSpec,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            colorSpec = effectiveColorSpec,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             colorContrast = state.colorContrast,
             seedPaletteStyle = state.seedPaletteStyle,
             previewConfiguration = palettePreviewConfiguration,
@@ -4773,6 +4991,7 @@ internal fun ThemeRoleModeEditor(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 Text(stringResource(R.string.appearance_theme_preview_primary), color = finalScheme.onSurface)
                 Text(stringResource(R.string.appearance_theme_preview_secondary), color = finalScheme.onSurfaceVariant)
                 Text(stringResource(R.string.appearance_theme_preview_selected), color = finalScheme.onSecondaryContainer,
@@ -4791,6 +5010,11 @@ internal fun ThemeRoleModeEditor(
                 AppText(stringResource(R.string.appearance_theme_preview_secondary), color = finalScheme.onSurfaceVariant)
                 AppText(stringResource(R.string.appearance_theme_preview_selected), color = finalScheme.onSecondaryContainer,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppText(stringResource(R.string.appearance_theme_preview_primary), color = finalScheme.onSurface)
+                AppText(stringResource(R.string.appearance_theme_preview_secondary), color = finalScheme.onSurfaceVariant)
+                AppText(stringResource(R.string.appearance_theme_preview_selected), color = finalScheme.onSecondaryContainer,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     modifier = Modifier.background(finalScheme.secondaryContainer,
                         AppShapes.container(ContainerLevel.Field)).padding(8.dp))
             }
@@ -4854,6 +5078,7 @@ internal fun shouldEmitMd3ColorPickerSelectionHaptic(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private data class Md3ColorPickerSliderPositions(
     val hue: Float,
     val saturation: Float,
@@ -4914,6 +5139,8 @@ private fun Md3ColorPickerSliderFrame(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 internal fun restartApp(context: android.content.Context) {
     val launchIntent = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return
@@ -5048,6 +5275,7 @@ private fun resolveAppDpiOverrideSegmentOptions(): List<AppSegmentOption<Int>> {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     return listOf(90, 95, 100, 105, 110).map { percent ->
 =======
     return listOf(90, 95, 100, 105, 110, 115).map { percent ->
@@ -5058,6 +5286,9 @@ private fun resolveAppDpiOverrideSegmentOptions(): List<AppSegmentOption<Int>> {
 =======
     return listOf(90, 95, 100, 105, 110, 115).map { percent ->
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    return listOf(90, 95, 100, 105, 110, 115).map { percent ->
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         AppSegmentOption(value = percent, label = "$percent%")
     }
 }
@@ -5112,11 +5343,14 @@ internal fun resolveDisplayedAppDpiPercent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 @Composable
 private fun rememberAppFontPicker(viewModel: SettingsViewModel): () -> Unit {
@@ -5152,8 +5386,11 @@ private fun rememberAppFontPicker(viewModel: SettingsViewModel): () -> Unit {
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120

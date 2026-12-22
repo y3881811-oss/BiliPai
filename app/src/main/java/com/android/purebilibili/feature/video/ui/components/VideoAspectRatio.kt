@@ -299,6 +299,7 @@ internal fun applyPlayerViewResizeMode(
         val surfaceView = playerView.videoSurfaceView as? android.view.SurfaceView
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (surfaceView != null) {
 =======
         if (surfaceView != null && !surfaceView.hasPausedSurfaceSize()) {
@@ -306,6 +307,9 @@ internal fun applyPlayerViewResizeMode(
 =======
         if (surfaceView != null && !surfaceView.hasPausedSurfaceSize()) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        if (surfaceView != null && !surfaceView.hasPausedSurfaceSize()) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val frame = surfaceView.holder.surfaceFrame
             if (frame.width() > 0 && frame.height() > 0 &&
                 (frame.width() != surfaceView.width || frame.height() != surfaceView.height)
@@ -332,6 +336,7 @@ private fun forcePlayerViewportLayout(view: android.view.View) {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 internal fun android.view.SurfaceView.hasPausedSurfaceSize(): Boolean =
     getTag(com.android.purebilibili.R.id.video_player_paused_surface_size) == true
@@ -342,6 +347,11 @@ internal fun android.view.SurfaceView.hasPausedSurfaceSize(): Boolean =
     getTag(com.android.purebilibili.R.id.video_player_paused_surface_size) == true
 
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+internal fun android.view.SurfaceView.hasPausedSurfaceSize(): Boolean =
+    getTag(com.android.purebilibili.R.id.video_player_paused_surface_size) == true
+
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun shouldRefreshMeasuredPlayerViewport(
     expectedWidth: Int,
     expectedHeight: Int,
@@ -411,9 +421,13 @@ private class PlayerViewportRefreshController(
             if (req != null && playerView.isAttachedToWindow) {
                 completed = null
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 cancelPending()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                cancelPending()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 enqueue(req, retry = false)
             } else {
                 surfaceSyncCoordinator.requestSync()
@@ -459,8 +473,11 @@ private class PlayerViewportRefreshController(
     ) {
         attachSurfaceObserverIfNeeded()
 <<<<<<< HEAD
+<<<<<<< HEAD
         val request = Request(mode, width, height, videoWidth, videoHeight, playerView.player)
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         // 输出重绑只要求重测，不能用旧的原生外框覆盖当前宿主已提交的目标尺寸。
         // 宿主切换时 cancel() 会清掉旧目标；普通布局请求仍可主动切回原生尺寸。
         val previous = requested?.takeIf {
@@ -471,7 +488,10 @@ private class PlayerViewportRefreshController(
             mode, previous?.width ?: width, previous?.height ?: height,
             videoWidth, videoHeight, playerView.player,
         )
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         if (!force && requested == request && (pending != null || pendingPreDraw != null)) return
         // Pager callers may omit expected dimensions: do not cache those as a known
         // completed viewport, since their next request can represent a new View size.
@@ -526,6 +546,7 @@ private class PlayerViewportRefreshController(
         val surfaceView = playerView.videoSurfaceView as? android.view.SurfaceView
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val surfaceFrame = surfaceView?.holder?.surfaceFrame
 =======
         // 暂停时只校验视口，固定的缓冲区尺寸与显示尺寸不同是预期行为。
@@ -535,6 +556,10 @@ private class PlayerViewportRefreshController(
         // 暂停时只校验视口，固定的缓冲区尺寸与显示尺寸不同是预期行为。
         val surfaceFrame = surfaceView?.takeUnless { it.hasPausedSurfaceSize() }?.holder?.surfaceFrame
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        // 暂停时只校验视口，固定的缓冲区尺寸与显示尺寸不同是预期行为。
+        val surfaceFrame = surfaceView?.takeUnless { it.hasPausedSurfaceSize() }?.holder?.surfaceFrame
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         return shouldRetrySurfaceViewportSync(
             expectedWidth = expectedWidth,
             expectedHeight = expectedHeight,
@@ -593,9 +618,13 @@ private class PlayerViewportRefreshController(
         requested?.let {
             completed = null
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             cancelPending()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            cancelPending()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             enqueue(it, retry = false)
         }
     }

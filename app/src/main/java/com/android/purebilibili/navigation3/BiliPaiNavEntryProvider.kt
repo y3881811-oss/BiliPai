@@ -16,12 +16,15 @@ internal fun NavEntryBuilder.biliPaiNavEntries(
     navigationContainerTransitions: Map<BiliPaiNavKey, NavTransition> = emptyMap(),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     liveContainerTransitions: Map<BiliPaiNavKey, NavTransition> = emptyMap(),
     settingsMorphFallback: NavTransition? = null,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     activeMainHostRoute: String? = null,
     pageTransition: NavTransition,
     predictiveBackExcludedTransition: NavTransition,
@@ -42,6 +45,7 @@ internal fun NavEntryBuilder.biliPaiNavEntries(
     )
     sharedControlEntry<BiliPaiNavKey.SearchTrending>(navigationContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
     sharedControlEntry<BiliPaiNavKey.TopicDetail>(navigationContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     settingsEntry<BiliPaiNavKey.Settings>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions, settingsMorphFallback, navigationContainerTransitions = navigationContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
@@ -69,10 +73,16 @@ internal fun NavEntryBuilder.biliPaiNavEntries(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     settingsEntry<BiliPaiNavKey.Settings>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions, navigationContainerTransitions = navigationContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
     settingsEntry<BiliPaiNavKey.SettingsCategory>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
     settingsEntry<BiliPaiNavKey.SettingsSection>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
     settingsEntry<BiliPaiNavKey.SettingsSearch>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions, navigationContainerTransitions = navigationContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
+<<<<<<< HEAD
+=======
+    settingsEntry<BiliPaiNavKey.SettingsAssistant>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions, navigationContainerTransitions = navigationContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     settingsEntry<BiliPaiNavKey.ProcessMemory>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
     settingsEntry<BiliPaiNavKey.PerformanceHistory>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
     settingsEntry<BiliPaiNavKey.OpenSourceLicenses>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
@@ -93,13 +103,17 @@ internal fun NavEntryBuilder.biliPaiNavEntries(
     settingsEntry<BiliPaiNavKey.ContentFilterHistory>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
     settingsEntry<BiliPaiNavKey.JsPluginContent>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         transition = predictiveBackExcludedTransition,
         swipeDismiss = NavSwipeDirection.None,
         content = content,
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     settingsEntry<BiliPaiNavKey.ExternalMedia>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions, settingsMorphFallback,
@@ -109,10 +123,14 @@ internal fun NavEntryBuilder.biliPaiNavEntries(
 =======
     settingsEntry<BiliPaiNavKey.ExternalMedia>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    settingsEntry<BiliPaiNavKey.ExternalMedia>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         transition = predictiveBackExcludedTransition,
         swipeDismiss = NavSwipeDirection.None,
         content = content,
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     settingsEntry<BiliPaiNavKey.BottomBarSettings>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions, settingsMorphFallback, swipeDismiss = swipeBackDirection, content = content)
@@ -126,6 +144,8 @@ internal fun NavEntryBuilder.biliPaiNavEntries(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     settingsEntry<BiliPaiNavKey.BottomBarSettings>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
     settingsEntry<BiliPaiNavKey.SettingsShare>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
     settingsEntry<BiliPaiNavKey.WebDavBackup>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
@@ -135,9 +155,12 @@ internal fun NavEntryBuilder.biliPaiNavEntries(
     settingsEntry<BiliPaiNavKey.BlockedListSettings>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
     settingsEntry<BiliPaiNavKey.CommentFraudHistorySettings>(settingsBackStack, settingsPersistentPanes, activeMainHostRoute, settingsContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     sharedControlEntry<BiliPaiNavKey.Login>(navigationContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
     sharedControlEntry<BiliPaiNavKey.Profile>(navigationContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
     sharedControlEntry<BiliPaiNavKey.ProfileAccountEdit>(navigationContainerTransitions, swipeDismiss = swipeBackDirection, content = content)
@@ -173,6 +196,7 @@ internal fun NavEntryBuilder.biliPaiNavEntries(
     sharedControlEntry<BiliPaiNavKey.LiveAreaDetail>(navigationContainerTransitions,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         transition = settingsBackStack.lastOrNull { it is BiliPaiNavKey.LiveAreaDetail }
             ?.let(liveContainerTransitions::get) ?: pageTransition,
 =======
@@ -181,6 +205,9 @@ internal fun NavEntryBuilder.biliPaiNavEntries(
 =======
         transition = pageTransition,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        transition = pageTransition,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         swipeDismiss = NavSwipeDirection.None,
         content = content,
     )
@@ -212,6 +239,7 @@ internal fun NavEntryBuilder.biliPaiNavEntries(
     sharedControlEntry<BiliPaiNavKey.BangumiPlayer>(navigationContainerTransitions,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         transition = settingsBackStack.lastOrNull { it is BiliPaiNavKey.BangumiPlayer }
             ?.let(liveContainerTransitions::get) ?: predictiveBackExcludedTransition,
 =======
@@ -220,6 +248,9 @@ internal fun NavEntryBuilder.biliPaiNavEntries(
 =======
         transition = predictiveBackExcludedTransition,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        transition = predictiveBackExcludedTransition,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         swipeDismiss = NavSwipeDirection.None,
         content = content,
     )
@@ -248,6 +279,7 @@ internal fun NavEntryBuilder.biliPaiNavEntries(
     sharedControlEntry<BiliPaiNavKey.Space>(navigationContainerTransitions,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         transition = settingsBackStack.lastOrNull { it is BiliPaiNavKey.Space }?.let(liveContainerTransitions::get) ?: pageTransition,
 =======
         transition = pageTransition,
@@ -255,10 +287,14 @@ internal fun NavEntryBuilder.biliPaiNavEntries(
 =======
         transition = pageTransition,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        transition = pageTransition,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         swipeDismiss = swipeBackDirection, content = content,
     )
     sharedControlEntry<BiliPaiNavKey.Category>(navigationContainerTransitions, swipeDismiss = NavSwipeDirection.None, content = content)
     sharedControlEntry<BiliPaiNavKey.Live>(navigationContainerTransitions,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         // 卡片来源优先；深链等普通入口与卡片动效关闭时完整继承页面切换设置。
@@ -282,6 +318,8 @@ internal fun NavEntryBuilder.biliPaiNavEntries(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         transition = pageTransition,
         swipeDismiss = NavSwipeDirection.None,
         content = content,
@@ -296,9 +334,12 @@ internal fun NavEntryBuilder.biliPaiNavEntries(
         transition = predictiveBackExcludedTransition,
         swipeDismiss = NavSwipeDirection.None,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         content = content,
     )
     entry<BiliPaiNavKey.Unknown>(swipeDismiss = NavSwipeDirection.None, content = content)
@@ -312,11 +353,14 @@ private inline fun <reified T : BiliPaiNavKey> NavEntryBuilder.settingsEntry(
     containerTransitions: Map<BiliPaiNavKey, NavTransition>,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     settingsMorphFallback: NavTransition?,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     navigationContainerTransitions: Map<BiliPaiNavKey, NavTransition> = emptyMap(),
     transition: NavTransition? = null,
     swipeDismiss: NavSwipeDirection,
@@ -332,20 +376,26 @@ private inline fun <reified T : BiliPaiNavKey> NavEntryBuilder.settingsEntry(
     entry<T>(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         transition = if (paneNavigation) SettingsPaneTransition else
             backStack.getOrNull(index)?.let { containerTransitions[it] ?: navigationContainerTransitions[it] }
                 ?: settingsMorphFallback ?: transition,
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         transition = if (paneNavigation) SettingsPaneTransition else transition,
         transitionForKey = if (paneNavigation) null else { key ->
             containerTransitions[key] ?: navigationContainerTransitions[key]
         },
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         swipeDismiss = swipeDismiss,
         content = content,
     )

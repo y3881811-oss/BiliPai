@@ -15,6 +15,7 @@ internal interface DanmakuRenderHost {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     fun onDisplayRefreshChanged()
 
@@ -23,6 +24,10 @@ internal interface DanmakuRenderHost {
     fun onDisplayRefreshChanged()
 
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    fun onDisplayRefreshChanged()
+
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun applyDanmakuAlpha(alpha: Int)
 
     fun asView(): View

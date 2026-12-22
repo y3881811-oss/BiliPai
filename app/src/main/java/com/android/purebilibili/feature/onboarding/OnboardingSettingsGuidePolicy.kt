@@ -5,12 +5,16 @@ import com.android.purebilibili.core.store.BottomBarSearchAutoExpandMode
 import com.android.purebilibili.core.store.HomeTopLayoutOrder
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.DEFAULT_CARD_TRANSITION_ENABLED
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.store.DEFAULT_CARD_TRANSITION_ENABLED
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.store.DEFAULT_CARD_TRANSITION_ENABLED
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.store.SkeletonSettingsStore
 import com.android.purebilibili.core.store.applyOnboardingRecommendedUiStyle
@@ -29,6 +33,7 @@ enum class OnboardingSettingsProfile(
         title = localizedString(R.string.w15_ob_preset_smooth, "流畅优先"),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         subtitle = localizedString(R.string.w15_ob_preset_smooth_sub, "原生材质与底栏，关闭卡片展开与加载占位动效")
     ),
     DATA_SAVER(
@@ -37,15 +42,20 @@ enum class OnboardingSettingsProfile(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         subtitle = localizedString(R.string.w15_ob_preset_smooth_sub, "原生材质与底栏，开启一镜到底，关闭加载占位动效")
     ),
     DATA_SAVER(
         title = localizedString(R.string.w15_ob_preset_saver, "省流量"),
         subtitle = localizedString(R.string.w15_ob_preset_saver_sub, "移动网络自动省流量，封面更克制")
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     )
 }
 
@@ -82,6 +92,7 @@ fun resolveOnboardingSettingsGuidePreset(
         localizedString(R.string.w15_ob_s_tabs, "首页顶部标签纯文字显示 5 个"),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         localizedString(R.string.w15_ob_s_nomotion, "关闭卡片展开、直播实时画面过渡和加载占位动效")
 =======
         localizedString(R.string.w15_ob_s_nomotion, "开启一镜到底，关闭直播实时画面过渡和加载占位动效")
@@ -89,6 +100,9 @@ fun resolveOnboardingSettingsGuidePreset(
 =======
         localizedString(R.string.w15_ob_s_nomotion, "开启一镜到底，关闭直播实时画面过渡和加载占位动效")
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        localizedString(R.string.w15_ob_s_nomotion, "开启一镜到底，关闭直播实时画面过渡和加载占位动效")
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     )
     return when (profile) {
         OnboardingSettingsProfile.RECOMMENDED -> OnboardingSettingsGuidePreset(
@@ -105,6 +119,7 @@ fun resolveOnboardingSettingsGuidePreset(
             lowQualityHomeCoverInDataSaver = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             cardTransitionEnabled = false,
 =======
             cardTransitionEnabled = DEFAULT_CARD_TRANSITION_ENABLED,
@@ -112,6 +127,9 @@ fun resolveOnboardingSettingsGuidePreset(
 =======
             cardTransitionEnabled = DEFAULT_CARD_TRANSITION_ENABLED,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            cardTransitionEnabled = DEFAULT_CARD_TRANSITION_ENABLED,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             summaryLines = sharedSummary
         )
 
@@ -129,6 +147,7 @@ fun resolveOnboardingSettingsGuidePreset(
             lowQualityHomeCoverInDataSaver = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             cardTransitionEnabled = false,
 =======
             cardTransitionEnabled = DEFAULT_CARD_TRANSITION_ENABLED,
@@ -136,6 +155,9 @@ fun resolveOnboardingSettingsGuidePreset(
 =======
             cardTransitionEnabled = DEFAULT_CARD_TRANSITION_ENABLED,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            cardTransitionEnabled = DEFAULT_CARD_TRANSITION_ENABLED,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             summaryLines = sharedSummary
         )
 
@@ -153,6 +175,7 @@ fun resolveOnboardingSettingsGuidePreset(
             lowQualityHomeCoverInDataSaver = true,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             cardTransitionEnabled = false,
             summaryLines = sharedSummary + localizedString(R.string.w15_ob_s_lowres, "省流量时首页封面使用低清晰度")
 =======
@@ -163,6 +186,10 @@ fun resolveOnboardingSettingsGuidePreset(
             cardTransitionEnabled = DEFAULT_CARD_TRANSITION_ENABLED,
             summaryLines = sharedSummary + localizedString(R.string.w15_ob_s_lowres, "省流量时封面使用低清晰度")
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            cardTransitionEnabled = DEFAULT_CARD_TRANSITION_ENABLED,
+            summaryLines = sharedSummary + localizedString(R.string.w15_ob_s_lowres, "省流量时封面使用低清晰度")
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
     }
 }

@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.PreferencesFileSerializer
 import com.android.purebilibili.BuildConfig
 import com.android.purebilibili.core.plugin.bpx.InstalledBpxRecord
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.plugin.bpx.forExport
 import com.android.purebilibili.core.plugin.bpx.BpxInstaller
@@ -14,6 +15,15 @@ import com.android.purebilibili.core.plugin.bpx.BpxOfflineCodec
 import com.android.purebilibili.core.plugin.js.InstalledBiliPaiJsPlugin
 import com.android.purebilibili.core.plugin.js.validateBiliPaiJsPluginManifest
 import com.android.purebilibili.core.store.settingsDataStore
+=======
+import com.android.purebilibili.core.plugin.bpx.forExport
+import com.android.purebilibili.core.plugin.bpx.BpxInstaller
+import com.android.purebilibili.core.plugin.bpx.BpxOfflineCodec
+import com.android.purebilibili.core.plugin.js.InstalledBiliPaiJsPlugin
+import com.android.purebilibili.core.plugin.js.validateBiliPaiJsPluginManifest
+import com.android.purebilibili.core.store.settingsDataStore
+import com.android.purebilibili.core.store.withoutLegacyAssistantConfig
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -209,21 +219,43 @@ internal class AppBackupArchiveEngine(
     )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun createArchive(
         scopes: Set<AppBackupScope> = AppBackupScope.entries.toSet(),
         nowEpochMs: Long = System.currentTimeMillis(),
     ): ByteArray {
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     suspend fun createArchive(
         scopes: Set<AppBackupScope> = AppBackupScope.entries.toSet(),
         nowEpochMs: Long = System.currentTimeMillis(),
     ): ByteArray = BpxInstaller.mutations.withLock { createArchiveLocked(scopes, nowEpochMs) }
 
+<<<<<<< HEAD
     private fun createArchiveLocked(scopes: Set<AppBackupScope>, nowEpochMs: Long): ByteArray {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         val activeScopes = scopes.ifEmpty { AppBackupScope.entries.toSet() }
         val sources = collectSourceEntries(activeScopes)
         val totalRawBytes = sources.sumOf { it.second.length() }
+=======
+    private suspend fun portablePreferences(file: File): ByteArray {
+        val prefs = file.inputStream().use { PreferencesFileSerializer.readFrom(it) }.withoutLegacyAssistantConfig()
+        val output = ByteArrayOutputStream()
+        PreferencesFileSerializer.writeTo(prefs, output)
+        return output.toByteArray()
+    }
+
+    private suspend fun createArchiveLocked(scopes: Set<AppBackupScope>, nowEpochMs: Long): ByteArray {
+        val activeScopes = scopes.ifEmpty { AppBackupScope.entries.toSet() }
+        val sources = collectSourceEntries(activeScopes)
+        val portableSettings = sources.firstOrNull { it.first == ENTRY_DATASTORE_SETTINGS }
+            ?.second?.let { portablePreferences(it) }
+        val totalRawBytes = sources.sumOf { (name, file) ->
+            if (name == ENTRY_DATASTORE_SETTINGS && portableSettings != null) portableSettings.size.toLong()
+            else file.length()
+        }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val manifest = AppBackupManifest(
             schemaVersion = APP_BACKUP_SCHEMA_VERSION,
             appVersion = appVersion,
@@ -245,6 +277,7 @@ internal class AppBackupArchiveEngine(
                 if (!file.exists() || !file.isFile) continue
                 zip.putNextEntry(ZipEntry(entryName))
 <<<<<<< HEAD
+<<<<<<< HEAD
                 file.inputStream().use { input -> input.copyTo(zip) }
 =======
                 if (entryName.startsWith(DIR_BPX_EXTENSIONS) && entryName.endsWith(".meta.json")) {
@@ -252,6 +285,14 @@ internal class AppBackupArchiveEngine(
                     zip.write(backupManifestJson.encodeToString(InstalledBpxRecord.serializer(), record.forExport()).toByteArray())
                 } else file.inputStream().use { input -> input.copyTo(zip) }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                if (entryName == ENTRY_DATASTORE_SETTINGS) {
+                    zip.write(checkNotNull(portableSettings))
+                } else if (entryName.startsWith(DIR_BPX_EXTENSIONS) && entryName.endsWith(".meta.json")) {
+                    val record = backupManifestJson.decodeFromString(InstalledBpxRecord.serializer(), file.readText())
+                    zip.write(backupManifestJson.encodeToString(InstalledBpxRecord.serializer(), record.forExport()).toByteArray())
+                } else file.inputStream().use { input -> input.copyTo(zip) }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 zip.closeEntry()
             }
         }
@@ -300,12 +341,18 @@ internal class AppBackupArchiveEngine(
         allowedScopes: Set<AppBackupScope> = AppBackupScope.entries.toSet(),
     ): AppBackupRestoreReport = restoreLock.withLock {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         BpxInstaller.mutations.withLock { restoreLocked(zipBytes, allowedScopes) }
     }
 
     private suspend fun restoreLocked(zipBytes: ByteArray, allowedScopes: Set<AppBackupScope>): AppBackupRestoreReport {
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val activeScopes = allowedScopes.ifEmpty { AppBackupScope.entries.toSet() }
         var manifest: AppBackupManifest? = null
         var skippedCount = 0
@@ -356,9 +403,16 @@ internal class AppBackupArchiveEngine(
             check(staged.keys.containsAll(expectedEntries)) { localizedString(R.string.w16a_bak_missing_manifest, "备份缺少清单中选定的文件") }
             check(staged.keys.containsAll(requiredPluginFiles)) { localizedString(R.string.w16a_bak_missing_plg_file, "备份中的插件缺少安装文件") }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             sanitizeBpxRestore(staged)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            sanitizeBpxRestore(staged)
+            staged[ENTRY_DATASTORE_SETTINGS]?.pending?.let { file ->
+                file.writeBytes(portablePreferences(file))
+            }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val settingsFile = if (restoreSettings != null) staged[ENTRY_DATASTORE_SETTINGS] else null
             val settings = settingsFile?.pending?.inputStream()?.use { PreferencesFileSerializer.readFrom(it) }
             // 整包校验完以后再保存旧文件并提交，以便任一替换失败时回滚。
@@ -390,11 +444,16 @@ internal class AppBackupArchiveEngine(
         }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         AppBackupRestoreReport(
 =======
         if (staged.keys.any { it.startsWith(DIR_BPX_EXTENSIONS) }) BpxInstaller.invalidateAfterRestore()
         return AppBackupRestoreReport(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        if (staged.keys.any { it.startsWith(DIR_BPX_EXTENSIONS) }) BpxInstaller.invalidateAfterRestore()
+        return AppBackupRestoreReport(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             restoredCount = staged.size,
             skippedCount = skippedCount,
             restoredScopes = restoredScopes,
@@ -406,7 +465,10 @@ internal class AppBackupArchiveEngine(
     private data class StagedRestoreFile(val target: File, val pending: File, val previous: File)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private fun sanitizeBpxRestore(staged: Map<String, StagedRestoreFile>) {
         for ((name, entry) in staged) {
             if (!name.startsWith(DIR_BPX_EXTENSIONS) || !name.endsWith(".meta.json")) continue
@@ -442,7 +504,10 @@ internal class AppBackupArchiveEngine(
         }
     }
 
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     private fun requiredPluginFile(name: String, bytes: ByteArray): String? = when {
         name.startsWith(DIR_BPX_EXTENSIONS) && name.endsWith(".meta.json") -> {
             val record = backupManifestJson.decodeFromString(InstalledBpxRecord.serializer(), bytes.toString(Charsets.UTF_8))

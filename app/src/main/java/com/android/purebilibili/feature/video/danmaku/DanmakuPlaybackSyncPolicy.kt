@@ -31,9 +31,12 @@ internal fun formatDanmakuTimeOffsetLabel(offsetMs: Long): String {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal enum class DanmakuReloadSource { ONLINE, LOCAL }
 
 /** 连续回收时，空时间线可能是上次回收的结果。换视频或重新加载时由会话重置。 */
@@ -51,9 +54,12 @@ internal fun pendingDanmakuReload(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal enum class DanmakuSyncAction {
     None,
     PauseOnly,

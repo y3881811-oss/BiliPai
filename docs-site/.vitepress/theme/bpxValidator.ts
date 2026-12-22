@@ -1,8 +1,13 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import { inspectBpxSource } from '../../../plugins/tools/bpx-validation.mjs'
 
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import { inspectBpxSource } from '../../../plugins/tools/bpx-validation.mjs'
+
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 export interface ValidationIssue {
   severity: 'error' | 'warning'
   code: string
@@ -15,6 +20,7 @@ export interface ParsedBpxSummary {
   manifest: Record<string, any> | null
   issues: ValidationIssue[]
   rawBytes: number
+<<<<<<< HEAD
 <<<<<<< HEAD
 }
 
@@ -404,6 +410,8 @@ export function validateBpxSource(rawSource: string): ParsedBpxSummary {
 
   return { format, manifest, issues, rawBytes }
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
   minAppVersionCode?: number
 }
 
@@ -415,7 +423,10 @@ export function validateBpxSource(rawSource: string): ParsedBpxSummary {
       severity, code, message, fixHint: hint ?? "",
     })),
   }
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }
 
 export function buildAiFixPrompt(source: string, issues: ValidationIssue[]): string {
@@ -424,10 +435,14 @@ export function buildAiFixPrompt(source: string, issues: ValidationIssue[]): str
     .join('\n')
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   return `我把你生成的 BiliPai 扩展代码放进了官方 .bpx v1 校验台，发现了以下问题，请按修复要求直接输出修正后的完整单文件代码（不要省略任何部分）：
 =======
   return `我把你生成的 BiliPai 扩展代码放进了官方 .bpx v2 校验台，发现了以下问题，请按修复要求直接输出修正后的完整单文件代码（不要省略任何部分）：
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+  return `我把你生成的 BiliPai 扩展代码放进了官方 .bpx v2 校验台，发现了以下问题，请按修复要求直接输出修正后的完整单文件代码（不要省略任何部分）：
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 ## 校验器报错清单
 ${problemList}
@@ -455,6 +470,7 @@ export async function encodeBpxOfflineUri(
   let codec = 'raw'
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   if (typeof CompressionStream !== 'undefined') {
     const cs = new CompressionStream('deflate-raw')
     const writer = cs.writable.getWriter()
@@ -462,6 +478,8 @@ export async function encodeBpxOfflineUri(
     writer.close()
     const buf = await new Response(cs.readable).arrayBuffer()
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
   let cs: CompressionStream | undefined
   if (typeof CompressionStream !== 'undefined') {
     try {
@@ -474,7 +492,10 @@ export async function encodeBpxOfflineUri(
   if (cs) {
     const stream = new Blob([inputBytes]).stream().pipeThrough(cs)
     const buf = await new Response(stream).arrayBuffer()
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     compressed = new Uint8Array(buf)
     codec = 'deflate'
   }

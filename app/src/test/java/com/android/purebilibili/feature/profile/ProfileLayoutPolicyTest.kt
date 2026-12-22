@@ -95,6 +95,7 @@ class ProfileLayoutPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun tabletDockClearance_reservesOnlyOccupiedEdge() {
         assertEquals(
             ProfileDockClearanceDp(leftDp = 0f, rightDp = 0f),
@@ -115,6 +116,8 @@ class ProfileLayoutPolicyTest {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun tabletBannerAndParallax_alignWithTopBarAndScrollDepth() {
         assertEquals(0f, resolveProfileTabletBannerHeightDp(topBarInsetDp = 88f, revealHeightDp = 0))
         assertEquals(312f, resolveProfileTabletBannerHeightDp(topBarInsetDp = 88f, revealHeightDp = 224))
@@ -123,9 +126,12 @@ class ProfileLayoutPolicyTest {
         assertEquals(-135f, resolveProfileTabletBannerParallaxShiftPx(scrollOffsetPx = 1000f, bannerHeightPx = 300f))
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         assertEquals(
             0f,
             resolveProfileTabletFeedScrollOffsetPx(
@@ -155,9 +161,12 @@ class ProfileLayoutPolicyTest {
             ),
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         assertEquals(0f, resolveProfileTabletTopChromeProgress(scrollOffsetPx = 0f, fadeRangePx = 120f))
         assertEquals(0.5f, resolveProfileTabletTopChromeProgress(scrollOffsetPx = 60f, fadeRangePx = 120f))
         assertEquals(1f, resolveProfileTabletTopChromeProgress(scrollOffsetPx = 240f, fadeRangePx = 120f))

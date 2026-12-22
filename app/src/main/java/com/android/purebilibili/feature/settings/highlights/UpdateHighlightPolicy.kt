@@ -78,6 +78,7 @@ internal data class UpdateHighlight(
  * so every new version automatically replaces the previous release's preview cards.
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
  * 每版的赞赏入口默认放在第一位。只有点击「支持作者」时才打开赞赏弹窗。
 =======
  * 赞赏入口放在首位，仅在点击「支持作者」时打开赞赏弹窗。
@@ -85,6 +86,9 @@ internal data class UpdateHighlight(
 =======
  * 赞赏入口放在首位，仅在点击「支持作者」时打开赞赏弹窗。
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+ * 赞赏入口放在首位，仅在点击「支持作者」时打开赞赏弹窗。
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
  */
 internal val updateHighlightCatalog: List<UpdateHighlight>
     get() = listOf(
@@ -1506,6 +1510,7 @@ internal val updateHighlightCatalog: List<UpdateHighlight>
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     release0130Highlights(663) + release0130Highlights(664)
 =======
     release0130Highlights(663) + release0130Highlights(664) +
@@ -1514,10 +1519,13 @@ internal val updateHighlightCatalog: List<UpdateHighlight>
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     release0130Highlights(663) + release0130Highlights(664) +
     release0131Highlights(665) + release0132Highlights(666) + release0133Highlights(667) +
     release0134Highlights(669) + release0136Highlights(672) + release0137Highlights(675) +
     release0138Highlights(676) + release0139Highlights(677) + release0140Highlights(678) +
+<<<<<<< HEAD
 <<<<<<< HEAD
     release0141Highlights(679) + release0142Highlights(682) + release0143Highlights(683)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1525,6 +1533,10 @@ internal val updateHighlightCatalog: List<UpdateHighlight>
     release0141Highlights(679) + release0142Highlights(682) + release0143Highlights(683) +
     release0145Highlights(686) + release0146Highlights(687)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    release0141Highlights(679) + release0142Highlights(682) + release0143Highlights(683) +
+    release0145Highlights(686) + release0146Highlights(687) + release0147Highlights(688)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 private fun supportAuthorHighlight(versionCode: Int): UpdateHighlight = UpdateHighlight(
     id = "support_author_polish_$versionCode",
@@ -1540,11 +1552,14 @@ private fun supportAuthorHighlight(versionCode: Int): UpdateHighlight = UpdateHi
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private fun release0132Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -1583,9 +1598,12 @@ private fun release0132Highlights(versionCode: Int): List<UpdateHighlight> = lis
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private fun release0141Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -1772,7 +1790,79 @@ private fun release0143Highlights(versionCode: Int): List<UpdateHighlight> = lis
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+private fun release0147Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
+    supportAuthorHighlight(versionCode),
+    UpdateHighlight(
+        id = "ai_settings_assistant_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release688_hl_ai_assistant_t, "内置 AI 设置助手（早期预览）"),
+        description = localizedString(
+            R.string.release688_hl_ai_assistant_d,
+            "支持 DeepSeek、OpenAI、Claude、Gemini、OpenRouter 等 10 家供应商及自定义/本地接口，支持模型列表拉取、连接测试、Markdown 回答、设置直达、白名单开关预览撤销与离线「设置速查」。",
+        ),
+        action = UpdateHighlightAction.OPEN_PLUGINS_SETTINGS,
+        badge = localizedString(R.string.settings_category_plugins_title, "插件中心"),
+        actionLabel = localizedString(R.string.settings_category_plugins_title, "插件中心"),
+        icon = UpdateHighlightIcon.AUTO_FIX_HIGH,
+    ),
+    UpdateHighlight(
+        id = "dual_engine_filter_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release688_hl_dual_engine_t, "双引擎评论过滤与按需下载"),
+        description = localizedString(
+            R.string.release688_hl_dual_engine_d,
+            "新增本地 ONNX 运行库与分类模型按架构分段下载（不打包进安装包），支持官方源与镜像加速切换；并重构下载弹窗为清晰的左对齐组件清单卡片。",
+        ),
+        action = UpdateHighlightAction.OPEN_SETTINGS,
+        badge = localizedString(R.string.w16a_hl_pb_opt_badge, "体验优化"),
+        actionLabel = localizedString(R.string.settings_title, "设置"),
+        icon = UpdateHighlightIcon.DOWNLOAD,
+    ),
+    UpdateHighlight(
+        id = "glass_indicator_clip_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release688_hl_glass_clip_t, "液态玻璃指示器越界修复"),
+        description = localizedString(
+            R.string.release688_hl_glass_clip_d,
+            "统一收口搜索栏、首页顶栏与各页共用分段控件的液态玻璃指示器裁剪边界，避免滑动和缩放时超出外部 dock 边框。",
+        ),
+        action = UpdateHighlightAction.OPEN_APPEARANCE_SETTINGS,
+        badge = localizedString(R.string.settings_category_appearance_title, "界面外观"),
+        actionLabel = localizedString(R.string.settings_category_appearance_title, "界面外观"),
+        icon = UpdateHighlightIcon.PALETTE,
+    ),
+    UpdateHighlight(
+        id = "search_ellipsis_polish_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release688_hl_search_ellipsis_t, "搜索框长文本显示优化"),
+        description = localizedString(
+            R.string.release688_hl_search_ellipsis_d,
+            "为搜索输入区与清除按钮之间增加安全间距；未聚焦且无选区时改用省略号展示长关键词，避免文字被 × 硬截断。",
+        ),
+        action = UpdateHighlightAction.OPEN_HOME_SETTINGS,
+        badge = localizedString(R.string.w16a_hl_pb_opt_badge, "体验优化"),
+        actionLabel = localizedString(R.string.settings_title, "设置"),
+        icon = UpdateHighlightIcon.SEARCH,
+    ),
+    UpdateHighlight(
+        id = "infra_icon_diag_polish_$versionCode",
+        introducedVersionCode = versionCode,
+        title = localizedString(R.string.release688_hl_infra_polish_t, "图标兼容、网络与诊断优化"),
+        description = localizedString(
+            R.string.release688_hl_infra_polish_d,
+            "完善 Miuix 图标兼容与底栏避让间距，优化动态环境光帧调度、DNS/网络策略、备份兼容性与进程退出诊断。",
+        ),
+        action = UpdateHighlightAction.OPEN_SETTINGS,
+        badge = localizedString(R.string.settings_category_support_title, "帮助与关于"),
+        actionLabel = localizedString(R.string.settings_title, "设置"),
+        icon = UpdateHighlightIcon.NETWORK_SHIELD,
+    ),
+)
+
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private fun release0146Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -1911,7 +2001,10 @@ private fun release0145Highlights(versionCode: Int): List<UpdateHighlight> = lis
     ),
 )
 
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private fun release0140Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -2348,9 +2441,12 @@ private fun release0133Highlights(versionCode: Int): List<UpdateHighlight> = lis
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private fun release0131Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -2397,11 +2493,14 @@ private fun release0131Highlights(versionCode: Int): List<UpdateHighlight> = lis
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private fun release0130Highlights(versionCode: Int): List<UpdateHighlight> = listOfNotNull(
     supportAuthorHighlight(versionCode),
     if (versionCode >= 664) UpdateHighlight(
@@ -2584,7 +2683,11 @@ private fun communityReleaseHighlights(versionCode: Int): List<UpdateHighlight> 
             ),
             action = UpdateHighlightAction.OPEN_PLAYBACK_SETTINGS,
             actionLabel = localizedString(R.string.release653_hl_player_action, "播放设置"),
+<<<<<<< HEAD
             icon = UpdateHighlightIcon.PLAY_CIRCLE,
+=======
+            icon = UpdateHighlightIcon.PLAYBACK_QUEUE,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         ),
     )
 } else {

@@ -113,6 +113,10 @@ internal fun pushOrReplaceSettingsCategoryNavKey(
         top != null &&
         top !is BiliPaiNavKey.Settings &&
         top !is BiliPaiNavKey.SettingsSearch &&
+<<<<<<< HEAD
+=======
+        top !is BiliPaiNavKey.SettingsAssistant &&
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         isSettingsSubtreeRoute(top.routeBase)
     ) {
         var trimmed = base

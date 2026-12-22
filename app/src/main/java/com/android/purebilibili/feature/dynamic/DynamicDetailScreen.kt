@@ -616,6 +616,7 @@ fun DynamicDetailScreen(
                     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     val loadError = commentUiState.refreshError
                         .takeIf { commentUiState.dynamicId == state.item.id_str }
 =======
@@ -628,6 +629,11 @@ fun DynamicDetailScreen(
                     val loadError = commentUiState.refreshError
                         .takeIf { commentUiState.dynamicId == state.item.id_str && commentsSupported }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    val commentsSupported = isDynamicCommentSupported(state.item)
+                    val loadError = commentUiState.refreshError
+                        .takeIf { commentUiState.dynamicId == state.item.id_str && commentsSupported }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     if (loadError != null && comments.isEmpty() && !commentsLoading) {
                         item(key = "dynamic_detail_comment_load_error") {
                             ListLoadError(
@@ -648,12 +654,16 @@ fun DynamicDetailScreen(
                         isLoadingMore = commentsLoadingMore,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         commentsSupported = commentsSupported,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                         commentsSupported = commentsSupported,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                        commentsSupported = commentsSupported,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         onViewReplies = { reply, targetReplyId ->
                             val target = if (targetReplyId > 0L || reply.rpid != commentUiState.pinnedRootReplyId) {
                                 targetReplyId
@@ -891,12 +901,18 @@ fun DynamicDetailScreen(
                         onDismiss = { showRepostDialog = null },
                         onRepost = { content, alsoComment, richContents, topic, onComplete ->
 <<<<<<< HEAD
+<<<<<<< HEAD
                             interactionViewModel.repostDynamic(repostDynamicId, content, alsoComment, richContents, topic) { success, msg ->
 =======
                             interactionViewModel.repostDynamic(
                                 repostDynamicId, content, alsoComment, richContents, topic, sourceItem = state.item,
                             ) { success, msg ->
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                            interactionViewModel.repostDynamic(
+                                repostDynamicId, content, alsoComment, richContents, topic, sourceItem = state.item,
+                            ) { success, msg ->
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 showFeedback(msg)
                                 if (success) {
                                     forwardCountDelta++

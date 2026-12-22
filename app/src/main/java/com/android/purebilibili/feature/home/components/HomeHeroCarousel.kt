@@ -2,6 +2,10 @@
 
 package com.android.purebilibili.feature.home.components
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.transition.videoCardSourceAnchor
 import coil3.request.crossfade
 
@@ -432,12 +436,16 @@ private fun HomeHeroCarouselCard(
             CardPositionManager.recordVideoCardPosition(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 clickNs = sourceInteraction.clickTimeNs(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                 clickNs = sourceInteraction.clickTimeNs(),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                clickNs = sourceInteraction.clickTimeNs(),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 bvid = video.bvid,
                 sourceRoute = sourceRoute,
                 bounds = bounds,
@@ -622,7 +630,12 @@ private fun HomeHeroCarouselCard(
                         .fillMaxSize()
                         .background(HeroCarouselBottomScrimBrush)
                 )
+<<<<<<< HEAD
                 com.android.purebilibili.core.ui.components.VideoStatusBadges(
+=======
+                FeedVideoStatusBadges(
+                    bvid = video.bvid,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     labels = video.statusLabels,
                     modifier = Modifier
                         .align(Alignment.TopEnd)

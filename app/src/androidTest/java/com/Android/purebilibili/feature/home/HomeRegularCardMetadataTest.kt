@@ -280,12 +280,16 @@ class HomeRegularCardMetadataTest {
         val knownPubdate = 1_700_000_000L
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         val imageWorkAllowed = mutableStateOf(false)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         val imageWorkAllowed = mutableStateOf(false)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        val imageWorkAllowed = mutableStateOf(false)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         rule.setContent {
             MaterialTheme {
                 CompositionLocalProvider(LocalDensity provides Density(1f, 2f)) {
@@ -295,6 +299,7 @@ class HomeRegularCardMetadataTest {
                             publishTimeText = rememberVideoCardPublishTimeText(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 video, enabled = true, isVisibleInWindow = false,
 =======
                                 video, enabled = true, imageWorkAllowed = imageWorkAllowed,
@@ -302,6 +307,9 @@ class HomeRegularCardMetadataTest {
 =======
                                 video, enabled = true, imageWorkAllowed = imageWorkAllowed,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                video, enabled = true, imageWorkAllowed = imageWorkAllowed,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             ),
                             emphasizePublishTime = false,
                             publishTimeColor = Color.Gray,

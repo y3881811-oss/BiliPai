@@ -13,6 +13,7 @@ import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.MaterialTheme
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.AppOutlinedTextField
 import com.android.purebilibili.core.ui.components.AppSwitch
 import com.android.purebilibili.core.ui.components.AppText
@@ -20,6 +21,8 @@ import androidx.compose.runtime.*
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.AppAlertDialog
 import com.android.purebilibili.core.ui.AppDialogAction
 import com.android.purebilibili.core.ui.components.AppPreference
@@ -31,9 +34,12 @@ import com.android.purebilibili.feature.settings.rememberSettingsSemanticIcon
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -196,6 +202,7 @@ class DanmakuEnhancePlugin : BuiltinPlugin, DanmakuPluginApi {
         var highlightKeywords by remember { mutableStateOf(config.highlightKeywords) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         var blockedUserIdsDraft by rememberSaveable { mutableStateOf<String?>(null) }
         var highlightKeywordsDraft by rememberSaveable { mutableStateOf<String?>(null) }
@@ -204,6 +211,10 @@ class DanmakuEnhancePlugin : BuiltinPlugin, DanmakuPluginApi {
         var blockedUserIdsDraft by rememberSaveable { mutableStateOf<String?>(null) }
         var highlightKeywordsDraft by rememberSaveable { mutableStateOf<String?>(null) }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        var blockedUserIdsDraft by rememberSaveable { mutableStateOf<String?>(null) }
+        var highlightKeywordsDraft by rememberSaveable { mutableStateOf<String?>(null) }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
         // 加载配置
         LaunchedEffect(Unit) {
@@ -221,6 +232,7 @@ class DanmakuEnhancePlugin : BuiltinPlugin, DanmakuPluginApi {
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // 启用屏蔽
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             Row(
@@ -243,6 +255,8 @@ class DanmakuEnhancePlugin : BuiltinPlugin, DanmakuPluginApi {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             AppSwitchPreference(
                 icon = rememberSettingsSemanticIcon(SettingsIconRole.COMMENT_BLOCKED_KEYWORDS),
                 title = stringResource(R.string.w15_dm_enable_kw_block),
@@ -255,15 +269,19 @@ class DanmakuEnhancePlugin : BuiltinPlugin, DanmakuPluginApi {
                 },
             )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
             // 屏蔽关键词输入
             if (enableFilter) {
                 SharedContentFilterPreferences()
                 Spacer(modifier = Modifier.height(8.dp))
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 AppOutlinedTextField(
@@ -283,6 +301,8 @@ class DanmakuEnhancePlugin : BuiltinPlugin, DanmakuPluginApi {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 AppPreference(
                     icon = rememberSettingsSemanticIcon(SettingsIconRole.BLOCKED_LIST),
                     title = stringResource(R.string.w15_dm_block_uids_label),
@@ -319,14 +339,18 @@ class DanmakuEnhancePlugin : BuiltinPlugin, DanmakuPluginApi {
                     )
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             }
 
             Spacer(modifier = Modifier.height(8.dp))
 
             // 启用高亮
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             Row(
@@ -371,6 +395,8 @@ class DanmakuEnhancePlugin : BuiltinPlugin, DanmakuPluginApi {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             AppSwitchPreference(
                 icon = rememberSettingsSemanticIcon(SettingsIconRole.DYNAMIC_PREVIEW_TEXT),
                 title = stringResource(R.string.w15_dm_enable_translator_hl),
@@ -422,9 +448,12 @@ class DanmakuEnhancePlugin : BuiltinPlugin, DanmakuPluginApi {
                     )
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             }
         }
     }

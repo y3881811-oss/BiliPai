@@ -74,7 +74,13 @@ class VideoDetailScreenPolicyTest {
                 ),
             )
             assertEquals(
+<<<<<<< HEAD
                 if (phase == ContinuousPlayerTransitionPhase.Inline) {
+=======
+                if (phase == ContinuousPlayerTransitionPhase.Inline ||
+                    phase == ContinuousPlayerTransitionPhase.AwaitingPortrait
+                ) {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     VideoDetailLocalBackTarget.NAVIGATE_BACK
                 } else {
                     VideoDetailLocalBackTarget.EXIT_LANDSCAPE_FULLSCREEN

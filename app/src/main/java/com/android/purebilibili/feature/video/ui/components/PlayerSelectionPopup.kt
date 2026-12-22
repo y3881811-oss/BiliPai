@@ -32,6 +32,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.AppIcon
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -43,6 +44,15 @@ import com.android.purebilibili.core.ui.currentAppSemanticIconFamily
 import com.android.purebilibili.core.ui.rememberAppPhosphorIconOrNull
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.basic.Check as NativeCheck
+=======
+import com.android.purebilibili.core.ui.components.AppIcon
+import com.android.purebilibili.core.ui.AppSemanticIconFamily
+import com.android.purebilibili.core.ui.currentAppSemanticIconFamily
+import com.android.purebilibili.core.ui.rememberAppPhosphorIconOrNull
+import com.android.purebilibili.core.ui.toCachedImageVector
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Ok as NativeCheck
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -364,14 +374,20 @@ fun PlayerSelectionItem(
     index: Int = 0,
     optionCount: Int = 1,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ) {
     PlayerNativeDropdownItem(
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     dismissOnClick: Boolean = true,
 ) {
     PlayerNativeDropdownItem(
         dismissOnClick = dismissOnClick,
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         item = DropdownItem(text = text, summary = summary),
         optionSize = optionCount,
         isSelected = selected,
@@ -390,9 +406,13 @@ internal fun PlayerNativeDropdownItem(
     index: Int,
     enabled: Boolean = item.enabled,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     dismissOnClick: Boolean = true,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    dismissOnClick: Boolean = true,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     modifier: Modifier = Modifier,
     onSelectedIndexChange: (Int) -> Unit,
 ) {
@@ -404,9 +424,13 @@ internal fun PlayerNativeDropdownItem(
         com.android.purebilibili.core.ui.components.AppDropdownMenuItem(
             modifier = itemModifier,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             dismissOnClick = dismissOnClick,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            dismissOnClick = dismissOnClick,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             text = {
                 Column {
                     Text(item.text)
@@ -420,7 +444,11 @@ internal fun PlayerNativeDropdownItem(
                     val useMiuixIcons = phosphorCheck == null && currentAppSemanticIconFamily() == AppSemanticIconFamily.MIUIX
                     Icon(
                         imageVector = phosphorCheck
+<<<<<<< HEAD
                             ?: if (useMiuixIcons) MiuixIcons.Basic.NativeCheck else Icons.Default.Check,
+=======
+                            ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeCheck.toCachedImageVector() else Icons.Default.Check,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         contentDescription = null,
                     )
                 }
@@ -455,6 +483,7 @@ internal fun PlayerNativeDropdownItem(
             trailingIcon = if (isSelected) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 { Icon(Icons.Default.Check, contentDescription = null) }
 =======
                 { AppIcon(Icons.Default.Check, contentDescription = null) }
@@ -462,6 +491,9 @@ internal fun PlayerNativeDropdownItem(
 =======
                 { AppIcon(Icons.Default.Check, contentDescription = null) }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                { AppIcon(Icons.Default.Check, contentDescription = null) }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             } else null,
             onClick = { selectWithFeedback(index) },
         )

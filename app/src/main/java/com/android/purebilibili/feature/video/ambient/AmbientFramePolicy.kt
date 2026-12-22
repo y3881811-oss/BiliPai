@@ -18,28 +18,37 @@ internal fun ambientSampleSize(width: Int, height: Int, longEdge: Int = 96): Pai
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 // 动态模糊与光晕保持相同采样节奏；静态和省电时降低频率，避免模糊条半秒才跟随画面。
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 // 光晕核与黑边分析按原尺寸工作，单独采集玻璃时提高底图分辨率。
 internal fun ambientSampleEdge(glass: Boolean, glow: Boolean, saving: Boolean): Int =
     if (glass && !glow && !saving) 160 else 96
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun ambientIntervalMs(
     glow: Boolean,
     saving: Boolean,
     static: Boolean,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Long = when {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     glass: Boolean = false,
     interactionRateHz: Float? = null,
     sampleCostMs: Long = 0L,
@@ -53,15 +62,24 @@ internal fun ambientIntervalMs(
         maxOf(target, sampleCostMs * 2)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     !glow -> if (saving || static) 250L else 125L
     static -> if (saving) 500L else 250L
     saving -> 250L
     else -> 125L
 }
 
+<<<<<<< HEAD
+=======
+internal const val AMBIENT_BLUR_RADIUS = 12
+private const val AMBIENT_BLUR_TWO_SIGMA_SQ = 72f // 2 * σ² with σ = 6
+
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal data class AmbientCrop(val left: Int, val top: Int, val right: Int, val bottom: Int)
 
 /** Pure pixel analysis; scratch arrays belong to a single controller worker. */
@@ -77,7 +95,14 @@ internal class AmbientFrameAnalyzer {
     private var agreements = 0
     private var crop: AmbientCrop? = null
     private var horizontal = FloatArray(0)
+<<<<<<< HEAD
     private val kernel = FloatArray(13) { exp(-((it - 6) * (it - 6)) / 18f) }.also { k ->
+=======
+    private val kernel = FloatArray(AMBIENT_BLUR_RADIUS * 2 + 1) {
+        val d = it - AMBIENT_BLUR_RADIUS
+        exp(-(d * d) / AMBIENT_BLUR_TWO_SIGMA_SQ)
+    }.also { k ->
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val sum = k.sum(); k.indices.forEach { k[it] /= sum }
     }
 
@@ -109,6 +134,7 @@ internal class AmbientFrameAnalyzer {
                 }
             // Dark scenes cannot provide evidence for new embedded bars.
             if (center / count.coerceAtLeast(1) > 24) {
+<<<<<<< HEAD
                 fun darkRow(y: Int) = (0 until width).count { luma(it, y) <= 12 } >= width * 0.95f
                 fun darkColumn(x: Int) = (0 until height).count { luma(x, it) <= 12 } >= height * 0.95f
                 var top = 0; var bottom = height; var left = 0; var right = width
@@ -116,6 +142,35 @@ internal class AmbientFrameAnalyzer {
                 while (height - bottom < height / 5 && darkRow(bottom - 1)) bottom--
                 while (left < width / 5 && darkColumn(left)) left++
                 while (width - right < width / 5 && darkColumn(right - 1)) right--
+=======
+                val existing = crop
+                fun darkRow(y: Int, thresholdLuma: Int, thresholdRatio: Float) =
+                    (0 until width).count { luma(it, y) <= thresholdLuma } >= width * thresholdRatio
+                fun darkColumn(x: Int, thresholdLuma: Int, thresholdRatio: Float) =
+                    (0 until height).count { luma(x, it) <= thresholdLuma } >= height * thresholdRatio
+                var top = 0; var bottom = height; var left = 0; var right = width
+                // 对已确立的黑边放宽退出阈值（迟滞区间），避免暗场/贴边字幕靠近阈值时反复跳变。
+                while (top < height / 5) {
+                    val hold = existing != null && top < existing.top
+                    if (!darkRow(top, if (hold) 18 else 12, if (hold) 0.92f else 0.95f)) break
+                    top++
+                }
+                while (height - bottom < height / 5) {
+                    val hold = existing != null && bottom > existing.bottom
+                    if (!darkRow(bottom - 1, if (hold) 18 else 12, if (hold) 0.92f else 0.95f)) break
+                    bottom--
+                }
+                while (left < width / 5) {
+                    val hold = existing != null && left < existing.left
+                    if (!darkColumn(left, if (hold) 18 else 12, if (hold) 0.92f else 0.95f)) break
+                    left++
+                }
+                while (width - right < width / 5) {
+                    val hold = existing != null && right > existing.right
+                    if (!darkColumn(right - 1, if (hold) 18 else 12, if (hold) 0.92f else 0.95f)) break
+                    right--
+                }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 val detected = AmbientCrop(left, top, right, bottom)
                 if (detected == candidate) agreements++ else { candidate = detected; agreements = 1 }
                 if (agreements >= 3) crop = detected
@@ -128,10 +183,17 @@ internal class AmbientFrameAnalyzer {
         if (horizontal.size != pixels.size * 3) horizontal = FloatArray(pixels.size * 3)
         for (y in 0 until height) for (x in 0 until width) for (channel in 0..2) {
             var value = 0f
+<<<<<<< HEAD
             for (k in -6..6) {
                 val sx = (x + k).coerceIn(crop.left, crop.right - 1)
                 val sy = y.coerceIn(crop.top, crop.bottom - 1)
                 value += (pixels[sy * width + sx] shr (channel * 8) and 255) * kernel[k + 6]
+=======
+            for (k in -AMBIENT_BLUR_RADIUS..AMBIENT_BLUR_RADIUS) {
+                val sx = (x + k).coerceIn(crop.left, crop.right - 1)
+                val sy = y.coerceIn(crop.top, crop.bottom - 1)
+                value += (pixels[sy * width + sx] shr (channel * 8) and 255) * kernel[k + AMBIENT_BLUR_RADIUS]
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             }
             horizontal[(y * width + x) * 3 + channel] = value
         }
@@ -140,9 +202,15 @@ internal class AmbientFrameAnalyzer {
             var color = -0x1000000
             for (channel in 0..2) {
                 var value = 0f
+<<<<<<< HEAD
                 for (k in -6..6) {
                     val sy = (y + k).coerceIn(crop.top, crop.bottom - 1)
                     value += horizontal[(sy * width + x) * 3 + channel] * kernel[k + 6]
+=======
+                for (k in -AMBIENT_BLUR_RADIUS..AMBIENT_BLUR_RADIUS) {
+                    val sy = (y + k).coerceIn(crop.top, crop.bottom - 1)
+                    value += horizontal[(sy * width + x) * 3 + channel] * kernel[k + AMBIENT_BLUR_RADIUS]
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 }
                 color = color or (value.roundToInt().coerceIn(0, 255) shl (channel * 8))
             }
@@ -154,9 +222,17 @@ internal class AmbientFrameAnalyzer {
 internal fun shouldSampleAmbientFrame(playing: Boolean, refreshGeneration: Int, lastRefresh: Int): Boolean =
     playing || refreshGeneration != lastRefresh
 
+<<<<<<< HEAD
 /** Large frame changes favor catching up over a long mixture of unrelated scenes. */
 internal fun ambientTransitionMs(difference: Float): Long = when {
     difference >= 0.22f -> 48L
     difference >= 0.08f -> 80L
     else -> 120L
+=======
+/** Large frame changes catch up briskly without hard-flashing on rapid cuts. */
+internal fun ambientTransitionMs(difference: Float): Long = when {
+    difference >= 0.22f -> 96L
+    difference >= 0.08f -> 140L
+    else -> 180L
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }

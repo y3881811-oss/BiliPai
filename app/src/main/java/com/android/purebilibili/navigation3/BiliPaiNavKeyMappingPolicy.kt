@@ -9,9 +9,12 @@ import java.nio.charset.StandardCharsets
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 动态卡片与点击分发共用链接判定，普通网页不能认领收藏夹的返回位置。 */
 internal fun resolveDynamicCollectionTarget(
     mediaId: Long,
@@ -26,9 +29,12 @@ internal fun resolveDynamicCollectionTarget(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun resolveNavigation3SaveableStateKey(key: BiliPaiNavKey): String {
     // 带 openId 的媒体详情按进入会话隔离，避免同视频再进复用已退出页面的播放器状态。
     return when (key) {
@@ -85,6 +91,7 @@ private fun BiliPaiNavKey.toCoreLegacyRoute(): String? = when (this) {
     is BiliPaiNavKey.SettingsCategory -> "settings_category/${category.name}"
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     is BiliPaiNavKey.SettingsSection -> "settings_section/${detail.name}"
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -92,6 +99,11 @@ private fun BiliPaiNavKey.toCoreLegacyRoute(): String? = when (this) {
     is BiliPaiNavKey.SettingsSection -> "settings_section/${detail.name}"
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     BiliPaiNavKey.SettingsSearch -> "settings_search"
+=======
+    is BiliPaiNavKey.SettingsSection -> "settings_section/${detail.name}"
+    BiliPaiNavKey.SettingsSearch -> "settings_search"
+    BiliPaiNavKey.SettingsAssistant -> "settings_assistant"
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     BiliPaiNavKey.ProcessMemory -> "process_memory"
     BiliPaiNavKey.PerformanceHistory -> "performance_history"
     BiliPaiNavKey.OpenSourceLicenses -> ScreenRoutes.OpenSourceLicenses.route
@@ -266,6 +278,7 @@ internal fun legacyRouteToBiliPaiNavKey(route: String?): BiliPaiNavKey {
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         segments.firstOrNull() == "settings_section" && segments.size == 2 ->
             com.android.purebilibili.feature.settings.SettingsDetail.entries.firstOrNull { it.name == segments[1] }
@@ -277,6 +290,13 @@ internal fun legacyRouteToBiliPaiNavKey(route: String?): BiliPaiNavKey {
                 ?.let { BiliPaiNavKey.SettingsSection(it) } ?: BiliPaiNavKey.Unknown(normalized)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
         normalized == "settings_search" -> BiliPaiNavKey.SettingsSearch
+=======
+        segments.firstOrNull() == "settings_section" && segments.size == 2 ->
+            com.android.purebilibili.feature.settings.SettingsDetail.entries.firstOrNull { it.name == segments[1] }
+                ?.let { BiliPaiNavKey.SettingsSection(it) } ?: BiliPaiNavKey.Unknown(normalized)
+        normalized == "settings_search" -> BiliPaiNavKey.SettingsSearch
+        normalized == "settings_assistant" -> BiliPaiNavKey.SettingsAssistant
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         normalized == "process_memory" -> BiliPaiNavKey.ProcessMemory
         normalized == "performance_history" -> BiliPaiNavKey.PerformanceHistory
         normalized == ScreenRoutes.OpenSourceLicenses.route -> BiliPaiNavKey.OpenSourceLicenses

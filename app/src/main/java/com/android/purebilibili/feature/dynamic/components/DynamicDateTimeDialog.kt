@@ -39,12 +39,16 @@ import com.android.purebilibili.R
 import androidx.compose.ui.platform.LocalContext
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -107,6 +111,7 @@ internal fun DynamicDateTimeDialog(
         confirmButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(enabled = !hourScrolling && !minuteScrolling, onClick = {
 =======
             AppDialogAction(enabled = !hourScrolling && !minuteScrolling, onClick = {
@@ -114,6 +119,9 @@ internal fun DynamicDateTimeDialog(
 =======
             AppDialogAction(enabled = !hourScrolling && !minuteScrolling, onClick = {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            AppDialogAction(enabled = !hourScrolling && !minuteScrolling, onClick = {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 val y = year.toIntOrNull()
                 val m = month.toIntOrNull()
                 val d = day.toIntOrNull()
@@ -129,6 +137,7 @@ internal fun DynamicDateTimeDialog(
         },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         dismissButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w11_cancel)) } },
 =======
         dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w11_cancel)) } },
@@ -136,5 +145,8 @@ internal fun DynamicDateTimeDialog(
 =======
         dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w11_cancel)) } },
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w11_cancel)) } },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     )
 }

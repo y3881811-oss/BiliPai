@@ -29,9 +29,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.shape.CircleShape
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.foundation.shape.CircleShape
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -41,10 +45,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -144,12 +153,17 @@ fun GlobalScreenshotPromptOverlay(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     // 缩略图 + 顶部品牌水印示意条
                     Column(
 =======
                     // 缩略图 + 顶部灵动岛胶囊水印示意
                     Box(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    // 缩略图 + 顶部灵动岛胶囊水印示意
+                    Box(
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         modifier = Modifier
                             .width(48.dp)
                             .height(68.dp)
@@ -158,12 +172,15 @@ fun GlobalScreenshotPromptOverlay(
                             .background(MaterialTheme.colorScheme.surface),
                     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(14.dp)
                                 .background(MaterialTheme.colorScheme.surfaceContainerLowest),
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         Image(
                             bitmap = imageBitmap,
                             contentDescription = stringResource(R.string.w15_scr_preview_cd),
@@ -189,7 +206,10 @@ fun GlobalScreenshotPromptOverlay(
                                     shape = CircleShape,
                                 )
                                 .padding(horizontal = 4.dp),
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             horizontalArrangement = Arrangement.Center,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -199,10 +219,14 @@ fun GlobalScreenshotPromptOverlay(
                                     contentDescription = null,
                                     modifier = Modifier
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         .size(9.dp)
 =======
                                         .size(7.dp)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                                        .size(7.dp)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                         .clip(RoundedCornerShape(2.dp)),
                                 )
                                 Spacer(modifier = Modifier.width(2.dp))
@@ -210,6 +234,7 @@ fun GlobalScreenshotPromptOverlay(
                             AppText(
                                 text = "BiliPai",
                                 style = MaterialTheme.typography.labelSmall.copy(
+<<<<<<< HEAD
 <<<<<<< HEAD
                                     fontSize = 7.sp,
                                     lineHeight = 9.sp,
@@ -228,6 +253,8 @@ fun GlobalScreenshotPromptOverlay(
                                 .weight(1f),
                         )
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                     fontSize = 6.sp,
                                     lineHeight = 7.sp,
                                     fontWeight = FontWeight.SemiBold,
@@ -236,7 +263,10 @@ fun GlobalScreenshotPromptOverlay(
                                 maxLines = 1,
                             )
                         }
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     }
 
                     Spacer(modifier = Modifier.width(12.dp))

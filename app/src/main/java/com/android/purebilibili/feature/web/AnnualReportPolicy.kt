@@ -1,9 +1,13 @@
 package com.android.purebilibili.feature.web
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.isBilibiliHost
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.util.isBilibiliHost
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import java.net.URI
 
 internal const val ANNUAL_REPORT_INVITE = "annual_report_2026"
@@ -22,14 +26,20 @@ internal fun isAnnualReportUrl(url: String): Boolean {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun isAnnualReportChildUrl(url: String): Boolean {
     val uri = runCatching { URI(url) }.getOrNull() ?: return false
     return uri.scheme.equals("https", true) && isBilibiliHost(uri.host) &&
         uri.rawUserInfo == null && (uri.port == -1 || uri.port == 443)
 }
 
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun reportSessionMatches(
     expectedMid: Long, expectedGeneration: Long, currentMid: Long?, currentGeneration: Long,
 ): Boolean = expectedMid > 0 && expectedMid == currentMid && expectedGeneration == currentGeneration
@@ -44,10 +54,14 @@ internal fun annualReportDocument(): String = """
     iframe{display:block;margin:auto;width:min(100%,max(56.25vh,320px));height:100%;border:0}
     </style></head><body>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <iframe title="Bilibili 2026" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms"
 =======
     <iframe title="Bilibili 2026" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <iframe title="Bilibili 2026" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         src="${ANNUAL_REPORT_URL.replace("&", "&amp;")}"></iframe>
     </body></html>
 """.trimIndent()

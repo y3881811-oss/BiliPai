@@ -35,6 +35,7 @@ internal class VideoCardCaptureState(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val sourceRecorded: Boolean get() = cardRecorded.isCompleted && coverRecorded.isCompleted
 
@@ -43,6 +44,10 @@ internal class VideoCardCaptureState(
     val sourceRecorded: Boolean get() = cardRecorded.isCompleted && coverRecorded.isCompleted
 
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val sourceRecorded: Boolean get() = cardRecorded.isCompleted && coverRecorded.isCompleted
+
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     suspend fun awaitSourceRecorded() {
         cardRecorded.await()
         coverRecorded.await()

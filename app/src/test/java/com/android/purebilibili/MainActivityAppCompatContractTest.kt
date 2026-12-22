@@ -120,6 +120,7 @@ class MainActivityAppCompatContractTest {
 
         assertTrue(
 <<<<<<< HEAD
+<<<<<<< HEAD
             artworkWidthRatio in 0.64f..0.67f && artworkHeightRatio in 0.57f..0.60f,
             "BiliPai white TV and wordmark should stay large enough to read at launcher size"
         )
@@ -127,6 +128,8 @@ class MainActivityAppCompatContractTest {
             artworkCenterX == canvasCenter && artworkCenterY == canvasCenter,
             "BiliPai white TV and wordmark should remain exactly centered in the adaptive foreground"
 =======
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             artworkWidthRatio in 0.52f..0.58f && artworkHeightRatio in 0.46f..0.52f,
             "BiliPai white TV and wordmark should fit inside Android's 66dp circular adaptive safe zone while remaining readable"
         )
@@ -134,7 +137,10 @@ class MainActivityAppCompatContractTest {
             kotlin.math.abs(artworkCenterX - canvasCenter) <= 1f &&
                 kotlin.math.abs(artworkCenterY - canvasCenter) <= 1f,
             "BiliPai white TV and wordmark should remain centered in the adaptive foreground"
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
     }
 
@@ -578,12 +584,17 @@ class MainActivityAppCompatContractTest {
             assertTrue(
                 loadResourceText("mipmap-anydpi-v26/$fileName")
 <<<<<<< HEAD
+<<<<<<< HEAD
                     .contains("@drawable/ic_launcher_blue_snow_maid_announcement_background"),
                 "$fileName should keep the announcement icon's white background"
 =======
                     .contains("@drawable/ic_launcher_blue_snow_maid_announcement_background_light"),
                 "$fileName should keep the announcement icon's fixed light white background"
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    .contains("@drawable/ic_launcher_blue_snow_maid_announcement_background_light"),
+                "$fileName should keep the announcement icon's fixed light white background"
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             )
         }
         listOf(

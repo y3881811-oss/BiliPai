@@ -61,4 +61,15 @@ class PipAspectRatioPolicyTest {
         assertEquals(16, rational.numerator)
         assertEquals(9, rational.denominator)
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun `pip params update is blocked when activity is finishing or destroyed`() {
+        assertEquals(true, canUpdateActivityPictureInPictureParams(isFinishing = false, isDestroyed = false))
+        assertEquals(false, canUpdateActivityPictureInPictureParams(isFinishing = true, isDestroyed = false))
+        assertEquals(false, canUpdateActivityPictureInPictureParams(isFinishing = false, isDestroyed = true))
+        assertEquals(false, canUpdateActivityPictureInPictureParams(isFinishing = true, isDestroyed = true))
+    }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }

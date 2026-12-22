@@ -37,6 +37,7 @@ internal fun StateFlow<SearchUiState>.filteredSearchContent(scope: CoroutineScop
             val visible = filtered.size + users.size + page.bangumiResults.size + page.matchResults.size +
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 rooms.size + liveUsers.size +
                 page.articleResults.size + page.topicResults.size + page.photoResults.size
             val raw = page.searchResults.size + page.upResults.size + page.bangumiResults.size + page.matchResults.size +
@@ -44,14 +45,19 @@ internal fun StateFlow<SearchUiState>.filteredSearchContent(scope: CoroutineScop
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 page.activityResults.size + rooms.size + liveUsers.size +
                 page.articleResults.size + page.topicResults.size + page.photoResults.size
             val raw = page.searchResults.size + page.upResults.size + page.bangumiResults.size + page.matchResults.size +
                 page.activityResults.size + page.liveResults.size + page.liveUserResults.size + page.articleResults.size + page.topicResults.size + page.photoResults.size
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             return page.copy(
                 searchResults = filtered, upResults = users,
                 liveResults = rooms, liveUserResults = liveUsers,
@@ -65,9 +71,12 @@ internal fun StateFlow<SearchUiState>.filteredSearchContent(scope: CoroutineScop
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 internal fun SearchUiState.videoItemsForTagBackfill(): List<VideoItem> {
     val pages = buildList {
@@ -160,6 +169,9 @@ private fun SearchUiState.visibleResultCount(): Int =
         activityResults.size + liveResults.size + liveUserResults.size + articleResults.size +
         topicResults.size + photoResults.size
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120

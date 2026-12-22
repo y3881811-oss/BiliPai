@@ -3,12 +3,15 @@ package com.android.purebilibili.feature.video.ui.section
 import androidx.compose.animation.core.animateFloatAsState
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.animation.core.snap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -16,9 +19,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.MutableState
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.compositionLocalOf
@@ -31,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.blur.ChromeBackdropSource
 import com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed
 import com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource
@@ -40,6 +47,8 @@ import com.android.purebilibili.feature.video.ui.overlay.PLAYER_GLASS_VISIBILITY
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
@@ -56,9 +65,12 @@ import com.android.purebilibili.feature.video.ambient.AmbientRenderFrame
 import com.android.purebilibili.feature.video.ui.overlay.PLAYER_GLASS_VISIBILITY_DURATION_MS
 import kotlin.math.roundToInt
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import top.yukonga.miuix.kmp.blur.Backdrop
 
 /**
@@ -71,6 +83,7 @@ internal class PlayerPageBackdrop(
     val video: ChromeBackdropSource,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val cover: ChromeBackdropSource,
     val danmaku: ChromeBackdropSource,
     val subtitles: ChromeBackdropSource,
@@ -79,6 +92,8 @@ internal class PlayerPageBackdrop(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val surfaceFrame: MutableState<AmbientRenderFrame?>?,
     val cover: ChromeBackdropSource,
     val danmaku: ChromeBackdropSource?,
@@ -90,13 +105,17 @@ internal class PlayerPageBackdrop(
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 @Composable
 internal fun rememberPlayerPageBackdrop(
     recordingEnabled: Boolean = LocalChromeBackdropRecordingAllowed.current,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     drawVideoDirectly: Boolean = false,
@@ -126,6 +145,8 @@ internal class PlayerPageBackdropCapture {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     drawVideoDirectly: Boolean = true,
     surfaceOutput: Boolean,
 ): PlayerPageBackdrop {
@@ -168,13 +189,17 @@ internal class PlayerPageBackdropCapture {
     // 隐藏底图的录制节点只能挂在采样 Canvas 上，绝不能包住真实的 SurfaceView。
     val videoModifier = Modifier.composed { activePage?.takeIf { it.surfaceFrame == null }?.video?.modifier ?: Modifier }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val coverModifier = Modifier.composed { activePage?.cover?.modifier ?: Modifier }
     val danmakuModifier = Modifier.composed { activePage?.danmaku?.modifier ?: Modifier }
     val subtitlesModifier = Modifier.composed { activePage?.subtitles?.modifier ?: Modifier }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     val readyBackdrop: Backdrop?
@@ -182,14 +207,19 @@ internal class PlayerPageBackdropCapture {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val surfaceFrame: MutableState<AmbientRenderFrame?>? get() = activePage?.surfaceFrame
 
     val readyBackdrop: Backdrop?
         get() = activePage?.takeIf { it.ready }?.backdrop
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }
 
 @Composable
@@ -201,6 +231,7 @@ internal fun PlayerPageBackdropCaptureEffect(
     overlaysSuppressed: Boolean,
     requestCapture: () -> Boolean,
     hasTextureView: () -> Boolean,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     drawVideoDirectly: Boolean = false,
@@ -236,6 +267,8 @@ internal fun PlayerPageBackdropCaptureEffect(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     drawVideoDirectly: Boolean = true,
 ) {
     val outlet = LocalStagePageBackdropOutlet.current
@@ -275,9 +308,12 @@ internal fun PlayerPageBackdropCaptureEffect(
     if (outlet != null) {
         val backdrop = if (capturing && page != null && page.ready) page.backdrop else null
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         DisposableEffect(outlet) {
             onDispose {
                 outlet.backdrop = null
@@ -320,22 +356,28 @@ internal fun supportsPlayerPageGlass(
 internal fun shouldUsePlayerPageTexture(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     glassSupported: Boolean,
     retainedGlassTexture: Boolean,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     hdr: Boolean,
     existingTextureRequest: Boolean,
     inWindowFullscreenHost: Boolean = false,
 ): Boolean = !hdr &&
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     (inWindowFullscreenHost || glassSupported || retainedGlassTexture || existingTextureRequest)
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     (inWindowFullscreenHost || existingTextureRequest)
 
 /** 只在是否允许录制发生变化时更新采样层。画质切档不改变视频输出面。 */
@@ -348,9 +390,12 @@ internal fun playerBackdropRecordingAllowed(): Boolean {
     return remember(tier) { derivedStateOf { tier.value.allowsRealtimeBackdrop } }.value
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 /** 采样只服务活跃页面的可见控制层；视觉许可与后台音频播放许可分别控制。 */
 internal fun shouldCapturePlayerPageBackdrop(
@@ -362,11 +407,14 @@ internal fun shouldCapturePlayerPageBackdrop(
     overlaysSuppressed: Boolean,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Boolean = glassSupported && visualWorkActive && !miniMode && !overlaysSuppressed &&
     (controlsRequestCapture || controlsExitVisible)
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     recordingAllowed: Boolean = true,
     feedbackConsumers: Int = 0,
 ): Boolean = glassSupported && recordingAllowed && visualWorkActive && !miniMode && !overlaysSuppressed &&
@@ -435,6 +483,9 @@ internal fun BoxScope.PlayerSurfaceGlassLayer(
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120

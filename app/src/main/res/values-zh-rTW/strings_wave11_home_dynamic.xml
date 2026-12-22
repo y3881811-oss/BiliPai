@@ -186,12 +186,16 @@
     <string name="w11_hide_live_rcmd">隱藏直播推薦</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w11_hide_charging_exclusive">隱藏充電專屬動態</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     <string name="w11_hide_charging_exclusive">隱藏充電專屬動態</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="w11_hide_charging_exclusive">隱藏充電專屬動態</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     <string name="w11_filter_keyword_tip">關鍵詞封鎖已併入「外掛中心 → 內容過濾 → 共用屏蔽詞」，勾選「動態內容」即可跨頁面生效。</string>
     <string name="w11_img_load_failed_retry">圖片載入失敗，請重試</string>
     <string name="w11_crop_image">裁切圖片</string>
@@ -472,6 +476,7 @@
     <string name="w11_appeal">申訴</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w11_charging_dynamic_title">充電專屬動態</string>
     <string name="w11_charging_dynamic_hint">此內容為充電專屬動態，充電後可查看完整內容</string>
@@ -482,4 +487,9 @@
     <string name="w11_charging_dynamic_hint">此內容為充電專屬動態，充電後可查看完整內容</string>
     <string name="w11_dynamic_comments_unsupported">此動態暫不支援評論</string>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    <string name="w11_charging_dynamic_title">充電專屬動態</string>
+    <string name="w11_charging_dynamic_hint">此內容為充電專屬動態，充電後可查看完整內容</string>
+    <string name="w11_dynamic_comments_unsupported">此動態暫不支援評論</string>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 </resources>

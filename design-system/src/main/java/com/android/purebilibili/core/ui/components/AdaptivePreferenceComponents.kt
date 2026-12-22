@@ -85,10 +85,19 @@ import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.preference.ArrowPreference as MiuixArrowPreference
 import top.yukonga.miuix.kmp.basic.InputField
 import top.yukonga.miuix.kmp.basic.SearchBarDefaults
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.basic.ArrowRight as NativeArrowRight
 import top.yukonga.miuix.kmp.icon.basic.Search as NativeSearch
 import top.yukonga.miuix.kmp.icon.basic.SearchCleanup as NativeSearchCleanup
+=======
+import com.android.purebilibili.core.ui.toCachedImageVector
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Next as NativeArrowRight
+import top.yukonga.miuix.kmp.icon.symbol.Search as NativeSearch
+import top.yukonga.miuix.kmp.icon.symbol.SearchBoxClear as NativeSearchCleanup
+import top.yukonga.miuix.kmp.symbol.SymbolWeights
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import top.yukonga.miuix.kmp.basic.TextField as MiuixTextField
 import top.yukonga.miuix.kmp.basic.TextFieldDefaults as MiuixTextFieldDefaults
 import top.yukonga.miuix.kmp.squircle.squircleBorder
@@ -323,9 +332,12 @@ fun adaptivePreferenceGroupContainerColor(): Color = resolveAdaptiveGroupContain
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 与实际分组共用圆角（液态玻璃取 `AppGlassTokens.CardCornerRadius`，原生取风格分组圆角）。 */
 @Composable
 fun adaptivePreferenceGroupCornerRadius(): Dp =
@@ -336,9 +348,12 @@ fun adaptivePreferenceGroupCornerRadius(): Dp =
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun resolveAdaptiveSearchBarContainerColor(
     uiStyle: AppUiStyle,
     colorScheme: ColorScheme,
@@ -1077,7 +1092,11 @@ private fun Md3NativeListItemContent(
                     val useMiuixChevron = phosphorChevron == null && currentAppSemanticIconFamily() == AppSemanticIconFamily.MIUIX
                     Icon(
                         imageVector = phosphorChevron
+<<<<<<< HEAD
                             ?: if (useMiuixChevron) MiuixIcons.Basic.NativeArrowRight else Icons.AutoMirrored.Filled.KeyboardArrowRight,
+=======
+                            ?: if (useMiuixChevron) MiuixIcons.Symbol.NativeArrowRight.toCachedImageVector(SymbolWeights.Light) else Icons.AutoMirrored.Filled.KeyboardArrowRight,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         contentDescription = null,
                         tint = valueColor,
                         modifier = if (useMiuixChevron) Modifier.size(width = 10.dp, height = 16.dp) else Modifier.size(20.dp),
@@ -1347,7 +1366,11 @@ internal fun AdaptivePreferenceContent(
                         val useMiuixChevron = phosphorChevron == null && currentAppSemanticIconFamily() == AppSemanticIconFamily.MIUIX
                         Icon(
                             imageVector = phosphorChevron
+<<<<<<< HEAD
                                 ?: if (useMiuixChevron) MiuixIcons.Basic.NativeArrowRight else Icons.AutoMirrored.Filled.ArrowForwardIos,
+=======
+                                ?: if (useMiuixChevron) MiuixIcons.Symbol.NativeArrowRight.toCachedImageVector(SymbolWeights.Light) else Icons.AutoMirrored.Filled.ArrowForwardIos,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                             contentDescription = null,
                             tint = chevronTint,
                             modifier = if (useMiuixChevron) Modifier.size(width = 10.dp, height = 16.dp) else Modifier.size(rowSpec.trailingIconSizeDp.dp)
@@ -1442,7 +1465,11 @@ internal fun AdaptivePreferenceContent(
                     val useMiuixChevron = phosphorChevron == null && currentAppSemanticIconFamily() == AppSemanticIconFamily.MIUIX
                     Icon(
                         imageVector = phosphorChevron
+<<<<<<< HEAD
                             ?: if (useMiuixChevron) MiuixIcons.Basic.NativeArrowRight else Icons.AutoMirrored.Filled.ArrowForwardIos,
+=======
+                            ?: if (useMiuixChevron) MiuixIcons.Symbol.NativeArrowRight.toCachedImageVector(SymbolWeights.Light) else Icons.AutoMirrored.Filled.ArrowForwardIos,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         contentDescription = null,
                         tint = AppSurfaceTokens.onSurfaceVariantActions(),
                         modifier = if (useMiuixChevron) Modifier.size(width = 10.dp, height = 16.dp) else Modifier.size(rowSpec.trailingIconSizeDp.dp)
@@ -1576,7 +1603,11 @@ internal fun AdaptivePreferenceContent(
                     val useMiuixChevron = phosphorChevron == null && currentAppSemanticIconFamily() == AppSemanticIconFamily.MIUIX
                     Icon(
                         imageVector = phosphorChevron
+<<<<<<< HEAD
                             ?: if (useMiuixChevron) MiuixIcons.Basic.NativeArrowRight else Icons.AutoMirrored.Filled.ArrowForwardIos,
+=======
+                            ?: if (useMiuixChevron) MiuixIcons.Symbol.NativeArrowRight.toCachedImageVector(SymbolWeights.Light) else Icons.AutoMirrored.Filled.ArrowForwardIos,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         contentDescription = null,
                         tint = chevronTint,
                         modifier = if (useMiuixChevron) Modifier.size(width = 10.dp, height = 16.dp) else Modifier.size(16.dp)
@@ -1706,7 +1737,11 @@ fun AdaptiveSearchFieldRenderer(
             val useMiuixIcons = phosphorSearch == null && currentAppSemanticIconFamily() == AppSemanticIconFamily.MIUIX
             AppIcon(
                 imageVector = phosphorSearch
+<<<<<<< HEAD
                     ?: if (useMiuixIcons) MiuixIcons.Basic.NativeSearch else Icons.Default.Search,
+=======
+                    ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeSearch.toCachedImageVector() else Icons.Default.Search,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 contentDescription = null,
                 modifier = Modifier.padding(start = leadingIconHorizontalOffset).size(if (useMiuixIcons || phosphorSearch != null) 20.dp else 22.dp),
             )
@@ -1718,7 +1753,11 @@ fun AdaptiveSearchFieldRenderer(
                 AppIconButton(onClick = onClear, modifier = Modifier.size(32.dp)) {
                     AppIcon(
                         imageVector = phosphorClear
+<<<<<<< HEAD
                             ?: if (useMiuixIcons) MiuixIcons.Basic.NativeSearchCleanup else Icons.Default.Clear,
+=======
+                            ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeSearchCleanup.toCachedImageVector() else Icons.Default.Clear,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         contentDescription = androidx.compose.ui.res.stringResource(com.android.purebilibili.designsystem.R.string.ds_clear_search),
                         modifier = if (useMiuixIcons || phosphorClear != null) Modifier.size(18.dp) else Modifier,
                     )
@@ -1774,7 +1813,11 @@ fun AppSearchEntry(
             )
         } else if (currentAppSemanticIconFamily() == AppSemanticIconFamily.MIUIX) {
             top.yukonga.miuix.kmp.basic.Icon(
+<<<<<<< HEAD
                 imageVector = MiuixIcons.Basic.NativeSearch,
+=======
+                imageVector = MiuixIcons.Symbol.NativeSearch.toCachedImageVector(),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 contentDescription = if (showPlaceholder) null else androidx.compose.ui.res.stringResource(com.android.purebilibili.designsystem.R.string.ds_search),
                 tint = hintColor,
             )

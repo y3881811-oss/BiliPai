@@ -62,12 +62,16 @@ import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.util.localizedString
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 @Composable
 internal fun AicuRoute(
@@ -303,6 +307,7 @@ internal fun AicuScreen(
             },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = { showInformation = false }, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_close)) } },
 =======
             confirmButton = { AppDialogAction(onClick = { showInformation = false }, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_close)) } },
@@ -310,6 +315,9 @@ internal fun AicuScreen(
 =======
             confirmButton = { AppDialogAction(onClick = { showInformation = false }, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_close)) } },
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            confirmButton = { AppDialogAction(onClick = { showInformation = false }, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_close)) } },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
     }
     if (showTrending) {
@@ -352,6 +360,7 @@ internal fun AicuScreen(
             },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = { showTrending = false }, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_close)) } },
 =======
             confirmButton = { AppDialogAction(onClick = { showTrending = false }, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_close)) } },
@@ -359,6 +368,9 @@ internal fun AicuScreen(
 =======
             confirmButton = { AppDialogAction(onClick = { showTrending = false }, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_close)) } },
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            confirmButton = { AppDialogAction(onClick = { showTrending = false }, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_close)) } },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         )
     }
 }
@@ -492,6 +504,7 @@ private fun AicuDisclaimerDialog(seconds: Int, saving: Boolean, error: String?, 
         },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         confirmButton = { AppTextButton(onClick = onAccept, enabled = seconds == 0 && !saving, modifier = Modifier.heightIn(min = 48.dp)) {
             AppText(when { saving -> stringResource(R.string.w15_saving); seconds > 0 -> stringResource(R.string.w15_aicu_agree_countdown_fmt, seconds); else -> stringResource(R.string.w15_aicu_agree_btn) })
         } },
@@ -499,14 +512,19 @@ private fun AicuDisclaimerDialog(seconds: Int, saving: Boolean, error: String?, 
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         confirmButton = { AppDialogAction(onClick = onAccept, enabled = seconds == 0 && !saving, modifier = Modifier.heightIn(min = 48.dp)) {
             AppText(when { saving -> stringResource(R.string.w15_saving); seconds > 0 -> stringResource(R.string.w15_aicu_agree_countdown_fmt, seconds); else -> stringResource(R.string.w15_aicu_agree_btn) })
         } },
         dismissButton = { AppDialogAction(onClick = onCancel, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_cancel)) } },
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     )
 }
 

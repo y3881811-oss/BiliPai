@@ -51,6 +51,7 @@ import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.material.icons.rounded.Check
 import com.android.purebilibili.core.theme.AppUiStyle
 import top.yukonga.miuix.kmp.icon.MiuixIcons
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.extended.Back as MiuixBack
 import top.yukonga.miuix.kmp.icon.extended.ChevronForward as MiuixChevronForward
 import top.yukonga.miuix.kmp.icon.extended.Close as MiuixClose
@@ -82,6 +83,39 @@ import top.yukonga.miuix.kmp.icon.extended.Settings as MiuixSettings
 import top.yukonga.miuix.kmp.icon.extended.Share as MiuixShare
 import top.yukonga.miuix.kmp.icon.extended.Show as MiuixShow
 import top.yukonga.miuix.kmp.icon.extended.Tune as MiuixTune
+=======
+import top.yukonga.miuix.kmp.icon.symbol.Back as MiuixBack
+import top.yukonga.miuix.kmp.icon.symbol.ChevronForward as MiuixChevronForward
+import top.yukonga.miuix.kmp.icon.symbol.Close1 as MiuixClose
+import top.yukonga.miuix.kmp.icon.symbol.Community as MiuixCommunity
+import top.yukonga.miuix.kmp.icon.symbol.Copy as MiuixCopy
+import top.yukonga.miuix.kmp.icon.symbol.Delete as MiuixDelete
+import top.yukonga.miuix.kmp.icon.symbol.Download as MiuixDownload
+import top.yukonga.miuix.kmp.icon.symbol.Email as MiuixEmail
+import top.yukonga.miuix.kmp.icon.symbol.ExpandLess as MiuixExpandLess
+import top.yukonga.miuix.kmp.icon.symbol.ExpandMore1 as MiuixExpandMore
+import top.yukonga.miuix.kmp.icon.symbol.Favorites as MiuixFavorites
+import top.yukonga.miuix.kmp.icon.symbol.FavoritesFill as MiuixFavoritesFill
+import top.yukonga.miuix.kmp.icon.symbol.Forward as MiuixForward
+import top.yukonga.miuix.kmp.icon.symbol.GridView as MiuixGridView
+import top.yukonga.miuix.kmp.icon.symbol.Hide as MiuixHide
+import top.yukonga.miuix.kmp.icon.symbol.HomeScreen as MiuixHome
+import top.yukonga.miuix.kmp.icon.symbol.Info as MiuixInfo
+import top.yukonga.miuix.kmp.icon.symbol.Link as MiuixLink
+import top.yukonga.miuix.kmp.icon.symbol.ListView as MiuixListView
+import top.yukonga.miuix.kmp.icon.symbol.Lock as MiuixLock
+import top.yukonga.miuix.kmp.icon.symbol.More as MiuixMore
+import top.yukonga.miuix.kmp.icon.symbol.Ok as MiuixOk
+import top.yukonga.miuix.kmp.icon.symbol.Play as MiuixPlay
+import top.yukonga.miuix.kmp.icon.symbol.Refresh as MiuixRefresh
+import top.yukonga.miuix.kmp.icon.symbol.Remove1 as MiuixRemove
+import top.yukonga.miuix.kmp.icon.symbol.Report as MiuixReport
+import top.yukonga.miuix.kmp.icon.symbol.Search as MiuixSearch
+import top.yukonga.miuix.kmp.icon.symbol.Settings as MiuixSettings
+import top.yukonga.miuix.kmp.icon.symbol.Share as MiuixShare
+import top.yukonga.miuix.kmp.icon.symbol.Show as MiuixShow
+import top.yukonga.miuix.kmp.icon.symbol.Tune as MiuixTune
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -144,6 +178,7 @@ class AppIconsPresetPolicyTest {
     @Test
     fun `platform icon helper keeps material vectors by default and maps to miuix when active`() {
         assertEquals(Icons.Outlined.Home, resolvePlatformIcon(Icons.Outlined.Home))
+<<<<<<< HEAD
         assertEquals(MiuixIcons.MiuixHome, resolvePlatformIcon(Icons.Outlined.Home, AppSemanticIconFamily.MIUIX))
         assertEquals(MiuixIcons.MiuixClose, resolvePlatformIcon(Icons.Outlined.Close, AppSemanticIconFamily.MIUIX))
         assertEquals(MiuixIcons.MiuixOk, resolvePlatformIcon(Icons.Rounded.Check, AppSemanticIconFamily.MIUIX))
@@ -155,11 +190,25 @@ class AppIconsPresetPolicyTest {
         assertEquals(MiuixIcons.MiuixFavorites, resolvePlatformIcon(Icons.Outlined.FavoriteBorder, AppSemanticIconFamily.MIUIX))
         assertEquals(MiuixIcons.MiuixFavoritesFill, resolvePlatformIcon(Icons.Filled.Favorite, AppSemanticIconFamily.MIUIX))
         assertEquals(MiuixIcons.MiuixReport, resolvePlatformIcon(Icons.Outlined.ErrorOutline, AppSemanticIconFamily.MIUIX))
+=======
+        assertEquals(MiuixIcons.Symbol.MiuixHome.toCachedImageVector(), resolvePlatformIcon(Icons.Outlined.Home, AppSemanticIconFamily.MIUIX))
+        assertEquals(MiuixIcons.Symbol.MiuixClose.toCachedImageVector(), resolvePlatformIcon(Icons.Outlined.Close, AppSemanticIconFamily.MIUIX))
+        assertEquals(MiuixIcons.Symbol.MiuixOk.toCachedImageVector(), resolvePlatformIcon(Icons.Rounded.Check, AppSemanticIconFamily.MIUIX))
+        assertEquals(MiuixIcons.Symbol.MiuixCopy.toCachedImageVector(), resolvePlatformIcon(Icons.Outlined.ContentCopy, AppSemanticIconFamily.MIUIX))
+        assertEquals(MiuixIcons.Symbol.MiuixTune.toCachedImageVector(), resolvePlatformIcon(Icons.Outlined.Tune, AppSemanticIconFamily.MIUIX))
+        assertEquals(MiuixIcons.Symbol.MiuixForward.toCachedImageVector(), resolvePlatformIcon(Icons.Outlined.OpenInNew, AppSemanticIconFamily.MIUIX))
+        assertEquals(MiuixIcons.Symbol.MiuixExpandMore.toCachedImageVector(), resolvePlatformIcon(Icons.Outlined.Fullscreen, AppSemanticIconFamily.MIUIX))
+        assertEquals(MiuixIcons.Symbol.MiuixExpandLess.toCachedImageVector(), resolvePlatformIcon(Icons.Outlined.FullscreenExit, AppSemanticIconFamily.MIUIX))
+        assertEquals(MiuixIcons.Symbol.MiuixFavorites.toCachedImageVector(), resolvePlatformIcon(Icons.Outlined.FavoriteBorder, AppSemanticIconFamily.MIUIX))
+        assertEquals(MiuixIcons.Symbol.MiuixFavoritesFill.toCachedImageVector(), resolvePlatformIcon(Icons.Filled.Favorite, AppSemanticIconFamily.MIUIX))
+        assertEquals(MiuixIcons.Symbol.MiuixReport.toCachedImageVector(), resolvePlatformIcon(Icons.Outlined.ErrorOutline, AppSemanticIconFamily.MIUIX))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     @Test
     fun `miuix icon family resolves semantic helpers to native miuix glyphs`() {
         val miuix = AppSemanticIconFamily.MIUIX
+<<<<<<< HEAD
         assertEquals(MiuixIcons.MiuixBack, resolveAppBackIcon(miuix))
         assertEquals(MiuixIcons.MiuixSettings, resolveAppSettingsIcon(miuix))
         assertEquals(MiuixIcons.MiuixMore, resolveAppMoreIcon(miuix))
@@ -183,6 +232,31 @@ class AppIconsPresetPolicyTest {
         assertEquals(MiuixIcons.MiuixLink, resolveAppLinkIcon(miuix))
         assertEquals(MiuixIcons.MiuixListView, resolveAppListLayoutIcon(miuix))
         assertEquals(MiuixIcons.MiuixGridView, resolveAppGridLayoutIcon(miuix))
+=======
+        assertEquals(MiuixIcons.Symbol.MiuixBack.toCachedImageVector(), resolveAppBackIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixSettings.toCachedImageVector(), resolveAppSettingsIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixMore.toCachedImageVector(), resolveAppMoreIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixSearch.toCachedImageVector(), resolveAppSearchIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixClose.toCachedImageVector(), resolveAppClearIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixChevronForward.toCachedImageVector(), resolveAppChevronForwardIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixRefresh.toCachedImageVector(), resolveAppRefreshIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixDownload.toCachedImageVector(), resolveAppDownloadIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixShare.toCachedImageVector(), resolveAppShareIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixDelete.toCachedImageVector(), resolveAppDeleteIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixInfo.toCachedImageVector(), resolveAppInfoIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixReport.toCachedImageVector(), resolveAppWarningIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixReport.toCachedImageVector(), resolveAppErrorIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixRemove.toCachedImageVector(), resolveAppLogoutIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixShow.toCachedImageVector(), resolveAppVisibilityOnIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixHide.toCachedImageVector(), resolveAppVisibilityOffIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixLock.toCachedImageVector(), resolveAppLockIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixCommunity.toCachedImageVector(), resolveAppDynamicIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixEmail.toCachedImageVector(), resolveAppInboxIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixPlay.toCachedImageVector(), resolveAppPlayIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixLink.toCachedImageVector(), resolveAppLinkIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixListView.toCachedImageVector(), resolveAppListLayoutIcon(miuix))
+        assertEquals(MiuixIcons.Symbol.MiuixGridView.toCachedImageVector(), resolveAppGridLayoutIcon(miuix))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     @Test
@@ -194,7 +268,12 @@ class AppIconsPresetPolicyTest {
         assertEquals(Icons.Outlined.ThumbUpOffAlt, resolveAppLikeIcon(miuix))
         assertEquals(AppIcons.BiliCoin, resolveAppCoinIcon(miuix))
         assertEquals(Icons.Outlined.Bolt, resolvePlatformIcon(Icons.Outlined.Bolt, miuix))
+<<<<<<< HEAD
         assertEquals(MiuixIcons.MiuixSearch, resolvePlatformIcon(MiuixIcons.MiuixSearch, miuix))
+=======
+        val miuixSearch = MiuixIcons.Symbol.MiuixSearch.toCachedImageVector()
+        assertEquals(miuixSearch, resolvePlatformIcon(miuixSearch, miuix))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     @Test
@@ -217,7 +296,11 @@ class AppIconsPresetPolicyTest {
         assertEquals(true, isMaterialIconFilledStyle(Icons.Rounded.Check))
         assertEquals(false, isMaterialIconFilledStyle(Icons.Outlined.FavoriteBorder))
         assertEquals(false, isMaterialIconFilledStyle(Icons.AutoMirrored.Outlined.Comment))
+<<<<<<< HEAD
         assertEquals(null, resolveMaterialIconCanonicalKey(MiuixIcons.MiuixSearch))
+=======
+        assertEquals(null, resolveMaterialIconCanonicalKey(MiuixIcons.Symbol.MiuixSearch.toCachedImageVector()))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         assertEquals(null, resolveMaterialIconCanonicalKey(AppIcons.BiliCoin))
     }
 }

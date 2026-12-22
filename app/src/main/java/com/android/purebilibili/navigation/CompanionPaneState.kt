@@ -11,9 +11,12 @@ internal enum class CompanionPaneMode { Split, Feed, Video }
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal const val COMPANION_COLLAPSE_VIDEO_THRESHOLD = 0.15f
 internal const val COMPANION_COLLAPSE_FEED_THRESHOLD = 0.85f
 internal const val COMPANION_FLING_VELOCITY_THRESHOLD_DP_PER_SEC = 900f
@@ -46,9 +49,12 @@ internal fun resolveCompanionPaneDragReleaseMode(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 拖动值只供测量读取，松手后才提交列表列数和详情分档使用的宽度。 */
 @Stable
 internal class CompanionPaneState(
@@ -86,6 +92,7 @@ internal class CompanionPaneState(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun endDrag(widthDp: Float) {
         if (!isDragging) return
         when {
@@ -96,6 +103,8 @@ internal class CompanionPaneState(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun dragPreviewZone(): CompanionPaneDragZone? =
         if (isDragging) resolveCompanionPaneDragZone(dragFraction) else null
 
@@ -122,9 +131,12 @@ internal class CompanionPaneState(
                 }
                 splitFraction = constrainSplit(targetFraction, widthDp)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 splitCommitRevision++
                 mode = CompanionPaneMode.Split
             }

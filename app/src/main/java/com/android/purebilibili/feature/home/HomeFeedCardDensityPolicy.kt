@@ -19,6 +19,7 @@ internal fun resolveHomeFeedCardDensityPolicy(
     val denseLargeGrid = widthSizeClass >= WindowWidthSizeClass.Expanded && gridColumns >= 6
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val styleUsesCompactMetadata = style != HomeFeedCardStyle.CURRENT
 =======
     val styleUsesCompactMetadata = style == HomeFeedCardStyle.OFFICIAL
@@ -26,6 +27,9 @@ internal fun resolveHomeFeedCardDensityPolicy(
 =======
     val styleUsesCompactMetadata = style == HomeFeedCardStyle.OFFICIAL
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val styleUsesCompactMetadata = style == HomeFeedCardStyle.OFFICIAL
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
     return HomeFeedCardDensityPolicy(
         compactMetadata = styleUsesCompactMetadata || denseLargeGrid,

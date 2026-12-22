@@ -264,6 +264,7 @@ object HistoryRepository {
         maxProgressSec: Long = 0L, session: String = "",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     ): Result<Unit> = dataRequest {
         val context = com.android.purebilibili.core.network.NetworkModule.appContext
         if (context != null && com.android.purebilibili.core.network.CoreNetworkRuntime.config.isPrivacyModeEnabled(context)) return@dataRequest
@@ -276,6 +277,8 @@ object HistoryRepository {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         isAudioPlay: Boolean = false,
     ): Result<Unit> = dataRequest {
         val context = com.android.purebilibili.core.network.NetworkModule.appContext
@@ -306,9 +309,12 @@ object HistoryRepository {
             "mobile response code=${response.code} msg=${response.message} bvid=$bvid cid=$cid",
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         if (response.code != 0) throw ContentRequestException(response.code, response.message)
     }
 

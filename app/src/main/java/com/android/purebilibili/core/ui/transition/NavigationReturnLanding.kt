@@ -3,6 +3,7 @@ package com.android.purebilibili.core.ui.transition
 import androidx.compose.animation.core.Animatable
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.animation.core.KeyframesSpec
 import androidx.compose.animation.core.keyframes
 import androidx.compose.runtime.Composable
@@ -10,6 +11,8 @@ import androidx.compose.runtime.LaunchedEffect
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.animation.core.FloatSpringSpec
 import androidx.compose.animation.core.KeyframesSpec
 import androidx.compose.animation.core.SpringSpec
@@ -19,14 +22,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 import androidx.compose.runtime.withFrameNanos
@@ -36,12 +43,16 @@ import androidx.compose.runtime.structuralEqualityPolicy
 =======
 import androidx.compose.runtime.structuralEqualityPolicy
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.runtime.structuralEqualityPolicy
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.unit.dp
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
@@ -56,6 +67,8 @@ internal enum class NavigationReturnLandingStyle(val edgeTravelDp: Float) {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.rememberNavigationLandingAllowed
 import com.android.purebilibili.core.ui.LocalVideoDetailNavigationTransitionScope
 import com.android.purebilibili.core.ui.motion.AppMotionEasing
@@ -180,14 +193,18 @@ internal fun resolveNavigationReturnLandingInitialVelocity(
     )
     return resolveNavigationLandingVelocityScale(releaseVelocity) / peakResponse
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }
 
 /**
  * 视频卡片落位行程与引擎路径共用同一按布局解析的振幅
  * （[resolveVideoCardLandingEdgeTravelDp]），切「一镜到底接口」手感一致；
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
  * 非卡片来源（CONTROL）与未携带布局的调用保持固定行程。
@@ -197,6 +214,9 @@ internal fun resolveNavigationReturnLandingInitialVelocity(
 =======
  * 非卡片来源（CONTROL / SETTINGS_ROW）与未携带布局的调用保持固定行程。
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+ * 非卡片来源（CONTROL / SETTINGS_ROW）与未携带布局的调用保持固定行程。
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
  */
 internal fun resolveNavigationReturnLandingEdgeTravelDp(
     style: NavigationReturnLandingStyle,
@@ -210,9 +230,12 @@ internal fun resolveNavigationReturnLandingEdgeTravelDp(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 仅当飞行层在交接前已预压视频卡时从预压态回正；确定性容器 1:1 贴合交接时从 0 带初速度压入，消除跳变。 */
 internal fun shouldPrimeVideoCardLanding(
     style: NavigationReturnLandingStyle,
@@ -223,13 +246,17 @@ internal fun shouldPrimeVideoCardLanding(
     style == NavigationReturnLandingStyle.VIDEO_CARD && sourceLayout != null
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 只通知本次导航的实际来源。新的返回可以替换尚未播放的旧事件。 */
 internal class NavigationReturnLanding {
     var event by mutableStateOf<Any?>(null)
         private set
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 
@@ -237,15 +264,20 @@ internal class NavigationReturnLanding {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     var impulse by mutableStateOf(NavigationReturnLandingImpulse())
         private set
 
     fun request(impulse: NavigationReturnLandingImpulse = NavigationReturnLandingImpulse()) {
         this.impulse = impulse
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         event = Any()
     }
 
@@ -275,10 +307,13 @@ internal fun resolveNavigationReturnLandingScale(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 一次收紧，一次微小释放。释放结束后直接归位，没有第二轮振荡。 */
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 各向异性果冻微压：主收缩轴压缩，正交轴按泊松比轻微外扩；回弹阶段（pressure < 0）自然反向伸展。 */
 internal fun resolveNavigationReturnLandingAnisotropicScale(
     widthPx: Float,
@@ -316,9 +351,12 @@ internal fun resolveNavigationReturnLandingAnisotropicScale(
 
 /** 保留旧关键帧曲线签名供兼容基准参考；运行时已切换为初速度驱动的欠阻尼果冻弹簧。 */
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun navigationReturnLandingPressureSpec(): KeyframesSpec<Float> = keyframes {
     durationMillis = 270
     0f at 0 using AppMotionEasing.M1Standard
@@ -329,9 +367,12 @@ internal fun navigationReturnLandingPressureSpec(): KeyframesSpec<Float> = keyfr
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal enum class NavigationReturnLandingDecision {
     PLAY,
     DISCARD,
@@ -359,9 +400,12 @@ internal fun resolveNavigationReturnLandingDecision(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /** 只在落位时创建动画，变换整块绘制内容且不改点击区域、快照尺寸或来源坐标。 */
 @Composable
 internal fun Modifier.navigationReturnLanding(
@@ -373,6 +417,7 @@ internal fun Modifier.navigationReturnLanding(
 ): Modifier {
     val state = landing ?: return this
     val event = state.event ?: return this
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     val motionEnabled = LocalComponentMotionEnabled.current && !LocalSystemReduceMotion.current
@@ -402,6 +447,8 @@ internal fun Modifier.navigationReturnLanding(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val impulse = state.impulse
     val motionEnabled = rememberNavigationLandingAllowed() &&
         (impulse.triggerImmediately || rememberVisualWorkActive())
@@ -462,9 +509,12 @@ internal fun Modifier.navigationReturnLanding(
     }
     if (!ready) return this
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     return drawWithContent {
         val amount = pressure.value
         if (amount == 0f || !sourceVisible()) {
@@ -472,11 +522,14 @@ internal fun Modifier.navigationReturnLanding(
         } else {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             // 行程按实际最长边解析：与引擎落位共用同一物理预算，宽卡不多压、瓦片不消失。
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val edgeTravelDp = resolveNavigationReturnLandingEdgeTravelDp(
                 style = style,
                 longestEdgeDp = size.maxDimension / density,
@@ -484,11 +537,14 @@ internal fun Modifier.navigationReturnLanding(
             )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val scaleFactor = resolveNavigationReturnLandingScale(size.maxDimension, edgeTravelDp.dp.toPx(), amount)
             scale(scaleFactor, pivot = center) { this@drawWithContent.drawContent() }
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val landingScale = resolveNavigationReturnLandingAnisotropicScale(
                 widthPx = size.width,
                 heightPx = size.height,
@@ -505,9 +561,12 @@ internal fun Modifier.navigationReturnLanding(
                 this@drawWithContent.drawContent()
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
     }
 }

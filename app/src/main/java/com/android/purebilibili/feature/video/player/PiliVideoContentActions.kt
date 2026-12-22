@@ -53,12 +53,16 @@ import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 data class PiliVideoContentActions(
     val onWatchLater: () -> Unit,
@@ -190,6 +194,7 @@ private fun rememberPiliVideoContentActionsForIdentity(
             confirmButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(enabled = !savingCover, onClick = {
 =======
                 AppDialogAction(enabled = !savingCover, onClick = {
@@ -197,6 +202,9 @@ private fun rememberPiliVideoContentActionsForIdentity(
 =======
                 AppDialogAction(enabled = !savingCover, onClick = {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(enabled = !savingCover, onClick = {
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     savingCover = true
                     scope.launch {
                         try {
@@ -215,6 +223,7 @@ private fun rememberPiliVideoContentActionsForIdentity(
             dismissButton = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(enabled = !savingCover, onClick = { coverToSave = null }) { AppText(stringResource(R.string.w10b_cancel)) }
 =======
                 AppDialogAction(enabled = !savingCover, onClick = { coverToSave = null }) { AppText(stringResource(R.string.w10b_cancel)) }
@@ -222,6 +231,9 @@ private fun rememberPiliVideoContentActionsForIdentity(
 =======
                 AppDialogAction(enabled = !savingCover, onClick = { coverToSave = null }) { AppText(stringResource(R.string.w10b_cancel)) }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                AppDialogAction(enabled = !savingCover, onClick = { coverToSave = null }) { AppText(stringResource(R.string.w10b_cancel)) }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             }
         )
     }
@@ -395,6 +407,7 @@ private fun rememberPiliVideoContentActionsForIdentity(
                         val targetAid = targetInfo().aid
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         val response = withContext(Dispatchers.IO) { NetworkModule.api.getWatchLaterList() }
                         require(response.code == 0) { response.message.ifBlank { context.getString(R.string.w10b_watch_later_read_err) } }
                         val existing = response.data?.list.orEmpty().any { it.aid == targetAid }
@@ -409,6 +422,11 @@ private fun rememberPiliVideoContentActionsForIdentity(
                             metadata?.aid == targetAid
                         }.getOrThrow()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                        val added = ActionRepository.toggleWatchLater(targetAid) {
+                            metadata?.aid == targetAid
+                        }.getOrThrow()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         feedback(context.getString(if (added) R.string.w10b_watch_later_added_alt else R.string.w10b_watch_later_removed))
                     } catch (error: Exception) {
                         if (error is CancellationException) throw error

@@ -82,6 +82,7 @@ fun LiveDanmakuOverlay(
     surfaceVisible: Boolean = true,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     targetFrameRateHz: Float = 0f,
 =======
     targetFrameRate: @Composable (DanmakuRenderView?) -> Float = { 0f },
@@ -89,6 +90,9 @@ fun LiveDanmakuOverlay(
 =======
     targetFrameRate: @Composable (DanmakuRenderView?) -> Float = { 0f },
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    targetFrameRate: @Composable (DanmakuRenderView?) -> Float = { 0f },
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     modifier: Modifier = Modifier
 ) = key(sessionKey, useIndependentSurface) {
     val context = LocalContext.current
@@ -108,12 +112,16 @@ fun LiveDanmakuOverlay(
     var renderView by remember { mutableStateOf<DanmakuRenderView?>(null) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val targetFrameRateHz = targetFrameRate(renderView)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     val targetFrameRateHz = targetFrameRate(renderView)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val targetFrameRateHz = targetFrameRate(renderView)
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     var engine by remember { mutableStateOf<DanmakuEngine?>(null) }
     var startTime by remember { mutableLongStateOf(0L) }
     var isStarted by remember { mutableStateOf(false) }
@@ -121,6 +129,7 @@ fun LiveDanmakuOverlay(
     // 排队消息在入队时绑定时间，画面文字样式由渲染器统一配置。
     val pendingItems = remember { ArrayDeque<PendingLiveDanmakuItem>() }
     val pendingItemsBeforeStart = remember { ArrayDeque<LiveDanmakuItem>() }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -132,6 +141,8 @@ fun LiveDanmakuOverlay(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val inFlightImageDisposables = remember { ArrayDeque<coil3.request.Disposable>() }
     val bitmapStyleGenerationRef = remember { intArrayOf(0) }
     var lastAppliedConfigKey by remember { mutableStateOf<LiveDanmakuConfigKey?>(null) }
@@ -178,11 +189,14 @@ fun LiveDanmakuOverlay(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     AndroidView(
         factory = { viewContext ->
             DanmakuRenderView(
@@ -218,6 +232,7 @@ fun LiveDanmakuOverlay(
                 view.engine.setTargetFrameRateHz(targetFrameRateHz)
                 lastTargetFrameRateRef[0] = targetFrameRateHz
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -260,6 +275,8 @@ fun LiveDanmakuOverlay(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val configKey = LiveDanmakuConfigKey(
                 opacity = danmakuSettings.opacity,
                 fontScale = danmakuSettings.fontScale,
@@ -317,11 +334,14 @@ fun LiveDanmakuOverlay(
             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
     )
 
@@ -337,6 +357,7 @@ fun LiveDanmakuOverlay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             cancelInFlightImageRequests()
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -346,6 +367,9 @@ fun LiveDanmakuOverlay(
 =======
             cancelInFlightImageRequests()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            cancelInFlightImageRequests()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             pendingItems.clear()
             pendingItemsBeforeStart.clear()
         }
@@ -435,6 +459,7 @@ fun LiveDanmakuOverlay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     val imageRequests = mutableListOf<() -> Unit>()
 =======
                     val imageRequests = mutableListOf<() -> coil3.request.Disposable>()
@@ -448,6 +473,10 @@ fun LiveDanmakuOverlay(
                     val imageRequests = mutableListOf<() -> coil3.request.Disposable>()
                     val styleGeneration = bitmapStyleGenerationRef[0]
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    val imageRequests = mutableListOf<() -> coil3.request.Disposable>()
+                    val styleGeneration = bitmapStyleGenerationRef[0]
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     val batch = withContext(Dispatchers.Default) {
                         pendingBatch.map { pending ->
                             createLiveDanmakuItem(
@@ -461,12 +490,15 @@ fun LiveDanmakuOverlay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 onUpdate = { currentEngine.invalidate() },
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 onBitmapUpdated = { renderedItem, updatedBitmap ->
                                     applyAsyncEmoteBitmapUpdate(
                                         targetEngine = currentEngine,
@@ -477,17 +509,21 @@ fun LiveDanmakuOverlay(
                                 },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                                 context = context,
                                 deferredImageRequests = imageRequests,
                             )
                         }
                     }
                     if (!latestRenderingActive || engine !== currentEngine) return@LaunchedEffect
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -499,6 +535,8 @@ fun LiveDanmakuOverlay(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     // 排队时间较久的消息以当前时间入场，避免使用已过期的时间戳。
                     val readyTime = SystemClock.elapsedRealtime() - startTime + 50L
                     batch.forEachIndexed { index, it ->
@@ -507,6 +545,7 @@ fun LiveDanmakuOverlay(
                         activeItems.addLast(it)
                     }
                     appendLiveDanmakuBatch(batch, currentEngine::append)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -522,6 +561,10 @@ fun LiveDanmakuOverlay(
                     // 图片回调在基础位图入队引擎后再启动，命中内存缓存时也能直接走 updateBitmapItems。
                     imageRequests.forEach { request -> trackImageDisposable(request()) }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    // 图片回调在基础位图入队引擎后再启动，命中内存缓存时也能直接走 updateBitmapItems。
+                    imageRequests.forEach { request -> trackImageDisposable(request()) }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 }
 
                 var trimBefore = currentTime - LIVE_HISTORY_MS
@@ -570,6 +613,7 @@ fun LiveDanmakuOverlay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val imageRequests = mutableListOf<() -> Unit>()
 =======
         val imageRequests = mutableListOf<() -> coil3.request.Disposable>()
@@ -586,6 +630,11 @@ fun LiveDanmakuOverlay(
         val styleGeneration = ++bitmapStyleGenerationRef[0]
         cancelInFlightImageRequests()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        val imageRequests = mutableListOf<() -> coil3.request.Disposable>()
+        val styleGeneration = ++bitmapStyleGenerationRef[0]
+        cancelInFlightImageRequests()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val replacements = withContext(Dispatchers.Default) {
             val map = IdentityHashMap<DanmakuItem, DanmakuItem>(targets.size)
             targets.forEach { (oldItem, sourceItem) ->
@@ -600,12 +649,15 @@ fun LiveDanmakuOverlay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     onUpdate = { currentEngine.invalidate() },
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     onBitmapUpdated = { _, updatedBitmap ->
                         applyAsyncEmoteBitmapUpdate(
                             targetEngine = currentEngine,
@@ -616,11 +668,14 @@ fun LiveDanmakuOverlay(
                     },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     context = context,
                     deferredImageRequests = imageRequests,
                 )
@@ -631,6 +686,7 @@ fun LiveDanmakuOverlay(
             map
         }
         if (engine !== currentEngine || replacements.isEmpty()) return@LaunchedEffect
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -648,6 +704,10 @@ fun LiveDanmakuOverlay(
         currentEngine.updateBitmapItems(replacements)
         imageRequests.forEach { request -> trackImageDisposable(request()) }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        currentEngine.updateBitmapItems(replacements)
+        imageRequests.forEach { request -> trackImageDisposable(request()) }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     LaunchedEffect(danmakuFlow) {
@@ -693,6 +753,7 @@ fun LiveDanmakuOverlay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             cancelInFlightImageRequests()
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -702,6 +763,9 @@ fun LiveDanmakuOverlay(
 =======
             cancelInFlightImageRequests()
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            cancelInFlightImageRequests()
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             engine?.setTargetFrameRateHz(0f)
             engine?.close()
             renderView?.releaseRenderer()
@@ -720,11 +784,14 @@ fun LiveDanmakuOverlay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private data class LiveDanmakuConfigKey(
     val opacity: Float,
     val fontScale: Float,
@@ -746,11 +813,14 @@ private data class LiveDanmakuConfigKey(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 private data class LiveOverlaySelection(
     val rendered: DanmakuItem,
     val source: LiveDanmakuItem,
@@ -765,6 +835,7 @@ private fun createLiveDanmakuItem(
     typeface: android.graphics.Typeface,
     strokeWidthPx: Float,
     textColorOverride: Int,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -786,6 +857,11 @@ private fun createLiveDanmakuItem(
     context: android.content.Context,
     deferredImageRequests: MutableList<() -> coil3.request.Disposable>,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    onBitmapUpdated: (DanmakuItem, android.graphics.Bitmap) -> Unit,
+    context: android.content.Context,
+    deferredImageRequests: MutableList<() -> coil3.request.Disposable>,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ): DanmakuItem {
     val layerType = resolveDanmakuRenderLayerType(item.mode, staticDanmakuToScroll)
     val baseTextColor = if (item.color == 0) AndroidColor.WHITE else (0xFF000000 or item.color.toLong()).toInt()
@@ -835,6 +911,7 @@ private fun createLiveDanmakuItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             onUpdate = onUpdate,
 =======
             onBitmapUpdated = onBitmapUpdated,
@@ -845,6 +922,9 @@ private fun createLiveDanmakuItem(
 =======
             onBitmapUpdated = onBitmapUpdated,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            onBitmapUpdated = onBitmapUpdated,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             deferredImageRequests = deferredImageRequests,
         )
         bitmapItem.isSelf = item.isSelf

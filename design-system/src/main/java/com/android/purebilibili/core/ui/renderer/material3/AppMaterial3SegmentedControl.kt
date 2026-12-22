@@ -4,6 +4,7 @@ import com.android.purebilibili.core.ui.AppContentColors
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
@@ -12,6 +13,8 @@ import androidx.compose.ui.platform.LocalDensity
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -24,9 +27,12 @@ import com.android.purebilibili.core.ui.components.appHorizontalScroll as horizo
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.wrapContentWidth
@@ -39,6 +45,7 @@ import androidx.compose.material3.Tab
 import androidx.compose.runtime.Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.remember
 =======
 import androidx.compose.runtime.LaunchedEffect
@@ -50,6 +57,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -61,6 +73,7 @@ import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.Dp
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.unit.dp
 =======
 import androidx.compose.ui.unit.IntSize
@@ -72,6 +85,11 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.ui.AppChromeSizeTokens
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import com.android.purebilibili.core.ui.AppChromeSizeTokens
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.components.AppTabRowIndicatorPresentation
 import com.android.purebilibili.core.ui.components.AppSegmentOption
 import com.android.purebilibili.core.ui.components.AppSegmentedControlColors
@@ -79,12 +97,15 @@ import com.android.purebilibili.core.ui.components.AppPrimaryScrollableTabRow
 import com.android.purebilibili.core.ui.components.AppPrimaryTabRow
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.resolveAppSegmentedLabelFontSize
 import com.android.purebilibili.core.ui.components.resolveAppSegmentedSelectionIndex
 import com.android.purebilibili.core.ui.components.resolveAppTabSlotGeometry
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import com.android.purebilibili.core.ui.resolveAppSegmentedControlSlotLayout
 import com.android.purebilibili.core.ui.components.resolveAppSegmentedLabelFontSize
 import com.android.purebilibili.core.ui.components.resolveAppSegmentedSelectionIndex
@@ -92,9 +113,12 @@ import com.android.purebilibili.core.ui.components.resolveAppTabSlotGeometry
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filter
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 @Composable
 internal fun <T> AppMaterial3SegmentedControl(
@@ -115,6 +139,7 @@ internal fun <T> AppMaterial3SegmentedControl(
     val resolvedLabelFontSize = if (labelFontSize.isSpecified) labelFontSize else resolveAppSegmentedLabelFontSize(
         MaterialTheme.typography.labelLarge.fontSize, options.size, longestLabelLength
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     BoxWithConstraints(
@@ -167,6 +192,8 @@ internal fun <T> AppMaterial3SegmentedControl(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val labelStyle = MaterialTheme.typography.labelLarge.copy(
         fontSize = resolvedLabelFontSize,
         fontWeight = FontWeight.SemiBold,
@@ -295,9 +322,12 @@ internal fun <T> AppMaterial3SegmentedControl(
             }
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 }
 
@@ -349,6 +379,7 @@ internal fun <T> AppMaterial3TabRow(
     val density = LocalDensity.current
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val labelSizes = remember(options, selectedValue, textMeasurer, labelStyle) {
         options.map { option ->
             textMeasurer.measure(
@@ -358,6 +389,8 @@ internal fun <T> AppMaterial3TabRow(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val labelSizes = remember(options, textMeasurer, labelStyle) {
         options.map { option ->
             val medium = textMeasurer.measure(
@@ -365,18 +398,24 @@ internal fun <T> AppMaterial3TabRow(
                 style = labelStyle.copy(
                     fontWeight = FontWeight.Medium,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 ),
                 maxLines = 1,
                 softWrap = false,
             ).size
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val semiBold = textMeasurer.measure(
                 text = option.label,
                 style = labelStyle.copy(
@@ -390,9 +429,12 @@ internal fun <T> AppMaterial3TabRow(
                 height = maxOf(medium.height, semiBold.height),
             )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
     }
     val labelContentWidths = remember(labelSizes, density) {
@@ -400,6 +442,7 @@ internal fun <T> AppMaterial3TabRow(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val measuredTabItemWidths = labelContentWidths.map { labelWidth ->
         maxOf(AppChromeSizeTokens.MinimumTouchTarget, labelWidth + 32.dp)
@@ -410,6 +453,11 @@ internal fun <T> AppMaterial3TabRow(
         maxOf(AppChromeSizeTokens.MinimumTouchTarget, labelWidth + 32.dp)
     }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    val measuredTabItemWidths = labelContentWidths.map { labelWidth ->
+        maxOf(AppChromeSizeTokens.MinimumTouchTarget, labelWidth + 32.dp)
+    }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val labelContentHeight = with(density) { labelSizes.maxOfOrNull { it.height }?.toDp() }
     val tabs: @Composable (Dp?) -> Unit = { slotWidth ->
         options.forEach { option ->
@@ -458,6 +506,7 @@ internal fun <T> AppMaterial3TabRow(
     if (fixedItemWidth != null) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         BoxWithConstraints(
             modifier = modifier.width(fixedItemWidth * options.size + containerHorizontalPadding * 2),
             contentAlignment = if (centerContent) Alignment.Center else Alignment.CenterStart,
@@ -469,6 +518,8 @@ internal fun <T> AppMaterial3TabRow(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         val fixedShellItemWidth = maxOf(
             fixedItemWidth,
             measuredTabItemWidths.maxOrNull() ?: 0.dp,
@@ -491,9 +542,12 @@ internal fun <T> AppMaterial3TabRow(
             )
             if (effectiveScrollable) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 AppPrimaryScrollableTabRow(
                     selectedTabIndex = selectedIndex,
                     modifier = Modifier.width(geometry.containerWidth),
@@ -540,6 +594,7 @@ internal fun <T> AppMaterial3TabRow(
     } else {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         AppPrimaryTabRow(
             selectedTabIndex = selectedIndex,
             modifier = modifier.fillMaxWidth().padding(horizontal = containerHorizontalPadding),
@@ -552,6 +607,8 @@ internal fun <T> AppMaterial3TabRow(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
             val slotLayout = resolveAppSegmentedControlSlotLayout(
                 optionCount = options.size,
@@ -586,8 +643,11 @@ internal fun <T> AppMaterial3TabRow(
             }
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 }

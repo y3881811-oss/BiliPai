@@ -302,6 +302,7 @@ private fun TimelineEpisodeCard(
     val isDelayed = episode.delay == 1
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
     AppSurface(
         onClick = onClick,
@@ -311,6 +312,8 @@ private fun TimelineEpisodeCard(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val transition = rememberBangumiCardTransition(
         seasonId = episode.seasonId,
         epId = episode.episodeId,
@@ -325,9 +328,12 @@ private fun TimelineEpisodeCard(
             .fillMaxWidth()
             .then(transition.modifier)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     ) {
         Row(
             modifier = Modifier.padding(12.dp),
@@ -378,6 +384,7 @@ private fun TimelineEpisodeCard(
                     fontWeight = FontWeight.Medium,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     maxLines = 1,
 =======
                     maxLines = 2,
@@ -385,6 +392,9 @@ private fun TimelineEpisodeCard(
 =======
                     maxLines = 2,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    maxLines = 2,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     overflow = TextOverflow.Ellipsis
                 )
 

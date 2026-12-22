@@ -17,12 +17,15 @@ class LiveDanmakuFilterPolicyTest {
         userRankKnown: Boolean = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     ) = LiveDanmakuItem(
         text = text,
         uid = uid,
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         inlineEmotes: Map<String, com.android.purebilibili.data.model.response.LiveMessageEmote> = emptyMap(),
         emoticon: com.android.purebilibili.data.model.response.LiveMessageEmote? = null,
     ) = LiveDanmakuItem(
@@ -31,9 +34,12 @@ class LiveDanmakuFilterPolicyTest {
         inlineEmotes = inlineEmotes,
         emoticon = emoticon,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         userLevel = userLevel,
         userLevelKnown = userLevelKnown,
         userRank = userRank,
@@ -43,9 +49,12 @@ class LiveDanmakuFilterPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun `image only danmaku blocks only when the switch is enabled`() {
         val item = item(text = "[热]", inlineEmotes = mapOf(
             "[热]" to com.android.purebilibili.data.model.response.LiveMessageEmote("https://example.com/hot.png")
@@ -116,9 +125,12 @@ class LiveDanmakuFilterPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     fun `keyword and user rules independently block matching messages`() {
         val filter = LiveDanmakuFilterPolicy(
             LiveShieldInfo(

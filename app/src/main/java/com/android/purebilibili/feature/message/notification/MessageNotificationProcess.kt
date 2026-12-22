@@ -16,10 +16,15 @@ internal fun isMessageNotificationProcess(context: Context): Boolean =
     isPrivateAppProcess(context, MESSAGE_PROCESS_SUFFIX)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 internal fun isPluginProcess(context: Context): Boolean = isPrivateAppProcess(context, ":plugins")
 
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+internal fun isPluginProcess(context: Context): Boolean = isPrivateAppProcess(context, ":plugins")
+
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 internal fun isWebProcess(context: Context): Boolean =
     isPrivateAppProcess(context, WEB_PROCESS_SUFFIX)
 
@@ -27,9 +32,13 @@ internal fun isLightweightServiceProcess(context: Context): Boolean =
     isMessageNotificationProcess(context) ||
         isPrivateAppProcess(context, ":playback") ||
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         isPluginProcess(context) ||
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        isPluginProcess(context) ||
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         isWebProcess(context)
 
 private fun isPrivateAppProcess(context: Context, suffix: String): Boolean {

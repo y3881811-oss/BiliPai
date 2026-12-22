@@ -13,10 +13,14 @@ const { Layout } = DefaultTheme
         <span>Beta 公开测试</span>
         <span class="bpx-kicker-sep">·</span>
 <<<<<<< HEAD
+<<<<<<< HEAD
         <span>.bpx v1 扩展生态</span>
 =======
         <span>BPX v2 扩展生态</span>
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        <span>BPX v2 扩展生态</span>
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
       </div>
     </template>
 

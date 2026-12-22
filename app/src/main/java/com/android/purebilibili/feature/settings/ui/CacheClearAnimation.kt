@@ -8,12 +8,16 @@ import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.animation.animateContentSize
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.compose.animation.animateContentSize
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.animation.animateContentSize
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -26,12 +30,16 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.clickable
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.compose.foundation.clickable
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.foundation.clickable
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -59,6 +67,7 @@ import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.ErrorOutline
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
@@ -67,6 +76,10 @@ import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Schedule
@@ -79,12 +92,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.saveable.rememberSaveable
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.compose.runtime.saveable.rememberSaveable
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.runtime.saveable.rememberSaveable
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -326,6 +343,7 @@ private fun CacheClearSelectContent(
     val haptics = rememberAppHapticFeedback(AppHapticScene.MENUS)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val compactVertical = dialogMaxHeight < 640.dp
     val sideBySideHero = dialogMaxWidth >= 320.dp
     val donutSize = when {
@@ -335,6 +353,8 @@ private fun CacheClearSelectContent(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val reduceMotion = LocalSystemReduceMotion.current
     var showFullDescriptions by rememberSaveable { mutableStateOf(false) }
     val compactVertical = dialogMaxHeight < 640.dp
@@ -344,9 +364,12 @@ private fun CacheClearSelectContent(
         compactVertical -> 118.dp
         else -> 132.dp
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
     val sortedSegments = remember(segments) { segments.sortedByDescending { it.bytes } }
 
@@ -375,6 +398,7 @@ private fun CacheClearSelectContent(
                     donutSize = donutSize,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     ringThickness = if (compactVertical) 19.dp else 22.dp,
 =======
                     ringThickness = if (compactVertical) 18.dp else 20.dp,
@@ -382,6 +406,9 @@ private fun CacheClearSelectContent(
 =======
                     ringThickness = if (compactVertical) 18.dp else 20.dp,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                    ringThickness = if (compactVertical) 18.dp else 20.dp,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                     compactText = true,
                     palette = palette,
                     colorIndices = colorIndices
@@ -407,6 +434,7 @@ private fun CacheClearSelectContent(
                 donutSize = donutSize,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 ringThickness = 22.dp,
 =======
                 ringThickness = 20.dp,
@@ -414,6 +442,9 @@ private fun CacheClearSelectContent(
 =======
                 ringThickness = 20.dp,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                ringThickness = 20.dp,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 compactText = true,
                 palette = palette,
                 colorIndices = colorIndices
@@ -428,10 +459,13 @@ private fun CacheClearSelectContent(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         Spacer(Modifier.height(12.dp))
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         Spacer(Modifier.height(14.dp))
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -466,14 +500,18 @@ private fun CacheClearSelectContent(
 
         Spacer(Modifier.height(6.dp))
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             FlowRow(
@@ -509,6 +547,8 @@ private fun CacheClearSelectContent(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             AppText(
                 text = stringResource(R.string.w16b_selected_ratio_fmt, selectedTargets.size, options.size),
                 style = MaterialTheme.typography.labelMedium,
@@ -547,9 +587,12 @@ private fun CacheClearSelectContent(
             }
             Spacer(Modifier.weight(1f))
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AnimatedVisibility(visible = !isDefaultColors) {
                     AppIconButton(
@@ -583,6 +626,7 @@ private fun CacheClearSelectContent(
                 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppText(
                     text = stringResource(R.string.w16b_selected_ratio_fmt, selectedTargets.size, options.size),
                     style = MaterialTheme.typography.labelSmall,
@@ -592,6 +636,8 @@ private fun CacheClearSelectContent(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             }
         }
 
@@ -603,12 +649,16 @@ private fun CacheClearSelectContent(
                 .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.24f))
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 .then(if (reduceMotion) Modifier else Modifier.animateContentSize(tween(200)))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                 .then(if (reduceMotion) Modifier else Modifier.animateContentSize(tween(200)))
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                .then(if (reduceMotion) Modifier else Modifier.animateContentSize(tween(200)))
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         ) {
             sortedSegments.forEachIndexed { index, segment ->
                 key(segment.target) {
@@ -621,12 +671,16 @@ private fun CacheClearSelectContent(
                         description = option.description,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         showFullDescription = showFullDescriptions,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
                         showFullDescription = showFullDescriptions,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                        showFullDescription = showFullDescriptions,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                         enabled = true,
                         highlighted = highlightedTarget == segment.target,
                         onToggle = { onTargetToggle(segment.target, it) }
@@ -675,11 +729,14 @@ private fun CacheClearSelectContent(
         val buttonLabel = resolveCacheClearButtonLabel(breakdown, selectedTargets)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val reduceMotion = LocalSystemReduceMotion.current
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         AppButton(
             onClick = onConfirm,
             enabled = breakdown != null && selectedTargets.isNotEmpty(),
@@ -736,6 +793,7 @@ private fun CacheClearHeroSummary(
         Spacer(Modifier.height(4.dp))
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         AppText(
             text = if (breakdown == null) {
                 stringResource(R.string.w16b_cache_measuring)
@@ -749,6 +807,8 @@ private fun CacheClearHeroSummary(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         if (breakdown == null) {
             AppText(
                 text = stringResource(R.string.w16b_cache_measuring),
@@ -776,9 +836,12 @@ private fun CacheClearHeroSummary(
             )
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         CacheDeviceStorageBar(
             breakdown = breakdown,
             storage = deviceStorage,
@@ -847,6 +910,7 @@ private fun CacheDeviceStorageBar(
             color = AppContentColors.secondaryText(),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             maxLines = 1,
 =======
             lineHeight = 15.sp,
@@ -858,6 +922,11 @@ private fun CacheDeviceStorageBar(
             textAlign = if (centered) TextAlign.Center else TextAlign.Start,
             maxLines = 2,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            lineHeight = 15.sp,
+            textAlign = if (centered) TextAlign.Center else TextAlign.Start,
+            maxLines = 2,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             overflow = TextOverflow.Ellipsis
         )
     }
@@ -870,12 +939,16 @@ private fun CacheClearCategoryRow(
     description: String,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     showFullDescription: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     showFullDescription: Boolean,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    showFullDescription: Boolean,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     enabled: Boolean,
     highlighted: Boolean,
     onToggle: (Boolean) -> Unit
@@ -917,12 +990,15 @@ private fun CacheClearCategoryRow(
             .padding(horizontal = 12.dp, vertical = 10.dp),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         verticalAlignment = Alignment.CenterVertically
     ) {
         Canvas(Modifier.size(20.dp)) {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         verticalAlignment = if (showFullDescription) Alignment.Top else Alignment.CenterVertically
     ) {
         Canvas(
@@ -931,9 +1007,12 @@ private fun CacheClearCategoryRow(
                 .size(20.dp)
         ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             val t = checked.value
             drawCircle(color.copy(alpha = 0.55f), style = Stroke(1.5.dp.toPx()))
             if (t > 0f) {
@@ -983,6 +1062,7 @@ private fun CacheClearCategoryRow(
                 color = AppContentColors.secondaryText(),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
 =======
@@ -995,6 +1075,11 @@ private fun CacheClearCategoryRow(
                 maxLines = if (showFullDescription) Int.MAX_VALUE else 1,
                 overflow = if (showFullDescription) TextOverflow.Clip else TextOverflow.Ellipsis
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+                lineHeight = if (showFullDescription) 16.sp else MaterialTheme.typography.labelSmall.lineHeight,
+                maxLines = if (showFullDescription) Int.MAX_VALUE else 1,
+                overflow = if (showFullDescription) TextOverflow.Clip else TextOverflow.Ellipsis
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             )
         }
         Spacer(Modifier.width(8.dp))
@@ -1006,12 +1091,16 @@ private fun CacheClearCategoryRow(
             },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             modifier = Modifier.padding(top = if (showFullDescription) 2.dp else 0.dp),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
             modifier = Modifier.padding(top = if (showFullDescription) 2.dp else 0.dp),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+            modifier = Modifier.padding(top = if (showFullDescription) 2.dp else 0.dp),
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             color = if (segment.selected) AppContentColors.link() else AppContentColors.secondaryText(),
             style = MaterialTheme.typography.bodySmall,
             fontWeight = FontWeight.Medium,

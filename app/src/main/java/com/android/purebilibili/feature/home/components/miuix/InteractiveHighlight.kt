@@ -16,12 +16,16 @@ import androidx.compose.ui.geometry.Size
 import kotlinx.coroutines.CoroutineScope
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.CoroutineStart
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import kotlinx.coroutines.CoroutineStart
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import kotlinx.coroutines.CoroutineStart
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -110,6 +114,7 @@ class InteractiveHighlight(
         positionJob?.cancel()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         positionJob = animationScope.launch { positionAnimation.snapTo(point) }
 =======
         positionJob = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
@@ -121,6 +126,11 @@ class InteractiveHighlight(
             positionAnimation.snapTo(point)
         }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        positionJob = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            positionAnimation.snapTo(point)
+        }
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }
 
     fun release() {

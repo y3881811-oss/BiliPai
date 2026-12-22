@@ -23,6 +23,7 @@ class VideoDetailDanmakuSessionSharingStructureTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val cinema = appSource("feature/video/screen/TabletCinemaLayout.kt")
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -30,6 +31,8 @@ class VideoDetailDanmakuSessionSharingStructureTest {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
         // 正文层：不再自行 acquire，改为接收参数。
         assertFalse(
@@ -38,6 +41,7 @@ class VideoDetailDanmakuSessionSharingStructureTest {
         )
         assertTrue(phone.contains("danmakuManager: DanmakuManager,"))
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -55,6 +59,10 @@ class VideoDetailDanmakuSessionSharingStructureTest {
         // 平板/大屏布局：同样接收共享会话。
         listOf(tablet, large).forEach { source ->
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        // 平板/大屏布局：同样接收共享会话。
+        listOf(tablet, large).forEach { source ->
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             assertFalse(
                 source.contains("rememberTabletDanmakuChromeState(bvid)"),
                 "tablet layouts must not acquire a session from the route bvid",

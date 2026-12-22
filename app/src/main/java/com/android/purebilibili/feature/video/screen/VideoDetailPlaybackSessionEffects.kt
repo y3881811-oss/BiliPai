@@ -47,12 +47,16 @@ internal fun VideoDetailPlaybackEventEffects(
     isPageVisible: Boolean,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isPortraitFullscreen: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
     isPortraitFullscreen: Boolean,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    isPortraitFullscreen: Boolean,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ) {
     val likeBulletinController by rememberUpdatedState(
         LocalAppBulletinController.current.takeIf { isPageVisible },
@@ -93,12 +97,15 @@ internal fun VideoDetailPlaybackEventEffects(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     LaunchedEffect(viewModel, state.danmakuManager) {
         viewModel.danmakuSentEvent.collect { danmakuData ->
             state.danmakuManager.addLocalDanmaku(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     if (!isPortraitFullscreen) {
         LocalDanmakuSentEffect(viewModel, state.danmakuManager) { viewModel.subjectSnapshot.value?.cid }
     }
@@ -123,9 +130,12 @@ internal fun LocalDanmakuSentEffect(
             ) return@collect
             manager.addLocalDanmaku(
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
                 text = danmakuData.text,
                 color = danmakuData.color,
                 mode = danmakuData.mode,
@@ -136,6 +146,7 @@ internal fun LocalDanmakuSentEffect(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     LaunchedEffect(viewModel, context.applicationContext) {
         viewModel.initWithContext(context)
         com.android.purebilibili.core.util.AnalyticsHelper.logScreenView("VideoDetailScreen")
@@ -144,4 +155,6 @@ internal fun LocalDanmakuSentEffect(
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 }

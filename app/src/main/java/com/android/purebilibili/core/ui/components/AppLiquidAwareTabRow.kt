@@ -4,12 +4,16 @@ import com.android.purebilibili.core.ui.motion.AppMotionEasing
 import com.android.purebilibili.core.util.LocalWindowSizeClass
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.background
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 import androidx.compose.foundation.background
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+import androidx.compose.foundation.background
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -327,6 +331,7 @@ fun <T> AppLiquidAwareTabRow(
         contentMinWidth = resolvedMinTabWidth,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         liquidGlassEnabled = liquidGlassEnabled && com.android.purebilibili.core.ui.animation.LocalLiquidIndicatorDynamicLengthEnabled.current,
 =======
         liquidGlassEnabled = false,
@@ -334,6 +339,9 @@ fun <T> AppLiquidAwareTabRow(
 =======
         liquidGlassEnabled = false,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        liquidGlassEnabled = false,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     )
     val preferredSlotHorizontalPadding = if (liquidGlassEnabled) {
         liquidGlassLabelHorizontalPadding ?: resolveLiquidGlassTabSlotHorizontalPadding(options.size)

@@ -3,6 +3,7 @@ package com.android.purebilibili.core.ui.transition
 import android.os.Build
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Color
@@ -16,6 +17,8 @@ import kotlin.math.round
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.ui.Modifier
@@ -31,9 +34,12 @@ import com.android.purebilibili.core.ui.adaptive.MotionTier
 import kotlin.math.round
 import kotlin.math.roundToInt
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 
 private const val QUANTIZED_NAVIGATION_BLUR_MAX_DP_DARK = 18f
 private const val QUANTIZED_NAVIGATION_BLUR_MAX_DP_LIGHT = 16f
@@ -47,11 +53,14 @@ internal data class NavigationBlurBlendFrame(
     val scrimAlpha: Float = 0f,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 )
 
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val pivotFraction: Offset = Offset(0.5f, 0.5f),
     val fineRadiusSteps: Boolean = false,
 )
@@ -62,9 +71,12 @@ private fun navigationBlurSmoothstep(value: Float): Float {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 /**
  * 按屏幕密度换算最大半径，并在超过最小量化步长后以 alpha=1f 绘制真半径模糊，
  * 避免半透明模糊层透出下层清晰文字；仅在贴近 0 的尾段通过权重平滑收尾。
@@ -79,6 +91,7 @@ internal fun resolveQuantizedNavigationBlurBlendFrame(
     scrimAlpha: Float = 0f,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     pivotFraction: Offset = Offset(0.5f, 0.5f),
     radiusScale: Float = 1f,
@@ -89,6 +102,11 @@ internal fun resolveQuantizedNavigationBlurBlendFrame(
     radiusScale: Float = 1f,
     fineRadiusSteps: Boolean = false,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+    pivotFraction: Offset = Offset(0.5f, 0.5f),
+    radiusScale: Float = 1f,
+    fineRadiusSteps: Boolean = false,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 ): NavigationBlurBlendFrame {
     val clampedProgress = if (progress.isFinite()) progress.coerceIn(0f, 1f) else 0f
     val safeDensity = if (density.isFinite()) density.coerceAtLeast(1f) else 1f
@@ -97,6 +115,7 @@ internal fun resolveQuantizedNavigationBlurBlendFrame(
     } else {
         QUANTIZED_NAVIGATION_BLUR_MAX_DP_DARK
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     val maxBlurRadiusPx = (maxBlurRadiusDp * safeDensity).coerceAtMost(QUANTIZED_NAVIGATION_BLUR_MAX_PX)
@@ -117,6 +136,8 @@ internal fun resolveQuantizedNavigationBlurBlendFrame(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     val maxBlurRadiusPx = (maxBlurRadiusDp * safeDensity * radiusScale)
         .coerceIn(4f, QUANTIZED_NAVIGATION_BLUR_MAX_PX)
     val blurQuantumPx = (QUANTIZED_NAVIGATION_BLUR_QUANTUM_DP * safeDensity).coerceIn(4f, maxBlurRadiusPx)
@@ -141,9 +162,12 @@ internal fun resolveQuantizedNavigationBlurBlendFrame(
         progress = blurAlpha,
         fineRadiusSteps = fineRadiusSteps,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         motionTier = motionTier,
         isLightBackground = isLightBackground,
         sdkInt = sdkInt,
@@ -152,12 +176,16 @@ internal fun resolveQuantizedNavigationBlurBlendFrame(
         scrimAlpha = scrimAlpha,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         pivotFraction = pivotFraction,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
         pivotFraction = pivotFraction,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+        pivotFraction = pivotFraction,
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     )
 }
 
@@ -170,6 +198,7 @@ internal fun resolveNavigationBlurBlendFrame(
     maxBlurRadiusPx: Float = resolvePredictiveBackMaxBlurRadiusPx(isLightBackground),
     contentScale: Float = 1f,
     scrimAlpha: Float = 0f,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 ): NavigationBlurBlendFrame {
@@ -254,6 +283,8 @@ internal fun Modifier.navigationBlurBlend(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     pivotFraction: Offset = Offset(0.5f, 0.5f),
     fineRadiusSteps: Boolean = false,
 ): NavigationBlurBlendFrame {
@@ -405,8 +436,11 @@ internal fun Modifier.navigationBlurBlend(
             if (frame.scrimAlpha > 0.001f) drawRect(Color.Black.copy(alpha = frame.scrimAlpha))
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     }.graphicsLayer()
 }

@@ -40,6 +40,7 @@ fun compileLiveMessageEmotePattern(keys: Set<String>): Regex? {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 fun splitLiveMessageEmotes(text: String, keys: Set<String>): List<Pair<String, Boolean>> {
     val pattern = compileLiveMessageEmotePattern(keys) ?: return listOf(text to false)
     return buildList {
@@ -51,6 +52,8 @@ fun splitLiveMessageEmotes(text: String, keys: Set<String>): List<Pair<String, B
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 fun splitLiveMessageEmotes(text: String, keys: Set<String>): List<Pair<String, Boolean>> =
     splitLiveMessageEmotes(text, compileLiveMessageEmotePattern(keys), emptySet())
 
@@ -78,9 +81,12 @@ fun splitLiveMessageEmotes(text: String, shared: Regex?, inlineKeys: Set<String>
             if (a != null && a.range.first < offset) first = shared?.find(text, offset)
             if (b != null && b.range.first < offset) second = local?.find(text, offset)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
+=======
+>>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
         }
         if (offset < text.length) add(text.substring(offset) to false)
     }
