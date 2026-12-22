@@ -81,6 +81,7 @@ import androidx.compose.material3.MaterialTheme
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material3.rememberModalBottomSheetState
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -90,6 +91,8 @@ import androidx.compose.material3.rememberModalBottomSheetState
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -158,6 +161,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.shape.CornerBasedShape
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -167,6 +171,8 @@ import androidx.compose.foundation.shape.CornerBasedShape
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalContext
@@ -925,6 +931,7 @@ fun SubscriptionFeedPage(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 (MaterialTheme.shapes.medium as? CornerBasedShape)?.topStart
                     ?.toPx(Size.Unspecified, this)?.toDp()?.value
             } ?: 12f,
@@ -944,6 +951,10 @@ fun SubscriptionFeedPage(
                 MaterialTheme.shapes.medium.topStart.toPx(Size.Unspecified, this).toDp().value
             },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                MaterialTheme.shapes.medium.topStart.toPx(Size.Unspecified, this).toDp().value
+            },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             onDismiss = {
                 previewImages = emptyList()
                 previewSourceRects = emptyMap()
@@ -1019,6 +1030,7 @@ private fun SubscriptionFeedGrid(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val skeletonBlockColor = if (showSkeleton) {
         rememberContentSkeletonBlockColor(rememberContentSkeletonPulseState())
 =======
@@ -1028,6 +1040,8 @@ private fun SubscriptionFeedGrid(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val skeletonAnimationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
@@ -1038,6 +1052,7 @@ private fun SubscriptionFeedGrid(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1045,6 +1060,8 @@ private fun SubscriptionFeedGrid(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     } else null
     val haptics = LocalHapticFeedback.current
     val focusManager = LocalFocusManager.current
@@ -1069,6 +1086,7 @@ private fun SubscriptionFeedGrid(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             .then(skeletonAnimationGate.modifier)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -1081,6 +1099,9 @@ private fun SubscriptionFeedGrid(
 =======
             .then(skeletonAnimationGate.modifier)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            .then(skeletonAnimationGate.modifier)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .homeFeedPinchZoom(
                 enabled = pinchEnabled,
                 currentColumns = gridColumns.coerceAtLeast(1),
@@ -2138,8 +2159,13 @@ private fun SubscriptionArticleScreen(
     }
     val wallpaperEnabled by remember(context) { SettingsManager.getSubscriptionArticleWallpaperEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = false)
+<<<<<<< HEAD
     val configuredWallpaperUri by remember(context) { SettingsManager.getHomeWallpaperUri(context) }
         .collectAsStateWithLifecycle(initialValue = "")
+=======
+    val configuredWallpaperSelection by remember(context) { SettingsManager.getHomeWallpaperSelection(context) }
+        .collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.home.HomeWallpaperSelection())
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val splashWallpaperUri by remember(context) { SettingsManager.getSplashWallpaperUri(context) }
         .collectAsStateWithLifecycle(initialValue = "")
     val customArticleWallpaperUri by remember(context) {
@@ -2147,6 +2173,7 @@ private fun SubscriptionArticleScreen(
     }.collectAsStateWithLifecycle(initialValue = "")
     val wallpaperMode by remember(context) { SettingsManager.getHomeWallpaperEffectMode(context) }
         .collectAsStateWithLifecycle(initialValue = HomeWallpaperEffectMode.SOFT_BLUR)
+<<<<<<< HEAD
     //  [独立壁纸] RSS 阅读页可设置专属壁纸；为空时回退首页壁纸链。
     val wallpaperUri = customArticleWallpaperUri.ifBlank {
         resolveHomeWallpaperUri(configuredWallpaperUri, splashWallpaperUri)
@@ -2154,12 +2181,39 @@ private fun SubscriptionArticleScreen(
     val articleBackground = MaterialTheme.colorScheme.surface
     val dataSaverActive = remember(context) { SettingsManager.isDataSaverActive(context) }
     val wallpaperAppearance = remember(wallpaperEnabled, wallpaperUri, wallpaperMode, articleBackground, dataSaverActive) {
+=======
+    val wallpaperCustomBlurDp by remember(context) { SettingsManager.getHomeWallpaperCustomBlurDp(context) }
+        .collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_BLUR_DP)
+    val wallpaperDimPercent by remember(context) { SettingsManager.getHomeWallpaperDimPercent(context) }
+        .collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_DIM_PERCENT)
+    val articleBackground = MaterialTheme.colorScheme.surface
+    val isArticleDark = articleBackground.luminance() < 0.5f
+    //  [独立壁纸] RSS 阅读页可设置专属壁纸；为空时回退首页壁纸链（支持深浅色双壁纸）。
+    val wallpaperUri = customArticleWallpaperUri.ifBlank {
+        resolveHomeWallpaperUri(configuredWallpaperSelection.activeUri(isArticleDark), splashWallpaperUri)
+    }
+    val dataSaverActive = remember(context) { SettingsManager.isDataSaverActive(context) }
+    val wallpaperAppearance = remember(
+        wallpaperEnabled,
+        wallpaperUri,
+        wallpaperMode,
+        wallpaperCustomBlurDp,
+        wallpaperDimPercent,
+        articleBackground,
+        dataSaverActive,
+    ) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         resolveHomeWallpaperBackdropAppearance(
             hasWallpaper = wallpaperEnabled && wallpaperUri.isNotBlank(),
             effectMode = if (wallpaperMode == HomeWallpaperEffectMode.OFF) HomeWallpaperEffectMode.SOFT_BLUR else wallpaperMode,
             isDarkTheme = articleBackground.luminance() < 0.5f,
             isDataSaverActive = dataSaverActive,
             globalWallpaper = true,
+<<<<<<< HEAD
+=======
+            customBlurRadiusDp = wallpaperCustomBlurDp,
+            customDimPercent = wallpaperDimPercent,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         )
     }
     var actionsExpanded by remember { mutableStateOf(false) }
@@ -3107,6 +3161,7 @@ private fun FeedBodySkeleton(modifier: Modifier = Modifier) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val pulse = rememberContentSkeletonPulseState()
     val blockColor = rememberContentSkeletonBlockColor(pulse)
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -3117,6 +3172,8 @@ private fun FeedBodySkeleton(modifier: Modifier = Modifier) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
@@ -3131,6 +3188,7 @@ private fun FeedBodySkeleton(modifier: Modifier = Modifier) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -3138,6 +3196,8 @@ private fun FeedBodySkeleton(modifier: Modifier = Modifier) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         listOf(0.92f, 1f, 0.78f, 1f, 0.64f).forEach { fraction ->
             ContentSkeletonBlock(
                 color = blockColor,
@@ -3317,6 +3377,7 @@ private fun SavedArticleNotesSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     AppModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -3337,6 +3398,10 @@ private fun SavedArticleNotesSheet(
     AppModalBottomSheet(
         onDismissRequest = onDismiss,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    AppModalBottomSheet(
+        onDismissRequest = onDismiss,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     ) {
         Column(
             modifier = Modifier

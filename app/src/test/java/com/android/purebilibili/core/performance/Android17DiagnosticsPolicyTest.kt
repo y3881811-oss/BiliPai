@@ -59,7 +59,10 @@ class Android17DiagnosticsPolicyTest {
         kotlin.test.assertTrue(traceString.contains("libhwui.so"))
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun `process importance and memory labels are human readable`() {
@@ -68,5 +71,8 @@ class Android17DiagnosticsPolicyTest {
         assertEquals("168.9MB", formatDiagnosticMemoryKb(172_960L))
         assertEquals("512KB", formatDiagnosticMemoryKb(512L))
     }
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

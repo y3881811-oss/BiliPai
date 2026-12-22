@@ -7,6 +7,7 @@ import androidx.compose.runtime.*
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.saveable.rememberSaveable
 import com.android.purebilibili.core.store.RecommendationBlockField
@@ -22,6 +23,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import com.android.purebilibili.core.store.RecommendationBlockField
 import com.android.purebilibili.feature.home.components.BlockCreatorMode
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.android.purebilibili.core.store.RecommendationBlockField
+import com.android.purebilibili.feature.home.components.BlockCreatorMode
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -57,16 +63,20 @@ internal fun HomeVideoPreviewHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     var pendingBlockVideo by remember { mutableStateOf<VideoItem?>(null) }
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     var editingField by rememberSaveable { mutableStateOf<RecommendationBlockField?>(null) }
     var editingValue by rememberSaveable { mutableStateOf("") }
     var pendingBlockVideo by remember { mutableStateOf<VideoItem?>(null) }
     var pendingBlockCreatorMode by remember { mutableStateOf(BlockCreatorMode.LOCAL_AND_REMOTE) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -74,6 +84,8 @@ internal fun HomeVideoPreviewHost(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     com.android.purebilibili.feature.video.share.VideoShareSheetHost(
         payload = pendingVideoShare.value,
         onDismiss = { pendingVideoShare.value = null },
@@ -152,6 +164,7 @@ internal fun HomeVideoPreviewHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 onBlockCreator = {
                     pendingBlockVideo = item
 =======
@@ -159,6 +172,8 @@ internal fun HomeVideoPreviewHost(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 onRecommendationBlock = if (currentCategory == HomeCategory.RECOMMEND) {
                     { field ->
                         editingValue = field.prefill(item)
@@ -170,11 +185,14 @@ internal fun HomeVideoPreviewHost(
                     pendingBlockCreatorMode = mode
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     targetVideoItemState.value = null
                 },
                 onGetPreviewUrl = { bvid, cid -> viewModel.getPreviewVideoUrl(bvid, cid) },
@@ -189,11 +207,14 @@ internal fun HomeVideoPreviewHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     editingField?.let { field ->
         RecommendationBlockEditor(field, editingValue, quick = true) {
             editingField = null
@@ -203,11 +224,14 @@ internal fun HomeVideoPreviewHost(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     pendingBlockVideo?.let { video ->
         AppAlertDialog(
             onDismissRequest = { pendingBlockVideo = null },
@@ -216,6 +240,7 @@ internal fun HomeVideoPreviewHost(
             confirmButton = {
                 AppTextButton(
                     onClick = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -229,6 +254,8 @@ internal fun HomeVideoPreviewHost(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         val mode = pendingBlockCreatorMode
                         pendingBlockVideo = null
                         if (mode == BlockCreatorMode.LOCAL_ONLY) viewModel.blockCreatorLocally(video)
@@ -246,11 +273,14 @@ internal fun HomeVideoPreviewHost(
                     )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 }
             },
             dismissButton = {

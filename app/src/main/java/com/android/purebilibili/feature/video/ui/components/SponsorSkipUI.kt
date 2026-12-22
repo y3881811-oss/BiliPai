@@ -216,6 +216,7 @@ fun SponsorContributionOverlay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 editable -> AppTextButton(
 =======
                 editable -> AppDialogAction(
@@ -226,6 +227,9 @@ fun SponsorContributionOverlay(
 =======
                 editable -> AppDialogAction(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                editable -> AppDialogAction(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     enabled = canSubmit,
                     onClick = { if (state.sendsRemotely) confirming = true else onSubmit() },
                 ) {

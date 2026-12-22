@@ -23,6 +23,7 @@ import com.android.purebilibili.core.ui.components.AppText
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.asyncListItemMotion
 import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
@@ -35,6 +36,10 @@ import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
 import com.android.purebilibili.core.ui.components.asyncListItemMotion
 import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.components.asyncListItemMotion
+import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 import androidx.compose.foundation.background
 import com.android.purebilibili.core.ui.components.appCombinedClickable
@@ -106,6 +111,7 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -115,6 +121,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 /**
  * 会话行的 lazy item 身份。骨架行与真实会话行共用同一个 contentType，加载完成时
@@ -272,11 +281,14 @@ fun InboxScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val listMotionPhase = rememberAsyncListMotionPhase(
                     scopeKey = uiState.pageType,
                     showSkeleton = uiState.isLoading,
@@ -284,11 +296,14 @@ fun InboxScreen(
                 )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 LazyColumn(
                     state = rememberStatusBarLazyListState(),
                     modifier = Modifier.fillMaxSize(),
@@ -323,6 +338,7 @@ fun InboxScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     modifier = Modifier.animateItem(),
 =======
                                     modifier = asyncListItemMotion(listMotionPhase),
@@ -333,6 +349,9 @@ fun InboxScreen(
 =======
                                     modifier = asyncListItemMotion(listMotionPhase),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                    modifier = asyncListItemMotion(listMotionPhase),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 )
                             }
                         }
@@ -350,6 +369,7 @@ fun InboxScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     AppText(uiState.error ?: stringResource(R.string.pm_msg_load_failed))
 =======
                                     AppText(uiState.error)
@@ -363,6 +383,9 @@ fun InboxScreen(
 =======
                                     AppText(uiState.error)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                    AppText(uiState.error)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                     Spacer(modifier = Modifier.height(8.dp))
                                     AppButton(onClick = { viewModel.loadSessions() }) {
                                         AppText(stringResource(R.string.common_retry))
@@ -431,6 +454,7 @@ fun InboxScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 CompositionLocalProvider(LocalNavigationControlMotionGroup provides conversationMotionGroup) {
                                     SessionListItem(
                                         session = session,
@@ -473,6 +497,8 @@ fun InboxScreen(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 Box(modifier = asyncListItemMotion(listMotionPhase)) {
                                     CompositionLocalProvider(LocalNavigationControlMotionGroup provides conversationMotionGroup) {
                                         SessionListItem(
@@ -514,11 +540,14 @@ fun InboxScreen(
                                     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 }
                             }
                         }
@@ -578,6 +607,7 @@ fun InboxScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -588,6 +618,9 @@ fun InboxScreen(
 =======
                 AppDialogAction(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                AppDialogAction(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     onClick = {
                         viewModel.removeSession(session)
                         pendingRemoveSession = null
@@ -597,6 +630,7 @@ fun InboxScreen(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -610,6 +644,9 @@ fun InboxScreen(
 =======
                 AppDialogAction(onClick = { pendingRemoveSession = null }) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                AppDialogAction(onClick = { pendingRemoveSession = null }) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     AppText(stringResource(R.string.common_cancel))
                 }
             }
@@ -701,6 +738,7 @@ private fun MessageCenterShortcutCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private fun MessageUnreadBadge(
 =======
 internal fun MessageUnreadBadge(
@@ -711,6 +749,9 @@ internal fun MessageUnreadBadge(
 =======
 internal fun MessageUnreadBadge(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+internal fun MessageUnreadBadge(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     text: String,
     modifier: Modifier = Modifier,
     isDot: Boolean = false
@@ -739,6 +780,7 @@ internal fun MessageUnreadBadge(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             tapToCopyEnabled = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -748,6 +790,9 @@ internal fun MessageUnreadBadge(
 =======
             tapToCopyEnabled = false,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            tapToCopyEnabled = false,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             color = AppContentColors.onAccent(),
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.SemiBold

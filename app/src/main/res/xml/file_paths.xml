@@ -16,9 +16,12 @@
         path="shared_images/" />
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     <!-- BPX 评论表情包缓存目录 -->
     <cache-path
@@ -30,9 +33,12 @@
         name="bpx_local_stickers"
         path="bpx_local_stickers/" />
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     
     <!-- 外部 Download 目录（用于日志导出） -->
     <external-path

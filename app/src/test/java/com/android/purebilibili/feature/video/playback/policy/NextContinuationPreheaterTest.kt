@@ -185,5 +185,19 @@ class NextContinuationPreheaterTest {
                 suggestion = nextPart,
             )
         )
+<<<<<<< HEAD
+=======
+        assertFalse(
+            shouldPrewarmNextContinuation(
+                prefetchVideoEnabled = true,
+                isOnWifiWithoutCellular = true,
+                isDataSaverActive = false,
+                isAudioOnlyMode = false,
+                isPortraitPlaybackSessionActive = false,
+                suggestion = nextPart,
+                isSlowNetwork = true,
+            )
+        )
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 }

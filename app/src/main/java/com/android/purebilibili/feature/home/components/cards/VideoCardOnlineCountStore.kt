@@ -6,6 +6,7 @@ import androidx.compose.runtime.LaunchedEffect
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -20,6 +21,8 @@ import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.runtime.State
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -28,11 +31,14 @@ import androidx.compose.runtime.snapshotFlow
 import com.android.purebilibili.core.network.NetworkModule
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.data.model.response.VideoItem
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -232,6 +238,7 @@ internal fun rememberVideoCardOnlineCount(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     isVisibleInWindow: Boolean = true,
 ): String {
     if (!shouldLoadVideoCardOnlineCount(showOnlineCount, video.bvid, video.cid)) {
@@ -244,6 +251,8 @@ internal fun rememberVideoCardOnlineCount(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     imageWorkAllowed: State<Boolean>,
 ): State<String>? {
     if (!shouldLoadVideoCardOnlineCount(showOnlineCount, video.bvid, video.cid)) {
@@ -253,11 +262,14 @@ internal fun rememberVideoCardOnlineCount(
         rememberActiveVideoCardOnlineCount(bvid = video.bvid, cid = video.cid, imageWorkAllowed = imageWorkAllowed)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 }
 
@@ -265,6 +277,7 @@ internal fun rememberVideoCardOnlineCount(
 private fun rememberActiveVideoCardOnlineCount(
     bvid: String,
     cid: Long,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -282,6 +295,10 @@ private fun rememberActiveVideoCardOnlineCount(
     imageWorkAllowed: State<Boolean>,
 ): State<String> {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    imageWorkAllowed: State<Boolean>,
+): State<String> {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val onlineCountFlow = remember(bvid, cid) {
         defaultVideoCardOnlineCountStore.observe(
             bvid = bvid,
@@ -293,6 +310,7 @@ private fun rememberActiveVideoCardOnlineCount(
         onDispose { defaultVideoCardOnlineCountStore.release(bvid, cid) }
     }
     val homeCardAuxiliaryWorkAllowed = LocalHomeCardAuxiliaryWorkAllowed.current
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -308,6 +326,8 @@ private fun rememberActiveVideoCardOnlineCount(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     // Keep the last displayed text while home is covered or scrolling. Dropping only the
     // subscription avoids applying another visible card's shared request result mid-flight.
     val onlineCount = remember(bvid, cid, onlineCountFlow) { mutableStateOf(onlineCountFlow.value.trim()) }
@@ -316,11 +336,14 @@ private fun rememberActiveVideoCardOnlineCount(
         snapshotFlow { imageWorkAllowed.value && homeCardAuxiliaryWorkAllowed.value }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .distinctUntilChanged()
             .collectLatest { allowed ->
                 if (!allowed) return@collectLatest
@@ -334,6 +357,7 @@ private fun rememberActiveVideoCardOnlineCount(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     onlineCount = latest
 =======
                     onlineCount.value = resolveVideoCardOnlineCountText(true, latest)
@@ -344,10 +368,14 @@ private fun rememberActiveVideoCardOnlineCount(
 =======
                     onlineCount.value = resolveVideoCardOnlineCountText(true, latest)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    onlineCount.value = resolveVideoCardOnlineCountText(true, latest)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 }
             }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -364,4 +392,7 @@ private fun rememberActiveVideoCardOnlineCount(
 =======
     return onlineCount
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    return onlineCount
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

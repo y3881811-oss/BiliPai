@@ -5,6 +5,7 @@ import androidx.compose.foundation.pager.PagerState
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackgroundPhase
 import kotlinx.coroutines.CancellationException
 
@@ -25,6 +26,11 @@ import androidx.compose.runtime.snapshotFlow
 import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackgroundPhase
 import com.android.purebilibili.data.model.response.RelatedVideo
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.runtime.snapshotFlow
+import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackgroundPhase
+import com.android.purebilibili.data.model.response.RelatedVideo
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.feature.video.ui.components.RELATED_VIDEO_GRID_COLUMNS
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.collect
@@ -58,6 +64,7 @@ internal data class RelatedRowAnchor(
 ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun indexAfterReorder(videos: List<RelatedVideo>): Int? {
 =======
     fun indexAfterReorder(videos: List<RelatedVideo>, firstRowIndex: Int = listIndex - row): Int? {
@@ -65,6 +72,9 @@ internal data class RelatedRowAnchor(
 =======
     fun indexAfterReorder(videos: List<RelatedVideo>, firstRowIndex: Int = listIndex - row): Int? {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    fun indexAfterReorder(videos: List<RelatedVideo>, firstRowIndex: Int = listIndex - row): Int? {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         var closest: Int? = null
         var distance = Int.MAX_VALUE
         for ((index, video) in videos.withIndex()) {
@@ -74,6 +84,7 @@ internal data class RelatedRowAnchor(
             if (delta < distance) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 closest = listIndex - row + currentRow
 =======
                 closest = firstRowIndex + currentRow
@@ -81,6 +92,9 @@ internal data class RelatedRowAnchor(
 =======
                 closest = firstRowIndex + currentRow
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                closest = firstRowIndex + currentRow
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 distance = delta
                 if (delta == 0) break
             }
@@ -102,6 +116,7 @@ private fun captureRelatedRow(
         val first = videos[row * RELATED_VIDEO_GRID_COLUMNS]
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val key = resolveIndexedVideoLazyKey(
             namespace = "video_related_row", index = row, bvid = first.bvid, aid = first.aid, cid = first.cid,
         )
@@ -111,6 +126,9 @@ private fun captureRelatedRow(
 =======
         val key = RelatedListHost.Intro.rowKey(row, first)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        val key = RelatedListHost.Intro.rowKey(row, first)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val item = state.layoutInfo.visibleItemsInfo.firstOrNull { it.key == key } ?: continue
         return RelatedRowAnchor(video.bvid, video.cid, row, item.index, item.offset)
     }
@@ -123,11 +141,14 @@ internal data class VideoDetailParentUiSnapshot(
     val anchor: RelatedRowAnchor?,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val selectedTabIndex: Int,
     val introItemIndex: Int,
     val introItemOffsetPx: Int,
@@ -139,15 +160,19 @@ internal fun captureVideoDetailParentUiSnapshot(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     pausedForCollapse: Boolean?,
     targetBvid: String,
     targetCid: Long,
     videos: List<RelatedVideo>,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -155,6 +180,8 @@ internal fun captureVideoDetailParentUiSnapshot(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     selectedTabIndex: Int,
     introListState: LazyListState,
     commentListState: LazyListState,
@@ -162,6 +189,7 @@ internal fun captureVideoDetailParentUiSnapshot(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     pausedForCollapse = pausedForCollapse,
     anchor = captureRelatedRow(introListState, videos, targetBvid, targetCid),
@@ -174,6 +202,10 @@ internal fun captureVideoDetailParentUiSnapshot(
     pausedForCollapse = pausedForCollapse,
     anchor = captureRelatedRow(introListState, videos, targetBvid, targetCid),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    pausedForCollapse = pausedForCollapse,
+    anchor = captureRelatedRow(introListState, videos, targetBvid, targetCid),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     selectedTabIndex = selectedTabIndex.coerceAtLeast(0),
     introItemIndex = introListState.firstVisibleItemIndex,
     introItemOffsetPx = introListState.firstVisibleItemScrollOffset,
@@ -189,6 +221,7 @@ internal suspend fun restoreVideoDetailParentUiSnapshot(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     videos: List<RelatedVideo>,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -198,6 +231,9 @@ internal suspend fun restoreVideoDetailParentUiSnapshot(
 =======
     videos: List<RelatedVideo>,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    videos: List<RelatedVideo>,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ) {
     val targetPage = snapshot.selectedTabIndex.coerceIn(0, (pagerState.pageCount - 1).coerceAtLeast(0))
     if (pagerState.isScrollInProgress || pagerState.currentPage != targetPage ||
@@ -214,6 +250,7 @@ internal suspend fun restoreVideoDetailParentUiSnapshot(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     restoreVideoDetailListPosition(
         listState = introListState,
         itemIndex = snapshot.introItemIndex,
@@ -224,6 +261,8 @@ internal suspend fun restoreVideoDetailParentUiSnapshot(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val anchor = snapshot.anchor
     val target = anchor?.indexAfterReorder(videos)
     if (anchor != null && target != null && target in 0 until introListState.layoutInfo.totalItemsCount) {
@@ -241,11 +280,14 @@ internal suspend fun restoreVideoDetailParentUiSnapshot(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     restoreVideoDetailListPosition(
         listState = commentListState,
         itemIndex = snapshot.commentItemIndex,
@@ -256,11 +298,14 @@ internal suspend fun restoreVideoDetailParentUiSnapshot(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** 父页被覆盖后推荐仍可能刷新。只在目标行变化时调整，用户重新接手后不再干预。 */
 internal suspend fun followCoveredRelatedRow(
     anchor: RelatedRowAnchor,
@@ -279,11 +324,14 @@ internal suspend fun followCoveredRelatedRow(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 private suspend fun restoreVideoDetailListPosition(
     listState: LazyListState,
     itemIndex: Int,
@@ -316,6 +364,7 @@ internal fun canReleaseRelatedVideoNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Boolean = !gestureInProgress && !gestureRestoreInProgress &&
 =======
     navigationRunning: Boolean = false,
@@ -329,5 +378,9 @@ internal fun canReleaseRelatedVideoNavigation(
     navigationRunning: Boolean = false,
 ): Boolean = !navigationRunning && !gestureInProgress && !gestureRestoreInProgress &&
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    navigationRunning: Boolean = false,
+): Boolean = !navigationRunning && !gestureInProgress && !gestureRestoreInProgress &&
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     (phase == VideoCardTransitionBackgroundPhase.IDLE ||
         phase == VideoCardTransitionBackgroundPhase.HELD)

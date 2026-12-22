@@ -3,6 +3,7 @@ package com.android.purebilibili.feature.live
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.model.response.splitLiveMessageEmotes
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -12,11 +13,15 @@ import com.android.purebilibili.data.model.response.splitLiveMessageEmotes
 =======
 import com.android.purebilibili.data.model.response.splitLiveMessageEmotes
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.data.model.response.splitLiveMessageEmotes
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.data.repository.LiveShieldInfo
 
 private const val FORMAL_MEMBER_RANK = 10_000
 
 /** Applies the live shield rules that can be evaluated from each incoming message. */
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -42,6 +47,8 @@ internal class LiveDanmakuFilterPolicy(info: LiveShieldInfo = LiveShieldInfo()) 
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal class LiveDanmakuFilterPolicy(
     info: LiveShieldInfo = LiveShieldInfo(),
     blockImageOnlyDanmaku: Boolean = false,
@@ -102,9 +109,12 @@ internal fun isImageOnlyLiveDanmaku(item: LiveDanmakuItem): Boolean {
     return true
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

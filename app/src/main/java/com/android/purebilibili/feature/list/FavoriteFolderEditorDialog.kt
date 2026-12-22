@@ -76,6 +76,7 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -85,6 +86,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 private const val MAX_DECODE_DIMENSION_PX = 2560
 
@@ -205,6 +209,7 @@ internal fun FavoriteFolderEditorDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(
 =======
             AppDialogAction(
@@ -215,6 +220,9 @@ internal fun FavoriteFolderEditorDialog(
 =======
             AppDialogAction(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            AppDialogAction(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 enabled = !isSaving && title.isNotBlank(),
                 onClick = {
                     if (!isSaving && title.isNotBlank()) {
@@ -230,6 +238,7 @@ internal fun FavoriteFolderEditorDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(enabled = !isSaving, onClick = onDismiss) {
 =======
             AppDialogAction(enabled = !isSaving, onClick = onDismiss) {
@@ -240,6 +249,9 @@ internal fun FavoriteFolderEditorDialog(
 =======
             AppDialogAction(enabled = !isSaving, onClick = onDismiss) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            AppDialogAction(enabled = !isSaving, onClick = onDismiss) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 AppText(stringResource(R.string.w13_cancel))
             }
         },
@@ -408,6 +420,7 @@ private fun FavoriteCoverCropDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(
                 enabled = !isCropping && decodedBitmap != null && viewportSize.width > 0 && viewportSize.height > 0,
                 onClick = {
@@ -418,6 +431,8 @@ private fun FavoriteCoverCropDialog(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             AppDialogAction(
                 enabled = !isCropping && decodedBitmap != null && viewportSize.width > 0 && viewportSize.height > 0,
                 onClick = {
@@ -425,11 +440,14 @@ private fun FavoriteCoverCropDialog(
                     if (isCropping) return@AppDialogAction
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     isCropping = true
                     scope.launch {
                         try {
@@ -461,6 +479,7 @@ private fun FavoriteCoverCropDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(enabled = !isCropping, onClick = onDismiss) {
 =======
             AppDialogAction(enabled = !isCropping, onClick = onDismiss) {
@@ -471,6 +490,9 @@ private fun FavoriteCoverCropDialog(
 =======
             AppDialogAction(enabled = !isCropping, onClick = onDismiss) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            AppDialogAction(enabled = !isCropping, onClick = onDismiss) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 AppText(stringResource(R.string.common_cancel))
             }
         },

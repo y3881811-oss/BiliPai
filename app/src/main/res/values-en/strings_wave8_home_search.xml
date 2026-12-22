@@ -83,6 +83,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w8h_sleep_reminder_preview_hint">Preview the late-night Home banner anytime. Tap or swipe to dismiss.</string>
 =======
     <string name="w8h_sleep_reminder_preview_hint">Swipe up or tap to close the preview. It also closes when the countdown ends.</string>
@@ -93,6 +94,9 @@
 =======
     <string name="w8h_sleep_reminder_preview_hint">Swipe up or tap to close the preview. It also closes when the countdown ends.</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="w8h_sleep_reminder_preview_hint">Swipe up or tap to close the preview. It also closes when the countdown ends.</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="w8h_sleep_reminder_light_mode_sub">Light mode is active · Switch to dark for comfort</string>
     <string name="w8h_sleep_reminder_switch_dark">Dark mode</string>
     <string name="w8h_sleep_reminder_switched_dark_toast">Switched to dark mode</string>

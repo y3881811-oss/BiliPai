@@ -1301,6 +1301,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|uiMode|density|fontScale|layoutDirection"
 =======
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
@@ -1314,6 +1315,9 @@
 =======
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             android:supportsPictureInPicture="true"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.PureBiliBili.Main" />
@@ -1326,6 +1330,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|uiMode|density|fontScale|layoutDirection"
 =======
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
@@ -1339,6 +1344,9 @@
 =======
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             android:supportsPictureInPicture="true"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.PureBiliBili.Main" />
@@ -1454,6 +1462,7 @@
             android:name=".core.plugin.web.WebSandboxService"
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             android:process=":web"
 =======
             android:process=":plugins"
@@ -1461,6 +1470,9 @@
 =======
             android:process=":plugins"
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            android:process=":plugins"
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             android:exported="false" />
         <receiver
             android:name=".feature.message.notification.MessageNotificationBootReceiver"

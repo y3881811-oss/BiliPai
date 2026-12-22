@@ -166,7 +166,12 @@ internal fun miuixAmbientGradientBackground(
     val gradientVisible by remember { derivedStateOf { latestScrollProgress.value() < 1f } }
     val motionEnabled = LocalComponentMotionEnabled.current && !LocalSystemReduceMotion.current
     val pageActive = rememberVisualWorkActive() && LocalNavEntryContentVisible.current
+<<<<<<< HEAD
     val animating = motionAllowed && motionEnabled && pageActive && inViewport && gradientVisible
+=======
+    val containerSettled = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current
+    val animating = motionAllowed && motionEnabled && pageActive && inViewport && gradientVisible && containerSettled
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     LaunchedEffect(animating) {
         if (!animating) return@LaunchedEffect
         val initialPhase = phase.floatValue

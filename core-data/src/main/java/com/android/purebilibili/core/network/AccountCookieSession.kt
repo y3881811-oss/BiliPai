@@ -16,11 +16,14 @@ import java.util.UUID
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import java.util.concurrent.ConcurrentHashMap
 
 private val HEX_DIGITS = charArrayOf(
@@ -53,11 +56,14 @@ internal fun computeSessionStorageKey(sessData: String): String {
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 /** 请求发送时固定会话；迟到的响应只能更新该会话的 Cookie。 */
 data class AccountCookieSession(
@@ -65,6 +71,7 @@ data class AccountCookieSession(
     val seed: Map<String, String>,
     val explicitCookie: Boolean = false,
 ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -85,6 +92,11 @@ data class AccountCookieSession(
         computeSessionStorageKey(sessData)
     }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val storageKey: String by lazy(LazyThreadSafetyMode.PUBLICATION) {
+        computeSessionStorageKey(sessData)
+    }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     companion object {
         fun main(): AccountCookieSession {
@@ -164,6 +176,7 @@ object AccountCookieStore {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         sessionStorageKeyCache.remove(session.sessData)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -173,6 +186,9 @@ object AccountCookieStore {
 =======
         sessionStorageKeyCache.remove(session.sessData)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        sessionStorageKeyCache.remove(session.sessData)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         context?.getSharedPreferences(STORE, Context.MODE_PRIVATE)?.edit()
             ?.remove(session.storageKey)?.apply()
     }
@@ -200,6 +216,7 @@ class AccountCookieInterceptor : Interceptor {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val isBiliHost = url.host == "bilibili.com" || url.host.endsWith(".bilibili.com")
         if (!isBiliHost) return chain.proceed(request)
 =======
@@ -211,6 +228,9 @@ class AccountCookieInterceptor : Interceptor {
 =======
         if (!isBilibiliAccountHost(url.host)) return chain.proceed(request)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        if (!isBilibiliAccountHost(url.host)) return chain.proceed(request)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val session = request.tag(AccountCookieSession::class.java) ?: AccountCookieSession.main()
         if (session.explicitCookie || request.header(FORCE_COOKIE_HEADER) != null) {
             return chain.proceed(applyForcedCookieHeader(request))
@@ -245,11 +265,14 @@ class AccountCookieInterceptor : Interceptor {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** 仅对 B 站域名固定请求会话，非 B 站域名（图片 CDN / 第三方接口）直接跳过账号锁与会话构造。 */
 internal fun bindBilibiliAccountSession(
     originalRequest: okhttp3.Request,
@@ -277,11 +300,14 @@ internal fun bindBilibiliAccountSession(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** 独立播放账号覆盖主账号绑定，显式导入校验请求仍保留自身 Cookie。 */
 internal fun bindPlaybackAccountCookieSession(
     request: okhttp3.Request,

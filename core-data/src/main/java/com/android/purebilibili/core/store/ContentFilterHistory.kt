@@ -10,6 +10,7 @@ enum class ContentFilterReason {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 }
 
 enum class FilteredContentKind { COMMENT, VIDEO, DYNAMIC }
@@ -31,6 +32,14 @@ enum class FilteredContentKind { COMMENT, VIDEO, DYNAMIC, LIVE }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    DYNAMIC_CHARGING_EXCLUSIVE, LOCAL_COMMENT_RULE,
+    LIVE_DANMAKU_KEYWORD, LIVE_DANMAKU_USER,
+    RECOMMEND_TITLE, RECOMMEND_UP_NAME, LIVE_TITLE, LIVE_UP_NAME, LIVE_AREA,
+}
+
+enum class FilteredContentKind { COMMENT, VIDEO, DYNAMIC, LIVE }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 data class ContentFilterHit(
     val id: String,
@@ -52,6 +61,7 @@ object ContentFilterHistory {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val lives = LinkedHashMap<String, ContentFilterHit>()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -61,6 +71,9 @@ object ContentFilterHistory {
 =======
     private val lives = LinkedHashMap<String, ContentFilterHit>()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    private val lives = LinkedHashMap<String, ContentFilterHit>()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private val mutableRevision = MutableStateFlow(0L)
     val revision = mutableRevision.asStateFlow()
     private var account = TokenManager.accountIdentity.value
@@ -80,6 +93,7 @@ object ContentFilterHistory {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             lives.clear()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -89,6 +103,9 @@ object ContentFilterHistory {
 =======
             lives.clear()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            lives.clear()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
         val entries = entries(kind)
         if (entries[hit.id] == hit) return
@@ -126,6 +143,7 @@ object ContentFilterHistory {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         FilteredContentKind.LIVE -> lives
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -135,5 +153,8 @@ object ContentFilterHistory {
 =======
         FilteredContentKind.LIVE -> lives
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        FilteredContentKind.LIVE -> lives
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 }

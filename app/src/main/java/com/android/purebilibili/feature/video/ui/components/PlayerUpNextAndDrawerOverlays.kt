@@ -1,9 +1,13 @@
 package com.android.purebilibili.feature.video.ui.components
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterExitState
@@ -455,6 +459,7 @@ internal fun FullscreenSwipeUpRelatedDrawer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -464,6 +469,8 @@ internal fun FullscreenSwipeUpRelatedDrawer(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
                                 Box(
                                     modifier = Modifier
@@ -471,11 +478,14 @@ internal fun FullscreenSwipeUpRelatedDrawer(
                                         .aspectRatio(coverAspectRatio)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                         .clip(RoundedCornerShape(10.dp))
                                         .background(Color.White.copy(alpha = 0.08f))
                                         .then(
@@ -492,6 +502,7 @@ internal fun FullscreenSwipeUpRelatedDrawer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         contentScale = ContentScale.Crop,
 =======
                                         contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
@@ -502,6 +513,9 @@ internal fun FullscreenSwipeUpRelatedDrawer(
 =======
                                         contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                        contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                     if (isCurrent) {
@@ -542,13 +556,19 @@ internal fun FullscreenSwipeUpRelatedDrawer(
                                         }
                                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                     FeedVideoStatusBadges(
                                         bvid = item.bvid,
                                         labels = emptyList(),
                                         modifier = Modifier.align(Alignment.BottomStart).padding(5.dp),
                                     )
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                     if (item.duration > 0L) {
                                         Box(
                                             modifier = Modifier
@@ -611,6 +631,7 @@ internal fun FullscreenSwipeUpRelatedDrawer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -620,6 +641,8 @@ internal fun FullscreenSwipeUpRelatedDrawer(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
                                 Box(
                                     modifier = Modifier
@@ -627,17 +650,21 @@ internal fun FullscreenSwipeUpRelatedDrawer(
                                         .aspectRatio(coverAspectRatio)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                         .clip(RoundedCornerShape(10.dp))
                                         .background(Color.White.copy(alpha = 0.08f))
                                 ) {
                                     PageAwareAsyncImage(
                                         model = FormatUtils.fixImageUrl(video.pic),
                                         contentDescription = video.title,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -652,12 +679,17 @@ internal fun FullscreenSwipeUpRelatedDrawer(
                                     )
                                     com.android.purebilibili.core.ui.components.VideoStatusBadges(
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                         contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                     FeedVideoStatusBadges(
                                         bvid = video.bvid,
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                         labels = video.statusLabels,
                                         modifier = Modifier
                                             .align(Alignment.TopEnd)
@@ -771,6 +803,7 @@ internal fun EndScreenUpNextCountdownCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         Box(
                             modifier = Modifier
                                 .width(thumbWidth)
@@ -780,6 +813,8 @@ internal fun EndScreenUpNextCountdownCard(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
                         Box(
                             modifier = Modifier
@@ -787,17 +822,21 @@ internal fun EndScreenUpNextCountdownCard(
                                 .aspectRatio(coverAspectRatio)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 .clip(thumbShape)
                                 .background(Color.White.copy(alpha = 0.08f))
                         ) {
                             PageAwareAsyncImage(
                                 model = FormatUtils.fixImageUrl(nextVideo.pic),
                                 contentDescription = nextVideo.title,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -813,13 +852,18 @@ internal fun EndScreenUpNextCountdownCard(
                             if (!compact) {
                                 com.android.purebilibili.core.ui.components.VideoStatusBadges(
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
                                 modifier = Modifier.fillMaxSize(),
                             )
                             if (!compact) {
                                 FeedVideoStatusBadges(
                                     bvid = nextVideo.bvid,
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                     labels = nextVideo.statusLabels,
                                     modifier = Modifier
                                         .align(Alignment.TopEnd)

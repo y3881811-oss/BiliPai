@@ -47,6 +47,7 @@ import androidx.compose.ui.draw.clip
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.draw.drawWithCache
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -56,6 +57,9 @@ import androidx.compose.ui.draw.drawWithCache
 =======
 import androidx.compose.ui.draw.drawWithCache
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.ui.draw.drawWithCache
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.SolidColor
@@ -86,6 +90,7 @@ import kotlinx.coroutines.launch
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
@@ -98,6 +103,10 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.AppSpacingTokens
@@ -115,6 +124,7 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -122,6 +132,8 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /**
  * 直播聊天区域组件
  * 包含：
@@ -155,6 +167,7 @@ fun LiveChatSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val pausedAt = remember(listState, followingLatest) { messages.lastOrNull()?.sequence ?: 0L }
     val unread = if (followingLatest) 0L else ((messages.lastOrNull()?.sequence ?: 0L) - pausedAt).coerceAtLeast(0L)
@@ -167,6 +180,10 @@ fun LiveChatSection(
     val pausedAt = remember(listState, followingLatest) { messages.lastOrNull()?.sequence ?: 0L }
     val unread = if (followingLatest) 0L else ((messages.lastOrNull()?.sequence ?: 0L) - pausedAt).coerceAtLeast(0L)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val pausedAt = remember(listState, followingLatest) { messages.lastOrNull()?.sequence ?: 0L }
+    val unread = if (followingLatest) 0L else ((messages.lastOrNull()?.sequence ?: 0L) - pausedAt).coerceAtLeast(0L)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val isAwayFromBottom by remember {
         derivedStateOf { !latestFollowing && latestMessages.isNotEmpty() }
     }
@@ -186,6 +203,7 @@ fun LiveChatSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val medalMeasurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 64)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -195,6 +213,9 @@ fun LiveChatSection(
 =======
     val medalMeasurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 64)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val medalMeasurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 64)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val sharedEmoteResources = remember(emoticonMap) {
         if (emoticonMap.isEmpty()) {
             emptyMap()
@@ -210,6 +231,7 @@ fun LiveChatSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val sharedPattern = remember(sharedEmoteResources) { com.android.purebilibili.data.model.response.compileLiveMessageEmotePattern(sharedEmoteResources.keys) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -219,6 +241,9 @@ fun LiveChatSection(
 =======
     val sharedPattern = remember(sharedEmoteResources) { com.android.purebilibili.data.model.response.compileLiveMessageEmotePattern(sharedEmoteResources.keys) }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val sharedPattern = remember(sharedEmoteResources) { com.android.purebilibili.data.model.response.compileLiveMessageEmotePattern(sharedEmoteResources.keys) }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -252,6 +277,7 @@ fun LiveChatSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         sharedPattern = sharedPattern,
                         medalMeasurer = medalMeasurer,
@@ -264,6 +290,10 @@ fun LiveChatSection(
                         sharedPattern = sharedPattern,
                         medalMeasurer = medalMeasurer,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        sharedPattern = sharedPattern,
+                        medalMeasurer = medalMeasurer,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         compact = compact,
                         canInteract = canInteract,
                         isAnchor = anchorUid > 0L && entry.item.uid == anchorUid,
@@ -314,6 +344,7 @@ fun LiveChatSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             text = stringResource(R.string.w12_live_scroll_to_bottom),
 =======
                             text = if (unread > 0) stringResource(R.string.live_unread_count, unread) else stringResource(R.string.w12_live_scroll_to_bottom),
@@ -324,6 +355,9 @@ fun LiveChatSection(
 =======
                             text = if (unread > 0) stringResource(R.string.live_unread_count, unread) else stringResource(R.string.w12_live_scroll_to_bottom),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                            text = if (unread > 0) stringResource(R.string.live_unread_count, unread) else stringResource(R.string.w12_live_scroll_to_bottom),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                             color = if (darkOverlay) LiveStatusPalette.MediaContent else palette.primaryText,
                             style = MaterialTheme.typography.labelMedium
                         )
@@ -343,6 +377,7 @@ private fun ChatMessageItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     sharedPattern: Regex?,
     medalMeasurer: androidx.compose.ui.text.TextMeasurer,
@@ -355,6 +390,10 @@ private fun ChatMessageItem(
     sharedPattern: Regex?,
     medalMeasurer: androidx.compose.ui.text.TextMeasurer,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    sharedPattern: Regex?,
+    medalMeasurer: androidx.compose.ui.text.TextMeasurer,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     compact: Boolean = false,
     canInteract: Boolean,
     isAnchor: Boolean,
@@ -428,6 +467,7 @@ private fun ChatMessageItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val resources = remember(sharedEmoteResources, item.inlineEmotes) {
                 if (item.inlineEmotes.isEmpty()) {
                     sharedEmoteResources
@@ -447,6 +487,8 @@ private fun ChatMessageItem(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val direct = item.emoticon ?: item.emoticonUrl?.takeIf { it.isNotBlank() && item.inlineEmotes[item.text] == null }?.let { LiveMessageEmote(it) }
             val segments = remember(item.text, sharedPattern, item.inlineEmotes) {
                 splitLiveMessageEmotes(item.text, sharedPattern, item.inlineEmotes.keys)
@@ -455,11 +497,14 @@ private fun ChatMessageItem(
             val medalSize = medal?.let { rememberLiveMedalSize(it, medalMeasurer) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val anchorColor = MaterialTheme.colorScheme.primary
             val annotatedText = remember(item, segments, usernameColor, replyColor, direct, isAnchor, anchorColor, medal) {
                 androidx.compose.ui.text.buildAnnotatedString {
@@ -496,6 +541,7 @@ private fun ChatMessageItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val inlineContentMap = remember(context, segments, resources, direct, density.density, density.fontScale, medal, medalSize, compact) {
 =======
             val inlineContentMap = remember(context, segments, sharedEmoteResources, item.inlineEmotes, direct, density.density, density.fontScale, medal, medalSize, compact) {
@@ -506,6 +552,9 @@ private fun ChatMessageItem(
 =======
             val inlineContentMap = remember(context, segments, sharedEmoteResources, item.inlineEmotes, direct, density.density, density.fontScale, medal, medalSize, compact) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            val inlineContentMap = remember(context, segments, sharedEmoteResources, item.inlineEmotes, direct, density.density, density.fontScale, medal, medalSize, compact) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val hasUsedEmotes = direct != null || segments.any { it.second }
                 if (!hasUsedEmotes && (medal == null || medalSize == null)) {
                     emptyMap()
@@ -541,6 +590,7 @@ private fun ChatMessageItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         resources[text]?.let { addEmote(key, it, false) }
 =======
                                         (item.inlineEmotes[text] ?: sharedEmoteResources[text])?.let { addEmote(key, it, false) }
@@ -551,6 +601,9 @@ private fun ChatMessageItem(
 =======
                                         (item.inlineEmotes[text] ?: sharedEmoteResources[text])?.let { addEmote(key, it, false) }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                        (item.inlineEmotes[text] ?: sharedEmoteResources[text])?.let { addEmote(key, it, false) }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                     }
                                 }
                             }
@@ -590,6 +643,7 @@ private fun ChatMessageItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         LiveDanmakuUserMenu(
 =======
         if (showMenu) LiveDanmakuUserMenu(
@@ -600,6 +654,9 @@ private fun ChatMessageItem(
 =======
         if (showMenu) LiveDanmakuUserMenu(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        if (showMenu) LiveDanmakuUserMenu(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             expanded = showMenu,
             item = item,
             canInteract = canInteract,
@@ -762,6 +819,7 @@ internal fun LiveChatInputBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (!compact) androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(20.dp)) {
 =======
         if (!compact) Spacer(Modifier.fillMaxWidth().height(20.dp).drawWithCache {
@@ -772,6 +830,9 @@ internal fun LiveChatInputBar(
 =======
         if (!compact) Spacer(Modifier.fillMaxWidth().height(20.dp).drawWithCache {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        if (!compact) Spacer(Modifier.fillMaxWidth().height(20.dp).drawWithCache {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val radius = 20.dp.toPx()
             val outline = androidx.compose.ui.graphics.Path().apply {
                 moveTo(0f, radius)
@@ -779,6 +840,7 @@ internal fun LiveChatInputBar(
                 lineTo(size.width - radius, 0f)
                 quadraticBezierTo(size.width, 0f, size.width, radius)
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -800,6 +862,11 @@ internal fun LiveChatInputBar(
             val indicator = if (showPageIndicator) {
                 androidx.compose.ui.graphics.Path().apply {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            val stroke = androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx())
+            val indicator = if (showPageIndicator) {
+                androidx.compose.ui.graphics.Path().apply {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     if (selectedPage == 0) {
                         moveTo(0f, radius)
                         quadraticBezierTo(0f, 0f, radius, 0f)
@@ -810,6 +877,7 @@ internal fun LiveChatInputBar(
                         quadraticBezierTo(size.width, 0f, size.width, radius)
                     }
                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -831,6 +899,8 @@ internal fun LiveChatInputBar(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             } else null
             onDrawBehind {
                 drawPath(outline, foreground.copy(alpha = 0.1f), style = stroke)
@@ -849,11 +919,14 @@ internal fun LiveChatInputBar(
             AppIconButton(onClick = onToggleDanmaku, modifier = Modifier.size(48.dp)) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 LiveDanmakuControlIcon(
                     enabled = isDanmakuEnabled,
                     tint = if (isDanmakuEnabled) AppContentColors.selectionAccent(
@@ -863,6 +936,7 @@ internal fun LiveChatInputBar(
                 )
             }
             if (!compact) medalContent?.invoke()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -884,6 +958,11 @@ internal fun LiveChatInputBar(
             LiveLikeButton(tint = foreground, onLike = onLike, modifier = Modifier.size(48.dp), canLike = canLike, onUnavailable = onLikeUnavailable)
             AppIconButton(onClick = onOpenEmote, modifier = Modifier.size(48.dp)) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            AppText(stringResource(R.string.w12_live_send_danmaku_hint), modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, color = foreground.copy(alpha = 0.8f), style = MaterialTheme.typography.bodyMedium)
+            LiveLikeButton(tint = foreground, onLike = onLike, modifier = Modifier.size(48.dp), canLike = canLike, onUnavailable = onLikeUnavailable)
+            AppIconButton(onClick = onOpenEmote, modifier = Modifier.size(48.dp)) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 AppIcon(Icons.Outlined.EmojiEmotions, stringResource(R.string.w12_emote), tint = foreground)
             }
         }
@@ -930,6 +1009,7 @@ internal fun LiveLikeButton(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
     DisposableEffect(Unit) {
         onDispose { flushJob?.cancel() }
@@ -938,6 +1018,8 @@ internal fun LiveLikeButton(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val autoRepeatJob = remember { mutableStateOf<Job?>(null) }
 
     fun stopAutoRepeat() {
@@ -952,11 +1034,14 @@ internal fun LiveLikeButton(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     LaunchedEffect(pressSource) {
@@ -970,6 +1055,7 @@ internal fun LiveLikeButton(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 }
                 is androidx.compose.foundation.interaction.PressInteraction.Release,
                 is androidx.compose.foundation.interaction.PressInteraction.Cancel -> {
@@ -978,6 +1064,8 @@ internal fun LiveLikeButton(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     stopAutoRepeat()
                     autoRepeatJob.value = scope.launch {
                         delay(650)
@@ -992,11 +1080,14 @@ internal fun LiveLikeButton(
                     stopAutoRepeat()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     if (!latestCanLike) return@collect
                     flushJob = scope.launch {
                         delay(800)
@@ -1031,6 +1122,7 @@ internal fun LiveLikeButton(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             modifier = Modifier.size(34.dp),
 =======
             modifier = Modifier.size(48.dp),
@@ -1041,6 +1133,9 @@ internal fun LiveLikeButton(
 =======
             modifier = Modifier.size(48.dp),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            modifier = Modifier.size(48.dp),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         ) {
             AppIcon(
                 imageVector = Icons.Outlined.ThumbUpOffAlt,

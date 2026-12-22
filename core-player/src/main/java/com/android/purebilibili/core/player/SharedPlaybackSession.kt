@@ -385,6 +385,7 @@ class SharedPlaybackSession(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         if (action == PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT) kotlinx.coroutines.delay(350L)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -394,6 +395,9 @@ class SharedPlaybackSession(
 =======
         if (action == PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT) kotlinx.coroutines.delay(350L)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        if (action == PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT) kotlinx.coroutines.delay(350L)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         currentCoroutineContext().ensureActive()
         // A part/quality change, explicit retry or close supersedes this failure, even if
         // the caller did not cancel the recovery coroutine during its backoff.

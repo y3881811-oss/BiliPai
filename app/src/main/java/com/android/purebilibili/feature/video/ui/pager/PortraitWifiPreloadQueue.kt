@@ -105,7 +105,15 @@ internal class PortraitWifiPreloadQueue(
         cdnPreference: PlaybackCdnPreference,
         onPreparedInfo: (ViewInfo) -> Unit,
     ) {
+<<<<<<< HEAD
         if (closed || !com.android.purebilibili.core.store.DataSaverState.get(context).isOnWifiWithoutCellular || player.mediaItemCount != 1) return
+=======
+        if (closed ||
+            !com.android.purebilibili.core.store.DataSaverState.get(context).isOnWifiWithoutCellular ||
+            com.android.purebilibili.core.util.NetworkQualityGuard.isSlowNetwork() ||
+            player.mediaItemCount != 1
+        ) return
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val currentMediaId = player.currentMediaItem?.mediaId ?: return
         var owned: PortraitPreparedPlayback? = null
         try {
@@ -126,6 +134,10 @@ internal class PortraitWifiPreloadQueue(
                 )
             } ?: return
             if (!com.android.purebilibili.core.store.DataSaverState.get(context).isOnWifiWithoutCellular ||
+<<<<<<< HEAD
+=======
+                com.android.purebilibili.core.util.NetworkQualityGuard.isSlowNetwork() ||
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 player.currentMediaItem?.mediaId != currentMediaId || player.mediaItemCount != 1
             ) return
             val measured = if (cdnPreference == PlaybackCdnPreference.AUTO) CdnSpeedTest.recommendedPreference() else null

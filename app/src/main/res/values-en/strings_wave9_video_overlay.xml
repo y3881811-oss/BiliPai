@@ -106,6 +106,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w9v_gesture_release_minimize">Release to go back</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -115,6 +116,9 @@
 =======
     <string name="w9v_gesture_release_minimize">Release to go back</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="w9v_gesture_release_minimize">Release to go back</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="w9v_locked">Locked</string>
     <string name="w9v_unlocked">Unlocked</string>
     <string name="w9v_view_full_chapters">View all chapters</string>
@@ -705,6 +709,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w9v_scrub_enable_question">Want finer control?</string>
     <string name="w9v_scrub_enable_action">Enable precision timeline</string>
@@ -720,6 +725,11 @@
     <string name="w9v_scrub_enable_action">Enable precision timeline</string>
     <string name="w9v_scrub_enabled">Enabled. Swipe up on your next seek to use it.</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="w9v_scrub_enable_question">Want finer control?</string>
+    <string name="w9v_scrub_enable_action">Enable precision timeline</string>
+    <string name="w9v_scrub_enabled">Enabled. Swipe up on your next seek to use it.</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="w9v_scrub_high_energy">Highlight</string>
     <string name="w9v_scrub_release_cancel">Release to cancel seek</string>
     <string name="w9v_scrub_jump_high_energy">Jump to highlight</string>

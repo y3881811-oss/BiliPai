@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.blur
@@ -30,6 +31,10 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.blur
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.ui.draw.BlurredEdgeTreatment
+import androidx.compose.ui.draw.blur
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Rect
@@ -57,6 +62,7 @@ import com.android.purebilibili.core.ui.rememberVisualWorkActive
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.blur.BlurSurfaceType
 import com.android.purebilibili.core.ui.blur.hazeSourceCompat
 import com.android.purebilibili.core.ui.blur.rememberRecoverableHazeState
@@ -67,6 +73,8 @@ import com.android.purebilibili.core.ui.blur.unifiedBlur
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.components.rememberContentImageDimFilter
 import com.android.purebilibili.feature.video.LocalVideoDetailOpeningSeed
 
@@ -151,6 +159,7 @@ internal fun InlineVideoStatusBarBackdrop(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 state.collapseProgress.value < 1f &&
 =======
                 shouldRenderInlineStatusBarBlur() &&
@@ -164,12 +173,17 @@ internal fun InlineVideoStatusBarBackdrop(
                 shouldRenderInlineStatusBarBlur() &&
                     state.collapseProgress.value < 1f &&
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                shouldRenderInlineStatusBarBlur() &&
+                    state.collapseProgress.value < 1f &&
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     (state.ambientFrame.value != null || cover.value != null)
             }
         }
         if (!showBlur) return@Box
 
         val coverDimFilter = rememberContentImageDimFilter()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -181,6 +195,8 @@ internal fun InlineVideoStatusBarBackdrop(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         // 番剧顶部条位于播放器外侧，直接绘制画面顶边，避免返回形变时混用两套窗口坐标。
         val videoBoundsInWindow = state.videoBoundsInWindow
         var stripBoundsInWindow by remember { mutableStateOf<Rect?>(null) }
@@ -210,6 +226,7 @@ internal fun InlineVideoStatusBarBackdrop(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             Box(
                 modifier = Modifier
                     .matchParentSize()
@@ -219,6 +236,8 @@ internal fun InlineVideoStatusBarBackdrop(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             // 直接在局部坐标系做 GPU 高斯模糊，避免转场期暂停 Chrome Backdrop 录制或父级缩放平移时失效/错位。
             Box(
                 modifier = Modifier
@@ -229,11 +248,14 @@ internal fun InlineVideoStatusBarBackdrop(
                     )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     .drawWithCache {
                         val livePainter = state.ambientFrame.value?.let { BitmapPainter(it) }
                         onDrawBehind {
@@ -261,6 +283,7 @@ internal fun InlineVideoStatusBarBackdrop(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     .unifiedBlur(
                         hazeState = hazeState,
                         // 沉浸背景由播放页开关控制。
@@ -273,6 +296,8 @@ internal fun InlineVideoStatusBarBackdrop(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     .background(Color.Black.copy(alpha = scrimAlpha)),
             )
         }

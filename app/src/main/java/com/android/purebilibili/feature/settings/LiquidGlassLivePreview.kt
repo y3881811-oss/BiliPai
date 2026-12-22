@@ -812,11 +812,14 @@ private enum class LiquidGlassPreviewArtwork(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun GlassSamplePreview(adjustable: Boolean) {
     val home = rememberSettingsHomeConfiguration()
     val navigation = rememberSettingsNavigationConfiguration()
@@ -860,11 +863,14 @@ internal fun GlassSamplePreview(adjustable: Boolean) {
 @Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 private fun LiquidGlassHomeSample(
     progress: Float,
     previewImageUri: String?,
@@ -1013,6 +1019,10 @@ private fun LiquidGlassHomeSample(
                 .biliPaiProgressiveTopBlur(
                     backdrop = backdrop,
                     enabled = true,
+<<<<<<< HEAD
+=======
+                    shape = androidx.compose.ui.graphics.RectangleShape,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     blurRadiusDp = tuning.progressiveBlurRadius,
                     gradient = ProgressiveBlur.Top.copy(
                         startFraction = tuning.progressiveBlurStartFraction,

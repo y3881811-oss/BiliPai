@@ -13,7 +13,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+<<<<<<< HEAD
 import io.mockk.mockk
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import org.junit.Test
 import kotlin.test.assertEquals
 
@@ -36,11 +39,15 @@ class LiveContentFilterProjectionTest {
         val snapshots = MutableStateFlow(ContentFilterSnapshot())
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         try {
+<<<<<<< HEAD
             val ui = raw.filteredLiveContent(
                 context = applicationContextForTest(),
                 scope = scope,
                 snapshots = snapshots,
             )
+=======
+            val ui = raw.filteredLiveContent(scope, snapshots)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             suspend fun waitFor(vararg ids: Long): LiveListUiState = withTimeout(5000L) {
                 ui.first { state ->
                     state.contentItems.map { it.roomId } == ids.toList() &&
@@ -69,5 +76,45 @@ class LiveContentFilterProjectionTest {
         }
     }
 
+<<<<<<< HEAD
     private fun applicationContextForTest(): android.content.Context = mockk()
+=======
+    @Test
+    fun liveAreaBlocksFilterMatchingRoomsAndRecordHistory() = runBlocking {
+        val original = listOf(target, control)
+        val raw = MutableStateFlow(
+            LiveListUiState(contentItems = original, followItems = original),
+        )
+        val snapshots = MutableStateFlow(ContentFilterSnapshot())
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        try {
+            val ui = raw.filteredLiveContent(scope, snapshots)
+            suspend fun waitFor(vararg ids: Long): LiveListUiState = withTimeout(5000L) {
+                ui.first { state ->
+                    state.contentItems.map { it.roomId } == ids.toList() &&
+                        state.followItems.map { it.roomId } == ids.toList()
+                }
+            }
+
+            waitFor(1L, 2L)
+            snapshots.value = ContentFilterSnapshot(
+                liveBlocks = LiveBlockRules(areas = setOf("游戏")),
+            )
+            assertEquals(original, waitFor(1L, 2L).contentItems)
+
+            snapshots.value = ContentFilterSnapshot(
+                keywordFilteringEnabled = true,
+                liveBlocks = LiveBlockRules(areas = setOf("游戏")),
+            )
+            waitFor(2L)
+            val hit = ContentFilterHistory.snapshot(FilteredContentKind.LIVE).first { it.id == target.roomId.toString() }
+            assertEquals(ContentFilterReason.LIVE_AREA, hit.reason)
+            assertEquals("游戏", hit.matchedRule)
+        } finally {
+            scope.cancel()
+            ContentFilterHistory.clear(FilteredContentKind.LIVE)
+        }
+    }
+
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

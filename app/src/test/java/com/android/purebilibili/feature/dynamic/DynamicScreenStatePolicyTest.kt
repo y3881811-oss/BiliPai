@@ -407,6 +407,7 @@ class DynamicScreenStatePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             selfFace = "https://i0.hdslb.com/bfs/face/current.jpg"
 =======
             selfFace = "https://i0.hdslb.com/bfs/face/current.jpg",
@@ -423,6 +424,11 @@ class DynamicScreenStatePolicyTest {
             hiddenUserIds = emptySet(),
             showHidden = false,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            selfFace = "https://i0.hdslb.com/bfs/face/current.jpg",
+            hiddenUserIds = emptySet(),
+            showHidden = false,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         )
 
         assertEquals(listOf(DYNAMIC_UP_PANEL_ALL_UID, 22L, 11L), panel.map { it.uid })
@@ -439,11 +445,14 @@ class DynamicScreenStatePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `self has a hide action but only ordinary authors can be pinned`() {
         val all = resolveDynamicUpPanelMenu(DYNAMIC_UP_PANEL_ALL_UID, selfUid = 22L)
         val self = resolveDynamicUpPanelMenu(22L, selfUid = 22L)
@@ -502,11 +511,14 @@ class DynamicScreenStatePolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `clicking the all shortcut clears the selected user`() {
         assertNull(
             resolveDynamicSelectedUserIdAfterClick(
@@ -1114,6 +1126,7 @@ class DynamicScreenStatePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             serverMids = setOf(101L, 102L),
 =======
             serverUpdates = mapOf(101L to true, 102L to true, 202L to false),
@@ -1124,6 +1137,9 @@ class DynamicScreenStatePolicyTest {
 =======
             serverUpdates = mapOf(101L to true, 102L to true, 202L to false),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            serverUpdates = mapOf(101L to true, 102L to true, 202L to false),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             dismissedMids = setOf(101L, 202L),
         )
         assertEquals(setOf(102L), visible1)
@@ -1131,6 +1147,7 @@ class DynamicScreenStatePolicyTest {
 
         // 当 202 后续再发新动态时，由于此前已回收，应重新显示红点。
         val (visible2, retained2) = reconcileDynamicUplistUpdateMids(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1144,11 +1161,15 @@ class DynamicScreenStatePolicyTest {
 =======
             serverUpdates = mapOf(101L to true, 202L to true),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            serverUpdates = mapOf(101L to true, 202L to true),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             dismissedMids = retained1,
         )
         assertEquals(setOf(202L), visible2)
         assertEquals(setOf(101L), retained2)
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1159,6 +1180,8 @@ class DynamicScreenStatePolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun `pinned posts and earlier pages cannot replace the newest post per author`() {
@@ -1366,11 +1389,14 @@ private fun buildSidebarUser(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 private fun buildDynamicItem(
     id: String,
     authorMid: Long = 0L,

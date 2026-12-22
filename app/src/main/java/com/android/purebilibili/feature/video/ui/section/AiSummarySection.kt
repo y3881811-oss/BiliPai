@@ -49,14 +49,20 @@ import com.android.purebilibili.core.ui.motion.folmeExpandEnterTransition
 import com.android.purebilibili.core.ui.motion.folmeExpandExitTransition
 import top.yukonga.miuix.kmp.basic.BasicComponent
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.basic.ArrowRight
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Next
 import top.yukonga.miuix.kmp.symbol.SymbolWeights
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
 import androidx.compose.ui.res.stringResource
@@ -224,10 +230,14 @@ private fun MiuixAiSummaryHeader(
         endActions = {
             AppIcon(
 <<<<<<< HEAD
+<<<<<<< HEAD
                 imageVector = MiuixIcons.Basic.ArrowRight,
 =======
                 imageVector = MiuixIcons.Symbol.Next.toCachedImageVector(SymbolWeights.Light),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                imageVector = MiuixIcons.Symbol.Next.toCachedImageVector(SymbolWeights.Light),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 contentDescription = null,
                 tint = AppSurfaceTokens.onSurfaceVariantActions(),
                 modifier = Modifier

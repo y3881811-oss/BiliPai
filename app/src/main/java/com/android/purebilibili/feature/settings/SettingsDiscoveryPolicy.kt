@@ -6,6 +6,7 @@ import com.android.purebilibili.R
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -18,6 +19,9 @@ import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 =======
 import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.store.PlaybackCompletionBehavior
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.util.localizedString
 
 enum class AppearanceSceneRecipe(
@@ -240,6 +244,7 @@ internal fun collectCustomizedAppearanceSettings(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     dynamicColorEnabled: Boolean,
     focusViewingHideStatsEnabled: Boolean,
 =======
@@ -262,10 +267,16 @@ internal fun collectCustomizedAppearanceSettings(
     focusViewingHideStatsEnabled: Boolean,
     scheduleEnabled: Boolean,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    colorSource: Md3ColorSource,
+    focusViewingHideStatsEnabled: Boolean,
+    scheduleEnabled: Boolean,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ): List<CustomizedSettingSummary> = buildList {
     if (!isDefaultUiStyle) add(CustomizedSettingSummary(localizedString(R.string.appearance_ui_preset_title, "界面风格"), uiStyleLabel, "Material 3"))
     if (!isFollowSystemTheme) add(CustomizedSettingSummary(localizedString(R.string.w16a_disc_theme_mode, "深浅主题"), themeModeLabel, localizedString(R.string.w15_ob_follow_sys, "跟随系统")))
     if (amoledDarkEnabled) add(CustomizedSettingSummary(localizedString(R.string.w16a_disc_dark_style, "深色模式风格"), localizedString(R.string.w16a_dark_amoled_spaced, "AMOLED 纯黑"), localizedString(R.string.dark_theme_style_default, "普通黑")))
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -285,6 +296,8 @@ internal fun collectCustomizedPlaybackSettings(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     if (liquidGlassEnabled) add(enabledSetting(localizedString(R.string.w15_ob_step_glass, "液态玻璃")))
     if (scheduleEnabled) add(enabledSetting(localizedString(R.string.appearance_dark_schedule_title, "定时深色模式")))
     if (colorSource != Md3ColorSource.FOLLOW_WALLPAPER) {
@@ -313,6 +326,7 @@ internal fun collectCustomizedPlaybackSettings(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -320,11 +334,14 @@ internal fun collectCustomizedPlaybackSettings(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     loudnessEnabled: Boolean,
     sleepFadeEnabled: Boolean,
     sleepFadeDurationSec: Int,
     longPressSpeedLockEnabled: Boolean,
     twoFingerVerticalSpeedEnabled: Boolean,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -347,6 +364,8 @@ internal fun collectCustomizedPlaybackSettings(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     twoFingerHorizontalSpeedEnabled: Boolean = false,
 ): List<CustomizedSettingSummary> = buildList {
     if (completion != PlaybackCompletionBehavior.STOP_AFTER_CURRENT) {
@@ -377,6 +396,7 @@ internal fun collectCustomizedPlaybackSettings(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -384,4 +404,6 @@ internal fun collectCustomizedPlaybackSettings(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

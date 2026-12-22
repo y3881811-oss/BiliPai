@@ -164,12 +164,15 @@ internal fun VideoPlayerPlaybackObservationEffect(
                         )
                     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                         Logger.w(
                             "VideoPlayerSection",
                             "⚠️ Playback stall recovered after ${bufferingDurationMs}ms: " +
                                 "state=$playbackState, pos=${player.currentPosition}, " +
                                 "buffered=${player.bufferedPosition}, speed=${player.playbackParameters.speed}",
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         val stateLabel = when (playbackState) {
                             Player.STATE_IDLE -> "空闲"
                             Player.STATE_BUFFERING -> "缓冲中"
@@ -181,7 +184,10 @@ internal fun VideoPlayerPlaybackObservationEffect(
                             "VideoPlayerSection",
                             "播放卡顿已恢复：卡顿 ${bufferingDurationMs}ms, 状态=$stateLabel($playbackState), " +
                                 "进度=${player.currentPosition}ms, 缓冲至=${player.bufferedPosition}ms, 倍速=${player.playbackParameters.speed}x",
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         )
                     }
                     onBufferingStartedAtMsChange(0L)

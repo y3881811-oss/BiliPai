@@ -115,6 +115,7 @@ private fun parseLiveDanmakuMessage(json: JsonObject, myMid: Long): LiveRealtime
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             rawMessage = json,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -122,6 +123,8 @@ private fun parseLiveDanmakuMessage(json: JsonObject, myMid: Long): LiveRealtime
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             medal = messageMedal,
             color = extraPayload?.int("color", meta.int(3, 16777215)) ?: meta.int(3, 16777215),
             mode = extraPayload?.int("mode", meta.int(1, 1)) ?: meta.int(1, 1),
@@ -164,6 +167,7 @@ private fun parseLiveSuperChat(json: JsonObject, nowEpochSeconds: Long): LiveRea
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val price = data.int("price").takeIf { it > 0 }?.let { "¥$it" }.orEmpty()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -173,6 +177,9 @@ private fun parseLiveSuperChat(json: JsonObject, nowEpochSeconds: Long): LiveRea
 =======
     val price = data.int("price").takeIf { it > 0 }?.let { "¥$it" }.orEmpty()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val price = data.int("price").takeIf { it > 0 }?.let { "¥$it" }.orEmpty()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val medal = com.android.purebilibili.data.model.response.parseLiveSuperChatMedal(data)
     val item = LiveDanmakuItem(
         text = message,
@@ -180,6 +187,7 @@ private fun parseLiveSuperChat(json: JsonObject, nowEpochSeconds: Long): LiveRea
         uname = uname,
         isSuperChat = true,
         superChatId = id,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -193,6 +201,9 @@ private fun parseLiveSuperChat(json: JsonObject, nowEpochSeconds: Long): LiveRea
 =======
         superChatPrice = price,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        superChatPrice = price,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         superChatBackgroundColor = parseLiveRealtimeColor(
             data["background_bottom_color"] ?: data["background_color"]
         ),
@@ -219,6 +230,7 @@ private fun parseLiveSuperChat(json: JsonObject, nowEpochSeconds: Long): LiveRea
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             price = price,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -228,6 +240,9 @@ private fun parseLiveSuperChat(json: JsonObject, nowEpochSeconds: Long): LiveRea
 =======
             price = price,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            price = price,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         ),
     )
     return LiveRealtimeAction.EmitSuperChat(item, id)
@@ -459,11 +474,14 @@ private fun JsonElement.asPrimitiveOrNull(): JsonPrimitive? {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 internal fun LiveRealtimeAction.requiresImmediateDelivery(): Boolean = when (this) {
     is LiveRealtimeAction.EmitChat -> item.isSelf || item.isSuperChat
@@ -485,8 +503,11 @@ internal fun coalesceLiveActions(actions: List<LiveRealtimeAction>): List<LiveRe
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35

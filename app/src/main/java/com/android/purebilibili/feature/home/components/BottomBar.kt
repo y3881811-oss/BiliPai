@@ -1,6 +1,11 @@
 // 文件路径: feature/home/components/BottomBar.kt
 package com.android.purebilibili.feature.home.components
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.drawGlassFrontRim
+
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.animation.rememberLiquidIndicatorWobble
 import com.android.purebilibili.core.ui.animation.liquidWobbleScaleX
 import com.android.purebilibili.core.ui.animation.liquidWobbleScaleY
@@ -234,11 +239,16 @@ import top.yukonga.miuix.kmp.blur.layerBackdrop as miuixLayerBackdrop
 import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop as rememberMiuixLayerBackdrop
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.extended.Search
 =======
 import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.symbol.Search
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.toCachedImageVector
+import top.yukonga.miuix.kmp.icon.symbol.Search
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import top.yukonga.miuix.kmp.basic.NavigationBarDefaults as MiuixNavigationBarDefaults
 private val iosIndicatorSpecular = EdgeStroke(
     width = AppSpacingTokens.Micro / 2,
@@ -1205,6 +1215,7 @@ internal fun Modifier.biliPaiMiuixFloatingDockSurface(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val qualityTierState = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1214,11 +1225,15 @@ internal fun Modifier.biliPaiMiuixFloatingDockSurface(
 =======
     val qualityTierState = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val qualityTierState = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val backdropShape = remember(shape) { { shape } }
     val backdropEffects = remember(
         materialBlur, renderGlassEffects, blurEnabled, blurRadius, drawShellLens, inheritShellOptics,
         effectiveShellLensIntensity, materialSpec.vibrancy, materialSpec.blurRadiusDp,
         materialSpec.shellRefractionHeightDp, materialSpec.shellRefractionAmountDp,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1269,6 +1284,8 @@ internal fun Modifier.biliPaiMiuixFloatingDockSurface(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         materialSpec.shellChromaticAberration, liquidGlassTuning.saturation, qualityTierState,
     ) {
         val block: top.yukonga.miuix.kmp.blur.BackdropEffectScope.() -> Unit = {
@@ -1325,11 +1342,14 @@ internal fun Modifier.biliPaiMiuixFloatingDockSurface(
                     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 }
             } else if (blurEnabled) {
                 val resolvedBlurRadius = maxOf(blurRadius, 25.dp)
@@ -1422,10 +1442,17 @@ internal fun Modifier.biliPaiMiuixFloatingDockSurface(
                         backdrop = samplingBackdrop,
                         shape = backdropShape,
                         effects = backdropEffects,
+<<<<<<< HEAD
                         onDrawFront = drawBackdropRim,
                         layerBlock = backdropLayer,
                         onDrawSurface = backdropSurface
                     )
+=======
+                        layerBlock = backdropLayer,
+                        onDrawSurface = backdropSurface
+                    )
+                    .drawGlassFrontRim(drawBackdropRim)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     .run {
                         val innerRimGlow = materialSpec.innerRimGlow
                         if (renderGlassEffects && innerRimGlow != null) {
@@ -3779,10 +3806,14 @@ private fun MiuixBottomBar(
                 val searchIcon = com.android.purebilibili.core.ui.rememberAppPhosphorIconOrNull("Search")
                     ?: if (sharedBarIconStyle == SharedFloatingBottomBarIconStyle.MIUIX) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                         MiuixIcons.Search
 =======
                         MiuixIcons.Symbol.Search.toCachedImageVector()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        MiuixIcons.Symbol.Search.toCachedImageVector()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     } else {
                         Icons.Outlined.Search
                     }
@@ -4815,10 +4846,14 @@ private fun BiliPaiFloatingBottomBarChrome(
                                 val inlineSearchIcon = com.android.purebilibili.core.ui.rememberAppPhosphorIconOrNull("Search")
                                     ?: if (iconStyle == SharedFloatingBottomBarIconStyle.MIUIX) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         MiuixIcons.Search
 =======
                                         MiuixIcons.Symbol.Search.toCachedImageVector()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                        MiuixIcons.Symbol.Search.toCachedImageVector()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                     } else {
                                         Icons.Outlined.Search
                                     }
@@ -5395,6 +5430,7 @@ internal fun BoxScope.BiliPaiMiuixBottomBarIndicatorLayer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         remember {
             derivedStateOf { latestOpticalProgress.value() > 0.001f }
         }.value
@@ -5403,6 +5439,8 @@ internal fun BoxScope.BiliPaiMiuixBottomBarIndicatorLayer(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         if (swapMotionAxes) {
             effectivePressProgress > 0.001f
         } else {
@@ -5412,15 +5450,19 @@ internal fun BoxScope.BiliPaiMiuixBottomBarIndicatorLayer(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     } else false
     val pillHighlight = if (glassEnabled) {
         rememberBiliPaiGravityHighlight(
             iosIndicatorSpecular,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5434,6 +5476,9 @@ internal fun BoxScope.BiliPaiMiuixBottomBarIndicatorLayer(
 =======
             extraDegrees = 90f,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            extraDegrees = 90f,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             width = resolveDockPillHighlightWidthDp(
                 indicatorWidthDp = if (swapMotionAxes) indicatorHeight.value else indicatorWidth.value,
                 indicatorHeightDp = if (swapMotionAxes) indicatorWidth.value else indicatorHeight.value,
@@ -5491,12 +5536,15 @@ internal fun BoxScope.BiliPaiMiuixBottomBarIndicatorLayer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             if (glassEnabled) opticalProgressProvider() else if (isDragging) opticalProgress else 0f
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                             when {
                                 swapMotionAxes -> effectivePressProgress.coerceIn(0f, 1f)
                                 glassEnabled -> opticalProgressProvider()
@@ -5505,11 +5553,14 @@ internal fun BoxScope.BiliPaiMiuixBottomBarIndicatorLayer(
                             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         },
                         idleColor = indicatorIdleSurfaceColor,
                     )
@@ -6072,10 +6123,14 @@ internal fun BiliPaiBottomBarSearchVisualContent(
             AppIcon(
                 imageVector = phosphorSearch ?: if (iconStyle == SharedFloatingBottomBarIconStyle.MIUIX) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     MiuixIcons.Search
 =======
                     MiuixIcons.Symbol.Search.toCachedImageVector()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    MiuixIcons.Symbol.Search.toCachedImageVector()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 } else {
                     Icons.Outlined.Search
                 },

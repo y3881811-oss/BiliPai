@@ -3,6 +3,7 @@ package com.android.purebilibili.feature.screenshot
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.os.SystemClock
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -12,6 +13,9 @@ import android.os.SystemClock
 =======
 import android.os.SystemClock
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import android.os.SystemClock
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -39,6 +43,7 @@ fun Modifier.appScreenshotGestureDetector(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             var threeFingerStartCentroid: Offset? = null
 
             while (true) {
@@ -48,6 +53,8 @@ fun Modifier.appScreenshotGestureDetector(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             var twoFingerHotZonePositions: List<AppScreenshotPointerPosition>? = null
             var threeFingerStartCentroid: Offset? = null
 
@@ -91,11 +98,14 @@ fun Modifier.appScreenshotGestureDetector(
                 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val pressedChanges = event.changes.filter { it.pressed }
                 if (pressedChanges.isEmpty()) {
                     hasTriggeredInCurrentGesture = false
@@ -103,6 +113,7 @@ fun Modifier.appScreenshotGestureDetector(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     twoFingerHotZonePositions = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -112,6 +123,9 @@ fun Modifier.appScreenshotGestureDetector(
 =======
                     twoFingerHotZonePositions = null
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    twoFingerHotZonePositions = null
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     threeFingerStartCentroid = null
                     continue
                 }
@@ -121,6 +135,7 @@ fun Modifier.appScreenshotGestureDetector(
 
                 when (mode) {
                     AppScreenshotGestureMode.TOP_RIGHT_TWO_FINGER_LONG_PRESS -> {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -147,6 +162,8 @@ fun Modifier.appScreenshotGestureDetector(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         if (pressedChanges.size != 2) {
                             twoFingerStartedAtMillis = null
                             twoFingerHotZonePositions = null
@@ -178,11 +195,14 @@ fun Modifier.appScreenshotGestureDetector(
                             onCaptureRequested()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         }
                     }
 

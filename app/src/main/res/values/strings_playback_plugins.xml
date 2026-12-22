@@ -12,6 +12,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="pb_title_two_finger_horizontal_speed_enabled">双指左右调速</string>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -24,6 +25,9 @@
 =======
     <string name="pb_title_two_finger_horizontal_speed_enabled">双指左右调速</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_title_two_finger_horizontal_speed_enabled">双指左右调速</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_title_long_press_speed_hint_hidden">隐藏长按倍速提示</string>
     <string name="pb_title_stop_playback_on_exit">离开播放页后停止</string>
     <string name="pb_title_background_playback_enabled">后台播放</string>
@@ -47,6 +51,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="pb_title_listen_video_auto_resume">进入听视频时自动续播</string>
     <string name="pb_listen_video_auto_resume_desc">应用启动后首次进入听视频时，自动播放上次的曲目。关闭后停留在列表，可自行选曲。</string>
@@ -59,6 +64,10 @@
     <string name="pb_title_listen_video_auto_resume">进入听视频时自动续播</string>
     <string name="pb_listen_video_auto_resume_desc">应用启动后首次进入听视频时，自动播放上次的曲目。关闭后停留在列表，可自行选曲。</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_title_listen_video_auto_resume">进入听视频时自动续播</string>
+    <string name="pb_listen_video_auto_resume_desc">应用启动后首次进入听视频时，自动播放上次的曲目。关闭后停留在列表，可自行选曲。</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_title_startup_auto_play_enabled">重新打开后继续播放</string>
     <string name="pb_title_music_player_ui_style">听视频界面</string>
     <string name="pb_title_music_lyrics_ui_style">听视频歌词界面</string>
@@ -80,6 +89,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_title_low_quality_home_cover_in_data_saver">省流量时降低首页封面清晰度</string>
 =======
     <string name="pb_title_low_quality_home_cover_in_data_saver">省流量时降低封面清晰度</string>
@@ -90,6 +100,9 @@
 =======
     <string name="pb_title_low_quality_home_cover_in_data_saver">省流量时降低封面清晰度</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_title_low_quality_home_cover_in_data_saver">省流量时降低封面清晰度</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_title_subtitle_auto_preference">自动启用字幕</string>
     <string name="pb_title_click_to_play_enabled">进入视频自动播放</string>
     <string name="pb_title_resume_playback_prompt_enabled">继续播放提示</string>
@@ -133,11 +146,14 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_collapse_only_paused">仅暂停时</string>
     <string name="pb_collapse_always">始终允许</string>
     <string name="pb_collapse_portrait">竖屏、方形及 4:3</string>
@@ -150,11 +166,14 @@
     <string name="pb_collapse_hint">上滑简介或评论时，较高画面缩至 16:9。手动暂停后上滑可收至播放栏</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_title_portrait_player_collapse_mode">浏览时缩小视频</string>
     <string name="pb_title_video_detail_chrome_scroll_hide_enabled">浏览评论时收起排序栏</string>
     <string name="pb_title_pause_on_player_collapse_enabled">缩小后自动暂停</string>
@@ -163,6 +182,10 @@
     <string name="pb_title_portrait_only_vertical_recommendations">刷视频时只推荐竖屏（测试）</string>
     <string name="pb_title_launch_to_portrait_feed_on_startup">打开应用直接刷视频</string>
     <string name="pb_title_portrait_swipe_down_minimize_enabled">竖屏播放器下拉收起</string>
+<<<<<<< HEAD
+=======
+    <string name="pb_title_collection_swipe_switch_enabled">上下滑动切换合集/分P</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_title_center_swipe_to_fullscreen_enabled">中部滑动切换全屏</string>
     <string name="pb_title_slide_volume_brightness_enabled">滑动调亮度和音量</string>
     <string name="pb_title_set_system_brightness_enabled">调节系统亮度</string>
@@ -198,6 +221,7 @@
     <string name="pb_title_app_screenshot_capture_mode">截图范围</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_title_app_screenshot_watermark_enabled">应用内截图附带品牌标识</string>
 =======
     <string name="pb_title_app_screenshot_watermark_enabled">应用内截图灵动岛水印</string>
@@ -205,6 +229,9 @@
 =======
     <string name="pb_title_app_screenshot_watermark_enabled">应用内截图灵动岛水印</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_title_app_screenshot_watermark_enabled">应用内截图灵动岛水印</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_title_global_screenshot_share_overlay_enabled">截屏水印分享浮层</string>
     <string name="pb_title_show_online_count">视频页观看人数</string>
     <string name="pb_title_show_fullscreen_battery_level">全屏显示电量</string>
@@ -247,6 +274,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_two_finger_speed_subtitle">全屏未放大时双指上下滑动调速，放大后双指拖动画面</string>
 =======
     <string name="pb_two_finger_speed_subtitle">全屏未放大时双指上下滑动调速，放大后双指拖动画面；开启后自动关闭双指左右调速</string>
@@ -264,6 +292,10 @@
     <string name="pb_two_finger_speed_subtitle">全屏未放大时双指上下滑动调速，放大后双指拖动画面；开启后自动关闭双指左右调速</string>
     <string name="pb_two_finger_horizontal_speed_subtitle">全屏未放大时双指左右滑动调速，放大后双指拖动画面；开启后自动关闭双指上下调速</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_two_finger_speed_subtitle">全屏未放大时双指上下滑动调速，放大后双指拖动画面；开启后自动关闭双指左右调速</string>
+    <string name="pb_two_finger_horizontal_speed_subtitle">全屏未放大时双指左右滑动调速，放大后双指拖动画面；开启后自动关闭双指上下调速</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_hide_speed_hint_on">长按临时加速仍会生效，但不再显示倍速浮层</string>
     <string name="pb_hide_speed_hint_off">长按临时加速时显示当前倍速</string>
     <string name="pb_speed_hint_scale_title">倍速提示大小</string>
@@ -331,6 +363,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_pip_no_danmaku_on">小窗和画中画中不显示弹幕</string>
     <string name="pb_pip_no_danmaku_off">小窗和画中画中显示弹幕</string>
     <string name="pb_pip_mode_required">选择小窗或画中画模式后生效</string>
@@ -354,6 +387,11 @@
     <string name="pb_pip_no_danmaku_off">系统画中画中显示弹幕（应用内小窗不显示弹幕）</string>
     <string name="pb_pip_mode_required">选择支持系统画中画的模式后生效（应用内小窗本身不显示弹幕）</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_pip_no_danmaku_on">系统画中画中不显示弹幕（应用内小窗始终不显示弹幕）</string>
+    <string name="pb_pip_no_danmaku_off">系统画中画中显示弹幕（应用内小窗不显示弹幕）</string>
+    <string name="pb_pip_mode_required">选择支持系统画中画的模式后生效（应用内小窗本身不显示弹幕）</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_audio_auto_pip_on">回到桌面或使用离开手势时，自动进入画中画</string>
     <string name="pb_audio_auto_pip_off">关闭后仅保留听视频页内的画中画按钮</string>
     <string name="pb_audio_auto_pip_requires_pip">仅支持系统画中画的模式下生效</string>
@@ -381,6 +419,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_low_cover_on">省流量时进一步降低首页封面分辨率</string>
 =======
     <string name="pb_low_cover_on">省流量时进一步降低全局封面分辨率</string>
@@ -391,6 +430,9 @@
 =======
     <string name="pb_low_cover_on">省流量时进一步降低全局封面分辨率</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_low_cover_on">省流量时进一步降低全局封面分辨率</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_low_cover_off">保留高清尺寸，图片压缩质量仍遵循省流量模式</string>
     <string name="pb_section_subtitles_autoplay">字幕与连播</string>
     <string name="pb_section_interaction_comments">互动与评论</string>
@@ -492,6 +534,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_pause_collapse_on">浏览推荐并缩小画面时暂停，展开后恢复</string>
 =======
     <string name="pb_pause_collapse_on">缩小到位后自动暂停，完全展开后继续播放。手动暂停的视频不会自动播放</string>
@@ -502,10 +545,14 @@
 =======
     <string name="pb_pause_collapse_on">缩小到位后自动暂停，完全展开后继续播放。手动暂停的视频不会自动播放</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_pause_collapse_on">缩小到位后自动暂停，完全展开后继续播放。手动暂停的视频不会自动播放</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_pause_collapse_off">关闭后缩小播放器时仍继续播放</string>
     <string name="pb_portrait_swipe_fs_on">开启后在竖屏下向上滑动可快速进入全屏</string>
     <string name="pb_portrait_swipe_fs_off">关闭后竖屏上滑不再触发进入全屏</string>
     <string name="pb_story_direct_on">点开竖屏视频即全屏播放，可上下滑动切换</string>
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -524,6 +571,11 @@
     <string name="pb_video_page_story_desc">关闭后隐藏“竖屏”按钮，上滑全屏只看当前视频。启动刷视频不受影响。</string>
     <string name="pb_story_direct_disabled">视频页刷视频入口已关闭，重新开启后恢复原设置</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_video_page_story">视频页刷视频入口</string>
+    <string name="pb_video_page_story_desc">关闭后隐藏“竖屏”按钮，上滑全屏只看当前视频。启动刷视频不受影响。</string>
+    <string name="pb_story_direct_disabled">视频页刷视频入口已关闭，重新开启后恢复原设置</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_story_direct_off">先进入视频页，再点“竖屏”进入刷视频</string>
     <string name="pb_story_vertical_only_on">仅推荐竖屏画面的视频</string>
     <string name="pb_story_vertical_only_off">同时推荐横屏和竖屏视频</string>
@@ -531,6 +583,15 @@
     <string name="pb_startup_story_off">关闭后仍从首页进入应用</string>
     <string name="pb_portrait_swipe_down_on">竖屏播放画面中部下拉收起页面（开启手势反向时自动让位）</string>
     <string name="pb_portrait_swipe_down_off">关闭后竖屏播放器中部下拉不再收起页面</string>
+<<<<<<< HEAD
+=======
+    <string name="pb_collection_swipe_switch_on">竖屏沉浸与横屏全屏播放合集/分P时，上下滑动切换上一集或下一集</string>
+    <string name="pb_collection_swipe_switch_off">关闭后仅通过选集列表切换合集与分P</string>
+    <string name="vp_gesture_swipe_next_episode">上滑切换下一集：%1$s</string>
+    <string name="vp_gesture_release_next_episode">松手切换下一集：%1$s</string>
+    <string name="vp_gesture_swipe_prev_episode">下滑切换上一集：%1$s</string>
+    <string name="vp_gesture_release_prev_episode">松手切换上一集：%1$s</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_center_swipe_fs_on">在画面中部上下滑动，进入或退出全屏</string>
     <string name="pb_center_swipe_fs_off">关闭后：中部纵向滑动不再触发全屏切换</string>
     <string name="pb_slide_vb_on">左侧上下滑调亮度，右侧上下滑调音量</string>
@@ -551,6 +612,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_horz_adapt_on">横屏时在手机、平板与折叠屏启用双栏详情布局，不再强制锁定竖屏</string>
     <string name="pb_horz_adapt_off">开启后手机横屏也可使用双栏详情页（默认仅平板和折叠屏开启）</string>
     <string name="pb_landscape_hold_subtitle">躺卧场景：自动进入横屏后不再因倾斜回正退出全屏，需手动退出</string>
@@ -561,6 +623,8 @@
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_auto_rotate_paused_lock_landscape">当前全局方向为锁定横屏，自动横竖屏暂不生效；已保留原偏好</string>
     <string name="pb_auto_rotate_paused_follow_system">当前全局方向为跟随系统，应用内传感器旋转暂不生效；已保留原偏好</string>
     <string name="pb_horz_adapt_on">横屏时在手机、平板与折叠屏启用双栏详情布局，不再强制锁定竖屏</string>
@@ -575,6 +639,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -582,6 +647,8 @@
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_landscape_back_subtitle">横屏全屏时首次返回打开评论，再次返回上一级并保持横屏</string>
     <string name="pb_show_cast_subtitle">同时控制半屏、横屏全屏和竖屏全屏的投屏入口</string>
     <string name="pb_show_follow_subtitle">关闭后保留 UP 主头像、名称和主页入口</string>
@@ -616,6 +683,7 @@
     <string name="pb_require_app_shot">开启“应用内截图”后生效</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_watermark_on">开启后，应用内手势截图或区域截图保存时将在顶部拼接 BiliPai 品牌水印条</string>
     <string name="pb_global_shot_subtitle">系统截屏后弹出快捷浮层，一键生成带顶部 BiliPai 水印的分享图（Android 14+）</string>
 =======
@@ -626,6 +694,10 @@
     <string name="pb_watermark_on">开启后，应用内手势截图或区域截图保存时将在顶部生成 BiliPai 灵动岛胶囊水印</string>
     <string name="pb_global_shot_subtitle">系统截屏后弹出快捷浮层，一键生成带 BiliPai 灵动岛水印与视频信息的分享图（Android 14+）</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_watermark_on">开启后，应用内手势截图或区域截图保存时将在顶部生成 BiliPai 灵动岛胶囊水印</string>
+    <string name="pb_global_shot_subtitle">系统截屏后弹出快捷浮层，一键生成带 BiliPai 灵动岛水印与视频信息的分享图（Android 14+）</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_online_count_subtitle">在视频详情和播放器显示同时观看人数，不影响卡片</string>
     <string name="pb_fs_battery_subtitle">在横屏左上角展示电池图标和电量百分比</string>
     <string name="pb_fs_time_subtitle">在横屏左上角单独展示当前时间</string>
@@ -676,6 +748,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_collapse_preview_title">效果示意：%1$s</string>
     <string name="pb_collapse_preview_off">浏览简介或评论时保持播放器大小</string>
     <string name="pb_collapse_preview_intro">看竖屏视频滑评论或简介时，上方画面自动缩小让出阅读空间</string>
@@ -691,11 +764,15 @@
 =======
     <string name="pb_collapse_preview_off">浏览简介或评论时保持播放器大小</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_collapse_preview_off">浏览简介或评论时保持播放器大小</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_opt_quality_dolby_vision">杜比视界</string>
     <string name="pb_opt_audio_follow_last">跟随上次</string>
     <string name="pb_opt_audio_hires">Hi-Res 无损</string>
     <string name="pb_opt_audio_dolby">杜比全景声</string>
     <string name="pb_opt_collapse_off">关闭</string>
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -709,6 +786,8 @@
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_opt_fs_auto">自动</string>
     <string name="pb_opt_fs_none">不改</string>
     <string name="pb_opt_fs_vertical">竖屏</string>
@@ -805,6 +884,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_enum_collapse_desc_off">关闭播放时滚动缩小；暂停后仍可上滑简介或评论收起画面</string>
     <string name="pb_enum_collapse_desc_intro">竖屏视频评论区或简介上滑时缩小播放器</string>
     <string name="pb_enum_collapse_desc_comment">仅横屏视频详情页滚动时缩小播放器</string>
@@ -816,6 +896,8 @@
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_enum_bottom_prog_show_desc">控件隐藏时始终显示底部细进度条</string>
     <string name="pb_enum_bottom_prog_hide_desc">不显示底部细进度条</string>
     <string name="pb_enum_bottom_prog_fs_show_desc">仅横屏全屏且控件隐藏时显示</string>
@@ -844,6 +926,7 @@
     <string name="plug_err_preview_failed">预览失败</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="plug_beta_banner_title">插件与扩展系统处于 Beta 测试阶段</string>
     <string name="plug_beta_banner_desc">当前 .bpx 扩展、装扮部件与第三方沙盒接口仍在持续演进。所有外部扩展均运行于无登录凭证的隔离沙盒，连续超时或异常达 3 次将自动熔断停用。</string>
 <<<<<<< HEAD
@@ -863,6 +946,8 @@
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_beta_banner_title">插件与扩展（Beta）</string>
     <string name="plug_beta_banner_desc">内置插件与外部扩展（.bpx / .bilipai.js）可增强推荐、评论、播放器和界面。外部脚本运行在隔离沙盒中，无法读取 B 站登录凭证；连续失败 3 次会自动停用。</string>
     <string name="plug_section_common">常用插件</string>
@@ -874,9 +959,12 @@
     <string name="plug_bpx_manage_sources">管理扩展订阅源</string>
     <string name="plug_bpx_subscribed_count">当前共 %1$d 个扩展源（含官方源）</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_bpx_tripped">已熔断</string>
     <string name="plug_bpx_configure">配置</string>
     <string name="plug_bpx_uninstalled_toast">已卸载《%1$s》</string>
@@ -898,6 +986,7 @@
     <string name="plug_test_failed_msg">测试失败: %1$s</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="plug_tab_builtin">内置插件</string>
     <string name="plug_tab_external">外部扩展</string>
@@ -908,10 +997,16 @@
     <string name="plug_tab_external">外部扩展</string>
     <string name="plug_tab_external_alert_desc">%1$s，%2$d 项异常待处理</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="plug_tab_builtin">内置插件</string>
+    <string name="plug_tab_external">外部扩展</string>
+    <string name="plug_tab_external_alert_desc">%1$s，%2$d 项异常待处理</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_section_more_builtin">更多内置插件</string>
     <string name="plug_section_extensions">扩展插件</string>
     <string name="plug_js_title">JS 媒体插件</string>
     <string name="plug_js_loading_sub">正在预览插件…</string>
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     <string name="plug_js_idle_sub">安装媒体来源，打开已安装插件浏览内容</string>
@@ -921,10 +1016,14 @@
 =======
     <string name="plug_js_idle_sub">安装第三方内容来源（.bilipai.js），启用后可打开浏览内容</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="plug_js_idle_sub">安装第三方内容来源（.bilipai.js），启用后可打开浏览内容</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_btn_import_url">链接安装</string>
     <string name="plug_btn_local_file">本地文件</string>
     <string name="plug_btn_import_layout">导入布局</string>
     <string name="plug_btn_remove">移除</string>
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -933,6 +1032,9 @@
 =======
     <string name="plug_bpx_reset_key">重置签名指纹</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="plug_bpx_reset_key">重置签名指纹</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_section_skins">界面装扮</string>
     <string name="plug_skin_online">在线装扮</string>
     <string name="plug_skin_online_sub">浏览装扮，预览后安装</string>
@@ -998,6 +1100,7 @@
     <string name="plug_skin_delete_failed">皮肤删除失败</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="plug_bpx_verify_title">扩展安装核验单</string>
     <string name="plug_bpx_verify_heading">扩展安装核验单 (.bpx)</string>
     <string name="plug_bpx_thanks_community">感谢社区创作者贡献</string>
@@ -1010,6 +1113,8 @@
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_bpx_verify_title">安装前核验</string>
     <string name="plug_bpx_verify_heading">安装前核验（.bpx）</string>
     <string name="plug_bpx_thanks_community">感谢社区创作者贡献</string>
@@ -1020,13 +1125,17 @@
     <string name="plug_bpx_sandbox_domains">🌐 仅允许访问：%1$s\n🔒 隔离沙盒运行，不携带 B 站 Cookie 或登录凭证</string>
     <string name="plug_bpx_initial_config">初始设置（仅保存在本机隔离目录）：</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_bpx_installed_toast">扩展《%1$s》已安装并启用</string>
     <string name="plug_bpx_install_failed">扩展安装失败</string>
     <string name="plug_bpx_enabling">启用中…</string>
     <string name="plug_bpx_authorize_enable">确认授权并启用</string>
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     <string name="plug_bpx_custom_registries_title">管理自定义订阅源</string>
@@ -1042,6 +1151,11 @@
     <string name="plug_bpx_custom_registries_heading">扩展订阅源（registry.json）</string>
     <string name="plug_bpx_custom_registries_desc">添加符合 BPX 规范（registry.json）的 HTTPS 静态地址即可订阅更新。官方源默认内置并校验签名；第三方源首次同步后会锁定公钥指纹，换钥时自动拦截。</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="plug_bpx_custom_registries_title">管理扩展订阅源</string>
+    <string name="plug_bpx_custom_registries_heading">扩展订阅源（registry.json）</string>
+    <string name="plug_bpx_custom_registries_desc">添加符合 BPX 规范（registry.json）的 HTTPS 静态地址即可订阅更新。官方源默认内置并校验签名；第三方源首次同步后会锁定公钥指纹，换钥时自动拦截。</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_bpx_invalid_registry">无效的订阅源地址</string>
     <string name="plug_bpx_add_and_sync">添加并同步</string>
     <string name="plug_bpx_params_title">扩展参数设置</string>
@@ -1070,6 +1184,7 @@
     <string name="plug_js_test_dialog_title">测试：%1$s</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="plug_js_test_dialog_desc">检查插件能否正常加载内容及所需时间。浏览内容请选“打开内容”。</string>
 =======
     <string name="plug_js_test_dialog_desc">使用默认参数离线试运行，不联网、不读写插件存储。联网内容请在启用后选择“打开内容”。</string>
@@ -1077,6 +1192,9 @@
 =======
     <string name="plug_js_test_dialog_desc">使用默认参数离线试运行，不联网、不读写插件存储。联网内容请在启用后选择“打开内容”。</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="plug_js_test_dialog_desc">使用默认参数离线试运行，不联网、不读写插件存储。联网内容请在启用后选择“打开内容”。</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_running">正在运行…</string>
     <string name="plug_run">运行</string>
     <string name="plug_perm_needs_auth">%1$s · 需授权</string>
@@ -1108,6 +1226,7 @@
     <string name="plug_test_no_match">当前测试样本中没有符合过滤条件的视频</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="plug_ext_kotlin_title">外部 Kotlin 插件包 (.bpplugin)</string>
     <string name="plug_ext_kotlin_subtitle">功能仍在开发中，当前入口已锁定（仅支持已安装包的管理与移除）</string>
 =======
@@ -1118,6 +1237,10 @@
     <string name="plug_ext_kotlin_title">原生扩展包（.bpplugin）</string>
     <string name="plug_ext_kotlin_subtitle">仍在开发中，暂不支持新装（仅保留已安装项管理与卸载）</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="plug_ext_kotlin_title">原生扩展包（.bpplugin）</string>
+    <string name="plug_ext_kotlin_subtitle">仍在开发中，暂不支持新装（仅保留已安装项管理与卸载）</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_ext_kotlin_badge">开发中</string>
     <string name="plug_tone_auto">自动采样</string>
     <string name="plug_tone_light">浅底深字</string>
@@ -1148,9 +1271,12 @@
     <string name="plug_cap_feed_source_desc">声明 RSS 或 Atom 订阅地址，由应用解析并在首页展示</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="bpx_actions">扩展操作</string>
     <string name="bpx_link_failed">无法打开链接</string>
     <string name="bpx_history">插件活动记录</string>
@@ -1179,7 +1305,10 @@
     <string name="bpx_comment_permission">读取所选评论</string>
     <string name="bpx_player_control_permission">受控播放器操作（跳转/倍速/暂停）</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 </resources>

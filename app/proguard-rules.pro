@@ -57,12 +57,15 @@
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 # QuickJS JNI entry points and native callback bridges.
 -keep class com.dokar.quickjs.** { *; }
 -dontwarn com.dokar.quickjs.**
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 # QuickJS JNI entry points and native callback bridges.
 -keep class com.dokar.quickjs.** { *; }
 -dontwarn com.dokar.quickjs.**
@@ -79,7 +82,10 @@
 # downloaded libraries by absolute path.
 -keep class com.android.purebilibili.feature.comment.dualengine.** { *; }
 -keepclassmembers class com.android.purebilibili.feature.comment.dualengine.** { *; }
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 # Loaded by name; the superclass and callback entry points are supplied by the ROM.
 -keep class com.android.purebilibili.feature.video.OplusAnimationCallbackBridge { *; }
 -dontwarn com.oplus.animation.OplusViewSeamless

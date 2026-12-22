@@ -28,6 +28,7 @@ class NetworkProxyPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -35,6 +36,8 @@ class NetworkProxyPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `invalid configured proxy preserves system API route and direct media`() {
         val invalid = globalSettings.copy(portText = "0", proxyMediaEnabled = true)
         val host = "www.aicu.cc"
@@ -48,6 +51,7 @@ class NetworkProxyPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -55,6 +59,8 @@ class NetworkProxyPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `global mode routes every host through the proxy`() {
         val proxies = selectAppHttpProxies(globalSettings, emptyList(), host = "api.bilibili.com")
         assertEquals(listOf(proxy), proxies)
@@ -109,6 +115,7 @@ class NetworkProxyPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertTrue(matchesProxyDomain(listOf("https://www.aicu.cc/feed"), "aicu.cc"))
 =======
         val rule = listOf("https://www.aicu.cc/feed")
@@ -130,6 +137,11 @@ class NetworkProxyPolicyTest {
         assertTrue(matchesProxyDomain(rule, "www.aicu.cc"))
         assertFalse(matchesProxyDomain(rule, "aicu.cc"))
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        val rule = listOf("https://www.aicu.cc/feed")
+        assertTrue(matchesProxyDomain(rule, "www.aicu.cc"))
+        assertFalse(matchesProxyDomain(rule, "aicu.cc"))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertTrue(matchesProxyDomain(listOf("http://aicu.cc:8080"), "aicu.cc"))
         assertTrue(matchesProxyDomain(listOf("*.aicu.cc"), "www.aicu.cc"))
         assertTrue(matchesProxyDomain(listOf(" aicu.cc "), "aicu.cc"))

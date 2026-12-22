@@ -4,6 +4,7 @@ import com.android.purebilibili.data.model.response.RelatedVideo
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.model.response.VideoshotData
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -13,6 +14,9 @@ import com.android.purebilibili.data.model.response.VideoshotData
 =======
 import com.android.purebilibili.data.model.response.VideoshotData
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.data.model.response.VideoshotData
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.data.model.response.ViewPoint
 import com.android.purebilibili.feature.video.progress.PbpRidgeDensity
 import com.android.purebilibili.feature.video.progress.PbpRidgeSample
@@ -31,6 +35,7 @@ import com.android.purebilibili.feature.video.ui.section.resolveLongPressContinu
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.ui.section.LONG_PRESS_CONTINUOUS_SPEED_DEADZONE_DP
 import com.android.purebilibili.feature.video.ui.section.LONG_PRESS_CONTINUOUS_SPEED_STEP_DP
@@ -43,6 +48,10 @@ import com.android.purebilibili.feature.video.ui.section.LONG_PRESS_CONTINUOUS_S
 import com.android.purebilibili.feature.video.ui.section.LONG_PRESS_CONTINUOUS_SPEED_DEADZONE_DP
 import com.android.purebilibili.feature.video.ui.section.LONG_PRESS_CONTINUOUS_SPEED_STEP_DP
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.feature.video.ui.section.LONG_PRESS_CONTINUOUS_SPEED_DEADZONE_DP
+import com.android.purebilibili.feature.video.ui.section.LONG_PRESS_CONTINUOUS_SPEED_STEP_DP
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.feature.video.ui.section.resolveLongPressSlideSpeed
 import com.android.purebilibili.feature.video.ui.section.resolvePinchZoomReleaseScale
 import com.android.purebilibili.feature.video.ui.section.shouldTriggerPortraitSwipeDownMinimize
@@ -57,11 +66,14 @@ class VideoProgressScrubbingPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     @Test
     fun continuousSpeedCoversRangeWithinShortSwipeAtDifferentDensities() {
         for (density in listOf(1f, 2.75f, 4f)) {
@@ -78,11 +90,14 @@ class VideoProgressScrubbingPolicyTest {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun `fine scrubbing enters and exits with hysteresis and respects toggle`() {
@@ -667,11 +682,14 @@ class VideoProgressScrubbingPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun disabledFineSeekOnlyOffersOnIntentionalUpwardReleaseAndKeepsNormalTarget() {
         val session = ProgressScrubSession()
         val disabled = VideoProgressScrubbingConfig(fineScrubbingEnabled = false, snapAndOriginCancelEnabled = false)
@@ -732,11 +750,14 @@ class VideoProgressScrubbingPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `seek preview status label prioritizes hover and snap before relative drag hint`() {
         assertEquals(
             "手写笔/指针悬停预览 · 点击跳转",
@@ -782,11 +803,14 @@ class VideoProgressScrubbingPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun `filmstrip step ms follows videoshot timeline cadence and clamps cleanly`() {
@@ -958,9 +982,12 @@ class VideoProgressScrubbingPolicyTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

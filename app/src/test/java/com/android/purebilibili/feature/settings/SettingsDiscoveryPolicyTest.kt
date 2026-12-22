@@ -5,6 +5,7 @@ import android.os.Build
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -17,6 +18,9 @@ import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 =======
 import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.store.PlaybackCompletionBehavior
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -114,6 +118,7 @@ class SettingsDiscoveryPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun `collectCustomizedAppearanceAndPlaybackSettings only returns non-default items`() {
         assertTrue(
 =======
@@ -132,12 +137,17 @@ class SettingsDiscoveryPolicyTest {
     fun appearanceSummaryUsesLightweightDefaultsAndReportsScheduleAndRetoning() {
         fun summary(glass: Boolean, schedule: Boolean, source: Md3ColorSource) =
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    fun appearanceSummaryUsesLightweightDefaultsAndReportsScheduleAndRetoning() {
+        fun summary(glass: Boolean, schedule: Boolean, source: Md3ColorSource) =
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             collectCustomizedAppearanceSettings(
                 uiStyleLabel = "Material 3",
                 isDefaultUiStyle = true,
                 themeModeLabel = "跟随系统",
                 isFollowSystemTheme = true,
                 amoledDarkEnabled = false,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -177,6 +187,8 @@ class SettingsDiscoveryPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 liquidGlassEnabled = glass,
                 colorSource = source,
                 focusViewingHideStatsEnabled = false,
@@ -213,6 +225,7 @@ class SettingsDiscoveryPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -220,5 +233,7 @@ class SettingsDiscoveryPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 }

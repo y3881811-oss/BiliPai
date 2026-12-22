@@ -53,6 +53,7 @@ import androidx.lifecycle.Lifecycle
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.lifecycle.LifecycleEventObserver
 =======
 =======
@@ -61,10 +62,13 @@ import androidx.lifecycle.LifecycleEventObserver
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.core.app.NotificationManagerCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -75,6 +79,8 @@ import kotlinx.coroutines.withContext
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 /**
  *  权限管理页面
@@ -149,6 +155,7 @@ fun PermissionSettingsContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 alwaysGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
 =======
                 customCheck = { NotificationManagerCompat.from(it).areNotificationsEnabled() }
@@ -162,6 +169,9 @@ fun PermissionSettingsContent(
 =======
                 customCheck = { NotificationManagerCompat.from(it).areNotificationsEnabled() }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                customCheck = { NotificationManagerCompat.from(it).areNotificationsEnabled() }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             ),
             PermissionInfo(
                 nameResId = R.string.permission_background_service,
@@ -214,6 +224,7 @@ fun PermissionSettingsContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun refreshPermissionStates() {
         permissionStates = permissions.associate { info ->
             info.permission to if (info.alwaysGranted) {
@@ -240,6 +251,8 @@ fun PermissionSettingsContent(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(lifecycleOwner, permissions, context) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -254,6 +267,7 @@ fun PermissionSettingsContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -261,6 +275,8 @@ fun PermissionSettingsContent(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val scrollState = rememberScrollState()
     StatusBarScrollableContent(scrollState)
     Column(
@@ -291,6 +307,7 @@ fun PermissionSettingsContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             isGranted = permissionStates[info.permission] ?: false,
                             onOpenSettings = { openAppSettings(context) },
 =======
@@ -300,11 +317,14 @@ fun PermissionSettingsContent(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                             isGranted = permissionStates[info.permission],
                             onOpenSettings = {
                                 if (info.nameResId == R.string.permission_notifications) openSystemNotificationSettings(context)
                                 else openAppSettings(context)
                             },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -315,6 +335,8 @@ fun PermissionSettingsContent(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         )
                     }
                 }
@@ -371,6 +393,7 @@ private fun PermissionItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     isGranted: Boolean,
 =======
     isGranted: Boolean?,
@@ -384,6 +407,9 @@ private fun PermissionItem(
 =======
     isGranted: Boolean?,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    isGranted: Boolean?,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     onOpenSettings: (() -> Unit)?
 ) {
     val permissionIcon = rememberSettingsVector(info.iconResId)
@@ -448,6 +474,7 @@ private fun PermissionItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (isGranted) {
 =======
         if (isGranted == true) {
@@ -461,12 +488,16 @@ private fun PermissionItem(
 =======
         if (isGranted == true) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        if (isGranted == true) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             AppIcon(
                 rememberSettingsVector(R.drawable.ph_check_circle_24, R.drawable.ms_check_circle_outline_24),
                 contentDescription = grantedLabel,
                 tint = grantedTint,
                 modifier = Modifier.size(22.dp)
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -484,6 +515,9 @@ private fun PermissionItem(
 =======
         } else if (isGranted == false) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        } else if (isGranted == false) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             // 未授权时显示红色的 X
             AppIcon(
                 rememberSettingsVector(R.drawable.ph_x_circle_24, R.drawable.ms_cancel_24),
@@ -507,6 +541,7 @@ private fun openAppSettings(context: Context) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     context.startActivity(intent)
 =======
 =======
@@ -515,6 +550,8 @@ private fun openAppSettings(context: Context) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     try {
         context.startActivity(intent)
     } catch (_: android.content.ActivityNotFoundException) {
@@ -535,6 +572,7 @@ internal fun openSystemNotificationSettings(context: Context) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -542,4 +580,6 @@ internal fun openSystemNotificationSettings(context: Context) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

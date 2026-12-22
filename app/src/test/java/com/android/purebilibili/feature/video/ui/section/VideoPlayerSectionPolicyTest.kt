@@ -3,6 +3,7 @@ package com.android.purebilibili.feature.video.ui.section
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.unit.IntSize
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -12,6 +13,9 @@ import androidx.compose.ui.unit.IntSize
 =======
 import androidx.compose.ui.unit.IntSize
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.ui.unit.IntSize
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.lifecycle.Lifecycle
 import androidx.media3.common.Player
 import androidx.media3.common.PlaybackParameters
@@ -31,11 +35,14 @@ class VideoPlayerSectionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     @Test
     fun predictiveBackCancelKeepsTheRenderedSurfaceUntilItsGenerationChanges() {
         val output = RenderedVideoOutput()
@@ -116,11 +123,14 @@ class VideoPlayerSectionPolicyTest {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun inlineAmbientCapture_stopsWhenPortraitFullscreenOwnsPlayback() {
@@ -223,6 +233,7 @@ class VideoPlayerSectionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun autoFullscreen_snapshotDoesNotReenterAfterFullscreenPlayerIsRecreated() {
         assertFalse(
             shouldToggleAutoFullscreenForCurrentPlaybackSnapshot(
@@ -246,6 +257,8 @@ class VideoPlayerSectionPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun coverCorner_sharedReturnKeepsFrozenSourceCardCorner() {
         assertEquals(
             18,
@@ -530,11 +543,14 @@ class VideoPlayerSectionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun incrementalLevelGestureValue_tracksContinuouslyAndReversesImmediatelyAtBounds() {
         val pushedPastMax = resolveIncrementalLevelGestureValue(
             currentFraction = 0.90f,
@@ -593,11 +609,14 @@ class VideoPlayerSectionPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun pinchExitFullscreen_onlyTriggersForInwardPinchWithoutConflictingGestures() {
         assertTrue(
             shouldTriggerPinchExitFullscreen(
@@ -650,12 +669,15 @@ class VideoPlayerSectionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertTrue(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     @Test
@@ -663,11 +685,14 @@ class VideoPlayerSectionPolicyTest {
         assertFalse(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             shouldKeepVideoPlaybackAwake(
                 playWhenReady = true,
                 isPlaying = false,
@@ -1035,6 +1060,7 @@ class VideoPlayerSectionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1042,6 +1068,8 @@ class VideoPlayerSectionPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertFalse(
             shouldKickPlaybackAfterSurfaceRecovery(
                 playWhenReady = true,
@@ -1053,6 +1081,7 @@ class VideoPlayerSectionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1060,6 +1089,8 @@ class VideoPlayerSectionPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertTrue(
             shouldKickPlaybackAfterSurfaceRecovery(
                 playWhenReady = true,
@@ -1448,6 +1479,7 @@ class VideoPlayerSectionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun playbackReadyAutoFullscreen_enabledForPhonesInOrientationDrivenMode() {
         assertTrue(
             shouldAllowPlaybackStateAutoFullscreen(
@@ -1532,6 +1564,8 @@ class VideoPlayerSectionPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun autoFullscreenRequiresANewPlaybackEventAndOnlyEntersOnce() {
         fun enter(changed: Boolean = true, state: Int = Player.STATE_READY, play: Boolean = true,
                   enabled: Boolean = true, fullscreen: Boolean = false, entered: Boolean = false) =
@@ -1546,6 +1580,7 @@ class VideoPlayerSectionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1553,6 +1588,8 @@ class VideoPlayerSectionPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     @Test
@@ -1584,6 +1621,7 @@ class VideoPlayerSectionPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1659,6 +1697,8 @@ class VideoPlayerSectionPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun autoplayChromeAutoHide_triggersOnceAfterFirstFrameWhilePlaying() {
         assertTrue(
             shouldAutoHidePlayerChromeOnPlaybackStart(
@@ -2496,11 +2536,14 @@ class VideoPlayerSectionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `companion fullscreen and return reject the previous host even when it has a nonzero size`() {
         val pane = IntSize(1024, 658)
         val window = IntSize(1893, 1280)
@@ -2540,6 +2583,7 @@ class VideoPlayerSectionPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun `single portrait fullscreen waits for the new viewport and releases it on exit`() {
 =======
     fun `vertical video uses independent placements on entry and return`() {
@@ -2547,12 +2591,16 @@ class VideoPlayerSectionPolicyTest {
 =======
     fun `vertical video uses independent placements on entry and return`() {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    fun `vertical video uses independent placements on entry and return`() {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         fun source(fullscreen: Boolean, companion: Boolean? = null) = resolvePlayerViewportSource(
             isFullscreen = fullscreen,
             companionFillsWindow = companion,
             usePlacedLandscapeViewport = false,
             usePlacedPortraitViewport = true,
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         assertEquals(PlayerViewportSource.Native, source(false))
@@ -2566,6 +2614,11 @@ class VideoPlayerSectionPolicyTest {
         assertEquals(PlayerViewportSource.Placed, inline.source)
         assertEquals(PlayerViewportSource.AwaitingPane, source(false, true))
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        val inline = PlayerViewportPlacement(source(false))
+        assertEquals(PlayerViewportSource.Placed, inline.source)
+        assertEquals(PlayerViewportSource.AwaitingPane, source(false, true))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertEquals(PlayerViewportSource.AwaitingPane, source(true, false))
         val viewport = PlayerViewportPlacement(source(true))
         assertEquals(PlayerViewportSource.Placed, viewport.source)
@@ -2575,6 +2628,7 @@ class VideoPlayerSectionPolicyTest {
         assertEquals(IntSize(922, 2048), viewport.size)
         viewport.onPlaced(IntSize(922, 1840))
         assertEquals(IntSize(922, 1840), viewport.size)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -2587,6 +2641,11 @@ class VideoPlayerSectionPolicyTest {
         viewport.onPlaced(IntSize(922, 2048))
         assertEquals(IntSize(922, 1331), inline.size)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        inline.onPlaced(IntSize(922, 1331))
+        viewport.onPlaced(IntSize(922, 2048))
+        assertEquals(IntSize(922, 1331), inline.size)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     @Test
@@ -2599,11 +2658,14 @@ class VideoPlayerSectionPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `fullscreen toggle triggers surface rebind only on active transition`() {
         assertTrue(
             shouldRebindInlineSurfaceAfterFullscreenToggle(
@@ -2680,6 +2742,7 @@ class VideoPlayerSectionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2687,6 +2750,8 @@ class VideoPlayerSectionPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun resolveVideoPlayerCoverMotionSpec_enablesSmoothFadeForFullscreenSwitchEvenWithoutSurfaceCrossfade() {
@@ -2704,6 +2769,7 @@ class VideoPlayerSectionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2711,4 +2777,204 @@ class VideoPlayerSectionPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+
+    @Test
+    fun resolveVerticalGestureMode_switchesToSwipeSwitchEpisodeOnlyInFullscreenWhenCollectionAvailable() {
+        assertEquals(
+            VideoGestureMode.SwipeSwitchEpisode,
+            resolveVerticalGestureMode(
+                isFullscreen = true,
+                isSwipeUp = true,
+                startX = 500f,
+                leftZoneEnd = 300f,
+                rightZoneStart = 700f,
+                portraitSwipeToFullscreenEnabled = true,
+                centerSwipeToFullscreenEnabled = true,
+                fullscreenCollectionSwipeSwitchAvailable = true,
+            )
+        )
+        // Portrait inline keeps SwipeToFullscreen even when collection swipe is enabled.
+        assertEquals(
+            VideoGestureMode.SwipeToFullscreen,
+            resolveVerticalGestureMode(
+                isFullscreen = false,
+                isSwipeUp = true,
+                startX = 500f,
+                leftZoneEnd = 300f,
+                rightZoneStart = 700f,
+                portraitSwipeToFullscreenEnabled = true,
+                centerSwipeToFullscreenEnabled = true,
+                fullscreenCollectionSwipeSwitchAvailable = true,
+            )
+        )
+        // Fullscreen single video (no collection/multi-P) keeps SwipeToFullscreen.
+        assertEquals(
+            VideoGestureMode.SwipeToFullscreen,
+            resolveVerticalGestureMode(
+                isFullscreen = true,
+                isSwipeUp = false,
+                startX = 500f,
+                leftZoneEnd = 300f,
+                rightZoneStart = 700f,
+                portraitSwipeToFullscreenEnabled = true,
+                centerSwipeToFullscreenEnabled = true,
+                fullscreenCollectionSwipeSwitchAvailable = false,
+            )
+        )
+        // Side zones remain Brightness / Volume.
+        assertEquals(
+            VideoGestureMode.Brightness,
+            resolveVerticalGestureMode(
+                isFullscreen = true,
+                isSwipeUp = true,
+                startX = 100f,
+                leftZoneEnd = 300f,
+                rightZoneStart = 700f,
+                portraitSwipeToFullscreenEnabled = true,
+                centerSwipeToFullscreenEnabled = true,
+                fullscreenCollectionSwipeSwitchAvailable = true,
+            )
+        )
+        assertEquals(
+            VideoGestureMode.Volume,
+            resolveVerticalGestureMode(
+                isFullscreen = true,
+                isSwipeUp = true,
+                startX = 900f,
+                leftZoneEnd = 300f,
+                rightZoneStart = 700f,
+                portraitSwipeToFullscreenEnabled = true,
+                centerSwipeToFullscreenEnabled = true,
+                fullscreenCollectionSwipeSwitchAvailable = true,
+            )
+        )
+    }
+
+    @Test
+    fun resolveFullscreenSwipeEpisodeTarget_traversesMultiPageBeforeSeasonAndRespectsReverseOrder() {
+        val pages = listOf(
+            com.android.purebilibili.data.model.response.Page(cid = 201L, page = 1, part = "Part 1"),
+            com.android.purebilibili.data.model.response.Page(cid = 202L, page = 2, part = "Part 2"),
+        )
+        val season = com.android.purebilibili.data.model.response.UgcSeason(
+            id = 1L,
+            title = "My Season",
+            sections = listOf(
+                com.android.purebilibili.data.model.response.UgcSection(
+                    episodes = listOf(
+                        com.android.purebilibili.data.model.response.UgcEpisode(bvid = "BV_EP1", cid = 100L, title = "Episode 1"),
+                        com.android.purebilibili.data.model.response.UgcEpisode(bvid = "BV_EP2", cid = 201L, title = "Episode 2"),
+                        com.android.purebilibili.data.model.response.UgcEpisode(bvid = "BV_EP3", cid = 300L, title = "Episode 3"),
+                    )
+                )
+            )
+        )
+
+        // From EP2 P1, swipe up goes to EP2 P2.
+        val nextPart = resolveFullscreenSwipeEpisodeTarget(
+            pages = pages,
+            ugcSeason = season,
+            currentBvid = "BV_EP2",
+            currentCid = 201L,
+            reverseSeason = false,
+            hasExternalPlaylist = false,
+            isSwipeUp = true,
+        )
+        assertEquals(1, nextPart?.entry?.pageIndex)
+        assertEquals("P2 · Part 2", nextPart?.displayLabel)
+
+        // From EP2 P2, swipe up crosses into EP3.
+        val nextSeason = resolveFullscreenSwipeEpisodeTarget(
+            pages = pages,
+            ugcSeason = season,
+            currentBvid = "BV_EP2",
+            currentCid = 202L,
+            reverseSeason = false,
+            hasExternalPlaylist = false,
+            isSwipeUp = true,
+        )
+        assertEquals("BV_EP3", nextSeason?.entry?.bvid)
+        assertEquals("Episode 3", nextSeason?.displayLabel)
+
+        // With reverseSeason=true, from EP2 P2, swipe up crosses into EP1.
+        val reversedNext = resolveFullscreenSwipeEpisodeTarget(
+            pages = pages,
+            ugcSeason = season,
+            currentBvid = "BV_EP2",
+            currentCid = 202L,
+            reverseSeason = true,
+            hasExternalPlaylist = false,
+            isSwipeUp = true,
+        )
+        assertEquals("BV_EP1", reversedNext?.entry?.bvid)
+
+        // At last episode with no next, returns null.
+        val atEnd = resolveFullscreenSwipeEpisodeTarget(
+            pages = emptyList(),
+            ugcSeason = season,
+            currentBvid = "BV_EP3",
+            currentCid = 300L,
+            reverseSeason = false,
+            hasExternalPlaylist = false,
+            isSwipeUp = true,
+        )
+        assertEquals(null, atEnd)
+
+        // External playlist takes precedence and disables collection swipe target.
+        val externalBlocked = resolveFullscreenSwipeEpisodeTarget(
+            pages = pages,
+            ugcSeason = season,
+            currentBvid = "BV_EP2",
+            currentCid = 201L,
+            reverseSeason = false,
+            hasExternalPlaylist = true,
+            isSwipeUp = true,
+        )
+        assertEquals(null, externalBlocked)
+
+        // Preserves original pages index even if an invalid cid=0 entry precedes the target page.
+        val sparsePages = listOf(
+            com.android.purebilibili.data.model.response.Page(cid = 0L, page = 0, part = "Invalid"),
+            com.android.purebilibili.data.model.response.Page(cid = 201L, page = 1, part = "Part 1"),
+            com.android.purebilibili.data.model.response.Page(cid = 202L, page = 2, part = "Part 2"),
+        )
+        val sparseNext = resolveFullscreenSwipeEpisodeTarget(
+            pages = sparsePages,
+            ugcSeason = null,
+            currentBvid = "BV_EP2",
+            currentCid = 201L,
+            reverseSeason = false,
+            hasExternalPlaylist = false,
+            isSwipeUp = true,
+        )
+        assertEquals(2, sparseNext?.entry?.pageIndex)
+        assertEquals("P2 · Part 2", sparseNext?.displayLabel)
+    }
+
+    @Test
+    fun resolveSwipeSwitchEpisodeTranslationYPx_followsDirectionWithTighterBoundaryResistance() {
+        val upWithTarget = resolveSwipeSwitchEpisodeTranslationYPx(
+            totalDragDistanceY = -200f,
+            containerHeightPx = 1000f,
+            hasTarget = true,
+        )
+        val downWithTarget = resolveSwipeSwitchEpisodeTranslationYPx(
+            totalDragDistanceY = 200f,
+            containerHeightPx = 1000f,
+            hasTarget = true,
+        )
+        val upAtBoundary = resolveSwipeSwitchEpisodeTranslationYPx(
+            totalDragDistanceY = -200f,
+            containerHeightPx = 1000f,
+            hasTarget = false,
+        )
+        assertEquals(-200f, upWithTarget, 0.01f)
+        assertEquals(200f, downWithTarget, 0.01f)
+        assertTrue(kotlin.math.abs(upAtBoundary) < kotlin.math.abs(upWithTarget))
+        assertTrue(kotlin.math.abs(upAtBoundary) <= 80f)
+        assertTrue(shouldCommitFullscreenSwipeEpisode(-210f, 1000f, 100f))
+        assertFalse(shouldCommitFullscreenSwipeEpisode(-150f, 1000f, 100f))
+    }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

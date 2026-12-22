@@ -20,6 +20,7 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -29,6 +30,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -104,6 +108,7 @@ internal fun LiveFeedbackDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         confirmButton = { AppTextButton(enabled = !submitting, onClick = onDismiss) { AppText(stringResource(R.string.w12_cancel)) } },
 =======
         confirmButton = { AppDialogAction(enabled = !submitting, onClick = onDismiss) { AppText(stringResource(R.string.w12_cancel)) } },
@@ -114,5 +119,8 @@ internal fun LiveFeedbackDialog(
 =======
         confirmButton = { AppDialogAction(enabled = !submitting, onClick = onDismiss) { AppText(stringResource(R.string.w12_cancel)) } },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        confirmButton = { AppDialogAction(enabled = !submitting, onClick = onDismiss) { AppText(stringResource(R.string.w12_cancel)) } },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     )
 }

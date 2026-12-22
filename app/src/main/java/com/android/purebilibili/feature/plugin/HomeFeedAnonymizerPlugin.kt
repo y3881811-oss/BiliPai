@@ -57,6 +57,7 @@ import com.android.purebilibili.core.util.localizedString
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -66,6 +67,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 private const val TAG = "HomeFeedAnonymizerPlugin"
 private const val HOME_FEED_ANONYMIZER_WEB_ENDPOINT =
@@ -378,6 +382,7 @@ private fun HomeFeedAnonymizerDetailDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -388,6 +393,9 @@ private fun HomeFeedAnonymizerDetailDialog(
 =======
                 AppDialogAction(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                AppDialogAction(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     onClick = {
                         try {
                             uriHandler.openUri(row.url)
@@ -404,6 +412,7 @@ private fun HomeFeedAnonymizerDetailDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss) {
 =======
             AppDialogAction(onClick = onDismiss) {
@@ -414,6 +423,9 @@ private fun HomeFeedAnonymizerDetailDialog(
 =======
             AppDialogAction(onClick = onDismiss) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            AppDialogAction(onClick = onDismiss) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 AppText(stringResource(R.string.w15_close))
             }
         }

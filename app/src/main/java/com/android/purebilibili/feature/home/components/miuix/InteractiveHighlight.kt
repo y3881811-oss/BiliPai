@@ -17,6 +17,7 @@ import kotlinx.coroutines.CoroutineScope
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.CoroutineStart
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -26,6 +27,9 @@ import kotlinx.coroutines.CoroutineStart
 =======
 import kotlinx.coroutines.CoroutineStart
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import kotlinx.coroutines.CoroutineStart
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -115,6 +119,7 @@ class InteractiveHighlight(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         positionJob = animationScope.launch { positionAnimation.snapTo(point) }
 =======
         positionJob = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
@@ -131,6 +136,11 @@ class InteractiveHighlight(
             positionAnimation.snapTo(point)
         }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        positionJob = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            positionAnimation.snapTo(point)
+        }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     fun release() {

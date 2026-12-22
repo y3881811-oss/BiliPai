@@ -910,6 +910,7 @@ internal fun GlassTrackLens(
                 if (idleAlpha > 0.001f) drawRect(indicatorSurfaceColor.copy(alpha = idleAlpha))
                 if (optical > 0.01f) drawRect(Color.White.copy(alpha = 0.07f * optical))
             },
+<<<<<<< HEAD
             onDrawFront = {
                 val optical = strength
                 if (optical > 0.01f) {
@@ -917,5 +918,13 @@ internal fun GlassTrackLens(
                 }
             },
         ),
+=======
+        ).drawGlassFrontRim {
+            val optical = strength
+            if (optical > 0.01f) {
+                drawEdgeStroke(shape = capsule, stroke = EdgeStrokes.MiddleLight, alpha = 0.55f * optical)
+            }
+        },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     )
 }

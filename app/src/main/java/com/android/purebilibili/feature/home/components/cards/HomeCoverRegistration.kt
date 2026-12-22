@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import com.android.purebilibili.core.util.HomeCoverReturnPrefetchEntry
@@ -14,6 +15,8 @@ import com.android.purebilibili.core.util.HomeCoverReturnPrefetchRegistry
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.runtime.State
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.runtime.DisposableEffect
@@ -49,11 +52,14 @@ internal fun RegisterVideoCardCover(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** Publish once per visible session and cover identity; leaving keeps the return snapshot. */
 @Composable
 internal fun RegisterVisibleHomeCover(
@@ -65,6 +71,7 @@ internal fun RegisterVisibleHomeCover(
     heightPx: Int,
 ) {
     if (!allowed || widthPx <= 0 || heightPx <= 0) return
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -83,6 +90,8 @@ internal fun RegisterVisibleHomeCover(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val viewport = LocalHomeCoverViewport.current
     DisposableEffect(viewport, bvid, url, cacheKey, widthPx, heightPx) {
         val entry = HomeCoverReturnPrefetchEntry(bvid.trim(), url, cacheKey, widthPx, heightPx)
@@ -123,11 +132,14 @@ internal fun rememberPinnedVideoCardCover(
             PinnedVideoCardCover(snapshot.coverUrl, snapshot.coverCacheKey, size)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
     }
 }

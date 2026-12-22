@@ -10,6 +10,7 @@ enum class PlayerErrorRecoveryAction {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     RETRY_PLAYER_TIMEOUT,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -19,6 +20,9 @@ enum class PlayerErrorRecoveryAction {
 =======
     RETRY_PLAYER_TIMEOUT,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    RETRY_PLAYER_TIMEOUT,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     RETRY_NON_NETWORK,
     GIVE_UP
 }
@@ -31,6 +35,7 @@ fun decidePlayerErrorRecovery(
     cdnSwitchCount: Int,
     maxCdnSwitches: Int,
     isDecoderLikeFailure: Boolean,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -47,10 +52,15 @@ fun decidePlayerErrorRecovery(
     isPremiumAudioFailure: Boolean = false,
     isPlayerTimeoutFailure: Boolean = false,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    isPremiumAudioFailure: Boolean = false,
+    isPlayerTimeoutFailure: Boolean = false,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ): PlayerErrorRecoveryAction {
     if (isPremiumAudioFailure) {
         return PlayerErrorRecoveryAction.FALLBACK_PREMIUM_AUDIO
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -59,6 +69,8 @@ fun decidePlayerErrorRecovery(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     if (isPlayerTimeoutFailure || errorCode == PlaybackException.ERROR_CODE_TIMEOUT) {
         return if (retryCount < 1) {
             PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT
@@ -68,11 +80,14 @@ fun decidePlayerErrorRecovery(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     return if (isNetworkPlaybackError(errorCode)) {
         when {
             hasCdnAlternatives && cdnSwitchCount < maxCdnSwitches -> PlayerErrorRecoveryAction.SWITCH_CDN
@@ -127,11 +142,14 @@ fun isDecoderLikeFailure(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 fun isPlayerTimeoutFailure(
     errorMessage: String?,
@@ -153,8 +171,11 @@ fun isPlayerTimeoutFailure(
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35

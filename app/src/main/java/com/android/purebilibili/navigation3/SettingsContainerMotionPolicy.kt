@@ -15,6 +15,7 @@ internal fun containerReturnSpringSpec(stiffness: Float = 500f): SpringSpec<Floa
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     spring(dampingRatio = 0.82f, stiffness = stiffness, visibilityThreshold = 0.0001f)
 =======
     spring(dampingRatio = 0.88f, stiffness = stiffness, visibilityThreshold = 0.0001f)
@@ -25,6 +26,9 @@ internal fun containerReturnSpringSpec(stiffness: Float = 500f): SpringSpec<Floa
 =======
     spring(dampingRatio = 0.88f, stiffness = stiffness, visibilityThreshold = 0.0001f)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    spring(dampingRatio = 0.88f, stiffness = stiffness, visibilityThreshold = 0.0001f)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 /** 按大屏弹簧 response 比例换算容器刚度（stiffness ∝ 1 / response²），手机 1.0 原值不变。 */
 internal fun resolveScaledContainerSpringStiffness(
@@ -73,6 +77,7 @@ internal fun resolveSettingsContainerFrame(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     driverEased: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -82,6 +87,9 @@ internal fun resolveSettingsContainerFrame(
 =======
     driverEased: Boolean = false,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    driverEased: Boolean = false,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ): SettingsContainerFrame = resolveSettingsContainerFrame(
     source = source,
     destination = destination,
@@ -91,6 +99,7 @@ internal fun resolveSettingsContainerFrame(
             scope.settle?.phase == NavSettlePhase.Cancel || scope.settle?.phase == NavSettlePhase.Commit
         ),
     // 玻璃与原生共用；视频卡片保留原有单时钟行为，普通容器取消时不再二次缓动。
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -104,6 +113,9 @@ internal fun resolveSettingsContainerFrame(
 =======
     springDriven = videoCardMotionEnabled || driverEased || hasOpened,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    springDriven = videoCardMotionEnabled || driverEased || hasOpened,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 )
 
 /** 导航深度是唯一时钟；程序返回、跟手及取消返回都沿同一几何路径。 */
@@ -152,11 +164,14 @@ internal fun isSettingsContainerBoundary(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** 在同一导航深度上调整景深响应，松手和再次拖动不会切换时钟。 */
 internal fun containerEffectProgress(depth: Float, responseScale: Float): Float {
     val t = depth.coerceIn(0f, 1f)
@@ -165,11 +180,14 @@ internal fun containerEffectProgress(depth: Float, responseScale: Float): Float 
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** 父页深度从 0 到 1 时快速建立模糊，前景页及非有限输入不参与。 */
 internal fun resolveSettingsContainerBlurProgress(relativeDepth: Float): Float {
     if (!relativeDepth.isFinite()) return 0f

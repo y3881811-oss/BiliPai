@@ -4,6 +4,7 @@ import android.content.Context
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.web.ANNUAL_REPORT_INVITE
 import com.android.purebilibili.feature.web.annualReportAvailable
@@ -16,6 +17,10 @@ import com.android.purebilibili.feature.web.annualReportAvailable
 import com.android.purebilibili.feature.web.ANNUAL_REPORT_INVITE
 import com.android.purebilibili.feature.web.annualReportAvailable
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.feature.web.ANNUAL_REPORT_INVITE
+import com.android.purebilibili.feature.web.annualReportAvailable
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
@@ -41,12 +46,15 @@ internal object UpdateHighlightsStore {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             preferences[pending] = next.pendingIds
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val invite = existingInstall && currentVersion > old.lastVersionCode &&
                 annualReportAvailable() && ANNUAL_REPORT_INVITE !in next.handledIds
             preferences[pending] = when {
@@ -56,11 +64,14 @@ internal object UpdateHighlightsStore {
             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             preferences[handled] = next.handledIds
         }
     }

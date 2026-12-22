@@ -152,11 +152,14 @@ class AccountCookieSessionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `non-bilibili hosts bypass account session binding and main session lookup`() {
         val imageRequest = Request.Builder().url("https://i0.hdslb.com/bfs/archive/cover.jpg").build()
         val githubRequest = Request.Builder().url("https://raw.githubusercontent.com/org/repo/main/a.png").build()
@@ -249,11 +252,14 @@ class AccountCookieSessionTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `grpc credential snapshot rejects mismatched expected sender mid`() {
         assertFailsWith<IllegalStateException> {
             com.android.purebilibili.core.network.grpc.BiliGrpcClient.snapshotAccountCredentials(

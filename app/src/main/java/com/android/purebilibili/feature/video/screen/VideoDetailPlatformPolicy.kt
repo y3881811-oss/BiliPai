@@ -237,6 +237,7 @@ internal fun shouldRestoreSystemBarsDuringVideoDetailExitTransition(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     isActuallyLeaving: Boolean
 ): Boolean {
     if (!isExitTransitionInProgress) return false
@@ -247,6 +248,8 @@ internal fun shouldRestoreSystemBarsDuringVideoDetailExitTransition(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     isActuallyLeaving: Boolean,
     isCommittedCardReturn: Boolean = false,
 ): Boolean {
@@ -255,11 +258,14 @@ internal fun shouldRestoreSystemBarsDuringVideoDetailExitTransition(
     return isCommittedCardReturn
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 /**
@@ -412,11 +418,14 @@ internal fun toggleVideoDetailFullscreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     if (isInMultiWindowMode && !isCompactDevice) {
         // 大屏/折叠屏分屏与自由小窗内一律走窗口内全屏：不向系统请求横竖屏轴旋转，
         // 避免右侧播放页点全屏时把整块物理屏幕（连同左侧动态等窗口）一起旋转或锁死方向。
@@ -434,11 +443,14 @@ internal fun toggleVideoDetailFullscreen(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     if (isOrientationDrivenFullscreen && isInMultiWindowMode && isFullscreenMode) {
         onFullscreenRequestChange(VideoDetailFullscreenRequest.None)
         if (appOrientationPolicy == com.android.purebilibili.core.store.AppOrientationPolicy.FOLLOW_SYSTEM) {
@@ -567,6 +579,7 @@ internal fun resolveIsPlayerCollapsed(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (!swipeHidePlayerEnabled) return false
 =======
     if (!swipeHidePlayerEnabled || videoHeightPx <= collapseTolerancePx) return false
@@ -580,6 +593,9 @@ internal fun resolveIsPlayerCollapsed(
 =======
     if (!swipeHidePlayerEnabled || videoHeightPx <= collapseTolerancePx) return false
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    if (!swipeHidePlayerEnabled || videoHeightPx <= collapseTolerancePx) return false
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     return playerHeightOffsetPx <= (-videoHeightPx + collapseTolerancePx)
 }
 
@@ -670,11 +686,14 @@ internal fun resolveVideoDetailFullscreenMode(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun shouldProvideFullscreenCommentPanel(
     isFullscreenMode: Boolean,
     isPipMode: Boolean,
@@ -683,11 +702,14 @@ internal fun shouldProvideFullscreenCommentPanel(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun resolvePhoneFullscreenEnterOrientation(
     fullscreenMode: com.android.purebilibili.core.store.FullscreenMode,
     isVerticalVideo: Boolean,

@@ -93,6 +93,7 @@ import kotlinx.serialization.json.buildJsonObject
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -102,6 +103,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 enum class SkinCatalogFilter(val label: String, @androidx.annotation.StringRes val labelRes: Int) {
     ALL("全部", R.string.w8s_skin_filter_all),
@@ -696,6 +700,7 @@ private fun SkinCatalogPreviewDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 isActive -> AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w8s_skin_active_btn)) }
                 onActivateExisting != null -> AppTextButton(onClick = onActivateExisting) { AppText(stringResource(R.string.w8s_skin_activate_now)) }
                 installed -> AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w8s_skin_done)) }
@@ -705,10 +710,13 @@ private fun SkinCatalogPreviewDialog(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 isActive -> AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w8s_skin_active_btn)) }
                 onActivateExisting != null -> AppDialogAction(onClick = onActivateExisting) { AppText(stringResource(R.string.w8s_skin_activate_now)) }
                 installed -> AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w8s_skin_done)) }
                 else -> AppDialogAction(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -716,6 +724,8 @@ private fun SkinCatalogPreviewDialog(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     onClick = onInstall,
                     enabled = !loading && !installing && previewData != null && error == null,
                 ) {
@@ -725,6 +735,7 @@ private fun SkinCatalogPreviewDialog(
         },
         dismissButton = {
             if (!installing) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -738,6 +749,9 @@ private fun SkinCatalogPreviewDialog(
 =======
                 AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w8s_action_close)) }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w8s_action_close)) }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             }
         }
     )

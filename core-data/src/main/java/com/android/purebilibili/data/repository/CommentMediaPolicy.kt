@@ -4,6 +4,7 @@ import com.android.purebilibili.core.util.FormatUtils
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.commentBodyWithoutReplyPrefix
 import com.android.purebilibili.data.model.response.ReplyContent
@@ -16,6 +17,10 @@ import com.android.purebilibili.data.model.response.ReplyContent
 import com.android.purebilibili.core.store.commentBodyWithoutReplyPrefix
 import com.android.purebilibili.data.model.response.ReplyContent
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.store.commentBodyWithoutReplyPrefix
+import com.android.purebilibili.data.model.response.ReplyContent
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.data.model.response.ReplyPicture
 
 /**
@@ -31,11 +36,14 @@ val COMMENT_EMOTE_TOKEN_PATTERN = """\[(.*?)\]""".toRegex()
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal val DEFAULT_COMMENT_EMOTES = mapOf(
     "[doge]" to "http://i0.hdslb.com/bfs/emote/6f8743c3c13009f4705307b2750e32f5068225e3.png",
     "[笑哭]" to "http://i0.hdslb.com/bfs/emote/500b63b2f293309a909403a746566fdd6104d498.png",
@@ -62,11 +70,14 @@ internal fun ReplyContent.isPureEmoteComment(): Boolean {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** 楼中楼与主评论共用的表情行高占位（相对正文字号的 em 数），与手机端一致。 */
 const val COMMENT_EMOTE_INLINE_EM = 1.4f
 

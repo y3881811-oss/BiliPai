@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.State
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -13,6 +14,9 @@ import androidx.compose.runtime.State
 =======
 import androidx.compose.runtime.State
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.runtime.State
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -26,6 +30,7 @@ import com.android.purebilibili.core.store.TokenManager
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -33,6 +38,8 @@ import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.rememberVisualWorkActive
 import com.android.purebilibili.data.model.response.VideoItem
 import com.android.purebilibili.data.repository.SharedContentRepository
@@ -56,6 +63,7 @@ internal fun rememberVideoCardPublishTimeText(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     isVisibleInWindow: Boolean,
 =======
     imageWorkAllowed: State<Boolean>,
@@ -66,10 +74,14 @@ internal fun rememberVideoCardPublishTimeText(
 =======
     imageWorkAllowed: State<Boolean>,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    imageWorkAllowed: State<Boolean>,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ): String {
     if (!enabled) return ""
     val lfmtCtx = androidx.compose.ui.platform.LocalContext.current
     if (video.pubdate > 0L) return resolveCompactPublishTimeRowText(video.pubdate) { ts, now -> com.android.purebilibili.core.util.LocalizedFormatUtils.formatPublishTime(lfmtCtx, ts, now) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -83,11 +95,15 @@ internal fun rememberVideoCardPublishTimeText(
 =======
     return rememberMissingVideoCardPublishTimeText(video, imageWorkAllowed)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    return rememberMissingVideoCardPublishTimeText(video, imageWorkAllowed)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 @Composable
 private fun rememberMissingVideoCardPublishTimeText(
     video: VideoItem,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -101,12 +117,16 @@ private fun rememberMissingVideoCardPublishTimeText(
 =======
     imageWorkAllowed: State<Boolean>,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    imageWorkAllowed: State<Boolean>,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ): String {
     val accountIdentity by TokenManager.accountIdentity.collectAsStateWithLifecycle()
     var fetchedPubdate by remember(video.bvid, video.aid, accountIdentity) { mutableLongStateOf(0L) }
     var attempted by remember(video.bvid, video.aid, accountIdentity) { mutableStateOf(false) }
     val cachedPubdate = SharedContentRepository.cachedDetailInfo(video.bvid, video.aid)?.pubdate ?: 0L
     val pubdate = cachedPubdate.takeIf { it > 0L } ?: fetchedPubdate
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -125,6 +145,8 @@ private fun rememberMissingVideoCardPublishTimeText(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val visualWorkActive = rememberVisualWorkActive()
     val homeCardAuxiliaryWorkAllowed = LocalHomeCardAuxiliaryWorkAllowed.current
     val latestBaseAllowed = rememberUpdatedState(
@@ -136,11 +158,14 @@ private fun rememberMissingVideoCardPublishTimeText(
         snapshotFlow { latestBaseAllowed.value && imageWorkAllowed.value && homeCardAuxiliaryWorkAllowed.value }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .distinctUntilChanged()
             .collectLatest { allowed ->
                 if (!allowed || pubdate > 0L || attempted) return@collectLatest

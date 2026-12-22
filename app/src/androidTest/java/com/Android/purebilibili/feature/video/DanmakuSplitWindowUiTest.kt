@@ -30,6 +30,7 @@ import com.android.purebilibili.feature.video.ui.components.LandscapeDanmakuComp
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.video.ui.components.glass.LandscapeDanmakuComposerEditor as GlassComposerEditor
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -39,6 +40,8 @@ import com.android.purebilibili.feature.video.ui.components.glass.LandscapeDanma
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -70,6 +73,7 @@ class DanmakuSplitWindowUiTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         if (glass.value) {
                             GlassComposerEditor(
                                 visible = true, onSend = { text, _, _, _, _ -> sent = text },
@@ -92,12 +96,15 @@ class DanmakuSplitWindowUiTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         LandscapeDanmakuComposerEditor(
                             visible = true, onSend = { text, _, _, _, _ -> sent = text },
                             isSending = false, initialColor = 0xFFFFFF, initialMode = 1,
                             initialFontSize = 25, initialText = "草稿", initialAttentionCommand = false,
                             onDraftChange = { _, _ -> }, onSelectionChange = { _, _, _ -> },
                         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -108,6 +115,8 @@ class DanmakuSplitWindowUiTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     }
                 } }
             }

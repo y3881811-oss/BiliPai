@@ -22,6 +22,7 @@ import com.android.purebilibili.core.ui.components.AppText
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.asyncListItemMotion
 import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
@@ -34,6 +35,10 @@ import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
 import com.android.purebilibili.core.ui.components.asyncListItemMotion
 import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.components.asyncListItemMotion
+import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.components.appCombinedClickable
 import androidx.compose.runtime.*
 import com.android.purebilibili.feature.message.*
@@ -285,11 +290,14 @@ fun SystemNoticeScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val listMotionPhase = rememberAsyncListMotionPhase(
                     scopeKey = Unit,
                     showSkeleton = uiState.isLoading,
@@ -297,11 +305,14 @@ fun SystemNoticeScreen(
                 )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 LazyColumn(
                     state = rememberStatusBarLazyListState(),
                     modifier = Modifier.fillMaxSize().responsiveContentWidth(),
@@ -320,6 +331,7 @@ fun SystemNoticeScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     modifier = Modifier.animateItem(),
 =======
                                     modifier = asyncListItemMotion(listMotionPhase),
@@ -330,6 +342,9 @@ fun SystemNoticeScreen(
 =======
                                     modifier = asyncListItemMotion(listMotionPhase),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                    modifier = asyncListItemMotion(listMotionPhase),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 )
                             }
                         }
@@ -367,6 +382,7 @@ fun SystemNoticeScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 MessageFeedCard(modifier = Modifier.fillMaxWidth().animateItem()
 =======
                                 MessageFeedCard(modifier = asyncListItemMotion(listMotionPhase).fillMaxWidth()
@@ -377,6 +393,9 @@ fun SystemNoticeScreen(
 =======
                                 MessageFeedCard(modifier = asyncListItemMotion(listMotionPhase).fillMaxWidth()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                MessageFeedCard(modifier = asyncListItemMotion(listMotionPhase).fillMaxWidth()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                     .appCombinedClickable(onClick = {}, onLongClick = { pendingDelete = item.id })
                                     .messageSecondaryClick { pendingDelete = item.id }) {
                                     Column(

@@ -28,6 +28,7 @@ class DanmakuDensityTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun `last draw releases long gaps and the scheduled wake restores motion before text arrives`() {
         val density = DanmakuDensity()
         val load = density.renderLoad
@@ -37,6 +38,8 @@ class DanmakuDensityTest {
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `last draw releases long gaps and wakes early for short gaps without disturbing sparse mode`() {
         val density = DanmakuDensity()
         val load = density.renderLoad
@@ -48,9 +51,12 @@ class DanmakuDensityTest {
         density.update(0, 0, nextFrameDelayMs = 500)
         assertEquals(DanmakuRenderLoad.ACTIVE, load.value)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         density.update(8, 500)
         density.update(0, 600, nextFrameDelayMs = 400)
         assertEquals(DanmakuRenderLoad.ACTIVE, load.value)
@@ -61,19 +67,25 @@ class DanmakuDensityTest {
         density.update(1, 6100)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         density.update(0, 9000, nextFrameDelayMs = -1)
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         density.update(1, 9200)
         assertEquals(DanmakuRenderLoad.SPARSE, load.value)
         density.update(0, 9300, nextFrameDelayMs = 400)
         assertEquals(DanmakuRenderLoad.SPARSE, load.value)
         density.update(0, 9500, nextFrameDelayMs = -1)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertEquals(DanmakuRenderLoad.IDLE, load.value)
         density.update(1, 15000)
         assertEquals(DanmakuRenderLoad.ACTIVE, load.value)

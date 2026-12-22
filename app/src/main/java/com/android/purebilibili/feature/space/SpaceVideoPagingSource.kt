@@ -16,6 +16,7 @@ internal fun spaceVideoPagingSource(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     seed: SpaceVideoPageChunk,
 =======
     seed: SpaceVideoPageChunk?,
@@ -26,12 +27,16 @@ internal fun spaceVideoPagingSource(
 =======
     seed: SpaceVideoPageChunk?,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    seed: SpaceVideoPageChunk?,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     order: VideoSortOrder,
     pageSize: Int,
     loadPage: suspend (Int) -> SpaceVideoPageChunk,
 ): PagingSource<SpaceVideoPageKey, SpaceVideoPageChunk> {
     val seen = mutableSetOf<String>()
     return ForwardPagingSource(SpaceVideoPageKey()) { key ->
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -45,6 +50,9 @@ internal fun spaceVideoPagingSource(
 =======
         val chunk = key.number?.let { loadPage(it) } ?: seed ?: loadPage(1)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        val chunk = key.number?.let { loadPage(it) } ?: seed ?: loadPage(1)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         currentCoroutineContext().ensureActive()
         val items = chunk.items.filter { seen.add(it.bvid.ifBlank { it.aid.toString() }) }
         val next = if (items.isEmpty()) null else resolveNextSpaceVideoPage(order, chunk.number, chunk.total, pageSize)

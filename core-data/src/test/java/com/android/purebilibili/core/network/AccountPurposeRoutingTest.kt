@@ -16,6 +16,7 @@ class AccountPurposeRoutingTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         assertEquals(AccountPurpose.WATCH_HISTORY, resolveRequestAccountPurpose("api.bilibili.com", "/x/report/heartbeat/mobile", "POST"))
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -25,6 +26,9 @@ class AccountPurposeRoutingTest {
 =======
         assertEquals(AccountPurpose.WATCH_HISTORY, resolveRequestAccountPurpose("api.bilibili.com", "/x/report/heartbeat/mobile", "POST"))
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        assertEquals(AccountPurpose.WATCH_HISTORY, resolveRequestAccountPurpose("api.bilibili.com", "/x/report/heartbeat/mobile", "POST"))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         listOf("/x/v2/reply/add", "/x/web-interface/archive/like", "/x/v3/fav/resource/deal", "/x/web-interface/nav", "/x/web-interface/history/cursor").forEach {
             assertNull(resolveRequestAccountPurpose("api.bilibili.com", it, "POST"))
             assertNull(resolveRequestAccountPurpose("api.bilibili.com", it, "GET"))

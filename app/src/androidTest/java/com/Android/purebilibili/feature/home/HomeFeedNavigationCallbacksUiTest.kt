@@ -21,6 +21,7 @@ class HomeFeedNavigationCallbacksUiTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         rule.setContent {
             val revision = generation.intValue
             val callbacks = rememberHomeFeedNavigationCallbacks(
@@ -32,6 +33,8 @@ class HomeFeedNavigationCallbacksUiTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         var commitVideoNavigation: (() -> Unit)? = null
         rule.setContent {
             val revision = generation.intValue
@@ -44,6 +47,7 @@ class HomeFeedNavigationCallbacksUiTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -51,6 +55,8 @@ class HomeFeedNavigationCallbacksUiTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 onUpClick = { calls.add("up:$revision:$it") },
                 onLiveClick = { room, title, up -> calls.add("live:$revision:$room:$title:$up") },
             )
@@ -73,6 +79,7 @@ class HomeFeedNavigationCallbacksUiTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             original.onVideoClick(request)
 =======
             original.onVideoClick(request) { calls.add("committed") }
@@ -86,10 +93,14 @@ class HomeFeedNavigationCallbacksUiTest {
 =======
             original.onVideoClick(request) { calls.add("committed") }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            original.onVideoClick(request) { calls.add("committed") }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             original.onUpClick(123L)
             original.onLiveClick(789L, "标题", "UP")
             assertSame(request, received)
             assertEquals(listOf("video:2", "up:2:123", "live:2:789:标题:UP"), calls)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -110,6 +121,10 @@ class HomeFeedNavigationCallbacksUiTest {
             checkNotNull(commitVideoNavigation).invoke()
             assertEquals("committed", calls.last())
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            checkNotNull(commitVideoNavigation).invoke()
+            assertEquals("committed", calls.last())
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
     }
 }

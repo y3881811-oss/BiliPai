@@ -103,6 +103,7 @@ class DataManager(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         // A replacement timeline owns replay, including any locally cached sends.
         mFakeList.clear()
@@ -115,6 +116,10 @@ class DataManager(
         // A replacement timeline owns replay, including any locally cached sends.
         mFakeList.clear()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        // A replacement timeline owns replay, including any locally cached sends.
+        mFakeList.clear()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         mList.clear()
         mMasks.clear()
         for (item in dataList) {

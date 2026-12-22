@@ -28,6 +28,7 @@ import androidx.compose.ui.layout.ContentScale
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.transition.videoCardSourceBoundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 =======
@@ -36,6 +37,8 @@ import androidx.compose.ui.layout.onGloballyPositioned
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -190,6 +193,7 @@ internal fun FavoritePersonalCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         coverModifier = Modifier.onGloballyPositioned {
             transition.bounds.coverBounds = it.videoCardSourceBoundsInRoot()
         },
@@ -201,10 +205,13 @@ internal fun FavoritePersonalCard(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         coverModifier = transition.bounds.coverModifier,
         modifier = modifier
             .then(transition.shellModifier)
             .then(transition.bounds.cardModifier),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -212,6 +219,8 @@ internal fun FavoritePersonalCard(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         nativeSnapshotModifier = transition.nativeCardSnapshot.modifier,
         coverOverlayModifier = transition.nativeCardSnapshot.coverOverlayModifier,
         headlineContent = {
@@ -263,6 +272,7 @@ internal fun FavoritePersonalCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 contentScale = ContentScale.Crop,
 =======
                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(
@@ -279,6 +289,11 @@ internal fun FavoritePersonalCard(
                     com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
                 ),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(
+                    com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+                ),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 modifier = Modifier.fillMaxSize(),
             )
         },
@@ -294,6 +309,7 @@ internal fun FavoritePersonalCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 stackStatsAboveDuration = stacked,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -303,6 +319,9 @@ internal fun FavoritePersonalCard(
 =======
                 stackStatsAboveDuration = stacked,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                stackStatsAboveDuration = stacked,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()

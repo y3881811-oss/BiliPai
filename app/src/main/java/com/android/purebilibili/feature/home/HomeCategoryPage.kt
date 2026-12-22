@@ -36,6 +36,7 @@ import androidx.compose.foundation.combinedClickable
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.systemGestureExclusion
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -45,6 +46,9 @@ import androidx.compose.foundation.systemGestureExclusion
 =======
 import androidx.compose.foundation.systemGestureExclusion
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.foundation.systemGestureExclusion
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.*
@@ -131,6 +135,7 @@ import com.android.purebilibili.feature.home.components.cards.VideoCardVisibilit
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.home.components.cards.rememberCardImageWorkAllowed
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -140,6 +145,9 @@ import com.android.purebilibili.feature.home.components.cards.rememberCardImageW
 =======
 import com.android.purebilibili.feature.home.components.cards.rememberCardImageWorkAllowed
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.feature.home.components.cards.rememberCardImageWorkAllowed
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCardScrolling
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCardDynamicTintEnabled
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCardAuxiliaryWorkAllowed
@@ -487,6 +495,7 @@ internal fun HomeCategoryPageContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val oldContentGridItemIndex = remember(
         category,
         visibleGridVideos,
@@ -504,6 +513,8 @@ internal fun HomeCategoryPageContent(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val gridHeaderItemCount =
         (if (gridState.regularLayout && contentPadding.calculateTopPadding() > cardLayout.verticalItemSpacingDp.dp) 1 else 0) +
         (if (categoryState.refreshError != null) 1 else 0) +
@@ -515,11 +526,14 @@ internal fun HomeCategoryPageContent(
         category, visibleGridVideos, oldContentVideoIndex, oldContentDividerIndex, gridHeaderItemCount,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     ) {
         if (category != HomeCategory.RECOMMEND) {
             null
@@ -529,6 +543,7 @@ internal fun HomeCategoryPageContent(
                     anchorVideoIndex = videoIndex,
                     itemCount = visibleGridVideos.size,
                     dividerIndex = oldContentDividerIndex,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -545,6 +560,9 @@ internal fun HomeCategoryPageContent(
 =======
                     headerItemCount = gridHeaderItemCount,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    headerItemCount = gridHeaderItemCount,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 )
             }
         }
@@ -567,6 +585,7 @@ internal fun HomeCategoryPageContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val memoryHeaderItemCount =
         (if (gridState.regularLayout && contentPadding.calculateTopPadding() > cardLayout.verticalItemSpacingDp.dp) 1 else 0) +
         (if (categoryState.refreshError != null) 1 else 0) +
@@ -583,6 +602,9 @@ internal fun HomeCategoryPageContent(
 =======
     LaunchedEffect(memoryRecovery?.id, videoGridKeys, gridHeaderItemCount, gridState, pageOnScreen) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    LaunchedEffect(memoryRecovery?.id, videoGridKeys, gridHeaderItemCount, gridState, pageOnScreen) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val saved = memoryRecovery ?: return@LaunchedEffect
         if (!pageOnScreen || saved.category != category.name ||
             (category == HomeCategory.POPULAR && saved.popularSubCategory != popularSubCategory.name)
@@ -590,6 +612,7 @@ internal fun HomeCategoryPageContent(
         val anchor = saved.anchor
         var located = false
         if (anchor != null) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -603,6 +626,9 @@ internal fun HomeCategoryPageContent(
 =======
             val target = resolveHomeMemoryAnchorIndex(anchor, videoGridKeys, gridHeaderItemCount, alignedDividerIndex)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            val target = resolveHomeMemoryAnchorIndex(anchor, videoGridKeys, gridHeaderItemCount, alignedDividerIndex)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             if (target != null) {
                 snapshotFlow { gridState.totalItemsCount }.first { it > target }
                 val offset = resolveHomeMemoryScrollOffsetPx(
@@ -621,11 +647,14 @@ internal fun HomeCategoryPageContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     DisposableEffect(gridState, videoRangesByLazyKey, gridHeaderItemCount, alignedDividerIndex, gridColumns) {
         val unbind = gridState.bindVideoIndex(gridColumns) { key ->
             videoRangesByLazyKey[key]?.let { range ->
@@ -638,11 +667,14 @@ internal fun HomeCategoryPageContent(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val visibleVideoRange = remember(visibleLazyItemKeys, videoRangesByLazyKey) {
         derivedStateOf { resolveHomeVisibleVideoRange(visibleLazyItemKeys.value, videoRangesByLazyKey) }
     }
@@ -677,6 +709,7 @@ internal fun HomeCategoryPageContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val coverLoadRange = remember(
         visibleVideoRange, visibleGridVideos.size,
     ) {
@@ -693,6 +726,8 @@ internal fun HomeCategoryPageContent(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val coverLoadingActive = (pageOnScreen && coverRequestsAllowed) || visibleDuringNavigation
     val pageImageWorkAllowed = LocalPageImageLoadingAllowed.current && isActive
     val visualWorkActive = rememberVisualWorkActive()
@@ -840,6 +875,7 @@ internal fun HomeCategoryPageContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             coverLoadRange = coverLoadRange,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -847,6 +883,8 @@ internal fun HomeCategoryPageContent(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             coverLoadingActive = coverLoadingActive,
             auxiliaryWorkAllowed = auxiliaryWorkAllowed,
             downloadSelection = downloadSelection,
@@ -1085,6 +1123,7 @@ internal fun HomeCategoryPageContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val videoGridKeys = resolveHomeCategoryVideoGridKeys(visibleGridVideos)
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -1094,6 +1133,8 @@ internal fun HomeCategoryPageContent(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val dividerIndex = alignedDividerIndex
                 fun addCards(startIndex: Int, endExclusive: Int) {
                     items(
@@ -1201,11 +1242,14 @@ internal fun HomeCategoryPageContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun ProvideHomeCardWork(
     lazyItemKey: String,
     coverLoadingActive: Boolean,
@@ -1234,11 +1278,14 @@ internal fun ProvideHomeCardWork(
 @Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 private fun HomeCategoryVideoCardSlot(
     index: Int,
     video: VideoItem,
@@ -1252,6 +1299,7 @@ private fun HomeCategoryVideoCardSlot(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     coverLoadRange: State<IntRange?>,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1259,6 +1307,8 @@ private fun HomeCategoryVideoCardSlot(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     coverLoadingActive: Boolean,
     auxiliaryWorkAllowed: State<Boolean>,
     downloadSelection: HomeDownloadSelection?,
@@ -1291,6 +1341,7 @@ private fun HomeCategoryVideoCardSlot(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val cardVisibility = remember(lazyItemKey) { VideoCardVisibilityState() }
     val cardVisible = cardVisibility.visible
     val coverInLoadWindow by remember(coverLoadRange, index) {
@@ -1304,6 +1355,8 @@ private fun HomeCategoryVideoCardSlot(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val isNativeNonVideoCard = video.contentType == "bangumi" || video.contentType == "picture" ||
         (video.dynamicId.isNotBlank() && !video.bvid.startsWith("BV", ignoreCase = true))
     val selecting = downloadSelection?.active == true
@@ -1333,6 +1386,7 @@ private fun HomeCategoryVideoCardSlot(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val latestCardImageWorkAllowed = rememberUpdatedState(cardImageWorkAllowed)
         val cardAuxiliaryWorkAllowed = remember(auxiliaryWorkAllowed) {
             derivedStateOf { latestCardImageWorkAllowed.value && auxiliaryWorkAllowed.value }
@@ -1347,6 +1401,8 @@ private fun HomeCategoryVideoCardSlot(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         ProvideHomeCardWork(
             lazyItemKey = lazyItemKey,
             coverLoadingActive = coverLoadingActive,
@@ -1354,11 +1410,14 @@ private fun HomeCategoryVideoCardSlot(
             auxiliaryWorkAllowed = auxiliaryWorkAllowed,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         ) {
             val selectToggleLabel = stringResource(if (selectedForDownload) R.string.w8h_deselect_download else R.string.w8h_select_download)
             Box(
@@ -1814,6 +1873,7 @@ private fun TodayWatchPlanCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val todayWatchBackdropSource = com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource()
     val todayWatchBackdrop = todayWatchBackdropSource.backdrop
 =======
@@ -1821,6 +1881,8 @@ private fun TodayWatchPlanCard(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val todayWatchGlassBackdropNeeded = !collapsed &&
         com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled &&
         !com.android.purebilibili.core.ui.performance.isLowBlurBudgetForced()
@@ -1830,11 +1892,14 @@ private fun TodayWatchPlanCard(
     val todayWatchBackdrop = todayWatchBackdropSource?.takeIf { it.isReady }?.backdrop
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val haptics = rememberAppHapticFeedback(AppHapticScene.CONTROLS)
     val reduceMotion = com.android.purebilibili.core.ui.LocalSystemReduceMotion.current
     var showTasteSheet by remember { mutableStateOf(false) }
@@ -1885,6 +1950,7 @@ private fun TodayWatchPlanCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     .then(todayWatchBackdropSource.modifier)
 =======
                     .then(todayWatchBackdropSource?.modifier ?: Modifier)
@@ -1895,6 +1961,9 @@ private fun TodayWatchPlanCard(
 =======
                     .then(todayWatchBackdropSource?.modifier ?: Modifier)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    .then(todayWatchBackdropSource?.modifier ?: Modifier)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     .background(cardContainerColor),
             )
             Column(
@@ -2497,6 +2566,7 @@ private fun TodayWatchQueueVideoRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         modifier = Modifier.size(28.dp),
 =======
                         modifier = Modifier
@@ -2513,6 +2583,11 @@ private fun TodayWatchQueueVideoRow(
                             .size(28.dp)
                             .systemGestureExclusion(),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        modifier = Modifier
+                            .size(28.dp)
+                            .systemGestureExclusion(),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     ) {
                         AppIcon(
                             imageVector = Icons.Rounded.MoreVert,

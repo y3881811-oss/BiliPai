@@ -384,12 +384,16 @@ fun VideoCommentSheetHost(
     preferEndSideSheet: Boolean = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
     bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ) {
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
@@ -1062,12 +1066,16 @@ fun VideoCommentSheetHost(
             },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             bpxVideoContextProvider = bpxVideoContextProvider,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
             bpxVideoContextProvider = bpxVideoContextProvider,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            bpxVideoContextProvider = bpxVideoContextProvider,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         )
     }
 }
@@ -1106,6 +1114,7 @@ internal fun VideoCommentMainList(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource()
 =======
         com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource(
@@ -1122,6 +1131,11 @@ internal fun VideoCommentMainList(
             drawScreenContentDirectly = true,
         )
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource(
+            drawScreenContentDirectly = true,
+        )
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     } else null
     val commentChromeBackdrop = commentChromeBackdropSource?.backdrop
     // 首屏骨架按视口高度铺够槽位：少铺会让列表在数据到达时被撑长、整体跳一下。

@@ -256,6 +256,7 @@ data class ReplyItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Transient val localCommentBlocked: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -265,6 +266,9 @@ data class ReplyItem(
 =======
     @Transient val localCommentBlocked: Boolean = false,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    @Transient val localCommentBlocked: Boolean = false,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 )
 
 //  UP主操作信息

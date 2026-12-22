@@ -1,6 +1,10 @@
 package com.android.purebilibili.core.ui.blur
 
 import androidx.compose.runtime.Composable
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.DisposableEffect
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
@@ -10,6 +14,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.graphics.layer.GraphicsLayer
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.layer.CompositingStrategy
 import androidx.compose.ui.graphics.Color
@@ -17,13 +25,23 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+<<<<<<< HEAD
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.CompletableDeferred
 import top.yukonga.miuix.kmp.blur.Backdrop
+=======
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
+import kotlinx.coroutines.CompletableDeferred
+import top.yukonga.miuix.kmp.blur.Backdrop
+import top.yukonga.miuix.kmp.blur.LayerBackdrop
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import top.yukonga.miuix.kmp.blur.layerBackdrop
 import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
 
 private val EmptyBackdropLayerSize = IntSize(1, 1)
+<<<<<<< HEAD
 
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -36,6 +54,60 @@ private val EmptyBackdropLayerSize = IntSize(1, 1)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+private val EmptyBackdropDensity = Density(1f)
+
+internal fun interface ChromeBackdropReleasable {
+    fun release(density: Density, layoutDirection: LayoutDirection)
+}
+
+internal class ChromeBackdropReleaseHandle(
+    private val contentLayer: GraphicsLayer?,
+    private val backdrop: LayerBackdrop,
+) : ChromeBackdropReleasable {
+    override fun release(
+        density: Density,
+        layoutDirection: LayoutDirection,
+    ) {
+        val content = contentLayer
+        if (content != null && !content.isReleased) {
+            content.compositingStrategy = CompositingStrategy.Auto
+            if (content.size.width > 1 || content.size.height > 1) {
+                content.record(density, layoutDirection, EmptyBackdropLayerSize) {}
+            }
+        }
+        val layer = backdrop.graphicsLayer
+        if (!layer.isReleased && (layer.size.width > 1 || layer.size.height > 1)) {
+            layer.record(density, layoutDirection, EmptyBackdropLayerSize) {}
+        }
+    }
+
+    fun release() = release(EmptyBackdropDensity, LayoutDirection.Ltr)
+}
+
+/**
+ * 主线程登记存活的液态玻璃背景采样源，供退后台与系统内存裁剪同步归还全屏离屏层，
+ * 不依赖已停止的后台窗口继续重组或执行 LaunchedEffect。
+ */
+object ChromeBackdropRegistry {
+    private val handles = linkedSetOf<ChromeBackdropReleasable>()
+
+    internal fun register(handle: ChromeBackdropReleasable) {
+        handles.add(handle)
+    }
+
+    internal fun unregister(handle: ChromeBackdropReleasable) {
+        handles.remove(handle)
+    }
+
+    internal val activeCount: Int get() = handles.size
+
+    fun releaseAll() {
+        handles.toList().forEach { it.release(EmptyBackdropDensity, LayoutDirection.Ltr) }
+    }
+}
+
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /**
  * 跨模块实时低模糊预算守卫通道：由 `:app` 根部跟随 `LocalRuntimeVisualGuard` 注入，
  * 供 `:design-system` 共享模糊/玻璃组件在高掉帧或温控降级时统一降档。
@@ -48,6 +120,7 @@ val LocalAppLowBlurBudgetForced = androidx.compose.runtime.staticCompositionLoca
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -55,6 +128,8 @@ val LocalAppLowBlurBudgetForced = androidx.compose.runtime.staticCompositionLoca
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** A source and its recording modifier; attach [modifier] to exactly one content container. */
 @Stable
 class ChromeBackdropSource internal constructor(
@@ -100,6 +175,10 @@ fun rememberChromeBackdropSource(
     val effectiveRecordingEnabled = recordingEnabled &&
         (!drawContentToScreen || !LocalFoldableChromeBackdropPaused.current)
     val contentLayer = if (drawScreenContentDirectly && drawContentToScreen) null else rememberGraphicsLayer()
+<<<<<<< HEAD
+=======
+    val rasterizeContentState = rememberUpdatedState(rasterizeContent)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     SideEffect {
         contentLayer?.compositingStrategy = if (rasterizeContent && effectiveRecordingEnabled) {
             CompositingStrategy.Offscreen
@@ -126,10 +205,14 @@ fun rememberChromeBackdropSource(
     }
     val backdropBackgroundState = rememberUpdatedState(backdropBackground)
 <<<<<<< HEAD
+<<<<<<< HEAD
     val backdrop = rememberLayerBackdrop(onDraw = {
 =======
     val backdrop = rememberLayerBackdrop(onDrawUnderlay = {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val backdrop = rememberLayerBackdrop(onDrawUnderlay = {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         // 仅采样底色：透明内容源下的玻璃不会把模糊后的半透明文字放大成色块，屏幕画面不受影响。
         val base = backdropBackgroundState.value
         if (base != Color.Unspecified) drawRect(base)
@@ -139,19 +222,40 @@ fun rememberChromeBackdropSource(
             val background = recordingBackgroundState.value
             if (background != Color.Unspecified) drawRect(background)
 <<<<<<< HEAD
+<<<<<<< HEAD
             drawContent()
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
         // Publish once, after the source has actually recorded; never guess using a delay.
         firstRecording.complete(Unit)
     })
+<<<<<<< HEAD
     LaunchedEffect(effectiveRecordingEnabled, contentLayer, backdrop, density, layoutDirection) {
         if (!effectiveRecordingEnabled) {
             // Retained pages leave composition alive but stop publishing. Keep the stable
             // backdrop identity while releasing its full-viewport render targets.
             contentLayer?.record(density, layoutDirection, EmptyBackdropLayerSize) {}
             backdrop.graphicsLayer.record(density, layoutDirection, EmptyBackdropLayerSize) {}
+=======
+    val releaseHandle = remember(contentLayer, backdrop) {
+        ChromeBackdropReleaseHandle(contentLayer = contentLayer, backdrop = backdrop)
+    }
+    DisposableEffect(releaseHandle) {
+        ChromeBackdropRegistry.register(releaseHandle)
+        onDispose {
+            ChromeBackdropRegistry.unregister(releaseHandle)
+            releaseHandle.release()
+        }
+    }
+    LaunchedEffect(effectiveRecordingEnabled, releaseHandle, density, layoutDirection) {
+        if (!effectiveRecordingEnabled) {
+            // Retained pages leave composition alive but stop publishing. Keep the stable
+            // backdrop identity while releasing its full-viewport render targets.
+            releaseHandle.release(density = density, layoutDirection = layoutDirection)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
     }
     return remember(backdrop, contentLayer, drawContentToScreen, isolateContentDrawing) {
@@ -162,6 +266,18 @@ fun rememberChromeBackdropSource(
             pausedModifier = if (drawContentToScreen) Modifier else Modifier.drawWithContent { },
             recordingModifier = Modifier.layerBackdrop(backdrop).then(
                 if (contentLayer == null) Modifier else Modifier.drawWithContent {
+<<<<<<< HEAD
+=======
+                    // 退后台同步释放会重置为 Auto；回前台首帧绘制时幂等恢复，避免跳过重组时丢离屏策略。
+                    val targetStrategy = if (rasterizeContentState.value && recordingEnabledState.value) {
+                        CompositingStrategy.Offscreen
+                    } else {
+                        CompositingStrategy.Auto
+                    }
+                    if (contentLayer.compositingStrategy != targetStrategy) {
+                        contentLayer.compositingStrategy = targetStrategy
+                    }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     contentLayer.record {
                         // An explicit animated background invalidates this recording even
                         // when the page updates only its own child graphics layers. Keep

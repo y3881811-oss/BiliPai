@@ -49,6 +49,7 @@ import androidx.compose.ui.layout.positionInWindow
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.semantics.clearAndSetSemantics
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -58,11 +59,15 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 =======
 import androidx.compose.ui.semantics.clearAndSetSemantics
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.ui.semantics.clearAndSetSemantics
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.zIndex
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -79,6 +84,8 @@ import com.android.purebilibili.core.ui.LocalSharedTransitionScope
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.store.HomeSettings
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.ui.AppSurfaceTokens
@@ -86,11 +93,14 @@ import com.android.purebilibili.core.ui.LocalAppThemeConfig
 import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.LocalSystemReduceMotion
 import com.android.purebilibili.core.ui.components.AppGlassMenuSource
 import com.android.purebilibili.core.ui.rememberAppPlayerChromeProfile
@@ -125,6 +135,7 @@ import com.android.purebilibili.feature.video.ui.section.resolveForcedReturnCove
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.video.usecase.playPlayerFromUserAction
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -132,11 +143,14 @@ import com.android.purebilibili.feature.video.usecase.playPlayerFromUserAction
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.feature.video.viewmodel.CommentUiState
 import com.android.purebilibili.feature.video.viewmodel.VideoEngagementUiState
 import com.android.purebilibili.feature.video.viewmodel.VideoPlaybackUiState
 import com.android.purebilibili.feature.video.viewmodel.VideoPlaybackViewModel
 import com.android.purebilibili.navigation3.LocalNavigationSharedContainerDestination
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -148,6 +162,8 @@ import kotlinx.coroutines.flow.SharedFlow
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.navigation3.LocalVideoFreeDragRegionState
 import com.android.purebilibili.navigation3.LocalVideoDetailPredictiveBackFrozen
 import com.android.purebilibili.navigation3.createVideoFreeDragNestedScrollObserver
@@ -155,11 +171,14 @@ import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.CoroutineScope
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -173,6 +192,7 @@ internal class VideoDetailPhoneInlineLayoutParams(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val collapseState: InlinePortraitPlayerCollapseState,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -182,6 +202,9 @@ internal class VideoDetailPhoneInlineLayoutParams(
 =======
     val collapseState: InlinePortraitPlayerCollapseState,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val collapseState: InlinePortraitPlayerCollapseState,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val context: Context,
     val configuration: Configuration,
     val viewModel: VideoPlaybackViewModel,
@@ -210,6 +233,7 @@ internal class VideoDetailPhoneInlineLayoutParams(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val commentBackToTopRestoreFlow: SharedFlow<Unit>,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -217,6 +241,8 @@ internal class VideoDetailPhoneInlineLayoutParams(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val isFullscreenMode: Boolean,
     val isLandscape: Boolean,
     val isPortraitFullscreen: Boolean,
@@ -291,6 +317,7 @@ internal class VideoDetailPhoneInlineLayoutParams(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val entryDanmakuEnabled: Boolean?,
 =======
     val headerSettings: SettingsManager.VideoDetailHeaderSettings?,
@@ -301,6 +328,9 @@ internal class VideoDetailPhoneInlineLayoutParams(
 =======
     val headerSettings: SettingsManager.VideoDetailHeaderSettings?,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val headerSettings: SettingsManager.VideoDetailHeaderSettings?,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val detailRelatedVisibility: DetailRelatedVisibility,
     val detachSecondaryContentForReturn: Boolean,
     val homeSettings: HomeSettings,
@@ -369,12 +399,15 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val phonePlayerCollapse = rememberVideoDetailPhonePlayerCollapse(
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val collapseBlocked = androidx.compose.runtime.rememberUpdatedState(
         params.isPortraitFullscreen || params.isFullscreenMode || params.isPipMode,
     )
@@ -382,16 +415,20 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
         inlinePlayerCollapseState = params.collapseState,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         currentBvid = params.currentBvid,
         context = params.context,
         player = params.playerState.player,
         isPlaybackPaused = params.isPlaybackPaused,
         selectedVideoContentTabIndex = params.selectedVideoContentTabIndex,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -413,6 +450,11 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
         subReplyVisible = params.subReplyVisible,
         usesTallRule = usesTallPlayerCollapseRule(params.isVerticalVideo, inlineVideoAspectRatio),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        isPortraitFullscreenState = collapseBlocked,
+        subReplyVisible = params.subReplyVisible,
+        usesTallRule = usesTallPlayerCollapseRule(params.isVerticalVideo, inlineVideoAspectRatio),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         effectiveLayoutWidthDp = params.effectiveLayoutWidthDp,
         effectiveLayoutHeightDp = params.effectiveLayoutHeightDp,
         isFoldableCoverWindow = params.displayContext.isFoldableCoverWindow,
@@ -420,6 +462,7 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
         suppressPhoneDetailBodyForDirectPortrait = params.suppressPhoneDetailBodyForDirectPortrait,
         screenHeightDp = screenHeightDp,
         videoHeight = videoHeight,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -432,6 +475,8 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     )
     val videoFreeDragRegion = LocalVideoFreeDragRegionState.current
     val freeDragNestedScrollObserver = remember(videoFreeDragRegion) {
@@ -442,11 +487,14 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
             params.selectedVideoContentTabIndex == 0 &&
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             !params.subReplyVisible &&
             !params.isFullscreenMode &&
             !params.isPortraitFullscreen &&
@@ -463,6 +511,7 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         isPortraitFullscreenState = params.presentationState.portraitFullscreenState,
         commentListState = params.commentListState,
 =======
@@ -470,10 +519,13 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         isPortraitFullscreenState = collapseBlocked,
         commentListState = params.commentListState,
         scrollTab = params.selectedVideoContentTabIndex,
         switchingTabs = params.videoContentPagerState.isScrollInProgress,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -481,6 +533,8 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         topOverscrollZoomAllowed = topOverscrollZoomAllowed,
         topOverscrollZoomState = topOverscrollZoomState,
     )
@@ -499,11 +553,14 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .then(
                 if (freeDragNestedScrollObserver != null) {
                     Modifier.nestedScroll(freeDragNestedScrollObserver)
@@ -513,11 +570,14 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
             )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .nestedScroll(nestedScrollConnection),
     ) {
         // 安卓共享容器负责来源卡片的交接，播放器以当前视口参与形变。
@@ -552,11 +612,14 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val returnGestureInProgress =
                     params.entryOwnsMiuixCardTransition &&
                         params.videoCardDepthBackgroundState
@@ -569,11 +632,14 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
                     miuixGesture || returnGestureInProgress || gestureRestoreInProgress
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 shouldExpandPlayerViewportForSharedReturn(
                     navigationOwnsSharedContainer = navigationOwnsSharedContainer,
                     isCommittedCardReturn = params.isCommittedCardReturn,
@@ -583,6 +649,7 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
                         (ownsExitTransition && params.isExitTransitionInProgress) ||
                             miuixGesture ||
                             phase == VideoCardTransitionBackgroundPhase.RETURNING,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -608,10 +675,15 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
                     isReturnGestureInProgress = returnGestureInProgress || miuixGesture,
                     isGestureRestoreInProgress = gestureRestoreInProgress,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    isReturnGestureInProgress = returnGestureInProgress || miuixGesture,
+                    isGestureRestoreInProgress = gestureRestoreInProgress,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     sharedReturnLikely = params.detailShellSharedBoundsEnabled ||
                         params.sharedBoundsActive ||
                         params.liveReturnMorph ||
                         (params.entryOwnsMiuixCardTransition && miuixReturnState.enabled),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -624,6 +696,9 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
 =======
                     isPredictiveBackGestureInProgress = predictiveBackGestureInProgress,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    isPredictiveBackGestureInProgress = predictiveBackGestureInProgress,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 )
             }
         }
@@ -638,6 +713,7 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             durationMillis = resolveInlinePortraitPlayerCommentCollapseDurationMillis(
                 videoContentTabSwitchAnimationSpec
             ),
@@ -646,6 +722,8 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             durationMillis = if (LocalSystemReduceMotion.current || !LocalComponentMotionEnabled.current) {
                 0
             } else {
@@ -653,11 +731,14 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
             },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         )
         val layoutCollapseProgress = collapseMotion.progress
         val canPullToRefreshComments by remember(layoutCollapseProgress) {
@@ -691,6 +772,7 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
         val phoneTheaterModePreferred by SettingsManager
             .getPhoneTheaterModeEnabled(params.context)
@@ -700,6 +782,8 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val playerExpandedForFreeDrag by remember(layoutCollapseProgress) {
             derivedStateOf { layoutCollapseProgress.value <= 0.01f }
         }
@@ -724,6 +808,10 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
                 region.playerBottomPx = freeDragPlayerBottomPx
                 region.allowHorizontalSwipe = freeDragPageAllowed
                 region.allowPullDown = freeDragPageAllowed && freeDragAllowPullDown
+<<<<<<< HEAD
+=======
+                region.allowBottomSwipeUp = freeDragPageAllowed
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             }
         }
         DisposableEffect(videoFreeDragRegion) {
@@ -733,11 +821,14 @@ internal fun BoxScope.VideoDetailPhoneInlineLayout(
         val phoneTheaterModePreferred = params.headerSettings?.phoneTheaterMode == true
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val isPhoneTheaterActive = resolvePhoneTheaterModeActive(
             requested = phoneTheaterModePreferred,
             useTabletLayout = params.useTabletLayout,
@@ -829,11 +920,14 @@ private fun VideoDetailPhonePlayerAmbientHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val toolbarStage by rememberCollapsedToolbarStage(
         layoutCollapseProgress, phonePlayerCollapse.collapsedViewportHeight.value,
         params.isPortraitFullscreen || params.isFullscreenMode || params.isPipMode || expandPlayerForSharedReturn,
@@ -841,11 +935,14 @@ private fun VideoDetailPhonePlayerAmbientHost(
     val covered = toolbarStage == CollapsedToolbarStage.Covered
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     // 返回只覆盖布局折叠进度；不清空手势位移，取消返回后仍保留原收起位置。
     val expandedViewportWidth = if (params.useOfficialInlinePortraitDetailExperience) {
         phonePlayerCollapse.expandedPortraitInlineSpec.widthDp.dp
@@ -884,6 +981,7 @@ private fun VideoDetailPhonePlayerAmbientHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         defaultPreviewHeight = defaultPreviewHeight,
 =======
         defaultPreviewHeight = defaultPreviewHeight.takeUnless { params.collapseState.lastMode != null },
@@ -900,6 +998,11 @@ private fun VideoDetailPhonePlayerAmbientHost(
         windowWidth = screenWidthDp,
         windowHeight = screenHeightDp,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        defaultPreviewHeight = defaultPreviewHeight.takeUnless { params.collapseState.lastMode != null },
+        windowWidth = screenWidthDp,
+        windowHeight = screenHeightDp,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         animationEnabled = !params.suppressPhoneDetailBodyForDirectPortrait,
     )
     val inlinePlayerHeight = rememberPhoneInlinePlayerHeight(
@@ -919,6 +1022,7 @@ private fun VideoDetailPhonePlayerAmbientHost(
         screenWidthDp.coerceAtLeast(1.dp)
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -997,6 +1101,11 @@ private fun VideoDetailPhonePlayerAmbientHost(
     // 不再订阅空置的 SharedTransitionScope / AnimatedVisibilityScope，也不再挂载未生效的 cover sharedBounds。
     val playerContainerModifier: Modifier = Modifier
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    // 路线 A：视频详情与来源卡的一镜到底由 SettingsSharedContainerTransition 确定性图层容器唯一接管，
+    // 不再订阅空置的 SharedTransitionScope / AnimatedVisibilityScope，也不再挂载未生效的 cover sharedBounds。
+    val playerContainerModifier: Modifier = Modifier
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     val residentCoverImageRequest = rememberVideoDetailResidentCoverRequest(
         context = params.context,
@@ -1149,6 +1258,7 @@ private fun VideoDetailPhonePlayerAmbientHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 .then(if (covered) Modifier.clearAndSetSemantics { } else Modifier)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1158,6 +1268,9 @@ private fun VideoDetailPhonePlayerAmbientHost(
 =======
                 .then(if (covered) Modifier.clearAndSetSemantics { } else Modifier)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                .then(if (covered) Modifier.clearAndSetSemantics { } else Modifier)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 .videoDetailPhoneReturnPlayerLayout(phoneReturnGeometry)
                 .zIndex(0f)
                 .videoDetailTopOverscrollZoom(topOverscrollZoomState)
@@ -1170,6 +1283,7 @@ private fun VideoDetailPhonePlayerAmbientHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 LocalInlinePlayerCovered provides covered,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1179,6 +1293,9 @@ private fun VideoDetailPhonePlayerAmbientHost(
 =======
                 LocalInlinePlayerCovered provides covered,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                LocalInlinePlayerCovered provides covered,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             ) {
                 params.continuousPlayerContent(
                     ContinuousPlayerHostLayout(
@@ -1228,6 +1345,7 @@ private fun VideoDetailPhonePlayerAmbientHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             modifier = Modifier.fillMaxSize(),
         )
         // 按最终折叠高度判定适用范围，不能等当前高度到终点才挂载渐显层。
@@ -1255,6 +1373,8 @@ private fun VideoDetailPhonePlayerAmbientHost(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             isCommittedCardReturn = params.isCommittedCardReturn,
             modifier = Modifier.fillMaxSize(),
         )
@@ -1265,16 +1385,20 @@ private fun VideoDetailPhonePlayerAmbientHost(
                 collapse = phonePlayerCollapse.inlinePlayerCollapseState,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 topInset = collapsedSystemBarInset,
                 onBack = params.handlePlayerBack,
                 onHomeClick = {
                     params.handleTopBarAction(resolveVideoDetailTopBarAction(isHomeButton = true))
                 },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1288,6 +1412,8 @@ private fun VideoDetailPhonePlayerAmbientHost(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 onMoreClick = params.onRequestCollapsedPlayerMore,
                 moreMenuSource = params.collapsedPlayerMoreSource,
                 modifier = Modifier
@@ -1311,11 +1437,14 @@ private fun VideoDetailPhoneBodyRevealContainer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val freezePredictiveBackContent = shouldFreezeVideoDetailSecondaryContentDuringBackGesture(
         isCommittedCardReturn = params.isCommittedCardReturn,
         isExitTransitionInProgress = params.isExitTransitionInProgress,
@@ -1323,11 +1452,14 @@ private fun VideoDetailPhoneBodyRevealContainer(
     )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -1340,6 +1472,7 @@ private fun VideoDetailPhoneBodyRevealContainer(
                 params.wallpaperCardBackingAlpha,
             )
             .drawWithContent {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1359,6 +1492,11 @@ private fun VideoDetailPhoneBodyRevealContainer(
                     1f
                 } else if (params.entryHeroDriver != null &&
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                val reveal = if (freezePredictiveBackContent) {
+                    1f
+                } else if (params.entryHeroDriver != null &&
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     params.videoCardDepthBackgroundState.phaseProvider() == VideoCardTransitionBackgroundPhase.OPENING
                 ) resolveVideoCardDetailChromeAlpha(
                     params.entryHeroDriver.progressProvider(),
@@ -1387,12 +1525,15 @@ private fun VideoDetailPhoneBodyRevealContainer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 if (useMorphSecondaryYield) {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 if (freezePredictiveBackContent) {
                     alpha = 1f
                     scaleX = 1f
@@ -1402,11 +1543,14 @@ private fun VideoDetailPhoneBodyRevealContainer(
                 } else if (useMorphSecondaryYield) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     val frame = resolveVideoCardSecondaryContentVisualFrame(
                         morphDepthProgress = params.videoCardDepthBackgroundState.progressProvider(),
                         phase = params.videoCardDepthBackgroundState.phaseProvider(),
@@ -1453,6 +1597,7 @@ private fun VideoDetailPhoneBodyRevealContainer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             danmakuSettingReady = params.entryDanmakuEnabled != null,
 =======
             headerSettings = params.headerSettings,
@@ -1463,6 +1608,9 @@ private fun VideoDetailPhoneBodyRevealContainer(
 =======
             headerSettings = params.headerSettings,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            headerSettings = params.headerSettings,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             detailRelatedVisibility = params.detailRelatedVisibility,
             suppressPhoneDetailBodyForDirectPortrait = params.suppressPhoneDetailBodyForDirectPortrait,
             detachSecondaryContentForReturn = params.detachSecondaryContentForReturn,

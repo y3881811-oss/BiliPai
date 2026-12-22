@@ -1,11 +1,17 @@
 package com.android.purebilibili.core.util
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.app.Activity
 import android.app.PictureInPictureParams
 import android.os.Build
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import android.app.Activity
+import android.app.PictureInPictureParams
+import android.os.Build
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import android.util.Rational
 
 /**
@@ -61,7 +67,10 @@ internal fun resolveSafeAndroidPipRational(videoWidth: Int, videoHeight: Int): R
     return resolveSafePipRational(videoWidth, videoHeight).toAndroidRational()
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 internal fun canUpdateActivityPictureInPictureParams(
     isFinishing: Boolean,
@@ -87,4 +96,7 @@ internal fun Activity.trySetPictureInPictureParams(
         false
     }
 }
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35

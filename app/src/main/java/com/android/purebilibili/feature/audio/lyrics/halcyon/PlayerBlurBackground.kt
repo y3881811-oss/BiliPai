@@ -369,6 +369,7 @@ private fun rememberSharedFlowProgressState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 @Composable
 internal fun rememberSharedFlowProgress(
     durationMillis: Int,
@@ -386,6 +387,8 @@ internal fun rememberSharedFlowProgress(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun beautifulLyricsBlobCenters(progress: Float): List<Offset> {
     val t = progress.coerceIn(0f, 1f) * Math.PI.toFloat() * 2f
     return listOf(

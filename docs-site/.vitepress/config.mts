@@ -1,11 +1,15 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import { fileURLToPath } from 'node:url'
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 import { fileURLToPath } from 'node:url'
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import { fileURLToPath } from 'node:url'
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import { defineConfig } from 'vitepress'
 
 const rawBase = process.env.VITEPRESS_BASE ?? '/BiliPai/'
@@ -16,17 +20,23 @@ export default defineConfig({
   base,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
   vite: {
     server: { fs: { allow: ['../', '../../plugins/tools/', '../../plugins/bpx-cookbook/']
       .map(path => fileURLToPath(new URL(path, import.meta.url))) } }
   },
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
   lang: 'zh-CN',
   title: 'BiliPai 扩展工坊 (Beta)',
   description: 'Beta 公开测试 · 一句话用 AI 造扩展 · 浏览器本地体检 · 手机扫码即装的三材质原生扩展生态',
@@ -57,6 +67,7 @@ export default defineConfig({
       { text: '在线校验扫码台', link: '/playground' },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
       { text: '六大明星食谱', link: '/cookbook/' },
 =======
       { text: '八个插槽示例', link: '/cookbook/' },
@@ -64,11 +75,15 @@ export default defineConfig({
 =======
       { text: '八个插槽示例', link: '/cookbook/' },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+      { text: '八个插槽示例', link: '/cookbook/' },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
       { text: '场景指南', link: '/guides/quickstart' },
       { text: '零门槛投稿', link: '/community/submit' },
       {
         text: '契约与 AI 资产',
         items: [
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
           { text: '.bpx v1 契约字典', link: '/reference/spec' },
@@ -78,6 +93,9 @@ export default defineConfig({
 =======
           { text: '.bpx v2 契约字典', link: '/reference/spec' },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+          { text: '.bpx v2 契约字典', link: '/reference/spec' },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
           { text: 'AI 开发资产 (llms.txt)', link: '/reference/llms' }
         ]
       }
@@ -87,6 +105,7 @@ export default defineConfig({
         {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
           text: '六大明星食谱（Cookbook）',
 =======
           text: '八个扩展示例（Cookbook）',
@@ -94,6 +113,9 @@ export default defineConfig({
 =======
           text: '八个扩展示例（Cookbook）',
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+          text: '八个扩展示例（Cookbook）',
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
           items: [
             { text: '食谱总览与选型', link: '/cookbook/' },
             { text: '1. 去标题党与热点折叠', link: '/cookbook/declickbait' },
@@ -101,6 +123,7 @@ export default defineConfig({
             { text: '3. 弹弹Play 外挂弹幕混流', link: '/cookbook/external-danmaku' },
             { text: '4. 「冷门宝藏」推荐透镜', link: '/cookbook/hidden-gems-lens' },
             { text: '5. 评论区「指路课代表」置顶', link: '/cookbook/comment-rep' },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             { text: '6. 三材质光学主题装扮', link: '/cookbook/three-material-skin' }
@@ -114,6 +137,11 @@ export default defineConfig({
             { text: '7. 随手摘录', link: '/guides/slots#menu' },
             { text: '8. 评论排版', link: '/guides/slots#composer' }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            { text: '6. 三材质光学主题装扮', link: '/cookbook/three-material-skin' },
+            { text: '7. 随手摘录', link: '/guides/slots#menu' },
+            { text: '8. 评论排版', link: '/guides/slots#composer' }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
           ]
         }
       ],
@@ -124,6 +152,7 @@ export default defineConfig({
             { text: '3 分钟破冰上手（AI / 在线 / CLI）', link: '/guides/quickstart' },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             { text: '六大原位插槽开发指南', link: '/guides/slots' }
 =======
             { text: '八个插槽开发指南', link: '/guides/slots' }
@@ -131,6 +160,9 @@ export default defineConfig({
 =======
             { text: '八个插槽开发指南', link: '/guides/slots' }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            { text: '八个插槽开发指南', link: '/guides/slots' }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
           ]
         }
       ],
@@ -148,6 +180,7 @@ export default defineConfig({
           items: [
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             { text: '.bpx v1 契约与 Schema 字典', link: '/reference/spec' },
 =======
             { text: '.bpx v2 契约与 Schema 字典', link: '/reference/spec' },
@@ -155,6 +188,9 @@ export default defineConfig({
 =======
             { text: '.bpx v2 契约与 Schema 字典', link: '/reference/spec' },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            { text: '.bpx v2 契约与 Schema 字典', link: '/reference/spec' },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             { text: 'llms.txt 与 IDE Skill 指南', link: '/reference/llms' }
           ]
         }
@@ -171,6 +207,7 @@ export default defineConfig({
       message: '插件产出结构化语义 · 宿主垄断 MD3 / Miuix / 液态玻璃质感与帧率安全',
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
       copyright: 'BiliPai Open Extension Ecosystem (.bpx v1)'
 =======
       copyright: 'BiliPai Open Extension Ecosystem (BPX v2)'
@@ -178,6 +215,9 @@ export default defineConfig({
 =======
       copyright: 'BiliPai Open Extension Ecosystem (BPX v2)'
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+      copyright: 'BiliPai Open Extension Ecosystem (BPX v2)'
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
   }
 })

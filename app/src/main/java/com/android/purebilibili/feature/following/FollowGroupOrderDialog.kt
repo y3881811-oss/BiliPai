@@ -39,6 +39,7 @@ import com.android.purebilibili.core.util.localizedString
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -48,6 +49,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 @Composable
 internal fun FollowGroupOrderDialog(
@@ -203,6 +207,7 @@ internal fun FollowGroupOrderContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(onClick = onSave, enabled = state.dirty && !busy && draggedId == null) {
                 AppText(stringResource(if (state.saving) R.string.w14_saving else R.string.w14_save))
             }
@@ -213,6 +218,8 @@ internal fun FollowGroupOrderContent(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             AppDialogAction(onClick = onSave, enabled = state.dirty && !busy && draggedId == null) {
                 AppText(stringResource(if (state.saving) R.string.w14_saving else R.string.w14_save))
             }
@@ -220,17 +227,21 @@ internal fun FollowGroupOrderContent(
         dismissButton = { AppDialogAction(onClick = requestDismiss, enabled = !state.saving) { AppText(stringResource(R.string.w14_cancel)) } },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     )
     if (pendingDiscard != null) {
         AppAlertDialog(
             onDismissRequest = { pendingDiscard = null },
             title = { AppText(stringResource(R.string.w14_discard_order_title)) },
             text = { AppText(stringResource(R.string.w14_discard_order_desc)) },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -244,10 +255,14 @@ internal fun FollowGroupOrderContent(
 =======
             confirmButton = { AppDialogAction(onClick = {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            confirmButton = { AppDialogAction(onClick = {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val reload = pendingDiscard == "reload"
                 pendingDiscard = null
                 if (reload) onReload() else onDismiss()
             }) { AppText(stringResource(R.string.w14_discard_changes)) } },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -261,6 +276,9 @@ internal fun FollowGroupOrderContent(
 =======
             dismissButton = { AppDialogAction(onClick = { pendingDiscard = null }) { AppText(stringResource(R.string.w14_continue_editing)) } },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            dismissButton = { AppDialogAction(onClick = { pendingDiscard = null }) { AppText(stringResource(R.string.w14_continue_editing)) } },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         )
     }
 }

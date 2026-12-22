@@ -33,6 +33,7 @@ import androidx.compose.material3.Icon
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.AppIcon
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -45,6 +46,8 @@ import com.android.purebilibili.core.ui.rememberAppPhosphorIconOrNull
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.basic.Check as NativeCheck
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.AppSemanticIconFamily
 import com.android.purebilibili.core.ui.currentAppSemanticIconFamily
@@ -52,7 +55,10 @@ import com.android.purebilibili.core.ui.rememberAppPhosphorIconOrNull
 import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Ok as NativeCheck
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -375,19 +381,25 @@ fun PlayerSelectionItem(
     optionCount: Int = 1,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ) {
     PlayerNativeDropdownItem(
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     dismissOnClick: Boolean = true,
 ) {
     PlayerNativeDropdownItem(
         dismissOnClick = dismissOnClick,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         item = DropdownItem(text = text, summary = summary),
         optionSize = optionCount,
         isSelected = selected,
@@ -407,12 +419,16 @@ internal fun PlayerNativeDropdownItem(
     enabled: Boolean = item.enabled,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     dismissOnClick: Boolean = true,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
     dismissOnClick: Boolean = true,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    dismissOnClick: Boolean = true,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     modifier: Modifier = Modifier,
     onSelectedIndexChange: (Int) -> Unit,
 ) {
@@ -425,12 +441,16 @@ internal fun PlayerNativeDropdownItem(
             modifier = itemModifier,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             dismissOnClick = dismissOnClick,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
             dismissOnClick = dismissOnClick,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            dismissOnClick = dismissOnClick,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             text = {
                 Column {
                     Text(item.text)
@@ -445,10 +465,14 @@ internal fun PlayerNativeDropdownItem(
                     Icon(
                         imageVector = phosphorCheck
 <<<<<<< HEAD
+<<<<<<< HEAD
                             ?: if (useMiuixIcons) MiuixIcons.Basic.NativeCheck else Icons.Default.Check,
 =======
                             ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeCheck.toCachedImageVector() else Icons.Default.Check,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                            ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeCheck.toCachedImageVector() else Icons.Default.Check,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         contentDescription = null,
                     )
                 }
@@ -484,6 +508,7 @@ internal fun PlayerNativeDropdownItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 { Icon(Icons.Default.Check, contentDescription = null) }
 =======
                 { AppIcon(Icons.Default.Check, contentDescription = null) }
@@ -494,6 +519,9 @@ internal fun PlayerNativeDropdownItem(
 =======
                 { AppIcon(Icons.Default.Check, contentDescription = null) }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                { AppIcon(Icons.Default.Check, contentDescription = null) }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             } else null,
             onClick = { selectWithFeedback(index) },
         )

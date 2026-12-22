@@ -28,6 +28,7 @@ const currentMeta = computed(
           <span class="dot-live" />
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
           <span>.bpx v1 宿主渲染预览</span>
 =======
           <span>BPX v2 宿主渲染预览</span>
@@ -35,6 +36,9 @@ const currentMeta = computed(
 =======
           <span>BPX v2 宿主渲染预览</span>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+          <span>BPX v2 宿主渲染预览</span>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         </div>
         <div class="mat-switcher" role="tablist" aria-label="切换三材质预览">
           <button
@@ -59,6 +63,7 @@ const currentMeta = computed(
             <span class="slot-badge">detail.companion</span>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             <span class="slot-meta">QuickJS 沙箱 · 0ms 帧阻塞</span>
 =======
             <span class="slot-meta">QuickJS 独立进程</span>
@@ -66,6 +71,9 @@ const currentMeta = computed(
 =======
             <span class="slot-meta">QuickJS 独立进程</span>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            <span class="slot-meta">QuickJS 独立进程</span>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
           </div>
           <div class="slot-title">AI 省流课代表 · 3 点速览</div>
           <ul class="slot-bullets">

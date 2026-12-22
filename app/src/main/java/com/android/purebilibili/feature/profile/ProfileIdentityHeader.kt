@@ -113,6 +113,7 @@ internal fun ProfileIdentityHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 photoScrollConnection = photoScrollConnection,
                 avatarSourceRect = avatarSourceRect,
@@ -129,6 +130,10 @@ internal fun ProfileIdentityHeader(
                 photoScrollConnection = photoScrollConnection,
                 avatarSourceRect = avatarSourceRect,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                photoScrollConnection = photoScrollConnection,
+                avatarSourceRect = avatarSourceRect,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 modifier = Modifier.matchParentSize(),
             )
         }

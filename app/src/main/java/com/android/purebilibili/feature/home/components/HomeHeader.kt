@@ -124,15 +124,21 @@ import com.android.purebilibili.navigation.resolveAppNavigationAppearance
 import java.io.File
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.extended.Messages
 import top.yukonga.miuix.kmp.icon.extended.Search
 import top.yukonga.miuix.kmp.icon.extended.Settings
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.symbol.Messages
 import top.yukonga.miuix.kmp.icon.symbol.Search
 import top.yukonga.miuix.kmp.icon.symbol.Settings
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import top.yukonga.miuix.kmp.blur.drawBackdrop as miuixDrawBackdrop
 import top.yukonga.miuix.kmp.blur.blur as miuixBlur
 import top.yukonga.miuix.kmp.blur.ProgressiveBlur
@@ -154,6 +160,7 @@ internal fun resolveHomeTopActionIcons(iconFamily: AppSemanticIconFamily): HomeT
         )
         AppSemanticIconFamily.MIUIX -> HomeTopActionIcons(
 <<<<<<< HEAD
+<<<<<<< HEAD
             search = MiuixIcons.Search,
             settings = MiuixIcons.Settings,
             inbox = MiuixIcons.Messages,
@@ -162,6 +169,11 @@ internal fun resolveHomeTopActionIcons(iconFamily: AppSemanticIconFamily): HomeT
             settings = MiuixIcons.Symbol.Settings.toCachedImageVector(),
             inbox = MiuixIcons.Symbol.Messages.toCachedImageVector(),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            search = MiuixIcons.Symbol.Search.toCachedImageVector(),
+            settings = MiuixIcons.Symbol.Settings.toCachedImageVector(),
+            inbox = MiuixIcons.Symbol.Messages.toCachedImageVector(),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         )
     }
 
@@ -822,6 +834,7 @@ internal fun resolveHomeNativeTopProtectionAlpha(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     progressiveChromeActive -> 0.24f * contentRevealFraction.coerceIn(0f, 1f)
 =======
     // 非玻璃渐进模糊顶栏需要足够的可读性遮罩保护状态栏与分类文字，同时保留柔和透色层次。
@@ -835,6 +848,10 @@ internal fun resolveHomeNativeTopProtectionAlpha(
     // 非玻璃渐进模糊顶栏需要足够的可读性遮罩保护状态栏与分类文字，同时保留柔和透色层次。
     progressiveChromeActive -> 0.52f * contentRevealFraction.coerceIn(0f, 1f)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    // 非玻璃渐进模糊顶栏需要足够的可读性遮罩保护状态栏与分类文字，同时保留柔和透色层次。
+    progressiveChromeActive -> 0.52f * contentRevealFraction.coerceIn(0f, 1f)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     blurActive -> 0.96f * contentRevealFraction.coerceIn(0f, 1f)
     else -> contentRevealFraction.coerceIn(0f, 1f)
 }
@@ -1788,6 +1805,7 @@ internal fun HomeHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val returnPressure = remember { Animatable(0f) }
     val motionEnabled = LocalComponentMotionEnabled.current && !LocalSystemReduceMotion.current
     val windowActive = rememberVisualWorkActive()
@@ -1814,6 +1832,8 @@ internal fun HomeHeader(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val entryNavigationRunning =
         com.android.purebilibili.core.ui.LocalVideoDetailNavigationTransitionScope.current?.isRunning == true
     LaunchedEffect(headerReturn, entryNavigationRunning) {
@@ -1822,11 +1842,14 @@ internal fun HomeHeader(
             headerReturn.consumeWhenLanded(navigationRunning = false)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
     }
     fun linkedControlMotion(control: HomeHeaderControl): Modifier = when (control) {
@@ -1834,6 +1857,7 @@ internal fun HomeHeader(
         HomeHeaderControl.END_ACTION -> endSource.neighborMotionModifier()
         HomeHeaderControl.SEARCH -> Modifier
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1881,6 +1905,9 @@ internal fun HomeHeader(
 =======
     fun landingMotion(@Suppress("UNUSED_PARAMETER") control: HomeHeaderControl): Modifier = Modifier
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    fun landingMotion(@Suppress("UNUSED_PARAMETER") control: HomeHeaderControl): Modifier = Modifier
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val avatarMotion = landingMotion(HomeHeaderControl.AVATAR).then(linkedControlMotion(HomeHeaderControl.AVATAR))
     val endActionLandingMotion = landingMotion(HomeHeaderControl.END_ACTION)
     val endActionLinkedMotion = linkedControlMotion(HomeHeaderControl.END_ACTION)
@@ -2331,6 +2358,7 @@ internal fun HomeHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val tabHorizontalPadding by animateDpAsState(
 =======
     val tabHorizontalPaddingState = animateDpAsState(
@@ -2344,6 +2372,9 @@ internal fun HomeHeader(
 =======
     val tabHorizontalPaddingState = animateDpAsState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val tabHorizontalPaddingState = animateDpAsState(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         targetValue = resolveHomeTopTabHorizontalPadding(
             isTabFloating = isTabFloating,
             chromePolicy = topChromePolicy,
@@ -2351,6 +2382,7 @@ internal fun HomeHeader(
         animationSpec = AppMotionTokens.standardSpec(),
         label = "tabHorizontalPadding"
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2368,10 +2400,14 @@ internal fun HomeHeader(
 =======
     val tabVerticalPaddingState = animateDpAsState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val tabVerticalPaddingState = animateDpAsState(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         targetValue = resolveHomeTopTabVerticalPaddingDp(isTabFloating).dp,
         animationSpec = AppMotionTokens.standardSpec(),
         label = "tabVerticalPadding"
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2389,10 +2425,14 @@ internal fun HomeHeader(
 =======
     val tabVerticalOffsetState = animateDpAsState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val tabVerticalOffsetState = animateDpAsState(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         targetValue = resolveHomeTopTabYOffsetDp(isTabFloating).dp,
         animationSpec = AppMotionTokens.standardSpec(),
         label = "tabVerticalOffset"
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2410,6 +2450,9 @@ internal fun HomeHeader(
 =======
     val tabShadowElevationState = animateDpAsState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val tabShadowElevationState = animateDpAsState(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         targetValue = if (useDetachedTopTabDock && usesNativeContainerTreatment) {
             // Native (MIUIX) detached capsule dock always lifts a hair so the long pill
             // reads as a floating segment over the feed below.
@@ -2642,6 +2685,7 @@ internal fun HomeHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             tabVerticalOffset = tabVerticalOffset,
 =======
             tabVerticalOffsetState = tabVerticalOffsetState,
@@ -2655,6 +2699,9 @@ internal fun HomeHeader(
 =======
             tabVerticalOffsetState = tabVerticalOffsetState,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            tabVerticalOffsetState = tabVerticalOffsetState,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             progressiveBlurBottomExtension = progressiveBlurBottomExtension,
             nativeProgressiveLayout = nativeProgressiveLayout,
             nativeProgressiveProtection = nativeProgressiveProtection,
@@ -2692,6 +2739,7 @@ internal fun HomeHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             tabShadowElevation = tabShadowElevation,
 =======
             tabShadowElevationState = tabShadowElevationState,
@@ -2705,6 +2753,9 @@ internal fun HomeHeader(
 =======
             tabShadowElevationState = tabShadowElevationState,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            tabShadowElevationState = tabShadowElevationState,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             uiSkinDecoration = uiSkinDecoration,
             topChromeLiquidGlassEnabled = topChromeLiquidGlassEnabled,
             currentTabHeight = currentTabHeight,
@@ -2715,6 +2766,7 @@ internal fun HomeHeader(
             useUnifiedTopPanel = useUnifiedTopPanel,
             embedTopTabsInUnifiedPanel = embedTopTabsInUnifiedPanel,
             topChromePolicy = topChromePolicy,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2742,6 +2794,11 @@ internal fun HomeHeader(
             tabVerticalPaddingState = tabVerticalPaddingState,
             tabVerticalOffsetState = tabVerticalOffsetState,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            tabHorizontalPaddingState = tabHorizontalPaddingState,
+            tabVerticalPaddingState = tabVerticalPaddingState,
+            tabVerticalOffsetState = tabVerticalOffsetState,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             topTabInnerOwnsFloatingDockShell = topTabInnerOwnsFloatingDockShell,
             isTabFloating = isTabFloating,
             tabShape = tabShape,
@@ -3085,6 +3142,7 @@ private fun HomeHeaderMaterialLayers(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     tabVerticalOffset: Dp,
 =======
     tabVerticalOffsetState: State<Dp>,
@@ -3098,6 +3156,9 @@ private fun HomeHeaderMaterialLayers(
 =======
     tabVerticalOffsetState: State<Dp>,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    tabVerticalOffsetState: State<Dp>,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     progressiveBlurBottomExtension: Dp,
     nativeProgressiveLayout: Boolean,
     nativeProgressiveProtection: Boolean,
@@ -3161,6 +3222,7 @@ private fun HomeHeaderMaterialLayers(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         } else 0.dp) + (if (embedTopTabsInUnifiedPanel) 0.dp else tabVerticalOffset)
 =======
         } else 0.dp) + (if (embedTopTabsInUnifiedPanel) 0.dp else tabVerticalOffsetState.value)
@@ -3174,6 +3236,9 @@ private fun HomeHeaderMaterialLayers(
 =======
         } else 0.dp) + (if (embedTopTabsInUnifiedPanel) 0.dp else tabVerticalOffsetState.value)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        } else 0.dp) + (if (embedTopTabsInUnifiedPanel) 0.dp else tabVerticalOffsetState.value)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val protectionTabBottom = protectionTabTop + currentTabHeight
     val protectionContentBottom = maxOf(
         pinnedChromeContentHeight + panelVerticalInset * 2,
@@ -3295,6 +3360,7 @@ private fun HomeHeaderTopTabsSlot(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     tabShadowElevation: Dp,
 =======
     tabShadowElevationState: State<Dp>,
@@ -3308,6 +3374,9 @@ private fun HomeHeaderTopTabsSlot(
 =======
     tabShadowElevationState: State<Dp>,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    tabShadowElevationState: State<Dp>,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     uiSkinDecoration: HomeUiSkinDecoration?,
     topChromeLiquidGlassEnabled: Boolean,
     currentTabHeight: Dp,
@@ -3318,6 +3387,7 @@ private fun HomeHeaderTopTabsSlot(
     useUnifiedTopPanel: Boolean,
     embedTopTabsInUnifiedPanel: Boolean,
     topChromePolicy: AppTopChromePolicy,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3345,6 +3415,11 @@ private fun HomeHeaderTopTabsSlot(
     tabVerticalPaddingState: State<Dp>,
     tabVerticalOffsetState: State<Dp>,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    tabHorizontalPaddingState: State<Dp>,
+    tabVerticalPaddingState: State<Dp>,
+    tabVerticalOffsetState: State<Dp>,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     topTabInnerOwnsFloatingDockShell: Boolean,
     isTabFloating: Boolean,
     tabShape: androidx.compose.ui.graphics.Shape,
@@ -3417,6 +3492,7 @@ private fun HomeHeaderTopTabsSlot(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     } else tabShadowElevation
 =======
     } else tabShadowElevationState.value
@@ -3430,6 +3506,9 @@ private fun HomeHeaderTopTabsSlot(
 =======
     } else tabShadowElevationState.value
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    } else tabShadowElevationState.value
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val renderTabs: @Composable () -> Unit = {
         Box(modifier = Modifier.fillMaxWidth()) {
             uiSkinDecoration?.topTabBackgroundImagePath?.let { tabBackground ->
@@ -3457,6 +3536,7 @@ private fun HomeHeaderTopTabsSlot(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     resolveNonNegativeHomeTopPadding(tabHorizontalPadding)
 =======
                     resolveNonNegativeHomeTopPadding(tabHorizontalPaddingState.value)
@@ -3470,10 +3550,14 @@ private fun HomeHeaderTopTabsSlot(
 =======
                     resolveNonNegativeHomeTopPadding(tabHorizontalPaddingState.value)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    resolveNonNegativeHomeTopPadding(tabHorizontalPaddingState.value)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 },
                 tabVerticalPadding = if (embedTopTabsInUnifiedPanel || topTabInnerOwnsFloatingDockShell) {
                     AppSpacingTokens.None
                 } else {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3501,6 +3585,11 @@ private fun HomeHeaderTopTabsSlot(
                 },
                 tabVerticalOffset = if (embedTopTabsInUnifiedPanel) AppSpacingTokens.None else tabVerticalOffsetState.value,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    resolveNonNegativeHomeTopPadding(tabVerticalPaddingState.value)
+                },
+                tabVerticalOffset = if (embedTopTabsInUnifiedPanel) AppSpacingTokens.None else tabVerticalOffsetState.value,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 isTabFloating = if (usePlainIllustratedTopTabs || embedTopTabsInUnifiedPanel) false else isTabFloating,
                 effectiveTabShadowElevation = if (embedTopTabsInUnifiedPanel) AppSpacingTokens.None else effectiveTabShadowElevation,
                 tabShape = if (useUnifiedTopPanel) {

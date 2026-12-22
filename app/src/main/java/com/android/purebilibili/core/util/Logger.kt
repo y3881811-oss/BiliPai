@@ -85,10 +85,14 @@ internal fun hasExportableDiagnostics(
 ): Boolean = logCount > 0 || hasCrashSnapshot || processExitCount > 0 || profilingArtifactCount > 0
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** Limits bytes, including multibyte UTF-8 messages and a single oversized entry. */
 =======
 /** Limits bytes, keeping complete lines where possible and never cutting mid UTF-8 code point. */
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+/** Limits bytes, keeping complete lines where possible and never cutting mid UTF-8 code point. */
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun appendRollingDiagnosticLog(file: File, text: String, maxBytes: Int) {
     require(maxBytes > 0)
     file.parentFile?.mkdirs()
@@ -101,9 +105,12 @@ internal fun appendRollingDiagnosticLog(file: File, text: String, maxBytes: Int)
     val combined = existing + incoming
     var start = (combined.size - maxBytes / 2).coerceAtLeast(0)
 <<<<<<< HEAD
+<<<<<<< HEAD
     // Do not begin a retained file in the middle of a UTF-8 code point.
     while (start < combined.size && (combined[start].toInt() and 0xC0) == 0x80) start++
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     if (start > 0) {
         // Prefer starting on a fresh line so rolling retention does not emit broken half-lines.
         var nextNewline = -1
@@ -120,7 +127,10 @@ internal fun appendRollingDiagnosticLog(file: File, text: String, maxBytes: Int)
             while (start < combined.size && (combined[start].toInt() and 0xC0) == 0x80) start++
         }
     }
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     file.writeBytes(combined.copyOfRange(start, combined.size))
 }
 
@@ -159,13 +169,19 @@ internal fun groupDiagnosticLogLines(lines: List<String>): List<String> {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun dropLeadingOrphanedLogLines(lines: List<String>): List<String> {
     val firstTimestampedIndex = lines.indexOfFirst { diagnosticTimestampKey(it) != null }
     return if (firstTimestampedIndex > 0) lines.drop(firstTimestampedIndex) else lines
 }
 
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun mergeDiagnosticLogEntries(
     persistedEntries: List<String>,
     inMemoryEntries: List<String>,
@@ -179,7 +195,10 @@ private fun diagnosticTimestampKey(entry: String): String? =
         ?.substring(1, 24)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 private val DIAGNOSTIC_LEVEL_TAG_REGEX = Regex("^\\[[^\\]]+\\]\\s+([VDIWEA])/([^:]+):")
 private val DIAGNOSTIC_APP_VERSION_REGEX = Regex("\\bapp=([0-9]+\\.[0-9]+(?:\\.[0-9]+)?\\(\\d+\\))")
 
@@ -340,7 +359,10 @@ internal fun buildDiagnosticExportContent(
     }
 }
 
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** Keep the last ten minutes before this exit, never the new process' startup entries. */
 internal fun selectLogsBeforeProcessExit(entries: List<String>, exitAtMillis: Long): List<String> {
     val formatter = SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.getDefault())
@@ -440,6 +462,7 @@ object Logger {
     fun recordStartupStage(stage: String) {
         com.android.purebilibili.core.performance.ProcessExitContextRecorder.stage(stage)
 <<<<<<< HEAD
+<<<<<<< HEAD
         LogCollector.add(
             level = "I",
             tag = "StartupDiagnostics",
@@ -448,6 +471,8 @@ object Logger {
                 "android=${android.os.Build.VERSION.RELEASE}(API ${android.os.Build.VERSION.SDK_INT}), " +
                 "device=${android.os.Build.MANUFACTURER}/${android.os.Build.MODEL}",
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val label = describeStartupStage(stage)
         val includeEnvironment = shouldLogFullStartupEnvironment(stage)
         val message = if (includeEnvironment) {
@@ -462,14 +487,20 @@ object Logger {
             level = "I",
             tag = "StartupDiagnostics",
             message = message,
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             persistToDisk = true,
             basicDiagnostic = true,
         )
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     @Volatile
     private var startupEnvironmentLogged = false
 
@@ -486,7 +517,10 @@ object Logger {
         }
     }
 
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private val debugVerboseLogsEnabled = shouldEmitVerboseLogcat(
         isDebugBuild = BuildConfig.DEBUG,
         verboseDebugLogsEnabled = BuildConfig.ENABLE_VERBOSE_DEBUG_LOGS,
@@ -544,15 +578,20 @@ object Logger {
             level = "I",
             tag = "Diagnostics",
 <<<<<<< HEAD
+<<<<<<< HEAD
             message = "增强诊断已开启；仅保存在应用私有目录，导出前会再次脱敏，滚动上限=256KB",
 =======
             message = "增强诊断已开启（仅保存在应用私有目录，导出前自动脱敏，滚动上限 256KB）",
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            message = "增强诊断已开启（仅保存在应用私有目录，导出前自动脱敏，滚动上限 256KB）",
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             persistToDisk = true,
         )
         LogCollector.add(
             level = "I",
             tag = "Diagnostics",
+<<<<<<< HEAD
 <<<<<<< HEAD
             message = "app=${BuildConfig.VERSION_NAME}(${BuildConfig.VERSION_CODE}), " +
                 "build=${BuildConfig.BUILD_COMMIT_SHA.take(12)}, debug=${BuildConfig.DEBUG}",
@@ -567,6 +606,8 @@ object Logger {
                 "densityDpi=${configuration.densityDpi}, memoryClassMb=${activityManager?.memoryClass}, " +
                 "lowRam=${activityManager?.isLowRamDevice}",
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             message = "环境信息：版本=${BuildConfig.VERSION_NAME}(${BuildConfig.VERSION_CODE}) · " +
                 "构建=${BuildConfig.BUILD_TYPE}/${BuildConfig.BUILD_COMMIT_SHA.take(12)} · " +
                 "设备=${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} · " +
@@ -574,7 +615,10 @@ object Logger {
                 "架构=${android.os.Build.SUPPORTED_ABIS.joinToString()} · 语言=${configuration.locales[0]} · " +
                 "DPI=${configuration.densityDpi} · 应用内存上限=${activityManager?.memoryClass}MB · " +
                 "低内存设备=${if (activityManager?.isLowRamDevice == true) "是" else "否"}",
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             persistToDisk = true,
         )
     }
@@ -788,8 +832,11 @@ private object LogRedactionPatterns {
     val email = Regex("[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}")
     val ipv4 = Regex("\\b\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\b")
 <<<<<<< HEAD
+<<<<<<< HEAD
     val ipv6 = Regex("\\b[0-9a-fA-F:]{15,}\\b")
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val ipv6 = Regex(
         "(?<![0-9A-Za-z:])(" +
             "(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}" +
@@ -807,7 +854,10 @@ private object LogRedactionPatterns {
     val wbiRid = Regex("(?i)\\bw_rid([=:]\\s*)[0-9a-fA-F]{16,}")
     val kvAid = Regex("\\baid([=:]\\s*)\\d{4,}")
     val kvTitle = Regex("(?<![A-Za-z0-9_])title=(?!\\*\\*)[^,\\n\\r&]{3,}")
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val mac = Regex("([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}")
     val androidDataPath = Regex("/data/user/\\d+/[^/]+/")
     val androidStoragePath = Regex("/storage/emulated/\\d+/")
@@ -976,21 +1026,31 @@ object LogCollector {
         var hexColonRun = 0
         var maxHexColonRun = 0
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         var colonCount = 0
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        var colonCount = 0
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         for (i in 0 until message.length) {
             val c = message[i]
             when (c) {
                 '=' -> hasEquals = true
 <<<<<<< HEAD
+<<<<<<< HEAD
                 ':' -> hasColon = true
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 ':' -> {
                     hasColon = true
                     colonCount++
                 }
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 '"' -> hasQuote = true
                 '@' -> hasAt = true
                 '.' -> hasDot = true
@@ -1102,9 +1162,12 @@ object LogCollector {
             }
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (maxHexColonRun >= 15) {
             sanitized = sanitized.replace(LogRedactionPatterns.ipv6, "***:***:***")
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         if (hasColon && colonCount >= 2 && maxHexColonRun >= 4) {
             sanitized = sanitized.replace(LogRedactionPatterns.ipv6, "[IPv6已脱敏]")
         }
@@ -1113,7 +1176,10 @@ object LogCollector {
         }
         if (hasKeySep && sanitized.contains("w_rid", ignoreCase = true)) {
             sanitized = sanitized.replace(LogRedactionPatterns.wbiRid, "w_rid$1***")
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
 
         // ========== MAC 地址脱敏 ==========
@@ -1167,11 +1233,17 @@ object LogCollector {
                 sanitized = sanitized.replace(LogRedactionPatterns.avid, "av***")
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             if (hasKeySep) {
                 sanitized = sanitized.replace(LogRedactionPatterns.kvAid, "aid$1***")
             }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            if (hasKeySep) {
+                sanitized = sanitized.replace(LogRedactionPatterns.kvAid, "aid$1***")
+            }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             if (hasJsonKv) {
                 sanitized = sanitized.replace(LogRedactionPatterns.jsonAid, "\"aid\":***")
             }
@@ -1221,13 +1293,19 @@ object LogCollector {
                 "video_title=${title.take(2)}***"
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             sanitized = sanitized.replace(LogRedactionPatterns.kvTitle) {
                 val title = it.value.substringAfter("=")
                 if (title.equals("null", ignoreCase = true) || title.startsWith("***")) it.value
                 else "title=${title.take(2)}***"
             }
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
         if (hasJsonKv) {
             sanitized = sanitized.replace(LogRedactionPatterns.jsonTitle) {
@@ -1383,6 +1461,7 @@ object LogCollector {
         diskWriter.execute {
             try {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val persistedEntries = listOf(
                     resolveBasicLogFile(context.filesDir),
                     resolveRuntimeLogFile(context.filesDir),
@@ -1390,6 +1469,8 @@ object LogCollector {
                     runCatching { if (file.isFile) file.readLines() else emptyList() }
                         .getOrDefault(emptyList())
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val basicFile = resolveBasicLogFile(context.filesDir)
                 val runtimeFile = resolveRuntimeLogFile(context.filesDir)
                 val persistedLogTruncated =
@@ -1399,7 +1480,10 @@ object LogCollector {
                     runCatching { if (file.isFile) file.readLines() else emptyList() }
                         .getOrDefault(emptyList())
                         .let(::dropLeadingOrphanedLogLines)
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         .let(::groupDiagnosticLogLines)
                 }
                 val logEntries = mergeDiagnosticLogEntries(
@@ -1442,6 +1526,7 @@ object LogCollector {
                     return@execute
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val content = buildString {
                     appendLine("BiliPai 诊断日志")
                     appendLine("导出时间: ${dateFormat.format(exportedAt)}")
@@ -1473,6 +1558,8 @@ object LogCollector {
                     logEntries.forEach { appendLine(sanitizeMessage(it)) }
                 }
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val content = buildDiagnosticExportContent(
                     exportedAtText = dateFormat.format(exportedAt),
                     appVersionName = BuildConfig.VERSION_NAME,
@@ -1493,7 +1580,10 @@ object LogCollector {
                     profilingArtifactCount = retainedProfiles.size,
                     persistedLogTruncated = persistedLogTruncated,
                 )
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val fileName = "bilipai_log_${exportStamp}.txt"
                 val savedPath = saveToExternalDownload(context, fileName, content)
                 val shareFile = File(shareCacheDir, fileName).apply { writeText(content) }

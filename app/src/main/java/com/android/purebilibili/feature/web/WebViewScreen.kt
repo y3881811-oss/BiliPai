@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.flow.first
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -21,6 +22,9 @@ import kotlinx.coroutines.flow.first
 =======
 import kotlinx.coroutines.flow.first
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import kotlinx.coroutines.flow.first
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.mutableIntStateOf
@@ -188,6 +192,7 @@ fun WebViewScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         LaunchedEffect(active, launchRequest) {
             if (!active || launched) return@LaunchedEffect
 =======
@@ -195,6 +200,8 @@ fun WebViewScreen(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val annualReport = isAnnualReportUrl(url)
         val transition = com.android.purebilibili.core.ui.LocalVideoDetailNavigationTransitionScope.current
         LaunchedEffect(active, launchRequest) {
@@ -205,11 +212,14 @@ fun WebViewScreen(
             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val component = if (sheetHeightFraction == null) {
                 IsolatedWebBrowserActivity::class.java
             } else IsolatedWebSheetActivity::class.java
@@ -230,11 +240,14 @@ fun WebViewScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 if (annualReport) {
                     val session = com.android.purebilibili.core.store.TokenManager.accountIdentity.value
                     putExtra(WebHostBridgeProvider.REPORT_MID, session.mid ?: 0L)
@@ -242,11 +255,14 @@ fun WebViewScreen(
                 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 putExtra(EXTRA_TITLE, title)
                 putExtra(EXTRA_MOBILE_UA, mobileUserAgent)
                 putExtra(EXTRA_DARK_THEME, darkTheme)
@@ -271,6 +287,7 @@ fun WebViewScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 launcher.launch(intent)
 =======
                 if (annualReport) {
@@ -287,6 +304,11 @@ fun WebViewScreen(
                     launcher.launch(intent, androidx.core.app.ActivityOptionsCompat.makeCustomAnimation(context, 0, 0))
                 } else launcher.launch(intent)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                if (annualReport) {
+                    launcher.launch(intent, androidx.core.app.ActivityOptionsCompat.makeCustomAnimation(context, 0, 0))
+                } else launcher.launch(intent)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             } catch (_: android.content.ActivityNotFoundException) {
                 if (sheetHost != null) WebSheetWindows.remove(sheetHost, sheetToken)
                 launched = false
@@ -300,6 +322,7 @@ fun WebViewScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 if (annualReport) AppText(stringResource(R.string.annual_report_title), color = text)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -309,6 +332,9 @@ fun WebViewScreen(
 =======
                 if (annualReport) AppText(stringResource(R.string.annual_report_title), color = text)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                if (annualReport) AppText(stringResource(R.string.annual_report_title), color = text)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 if (active && !launched && resumeUrl != null) {
                     AppTextButton(onClick = { launchRequest++ }) {
                         AppText(stringResource(R.string.w15_web_open_orig))

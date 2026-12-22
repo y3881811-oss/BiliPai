@@ -374,6 +374,26 @@ class RuntimeVisualGuardTrackerTest {
         assertEquals(MotionTier.Enhanced, tracker.decision.value.effectiveMotionTier)
     }
 
+<<<<<<< HEAD
+=======
+    @Test
+    fun lowEndDeviceEnforcesLowBlurBudgetOnlyWhileGuardIsEnabled() {
+        val tracker = RuntimeVisualGuardTracker(baseTier = MotionTier.Normal, enabled = true)
+
+        tracker.setLowEndDevice(true)
+        assertTrue(tracker.decision.value.forceLowBlurBudget)
+        assertEquals(MotionTier.Reduced, tracker.decision.value.effectiveMotionTier)
+
+        tracker.setEnabled(false)
+        assertFalse(tracker.decision.value.forceLowBlurBudget)
+        assertEquals(MotionTier.Normal, tracker.decision.value.effectiveMotionTier)
+
+        tracker.setEnabled(true)
+        assertTrue(tracker.decision.value.forceLowBlurBudget)
+        assertEquals(MotionTier.Reduced, tracker.decision.value.effectiveMotionTier)
+    }
+
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private fun RuntimeVisualGuardTracker.finishWindow(
         totalFrames: Int,
         jankyFrames: Int,

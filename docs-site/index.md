@@ -12,6 +12,7 @@ hero:
     - theme: alt
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
       text: "浏览六大成品食谱"
 =======
       text: "浏览八个成品食谱"
@@ -19,6 +20,9 @@ hero:
 =======
       text: "浏览八个成品食谱"
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+      text: "浏览八个成品食谱"
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
       link: /cookbook/
     - theme: alt
       text: "获取 AI 上下文 (llms-full)"
@@ -80,6 +84,7 @@ hero:
   <div class="bpx-section-eyebrow">Starter Cookbook · 成品样板库</div>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   <h2 class="bpx-section-heading">六大明星成品食谱</h2>
 =======
   <h2 class="bpx-section-heading">八个明星成品食谱</h2>
@@ -87,6 +92,9 @@ hero:
 =======
   <h2 class="bpx-section-heading">八个明星成品食谱</h2>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+  <h2 class="bpx-section-heading">八个明星成品食谱</h2>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
   <p class="bpx-section-lead">每一道食谱都是完整可运行的 <code>.bpx</code> 实战样板。点开即可在工坊修改参数生成你的专属二维码，或复制 AI 改写模板衍生新玩法。</p>
 
   <CookbookGrid />

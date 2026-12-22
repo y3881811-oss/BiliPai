@@ -14,6 +14,7 @@ class VideoDetailLayoutModePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun inheritedFullscreenUsesTargetVideoOrientationForAllFourDirectionPairs() {
 =======
     fun inheritedFullscreenFollowsTargetVideoForAllFourDirectionPairsInAutoMode() {
@@ -24,6 +25,9 @@ class VideoDetailLayoutModePolicyTest {
 =======
     fun inheritedFullscreenFollowsTargetVideoForAllFourDirectionPairsInAutoMode() {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    fun inheritedFullscreenFollowsTargetVideoForAllFourDirectionPairsInAutoMode() {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         for (sourceVertical in listOf(false, true)) {
             for (targetVertical in listOf(false, true)) {
                 assertEquals(
@@ -1363,6 +1367,7 @@ class VideoDetailLayoutModePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun phoneEnterOrientationPolicy_autoMode_usesVideoDirection() {
 =======
     fun phoneEnterOrientationPolicy_autoMode_followsVideoOrientation() {
@@ -1373,6 +1378,9 @@ class VideoDetailLayoutModePolicyTest {
 =======
     fun phoneEnterOrientationPolicy_autoMode_followsVideoOrientation() {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    fun phoneEnterOrientationPolicy_autoMode_followsVideoOrientation() {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertEquals(
             ActivityInfo.SCREEN_ORIENTATION_PORTRAIT,
             resolvePhoneFullscreenEnterOrientation(

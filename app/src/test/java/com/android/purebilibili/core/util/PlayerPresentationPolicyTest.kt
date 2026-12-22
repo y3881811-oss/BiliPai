@@ -191,6 +191,7 @@ class PlayerPresentationPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -198,6 +199,8 @@ class PlayerPresentationPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `clamshell foldable tabletop posture uses in-window manual fullscreen instead of orientation lock`() {
         val displayContext = resolveAppDisplayContext(
             AppDisplayContextInput(
@@ -243,6 +246,7 @@ class PlayerPresentationPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -250,6 +254,8 @@ class PlayerPresentationPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `ordinary landscape phone still auto-generates fullscreen`() {
         val displayContext = resolveAppDisplayContext(
             AppDisplayContextInput(
@@ -445,6 +451,7 @@ class PlayerPresentationPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             hasCurrentFoldingFeature = false,
             hasHingeAngleSensor = false,
 =======
@@ -453,6 +460,8 @@ class PlayerPresentationPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         )
         val landscapeDetail = resolvePlayerPresentationPolicy(
             displayContext = phoneDisplay,
@@ -489,6 +498,7 @@ class PlayerPresentationPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             hasCurrentFoldingFeature = false,
             hasHingeAngleSensor = false,
 =======
@@ -497,6 +507,8 @@ class PlayerPresentationPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         )
         val presentation = resolvePlayerPresentationPolicy(
             displayContext = phoneDisplay,

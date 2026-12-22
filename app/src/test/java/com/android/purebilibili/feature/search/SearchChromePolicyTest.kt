@@ -53,6 +53,7 @@ class SearchChromePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             Color.White.copy(alpha = 0.96f),
 =======
             com.android.purebilibili.core.ui.resolveGlobalWallpaperProtectiveColor(Color.White),
@@ -63,6 +64,9 @@ class SearchChromePolicyTest {
 =======
             com.android.purebilibili.core.ui.resolveGlobalWallpaperProtectiveColor(Color.White),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            com.android.purebilibili.core.ui.resolveGlobalWallpaperProtectiveColor(Color.White),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             resolveSearchTopBarHeaderColor(
                 surfaceColor = Color.White,
                 backgroundAlpha = 0.96f,
@@ -73,11 +77,14 @@ class SearchChromePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertEquals(
             com.android.purebilibili.core.ui.resolveGlobalWallpaperProtectiveColor(Color.Black),
             resolveSearchTopBarHeaderColor(
@@ -89,11 +96,14 @@ class SearchChromePolicyTest {
         )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     @Test

@@ -12,6 +12,7 @@ internal class HomeImageRevealState {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private val progress = Animatable(0f)
 =======
     private val progress by lazy(LazyThreadSafetyMode.NONE) { Animatable(0f) }
@@ -22,6 +23,9 @@ internal class HomeImageRevealState {
 =======
     private val progress by lazy(LazyThreadSafetyMode.NONE) { Animatable(0f) }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    private val progress by lazy(LazyThreadSafetyMode.NONE) { Animatable(0f) }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private var receivedResult = false
     var pending by mutableStateOf(false)
         private set

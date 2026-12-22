@@ -14,8 +14,12 @@ internal object BuiltinPluginIds {
     const val FEED_FILTER = "bilipai_feed_filter"
     const val SUBSCRIPTION_FEED = "subscription_feed"
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     const val SETTINGS_ASSISTANT = "settings_assistant"
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    const val SETTINGS_ASSISTANT = "settings_assistant"
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     const val GAMEPAD_CONTROL = "gamepad_control"
 }

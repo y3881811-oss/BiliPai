@@ -115,12 +115,15 @@ internal fun resolveVideoDetailNativeInfoCrop(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (recordedInfoBounds != null) return recordedInfoBounds
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     if (recordedInfoBounds != null && recordedInfoBounds.width > 1f && recordedInfoBounds.height > 1f) {
         return recordedInfoBounds
     }
@@ -129,11 +132,14 @@ internal fun resolveVideoDetailNativeInfoCrop(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val scaleX = layerSize.width / sourceCardSize.width
     val scaleY = layerSize.height / sourceCardSize.height
     return Rect(
@@ -512,6 +518,7 @@ internal fun BoxScope.VideoDetailReturnSourceCardChrome(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 if (CardPositionManager.nativeVideoCardLayerFor(sourceChromeSnapshot) !== nativeCardLayer) {
 =======
                 if (CardPositionManager.nativeVideoCardLayerFor(sourceChromeSnapshot) !== nativeCardLayer ||
@@ -528,6 +535,11 @@ internal fun BoxScope.VideoDetailReturnSourceCardChrome(
                     crop.width <= 1f || crop.height <= 1f
                 ) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                if (CardPositionManager.nativeVideoCardLayerFor(sourceChromeSnapshot) !== nativeCardLayer ||
+                    crop.width <= 1f || crop.height <= 1f
+                ) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     return@drawWithContent
                 }
                 clipRect(left = horizontalInfoClipLeftPx().coerceAtMost(size.width)) {
@@ -889,6 +901,7 @@ private fun BoxScope.LandingCoverChrome(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             keepStatsAtBottom = presentation.keepStatsAtBottom,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -898,6 +911,9 @@ private fun BoxScope.LandingCoverChrome(
 =======
             keepStatsAtBottom = presentation.keepStatsAtBottom,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            keepStatsAtBottom = presentation.keepStatsAtBottom,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             playText = model.viewText.takeIf { presentation.showStatsOnCover }.orEmpty(),
             danmakuText = model.danmakuText.takeIf { presentation.showStatsOnCover }.orEmpty(),
             textStyle = feedContentTypography().coverBadge.merge(overlayStyle),
@@ -1231,6 +1247,7 @@ internal fun VideoDetailPhoneReturnCoverChrome(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     modifier: Modifier,
 ) {
     if (
@@ -1239,6 +1256,8 @@ internal fun VideoDetailPhoneReturnCoverChrome(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     isCommittedCardReturn: Boolean,
     modifier: Modifier,
 ) {
@@ -1247,11 +1266,14 @@ internal fun VideoDetailPhoneReturnCoverChrome(
         (phase == VideoCardTransitionBackgroundPhase.OPENING || isCommittedCardReturn) &&
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         miuixVisualAssetsActive &&
         shouldDrawFlyingReconstructedSourceChrome(
             phase = videoCardDepthBackgroundState.phaseProvider(),
@@ -1326,11 +1348,14 @@ internal fun BoxScope.VideoDetailPhoneReturnSourceCardChrome(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         (
             videoCardDepthBackgroundState.phaseProvider() ==
                 VideoCardTransitionBackgroundPhase.OPENING ||
@@ -1338,11 +1363,14 @@ internal fun BoxScope.VideoDetailPhoneReturnSourceCardChrome(
             ) &&
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         miuixVisualAssetsActive &&
         miuixCardTransitionState.enabled &&
         !suppressPhoneDetailBodyForDirectPortrait &&

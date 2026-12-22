@@ -86,6 +86,7 @@ private fun realtimeCoveredBlurTransition(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             return transformed.navigationBlurBlend {
 =======
             return transformed.navigationBlurBlend(freezeOpaqueSource = true) {
@@ -96,13 +97,25 @@ private fun realtimeCoveredBlurTransition(
 =======
             return transformed.navigationBlurBlend(freezeOpaqueSource = true) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            return transformed.navigationBlurBlend(
+                freezeOpaqueSource = true,
+                isSettledCoveredProvider = {
+                    !scope.isRunning && scope.relativeDepth.isFinite() && scope.relativeDepth >= 1f
+                },
+            ) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val progress = if (scope.gesture != null || scope.settle != null) {
                     val coveredDepth = if (progressControlEnabled && scope.relativeDepth > 0f) {
                         resolveMiuixPredictiveBackCoveredDepth(scope, maxPreviewFraction)
                     } else scope.relativeDepth
                     resolveMiuixNavCoveredBlurProgress(coveredDepth)
                 } else 0f
+<<<<<<< HEAD
                 resolveQuantizedNavigationBlurBlendFrame(
+=======
+                resolveMiuixNavCoveredBlurFrame(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     progress = progress,
                     density = scope.density.density,
                     motionTier = motionTierProvider(),
@@ -113,6 +126,26 @@ private fun realtimeCoveredBlurTransition(
     }
 }
 
+<<<<<<< HEAD
+=======
+internal fun resolveMiuixNavCoveredBlurFrame(
+    progress: Float,
+    density: Float,
+    motionTier: MotionTier = MotionTier.Normal,
+    isLightBackground: Boolean = false,
+    sdkInt: Int = android.os.Build.VERSION.SDK_INT,
+): com.android.purebilibili.core.ui.transition.NavigationBlurBlendFrame =
+    resolveQuantizedNavigationBlurBlendFrame(
+        progress = progress,
+        density = density,
+        motionTier = motionTier,
+        isLightBackground = isLightBackground,
+        sdkInt = sdkInt,
+        // 侧滑手势与松手回弹全程采用 0.5px 细步长，避免 2dp 阶梯跳档与 6px 尾段文字重影。
+        fineRadiusSteps = true,
+    )
+
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** Depth 0 is fully revealed; depth 1 is fully covered by the current page. */
 internal fun resolveMiuixNavCoveredBlurProgress(relativeDepth: Float): Float {
     if (!relativeDepth.isFinite()) return 0f

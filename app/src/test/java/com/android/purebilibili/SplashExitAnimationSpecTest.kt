@@ -13,6 +13,7 @@ class SplashExitAnimationSpecTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(1.12f, splashExitScaleEnd(), 0.001f)
         assertEquals(24f, splashExitBlurRadiusEnd(), 0.001f)
 =======
@@ -20,6 +21,8 @@ class SplashExitAnimationSpecTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertEquals(splashExitBlurRadiusPx(112) * 2, splashExitBlurRadiusPx(224), 0.001f)
     }
 
@@ -37,11 +40,14 @@ class SplashExitAnimationSpecTest {
         assertEquals(1f, splashFlightDistance(1f), 0.001f)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     @Test

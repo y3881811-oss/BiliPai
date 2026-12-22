@@ -37,6 +37,12 @@ internal class RuntimeVisualGuardTracker(
     @Volatile
     private var thermalTier: DeviceThermalTier = DeviceThermalTier.NORMAL
 
+<<<<<<< HEAD
+=======
+    @Volatile
+    private var lowEndDevice: Boolean = false
+
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private val _decision = MutableStateFlow(normalDecision())
     val decision: StateFlow<RuntimeVisualGuardDecision> = _decision.asStateFlow()
 
@@ -94,6 +100,16 @@ internal class RuntimeVisualGuardTracker(
         publish()
     }
 
+<<<<<<< HEAD
+=======
+    /** 标记老旧 / 低端硬件基线：视觉守卫开启时直接以低模糊预算起步，无需等连续掉帧才降档。 */
+    fun setLowEndDevice(value: Boolean) {
+        if (lowEndDevice == value) return
+        lowEndDevice = value
+        publish()
+    }
+
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     /** 仅切换会话所有权并清空采样窗口，保留降级记账（给需要跨会话保持降级的调用方）。 */
     fun activateSession(session: Any) {
         if (activeSession === session) return
@@ -394,11 +410,26 @@ internal class RuntimeVisualGuardTracker(
             }
             mergeRuntimeVisualGuardDecisions(downgradedDecisions, baseTier)
         }
+<<<<<<< HEAD
         val next = applyThermalTierToVisualGuardDecision(
+=======
+        val thermalAdjusted = applyThermalTierToVisualGuardDecision(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             jankDecision = merged,
             thermalTier = thermalTier,
             enabled = enabled,
         )
+<<<<<<< HEAD
+=======
+        val next = if (lowEndDevice) {
+            thermalAdjusted.copy(
+                effectiveMotionTier = MotionTier.Reduced,
+                forceLowBlurBudget = true,
+            )
+        } else {
+            thermalAdjusted
+        }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         if (_decision.value != next) {
             _decision.value = next
         }

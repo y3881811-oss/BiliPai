@@ -664,6 +664,7 @@ class SpaceDynamicLoadPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                     isUpowerExclusive = true,
                                     isUpowerExclusiveWithQa = true,
@@ -676,6 +677,10 @@ class SpaceDynamicLoadPolicyTest {
                                     isUpowerExclusive = true,
                                     isUpowerExclusiveWithQa = true,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                    isUpowerExclusive = true,
+                                    isUpowerExclusiveWithQa = true,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                     elecArcType = 1
                                 )
                             )
@@ -692,6 +697,7 @@ class SpaceDynamicLoadPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         assertEquals(true, archive?.isUpowerExclusive)
         assertEquals(true, archive?.isUpowerExclusiveWithQa)
@@ -704,6 +710,10 @@ class SpaceDynamicLoadPolicyTest {
         assertEquals(true, archive?.isUpowerExclusive)
         assertEquals(true, archive?.isUpowerExclusiveWithQa)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        assertEquals(true, archive?.isUpowerExclusive)
+        assertEquals(true, archive?.isUpowerExclusiveWithQa)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertEquals(1, archive?.elecArcType)
         assertEquals("充电专属", archive?.let(::resolveDynamicArchiveBadgeLabel))
     }

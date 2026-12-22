@@ -38,6 +38,7 @@ internal suspend fun warmHomeCardCoverTint(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isCurrent: () -> Boolean = { true },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -47,6 +48,9 @@ internal suspend fun warmHomeCardCoverTint(
 =======
     isCurrent: () -> Boolean = { true },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    isCurrent: () -> Boolean = { true },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ): Color? {
     if (cacheKey.isBlank() || coverUrl.isBlank()) return null
     return try {
@@ -54,6 +58,7 @@ internal suspend fun warmHomeCardCoverTint(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             if (!isCurrent()) return@backgroundLocalWork null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -63,6 +68,9 @@ internal suspend fun warmHomeCardCoverTint(
 =======
             if (!isCurrent()) return@backgroundLocalWork null
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            if (!isCurrent()) return@backgroundLocalWork null
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             VideoCardCoverColorStore.extractColor(
                 context = context,
                 cacheKey = cacheKey,

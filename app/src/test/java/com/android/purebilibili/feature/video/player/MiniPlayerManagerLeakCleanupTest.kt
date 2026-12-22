@@ -26,11 +26,14 @@ import io.mockk.verify
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -38,11 +41,14 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -54,6 +60,7 @@ import kotlin.test.assertTrue
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 @OptIn(ExperimentalCoroutinesApi::class)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -63,6 +70,9 @@ import kotlin.test.assertTrue
 =======
 @OptIn(ExperimentalCoroutinesApi::class)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+@OptIn(ExperimentalCoroutinesApi::class)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 class MiniPlayerManagerLeakCleanupTest {
 
     @BeforeTest
@@ -70,6 +80,7 @@ class MiniPlayerManagerLeakCleanupTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         Dispatchers.setMain(UnconfinedTestDispatcher())
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -79,6 +90,9 @@ class MiniPlayerManagerLeakCleanupTest {
 =======
         Dispatchers.setMain(UnconfinedTestDispatcher())
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         mockkObject(PlaybackWidgetProvider.Companion)
         every { PlaybackWidgetProvider.requestUpdate(any()) } returns Unit
     }
@@ -89,11 +103,14 @@ class MiniPlayerManagerLeakCleanupTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         Dispatchers.resetMain()
     }
 
@@ -152,11 +169,14 @@ class MiniPlayerManagerLeakCleanupTest {
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     @Test
@@ -376,11 +396,14 @@ class MiniPlayerManagerLeakCleanupTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     @Test
     fun `navigation exit offloads widget update and notification stop IPC off caller thread`() {
         mockkStatic(ContextCompat::class)
@@ -431,11 +454,14 @@ class MiniPlayerManagerLeakCleanupTest {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private fun newMiniPlayerManager(context: Context): MiniPlayerManager {
         val constructor = MiniPlayerManager::class.java.getDeclaredConstructor(Context::class.java)
         constructor.isAccessible = true

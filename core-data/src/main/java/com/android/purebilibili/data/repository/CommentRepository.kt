@@ -1085,6 +1085,7 @@ object CommentRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val map = mutableMapOf<String, String>()
         // 默认表情
         map["[doge]"] = "http://i0.hdslb.com/bfs/emote/6f8743c3c13009f4705307b2750e32f5068225e3.png"
@@ -1099,6 +1100,9 @@ object CommentRepository {
 =======
         val map = DEFAULT_COMMENT_EMOTES.toMutableMap()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        val map = DEFAULT_COMMENT_EMOTES.toMutableMap()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         getEmotePackages().getOrNull()?.forEach { pkg ->
             pkg.emote?.forEach { emote -> map[emote.text] = emote.url }
         }

@@ -40,6 +40,7 @@ import androidx.compose.ui.platform.LocalContext
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -49,6 +50,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -112,6 +116,7 @@ internal fun DynamicDateTimeDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(enabled = !hourScrolling && !minuteScrolling, onClick = {
 =======
             AppDialogAction(enabled = !hourScrolling && !minuteScrolling, onClick = {
@@ -122,6 +127,9 @@ internal fun DynamicDateTimeDialog(
 =======
             AppDialogAction(enabled = !hourScrolling && !minuteScrolling, onClick = {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            AppDialogAction(enabled = !hourScrolling && !minuteScrolling, onClick = {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val y = year.toIntOrNull()
                 val m = month.toIntOrNull()
                 val d = day.toIntOrNull()
@@ -138,6 +146,7 @@ internal fun DynamicDateTimeDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         dismissButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w11_cancel)) } },
 =======
         dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w11_cancel)) } },
@@ -148,5 +157,8 @@ internal fun DynamicDateTimeDialog(
 =======
         dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w11_cancel)) } },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w11_cancel)) } },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     )
 }

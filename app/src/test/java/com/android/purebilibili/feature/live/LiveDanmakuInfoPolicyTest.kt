@@ -14,6 +14,7 @@ class LiveDanmakuInfoPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun `copied message retains emote medal reply and unknown source fields`() {
         val source = Json.parseToJsonElement("""{"text":"文字[表情]","new_field":{"value":42}}""").jsonObject
 =======
@@ -25,6 +26,9 @@ class LiveDanmakuInfoPolicyTest {
 =======
     fun `copied message retains emote medal reply and report fields`() {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    fun `copied message retains emote medal reply and report fields`() {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val emote = parseLiveMessageEmote(Json.parseToJsonElement("""{
             "url":"https://emote","width":90,"height":45,"emoticon_unique":"official_1","future_flag":1
         }""").jsonObject)!!
@@ -33,6 +37,7 @@ class LiveDanmakuInfoPolicyTest {
         }""").jsonObject)!!
         val info = Json.parseToJsonElement(encodeLiveDanmakuInfo(LiveDanmakuItem(
             text = "文字[表情]", uid = 42L, uname = "用户", emoticon = emote,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -46,12 +51,16 @@ class LiveDanmakuInfoPolicyTest {
 =======
             inlineEmotes = mapOf("[表情]" to emote), medal = medal,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            inlineEmotes = mapOf("[表情]" to emote), medal = medal,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             replyToUid = 7L, replyToName = "回复对象", idStr = "message-id", reportTs = 1L, reportSign = "ct",
         ))).jsonObject
         assertEquals("official_1", info["emoticon"]?.jsonObject?.get("unique")?.jsonPrimitive?.content)
         assertEquals("1", info["inlineEmotes"]?.jsonObject?.get("[表情]")?.jsonObject?.get("rawInfo")?.jsonObject?.get("future_flag")?.jsonPrimitive?.content)
         assertEquals("勋章", info["medal"]?.jsonObject?.get("name")?.jsonPrimitive?.content)
         assertEquals("7", info["replyToUid"]?.jsonPrimitive?.content)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -65,6 +74,9 @@ class LiveDanmakuInfoPolicyTest {
 =======
         assertEquals("message-id", info["idStr"]?.jsonPrimitive?.content)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        assertEquals("message-id", info["idStr"]?.jsonPrimitive?.content)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertNotNull(info["reportSign"])
     }
 }

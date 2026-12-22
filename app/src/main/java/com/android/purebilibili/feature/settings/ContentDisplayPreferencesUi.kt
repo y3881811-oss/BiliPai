@@ -33,6 +33,7 @@ internal object ContentDisplaySetting {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     const val PROFILE_SPACE_PULL_EXPAND_FULL_IMAGE = "appearance.profile_space_pull_expand_full_image"
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -42,6 +43,9 @@ internal object ContentDisplaySetting {
 =======
     const val PROFILE_SPACE_PULL_EXPAND_FULL_IMAGE = "appearance.profile_space_pull_expand_full_image"
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    const val PROFILE_SPACE_PULL_EXPAND_FULL_IMAGE = "appearance.profile_space_pull_expand_full_image"
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     const val SCROLL_FEEDBACK = "animation.scroll_feedback_preset"
     const val REMEMBER_PLAYER_ADJUSTMENTS = "playback.remember_player_adjustments"
     const val ROTATION_SENSITIVITY = "playback.rotation_sensitivity"
@@ -59,6 +63,7 @@ internal object ContentDisplaySetting {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         PROFILE_SPACE_PULL_EXPAND_FULL_IMAGE -> "主页下拉展开全图"
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -68,6 +73,9 @@ internal object ContentDisplaySetting {
 =======
         PROFILE_SPACE_PULL_EXPAND_FULL_IMAGE -> "主页下拉展开全图"
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        PROFILE_SPACE_PULL_EXPAND_FULL_IMAGE -> "主页下拉展开全图"
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         SCROLL_FEEDBACK -> localizedString(R.string.w16a_cd_spring_feedback, "滑动回弹手感")
         KEEP_RECOMMEND -> localizedString(R.string.w16a_cd_keep_rec, "刷新保留旧推荐")
         HOME_BACKGROUND_AUTO_REFRESH -> localizedString(R.string.w16a_cd_bg_refresh, "后台返回自动刷新")
@@ -91,6 +99,7 @@ internal object ContentDisplaySetting {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         ContentDisplayPreferences.DANMAKU_REFRESH_POWER_SAVING -> localizedString(R.string.w16a_cd_danmaku_refresh_power, "省电 · 60Hz")
 =======
         ContentDisplayPreferences.DANMAKU_REFRESH_POWER_SAVING -> localizedString(R.string.w16a_cd_danmaku_refresh_power, "省电 · 60 FPS")
@@ -101,6 +110,9 @@ internal object ContentDisplaySetting {
 =======
         ContentDisplayPreferences.DANMAKU_REFRESH_POWER_SAVING -> localizedString(R.string.w16a_cd_danmaku_refresh_power, "省电 · 60 FPS")
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        ContentDisplayPreferences.DANMAKU_REFRESH_POWER_SAVING -> localizedString(R.string.w16a_cd_danmaku_refresh_power, "省电 · 60 FPS")
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         ContentDisplayPreferences.DANMAKU_REFRESH_SMOOTH -> localizedString(R.string.w16a_cd_danmaku_refresh_smooth, "流畅 · 最高刷新率")
         else -> localizedString(R.string.w16a_cd_danmaku_refresh_auto, "自动")
     }
@@ -124,6 +136,7 @@ internal fun ContentImagePreferences(modifier: Modifier = Modifier) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val profileSpacePullExpandFullImage by remember(context) {
         ContentDisplayPreferences.profileSpacePullExpandFullImage(context)
@@ -139,6 +152,11 @@ internal fun ContentImagePreferences(modifier: Modifier = Modifier) {
         ContentDisplayPreferences.profileSpacePullExpandFullImage(context)
     }.collectAsStateWithLifecycle(initialValue = true)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val profileSpacePullExpandFullImage by remember(context) {
+        ContentDisplayPreferences.profileSpacePullExpandFullImage(context)
+    }.collectAsStateWithLifecycle(initialValue = true)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     AppPreferenceGroup(modifier = modifier) {
         SettingsItemAnchor(ContentDisplaySetting.LIST_QUALITY) {
             SettingsSingleChoicePreference(
@@ -189,11 +207,14 @@ internal fun ContentImagePreferences(modifier: Modifier = Modifier) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         AppPreferenceDivider()
         SettingsItemAnchor(ContentDisplaySetting.PROFILE_SPACE_PULL_EXPAND_FULL_IMAGE) {
             AppSwitchPreference(
@@ -210,11 +231,14 @@ internal fun ContentImagePreferences(modifier: Modifier = Modifier) {
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 }
 
@@ -308,6 +332,7 @@ internal fun PlayerDanmakuRefreshPreference(modifier: Modifier = Modifier) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 "弹幕滚动时的屏幕刷新率。自动和流畅使用当前分辨率的最高刷新率，省电固定 60Hz",
 =======
                 "自动根据弹幕密度和设备负载调整，省电将弹幕限制在每秒 60 帧以内，流畅优先使用最高刷新率。实际表现受屏幕设置和温控影响。",
@@ -318,6 +343,9 @@ internal fun PlayerDanmakuRefreshPreference(modifier: Modifier = Modifier) {
 =======
                 "自动根据弹幕密度和设备负载调整，省电将弹幕限制在每秒 60 帧以内，流畅优先使用最高刷新率。实际表现受屏幕设置和温控影响。",
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                "自动根据弹幕密度和设备负载调整，省电将弹幕限制在每秒 60 帧以内，流畅优先使用最高刷新率。实际表现受屏幕设置和温控影响。",
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             ),
             selectedValue = selected,
             options = listOf(
@@ -373,6 +401,7 @@ internal fun PlayerRotationSensitivityPreference(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     disabledSubtitle: String? = null,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -385,6 +414,9 @@ internal fun PlayerRotationSensitivityPreference(
 =======
     disabledSubtitle: String? = null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    disabledSubtitle: String? = null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -397,6 +429,7 @@ internal fun PlayerRotationSensitivityPreference(
             subtitle = if (enabled) {
                 localizedString(R.string.w16a_cd_rot_sens_desc, "稳重需转得更正，灵敏更早响应，标准沿用默认判断")
             } else {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -414,6 +447,9 @@ internal fun PlayerRotationSensitivityPreference(
 =======
                 disabledSubtitle ?: localizedString(R.string.w16a_cd_rot_sens_disabled, "开启“自动横竖屏切换”后生效")
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                disabledSubtitle ?: localizedString(R.string.w16a_cd_rot_sens_disabled, "开启“自动横竖屏切换”后生效")
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             },
             selectedValue = sensitivity,
             enabled = enabled,

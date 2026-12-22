@@ -9,6 +9,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+<<<<<<< HEAD
+=======
+import androidx.compose.foundation.layout.BoxWithConstraints
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -908,7 +912,13 @@ internal fun SubReplyDetailContent(
                 onRefresh = onRefresh,
                 modifier = Modifier.fillMaxSize(),
             ) {
+<<<<<<< HEAD
                 LazyColumn(
+=======
+                BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                    val maxThreadIndent = resolveMaxSubReplyThreadIndent(maxWidth)
+                    LazyColumn(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     state = listState,
                     modifier = listModifier
                         .fillMaxSize()
@@ -1100,6 +1110,10 @@ internal fun SubReplyDetailContent(
                                     }
                                 },
                                 modifier = Modifier.fillMaxWidth(),
+<<<<<<< HEAD
+=======
+                                maxIndent = maxThreadIndent,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                             ) { indent ->
                                 val itemMenuBindings = resolveSubReplyDetailRowBindings(
                                     item = item,
@@ -1145,7 +1159,11 @@ internal fun SubReplyDetailContent(
                                     onToggleTopClick = itemMenuBindings.onToggleTopClick,
                                     onAvatarClick = { onAvatarClick?.invoke(it) ?: Unit },
                                     enableAiFeedback = true,
+<<<<<<< HEAD
                                     threadReplyToName = threadRow?.takeIf { it.depth > MAX_SUB_REPLY_THREAD_INDENT }
+=======
+                                    threadReplyToName = threadRow?.takeIf { it.depth > maxThreadIndent }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                         ?.parentSourceIndex?.let { visibleReplies[it].member.uname },
                                     threadParentUnavailable = threadRow?.parentUnavailable == true,
                                     onConversationClick = if (shouldRenderSubReplyConversationAction(item, true)) {
@@ -1225,6 +1243,10 @@ internal fun SubReplyDetailContent(
                         }
                     }
                 }
+<<<<<<< HEAD
+=======
+                }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             }
         }
     }

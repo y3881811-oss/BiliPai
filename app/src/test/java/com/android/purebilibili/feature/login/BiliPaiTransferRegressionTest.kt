@@ -93,10 +93,13 @@ class BiliPaiTransferRegressionTest {
             )),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             kotlinPlugins = listOf(BiliPaiTransferredPackage("未授权包", "invalid package")),
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             bpxExtensions = listOf(
                 BiliPaiTransferredBpxExtension(
                     id = "community.transfer.unapproved",
@@ -106,9 +109,12 @@ class BiliPaiTransferRegressionTest {
                 )
             ),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         )
         val report = BiliPaiTransferContent.apply(context, payload)
         assertEquals(2, report.items.size)
@@ -116,12 +122,16 @@ class BiliPaiTransferRegressionTest {
         assertFalse(java.io.File(context.filesDir, "bilipai_js_plugins/packages/transfer.unapproved/plugin.js").exists())
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         assertFalse(java.io.File(context.filesDir, "bpx_extensions/community.transfer.unapproved.meta.json").exists())
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
         assertFalse(java.io.File(context.filesDir, "bpx_extensions/community.transfer.unapproved.meta.json").exists())
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        assertFalse(java.io.File(context.filesDir, "bpx_extensions/community.transfer.unapproved.meta.json").exists())
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     @Test
@@ -198,6 +208,7 @@ class BiliPaiTransferRegressionTest {
         val encodedQrs = BiliPaiTransferCodec.encodeEnvelopeQrs(envelope)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertTrue("Expected GZIP compression to keep chunk count compact, got ${encodedQrs.size}", encodedQrs.size <= 8)
 =======
         // With PREFERRED_CHUNK_DATA = 760, GZIP still keeps ~12KB JSON settings compact (~10 chunks vs ~30+ uncompressed)
@@ -207,6 +218,10 @@ class BiliPaiTransferRegressionTest {
         // With PREFERRED_CHUNK_DATA = 760, GZIP still keeps ~12KB JSON settings compact (~10 chunks vs ~30+ uncompressed)
         assertTrue("Expected GZIP compression to keep chunk count compact, got ${encodedQrs.size}", encodedQrs.size <= 12)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        // With PREFERRED_CHUNK_DATA = 760, GZIP still keeps ~12KB JSON settings compact (~10 chunks vs ~30+ uncompressed)
+        assertTrue("Expected GZIP compression to keep chunk count compact, got ${encodedQrs.size}", encodedQrs.size <= 12)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val decrypted = BiliPaiTransferCrypto.decryptPayload(receiver.private, request, envelope)
         assertEquals(payload, decrypted)
     }

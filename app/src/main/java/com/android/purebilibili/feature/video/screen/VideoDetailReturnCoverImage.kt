@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Path
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.graphics.drawscope.clipPath
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -32,6 +33,8 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.asImageBitmap
@@ -54,6 +57,7 @@ import coil3.request.ImageRequest
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
 import com.android.purebilibili.core.ui.components.LocalPageImageMemory
@@ -66,11 +70,16 @@ import com.android.purebilibili.core.ui.components.LocalPageImageMemory
 import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
 import com.android.purebilibili.core.ui.components.LocalPageImageMemory
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
+import com.android.purebilibili.core.ui.components.LocalPageImageMemory
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.components.rememberContentImageDimFilter
 import com.android.purebilibili.feature.video.LocalVideoDetailEntryCover
 import com.android.purebilibili.feature.video.ui.overlay.rememberVideoDetailOpeningCoverImage
 import kotlin.math.roundToInt
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -80,6 +89,8 @@ internal data class VideoDetailCoverDrawGeometry(val size: Size, val offset: Off
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal data class VideoDetailCoverDrawGeometry(val size: Size, val offset: Offset) {
     // 居中对齐会取整，只有四条边都被不透明像素覆盖，才可省去黑底和分组合成。
     fun coversViewport(viewport: Size, opaque: Boolean): Boolean =
@@ -88,11 +99,14 @@ internal data class VideoDetailCoverDrawGeometry(val size: Size, val offset: Off
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 /** Preserve center-crop as the aspect ratio changes; scaling a pre-cropped layer would stretch it. */
 internal fun resolveVideoDetailCoverDrawGeometry(
@@ -150,6 +164,7 @@ internal fun VideoDetailReturnCoverImage(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val painter = rememberAsyncImagePainter(
         model = resolvedRequest,
 =======
@@ -167,6 +182,11 @@ internal fun VideoDetailReturnCoverImage(
     val painter = rememberAsyncImagePainter(
         model = if (loadCover) resolvedRequest else null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val loadCover = LocalPageImageLoadingAllowed.current && !LocalPageImageMemory.current.released
+    val painter = rememberAsyncImagePainter(
+        model = if (loadCover) resolvedRequest else null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         contentScale = contentScale,
         onLoading = { loading ->
             val cachedCover = loading.painter as? BitmapPainter
@@ -174,6 +194,7 @@ internal fun VideoDetailReturnCoverImage(
             if (resolvedRequest.placeholderMemoryCacheKey != null && cachedCover != null &&
                 entryCover != null && entryCover.painter == null
             ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -187,6 +208,8 @@ internal fun VideoDetailReturnCoverImage(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 entryCover.retainCover(cachedCover)
             }
         },
@@ -194,11 +217,14 @@ internal fun VideoDetailReturnCoverImage(
             entryCover?.retainCover(success.painter, success.result.image)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             onDecoded()
             if (onCoverImageDecoded != null) {
                 val bitmap = (success.result.image as? BitmapImage)?.bitmap
@@ -206,6 +232,7 @@ internal fun VideoDetailReturnCoverImage(
             }
         },
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -219,6 +246,9 @@ internal fun VideoDetailReturnCoverImage(
 =======
     val painterState = painter.state.collectAsState()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val painterState = painter.state.collectAsState()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val path = remember { Path() }
     val groupPaint = remember { Paint() }
     val colorFilter = rememberContentImageDimFilter()
@@ -245,6 +275,7 @@ internal fun VideoDetailReturnCoverImage(
             val radius = if (landingLayout?.canRender == true) {
                 clipCornerDp.toPx() * progress.coerceIn(0f, 1f)
             } else 0f
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -289,6 +320,8 @@ internal fun VideoDetailReturnCoverImage(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val decoded = painterState.value as? AsyncImagePainter.State.Success
             val cover = decoded?.painter ?: entryCover?.painter ?: openingCover ?: painter
             val geometry = resolveVideoDetailCoverDrawGeometry(
@@ -329,11 +362,14 @@ internal fun VideoDetailReturnCoverImage(
                     canvas.restore()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 }
             }
         }
@@ -432,6 +468,7 @@ internal fun VideoDetailPhoneReturnCover(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             contentDescription = "cover",
 =======
             contentDescription = null,
@@ -442,6 +479,9 @@ internal fun VideoDetailPhoneReturnCover(
 =======
             contentDescription = null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            contentDescription = null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             onDecoded = onDecoded,
             onCoverImageDecoded = onCoverImageDecoded,
             landingLayout = phoneReturnGeometry.landingLayoutForMedia,

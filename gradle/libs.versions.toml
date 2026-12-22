@@ -1,10 +1,14 @@
 [versions]
 agp = "9.3.2"
 <<<<<<< HEAD
+<<<<<<< HEAD
 kotlin = "2.4.21"
 =======
 kotlin = "2.5.0"
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+kotlin = "2.5.0"
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 # AGP 9 兼容线：1.4.x 及以下与 AGP 9.2+ 不兼容，必须用 1.5.0+
 baselineprofile = "1.5.0"
 coreKtx = "1.19.0"
@@ -16,10 +20,14 @@ activityCompose = "1.13.0"
 composeBom = "2026.09.00"
 window = "1.5.1"
 <<<<<<< HEAD
+<<<<<<< HEAD
 miuix = "0.9.5-rc01"
 =======
 miuix = "0.9.5-rc06"
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+miuix = "0.9.5-rc06"
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -45,10 +53,14 @@ miuix-blur = { group = "top.yukonga.miuix.kmp", name = "miuix-blur-android", ver
 miuix-material = { group = "top.yukonga.miuix.kmp", name = "miuix-material-android", version.ref = "miuix" }
 miuix-squircle = { group = "top.yukonga.miuix.kmp", name = "miuix-squircle-android", version.ref = "miuix" }
 <<<<<<< HEAD
+<<<<<<< HEAD
 miuix-icons = { group = "top.yukonga.miuix.kmp", name = "miuix-icons-android", version.ref = "miuix" }
 =======
 miuix-icons = { group = "top.yukonga.miuix.kmp", name = "miuix-icons-symbol-android", version.ref = "miuix" }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+miuix-icons = { group = "top.yukonga.miuix.kmp", name = "miuix-icons-symbol-android", version.ref = "miuix" }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 # Navigation is bundled in :miuix-navigation to retain the video-return patches.
 
 [plugins]

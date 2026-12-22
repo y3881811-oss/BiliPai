@@ -12,9 +12,13 @@ internal enum class BiliPaiNavEntryContentRole {
     SETTINGS_CATEGORY,
     SETTINGS_SEARCH,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     SETTINGS_ASSISTANT,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    SETTINGS_ASSISTANT,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     PROCESS_MEMORY,
     PERFORMANCE_HISTORY,
     OPEN_SOURCE_LICENSES,
@@ -116,9 +120,13 @@ private fun resolveCoreNavEntryContentRole(key: BiliPaiNavKey): BiliPaiNavEntryC
     BiliPaiNavKey.Settings -> BiliPaiNavEntryContentRole.SETTINGS
     is BiliPaiNavKey.SettingsCategory -> BiliPaiNavEntryContentRole.SETTINGS_CATEGORY
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     BiliPaiNavKey.SettingsAssistant -> BiliPaiNavEntryContentRole.SETTINGS_ASSISTANT
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    BiliPaiNavKey.SettingsAssistant -> BiliPaiNavEntryContentRole.SETTINGS_ASSISTANT
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     BiliPaiNavKey.SettingsSearch -> BiliPaiNavEntryContentRole.SETTINGS_SEARCH
     BiliPaiNavKey.ProcessMemory -> BiliPaiNavEntryContentRole.PROCESS_MEMORY
     BiliPaiNavKey.PerformanceHistory -> BiliPaiNavEntryContentRole.PERFORMANCE_HISTORY
@@ -138,6 +146,7 @@ private fun resolveSettingsNavEntryContentRole(key: BiliPaiNavKey): BiliPaiNavEn
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     is BiliPaiNavKey.SettingsSection -> resolveSettingsNavEntryContentRole(key.detail.parent)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -147,6 +156,9 @@ private fun resolveSettingsNavEntryContentRole(key: BiliPaiNavKey): BiliPaiNavEn
 =======
     is BiliPaiNavKey.SettingsSection -> resolveSettingsNavEntryContentRole(key.detail.parent)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    is BiliPaiNavKey.SettingsSection -> resolveSettingsNavEntryContentRole(key.detail.parent)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     BiliPaiNavKey.AppearanceSettings -> BiliPaiNavEntryContentRole.APPEARANCE_SETTINGS
     BiliPaiNavKey.HomeSettings -> BiliPaiNavEntryContentRole.HOME_SETTINGS
     BiliPaiNavKey.IconSettings -> BiliPaiNavEntryContentRole.ICON_SETTINGS

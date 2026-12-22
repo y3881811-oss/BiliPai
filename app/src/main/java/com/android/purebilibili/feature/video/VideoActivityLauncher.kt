@@ -27,6 +27,7 @@ internal object VideoActivityLauncher {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private const val EXTRA_PARENT_SESSION = "video_parent_window_session"
     private val parentWindows = mutableMapOf<String, WeakReference<ComponentActivity>>()
     private val keepLandscapeBack = WeakHashMap<Activity, Boolean>()
@@ -35,6 +36,8 @@ internal object VideoActivityLauncher {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     internal const val EXTRA_ADJACENT_WINDOW = "video_adjacent_window"
     private const val EXTRA_PARENT_SESSION = "video_parent_window_session"
     private val parentWindows = mutableMapOf<String, WeakReference<ComponentActivity>>()
@@ -52,11 +55,14 @@ internal object VideoActivityLauncher {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     private fun parentWindowOf(activity: Activity): ComponentActivity? =
         activity.intent?.getStringExtra(EXTRA_PARENT_SESSION)?.let { parentWindows[it]?.get() }
@@ -104,6 +110,7 @@ internal object VideoActivityLauncher {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .addFlags(
                 Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT or
                     Intent.FLAG_ACTIVITY_NEW_TASK or
@@ -113,6 +120,8 @@ internal object VideoActivityLauncher {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .putExtra(EXTRA_ADJACENT_WINDOW, true)
             .addFlags(
                 Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT or
@@ -121,11 +130,14 @@ internal object VideoActivityLauncher {
                     Intent.FLAG_ACTIVITY_NO_USER_ACTION,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             )
     }
 
@@ -136,6 +148,7 @@ internal object VideoActivityLauncher {
         cid: Long = 0L,
         title: String = "",
         coverUrl: String = "",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -162,6 +175,8 @@ internal object VideoActivityLauncher {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         resumePositionMs: Long = 0L,
     ): Boolean {
         val trimmedBvid = bvid.trim()
@@ -226,11 +241,14 @@ internal object VideoActivityLauncher {
         else -> null
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     suspend fun open(

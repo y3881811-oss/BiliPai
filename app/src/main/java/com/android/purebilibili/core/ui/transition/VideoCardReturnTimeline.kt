@@ -733,6 +733,7 @@ internal fun shouldUseVideoCardLiveReturnMorph(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
      * 默认 true 与设置项默认一致。
 =======
      * 默认由常驻封面承接返回动画。
@@ -743,6 +744,9 @@ internal fun shouldUseVideoCardLiveReturnMorph(
 =======
      * 默认由常驻封面承接返回动画。
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+     * 默认由常驻封面承接返回动画。
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
      */
     liveSurfaceCardTransitionEnabled: Boolean = false,
     sourceLayout: VideoCardSourceLayout? = null,

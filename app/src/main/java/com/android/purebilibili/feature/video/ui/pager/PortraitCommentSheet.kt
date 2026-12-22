@@ -26,12 +26,16 @@ fun PortraitCommentSheet(
     preferEndSideSheet: Boolean = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
     bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ) {
     if (!active) return
 
@@ -64,11 +68,15 @@ fun PortraitCommentSheet(
         preferEndSideSheet = preferEndSideSheet,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         bpxVideoContextProvider = bpxVideoContextProvider,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
         bpxVideoContextProvider = bpxVideoContextProvider,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        bpxVideoContextProvider = bpxVideoContextProvider,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     )
 }

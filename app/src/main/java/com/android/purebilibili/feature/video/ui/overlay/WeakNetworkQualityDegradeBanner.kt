@@ -512,6 +512,12 @@ internal fun WeakNetworkDegradeOverlayHost(
             }
             activeBuffering = transition.trackingActiveBuffering
             val bucketLearningState = latestAdaptiveLearningState.stateFor(bucket)
+<<<<<<< HEAD
+=======
+            if (transition.warningMessage != null) {
+                com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
+            }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             if (transition.warningMessage != null &&
                 warningMessage.isBlank() &&
                 !isWeakNetworkPromptInCooldown(bucketLearningState, System.currentTimeMillis())
@@ -588,6 +594,10 @@ internal fun WeakNetworkDegradeOverlayHost(
             isNetworkAvailable = isDeviceNetworkAvailable(context),
         )
         if (frequentWarning != null) {
+<<<<<<< HEAD
+=======
+            com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val bucket = resolveActiveWeakNetworkBucket(context)
             activeNetworkBucket = bucket
             val bucketLearningState = latestAdaptiveLearningState.stateFor(bucket)
@@ -609,6 +619,10 @@ internal fun WeakNetworkDegradeOverlayHost(
             isNetworkAvailable = isDeviceNetworkAvailable(context),
         )
         if (longStallWarning != null) {
+<<<<<<< HEAD
+=======
+            com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val bucket = resolveActiveWeakNetworkBucket(context)
             activeNetworkBucket = bucket
             val bucketLearningState = latestAdaptiveLearningState.stateFor(bucket)
@@ -626,6 +640,10 @@ internal fun WeakNetworkDegradeOverlayHost(
         if (player.playbackState == Player.STATE_READY && player.playWhenReady) {
             warningMessage = ""
             tracker.reset()
+<<<<<<< HEAD
+=======
+            com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackRecovered()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             SettingsManager.recordWeakNetworkPromptOutcome(
                 context = context,
                 bucket = bannerNetworkBucket,

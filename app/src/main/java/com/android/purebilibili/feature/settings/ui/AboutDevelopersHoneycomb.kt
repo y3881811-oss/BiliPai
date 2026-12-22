@@ -686,10 +686,20 @@ internal fun AboutDeveloperAvatar(
                 .size(sizePx)
                 .build()
         }
+<<<<<<< HEAD
+=======
+        val loadingAllowed =
+            com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed.current &&
+                LocalChromeBackdropRecordingAllowed.current
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         PageAwareAsyncImage(
             model = request,
             contentDescription = stringResource(R.string.w16b_dev_avatar_a11y_fmt, developer.name),
             contentScale = ContentScale.Crop,
+<<<<<<< HEAD
+=======
+            loadingAllowed = loadingAllowed,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             modifier = modifier,
         )
     } ?: developer.avatarResId?.let { avatarResId ->

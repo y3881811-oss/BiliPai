@@ -1212,6 +1212,7 @@ private fun PosterGridCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             maxLines = 1,
 =======
             minLines = 2,
@@ -1225,6 +1226,10 @@ private fun PosterGridCard(
             minLines = 2,
             maxLines = 2,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            minLines = 2,
+            maxLines = 2,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             overflow = TextOverflow.Ellipsis,
         )
         AppText(
@@ -1272,6 +1277,7 @@ private fun SearchPosterCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             maxLines = 1,
 =======
             minLines = 2,
@@ -1285,6 +1291,10 @@ private fun SearchPosterCard(
             minLines = 2,
             maxLines = 2,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            minLines = 2,
+            maxLines = 2,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             overflow = TextOverflow.Ellipsis,
         )
         AppText(
@@ -1328,6 +1338,7 @@ private fun PosterImage(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (bottomBadge.isNotBlank()) {
             BangumiBadge(
                 text = bottomBadge,
@@ -1338,6 +1349,8 @@ private fun PosterImage(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val displayedBottomBadge = remember(bottomBadge) {
             keepBangumiScheduleTextTogether(bottomBadge)
         }
@@ -1347,11 +1360,14 @@ private fun PosterImage(
                 modifier = Modifier.align(Alignment.BottomStart).padding(6.dp),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             )
         }
     }
@@ -1360,11 +1376,14 @@ private fun PosterImage(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 private val BANGUMI_WEEKLY_SCHEDULE_PATTERN = Regex("每周[一二三四五六日天]")
 private val BANGUMI_SCHEDULE_TIME_PATTERN = Regex("\\d{1,2}:\\d{2}")
 
@@ -1381,11 +1400,14 @@ private fun keepBangumiScheduleTextTogether(text: String): String {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 @Composable
 private fun FollowPosterCard(
     item: FollowBangumiItem,
@@ -1422,6 +1444,7 @@ private fun FollowPosterCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             maxLines = 1,
 =======
             minLines = 2,
@@ -1435,6 +1458,10 @@ private fun FollowPosterCard(
             minLines = 2,
             maxLines = 2,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            minLines = 2,
+            maxLines = 2,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             overflow = TextOverflow.Ellipsis,
         )
         item.progress.ifBlank { item.newEp?.indexShow.orEmpty() }.takeIf { it.isNotBlank() }?.let { subtitle ->
@@ -1487,6 +1514,7 @@ private fun TimelineEpisodeCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             maxLines = 1,
 =======
             minLines = 2,
@@ -1500,6 +1528,10 @@ private fun TimelineEpisodeCard(
             minLines = 2,
             maxLines = 2,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            minLines = 2,
+            maxLines = 2,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             overflow = TextOverflow.Ellipsis,
         )
         resolveTimelineEpisodeUpdateLabel(episode).takeIf(String::isNotBlank)?.let { updateLabel ->

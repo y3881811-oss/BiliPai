@@ -82,6 +82,7 @@ fun BangumiDetailHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .height(320.dp)
 =======
             .heightIn(min = 320.dp)
@@ -92,12 +93,16 @@ fun BangumiDetailHeader(
 =======
             .heightIn(min = 320.dp)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            .heightIn(min = 320.dp)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     ) {
         // 封面背景（模糊）
         PageAwareAsyncImage(
             colorFilter = rememberContentImageDimFilter(),
             model = FormatUtils.fixImageUrl(detail.cover),
             contentDescription = null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -111,12 +116,16 @@ fun BangumiDetailHeader(
 =======
             modifier = Modifier.matchParentSize(),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            modifier = Modifier.matchParentSize(),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             contentScale = ContentScale.Crop
         )
 
         // 渐变遮罩
         Box(
             modifier = Modifier
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -130,6 +139,9 @@ fun BangumiDetailHeader(
 =======
                 .matchParentSize()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                .matchParentSize()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
@@ -146,6 +158,7 @@ fun BangumiDetailHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .fillMaxSize()
 =======
                 .fillMaxWidth()
@@ -159,6 +172,10 @@ fun BangumiDetailHeader(
                 .fillMaxWidth()
                 .heightIn(min = 320.dp)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                .fillMaxWidth()
+                .heightIn(min = 320.dp)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 .padding(paddingValues)
                 .padding(16.dp),
             verticalAlignment = Alignment.Bottom
@@ -187,6 +204,7 @@ fun BangumiDetailHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     maxLines = 2
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -194,6 +212,8 @@ fun BangumiDetailHeader(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))

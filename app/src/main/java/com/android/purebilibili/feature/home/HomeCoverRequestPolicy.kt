@@ -6,6 +6,7 @@ import com.android.purebilibili.feature.home.components.cards.resolveVideoCardCo
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
@@ -22,6 +23,8 @@ internal data class HomeCoverRequestSpec(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.roundToInt
@@ -45,11 +48,14 @@ internal data class HomeCoverRequestSpec(
         FormatUtils.buildSizedImageUrl(url, width = widthPx, height = heightPx, crop = true)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 /** Shared identity for the visible cover and its ahead-of-scroll preload. */
@@ -59,6 +65,7 @@ internal fun resolveHomeCoverImageSource(
     video: VideoItem,
     useLowQualityCover: Boolean,
     requestSpec: HomeCoverRequestSpec? = null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -72,6 +79,8 @@ internal fun resolveHomeCoverImageSource(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     coverAspectRatio: Float? = null,
 ): HomeCoverImageSource {
     val preferOfficial43 = requestSpec?.preferOfficial43Cover
@@ -90,11 +99,14 @@ internal fun resolveHomeCoverImageSource(
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 internal fun resolveHomeCoverRequestSpec(
     cardWidthDp: Float,
@@ -115,6 +127,7 @@ internal fun resolveHomeCoverRequestSpec(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         preferOfficial43Cover = isOfficialFourByThreeCoverRatio(coverAspectRatio),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -124,5 +137,8 @@ internal fun resolveHomeCoverRequestSpec(
 =======
         preferOfficial43Cover = isOfficialFourByThreeCoverRatio(coverAspectRatio),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        preferOfficial43Cover = isOfficialFourByThreeCoverRatio(coverAspectRatio),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     )
 }

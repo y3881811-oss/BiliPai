@@ -280,6 +280,7 @@ internal data class VideoDetailReturnMediaFrame(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 @Suppress("UNUSED_PARAMETER")
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -289,6 +290,9 @@ internal data class VideoDetailReturnMediaFrame(
 =======
 @Suppress("UNUSED_PARAMETER")
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+@Suppress("UNUSED_PARAMETER")
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun resolveVideoDetailReturnMediaFrame(
     transitionProgress: Float,
     isCommittedCardReturn: Boolean,
@@ -308,6 +312,7 @@ internal fun resolveVideoDetailReturnMediaFrame(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val returnActive = isCommittedCardReturn || isReturnGestureInProgress
 =======
     // 未提交的预测手势只由导航层冻结整页绘制，媒体层保持当前帧与原布局。
@@ -321,6 +326,10 @@ internal fun resolveVideoDetailReturnMediaFrame(
     // 未提交的预测手势只由导航层冻结整页绘制，媒体层保持当前帧与原布局。
     val returnActive = isCommittedCardReturn
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    // 未提交的预测手势只由导航层冻结整页绘制，媒体层保持当前帧与原布局。
+    val returnActive = isCommittedCardReturn
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     if (!returnActive) {
         // First frame is already rendered: keep it opaque beneath the fading cover.
         // Return/seek ownership below deliberately ignores this entry-only effect.
@@ -516,6 +525,7 @@ internal fun shouldTreatVideoDetailCardExitAsReturning(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isCommittedCardReturn: Boolean = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -525,10 +535,14 @@ internal fun shouldTreatVideoDetailCardExitAsReturning(
 =======
     isCommittedCardReturn: Boolean = true,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    isCommittedCardReturn: Boolean = true,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ): Boolean {
     return entryOwnsCardTransition &&
         isExitTransitionInProgress &&
         sharedBoundsActive &&
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -538,6 +552,8 @@ internal fun shouldTreatVideoDetailCardExitAsReturning(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         !keepLoadedContentForBackPreview &&
         isCommittedCardReturn
 }
@@ -551,11 +567,14 @@ internal fun shouldFreezeVideoDetailSecondaryContentDuringBackGesture(
         (isExitTransitionInProgress || predictiveBackFrozen)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 /**
@@ -604,6 +623,7 @@ internal fun shouldExpandPlayerViewportForSharedReturn(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isPredictiveBackGestureInProgress: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -613,6 +633,9 @@ internal fun shouldExpandPlayerViewportForSharedReturn(
 =======
     isPredictiveBackGestureInProgress: Boolean = false,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    isPredictiveBackGestureInProgress: Boolean = false,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ): Boolean {
     if (navigationOwnsSharedContainer || !sharedReturnLikely || keepLoadedContentForBackPreview) {
         return false
@@ -620,6 +643,7 @@ internal fun shouldExpandPlayerViewportForSharedReturn(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     if (isPredictiveBackGestureInProgress && !isCommittedCardReturn) {
         return false
@@ -635,6 +659,11 @@ internal fun shouldExpandPlayerViewportForSharedReturn(
         return false
     }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    if (isPredictiveBackGestureInProgress && !isCommittedCardReturn) {
+        return false
+    }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     return isCommittedCardReturn || isExitTransitionInProgress ||
         isReturnGestureInProgress ||
         isGestureRestoreInProgress
@@ -718,11 +747,14 @@ internal fun shouldShowVideoDetailContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** 详情页在入场、预测返回或被覆盖页回退落稳期间暂停玻璃/渐进模糊背景录制，避免与外层缩放/降采样图层叠加。 */
 internal fun shouldAllowVideoDetailChromeBackdropRecording(
     parentAllowed: Boolean,
@@ -740,11 +772,14 @@ internal fun shouldAllowVideoDetailChromeBackdropRecording(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun resolveCoverTakeoverDelayBeforeBackNavigationMillis(): Long {
     // 封面常驻并直接读取根过渡进度，不再需要先抢一帧切换封面再导航。
     return COVER_TAKEOVER_PRE_BACK_DELAY_MILLIS
@@ -839,6 +874,7 @@ internal fun resolveVideoDetailRouteSheetMotion(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     transitionEnabled: Boolean
 ): VideoDetailRouteSheetMotion {
     val enabled = transitionEnabled &&
@@ -847,6 +883,8 @@ internal fun resolveVideoDetailRouteSheetMotion(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     transitionEnabled: Boolean,
     navigationOwnsSharedContainer: Boolean = false,
 ): VideoDetailRouteSheetMotion {
@@ -854,11 +892,14 @@ internal fun resolveVideoDetailRouteSheetMotion(
     val enabled = transitionEnabled && !navigationOwnsSharedContainer &&
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         com.android.purebilibili.navigation.isVideoCardReturnTargetRoute(sourceRoute)
     return VideoDetailRouteSheetMotion(
         enabled = enabled,

@@ -21,10 +21,14 @@ class ChromeBackdropReadinessStructureTest {
         val source = source("core/ui/blur/ChromeBackdropSource.kt")
         assertTrue(source.contains("firstRecording.await()"))
 <<<<<<< HEAD
+<<<<<<< HEAD
         val drawCallback = source.substringAfter("rememberLayerBackdrop(onDraw = {").substringBefore("})")
 =======
         val drawCallback = source.substringAfter("rememberLayerBackdrop(onDrawUnderlay = {").substringBefore("})")
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        val drawCallback = source.substringAfter("rememberLayerBackdrop(onDrawUnderlay = {").substringBefore("})")
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertTrue(drawCallback.contains("drawLayer(contentLayer)"))
         assertTrue(drawCallback.contains("firstRecording.complete(Unit)"))
         assertFalse(drawCallback.contains("recorded.value ="))

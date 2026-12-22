@@ -197,12 +197,20 @@ internal fun resolveFreeDragCardPose(
 internal fun isGestureEligibleForFreeDrag(
     gesture: NavGesture?,
     freeDragEnabled: Boolean,
+<<<<<<< HEAD
     isVideoMediaCard: Boolean,
+=======
+    isVideoMediaCard: Boolean = true,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     hasOpened: Boolean,
     reducedMotion: Boolean,
     engaged: Boolean = false,
 ): Boolean {
+<<<<<<< HEAD
     if (!freeDragEnabled || !isVideoMediaCard || !hasOpened || reducedMotion || gesture == null) {
+=======
+    if (!freeDragEnabled || !hasOpened || reducedMotion || gesture == null) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         return false
     }
     if (!gesture.touchX.isFinite() || !gesture.initialTouchX.isFinite()) return false
@@ -274,7 +282,11 @@ internal class SharedContainerFreeDragController {
         durationScale: Float,
         frameNanos: Long,
     ): SharedContainerFreeDragSample? {
+<<<<<<< HEAD
         if (!freeDragEnabled || !isVideoMediaCard || !hasOpened || reducedMotion ||
+=======
+        if (!freeDragEnabled || !hasOpened || reducedMotion ||
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             hostWidthPx <= 1f || hostHeightPx <= 1f || !openFraction.isFinite()
         ) {
             reset()

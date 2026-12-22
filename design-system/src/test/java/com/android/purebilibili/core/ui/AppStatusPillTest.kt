@@ -78,11 +78,14 @@ class AppStatusPillTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         // 分屏下切回左侧主窗焦点时，应把左侧宿主提升为当前路由目标，避免胶囊弹到右侧窗口。
         AppStatusPillBus.promoteHost(rootHost)
         assertTrue(AppStatusPillBus.isTopHost(rootHost))
@@ -90,11 +93,14 @@ class AppStatusPillTest {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         AppStatusPillBus.unregisterHost(modalHost)
         assertTrue(AppStatusPillBus.isTopHost(rootHost))
 
@@ -103,4 +109,43 @@ class AppStatusPillTest {
         AppStatusPillBus.unregisterHost(-999L)
         assertEquals(initial, AppStatusPillBus.hasActiveHost)
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun handoffEvent_preservesRemainingDurationAndDropsNearlyFinishedPill() {
+        val action = AppStatusPillAction(label = "撤销", onClick = {})
+        val event = AppStatusPillEvent(
+            id = 42L,
+            message = "已添加直播屏蔽规则",
+            kind = AppStatusPillKind.SUCCESS,
+            action = action,
+            durationMs = 3_600L,
+        )
+
+        val handoff = resolveStatusPillHandoffEvent(
+            activeEvent = event,
+            shownAtElapsedMs = 10_000L,
+            nowElapsedMs = 10_120L,
+        )
+        assertEquals(event.copy(durationMs = 3_480L), handoff)
+
+        val nearlyDone = resolveStatusPillHandoffEvent(
+            activeEvent = event,
+            shownAtElapsedMs = 10_000L,
+            nowElapsedMs = 13_450L,
+        )
+        assertEquals(null, nearlyDone)
+
+        val loading = AppStatusPillEvent(id = 43L, message = "保存中", kind = AppStatusPillKind.LOADING, durationMs = 0L)
+        assertEquals(
+            loading,
+            resolveStatusPillHandoffEvent(activeEvent = loading, shownAtElapsedMs = 10_000L, nowElapsedMs = 20_000L),
+        )
+        assertEquals(
+            null,
+            resolveStatusPillHandoffEvent(activeEvent = null, shownAtElapsedMs = 10_000L, nowElapsedMs = 10_050L),
+        )
+    }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

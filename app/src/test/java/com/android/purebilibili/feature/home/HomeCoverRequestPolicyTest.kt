@@ -17,6 +17,7 @@ class HomeCoverRequestPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("${video.pic}@640w.webp", source.url)
 =======
         assertEquals("${video.pic}@640w_400h_1c.webp", source.url)
@@ -27,6 +28,9 @@ class HomeCoverRequestPolicyTest {
 =======
         assertEquals("${video.pic}@640w_400h_1c.webp", source.url)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        assertEquals("${video.pic}@640w_400h_1c.webp", source.url)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertEquals(resolveVideoCardCoverCacheKey(video, false, spec), source.cacheKey)
         assertTrue(source.cacheKey.endsWith("source_640x400"))
     }
@@ -101,6 +105,7 @@ class HomeCoverRequestPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             assertEquals("$url@240w.webp", spec.resolveUrl(url))
 =======
             assertEquals("$url@240w_${height}h_1c.webp", spec.resolveUrl(url))
@@ -111,6 +116,9 @@ class HomeCoverRequestPolicyTest {
 =======
             assertEquals("$url@240w_${height}h_1c.webp", spec.resolveUrl(url))
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            assertEquals("$url@240w_${height}h_1c.webp", spec.resolveUrl(url))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             spec.cacheKeySuffix
         }
         assertEquals(cases.size, cacheKeys.toSet().size)
