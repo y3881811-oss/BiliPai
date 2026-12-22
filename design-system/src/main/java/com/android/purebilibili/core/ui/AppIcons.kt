@@ -66,6 +66,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.extended.Add as MiuixAdd
 import top.yukonga.miuix.kmp.icon.extended.AddCircle as MiuixAddCircle
 import top.yukonga.miuix.kmp.icon.extended.Back as MiuixBack
@@ -141,6 +142,8 @@ import top.yukonga.miuix.kmp.icon.extended.UploadCloud as MiuixUploadCloud
 import top.yukonga.miuix.kmp.icon.extended.VolumeOff as MiuixVolumeOff
 import top.yukonga.miuix.kmp.icon.extended.VolumeUp as MiuixVolumeUp
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import top.yukonga.miuix.kmp.icon.symbol.Add as MiuixAdd
 import top.yukonga.miuix.kmp.icon.symbol.AddCircle as MiuixAddCircle
 import top.yukonga.miuix.kmp.icon.symbol.Back as MiuixBack
@@ -215,7 +218,10 @@ import top.yukonga.miuix.kmp.icon.symbol.Unlock as MiuixUnlock
 import top.yukonga.miuix.kmp.icon.symbol.UploadCloud as MiuixUploadCloud
 import top.yukonga.miuix.kmp.icon.symbol.VolumeOff as MiuixVolumeOff
 import top.yukonga.miuix.kmp.icon.symbol.VolumeUp as MiuixVolumeUp
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 object AppIcons {
     val Telegram: ImageVector
@@ -773,6 +779,7 @@ internal fun resolveMiuixIconForMaterial(materialIcon: ImageVector): ImageVector
     val name = materialIcon.name
     val isFilled = name.startsWith("Filled.") || name.startsWith("AutoMirrored.Filled.")
 <<<<<<< HEAD
+<<<<<<< HEAD
     return when (canonicalKey) {
         "ArrowBack" -> MiuixIcons.MiuixBack
         "KeyboardArrowLeft", "ChevronLeft", "ArrowBackIos", "ArrowBackIosNew" -> MiuixIcons.MiuixChevronBackward
@@ -859,6 +866,8 @@ internal fun resolveMiuixIconForMaterial(materialIcon: ImageVector): ImageVector
         else -> materialIcon
     }
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val symbol = when (canonicalKey) {
         "ArrowBack" -> MiuixIcons.Symbol.MiuixBack
         "KeyboardArrowLeft", "ChevronLeft", "ArrowBackIos", "ArrowBackIosNew" -> MiuixIcons.Symbol.MiuixChevronBackward
@@ -937,7 +946,10 @@ internal fun resolveMiuixIconForMaterial(materialIcon: ImageVector): ImageVector
         else -> return materialIcon
     }
     return symbol.toCachedImageVector()
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 fun resolveAppBackIcon(iconFamily: AppSemanticIconFamily = AppSemanticIconFamily.MATERIAL): ImageVector =

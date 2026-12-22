@@ -117,8 +117,11 @@ private fun calculateBottomBarContentPadding(
         spec.dockedBodyHeight
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     return safeNavigationBarsBottom + barExtent + spec.contentGap + safeExtraContentPadding
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     // 未开启系统导航条（bottom == 0）时悬浮底栏抬高保底至 20dp（额外抬高 12dp），内容避让同步对齐。
     val effectiveNavigationBarsBottom = if (isBottomBarFloating) {
         maxOf(safeNavigationBarsBottom, 12.dp)
@@ -126,5 +129,8 @@ private fun calculateBottomBarContentPadding(
         safeNavigationBarsBottom
     }
     return effectiveNavigationBarsBottom + barExtent + spec.contentGap + safeExtraContentPadding
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

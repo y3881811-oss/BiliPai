@@ -23,16 +23,20 @@ import androidx.compose.foundation.layout.Column
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.size
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -40,6 +44,8 @@ import androidx.compose.foundation.layout.widthIn
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -78,12 +84,15 @@ import androidx.compose.ui.semantics.semantics
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.text.font.FontWeight
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -92,11 +101,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -147,6 +159,7 @@ internal val CacheClearDarkPalette = listOf(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal val CacheClearChartColors = CacheClearLightPalette
 
 =======
@@ -157,6 +170,8 @@ internal val CacheClearChartColors = CacheClearLightPalette
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 @Composable
 internal fun rememberCacheClearPalette(): List<Color> =
     if (isAppInDarkTheme()) CacheClearDarkPalette else CacheClearLightPalette
@@ -568,6 +583,7 @@ internal fun CacheClearUsageDonut(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.graphicsLayer {
@@ -578,6 +594,8 @@ internal fun CacheClearUsageDonut(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val innerMaxWidth = (donutSize - 16.dp - ringThickness * 2 - 4.dp).coerceAtLeast(52.dp)
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -588,11 +606,14 @@ internal fun CacheClearUsageDonut(
                 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         ) {
             AnimatedContent(
                 targetState = loading to centerSize,
@@ -611,6 +632,7 @@ internal fun CacheClearUsageDonut(
                 label = "cacheDonutCenterValue"
             ) { (isLoading, sizeText) ->
                 val parts = sizeText.split(' ', limit = 2)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -643,6 +665,8 @@ internal fun CacheClearUsageDonut(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val valuePart = parts[0]
                 val unitPart = parts.getOrElse(1) { "" }
                 val primaryColor = AppContentColors.primaryText()
@@ -712,11 +736,14 @@ internal fun CacheClearUsageDonut(
                         textAlign = TextAlign.Center
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     )
                 }
             }

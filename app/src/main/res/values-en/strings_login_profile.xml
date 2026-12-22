@@ -264,6 +264,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="annual_report_title">2026 Year in Review</string>
     <string name="annual_report_subtitle">Your official Bilibili report, available for a limited time</string>
@@ -273,6 +274,8 @@
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="annual_report_title">2026 Year in Review</string>
     <string name="annual_report_badge">Open through Jan 31, 2027</string>
     <string name="annual_report_subtitle">Your official Bilibili report, available for a limited time</string>
@@ -281,9 +284,12 @@
     <string name="annual_report_view">View now</string>
     <string name="annual_report_skip">Maybe later</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="annual_report_replay">Replay</string>
     <string name="annual_report_error">Could not load the report. Retry or open it in Bilibili.</string>
     <string name="annual_report_changed">Account changed. Reopen your report.</string>
@@ -291,9 +297,12 @@
     <string name="annual_report_login">Sign in to see your Bilibili year in review</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 </resources>

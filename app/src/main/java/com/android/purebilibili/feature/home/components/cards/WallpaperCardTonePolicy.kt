@@ -11,11 +11,14 @@ import com.materialkolor.hct.Hct
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 private const val WALLPAPER_TONE_CACHE_MAX_ENTRIES = 16
 
 private data class NeutralFrostedCardTintCacheKey(
@@ -77,11 +80,14 @@ private object WallpaperCardToneCache {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** 保留壁纸色相，限制色度，并为当前主题的标题、元数据留出可读明度。 */
 internal fun resolveWallpaperCardTint(
     wallpaperColor: Color,
@@ -144,6 +150,7 @@ internal fun resolveWallpaperCardTint(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         backdropColorBounds != null -> 0.24f
         isDataSaverActive -> 0.76f
         else -> 0.36f
@@ -162,6 +169,11 @@ internal fun resolveWallpaperCardTint(
         isDataSaverActive -> 0.76f
         else -> if (dark) 0.44f else 0.36f
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        backdropColorBounds != null -> if (dark) 0.36f else 0.24f
+        isDataSaverActive -> 0.76f
+        else -> if (dark) 0.44f else 0.36f
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
     if (readableAt(minimumAlpha)) return toned.copy(alpha = minimumAlpha)
     var failingAlpha = minimumAlpha
@@ -182,6 +194,7 @@ internal fun resolveNeutralFrostedCardTint(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Color = resolveWallpaperCardTint(
     wallpaperColor = defaultContainerColor,
     defaultContainerColor = defaultContainerColor,
@@ -196,6 +209,8 @@ internal fun resolveNeutralFrostedCardTint(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ): Color = WallpaperCardToneCache.getOrComputeNeutral(
     NeutralFrostedCardTintCacheKey(
         defaultContainerColor = defaultContainerColor,
@@ -216,11 +231,14 @@ internal fun resolveNeutralFrostedCardTint(
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 /** 保留封面色相，限制信息区色度，并为主题文字保留对比度。 */
 internal fun resolveCoverCardTint(
@@ -241,6 +259,7 @@ internal fun resolveCoverCardTint(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 在壁纸或主题变化时预先调色；滚动绘制只在这些色点之间插值。 */
 =======
 /** 在壁纸或主题变化时预先调色；滚动绘制只在这些色点之间插值，新卡组合直接复用缓存。 */
@@ -251,6 +270,9 @@ internal fun resolveCoverCardTint(
 =======
 /** 在壁纸或主题变化时预先调色；滚动绘制只在这些色点之间插值，新卡组合直接复用缓存。 */
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+/** 在壁纸或主题变化时预先调色；滚动绘制只在这些色点之间插值，新卡组合直接复用缓存。 */
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun resolveWallpaperCardSurfacePalette(
     palette: WallpaperPalette,
     defaultContainerColor: Color,
@@ -262,12 +284,15 @@ internal fun resolveWallpaperCardSurfacePalette(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): WallpaperPalette {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ): WallpaperPalette = WallpaperCardToneCache.getOrComputeSurfacePalette(
     WallpaperCardSurfacePaletteCacheKey(
         topColor = palette.topColor,
@@ -284,11 +309,14 @@ internal fun resolveWallpaperCardSurfacePalette(
 ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val colors = mutableMapOf<Color, Color>()
     fun surface(color: Color): Color = colors.getOrPut(color) {
         resolveWallpaperCardTint(
@@ -304,6 +332,7 @@ internal fun resolveWallpaperCardSurfacePalette(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     return WallpaperPalette(
 =======
     WallpaperPalette(
@@ -314,6 +343,9 @@ internal fun resolveWallpaperCardSurfacePalette(
 =======
     WallpaperPalette(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    WallpaperPalette(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         topColor = surface(palette.topColor),
         bottomColor = surface(palette.bottomColor),
         dominantColor = surface(palette.dominantColor),

@@ -119,11 +119,14 @@ internal fun resolvePublicPreviewRedirect(source: HttpUrl, location: String): Ht
     if (source.host == destination.host) return destination
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val site = source.topPrivateDomain() ?: return null
     return destination.takeIf { it.topPrivateDomain() == site }
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val site = source.redirectSiteRoot() ?: return null
     return destination.takeIf { it.redirectSiteRoot() == site }
 }
@@ -135,9 +138,12 @@ private fun HttpUrl.redirectSiteRoot(): String? {
     if (normalized.substringAfterLast('.').all { it.isDigit() }) return null
     return publicSiteRoot(normalized).takeIf { it.contains('.') }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 internal suspend fun <T> readPublicPreviewResponse(

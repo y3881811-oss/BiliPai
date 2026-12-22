@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.remember
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -20,6 +21,9 @@ import androidx.compose.runtime.remember
 =======
 import androidx.compose.runtime.remember
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.runtime.remember
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -46,6 +50,7 @@ internal fun <T> SettingsSingleChoicePreference(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     AppSingleChoicePreference(
         title = title.substringBefore("："),
         selectedValue = selectedValue,
@@ -66,11 +71,16 @@ internal fun <T> SettingsSingleChoicePreference(
     val mappedOptions = remember(options) {
         options.map { option ->
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val mappedOptions = remember(options) {
+        options.map { option ->
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             AppChoiceOption(
                 value = option.value,
                 label = option.label,
                 description = option.description,
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -83,12 +93,15 @@ internal fun <T> SettingsSingleChoicePreference(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
     }
     AppSingleChoicePreference(
         title = title.substringBefore("："),
         selectedValue = selectedValue,
         options = mappedOptions,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -99,6 +112,8 @@ internal fun <T> SettingsSingleChoicePreference(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         onValueChange = onSelectionChange,
         modifier = modifier,
         icon = icon,

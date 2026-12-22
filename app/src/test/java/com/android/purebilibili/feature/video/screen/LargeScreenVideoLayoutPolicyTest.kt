@@ -5,6 +5,7 @@ import androidx.compose.ui.geometry.Size
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.SettingsManager
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -14,6 +15,9 @@ import com.android.purebilibili.core.store.SettingsManager
 =======
 import com.android.purebilibili.core.store.SettingsManager
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.store.SettingsManager
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.store.TabletCommentPanelWidthPreset
 import com.android.purebilibili.core.store.TabletSecondaryDefaultTab
 import com.android.purebilibili.data.model.response.Dimension
@@ -28,11 +32,14 @@ class LargeScreenVideoLayoutPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     @Test
     fun unfoldedWindowCanFreeReadingSpaceWithoutGrowingAShortPlayer() {
         val stacked = resolveLargeScreenVideoMetrics(800f, 900f, isVerticalVideo = false)
@@ -77,11 +84,14 @@ class LargeScreenVideoLayoutPolicyTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun phoneInlineHeightFitsCurrentPageWithoutCroppingFourByThreeVideo() {
@@ -569,6 +579,7 @@ class LargeScreenVideoLayoutPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -576,6 +587,8 @@ class LargeScreenVideoLayoutPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun inWindowFullscreenHostEnablesOnTabletAndSkipsOrientationDrivenOrTabletop() {
@@ -708,6 +721,7 @@ class LargeScreenVideoLayoutPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -715,4 +729,6 @@ class LargeScreenVideoLayoutPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

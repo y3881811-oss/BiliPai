@@ -9,9 +9,12 @@ import com.android.purebilibili.feature.home.components.BottomNavItem
 import com.android.purebilibili.feature.home.components.resolveMiuixBottomNavigationIcon
 import com.android.purebilibili.feature.home.components.resolveMiuixPreferredHomeNavigationIcon
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.*
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Contacts
@@ -34,7 +37,10 @@ import top.yukonga.miuix.kmp.icon.symbol.Tasks
 import top.yukonga.miuix.kmp.icon.symbol.TopDownloads
 import top.yukonga.miuix.kmp.icon.symbol.WorldClock
 import top.yukonga.miuix.kmp.symbol.SymbolWeights
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 private enum class SettingsNavigationIconRole {
     HOME,
@@ -126,6 +132,7 @@ internal fun resolveSettingsNavigationPreviewIcon(
     return when (iconFamily) {
         AppSemanticIconFamily.MIUIX -> when (role) {
 <<<<<<< HEAD
+<<<<<<< HEAD
             SettingsNavigationIconRole.HOME -> if (selected) MiuixIcons.Medium.Home else MiuixIcons.Home
             SettingsNavigationIconRole.DYNAMIC -> if (selected) MiuixIcons.Medium.Messages else MiuixIcons.Messages
             SettingsNavigationIconRole.STORY -> if (selected) MiuixIcons.Medium.Recording else MiuixIcons.Recording
@@ -146,6 +153,8 @@ internal fun resolveSettingsNavigationPreviewIcon(
             SettingsNavigationIconRole.KNOWLEDGE -> MiuixIcons.Notes
             SettingsNavigationIconRole.TECH -> MiuixIcons.MindMap
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             SettingsNavigationIconRole.HOME -> MiuixIcons.Symbol.HomeScreen.toCachedImageVector(if (selected) SymbolWeights.Medium else SymbolWeights.Regular)
             SettingsNavigationIconRole.DYNAMIC -> MiuixIcons.Symbol.Messages.toCachedImageVector(if (selected) SymbolWeights.Medium else SymbolWeights.Regular)
             SettingsNavigationIconRole.STORY -> MiuixIcons.Symbol.Recording.toCachedImageVector(if (selected) SymbolWeights.Medium else SymbolWeights.Regular)
@@ -165,7 +174,10 @@ internal fun resolveSettingsNavigationPreviewIcon(
             SettingsNavigationIconRole.PARTITION -> MiuixIcons.Symbol.GridView.toCachedImageVector(if (selected) SymbolWeights.Medium else SymbolWeights.Regular)
             SettingsNavigationIconRole.KNOWLEDGE -> MiuixIcons.Symbol.Notes.toCachedImageVector()
             SettingsNavigationIconRole.TECH -> MiuixIcons.Symbol.MindMap.toCachedImageVector()
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             SettingsNavigationIconRole.SUBSCRIPTIONS -> ImageVector.vectorResource(R.drawable.ms_rss_feed_24)
         }
         AppSemanticIconFamily.MATERIAL -> ImageVector.vectorResource(

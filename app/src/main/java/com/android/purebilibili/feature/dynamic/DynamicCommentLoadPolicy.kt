@@ -262,6 +262,7 @@ internal class DynamicCommentCache(private val maxEntries: Int = 12) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val bounded = if (snapshot.replies.size > DYNAMIC_COMMENT_CACHE_MAX_REPLIES) {
             snapshot.copy(
                 replies = snapshot.replies.take(DYNAMIC_COMMENT_CACHE_MAX_REPLIES),
@@ -278,6 +279,8 @@ internal class DynamicCommentCache(private val maxEntries: Int = 12) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val key = keyOf(dynamicId, sortModeApiMode)
         entries.remove(key)
         // 展示列表和远端基线必须对应同一个翻页游标，不能截短其中一份后沿用深页游标。
@@ -287,11 +290,14 @@ internal class DynamicCommentCache(private val maxEntries: Int = 12) {
         entries[key] = snapshot
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         while (entries.size > maxEntries) {
             val oldestKey = entries.keys.firstOrNull() ?: break
             entries.remove(oldestKey)

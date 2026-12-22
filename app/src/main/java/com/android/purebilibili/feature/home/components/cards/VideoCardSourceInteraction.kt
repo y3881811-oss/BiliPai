@@ -9,6 +9,7 @@ import androidx.compose.runtime.setValue
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.CardPositionManager
 import kotlinx.coroutines.withTimeoutOrNull
@@ -21,6 +22,10 @@ import kotlinx.coroutines.withTimeoutOrNull
 import com.android.purebilibili.core.util.CardPositionManager
 import kotlinx.coroutines.withTimeoutOrNull
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.util.CardPositionManager
+import kotlinx.coroutines.withTimeoutOrNull
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlinx.coroutines.yield
 
 /** Transient input state; the clicked navigation source is retained separately by identity. */
@@ -35,6 +40,7 @@ internal class VideoCardSourceInteraction {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun requestClick() { clickPending = true }
     fun cancel() {
         pressed = false
@@ -43,6 +49,8 @@ internal class VideoCardSourceInteraction {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private var pendingClickNs: Long? = null
     fun clickTimeNs(): Long = pendingClickNs ?: System.nanoTime()
 
@@ -55,11 +63,14 @@ internal class VideoCardSourceInteraction {
         pendingClickNs = null
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         clickPending = false
     }
 }
@@ -83,6 +94,7 @@ internal fun VideoCardPreparedClickEffect(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             capture.awaitSourceRecorded()
             // Completion can be signalled inside draw; return to the UI queue before navigation.
             yield()
@@ -95,6 +107,8 @@ internal fun VideoCardPreparedClickEffect(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             if (!capture.sourceRecorded) {
                 withTimeoutOrNull(64L) {
                     capture.awaitSourceRecorded()
@@ -110,11 +124,14 @@ internal fun VideoCardPreparedClickEffect(
             if (latest == null || latest.clickNs <= interaction.clickTimeNs()) currentOnClick()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             interaction.cancel()
         }
     }

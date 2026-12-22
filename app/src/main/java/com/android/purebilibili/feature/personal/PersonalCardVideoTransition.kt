@@ -10,6 +10,7 @@ import androidx.compose.ui.geometry.Rect
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
@@ -25,11 +26,17 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
 import com.android.purebilibili.core.ui.transition.videoCardSourceBoundsInRoot
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onPlaced
+import com.android.purebilibili.core.ui.transition.videoCardSourceBoundsInRoot
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.animation.ExperimentalSharedTransitionApi
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -50,10 +57,15 @@ import com.android.purebilibili.core.ui.transition.LocalVideoCardSourceTrackingE
 import com.android.purebilibili.core.ui.transition.LocalVideoCardSharedElementSourceRoute
 import com.android.purebilibili.core.ui.transition.LocalVideoCardSourceTrackingEnabled
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.transition.LocalVideoCardSharedElementSourceRoute
+import com.android.purebilibili.core.ui.transition.LocalVideoCardSourceTrackingEnabled
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.transition.NativeVideoCardSnapshotController
 import com.android.purebilibili.core.ui.transition.VideoCardSourceChromeSnapshot
 import com.android.purebilibili.core.ui.transition.VideoCardSourceLayout
 import com.android.purebilibili.core.ui.transition.rememberNativeVideoCardSnapshotController
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -64,10 +76,13 @@ import com.android.purebilibili.core.ui.transition.resolveVideoCardSharedTransit
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.transition.shouldUseVideoCardShellSharedBounds
 import com.android.purebilibili.core.ui.transition.withMeasuredCoverDecodeSize
 import com.android.purebilibili.core.util.CardPositionManager
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -80,6 +95,8 @@ internal class PersonalCardBoundsHolder {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** 滚动时只保留布局引用，点击时再读取未裁切的转场边界。 */
 internal class PersonalCardBoundsHolder {
     private var card: LayoutCoordinates? = null
@@ -94,11 +111,14 @@ internal class PersonalCardBoundsHolder {
         get() = cover?.takeIf { it.isAttached }?.videoCardSourceBoundsInRoot()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 /**
@@ -176,6 +196,7 @@ internal fun rememberPersonalCardVideoTransition(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val sharedTransitionScope = LocalSharedTransitionScope.current
     val animatedVisibilityScope = LocalAnimatedVisibilityScope.current
     val speedSettings = LocalVideoSharedTransitionSpeedSettings.current
@@ -207,6 +228,8 @@ internal fun rememberPersonalCardVideoTransition(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val boundsHolder = remember(bvid) { PersonalCardBoundsHolder() }
     val nativeCardSnapshot = rememberNativeVideoCardSnapshotController(bvid, enabled = transitionEnabled)
     val shellModifier = Modifier.videoCardSourceAnchor(
@@ -215,11 +238,14 @@ internal fun rememberPersonalCardVideoTransition(
         enabled = transitionEnabled && LocalVideoCardSourceTrackingEnabled.current,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         landingStyle = NavigationReturnLandingStyle.VIDEO_CARD,
         sourceLayout = if (stacked) {
             VideoCardSourceLayout.STACKED
@@ -232,6 +258,7 @@ internal fun rememberPersonalCardVideoTransition(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     // 每次组合重建轻量包装：shellModifier 随 motionSpec 重建，避免持有过期 modifier。
     return PersonalCardVideoTransition(
         sourceRoute = sourceRoute,
@@ -241,10 +268,13 @@ internal fun rememberPersonalCardVideoTransition(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     // 路线 A：个人/历史/收藏视频卡由 SettingsSharedContainerTransition 确定性图层容器唯一接管。
     return PersonalCardVideoTransition(
         sourceRoute = sourceRoute,
         useSharedBounds = false,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -252,6 +282,8 @@ internal fun rememberPersonalCardVideoTransition(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         shellModifier = shellModifier,
         nativeCardSnapshot = nativeCardSnapshot,
         bounds = boundsHolder,

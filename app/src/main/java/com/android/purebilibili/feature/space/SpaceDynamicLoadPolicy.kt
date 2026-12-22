@@ -409,6 +409,7 @@ internal fun resolveSpaceDynamicCardItem(item: SpaceDynamicItem): DynamicItem {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                     isUpowerExclusive = archive.isUpowerExclusive,
                                     isUpowerExclusiveWithQa = archive.isUpowerExclusiveWithQa,
@@ -421,6 +422,10 @@ internal fun resolveSpaceDynamicCardItem(item: SpaceDynamicItem): DynamicItem {
                                     isUpowerExclusive = archive.isUpowerExclusive,
                                     isUpowerExclusiveWithQa = archive.isUpowerExclusiveWithQa,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                    isUpowerExclusive = archive.isUpowerExclusive,
+                                    isUpowerExclusiveWithQa = archive.isUpowerExclusiveWithQa,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                     elecArcType = archive.elecArcType,
                                     isUgcpay = archive.isUgcpay,
                                     ugcPay = archive.ugcPay,

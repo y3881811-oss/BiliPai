@@ -12,6 +12,7 @@ import coil3.memory.MemoryCache
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import coil3.request.CachePolicy
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -21,6 +22,9 @@ import coil3.request.CachePolicy
 =======
 import coil3.request.CachePolicy
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import coil3.request.CachePolicy
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import coil3.request.ImageResult
 import coil3.request.SuccessResult
 import com.android.purebilibili.core.util.HomeCoverReturnPrefetchEntry
@@ -41,6 +45,7 @@ class HomeCoverDecodeCacheTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun returnPreheatReusesOversizedAndFullSizeSmallBitmapsAcceptedByTheFeed() = runTest {
 =======
     fun returnPreheatSkipsReadyBitmapsAndLetsCoilValidateSmallerOriginals() = runTest {
@@ -51,6 +56,9 @@ class HomeCoverDecodeCacheTest {
 =======
     fun returnPreheatSkipsReadyBitmapsAndLetsCoilValidateSmallerOriginals() = runTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    fun returnPreheatSkipsReadyBitmapsAndLetsCoilValidateSmallerOriginals() = runTest {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val images = listOf(
             Bitmap.createBitmap(800, 500, Bitmap.Config.ARGB_8888).asImage(),
             Bitmap.createBitmap(320, 200, Bitmap.Config.ARGB_8888).asImage(),
@@ -64,6 +72,7 @@ class HomeCoverDecodeCacheTest {
                 // No fetcher supports this URI: a miss must fail instead of using the network.
                 HomeCoverReturnPrefetchEntry("BV_$index", "memory-only://$index", key, 640, 400)
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -81,6 +90,8 @@ class HomeCoverDecodeCacheTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             prefetchHomeCoverImages(context, entries, loader, cacheOnly = true)
 
             val result = results.single() as SuccessResult
@@ -117,11 +128,14 @@ class HomeCoverDecodeCacheTest {
             assertEquals(0, results.size)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         } finally {
             loader.shutdown()
         }

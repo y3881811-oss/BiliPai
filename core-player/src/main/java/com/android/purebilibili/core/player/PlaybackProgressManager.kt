@@ -1,6 +1,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 // File: feature/video/controller/PlaybackProgressManager.kt
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -8,12 +9,15 @@
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 package com.android.purebilibili.core.player
 
 import android.content.Context
 import android.content.SharedPreferences
 import com.android.purebilibili.core.network.CoreDataLog as Logger
 import com.android.purebilibili.core.store.AccountPurpose
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -41,6 +45,8 @@ class PlaybackProgressManager internal constructor(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.store.AccountSessionIdentity
 import com.android.purebilibili.core.store.AccountSessionStore
 import com.android.purebilibili.core.store.TokenManager
@@ -57,15 +63,19 @@ class PlaybackProgressManager internal constructor(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     companion object {
         private const val TAG = "PlaybackProgressManager"
         private const val PREFS_NAME = "video_progress"
         private const val GUEST_SCOPE_PREFIX = "guest:"
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -81,6 +91,9 @@ class PlaybackProgressManager internal constructor(
 =======
         private const val MIN_PROGRESS_TO_SAVE = 5_000L
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        private const val MIN_PROGRESS_TO_SAVE = 5_000L
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         private const val MAX_CACHED_PROGRESS_ENTRIES = 4096
 
         @Volatile
@@ -97,6 +110,7 @@ class PlaybackProgressManager internal constructor(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     }
 
     // savedAtMs 仅用于内存淘汰排序，不落盘；loadFromPrefs 里按加载顺序编号。
@@ -106,10 +120,13 @@ class PlaybackProgressManager internal constructor(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
         suspend fun awaitInstance(context: Context): PlaybackProgressManager =
             instance ?: withContext(Dispatchers.IO) { getInstance(context) }
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -117,10 +134,13 @@ class PlaybackProgressManager internal constructor(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     private var appContext: Context? = null
     private var prefs: SharedPreferences? = null
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -139,6 +159,8 @@ class PlaybackProgressManager internal constructor(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     // 列表无锁读取，读取不改变淘汰顺序。写方法串行维护索引并一次提交偏好变更。
     private val memoryCache = ConcurrentHashMap<String, Long>()
     private val writeOrder = LinkedHashSet<String>()
@@ -149,16 +171,20 @@ class PlaybackProgressManager internal constructor(
             AccountSessionStore.getPurposeAccountMid(it, AccountPurpose.WATCH_HISTORY)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
         return (purposeMid ?: TokenManager.accountIdentity.value.mid ?: TokenManager.midCache ?: 0L)
             .coerceAtLeast(0L)
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -170,6 +196,8 @@ class PlaybackProgressManager internal constructor(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     /** 跨后台交接或延迟回收时同时校验主会话和观看历史用途账号。 */
     class WriteScope internal constructor(
         val session: AccountSessionIdentity,
@@ -183,16 +211,20 @@ class PlaybackProgressManager internal constructor(
         if (cid > 0L) "$bvid#$cid" else bvid
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     private fun buildScopedProgressKey(accountMid: Long, bvid: String, cid: Long): String {
         val prefix = if (accountMid > 0L) "$accountMid:" else GUEST_SCOPE_PREFIX
         return "$prefix${buildLegacyProgressKey(bvid, cid)}"
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -369,6 +401,8 @@ class PlaybackProgressManager internal constructor(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Synchronized
     fun init(context: Context) {
@@ -502,10 +536,13 @@ class PlaybackProgressManager internal constructor(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 }

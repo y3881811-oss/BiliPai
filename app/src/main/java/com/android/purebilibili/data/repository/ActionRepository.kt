@@ -11,6 +11,7 @@ import com.android.purebilibili.core.store.TokenManager
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.WatchLaterDestination
 import com.android.purebilibili.data.model.response.FavFolder
@@ -26,6 +27,11 @@ import com.android.purebilibili.core.store.WatchLaterDestination
 import com.android.purebilibili.data.model.response.FavFolder
 import com.android.purebilibili.data.model.response.FavFolderSource
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.store.WatchLaterDestination
+import com.android.purebilibili.data.model.response.FavFolder
+import com.android.purebilibili.data.model.response.FavFolderSource
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.util.IdUtils
 import com.android.purebilibili.data.model.response.FollowingUser
 import com.android.purebilibili.data.model.response.RecommendationFeedbackMetadata
@@ -48,11 +54,14 @@ private const val COLLECTION_SUBSCRIPTION_PLATFORM = "web"
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun FavFolder.matchesWatchLaterDestination(mid: Long?, folderId: Long): Boolean =
     mid != null && mid > 0L && source == FavFolderSource.OWNED &&
         (this.mid == 0L || this.mid == mid) && folderId > 0L &&
@@ -60,11 +69,14 @@ internal fun FavFolder.matchesWatchLaterDestination(mid: Long?, folderId: Long):
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun isWatchLaterAid(items: List<WatchLaterItem>, aid: Long): Boolean {
     return aid > 0L && items.any { it.aid == aid }
 }
@@ -84,11 +96,14 @@ internal data class RecommendationFeedbackRequest(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val trackId: String = "",
     val spmid: String = "tm.recommend.0.0",
     val creatorMid: Long = 0L,
@@ -97,11 +112,14 @@ internal data class RecommendationFeedbackRequest(
     val reportData: String = "",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 )
 
 internal fun buildRecommendationFeedbackRequest(
@@ -120,11 +138,14 @@ internal fun buildRecommendationFeedbackRequest(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         trackId = metadata.trackId,
         spmid = metadata.spmid,
         creatorMid = metadata.creatorMid,
@@ -133,11 +154,14 @@ internal fun buildRecommendationFeedbackRequest(
         reportData = metadata.reportData,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     )
 }
 
@@ -158,6 +182,7 @@ internal fun buildRecommendationFeedbackParams(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         put("build", "1")
         put("mobi_app", "android")
 =======
@@ -165,6 +190,8 @@ internal fun buildRecommendationFeedbackParams(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         // 官方 /x/feed/dislike 的归因字段。
         request.spmid.takeIf { it.isNotBlank() }?.let { put("spmid", it) }
         request.trackId.takeIf { it.isNotBlank() }?.let { put("track_id", it) }
@@ -176,11 +203,14 @@ internal fun buildRecommendationFeedbackParams(
         put("mobi_app", if (tokenPlatform == TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID_HD) "android_hd" else "android")
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         put("access_key", accessToken)
         put("appkey", when (tokenPlatform) {
             TokenManager.ACCESS_TOKEN_PLATFORM_TV -> AppSignUtils.TV_APP_KEY
@@ -1403,12 +1433,15 @@ object ActionRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     suspend fun toggleWatchLater(aid: Long, add: Boolean): Result<Boolean> {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     suspend fun toggleWatchLater(
         aid: Long,
         add: Boolean? = null,
@@ -1456,11 +1489,14 @@ object ActionRepository {
     internal suspend fun updateOfficialWatchLater(aid: Long, add: Boolean): Result<Boolean> {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val result = if (add) WatchLaterRepository.add(aid) else WatchLaterRepository.remove(aid)
         return result.rethrowCancellation().onSuccess {
             WatchLaterRepository.invalidateWatchLaterListCache()
@@ -1477,11 +1513,14 @@ object ActionRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val identity = TokenManager.accountIdentity.value
             val folderId = WatchLaterDestination.read(identity)
             if (session != interactionSession()) return@withContext false
@@ -1493,11 +1532,14 @@ object ActionRepository {
             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val items = WatchLaterRepository.getWatchLaterItems(session).rethrowCancellation().getOrNull()
                 ?: return@withContext false
             isWatchLaterAid(items, aid)

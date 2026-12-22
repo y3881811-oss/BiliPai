@@ -15,6 +15,7 @@ internal data class HomeCardReturnFlags(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 private val IdleHomeCardReturnFlags = HomeCardReturnFlags()
 
@@ -27,6 +28,10 @@ private val IdleHomeCardReturnFlags = HomeCardReturnFlags()
 private val IdleHomeCardReturnFlags = HomeCardReturnFlags()
 
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+private val IdleHomeCardReturnFlags = HomeCardReturnFlags()
+
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** 整页返回许可不应成为每张卡片的视觉参数，只有匹配来源参与封面和文字交接。 */
 @Composable
 internal fun rememberHomeCardReturnFlags(
@@ -42,6 +47,7 @@ internal fun rememberHomeCardReturnFlags(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         } else HomeCardReturnFlags()
 =======
         } else IdleHomeCardReturnFlags
@@ -52,5 +58,8 @@ internal fun rememberHomeCardReturnFlags(
 =======
         } else IdleHomeCardReturnFlags
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        } else IdleHomeCardReturnFlags
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 }

@@ -18,6 +18,7 @@ import android.view.View
 import android.view.Window
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -26,6 +27,10 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.util.Logger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -57,6 +62,7 @@ suspend fun captureAndSaveAppScreenshotImage(
 ): AppScreenshotSavedImage {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val statusBarHeightPx = withContext(Dispatchers.Main.immediate) {
         resolveCurrentWindowStatusBarTopPx(activity)
@@ -67,6 +73,11 @@ suspend fun captureAndSaveAppScreenshotImage(
         resolveCurrentWindowStatusBarTopPx(activity)
     }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val statusBarHeightPx = withContext(Dispatchers.Main.immediate) {
+        resolveCurrentWindowStatusBarTopPx(activity)
+    }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val bitmap = captureCurrentAppWindow(activity = activity)
         ?: return AppScreenshotSavedImage(AppScreenshotResult.CaptureFailed)
     val fileName = buildAppScreenshotFileName(timestampMs = timestampMs)
@@ -81,12 +92,16 @@ suspend fun captureAndSaveAppScreenshotImage(
                 watermarkContext = watermarkContext,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 statusBarHeightPx = statusBarHeightPx,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
                 statusBarHeightPx = statusBarHeightPx,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                statusBarHeightPx = statusBarHeightPx,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             ).also { watermarkedBitmap = it }
         } else {
             bitmap
@@ -105,9 +120,12 @@ suspend fun captureAndSaveAppScreenshotImage(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 fun resolveCurrentWindowStatusBarTopPx(activity: Activity): Int {
     val insets = ViewCompat.getRootWindowInsets(activity.window.decorView) ?: return 0
     if (!insets.isVisible(WindowInsetsCompat.Type.statusBars())) return 0
@@ -115,9 +133,12 @@ fun resolveCurrentWindowStatusBarTopPx(activity: Activity): Int {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 suspend fun captureCurrentAppWindow(activity: Activity): Bitmap? = withContext(Dispatchers.Main.immediate) {
     val window = activity.window
     val decorView = window.decorView

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -17,6 +18,10 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -30,6 +35,7 @@ import androidx.compose.runtime.Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.getValue
 =======
 import androidx.compose.runtime.LaunchedEffect
@@ -46,6 +52,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -63,6 +74,7 @@ import androidx.compose.ui.text.style.TextAlign
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.text.style.TextOverflow
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -72,6 +84,9 @@ import androidx.compose.ui.text.style.TextOverflow
 =======
 import androidx.compose.ui.text.style.TextOverflow
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.ui.text.style.TextOverflow
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.AppAlertDialog
@@ -81,6 +96,7 @@ import com.android.purebilibili.core.ui.AppHapticScene
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.AppHorizontalDivider
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -90,6 +106,9 @@ import com.android.purebilibili.core.ui.components.AppHorizontalDivider
 =======
 import com.android.purebilibili.core.ui.components.AppHorizontalDivider
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.components.AppHorizontalDivider
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.components.AppRadioButton
 import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.components.AppTextButton
@@ -97,6 +116,7 @@ import com.android.purebilibili.core.ui.components.AppTextField
 import com.android.purebilibili.core.ui.components.appActionWithFeedback
 import com.android.purebilibili.core.ui.components.appVerticalScroll
 import com.android.purebilibili.core.ui.resolveAppContentDialogLayoutPolicy
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -109,6 +129,8 @@ import kotlinx.coroutines.launch
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.data.repository.SponsorBlockNodeHealthState
 import com.android.purebilibili.data.repository.SponsorBlockNodeRouterStatus
 import com.android.purebilibili.data.repository.SponsorBlockRepository
@@ -125,11 +147,14 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 internal enum class SponsorBlockServerChoice(val labelRes: Int, val url: String?) {
     PRIMARY(R.string.w15_sb_server_primary, SponsorBlockRepository.DEFAULT_BASE_URL),
@@ -142,6 +167,7 @@ internal fun sponsorBlockServerChoice(url: String): SponsorBlockServerChoice =
 
 internal data class SponsorBlockServerCheck(val url: String, val status: SponsorBlockRepository.ServerStatus)
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -177,6 +203,8 @@ internal fun SponsorBlockServerDialog(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun mergeSponsorBlockOfficialNodes(
     catalogNodes: List<SponsorBlockServerNode>,
 ): List<SponsorBlockServerNode> {
@@ -428,15 +456,19 @@ internal fun SponsorBlockServerDialog(
         },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         contentLayout = resolveAppContentDialogLayoutPolicy(),
         title = { AppText(stringResource(R.string.w15_sb_community_server)) },
         text = {
             Column(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -458,6 +490,8 @@ internal fun SponsorBlockServerDialog(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 modifier = Modifier
                     .fillMaxWidth()
                     .appVerticalScroll(rememberScrollState()),
@@ -537,15 +571,19 @@ internal fun SponsorBlockServerDialog(
                                     selectedPresetUrl = node.baseUrl
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 }
                             },
                         )
                     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -575,6 +613,8 @@ internal fun SponsorBlockServerDialog(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
                     AppHorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                     val communityTitle = if (mirrorNodes.isNotEmpty()) {
@@ -664,15 +704,19 @@ internal fun SponsorBlockServerDialog(
                     },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     style = MaterialTheme.typography.bodySmall,
                     color = AppContentColors.secondaryText(),
                     textAlign = TextAlign.Start,
                 )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -722,6 +766,8 @@ internal fun SponsorBlockServerDialog(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             }
         },
         dismissButton = {
@@ -747,17 +793,21 @@ internal fun SponsorBlockServerDialog(
                 },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             ) { AppText(stringResource(R.string.w15_save)) }
         },
     )
 }
 
 @Composable
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -769,6 +819,8 @@ private fun SponsorBlockServerOption(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 private fun routerStatusLabel(status: SponsorBlockNodeRouterStatus?): String? {
     if (status == null) return null
     return when {
@@ -934,15 +986,19 @@ private fun SponsorBlockServerNodeOption(
     referenceLatencyMs: Int?,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     modifier: Modifier = Modifier,
     onSelect: () -> Unit,
 ) {
     val select = appActionWithFeedback(AppHapticScene.MENUS, onSelect)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -953,6 +1009,8 @@ private fun SponsorBlockServerNodeOption(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val badgeText = when {
         probing -> stringResource(R.string.w15_sb_server_testing_short)
         status != null && status.reachable && status.latencyMs != null ->
@@ -973,11 +1031,14 @@ private fun SponsorBlockServerNodeOption(
             .fillMaxWidth()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .heightIn(min = 52.dp)
             .selectable(selected = selected, role = Role.RadioButton, onClick = select)
             .padding(vertical = 6.dp),
@@ -987,6 +1048,7 @@ private fun SponsorBlockServerNodeOption(
         AppRadioButton(selected = selected, onClick = null)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             AppText(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1004,6 +1066,8 @@ private fun SponsorBlockServerNodeOption(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 text = title,
                 style = MaterialTheme.typography.bodyMedium,
                 maxLines = 2,
@@ -1019,11 +1083,14 @@ private fun SponsorBlockServerNodeOption(
                     overflow = TextOverflow.Ellipsis,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     textAlign = TextAlign.Start,
                 )
             }
@@ -1031,11 +1098,14 @@ private fun SponsorBlockServerNodeOption(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         if (badgeText != null) {
             AppText(
                 text = badgeText,
@@ -1084,10 +1154,13 @@ private fun SponsorBlockCustomServerSection(
         )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 }

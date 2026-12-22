@@ -22,6 +22,7 @@ object RuleEngine {
     internal fun prepare(rules: List<Rule>) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         fun visit(condition: Condition) {
 =======
         fun visit(condition: Condition, depth: Int) {
@@ -31,10 +32,15 @@ object RuleEngine {
         fun visit(condition: Condition, depth: Int) {
             if (depth > RuleRegexBudget.MAX_CONDITION_DEPTH) return
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        fun visit(condition: Condition, depth: Int) {
+            if (depth > RuleRegexBudget.MAX_CONDITION_DEPTH) return
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             when (condition) {
                 is Condition.Simple -> if (condition.op == RuleOperator.REGEX) {
                     (condition.value as? JsonPrimitive)?.contentOrNull?.let { regexCache.get(it) }
                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 is Condition.And -> condition.conditions.forEach(::visit)
@@ -46,6 +52,8 @@ object RuleEngine {
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 is Condition.And -> condition.conditions.forEach { visit(it, depth + 1) }
                 is Condition.Or -> condition.conditions.forEach { visit(it, depth + 1) }
             }
@@ -53,9 +61,12 @@ object RuleEngine {
         rules.forEach { rule ->
             rule.toCondition()?.let { visit(it, 0) }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             if (!rule.pattern.isNullOrBlank()) {
                 regexCache.get(rule.pattern)
             }
@@ -85,12 +96,16 @@ object RuleEngine {
         var currentTitle = video.title
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         var currentReason = video.recommendationReason
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
         var currentReason = video.recommendationReason
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        var currentReason = video.recommendationReason
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         for (rule in rules) {
             if (rule.action != RuleAction.REWRITE_TITLE && rule.action != RuleAction.BADGE) continue
             val condition = rule.toCondition() ?: continue
@@ -104,6 +119,7 @@ object RuleEngine {
                     if (regex != null) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         val cleaned = regex.replace(currentTitle, rule.replacement.orEmpty()).trim()
 =======
                         val cleaned = RuleRegexBudget.replace(regex, currentTitle, rule.replacement.orEmpty()).trim()
@@ -111,11 +127,15 @@ object RuleEngine {
 =======
                         val cleaned = RuleRegexBudget.replace(regex, currentTitle, rule.replacement.orEmpty()).trim()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        val cleaned = RuleRegexBudget.replace(regex, currentTitle, rule.replacement.orEmpty()).trim()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         if (cleaned.isNotEmpty()) currentTitle = cleaned
                     }
                 }
                 RuleAction.BADGE -> {
                     val badge = rule.text?.trim().orEmpty()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                     if (badge.isNotEmpty() && !currentTitle.startsWith("[$badge]")) {
@@ -128,25 +148,35 @@ object RuleEngine {
                     if (badge.isNotEmpty()) {
                         currentReason = badge
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    if (badge.isNotEmpty()) {
+                        currentReason = badge
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     }
                 }
             }
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         return if (currentTitle == video.title) video else video.copy(title = currentTitle)
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         return if (currentTitle == video.title && currentReason == video.recommendationReason) {
             video
         } else {
             video.copy(title = currentTitle, recommendationReason = currentReason)
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
     
     /**
@@ -192,19 +222,25 @@ object RuleEngine {
         condition: Condition,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         fieldValueGetter: (String) -> Any?
     ): Boolean {
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         depth: Int = 0,
         fieldValueGetter: (String) -> Any?,
     ): Boolean {
         if (depth > RuleRegexBudget.MAX_CONDITION_DEPTH) return false
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         return when (condition) {
             is Condition.Simple -> {
                 val fieldValue = fieldValueGetter(condition.field)
@@ -212,6 +248,7 @@ object RuleEngine {
             }
             is Condition.And -> {
                 // AND: 所有子条件都必须满足
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 condition.conditions.all { child -> evaluateCondition(child, fieldValueGetter) }
@@ -222,15 +259,20 @@ object RuleEngine {
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 condition.conditions.all { child -> evaluateCondition(child, depth + 1, fieldValueGetter) }
             }
             is Condition.Or -> {
                 // OR: 任一子条件满足即可
                 condition.conditions.any { child -> evaluateCondition(child, depth + 1, fieldValueGetter) }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             }
         }
     }
@@ -293,6 +335,7 @@ object RuleEngine {
                 try {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     regexCache.get(ruleValue.jsonPrimitive.content)?.containsMatchIn(fieldValue.toString()) == true
 =======
                     val regex = regexCache.get(ruleValue.jsonPrimitive.content) ?: return false
@@ -302,6 +345,10 @@ object RuleEngine {
                     val regex = regexCache.get(ruleValue.jsonPrimitive.content) ?: return false
                     RuleRegexBudget.containsMatch(regex, fieldValue.toString())
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    val regex = regexCache.get(ruleValue.jsonPrimitive.content) ?: return false
+                    RuleRegexBudget.containsMatch(regex, fieldValue.toString())
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 } catch (e: Exception) {
                     false
                 }

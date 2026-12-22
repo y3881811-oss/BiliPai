@@ -4,16 +4,20 @@ import androidx.compose.foundation.text.BasicText
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.mutableStateOf
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import com.android.purebilibili.core.util.HomeCoverViewport
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCoverViewport
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -21,6 +25,8 @@ import com.android.purebilibili.feature.home.components.cards.LocalHomeCoverView
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.android.purebilibili.core.util.HomeCoverReturnPrefetchEntry
 import com.android.purebilibili.core.util.HomeCoverReturnPrefetchRegistry
@@ -43,6 +49,7 @@ class HomeCoverRegistrationTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         val viewport = HomeCoverViewport()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -52,6 +59,9 @@ class HomeCoverRegistrationTest {
 =======
         val viewport = HomeCoverViewport()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        val viewport = HomeCoverViewport()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val visible = mutableStateOf(true)
         val label = mutableStateOf("initial")
         val first = HomeCoverReturnPrefetchEntry("BV_A", "a", "a", 320, 200)
@@ -59,6 +69,7 @@ class HomeCoverRegistrationTest {
         rule.setContent {
             // Update surrounding UI without changing cover visibility or identity.
             val text = label.value
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -78,6 +89,11 @@ class HomeCoverRegistrationTest {
                 RegisterVisibleHomeCover(visible.value, "BV_A", "a", "a", 320, 200)
             }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            CompositionLocalProvider(LocalHomeCoverViewport provides viewport) {
+                RegisterVisibleHomeCover(visible.value, "BV_A", "a", "a", 320, 200)
+            }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             BasicText(text)
         }
         rule.runOnIdle {
@@ -90,6 +106,7 @@ class HomeCoverRegistrationTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             assertEquals(listOf(first), viewport.snapshot())
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -99,6 +116,9 @@ class HomeCoverRegistrationTest {
 =======
             assertEquals(listOf(first), viewport.snapshot())
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            assertEquals(listOf(first), viewport.snapshot())
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             visible.value = false
         }
         rule.runOnIdle {
@@ -106,6 +126,7 @@ class HomeCoverRegistrationTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             assertTrue(viewport.snapshot().isEmpty())
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -115,6 +136,9 @@ class HomeCoverRegistrationTest {
 =======
             assertTrue(viewport.snapshot().isEmpty())
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            assertTrue(viewport.snapshot().isEmpty())
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             visible.value = true
         }
         rule.runOnIdle {

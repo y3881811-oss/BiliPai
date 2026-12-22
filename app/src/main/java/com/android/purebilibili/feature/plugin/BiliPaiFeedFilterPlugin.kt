@@ -66,6 +66,7 @@ class BiliPaiFeedFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     override val version = "1.0.0"
     override val author = "qyo123oyq"
 =======
@@ -80,6 +81,10 @@ class BiliPaiFeedFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
     override val version = "1.1.0"
     override val author = "qyo123oyq, elegantland"
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    override val version = "1.1.0"
+    override val author = "qyo123oyq, elegantland"
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     override val icon: ImageVector = ContentFilterEntryIcon
 
     private var config = BiliPaiFeedFilterConfig()

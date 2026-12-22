@@ -4,10 +4,14 @@ package com.android.purebilibili.core.plugin
  * 内置插件首次安装时的默认启用策略。
  *
 <<<<<<< HEAD
+<<<<<<< HEAD
  * 投屏与签名 CDN 智能选线默认可用，已保存的启用状态优先。
 =======
  * 投屏、签名 CDN 智能选线与设置助手入口默认可用，已保存的启用状态优先。
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+ * 投屏、签名 CDN 智能选线与设置助手入口默认可用，已保存的启用状态优先。
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
  */
 internal fun resolvePluginDefaultEnabled(pluginId: String): Boolean {
     return pluginId in BUILTIN_DEFAULT_ENABLED_PLUGIN_IDS
@@ -15,9 +19,13 @@ internal fun resolvePluginDefaultEnabled(pluginId: String): Boolean {
 
 private val BUILTIN_DEFAULT_ENABLED_PLUGIN_IDS = setOf(
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     BuiltinPluginIds.SETTINGS_ASSISTANT,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    BuiltinPluginIds.SETTINGS_ASSISTANT,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     BuiltinPluginIds.DLNA_CAST,
     BuiltinPluginIds.GOOGLE_CAST,
     BuiltinPluginIds.PLAYBACK_CDN,

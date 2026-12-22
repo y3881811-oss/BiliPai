@@ -4,6 +4,7 @@ import com.android.purebilibili.data.model.response.WatchLaterItem
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.model.response.FavFolder
 import com.android.purebilibili.data.model.response.FavFolderSource
@@ -16,6 +17,10 @@ import com.android.purebilibili.data.model.response.FavFolderSource
 import com.android.purebilibili.data.model.response.FavFolder
 import com.android.purebilibili.data.model.response.FavFolderSource
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.data.model.response.FavFolder
+import com.android.purebilibili.data.model.response.FavFolderSource
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -24,11 +29,14 @@ class WatchLaterStatusPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     @Test
     fun destinationOnlyMatchesOwnedFolderOfCurrentAccountByMediaId() {
         val folder = FavFolder(id = 42, fid = 99, mid = 7)
@@ -42,11 +50,14 @@ class WatchLaterStatusPolicyTest {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun `watch later status matches the current aid from server items`() {

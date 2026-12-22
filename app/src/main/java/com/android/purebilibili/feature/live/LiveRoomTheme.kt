@@ -4,6 +4,7 @@ import androidx.compose.material3.MaterialTheme
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.material3.ColorScheme
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -13,6 +14,9 @@ import androidx.compose.material3.ColorScheme
 =======
 import androidx.compose.material3.ColorScheme
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.material3.ColorScheme
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -33,6 +37,7 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 直播间保留深色播放配色，菜单材质跟随用户液态玻璃开关。 */
 =======
 /** 直播间保留深色播放配色与用户主色，菜单材质跟随用户液态玻璃开关。 */
@@ -43,6 +48,9 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 =======
 /** 直播间保留深色播放配色与用户主色，菜单材质跟随用户液态玻璃开关。 */
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+/** 直播间保留深色播放配色与用户主色，菜单材质跟随用户液态玻璃开关。 */
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun liveRoomThemeConfig(appConfig: AppThemeConfig): AppThemeConfig = appConfig.copy(
     liquidControlsUseThemeColor = false,
     nativeMiuixPopupsEnabled = false,
@@ -55,11 +63,14 @@ internal fun liveRoomThemeConfig(appConfig: AppThemeConfig): AppThemeConfig = ap
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun liveRoomColorScheme(hostScheme: ColorScheme): ColorScheme = darkColorScheme().copy(
     primary = hostScheme.primary,
     onPrimary = hostScheme.onPrimary,
@@ -80,11 +91,14 @@ internal fun liveRoomColorScheme(hostScheme: ColorScheme): ColorScheme = darkCol
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 @Composable
 internal fun LiveRoomTheme(
     uiStyle: AppUiStyle = AppUiStyle.MATERIAL3,
@@ -92,6 +106,7 @@ internal fun LiveRoomTheme(
     popupBackdrop: Backdrop? = LocalAppGlassMenuBackdrop.current,
     content: @Composable () -> Unit,
 ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -116,6 +131,10 @@ internal fun LiveRoomTheme(
     val hostColorScheme = MaterialTheme.colorScheme
     val roomColors = remember(hostColorScheme) { liveRoomColorScheme(hostColorScheme) }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val hostColorScheme = MaterialTheme.colorScheme
+    val roomColors = remember(hostColorScheme) { liveRoomColorScheme(hostColorScheme) }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val config = liveRoomThemeConfig(LocalAppThemeConfig.current)
     // 原生弹幕菜单跟随弹窗材质，独立于播放器按钮的玻璃开关。
     val sceneConfig = if (uiStyle == AppUiStyle.MIUIX) config.copy(liquidGlassEnabled = false) else config

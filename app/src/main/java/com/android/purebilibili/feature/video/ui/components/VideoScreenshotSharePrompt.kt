@@ -26,6 +26,7 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -35,6 +36,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 /** Captures a frame, saves it first, then offers to share that exact saved image or invoke [onScreenshotSaved]. */
 @Composable
@@ -56,6 +60,7 @@ internal fun rememberVideoScreenshotAction(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = {
 =======
                 AppDialogAction(onClick = {
@@ -66,6 +71,9 @@ internal fun rememberVideoScreenshotAction(
 =======
                 AppDialogAction(onClick = {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                AppDialogAction(onClick = {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     try {
                         val intent = Intent(Intent.ACTION_SEND).apply {
                             type = "image/png"
@@ -84,6 +92,7 @@ internal fun rememberVideoScreenshotAction(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { pendingShareUri = null }) { AppText(stringResource(R.string.w10v_dont_share_now)) }
 =======
                 AppDialogAction(onClick = { pendingShareUri = null }) { AppText(stringResource(R.string.w10v_dont_share_now)) }
@@ -94,6 +103,9 @@ internal fun rememberVideoScreenshotAction(
 =======
                 AppDialogAction(onClick = { pendingShareUri = null }) { AppText(stringResource(R.string.w10v_dont_share_now)) }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                AppDialogAction(onClick = { pendingShareUri = null }) { AppText(stringResource(R.string.w10v_dont_share_now)) }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             },
         )
     }

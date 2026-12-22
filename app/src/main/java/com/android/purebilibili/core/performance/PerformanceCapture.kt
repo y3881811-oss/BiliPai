@@ -93,12 +93,15 @@ internal object PerformanceCapture {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private data class DataEvent(val timeNs: Long, val screen: String, val action: String, val windowId: Int, val page: String)
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private data class DataEvent(
         val timeNs: Long,
         val screen: String,
@@ -109,11 +112,14 @@ internal object PerformanceCapture {
     )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     fun recordScreenCommit(owner: Any, screen: String, navigationReady: Boolean) {
         if (!status.value.recording) return
@@ -127,6 +133,7 @@ internal object PerformanceCapture {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun recordDataEvent(screen: String, action: String) {
 =======
     fun recordDataEvent(screen: String, action: String, videoClickNs: Long? = null) {
@@ -137,10 +144,14 @@ internal object PerformanceCapture {
 =======
     fun recordDataEvent(screen: String, action: String, videoClickNs: Long? = null) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    fun recordDataEvent(screen: String, action: String, videoClickNs: Long? = null) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         if (!status.value.recording) return
         synchronized(this) {
             val current = session?.takeIf { status.value.recording } ?: return
             val window = registeredWindows.values.filter { it.resumed }.maxByOrNull { it.lastResumeOrder } ?: return
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -161,6 +172,11 @@ internal object PerformanceCapture {
             if (current.dataEvents.size == 100) current.dataEvents.removeFirst()
             current.dataEvents.addLast(DataEvent(System.nanoTime(), screen, action, window.id, window.page, videoClickNs))
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            if (videoClickNs != null && videoClickNs < current.startedNanoTime) return
+            if (current.dataEvents.size == 100) current.dataEvents.removeFirst()
+            current.dataEvents.addLast(DataEvent(System.nanoTime(), screen, action, window.id, window.page, videoClickNs))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
     }
 
@@ -405,11 +421,14 @@ internal object PerformanceCapture {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val androidNativeLiquidGlass = com.android.purebilibili.core.store.SettingsManager
                 .getAndroidNativeLiquidGlassEnabled(context)
                 .first()
@@ -418,11 +437,14 @@ internal object PerformanceCapture {
                 .first()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             JSONObject().put("version", BuildConfig.VERSION_NAME).put("versionCode", BuildConfig.VERSION_CODE)
                 .put("buildType", BuildConfig.BUILD_TYPE).put("debug", BuildConfig.DEBUG)
                 .put("manufacturer", Build.MANUFACTURER).put("model", Build.MODEL)
@@ -432,12 +454,15 @@ internal object PerformanceCapture {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .put("liquidGlass", com.android.purebilibili.core.store.SettingsManager.getLiquidGlassEnabled(context).first())
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 .put(
                     "liquidGlass",
                     resolvePerformanceCaptureLiquidGlassEnabled(
@@ -448,11 +473,14 @@ internal object PerformanceCapture {
                 .put("androidNativeLiquidGlass", androidNativeLiquidGlass)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
         synchronized(this) {
             val current = Session(environment).apply {
@@ -800,11 +828,14 @@ internal object PerformanceCapture {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         .apply {
                             event.videoClickNs?.let { click ->
                                 put("clickOffsetNs", click - startedNanoTime)
@@ -813,11 +844,14 @@ internal object PerformanceCapture {
                         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 }))
                 .put("latest100NavigationWork", JSONArray(navigationWork.map { work ->
                     JSONObject().put("stage", work.token.stage).put("windowIdAtStart", work.token.windowId)
@@ -906,11 +940,14 @@ internal object PerformanceCapture {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 internal fun resolvePerformanceCaptureLiquidGlassEnabled(
     androidNativeLiquidGlassEnabled: Boolean,
@@ -918,8 +955,11 @@ internal fun resolvePerformanceCaptureLiquidGlassEnabled(
 ): Boolean = androidNativeLiquidGlassEnabled || legacyLiquidGlassEnabled
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35

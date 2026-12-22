@@ -3,6 +3,7 @@ package com.android.purebilibili.feature.dynamic.components
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.model.response.BlockedButton
 import com.android.purebilibili.data.model.response.BlockedMajor
@@ -18,6 +19,11 @@ import com.android.purebilibili.data.model.response.BlockedButton
 import com.android.purebilibili.data.model.response.BlockedMajor
 import com.android.purebilibili.data.model.response.BlockedThemeImage
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.data.model.response.BlockedButton
+import com.android.purebilibili.data.model.response.BlockedMajor
+import com.android.purebilibili.data.model.response.BlockedThemeImage
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.data.model.response.CoursesMajor
 import com.android.purebilibili.data.model.response.DynamicMajor
 import com.android.purebilibili.data.model.response.DynamicMajorBadge
@@ -30,6 +36,7 @@ import kotlin.test.assertEquals
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlin.test.assertNull
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -39,6 +46,9 @@ import kotlin.test.assertNull
 =======
 import kotlin.test.assertNull
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import kotlin.test.assertNull
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 class DynamicMajorCardPolicyTest {
 
@@ -98,11 +108,14 @@ class DynamicMajorCardPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun blockedChargingMajorMapsToChargingHintCard() {
@@ -166,9 +179,12 @@ class DynamicMajorCardPolicyTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

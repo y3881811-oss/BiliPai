@@ -151,7 +151,10 @@ internal class ByteDanceDanmakuEngine(
         replaceWindowCount++
         traceDanmakuEngineSection(TRACE_SET_DATA) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             // DataManager.setData replaces the source timeline, but the render layers also
             // retain active/pre-draw DrawItems and their measured text caches. Clear those
             // objects first, otherwise every six-minute window leaves the previous window
@@ -161,7 +164,10 @@ internal class ByteDanceDanmakuEngine(
             // A full window replacement is infrequent and can release the pooled DrawItems
             // from a very dense previous window instead of retaining that peak forever.
             controller.trimCachePool()
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             controller.setData(buildEngineTimeline(), this.currentPositionMs)
         }
     }

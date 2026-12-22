@@ -53,6 +53,7 @@ internal class CdnDashSegmentPrefetcher(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val winner = CdnTransferRuntime.rank(request.candidates).firstOrNull() ?: return@forEach
 =======
             val winner = CdnTransferRuntime.rankForDispatch(request.candidates).firstOrNull() ?: return@forEach
@@ -66,6 +67,9 @@ internal class CdnDashSegmentPrefetcher(
 =======
             val winner = CdnTransferRuntime.rankForDispatch(request.candidates).firstOrNull() ?: return@forEach
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            val winner = CdnTransferRuntime.rankForDispatch(request.candidates).firstOrNull() ?: return@forEach
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val (upstreamFactory, cancelUpstream) = PlaybackMediaCache.buildCancelableOkHttpDataSourceFactory(
                 callFactory = client,
                 defaultRequestProperties = PLAYBACK_HEADERS,
@@ -99,6 +103,7 @@ internal class CdnDashSegmentPrefetcher(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         candidates.forEach { url ->
 =======
         CdnTransferRuntime.rankForDispatch(candidates).forEach { url ->
@@ -112,6 +117,9 @@ internal class CdnDashSegmentPrefetcher(
 =======
         CdnTransferRuntime.rankForDispatch(candidates).forEach { url ->
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        CdnTransferRuntime.rankForDispatch(candidates).forEach { url ->
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val bytes = readRange(url, range) ?: return@forEach
             parseCdnSidx(bytes, range.start)?.let { return it }
         }

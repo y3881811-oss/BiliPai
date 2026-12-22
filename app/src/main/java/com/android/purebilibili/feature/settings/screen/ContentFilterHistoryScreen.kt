@@ -36,6 +36,7 @@ import com.android.purebilibili.core.store.ContentFilterReason
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.LiveBlockField
 import com.android.purebilibili.core.store.RecommendationBlockField
@@ -48,6 +49,10 @@ import com.android.purebilibili.core.store.RecommendationBlockField
 import com.android.purebilibili.core.store.LiveBlockField
 import com.android.purebilibili.core.store.RecommendationBlockField
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.store.LiveBlockField
+import com.android.purebilibili.core.store.RecommendationBlockField
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.store.ContentFilterRules
 import com.android.purebilibili.core.store.FilteredContentKind
 import com.android.purebilibili.core.store.TokenManager
@@ -96,6 +101,7 @@ internal fun ContentFilterHistoryScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 FilteredContentKind.LIVE -> Unit
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -105,6 +111,9 @@ internal fun ContentFilterHistoryScreen(
 =======
                 FilteredContentKind.LIVE -> Unit
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                FilteredContentKind.LIVE -> Unit
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             }
         },
         onAllowKeyword = { hit ->
@@ -114,12 +123,15 @@ internal fun ContentFilterHistoryScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     val removed = ContentFilterRules.removeKeyword(context, rule)
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     val liveField = LiveBlockField.entries.firstOrNull { it.reason == hit.reason }
                     val removed = when {
                         hit.reason == ContentFilterReason.RECOMMEND_TITLE ->
@@ -137,11 +149,14 @@ internal fun ContentFilterHistoryScreen(
                     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     ContentFilterHistory.remove(kind, hit.id)
                     val msg = if (removed) {
                         context.getString(R.string.filtered_content_action_keyword_allowed, rule)
@@ -229,11 +244,14 @@ private fun ContentFilterHistoryPage(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         selected = kind == FilteredContentKind.LIVE,
                         onClick = { onKindSelected(FilteredContentKind.LIVE) },
                         label = { AppText(stringResource(R.string.filtered_content_history_lives)) },
@@ -241,11 +259,14 @@ private fun ContentFilterHistoryPage(
                     AppFilterChip(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         selected = kind == FilteredContentKind.DYNAMIC,
                         onClick = { onKindSelected(FilteredContentKind.DYNAMIC) },
                         label = { AppText(stringResource(R.string.filtered_content_history_dynamics)) },
@@ -271,6 +292,7 @@ private fun ContentFilterHistoryPage(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         FilteredContentKind.LIVE -> false
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -280,6 +302,9 @@ private fun ContentFilterHistoryPage(
 =======
                         FilteredContentKind.LIVE -> false
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        FilteredContentKind.LIVE -> false
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     }
                     Column(
                         modifier = Modifier
@@ -315,12 +340,15 @@ private fun FilteredContentRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val reason = if (hit.reason == ContentFilterReason.KEYWORD && hit.matchedRule.isNotBlank()) {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     // 直播弹幕命中原因本身已含规则语义，只展示“原因 · 规则”，不给放行按钮。
     val canAllowRule = hit.matchedRule.isNotBlank() &&
         (hit.reason == ContentFilterReason.KEYWORD ||
@@ -332,11 +360,14 @@ private fun FilteredContentRow(
     val reason = if (showMatchedRule) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         "$baseReason · ${hit.matchedRule}"
     } else {
         baseReason
@@ -360,6 +391,7 @@ private fun FilteredContentRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             if (hit.reason == ContentFilterReason.KEYWORD && hit.matchedRule.isNotBlank()) {
 =======
             if (canAllowRule) {
@@ -370,6 +402,9 @@ private fun FilteredContentRow(
 =======
             if (canAllowRule) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            if (canAllowRule) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 AppTextButton(onClick = onAllowKeyword) {
                     AppText(stringResource(R.string.filtered_content_action_allow_keyword))
                 }
@@ -395,16 +430,20 @@ private fun ContentFilterReason.labelResource(): Int = when (this) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     ContentFilterReason.LOCAL_COMMENT_RULE -> R.string.comment_block_title
     ContentFilterReason.RECOMMEND_TITLE -> R.string.rec_block_title_contains
     ContentFilterReason.RECOMMEND_UP_NAME -> R.string.rec_block_up_contains
     ContentFilterReason.LIVE_TITLE -> R.string.live_block_title_contains
     ContentFilterReason.LIVE_UP_NAME -> R.string.live_block_up_contains
+<<<<<<< HEAD
     ContentFilterReason.LIVE_DANMAKU_KEYWORD -> R.string.filtered_content_reason_live_danmaku_keyword
     ContentFilterReason.LIVE_DANMAKU_USER -> R.string.filtered_content_reason_live_danmaku_user
 <<<<<<< HEAD
@@ -414,6 +453,11 @@ private fun ContentFilterReason.labelResource(): Int = when (this) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    ContentFilterReason.LIVE_AREA -> R.string.live_block_area_contains
+    ContentFilterReason.LIVE_DANMAKU_KEYWORD -> R.string.filtered_content_reason_live_danmaku_keyword
+    ContentFilterReason.LIVE_DANMAKU_USER -> R.string.filtered_content_reason_live_danmaku_user
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     ContentFilterReason.DURATION -> R.string.filtered_content_reason_duration
     ContentFilterReason.PLAY_COUNT -> R.string.filtered_content_reason_plays
     ContentFilterReason.LIKE_RATIO -> R.string.filtered_content_reason_likes
@@ -430,6 +474,7 @@ private fun ContentFilterReason.labelResource(): Int = when (this) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     ContentFilterReason.DYNAMIC_CHARGING_EXCLUSIVE -> R.string.filtered_content_reason_dynamic_charging_exclusive
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -439,4 +484,7 @@ private fun ContentFilterReason.labelResource(): Int = when (this) {
 =======
     ContentFilterReason.DYNAMIC_CHARGING_EXCLUSIVE -> R.string.filtered_content_reason_dynamic_charging_exclusive
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    ContentFilterReason.DYNAMIC_CHARGING_EXCLUSIVE -> R.string.filtered_content_reason_dynamic_charging_exclusive
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

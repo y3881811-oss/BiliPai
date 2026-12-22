@@ -14,6 +14,7 @@ const { Layout } = DefaultTheme
         <span class="bpx-kicker-sep">·</span>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         <span>.bpx v1 扩展生态</span>
 =======
         <span>BPX v2 扩展生态</span>
@@ -21,6 +22,9 @@ const { Layout } = DefaultTheme
 =======
         <span>BPX v2 扩展生态</span>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        <span>BPX v2 扩展生态</span>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
       </div>
     </template>
 

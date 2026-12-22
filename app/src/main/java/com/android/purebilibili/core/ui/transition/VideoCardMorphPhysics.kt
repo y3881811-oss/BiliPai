@@ -93,6 +93,7 @@ internal object VideoCardMorphSprings {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             curve == CardTransitionCurve.STANDARD &&
 =======
             !hero.usesExplicitCurveTween && curve == CardTransitionCurve.STANDARD &&
@@ -106,6 +107,9 @@ internal object VideoCardMorphSprings {
 =======
             !hero.usesExplicitCurveTween && curve == CardTransitionCurve.STANDARD &&
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            !hero.usesExplicitCurveTween && curve == CardTransitionCurve.STANDARD &&
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             blurRhythm == CardTransitionBlurRhythm.FOLLOW_PRESET &&
             abs(openScale - 1f) < 0.001f &&
             abs(closeScale - 1f) < 0.001f
@@ -124,6 +128,7 @@ internal object VideoCardMorphSprings {
         val effectsFactor = blurRhythm.effectsResponseScale
         val maskFactor = blurRhythm.maskResponseScale
         return base.copy(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -160,6 +165,8 @@ internal object VideoCardMorphSprings {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             openCurveTween = if (hero.usesExplicitEnterCurveTween) tween(
                 durationMillis = enterMs,
                 easing = hero.enterSpatialSpec,
@@ -188,6 +195,7 @@ internal object VideoCardMorphSprings {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -195,6 +203,8 @@ internal object VideoCardMorphSprings {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         )
     }
 

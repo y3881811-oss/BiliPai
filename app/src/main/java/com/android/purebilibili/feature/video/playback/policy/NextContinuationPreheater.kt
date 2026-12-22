@@ -66,8 +66,14 @@ internal fun shouldPrewarmNextContinuation(
     isAudioOnlyMode: Boolean,
     isPortraitPlaybackSessionActive: Boolean,
     suggestion: NextWatchSuggestion?,
+<<<<<<< HEAD
 ): Boolean {
     if (!prefetchVideoEnabled || !isOnWifiWithoutCellular || isDataSaverActive) return false
+=======
+    isSlowNetwork: Boolean = false,
+): Boolean {
+    if (!prefetchVideoEnabled || !isOnWifiWithoutCellular || isDataSaverActive || isSlowNetwork) return false
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     if (isAudioOnlyMode || isPortraitPlaybackSessionActive) return false
     val target = suggestion ?: return false
     return isExplicitContinuationSuggestion(target)
@@ -109,6 +115,10 @@ internal suspend fun prewarmNextContinuationPlayback(
             isAudioOnlyMode = false,
             isPortraitPlaybackSessionActive = false,
             suggestion = suggestion,
+<<<<<<< HEAD
+=======
+            isSlowNetwork = com.android.purebilibili.core.util.NetworkQualityGuard.isSlowNetwork(),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         )
     ) {
         return false
@@ -180,6 +190,7 @@ internal suspend fun prewarmNextContinuationPlayback(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             prefetchEntryPlaybackHead(appContext, headTargets)
 =======
             prefetchEntryPlaybackHead(appContext, headTargets, entryHead = false)
@@ -193,6 +204,9 @@ internal suspend fun prewarmNextContinuationPlayback(
 =======
             prefetchEntryPlaybackHead(appContext, headTargets, entryHead = false)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            prefetchEntryPlaybackHead(appContext, headTargets, entryHead = false)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
         Logger.d(
             "NextContinuationPrewarm",

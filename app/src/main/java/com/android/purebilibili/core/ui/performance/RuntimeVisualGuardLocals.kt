@@ -5,6 +5,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.remember
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -12,6 +16,10 @@ import com.android.purebilibili.core.ui.LocalAppThemeConfig
 import com.android.purebilibili.core.ui.adaptive.MotionTier
 import com.android.purebilibili.core.ui.adaptive.RuntimeVisualGuardDecision
 import com.android.purebilibili.core.ui.adaptive.resolveDeviceUiProfile
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.adaptive.resolveLowEndDeviceBaseline
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.util.LocalWindowSizeClass
 import com.android.purebilibili.core.util.WindowWidthSizeClass
 
@@ -45,20 +53,36 @@ internal fun ProvideRuntimeVisualGuard(
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
+<<<<<<< HEAD
+=======
+    val isLowEndDevice = remember(context) { resolveLowEndDeviceBaseline(context) }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     LaunchedEffect(context) {
         DeviceThermalMonitor.ensureStarted(context)
     }
 
     // 设备基线档位只能在拿到 window metrics 之后才知道，而 Tracker 是进程单例、
     // 在 Activity 之前就已加载。放在组合根注入还能让折叠屏展开/分屏自动跟随。
+<<<<<<< HEAD
     LaunchedEffect(widthSizeClass, guardEnabled) {
         AppRuntimeVisualGuardTracker.setBaseTier(
             resolveDeviceUiProfile(widthSizeClass).motionTier
         )
+=======
+    LaunchedEffect(widthSizeClass, guardEnabled, isLowEndDevice) {
+        AppRuntimeVisualGuardTracker.setBaseTier(
+            resolveDeviceUiProfile(
+                widthSizeClass = widthSizeClass,
+                isLowEndDevice = isLowEndDevice,
+            ).motionTier
+        )
+        AppRuntimeVisualGuardTracker.setLowEndDevice(isLowEndDevice)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         AppRuntimeVisualGuardTracker.setEnabled(guardEnabled)
     }
 
     val decision = AppRuntimeVisualGuardTracker.decision.collectAsStateWithLifecycle()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -71,12 +95,15 @@ internal fun ProvideRuntimeVisualGuard(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val lowBlurForcedState = androidx.compose.runtime.remember(decision) {
         androidx.compose.runtime.derivedStateOf { decision.value.forceLowBlurBudget }
     }
     CompositionLocalProvider(
         LocalRuntimeVisualGuard provides decision,
         com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced provides lowBlurForcedState,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -88,6 +115,8 @@ internal fun ProvideRuntimeVisualGuard(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     ) {
         com.android.purebilibili.core.ui.liquidglass.policy.ProvideGlassQualityTier(
             content = content,
@@ -95,9 +124,12 @@ internal fun ProvideRuntimeVisualGuard(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

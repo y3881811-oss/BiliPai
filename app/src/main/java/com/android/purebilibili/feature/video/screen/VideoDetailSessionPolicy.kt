@@ -190,6 +190,7 @@ internal fun shouldApplyPipParamsUpdate(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     minUpdateIntervalMs: Long = 400L
 ): Boolean {
     if (!pipModeEnabled) return false
@@ -201,12 +202,15 @@ internal fun shouldApplyPipParamsUpdate(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     minUpdateIntervalMs: Long = 400L,
     playbackStateChanged: Boolean = false,
     initialBoundsAcquired: Boolean = false,
 ): Boolean {
     if (!pipModeEnabled) return false
     if (modeChanged || playbackStateChanged || initialBoundsAcquired) return true
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -217,6 +221,8 @@ internal fun shouldApplyPipParamsUpdate(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     if (!boundsChanged) return false
     return elapsedSinceLastUpdateMs >= minUpdateIntervalMs
 }
@@ -320,6 +326,27 @@ internal fun shouldSyncMainPlayerToInternalBvid(
 }
 
 /**
+<<<<<<< HEAD
+=======
+ * When the requested [currentBvidCid] (for example a stale cid from a `ugc_season` episode list)
+ * does not match [loadedCid] and is absent from the video's real [availablePageCids], adopt the
+ * server's authoritative [loadedCid] instead of triggering an infinite reload loop.
+ */
+internal fun shouldAdoptLoadedCidInsteadOfReloading(
+    currentBvid: String,
+    currentBvidCid: Long,
+    loadedBvid: String,
+    loadedCid: Long,
+    availablePageCids: List<Long>,
+): Boolean {
+    if (currentBvid.isBlank() || currentBvid != loadedBvid) return false
+    if (currentBvidCid <= 0L || loadedCid <= 0L || currentBvidCid == loadedCid) return false
+    if (availablePageCids.isEmpty()) return true
+    return currentBvidCid !in availablePageCids
+}
+
+/**
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
  * Whether a mismatch between the presentation identity and the freshly loaded player identity is
  * the *expected* result of a player-initiated in-page advance (season/playlist auto-continue).
  * In that case the detail screen must neither reload the old video nor sync presentation:

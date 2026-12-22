@@ -9,6 +9,7 @@ import kotlin.test.assertEquals
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 class LocalizedFormatUtilsTest {
 
     private val zhCnStrings = LocalizedFormatStrings(
@@ -17,6 +18,8 @@ class LocalizedFormatUtilsTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 private class TestFormatStrings(
     override val thousandPattern: String,
     override val tenThousandPattern: String,
@@ -40,11 +43,14 @@ class LocalizedFormatUtilsTest {
     private val zhCnStrings = TestFormatStrings(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         thousandPattern = "%1\$.1f千",
         tenThousandPattern = "%1\$.1f万",
         millionPattern = "%1\$.1f万",
@@ -65,6 +71,7 @@ class LocalizedFormatUtilsTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private val zhTwStrings = LocalizedFormatStrings(
 =======
     private val zhTwStrings = TestFormatStrings(
@@ -75,6 +82,9 @@ class LocalizedFormatUtilsTest {
 =======
     private val zhTwStrings = TestFormatStrings(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    private val zhTwStrings = TestFormatStrings(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         thousandPattern = "%1\$.1f千",
         tenThousandPattern = "%1\$.1f萬",
         millionPattern = "%1\$.1f萬",
@@ -95,6 +105,7 @@ class LocalizedFormatUtilsTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private val enStrings = LocalizedFormatStrings(
 =======
     private val enStrings = TestFormatStrings(
@@ -105,6 +116,9 @@ class LocalizedFormatUtilsTest {
 =======
     private val enStrings = TestFormatStrings(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    private val enStrings = TestFormatStrings(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         thousandPattern = "%1\$.1fK",
         tenThousandPattern = "%1\$.1fK",
         millionPattern = "%1\$.1fM",
@@ -189,11 +203,14 @@ class LocalizedFormatUtilsTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun historyDateFollowsLocalYearAndDayAcrossLocaleChanges() {
@@ -217,9 +234,12 @@ class LocalizedFormatUtilsTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

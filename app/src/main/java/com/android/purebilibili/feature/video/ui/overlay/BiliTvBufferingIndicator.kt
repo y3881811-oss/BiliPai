@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -18,6 +19,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -42,11 +47,14 @@ import androidx.compose.ui.res.stringResource
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.analytics.AnalyticsListener
@@ -93,11 +101,14 @@ internal fun rememberPlaybackNetworkSpeed(player: Player?): Long? {
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 /** 视频播放共用的小电视动画；仅改变图案和文案，不叠加背景遮罩。 */
 @Composable
@@ -150,11 +161,26 @@ internal fun BiliTvAnimatedBufferingIndicator(
     )
 }
 
+<<<<<<< HEAD
 /** 播放器起播与再缓冲共用同一套小电视动画和文案。 */
+=======
+internal fun formatPlayerLoadingText(
+    label: String,
+    networkSpeedBytesPerSecond: Long?,
+): String {
+    val trimmed = label.trim()
+    val base = if (trimmed.endsWith("...") || trimmed.endsWith("…")) trimmed else "$trimmed..."
+    val speedLabel = formatPlaybackNetworkSpeed(networkSpeedBytesPerSecond) ?: "0.00 KB/s"
+    return "$base $speedLabel"
+}
+
+/** 播放器起播与再缓冲共用同一套小电视动画和单行网速文案。 */
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 @Composable
 internal fun PlayerLoadingIndicator(
     label: String,
     tint: Color,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -169,12 +195,18 @@ internal fun PlayerLoadingIndicator(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     modifier: Modifier = Modifier,
     size: Dp = 32.dp,
+=======
+    networkSpeedBytesPerSecond: Long? = null,
+    modifier: Modifier = Modifier,
+    size: Dp = 36.dp,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier,
     ) {
         BiliTvAnimatedBufferingIndicator(tint = tint, size = size)
+<<<<<<< HEAD
         AppText(
             text = label,
             color = Color.White,
@@ -203,6 +235,15 @@ internal fun PlayerLoadingIndicator(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        Spacer(modifier = Modifier.height(8.dp))
+        AppText(
+            text = formatPlayerLoadingText(label, networkSpeedBytesPerSecond),
+            color = Color.White,
+            style = MaterialTheme.typography.bodyMedium,
+            maxLines = 1,
+        )
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 }
 
@@ -213,6 +254,7 @@ internal fun BiliTvBufferingIndicator(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     networkSpeedBytesPerSecond: Long? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -222,6 +264,9 @@ internal fun BiliTvBufferingIndicator(
 =======
     networkSpeedBytesPerSecond: Long? = null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    networkSpeedBytesPerSecond: Long? = null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     modifier: Modifier = Modifier,
     bufferedProvider: () -> Long = { 0L },
 ) {
@@ -231,6 +276,7 @@ internal fun BiliTvBufferingIndicator(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         networkSpeedBytesPerSecond = networkSpeedBytesPerSecond,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -240,6 +286,9 @@ internal fun BiliTvBufferingIndicator(
 =======
         networkSpeedBytesPerSecond = networkSpeedBytesPerSecond,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        networkSpeedBytesPerSecond = networkSpeedBytesPerSecond,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         modifier = modifier.padding(20.dp),
     )
 }

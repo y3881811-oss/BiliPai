@@ -92,6 +92,7 @@ import com.android.purebilibili.core.util.localizedString
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -101,6 +102,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 enum class LoginMethod {
     /** Official Bilibili TV QR login; the phone confirms on Bilibili's servers. */
@@ -505,10 +509,13 @@ internal fun BiliPaiTransferDialog(
     var inventory by remember {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         mutableStateOf(BiliPaiTransferContentInventory(0, emptyList(), emptyList(), emptyList(), false))
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         mutableStateOf(
             BiliPaiTransferContentInventory(
                 settingCount = 0,
@@ -518,9 +525,12 @@ internal fun BiliPaiTransferDialog(
             )
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
     var selection by remember { mutableStateOf(BiliPaiTransferContentSelection()) }
 
@@ -823,6 +833,7 @@ internal fun BiliPaiTransferDialog(
                                     jsPluginIds = inventory.jsPlugins.mapTo(mutableSetOf()) { it.id },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     skinIds = inventory.skins.mapTo(mutableSetOf()) { it.id },
                                     kotlinPluginIds = inventory.kotlinPlugins.mapTo(mutableSetOf()) { it.id },
 =======
@@ -833,6 +844,10 @@ internal fun BiliPaiTransferDialog(
                                     bpxExtensionIds = inventory.bpxExtensions.mapTo(mutableSetOf()) { it.id },
                                     skinIds = inventory.skins.mapTo(mutableSetOf()) { it.id },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                    bpxExtensionIds = inventory.bpxExtensions.mapTo(mutableSetOf()) { it.id },
+                                    skinIds = inventory.skins.mapTo(mutableSetOf()) { it.id },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 )
                                 requestAccepted = true
                                 message = context.getString(R.string.login_transfer_select_content_hint)
@@ -852,6 +867,7 @@ internal fun BiliPaiTransferDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = if (lastImportedSession) onContinueLogin else onDismiss) {
 =======
                 AppDialogAction(onClick = if (lastImportedSession) onContinueLogin else onDismiss) {
@@ -862,6 +878,9 @@ internal fun BiliPaiTransferDialog(
 =======
                 AppDialogAction(onClick = if (lastImportedSession) onContinueLogin else onDismiss) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                AppDialogAction(onClick = if (lastImportedSession) onContinueLogin else onDismiss) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     AppText(
                         stringResource(
                             if (lastImportedSession) R.string.login_transfer_continue_login else R.string.common_done
@@ -869,6 +888,7 @@ internal fun BiliPaiTransferDialog(
                     )
                 }
             } else {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -882,6 +902,9 @@ internal fun BiliPaiTransferDialog(
 =======
                 AppDialogAction(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.common_cancel)) }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                AppDialogAction(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.common_cancel)) }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             }
         },
     )
@@ -940,6 +963,7 @@ private fun transferPreviewText(payload: BiliPaiTransferPayload, context: androi
     if (payload.jsPlugins.isNotEmpty()) extras.add(context.getString(R.string.login_transfer_item_js_plugins_x, payload.jsPlugins.size))
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (payload.skins.isNotEmpty()) extras.add(context.getString(R.string.login_transfer_item_skins_x, payload.skins.size))
     if (payload.kotlinPlugins.isNotEmpty()) extras.add(context.getString(R.string.login_transfer_item_kotlin_plugins_x, payload.kotlinPlugins.size))
 =======
@@ -950,6 +974,10 @@ private fun transferPreviewText(payload: BiliPaiTransferPayload, context: androi
     if (payload.bpxExtensions.isNotEmpty()) extras.add("BPX 扩展（${payload.bpxExtensions.size} 个）")
     if (payload.skins.isNotEmpty()) extras.add(context.getString(R.string.login_transfer_item_skins_x, payload.skins.size))
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    if (payload.bpxExtensions.isNotEmpty()) extras.add("BPX 扩展（${payload.bpxExtensions.size} 个）")
+    if (payload.skins.isNotEmpty()) extras.add(context.getString(R.string.login_transfer_item_skins_x, payload.skins.size))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     if (extras.isNotEmpty()) append(context.getString(R.string.login_transfer_preview_extras_prefix, extras.joinToString("、")))
 }
 
@@ -978,6 +1006,7 @@ private fun TransferContentSelectionUi(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         TransferGroup(stringResource(R.string.login_transfer_group_skins), inventory.skins, selection.skinIds) { ids ->
             onChange(selection.copy(skinIds = ids))
         }
@@ -987,6 +1016,8 @@ private fun TransferContentSelectionUi(
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         TransferGroup("BPX 扩展（不含敏感密钥）", inventory.bpxExtensions, selection.bpxExtensionIds) { ids ->
             onChange(selection.copy(bpxExtensionIds = ids))
         }
@@ -994,9 +1025,12 @@ private fun TransferContentSelectionUi(
             onChange(selection.copy(skinIds = ids))
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 }
 

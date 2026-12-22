@@ -4,9 +4,13 @@ import androidx.datastore.preferences.core.PreferencesFileSerializer
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.preferencesOf
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.datastore.preferences.core.stringPreferencesKey
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.datastore.preferences.core.stringPreferencesKey
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.plugin.js.BiliPaiJsModule
 import com.android.purebilibili.core.plugin.js.BiliPaiJsPluginInstallStore
 import com.android.purebilibili.core.plugin.js.BiliPaiJsPluginManifest
@@ -16,9 +20,13 @@ import java.io.File
 import java.nio.file.Files
 import java.time.ZoneOffset
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import java.util.zip.ZipInputStream
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import java.util.zip.ZipInputStream
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 import kotlin.test.Test
@@ -31,7 +39,10 @@ import kotlin.test.assertTrue
 
 class AppBackupArchiveEngineTest {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private val label = stringPreferencesKey("label")
     private val legacyKey = stringPreferencesKey("settings_ai_api_key")
 
@@ -49,7 +60,10 @@ class AppBackupArchiveEngineTest {
         return prefs[label]
     }
 
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun `round trip archives and restores settings plugins and personal keepsakes`() = runTest {
@@ -61,10 +75,14 @@ class AppBackupArchiveEngineTest {
             File(srcFiles, "datastore/settings_prefs.preferences_pb").apply {
                 parentFile?.mkdirs()
 <<<<<<< HEAD
+<<<<<<< HEAD
                 writeText("settings-pb-v2")
 =======
                 writeBytes(settingsBytes("settings-pb-v2"))
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                writeBytes(settingsBytes("settings-pb-v2"))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             }
             File(srcFiles, "settings-profiles/custom.json").apply {
                 parentFile?.mkdirs()
@@ -82,14 +100,20 @@ class AppBackupArchiveEngineTest {
             val archiveBytes = srcEngine.createArchive(nowEpochMs = 1_767_225_600_000L)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             ZipInputStream(archiveBytes.inputStream()).use { zip ->
                 val entry = generateSequence { zip.nextEntry }.first { it.name == "datastore/settings_prefs.preferences_pb" }
                 val exported = PreferencesFileSerializer.readFrom(zip.readBytes().inputStream())
                 assertNull(exported[legacyKey], entry.name)
                 assertEquals("settings-pb-v2", exported[label])
             }
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val dstFiles = File(dstRoot, "files").apply { mkdirs() }
             val dstPrefs = File(dstRoot, "shared_prefs").apply { mkdirs() }
             val dstEngine = AppBackupArchiveEngine(dstFiles, dstPrefs, "7.0.0")
@@ -103,10 +127,14 @@ class AppBackupArchiveEngineTest {
             val report = dstEngine.restoreArchive(archiveBytes)
             assertEquals(4, report.restoredCount)
 <<<<<<< HEAD
+<<<<<<< HEAD
             assertEquals("settings-pb-v2", File(dstFiles, "datastore/settings_prefs.preferences_pb").readText())
 =======
             assertEquals("settings-pb-v2", restoredLabel(dstFiles))
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            assertEquals("settings-pb-v2", restoredLabel(dstFiles))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             assertEquals("""{"name":"custom"}""", File(dstFiles, "settings-profiles/custom.json").readText())
             assertEquals("""{"id":"demo"}""", File(dstFiles, "json_plugins/demo.json").readText())
             assertTrue(File(dstPrefs, "completion_keepsakes.xml").readText().contains("records_1"))
@@ -127,10 +155,14 @@ class AppBackupArchiveEngineTest {
             File(srcFiles, "datastore/settings_prefs.preferences_pb").apply {
                 parentFile?.mkdirs()
 <<<<<<< HEAD
+<<<<<<< HEAD
                 writeText("new-settings")
 =======
                 writeBytes(settingsBytes("new-settings"))
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                writeBytes(settingsBytes("new-settings"))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             }
             File(srcPrefs, "completion_keepsakes.xml").writeText("new-keepsakes")
 
@@ -171,10 +203,14 @@ class AppBackupArchiveEngineTest {
             ZipOutputStream(this).use { zip ->
                 zip.putNextEntry(ZipEntry("datastore/settings_prefs.preferences_pb"))
 <<<<<<< HEAD
+<<<<<<< HEAD
                 zip.write("legacy-pb".toByteArray())
 =======
                 zip.write(settingsBytes("legacy-pb"))
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                zip.write(settingsBytes("legacy-pb"))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 zip.closeEntry()
                 zip.putNextEntry(ZipEntry("../evil.txt"))
                 zip.write("nope".toByteArray())
@@ -195,10 +231,14 @@ class AppBackupArchiveEngineTest {
             val report = engine.restoreArchive(legacyZip)
             assertEquals(1, report.restoredCount)
 <<<<<<< HEAD
+<<<<<<< HEAD
             assertEquals("legacy-pb", File(dstFiles, "datastore/settings_prefs.preferences_pb").readText())
 =======
             assertEquals("legacy-pb", restoredLabel(dstFiles))
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            assertEquals("legacy-pb", restoredLabel(dstFiles))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             assertFalse(File(dstRoot, "evil.txt").exists())
         } finally {
             dstRoot.deleteRecursively()
@@ -219,10 +259,14 @@ class AppBackupArchiveEngineTest {
             File(source, "datastore/settings_prefs.preferences_pb").apply {
                 parentFile?.mkdirs()
 <<<<<<< HEAD
+<<<<<<< HEAD
                 writeText("new settings")
 =======
                 writeBytes(settingsBytes("new settings"))
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                writeBytes(settingsBytes("new settings"))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             }
             File(source, "json_plugins/demo.json").apply {
                 parentFile?.mkdirs()
@@ -308,6 +352,7 @@ class AppBackupArchiveEngineTest {
             val extensions = File(source, "bpx_extensions").apply { mkdirs() }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             File(extensions, "demo.bpx.js").writeText("demo script")
             File(extensions, "demo.meta.json").writeText(
                 """{
@@ -326,6 +371,8 @@ class AppBackupArchiveEngineTest {
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val script = """
                 globalThis.BPX = {manifest: {bpxVersion:2, id:"demo.plugin", name:"Demo",
                 author:{name:"BiliPai"}, mounts:[{slot:"action.menu",entry:"run"}],
@@ -352,9 +399,12 @@ class AppBackupArchiveEngineTest {
             assertEquals(mapOf("preset" to "compact"), restored.settingValues)
             assertNull(restored.signerFingerprint)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         } finally {
             root.deleteRecursively()
         }

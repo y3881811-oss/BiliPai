@@ -5,6 +5,7 @@ import kotlin.test.assertEquals
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -17,6 +18,10 @@ import kotlin.test.assertTrue
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
@@ -28,6 +33,7 @@ import top.yukonga.miuix.kmp.nav.transition.NavSettlePhase
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -37,6 +43,9 @@ import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
 =======
 import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import top.yukonga.miuix.kmp.nav.transition.NavSwipeEdge
 import top.yukonga.miuix.kmp.nav.transition.NavTransitionScope
 import top.yukonga.miuix.kmp.nav.transition.NavTransitions
@@ -55,6 +64,37 @@ class BiliPaiMiuixNavTransitionTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun coveredPageBlurUsesFineContinuousStepsDownToOnePixelBeforeFading() {
+        val mid = resolveMiuixNavCoveredBlurFrame(
+            progress = 26.5f / 54f,
+            density = 3f,
+            isLightBackground = false,
+            sdkInt = 35,
+        )
+        val tail = resolveMiuixNavCoveredBlurFrame(
+            progress = 2f / 54f,
+            density = 3f,
+            isLightBackground = false,
+            sdkInt = 35,
+        )
+        val subPixel = resolveMiuixNavCoveredBlurFrame(
+            progress = 0.5f / 54f,
+            density = 3f,
+            isLightBackground = false,
+            sdkInt = 35,
+        )
+        assertEquals(26.5f, mid.radiusPx, 0.01f)
+        assertEquals(1f, mid.alpha, 0.001f)
+        assertEquals(2f, tail.radiusPx, 0.01f)
+        assertEquals(1f, tail.alpha, 0.001f)
+        assertEquals(1f, subPixel.radiusPx, 0.01f)
+        assertTrue(subPixel.alpha in 0.45f..0.55f)
+    }
+
+    @Test
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun blurWrapperPreservesEachStylesSettleTiming() {
         val styles = listOf(
             BiliPaiPredictiveBackAnimationStyle.AOSP to AospNavTransition,
@@ -114,11 +154,14 @@ class BiliPaiMiuixNavTransitionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun pagePresetClippingAvoidsAsymmetricLeadingClipOnVerticalLeftAndFadeStyles() {
@@ -156,9 +199,12 @@ class BiliPaiMiuixNavTransitionTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

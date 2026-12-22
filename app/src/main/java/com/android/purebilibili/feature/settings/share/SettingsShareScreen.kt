@@ -60,6 +60,7 @@ import com.android.purebilibili.core.ui.components.AppPreferenceSectionTitle
 import com.android.purebilibili.core.ui.components.AppSwitchPreference
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.extended.Report
 import top.yukonga.miuix.kmp.icon.extended.Tasks
 =======
@@ -67,6 +68,11 @@ import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.symbol.Report
 import top.yukonga.miuix.kmp.icon.symbol.Tasks
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.toCachedImageVector
+import top.yukonga.miuix.kmp.icon.symbol.Report
+import top.yukonga.miuix.kmp.icon.symbol.Tasks
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.util.localizedString
 import com.android.purebilibili.core.ui.AppStatusPillBus
 
@@ -133,6 +139,7 @@ fun SettingsShareScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     var pendingRestoreProfile by remember { mutableStateOf<SavedSettingsProfile?>(null) }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -145,6 +152,9 @@ fun SettingsShareScreen(
 =======
     var pendingRestoreProfile by remember { mutableStateOf<SavedSettingsProfile?>(null) }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    var pendingRestoreProfile by remember { mutableStateOf<SavedSettingsProfile?>(null) }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     SettingsPageScaffold(
         title = screenTitle,
@@ -157,6 +167,7 @@ fun SettingsShareScreen(
             LazyColumn(
                 state = rememberStatusBarLazyListState(),
                 modifier = Modifier.fillMaxSize(),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -174,6 +185,9 @@ fun SettingsShareScreen(
 =======
                 contentPadding = settingsScrollContentPadding(extraBottom = bottomContentPadding + 24.dp),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                contentPadding = settingsScrollContentPadding(extraBottom = bottomContentPadding + 24.dp),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             ) {
             item {
                 AppPreferenceSectionTitle(stringResource(R.string.w8s_cf_detail_cur_status))
@@ -195,10 +209,14 @@ fun SettingsShareScreen(
                 AppPreferenceGroup {
                     AppPreference(
 <<<<<<< HEAD
+<<<<<<< HEAD
                         icon = rememberSettingsVector(R.drawable.ph_list_checks_24) { rememberOriginalThemeAwareSettingsIcon(R.drawable.ms_task_alt_24, MiuixIcons.Tasks) },
 =======
                         icon = rememberSettingsVector(R.drawable.ph_list_checks_24) { rememberOriginalThemeAwareSettingsIcon(R.drawable.ms_task_alt_24, MiuixIcons.Symbol.Tasks.toCachedImageVector()) },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        icon = rememberSettingsVector(R.drawable.ph_list_checks_24) { rememberOriginalThemeAwareSettingsIcon(R.drawable.ms_task_alt_24, MiuixIcons.Symbol.Tasks.toCachedImageVector()) },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         title = stringResource(R.string.w16a_shr_included),
                         subtitle = stringResource(R.string.w16a_shr_included_desc),
                         onClick = null,
@@ -226,10 +244,14 @@ fun SettingsShareScreen(
                         checked = uiState.includeDeviceDebug,
                         onCheckedChange = viewModel::setIncludeDeviceDebug,
 <<<<<<< HEAD
+<<<<<<< HEAD
                         icon = rememberSettingsVector(R.drawable.ph_flag_24) { rememberOriginalThemeAwareSettingsIcon(R.drawable.ms_report_24, MiuixIcons.Report) },
 =======
                         icon = rememberSettingsVector(R.drawable.ph_flag_24) { rememberOriginalThemeAwareSettingsIcon(R.drawable.ms_report_24, MiuixIcons.Symbol.Report.toCachedImageVector()) },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        icon = rememberSettingsVector(R.drawable.ph_flag_24) { rememberOriginalThemeAwareSettingsIcon(R.drawable.ms_report_24, MiuixIcons.Symbol.Report.toCachedImageVector()) },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         iconTint = AppContentColors.secondaryText(),
                     )
                 }
@@ -251,6 +273,7 @@ fun SettingsShareScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         onImport = { importLauncher.launch(arrayOf("application/json", "text/plain")) },
 =======
                         onImport = { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
@@ -264,6 +287,9 @@ fun SettingsShareScreen(
 =======
                         onImport = { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        onImport = { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         onSave = { profileName = ""; showSaveProfileDialog = true },
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                     )
@@ -276,6 +302,7 @@ fun SettingsShareScreen(
                         } else {
                             stringResource(R.string.w16a_shr_export_file_sub)
                         },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -293,12 +320,16 @@ fun SettingsShareScreen(
 =======
                         onClick = if (!uiState.isBusy) ({
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        onClick = if (!uiState.isBusy) ({
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                             exportLauncher.launch(
                                 buildSettingsShareFileName(
                                     appVersion = BuildConfig.VERSION_NAME,
                                     epochMs = System.currentTimeMillis()
                                 )
                             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -316,6 +347,9 @@ fun SettingsShareScreen(
 =======
                         }) else null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        }) else null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         iconTint = AppContentColors.secondaryText()
                     )
                     AppPreferenceDivider(startIndent = 66.dp)
@@ -323,6 +357,7 @@ fun SettingsShareScreen(
                         icon = rememberSettingsVector(R.drawable.ph_share_network_24, R.drawable.ms_share_fill_24),
                         title = stringResource(R.string.w16a_shr_share_file),
                         subtitle = stringResource(R.string.w16a_shr_share_file_sub),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -340,6 +375,9 @@ fun SettingsShareScreen(
 =======
                         onClick = if (!uiState.isBusy) ({ viewModel.prepareShare() }) else null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        onClick = if (!uiState.isBusy) ({ viewModel.prepareShare() }) else null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         iconTint = AppContentColors.secondaryText()
                     )
                     AppPreferenceDivider(startIndent = 66.dp)
@@ -347,6 +385,7 @@ fun SettingsShareScreen(
                         icon = rememberSettingsVector(R.drawable.ph_file_arrow_up_24, R.drawable.ms_upload_file_fill_24),
                         title = stringResource(R.string.w15_sub_import_file),
                         subtitle = stringResource(R.string.w16a_shr_import_sub),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -364,6 +403,9 @@ fun SettingsShareScreen(
 =======
                         onClick = if (!uiState.isBusy) ({ importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) else null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        onClick = if (!uiState.isBusy) ({ importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) else null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         iconTint = AppContentColors.secondaryText()
                     )
                 }
@@ -381,6 +423,7 @@ fun SettingsShareScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             onClick = {
                                 profileName = ""
                                 showSaveProfileDialog = true
@@ -392,10 +435,13 @@ fun SettingsShareScreen(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                             onClick = if (!uiState.isBusy) ({
                                 profileName = ""
                                 showSaveProfileDialog = true
                             }) else null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -406,6 +452,8 @@ fun SettingsShareScreen(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                             iconTint = AppContentColors.secondaryText(),
                         )
                     }
@@ -431,6 +479,7 @@ fun SettingsShareScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             onClick = if (!uiState.isBusy) ({ viewModel.restoreSavedProfile(profile) }) else null,
 =======
                             onClick = if (!uiState.isBusy) ({ pendingRestoreProfile = profile }) else null,
@@ -444,6 +493,9 @@ fun SettingsShareScreen(
 =======
                             onClick = if (!uiState.isBusy) ({ pendingRestoreProfile = profile }) else null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                            onClick = if (!uiState.isBusy) ({ pendingRestoreProfile = profile }) else null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                             iconTint = AppContentColors.secondaryText(),
                         )
                     }
@@ -496,6 +548,7 @@ fun SettingsShareScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     onClick = {
 <<<<<<< HEAD
                         viewModel.saveCurrentProfile(profileName)
@@ -520,6 +573,8 @@ fun SettingsShareScreen(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     enabled = profileName.isNotBlank(),
                     onClick = {
                         viewModel.saveCurrentProfile(profileName)
@@ -530,11 +585,14 @@ fun SettingsShareScreen(
                 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             },
             dismissButton = {
                 AppDialogAction(onClick = { showSaveProfileDialog = false }) {
@@ -547,6 +605,7 @@ fun SettingsShareScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -554,6 +613,8 @@ fun SettingsShareScreen(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     pendingRestoreProfile?.let { profile ->
         AppAlertDialog(
             onDismissRequest = { pendingRestoreProfile = null },
@@ -577,6 +638,7 @@ fun SettingsShareScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -584,6 +646,8 @@ fun SettingsShareScreen(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     if (pendingImportSession != null) {
         var showRawKeys by remember(pendingImportSession) { mutableStateOf(false) }
         AppAlertDialog(

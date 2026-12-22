@@ -66,6 +66,7 @@ import kotlinx.coroutines.flow.StateFlow
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.flow.collectLatest
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -75,6 +76,9 @@ import kotlinx.coroutines.flow.collectLatest
 =======
 import kotlinx.coroutines.flow.collectLatest
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import kotlinx.coroutines.flow.collectLatest
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -162,6 +166,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val uiState = _uiState.filteredHomeContent(viewModelScope)
 =======
     val uiState = _uiState.filteredHomeContent(scope = viewModelScope)
@@ -172,6 +177,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 =======
     val uiState = _uiState.filteredHomeContent(scope = viewModelScope)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val uiState = _uiState.filteredHomeContent(scope = viewModelScope)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private val _pendingMemoryRecovery = MutableStateFlow<HomeFeedMemorySnapshot?>(null)
     internal val pendingMemoryRecovery = _pendingMemoryRecovery.asStateFlow()
     private val _foregroundAutoRefreshDeadlineElapsedMs = MutableStateFlow<Long?>(null)
@@ -236,6 +244,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     /** 当前网格列数，由 UI 同步过来，用来决定每次请求多少条。 */
 =======
     /** 当前网格列数，由 UI 同步过来，用于请求 column。 */
@@ -249,6 +258,10 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     /** 当前网格列数，由 UI 同步过来，用于请求 column。 */
     private var feedGridColumns: Int = com.android.purebilibili.data.repository.DEFAULT_HOME_FEED_COLUMNS
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    /** 当前网格列数，由 UI 同步过来，用于请求 column。 */
+    private var feedGridColumns: Int = com.android.purebilibili.data.repository.DEFAULT_HOME_FEED_COLUMNS
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private var homeRefreshCount: Int = SettingsManager.getHomeRefreshCountSync(application)
     private var incrementalTimelineRefreshEnabled = false
     @Volatile
@@ -274,6 +287,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private var todayWatchHistorySession: com.android.purebilibili.core.store.TodayWatchSession? = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -283,6 +297,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 =======
     private var todayWatchHistorySession: com.android.purebilibili.core.store.TodayWatchSession? = null
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    private var todayWatchHistorySession: com.android.purebilibili.core.store.TodayWatchSession? = null
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private var expandedCandidateCache: TodayWatchExpandedCandidateCache? = null
     private var todayWatchRebuildJob: Job? = null
     private var todayWatchBuildGeneration: Long = 0L
@@ -512,11 +529,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             PluginManager.awaitPluginReady(BuiltinPluginIds.AD_FILTER)
             val plugin = PluginManager.getPlugin(AdFilterPlugin::class) ?: return@launch
             plugin.tagLookupUpdates.collectLatest {
@@ -526,11 +546,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             // 其它插件的注册或开关不应取消并重建今日推荐；配置变化由下方专属监听处理。
             PluginManager.pluginsFlow.map {
                 PluginManager.getPlugin(TodayWatchControls::class) to
@@ -630,11 +653,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private suspend fun reFilterResolvedTagContent() {
         if (PluginManager.getEnabledPlugin(AdFilterPlugin::class)?.hasVideoTagRules() != true) return
         val identity = accountRequests.awaitCurrentIdentity()
@@ -674,11 +700,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private fun resolveTodayWatchRuntimeConfig(
         pluginEnabled: Boolean,
         config: TodayWatchPluginConfig
@@ -719,6 +748,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             todayWatchHistory.clear()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -728,6 +758,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 =======
             todayWatchHistory.clear()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            todayWatchHistory.clear()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
         _uiState.update { currentState ->
             val nextState = currentState.copy(
@@ -847,12 +880,15 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         syncTodayWatchFeedbackFromStore()
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val session = TodayWatchProfileStore.currentSession() ?: return
         if (todayWatchHistorySession != session) {
             todayWatchHistory.clear()
@@ -865,11 +901,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         if (!isCurrentBuild()) return
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
         val recommendVideos = getRecommendCandidates()
         if (recommendVideos.isEmpty()) {
@@ -891,6 +930,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             ensureCurrent = { ensureAccountCurrent(identity) },
         )
         val historySample = history.videos
@@ -905,6 +945,8 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             ensureCurrent = {
                 ensureAccountCurrent(identity)
                 if (!isCurrentBuild()) throw CancellationException("Today Watch session ended")
@@ -921,11 +963,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         }.map {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             RecommendationCreatorSignal(
                 mid = it.mid,
                 name = it.name,
@@ -936,6 +981,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         ensureAccountCurrent(identity)
         if (!isCurrentBuild()) return
@@ -948,6 +994,10 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         ensureAccountCurrent(identity)
         if (!isCurrentBuild()) return
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        ensureAccountCurrent(identity)
+        if (!isCurrentBuild()) return
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val eyeCareNightActive = runtime.linkEyeCareSignal &&
             PluginManager.getPlugin(EyeProtectionPluginApi::class)?.isNightModeActive?.value == true
 
@@ -994,6 +1044,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (!shouldApplyTodayWatchBuildResult(generation, todayWatchBuildGeneration)) return
 =======
         if (!isCurrentBuild()) return
@@ -1004,6 +1055,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 =======
         if (!isCurrentBuild()) return
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        if (!isCurrentBuild()) return
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
         _uiState.update {
             it.copy(
@@ -1027,6 +1081,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 shouldApplyTodayWatchBuildResult(generation, todayWatchBuildGeneration)
             ) {
                 val expandedPlan = buildResult(mergedCandidates)
@@ -1037,6 +1092,8 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 isCurrentBuild()
             ) {
                 val expandedPlan = buildResult(mergedCandidates)
@@ -1044,11 +1101,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 if (!isCurrentBuild()) return
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 _uiState.update {
                     it.copy(
                         todayWatchPlan = expandedPlan,
@@ -1064,6 +1124,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (!shouldApplyTodayWatchBuildResult(generation, todayWatchBuildGeneration)) return
 =======
         if (!isCurrentBuild()) return
@@ -1074,10 +1135,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 =======
         if (!isCurrentBuild()) return
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        if (!isCurrentBuild()) return
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
         expandedResult.onSuccess { rawCandidates ->
             val expandedCandidates = filterTodayWatchExpandedCandidates(rawCandidates)
             ensureAccountCurrent(identity)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1091,6 +1156,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 =======
             if (!isCurrentBuild()) return
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            if (!isCurrentBuild()) return
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             expandedCandidateCache = TodayWatchExpandedCandidateCache(
                 baseSignature = baseSignature,
                 candidates = rawCandidates,
@@ -1098,6 +1166,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             )
             val mergedCandidates = mergeTodayWatchCandidates(recommendVideos, expandedCandidates)
             if (mergedCandidates.size > recommendVideos.size &&
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1111,6 +1180,8 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 isCurrentBuild()
             ) {
                 val expandedPlan = buildResult(mergedCandidates)
@@ -1118,11 +1189,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 if (!isCurrentBuild()) return
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 _uiState.update {
                     it.copy(
                         todayWatchPlan = expandedPlan,
@@ -1132,6 +1206,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             }
         }.onFailure { error ->
             if (error is CancellationException) throw error
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1145,6 +1220,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 =======
             if (isCurrentBuild()) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            if (isCurrentBuild()) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 _uiState.update {
                     it.copy(todayWatchError = w11HomeStr(R.string.w11_today_watch_expand_fallback, "扩充候选失败，已使用本地候选"))
                 }
@@ -1165,6 +1243,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         return com.android.purebilibili.feature.plugin.filterVideoTagMatches(
 =======
         return com.android.purebilibili.feature.plugin.filterVideoTagMatchesCachedAndPrefetch(
@@ -1175,6 +1254,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 =======
         return com.android.purebilibili.feature.plugin.filterVideoTagMatchesCachedAndPrefetch(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        return com.android.purebilibili.feature.plugin.filterVideoTagMatchesCachedAndPrefetch(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             com.android.purebilibili.core.plugin.json.JsonPluginManager.filterVideos(builtinFiltered)
                 .distinctBy { it.bvid },
             bvid = { it.bvid },
@@ -1671,11 +1753,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun blockCreatorLocally(video: VideoItem) {
         val action = resolveHomeNotInterestedAction(
             video = video,
@@ -1704,11 +1789,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun blockCreator(video: VideoItem) {
         val action = resolveHomeNotInterestedAction(
             video = video,
@@ -2217,11 +2305,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun updateFeedGridColumns(columns: Int) {
         val next = columns.coerceAtLeast(1)
         if (next != feedGridColumns) {
@@ -2232,11 +2323,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private fun refreshUserInfoInBackground() {
         if (userInfoRefreshJob?.isActive == true) return
         userInfoRefreshJob = accountRequests.launch {
@@ -2323,6 +2417,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         PluginManager.awaitPluginReady(BuiltinPluginIds.AD_FILTER)
         if (PluginManager.getEnabledPlugin(AdFilterPlugin::class)?.hasVideoTagRules() == true) return false
 =======
@@ -2339,6 +2434,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         val feedback = withContext(Dispatchers.IO) { TodayWatchFeedbackStore.getSnapshot(context) }
         val consumedSnapshot = todayConsumedBvids.toSet()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        JsonPluginManager.initialize(context)
+        val feedback = withContext(Dispatchers.IO) { TodayWatchFeedbackStore.getSnapshot(context) }
+        val consumedSnapshot = todayConsumedBvids.toSet()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val visible = withContext(Dispatchers.Default) {
             prepareHomeFeedVideos(
                 videos = cached,
@@ -2352,12 +2452,16 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 appContext = context,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 consumedBvids = consumedSnapshot,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
                 consumedBvids = consumedSnapshot,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                consumedBvids = consumedSnapshot,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             ).filteredVideos.let { fillHomeRecommendationAvatars(it) }.toImmutableList()
         }
         if (visible.isEmpty() ||
@@ -2448,6 +2552,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             columns = feedGridColumns,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2457,6 +2562,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 =======
             columns = feedGridColumns,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            columns = feedGridColumns,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             refreshCount = homeRefreshCount,
             isLoadMore = isLoadMore,
             isManualRefresh = isManualRefresh,
@@ -2482,6 +2590,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         // Keep local rules off the UI dispatcher; opt-in tag rules additionally await archive metadata.
 =======
         // Keep local rules off the UI dispatcher; tag metadata is resolved after the feed is visible.
@@ -2494,6 +2603,10 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         // Keep local rules off the UI dispatcher; tag metadata is resolved after the feed is visible.
         val consumedSnapshot = todayConsumedBvids.toSet()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        // Keep local rules off the UI dispatcher; tag metadata is resolved after the feed is visible.
+        val consumedSnapshot = todayConsumedBvids.toSet()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val preparedHomeFeed = videoResult.getOrNull()?.let { videos ->
             withContext(Dispatchers.Default) {
                 prepareHomeFeedVideos(
@@ -2504,12 +2617,16 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                     appContext = getApplication(),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     consumedBvids = consumedSnapshot,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
                     consumedBvids = consumedSnapshot,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    consumedBvids = consumedSnapshot,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 )
             }
         }
@@ -2537,16 +2654,20 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     recommendSourceCursors = requestSourceCursors.advance(succeededSources)
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     recommendSourceCursors = requestSourceCursors.advance(
                         succeededSources,
                         response.getOrNull()?.nextSourceCursors.orEmpty(),
                     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2554,6 +2675,8 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 }
             }
             
@@ -2593,6 +2716,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             com.android.purebilibili.feature.plugin.filterVideoTagMatches(
 =======
                             com.android.purebilibili.feature.plugin.filterVideoTagMatchesCachedAndPrefetch(
@@ -2603,6 +2727,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 =======
                             com.android.purebilibili.feature.plugin.filterVideoTagMatchesCachedAndPrefetch(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                            com.android.purebilibili.feature.plugin.filterVideoTagMatchesCachedAndPrefetch(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 retained,
                                 bvid = { it.bvid },
                                 asVideoItem = { it },
@@ -2992,6 +3119,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val prefs = context.getSharedPreferences("following_cache", android.content.Context.MODE_PRIVATE)
         val cacheKey = "following_mids_$mid"
         val cacheTimeKey = "following_time_$mid"
@@ -3064,6 +3192,8 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val cacheKey = "following_mids_$mid"
         // 旧版时间戳可能对应缺页数据，仅复用旧名单作失败时的显示回退。
         val cacheTimeKey = "following_complete_time_$mid"
@@ -3108,11 +3238,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update { it.copy(followingMids = immutableMids) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     // [Feature] Preview Video URL logic

@@ -16,6 +16,7 @@ class AmbientFramePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -29,11 +30,23 @@ class AmbientFramePolicyTest {
         assertEquals(96, ambientSampleEdge(glass = true, glow = false, saving = true))
         for (glow in listOf(true, false)) {
             assertEquals(64L, ambientIntervalMs(glow, saving = false, static = false, glass = true))
+=======
+    @Test fun glassBoostIsLimitedToVisibleConsumersAndRespectsPowerSaving() {
+        val edge = ambientSampleEdge(glass = true, glow = false, saving = false)
+        assertEquals(160 to 90, ambientSampleSize(1920, 1080, edge))
+        assertEquals(160, ambientSampleEdge(glass = true, glow = true, saving = false))
+        assertEquals(96, ambientSampleEdge(glass = false, glow = false, saving = false))
+        assertEquals(96, ambientSampleEdge(glass = true, glow = false, saving = true))
+        for (glow in listOf(true, false)) {
+            assertEquals(64L, ambientIntervalMs(glow, saving = false, static = false, glass = true))
+            assertEquals(100L, ambientIntervalMs(glow, saving = false, static = false, glass = true, sampleCostMs = 50L))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             assertEquals(250L, ambientIntervalMs(glow, saving = true, static = false, glass = true))
             assertEquals(250L, ambientIntervalMs(glow, saving = false, static = true, glass = true))
         }
     }
 
+<<<<<<< HEAD
     @Test fun interactiveGlassFollowsPlaybackRateWithinCaptureBudget() {
         fun interval(rate: Float?, cost: Long = 5L) = ambientIntervalMs(
             glow = false, saving = false, static = false, glass = true,
@@ -58,6 +71,8 @@ class AmbientFramePolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     @Test fun defaultsAndIntervalsKeepLegacySamplingAndLimitGlow() {
         assertFalse(AmbientSettings().enabled)
         assertEquals(0.30f, AmbientSettings().opacity)
@@ -75,6 +90,7 @@ class AmbientFramePolicyTest {
 
     @Test fun largeChangesUseShortTransitionsWithoutHardSwitching() {
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(120L, ambientTransitionMs(0.005f))
         assertEquals(80L, ambientTransitionMs(0.12f))
         assertEquals(48L, ambientTransitionMs(0.40f))
@@ -83,16 +99,24 @@ class AmbientFramePolicyTest {
         assertEquals(140L, ambientTransitionMs(0.12f))
         assertEquals(96L, ambientTransitionMs(0.40f))
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        assertEquals(180L, ambientTransitionMs(0.005f))
+        assertEquals(140L, ambientTransitionMs(0.12f))
+        assertEquals(96L, ambientTransitionMs(0.40f))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val analyzer = AmbientFrameAnalyzer()
         val dark = IntArray(96 * 54) { 0xff000000.toInt() }
         analyzer.analyze(dark, 96, 54, 0)
         assertEquals(120L, analyzer.transitionMs)
         analyzer.analyze(IntArray(dark.size) { 0xffffffff.toInt() }, 96, 54, 125)
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(48L, analyzer.transitionMs)
         analyzer.analyze(IntArray(dark.size) { 0xffffffff.toInt() }, 96, 54, 250)
         assertEquals(120L, analyzer.transitionMs)
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertEquals(96L, analyzer.transitionMs)
         analyzer.analyze(IntArray(dark.size) { 0xffffffff.toInt() }, 96, 54, 250)
         assertEquals(180L, analyzer.transitionMs)
@@ -115,7 +139,10 @@ class AmbientFramePolicyTest {
         analyzer.analyze(nearThresholdBars, width, height, 3000)
         analyzer.analyze(nearThresholdBars, width, height, 4000)
         assertEquals(expected, analyzer.analyze(nearThresholdBars, width, height, 5000))
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     @Test fun barsRequireThreeDetectionsAndDarkSceneCannotChangeCrop() {
@@ -151,10 +178,16 @@ class AmbientFramePolicyTest {
         assertEquals(0xff0000ff.toInt(), blurred[10])
         assertEquals(0xffff8800.toInt(), blurred[85])
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         // σ=6 spreads a sharp center boundary far enough that nearby pixels blend smoothly.
         val nearBoundaryRed = (blurred[w / 2 - 4] shr 16) and 255
         assertTrue(nearBoundaryRed in 20..200, "expected blended red channel near boundary, got $nearBoundaryRed")
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        // σ=6 spreads a sharp center boundary far enough that nearby pixels blend smoothly.
+        val nearBoundaryRed = (blurred[w / 2 - 4] shr 16) and 255
+        assertTrue(nearBoundaryRed in 20..200, "expected blended red channel near boundary, got $nearBoundaryRed")
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 }

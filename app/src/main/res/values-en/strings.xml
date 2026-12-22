@@ -393,6 +393,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="animation_back_style_none_summary">Disables predictive back preview while keeping standard page sliding</string>
     <string name="animation_page_instant_summary">Disables all page transition animations and switches immediately</string>
@@ -405,6 +406,10 @@
     <string name="animation_back_style_none_summary">Disables predictive back preview while keeping standard page sliding</string>
     <string name="animation_page_instant_summary">Disables all page transition animations and switches immediately</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="animation_back_style_none_summary">Disables predictive back preview while keeping standard page sliding</string>
+    <string name="animation_page_instant_summary">Disables all page transition animations and switches immediately</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="animation_back_style_scale">Scale</string>
     <string name="animation_back_style_classic">Classic</string>
     <string name="animation_exit_follow_gesture">Follow gesture</string>
@@ -522,6 +527,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="animation_card_transition_motion_title">One-take motion tuning</string>
     <string name="animation_card_transition_motion_desc">Customize presets, easing curves, duration, and return speed for one-take transitions</string>
 =======
@@ -531,6 +537,8 @@
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="motion_duplicate">Name already in use. Rename it or select the existing preset to overwrite it.</string>
     <string name="motion_full">You can keep %1$d presets. Delete one before saving another.</string>
     <string name="motion_lively">Lively</string>
@@ -567,6 +575,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -574,6 +583,8 @@
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="animation_card_transition_motion_preset_section">Built-in presets</string>
     <string name="animation_card_transition_motion_preset_standard">Standard</string>
     <string name="animation_card_transition_motion_preset_elegant">Elegant</string>
@@ -671,6 +682,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="animation_video_free_drag_return_on">Swipe sideways outside the player, pull down at the top, or use the system back gesture. Drag video, live, or bangumi pages in any direction and release to return to the card.</string>
     <string name="animation_video_free_drag_return_off">Use the standard card zoom return path</string>
@@ -683,6 +695,10 @@
     <string name="animation_video_free_drag_return_on">Swipe sideways outside the player, pull down at the top, or use the system back gesture. Drag video, live, or bangumi pages in any direction and release to return to the card.</string>
     <string name="animation_video_free_drag_return_off">Use the standard card zoom return path</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="animation_video_free_drag_return_on">Swipe sideways outside the player, pull down at the top, or use the system back gesture. Drag video, live, or bangumi pages in any direction and release to return to the card.</string>
+    <string name="animation_video_free_drag_return_off">Use the standard card zoom return path</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="animation_video_speed_summary">Transition speed when opening or leaving a detail page</string>
     <string name="animation_custom_duration_title">Custom duration</string>
     <string name="animation_custom_duration_summary">Higher values make video transitions slower</string>
@@ -727,6 +743,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="animation_title_video_free_drag_return">360° free-drag video return</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -736,6 +753,9 @@
 =======
     <string name="animation_title_video_free_drag_return">360° free-drag video return</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="animation_title_video_free_drag_return">360° free-drag video return</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="animation_title_video_speed">Video transition speed</string>
     <string name="animation_title_skeleton">Loading placeholder animation</string>
     <string name="animation_title_header_blur">Top bar blur</string>
@@ -1139,6 +1159,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="home_settings_display_mode_single_desc">Show one video per row.</string>
 =======
     <string name="home_settings_display_mode_single_desc">Show one or two columns of large covers based on window width.</string>
@@ -1149,6 +1170,9 @@
 =======
     <string name="home_settings_display_mode_single_desc">Show one or two columns of large covers based on window width.</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="home_settings_display_mode_single_desc">Show one or two columns of large covers based on window width.</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="home_settings_single_column_style_title">Single-column style</string>
     <string name="home_settings_single_column_style_horizontal">Side by side</string>
     <string name="home_settings_single_column_style_horizontal_desc">At one column, the cover sits on the left and the title on the right.</string>
@@ -1190,6 +1214,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="home_settings_card_ratio_horizontal_fixed">\u0020Horizontal lists use 16:9.</string>
 =======
     <string name="home_settings_card_ratio_global_scope">\u0020Applies to video cards globally.</string>
@@ -1200,6 +1225,9 @@
 =======
     <string name="home_settings_card_ratio_global_scope">\u0020Applies to video cards globally.</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="home_settings_card_ratio_global_scope">\u0020Applies to video cards globally.</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="home_settings_search_full_card_title">Show full titles</string>
     <string name="home_settings_search_card_ratio_title">Card cover ratio</string>
 
@@ -1211,6 +1239,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="appearance_wallpaper_scope_browsing">Browsing</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1220,6 +1249,9 @@
 =======
     <string name="appearance_wallpaper_scope_browsing">Browsing</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="appearance_wallpaper_scope_browsing">Browsing</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="appearance_wallpaper_scope_global">All pages</string>
     <string name="appearance_header_always">Always visible</string>
     <string name="appearance_header_reverse_scroll">Show on reverse scroll</string>
@@ -1257,6 +1289,7 @@
     <string name="appearance_wallpaper_effect_soft_summary">Slightly blur wallpaper with translucent card backgrounds</string>
     <string name="appearance_wallpaper_effect_strong_summary">Blur more to retain color while reducing background distraction</string>
     <string name="appearance_wallpaper_effect_original_summary">Show the original image with a subtle text backdrop</string>
+<<<<<<< HEAD
     <string name="appearance_wallpaper_scope_home_summary">Use this wallpaper effect on Home only</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1278,6 +1311,28 @@
     <string name="appearance_wallpaper_scope_global_summary">Show wallpaper on browsing pages and content details. Settings, players and pages with their own banners keep their backgrounds.</string>
     <string name="appearance_wallpaper_motion_summary">Animated wallpaper continues across supported pages. Settings keeps its own background.</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="appearance_wallpaper_blur_radius_title">Wallpaper blur</string>
+    <string name="appearance_wallpaper_blur_preset_value">Preset · %1$d dp</string>
+    <string name="appearance_wallpaper_blur_custom_value">Custom · %1$d dp</string>
+    <string name="appearance_wallpaper_blur_data_saver_value">Capped at %2$d dp in Data Saver · %1$d dp</string>
+    <string name="appearance_wallpaper_dim_percent_title">Wallpaper scrim dim</string>
+    <string name="appearance_wallpaper_dim_preset_value">Preset · %1$d%%</string>
+    <string name="appearance_wallpaper_dim_custom_value">Custom · %1$d%%</string>
+    <string name="appearance_wallpaper_effect_reset">Reset preset</string>
+    <string name="appearance_home_wallpaper_dark_title">Dark theme wallpaper</string>
+    <string name="appearance_home_wallpaper_dark_choose">Choose dark theme wallpaper</string>
+    <string name="appearance_home_wallpaper_dark_apply">Use for dark theme</string>
+    <string name="appearance_home_wallpaper_dark_set_ok">Set as dark theme wallpaper</string>
+    <string name="appearance_home_wallpaper_dark_follow_default">Not set, follows the default wallpaper</string>
+    <string name="appearance_home_wallpaper_dark_custom">Automatically used in dark theme</string>
+    <string name="appearance_home_wallpaper_dark_alpine">Alpine Daylight (dark theme only)</string>
+    <string name="appearance_home_wallpaper_dark_clear">Follow default</string>
+    <string name="appearance_wallpaper_scope_home_summary">Use this wallpaper effect on Home only</string>
+    <string name="appearance_wallpaper_scope_browsing_summary">Keep the wallpaper across Home, Dynamics, Subscriptions, categories, search, lists, and messages while keeping settings, reading, and profile headers clean</string>
+    <string name="appearance_wallpaper_scope_global_summary">Show wallpaper on browsing pages and content details. Settings, players and pages with their own banners keep their backgrounds.</string>
+    <string name="appearance_wallpaper_motion_summary">Animated wallpaper continues across supported pages. Settings keeps its own background.</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="appearance_wallpaper_card_blur_on">Blur wallpaper behind card text; also applies to season lists when using global wallpaper</string>
     <string name="appearance_wallpaper_card_blur_off">Turn off the separate wallpaper blur for cards</string>
     <string name="appearance_card_background_off">Off</string>
@@ -1349,6 +1404,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="appearance_home_card_ratio_current_label">16:9 (default)</string>
     <string name="appearance_home_card_ratio_official_label">4:3 (official ratio)</string>
     <string name="appearance_home_card_ratio_bilipai_label">16:10</string>
@@ -1367,6 +1423,11 @@
     <string name="appearance_home_card_ratio_official_label">4:3 (official ratio)</string>
     <string name="appearance_home_card_ratio_bilipai_label">16:10 (default)</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="appearance_home_card_ratio_current_label">16:9</string>
+    <string name="appearance_home_card_ratio_official_label">4:3 (official ratio)</string>
+    <string name="appearance_home_card_ratio_bilipai_label">16:10 (default)</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="animation_indicator_wobble_title">Liquid glass indicator recoil</string>
     <string name="animation_indicator_wobble_summary">Add squash and rebound when selecting a tab or releasing a drag. Applies only to liquid glass indicators; turning it off keeps normal movement and press feedback.</string>
     <string name="home_settings_grid_customization_summary">Turn off to restore automatic layouts while keeping your choices. Single-column video mode is unchanged.</string>
@@ -1486,7 +1547,10 @@
     <string name="ai_reply_filter_collapse">Collapse again</string>
     <string name="ai_reply_filter_open_thread">Suspected AI bot reply · View thread</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="ai_reply_filter_engine_title">Detection engine</string>
     <string name="ai_reply_filter_engine_heuristic">Weighted rules (default)</string>
     <string name="ai_reply_filter_engine_dual">Dual engine (rules + local AI model)</string>
@@ -1522,7 +1586,10 @@
     <string name="ai_reply_filter_display_hide">Hide completely</string>
     <string name="ai_reply_filter_display_fold_summary">Collapse suspected AI comments; tap to expand</string>
     <string name="ai_reply_filter_display_hide_summary">Remove suspected AI comments from the comment list</string>
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="repeated_reply_filter_title">Repeated comment filter</string>
     <string name="repeated_reply_filter_description">Collapses similar long comments posted by several accounts within a short time</string>
     <string name="repeated_reply_expand">Possible repeated comment · Tap to expand</string>
@@ -1536,6 +1603,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="filtered_content_history_lives">Live</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1545,6 +1613,9 @@
 =======
     <string name="filtered_content_history_lives">Live</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="filtered_content_history_lives">Live</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="filtered_content_history_empty">No entries this session</string>
     <string name="filtered_content_history_no_text">No text</string>
     <string name="filtered_content_reason_user">Blocked user</string>
@@ -1575,6 +1646,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="filtered_content_reason_dynamic_charging_exclusive">Hidden charging-exclusive dynamic</string>
     <string name="filtered_content_reason_live_danmaku_keyword">Live danmaku blocked keyword</string>
@@ -1590,6 +1662,11 @@
     <string name="filtered_content_reason_live_danmaku_keyword">Live danmaku blocked keyword</string>
     <string name="filtered_content_reason_live_danmaku_user">Live blocked user</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="filtered_content_reason_dynamic_charging_exclusive">Hidden charging-exclusive dynamic</string>
+    <string name="filtered_content_reason_live_danmaku_keyword">Live danmaku blocked keyword</string>
+    <string name="filtered_content_reason_live_danmaku_user">Live blocked user</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="hot_danmaku_send_plus_one">Plus one, send the same danmaku</string>
     <string name="hot_danmaku_send_error">Could not send. Try again.</string>
     <string name="message_select_conversation">Select a conversation</string>
@@ -1858,6 +1935,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="feed_dynamic_up_update_red_dot_title">Creator update red dots</string>
     <string name="feed_dynamic_up_update_red_dot_summary">Show unread update red dots on creator avatars in Dynamics; turning off hides dots only without changing sort order</string>
@@ -1870,6 +1948,10 @@
     <string name="feed_dynamic_up_update_red_dot_title">Creator update red dots</string>
     <string name="feed_dynamic_up_update_red_dot_summary">Show unread update red dots on creator avatars in Dynamics; turning off hides dots only without changing sort order</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="feed_dynamic_up_update_red_dot_title">Creator update red dots</string>
+    <string name="feed_dynamic_up_update_red_dot_summary">Show unread update red dots on creator avatars in Dynamics; turning off hides dots only without changing sort order</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="feed_dynamic_image_preview_text_summary">Show caption text below images in viewer by default; toggle via top-right eye icon</string>
     <string name="feed_dynamic_detail_image_title">Dynamic detail image layout</string>
     <string name="feed_dynamic_detail_image_summary">Thumbnails show comments sooner; toggle temporarily from detail top-right</string>
@@ -1964,11 +2046,14 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="nav_back_label_appearance">Look</string>
     <string name="nav_back_label_playback">Play</string>
     <string name="nav_back_label_plugins">Plugins</string>
@@ -1994,10 +2079,13 @@
     <string name="nav_back_label_web">Web</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="live_already_fastest">Already on the fastest route</string>
     <string name="live_connect_failed">Connection failed</string>
     <string name="live_cooling">Cooling down</string>
@@ -2020,8 +2108,11 @@
     <string name="playback_network_doh_system_subtitle">Follow system DNS and Private DNS (proxied hosts bypass automatically)</string>
     <string name="playback_network_doh_title">In-app DoH</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="settings_ai_assistant_label">AI assistant</string>
     <string name="settings_ai_assistant_title">AI settings assistant</string>
     <string name="settings_ai_preview_title">Review before sending</string>
@@ -2152,5 +2243,8 @@
     <string name="settings_ai_catalog_entry_summary">Browse features and purposes by category, offline</string>
     <string name="settings_ai_catalog_filter_hint">Filter setting name or description</string>
     <string name="settings_ai_catalog_all">All</string>
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 </resources>

@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.Flow
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.nav.runtime.snapToFinger
 =======
 import top.yukonga.miuix.kmp.nav.runtime.anchoredProgress
@@ -25,6 +26,11 @@ import top.yukonga.miuix.kmp.nav.runtime.anchoredProgress
 import top.yukonga.miuix.kmp.nav.runtime.snapToFinger
 import top.yukonga.miuix.kmp.nav.transition.NavMotion
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import top.yukonga.miuix.kmp.nav.runtime.anchoredProgress
+import top.yukonga.miuix.kmp.nav.runtime.snapToFinger
+import top.yukonga.miuix.kmp.nav.transition.NavMotion
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 /**
  * Drives `animatedTop` from a predictive-back [NavBackEvent] stream, implementing the finger-
@@ -39,6 +45,7 @@ import top.yukonga.miuix.kmp.nav.transition.NavMotion
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
  *   `animatedTop.snapToFinger(topIndex, event.progress, anchor)` — additive, strictly linear,
 =======
  *   `animatedTop.snapToFinger(topIndex, event.progress * scale, anchor)` — additive, strictly linear,
@@ -49,6 +56,9 @@ import top.yukonga.miuix.kmp.nav.transition.NavMotion
 =======
  *   `animatedTop.snapToFinger(topIndex, event.progress * scale, anchor)` — additive, strictly linear,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+ *   `animatedTop.snapToFinger(topIndex, event.progress * scale, anchor)` — additive, strictly linear,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
  *   1:1 with the finger. The first event (`progress ≈ 0`) therefore lands exactly on the
  *   sampled value: zero jump when interrupting a running push/pop.
  * - The function returns when the stream completes. Convergence (commit -> `topIndex - 1`,
@@ -73,6 +83,7 @@ internal suspend fun drivePredictiveBack(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     motion: NavMotion = NavMotion.Default,
     onPreviewScale: (Float) -> Unit = {},
@@ -85,6 +96,10 @@ internal suspend fun drivePredictiveBack(
     motion: NavMotion = NavMotion.Default,
     onPreviewScale: (Float) -> Unit = {},
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    motion: NavMotion = NavMotion.Default,
+    onPreviewScale: (Float) -> Unit = {},
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     onProgressApplied: (Float) -> Unit = {},
 ) {
     // Atomic grab: halt the in-flight settle, THEN read the value (spec §3.2). Order matters —
@@ -98,6 +113,7 @@ internal suspend fun drivePredictiveBack(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     events.collect { event ->
         if (!isActive()) return@collect
         animatedTop.snapToFinger(topIndex = topIndex, progress = event.progress, anchor = anchor)
@@ -108,6 +124,8 @@ internal suspend fun drivePredictiveBack(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val scale = motion.previewScale(anchor)
     onPreviewScale(scale)
     events.collect { event ->
@@ -120,10 +138,13 @@ internal suspend fun drivePredictiveBack(
         onProgressApplied(decisionProgress.coerceIn(0f, 1f))
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 }

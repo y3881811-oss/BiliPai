@@ -712,6 +712,74 @@ class SharedContainerFreeDragTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun bottomSwipeUpClaimsInsideBottomEdgeEvenWhenChildConsumedAndYieldsAbove() {
+        val density = 3f
+        val hostHeight = 2400f
+        // Inside bottom 64dp zone -> Claim upward drag even if LazyColumn already consumed it.
+        assertEquals(
+            VideoFreeDragArbitrationResult.Claim,
+            resolveVideoFreeDragClaim(
+                enabled = true,
+                downY = hostHeight - 40f * density,
+                playerBottomPx = 0,
+                totalDx = 2f,
+                totalDy = -50f,
+                touchSlop = 24f,
+                childConsumed = true,
+                allowHorizontalSwipe = true,
+                allowPullDown = false,
+                postScrollUnconsumedX = 0f,
+                postScrollUnconsumedY = 0f,
+                density = density,
+                allowBottomSwipeUp = true,
+                hostHeightPx = hostHeight,
+            ),
+        )
+        // Above bottom 64dp zone -> Yield so normal content scrolling stays intact.
+        assertEquals(
+            VideoFreeDragArbitrationResult.Yield,
+            resolveVideoFreeDragClaim(
+                enabled = true,
+                downY = hostHeight - 120f * density,
+                playerBottomPx = 0,
+                totalDx = 2f,
+                totalDy = -50f,
+                touchSlop = 24f,
+                childConsumed = true,
+                allowHorizontalSwipe = true,
+                allowPullDown = false,
+                postScrollUnconsumedX = 0f,
+                postScrollUnconsumedY = 0f,
+                density = density,
+                allowBottomSwipeUp = true,
+                hostHeightPx = hostHeight,
+            ),
+        )
+        // Non-video shared container destinations are eligible for free drag once enabled.
+        val gesture = NavGesture(
+            progress = 0.2f,
+            swipeEdge = NavSwipeEdge.None,
+            touchX = 540f,
+            touchY = 2000f,
+            initialTouchX = 540f,
+            initialTouchY = 2300f,
+            freeDrag = true,
+        )
+        assertTrue(
+            isGestureEligibleForFreeDrag(
+                gesture = gesture,
+                freeDragEnabled = true,
+                isVideoMediaCard = false,
+                hasOpened = true,
+                reducedMotion = false,
+            ),
+        )
+    }
+
+    @Test
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun sharedContainerReturnLandingDispatchesOnceForCommittedReturnsRegardlessOfFreeDrag() {
         // Still hidden above handoff window (0.03f) -> waits until near reveal so cushion does not play unseen.
         assertFalse(

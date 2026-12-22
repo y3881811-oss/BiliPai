@@ -2,6 +2,7 @@ package com.android.purebilibili.feature.settings
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.plugin.ExternalPluginInstallDecision
 import com.android.purebilibili.plugin.sdk.PluginCapability
 import com.android.purebilibili.plugin.sdk.PluginCapabilityManifest
@@ -12,6 +13,9 @@ import com.android.purebilibili.plugin.sdk.PluginCapability
 =======
 import com.android.purebilibili.plugin.sdk.PluginCapability
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.plugin.sdk.PluginCapability
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.plugin.skin.InstalledUiSkinPackage
 import com.android.purebilibili.core.plugin.skin.UiSkinAssets
 import com.android.purebilibili.core.plugin.skin.UiSkinManifest
@@ -43,6 +47,7 @@ class PluginsScreenPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun externalInstallPreview_preservesManifestTitle() {
         val manifest = PluginCapabilityManifest(
             pluginId = "dev.example.cloud",
@@ -69,6 +74,8 @@ class PluginsScreenPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun jsonRulePluginType_mapsToHostCapabilities() {
         assertEquals(
             setOf(PluginCapability.RECOMMENDATION_CANDIDATES),
@@ -80,6 +87,7 @@ class PluginsScreenPolicyTest {
         )
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 
@@ -126,6 +134,8 @@ class PluginsScreenPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     @Test
     fun uiSkinInstallPreview_preservesManifestTitle() {
         val preview = UiSkinPackagePreview(
@@ -218,9 +228,12 @@ class PluginsScreenPolicyTest {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     @Test
     fun resolveInitialPluginCenterTab_defaultsToBuiltinAndRoutesImportLinksToExternal() {
         assertEquals(PluginCenterTab.BUILTIN, resolveInitialPluginCenterTab(null))
@@ -253,7 +266,10 @@ class PluginsScreenPolicyTest {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

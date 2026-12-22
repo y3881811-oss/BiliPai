@@ -10,6 +10,7 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -19,6 +20,9 @@ import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellati
 =======
 import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.awaitVerticalTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -26,6 +30,7 @@ import androidx.compose.foundation.gestures.drag
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.gestures.horizontalDrag
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -35,6 +40,9 @@ import androidx.compose.foundation.gestures.horizontalDrag
 =======
 import androidx.compose.foundation.gestures.horizontalDrag
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.foundation.gestures.horizontalDrag
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.foundation.gestures.verticalDrag
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.*
@@ -105,6 +113,7 @@ class PlayerGestureState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         try {
             Settings.System.getInt(context.contentResolver, Settings.System.SCREEN_BRIGHTNESS) / 255f
         } catch (e: Exception) { 0.5f }
@@ -124,6 +133,10 @@ class PlayerGestureState(
         com.android.purebilibili.core.util.SystemBrightnessController
             .readSystemBrightnessFraction(context)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        com.android.purebilibili.core.util.SystemBrightnessController
+            .readSystemBrightnessFraction(context)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     )
     
     /**
@@ -352,6 +365,7 @@ suspend fun PointerInputScope.detectPlayerTapGestures(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onLongPressDrag: ((position: Offset, delta: Offset) -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -361,6 +375,9 @@ suspend fun PointerInputScope.detectPlayerTapGestures(
 =======
     onLongPressDrag: ((position: Offset, delta: Offset) -> Unit)? = null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    onLongPressDrag: ((position: Offset, delta: Offset) -> Unit)? = null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     onPressEnd: () -> Unit = {},
     detectDoubleTap: Boolean = true,
 ) {
@@ -394,6 +411,7 @@ suspend fun PointerInputScope.detectPlayerTapGestures(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             do {
                                 val event = awaitPointerEvent()
 =======
@@ -401,6 +419,8 @@ suspend fun PointerInputScope.detectPlayerTapGestures(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                             var trackedPointerId = down.id
                             do {
                                 val event = awaitPointerEvent()
@@ -416,11 +436,14 @@ suspend fun PointerInputScope.detectPlayerTapGestures(
                                 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 event.changes.forEach { it.consume() }
                             } while (event.changes.any { it.pressed })
                         } else {
@@ -522,6 +545,7 @@ internal suspend fun PointerInputScope.detectEdgeSafeDragGestures(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             onDragStart(down.position)
             onDrag(drag, overSlop)
             if (
@@ -538,6 +562,8 @@ internal suspend fun PointerInputScope.detectEdgeSafeDragGestures(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             var completed = false
             onDragStart(down.position)
             try {
@@ -610,11 +636,14 @@ internal suspend fun PointerInputScope.detectEdgeSafeHorizontalDragGestures(
                 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             }
         }
     }
@@ -647,6 +676,7 @@ internal suspend fun PointerInputScope.detectEdgeSafeVerticalDragGestures(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             onDragStart(down.position)
             onVerticalDrag(drag, overSlop)
             if (
@@ -663,6 +693,8 @@ internal suspend fun PointerInputScope.detectEdgeSafeVerticalDragGestures(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             var completed = false
             onDragStart(down.position)
             try {
@@ -685,11 +717,14 @@ internal suspend fun PointerInputScope.detectEdgeSafeVerticalDragGestures(
                 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             }
         }
     }

@@ -33,6 +33,7 @@ class BundledDefaultSettingsProfileTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         listOf(
             "card_transition_enabled",
 =======
@@ -47,6 +48,10 @@ class BundledDefaultSettingsProfileTest {
         assertEquals(JsonPrimitive(true), profile.sections.appearance["card_transition_enabled"])
         listOf(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        assertEquals(JsonPrimitive(true), profile.sections.appearance["card_transition_enabled"])
+        listOf(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             "live_surface_card_transition_enabled",
             "skeleton_breathing_enabled",
             "android_native_liquid_glass_enabled",

@@ -25,12 +25,16 @@ import com.android.purebilibili.feature.video.viewmodel.CommentComposerDraftStat
 import kotlin.math.abs
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import org.junit.Assert.assertEquals
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 import org.junit.Assert.assertEquals
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import org.junit.Assert.assertEquals
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -74,9 +78,12 @@ class CommentInputDialogUiRegressionTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun sendUsesLatestTextAndCurrentTargetAfterSwitchingToReply() {
         val target = mutableStateOf("root")
         val sent = mutableListOf<Triple<String, String, Boolean>>()
@@ -116,9 +123,12 @@ class CommentInputDialogUiRegressionTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun replySessions_restoreTheirOwnDraftAndClearOnlyThePublishedReply() {
         val drafts = mutableStateOf(CommentComposerDraftState().open())
         val target = mutableStateOf(20L)

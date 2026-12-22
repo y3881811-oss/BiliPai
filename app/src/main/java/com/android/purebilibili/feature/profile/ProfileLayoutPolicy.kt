@@ -105,6 +105,7 @@ internal const val PROFILE_TABLET_DYNAMIC_MEDIA_MAX_WIDTH_DP = 320
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal data class ProfileDockClearanceDp(
     val leftDp: Float,
     val rightDp: Float,
@@ -133,6 +134,8 @@ internal fun resolveProfileDockClearanceDp(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun resolveProfileTabletBannerHeightDp(
     topBarInsetDp: Float,
     revealHeightDp: Int,
@@ -154,6 +157,7 @@ internal fun resolveProfileTabletScrollOffsetPx(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     feedFirstVisibleItemIndex: Int,
     feedFirstVisibleItemScrollOffset: Int,
     approximateRowHeightPx: Float = 180f,
@@ -172,6 +176,8 @@ internal fun resolveProfileTabletScrollOffsetPx(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     feedScrollPx: Float,
 ): Float {
     return maxOf(
@@ -190,11 +196,14 @@ internal fun resolveProfileTabletFeedScrollOffsetPx(
     return (stickyHeaderHeightPx - bodyItemOffsetPx).coerceAtLeast(0).toFloat()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 internal fun resolveProfileTabletTopChromeProgress(

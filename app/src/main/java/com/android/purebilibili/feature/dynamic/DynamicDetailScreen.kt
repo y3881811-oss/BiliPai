@@ -87,6 +87,10 @@ import com.android.purebilibili.feature.dynamic.components.DynamicCardPresentati
 import com.android.purebilibili.feature.dynamic.components.DynamicManageAction
 import com.android.purebilibili.feature.dynamic.components.dispatchDynamicManageAction
 import com.android.purebilibili.feature.dynamic.components.DynamicPublishComposer
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.dynamic.components.DynamicDetailImageLayoutIconTransition
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.feature.dynamic.components.shouldShowDynamicDetailImageLayoutToggle
 import com.android.purebilibili.feature.dynamic.components.toggleDynamicDetailImageLayout
 import com.android.purebilibili.feature.dynamic.components.resolveDynamicReportReasons
@@ -372,6 +376,7 @@ fun DynamicDetailScreen(
                                 detailImageLayoutOverrideName = nextImageLayout.name
                             }
                         ) {
+<<<<<<< HEAD
                             AppIcon(
                                 imageVector = if (effectiveDetailImageLayout ==
                                     SettingsManager.DynamicDetailImageLayout.EXPANDED
@@ -382,6 +387,25 @@ fun DynamicDetailScreen(
                                 },
                                 contentDescription = stringResource(R.string.w11_switch_img_layout_cd_fmt, effectiveDetailImageLayout.label),
                             )
+=======
+                            DynamicDetailImageLayoutIconTransition(
+                                layout = effectiveDetailImageLayout,
+                            ) { targetLayout ->
+                                AppIcon(
+                                    imageVector = if (targetLayout ==
+                                        SettingsManager.DynamicDetailImageLayout.EXPANDED
+                                    ) {
+                                        rememberAppGridLayoutIcon()
+                                    } else {
+                                        rememberAppListLayoutIcon()
+                                    },
+                                    contentDescription = stringResource(
+                                        R.string.w11_switch_img_layout_cd_fmt,
+                                        targetLayout.label,
+                                    ),
+                                )
+                            }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         }
                     }
                 }
@@ -617,6 +641,7 @@ fun DynamicDetailScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     val loadError = commentUiState.refreshError
                         .takeIf { commentUiState.dynamicId == state.item.id_str }
 =======
@@ -634,6 +659,11 @@ fun DynamicDetailScreen(
                     val loadError = commentUiState.refreshError
                         .takeIf { commentUiState.dynamicId == state.item.id_str && commentsSupported }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    val commentsSupported = isDynamicCommentSupported(state.item)
+                    val loadError = commentUiState.refreshError
+                        .takeIf { commentUiState.dynamicId == state.item.id_str && commentsSupported }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     if (loadError != null && comments.isEmpty() && !commentsLoading) {
                         item(key = "dynamic_detail_comment_load_error") {
                             ListLoadError(
@@ -655,6 +685,7 @@ fun DynamicDetailScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         commentsSupported = commentsSupported,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -664,6 +695,9 @@ fun DynamicDetailScreen(
 =======
                         commentsSupported = commentsSupported,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        commentsSupported = commentsSupported,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         onViewReplies = { reply, targetReplyId ->
                             val target = if (targetReplyId > 0L || reply.rpid != commentUiState.pinnedRootReplyId) {
                                 targetReplyId
@@ -902,6 +936,7 @@ fun DynamicDetailScreen(
                         onRepost = { content, alsoComment, richContents, topic, onComplete ->
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             interactionViewModel.repostDynamic(repostDynamicId, content, alsoComment, richContents, topic) { success, msg ->
 =======
                             interactionViewModel.repostDynamic(
@@ -913,6 +948,11 @@ fun DynamicDetailScreen(
                                 repostDynamicId, content, alsoComment, richContents, topic, sourceItem = state.item,
                             ) { success, msg ->
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                            interactionViewModel.repostDynamic(
+                                repostDynamicId, content, alsoComment, richContents, topic, sourceItem = state.item,
+                            ) { success, msg ->
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 showFeedback(msg)
                                 if (success) {
                                     forwardCountDelta++

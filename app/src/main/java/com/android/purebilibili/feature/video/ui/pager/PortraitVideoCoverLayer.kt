@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.LocalDensity
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.media3.ui.AspectRatioFrameLayout
 import coil3.request.ImageRequest
 import coil3.request.crossfade
@@ -30,6 +31,8 @@ import coil3.request.crossfade
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.res.stringResource
 import androidx.media3.ui.AspectRatioFrameLayout
 import coil3.request.ImageRequest
@@ -37,11 +40,14 @@ import coil3.request.crossfade
 import com.android.purebilibili.R
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.AppContentColors
 import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
@@ -49,6 +55,7 @@ import com.android.purebilibili.core.ui.components.rememberContentImageDimFilter
 import com.android.purebilibili.core.ui.motion.continuityTween
 import com.android.purebilibili.core.util.FormatUtils
 import com.android.purebilibili.feature.video.ui.components.VideoAspectRatio
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -62,6 +69,9 @@ import com.android.purebilibili.feature.video.ui.overlay.PlayerLoadingIndicator
 =======
 import com.android.purebilibili.feature.video.ui.overlay.PlayerLoadingIndicator
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.feature.video.ui.overlay.PlayerLoadingIndicator
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.feature.video.ui.section.resolveVideoPlayerRevealMotionSpec
 import kotlin.math.roundToInt
 
@@ -94,6 +104,7 @@ internal fun PortraitVideoCoverLayer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     networkSpeedBytesPerSecond: Long? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -103,6 +114,9 @@ internal fun PortraitVideoCoverLayer(
 =======
     networkSpeedBytesPerSecond: Long? = null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    networkSpeedBytesPerSecond: Long? = null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     modifier: Modifier = Modifier,
 ) {
     AnimatedVisibility(
@@ -164,6 +178,7 @@ internal fun PortraitVideoCoverLayer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 BiliTvAnimatedBufferingIndicator(
                     modifier = Modifier.align(Alignment.Center),
                     tint = AppContentColors.accent(),
@@ -172,6 +187,8 @@ internal fun PortraitVideoCoverLayer(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 PlayerLoadingIndicator(
                     label = stringResource(R.string.w9v_loading_dots),
                     modifier = Modifier.align(Alignment.Center),
@@ -179,11 +196,14 @@ internal fun PortraitVideoCoverLayer(
                     networkSpeedBytesPerSecond = networkSpeedBytesPerSecond,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 )
             }
         }

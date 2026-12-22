@@ -32,9 +32,12 @@ import androidx.activity.result.contract.ActivityResultContracts
 import com.android.purebilibili.core.util.PickMultipleGalleryVisualMedia
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.plugin.bpx.BpxComposerChoice
 import com.android.purebilibili.core.plugin.bpx.BpxComposerKey
 import com.android.purebilibili.core.plugin.bpx.BpxComposerPolicy
@@ -51,9 +54,12 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.plugin.skin.LocalUiSkinState
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -294,12 +300,16 @@ fun CommentInputDialog(
     showProgressInsert: Boolean = true,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     bpxVideoContextProvider: (() -> BpxComposerVideoContext?)? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
     bpxVideoContextProvider: (() -> BpxComposerVideoContext?)? = null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    bpxVideoContextProvider: (() -> BpxComposerVideoContext?)? = null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ) {
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.screenWidthDp > configuration.screenHeightDp
@@ -308,9 +318,12 @@ fun CommentInputDialog(
     val activeUiSkin = uiSkinState.activeSkin
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val installedBpxExtensions by BpxInstaller.extensionsFlow.collectAsState()
     val bpxComposerTabs = remember(installedBpxExtensions) {
         BpxComposerPolicy.resolveEnabledTabs(installedBpxExtensions)
@@ -323,9 +336,12 @@ fun CommentInputDialog(
     val currentDraftKey by rememberUpdatedState(draftKey)
     val currentVisible by rememberUpdatedState(visible)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val skinEmojiImages = if (uiSkinState.enabled && activeUiSkin != null) {
         activeUiSkin.manifest.assets.emojiImages.mapNotNull { (name, path) ->
             activeUiSkin.assetFilePath(path)?.let { name to it }
@@ -364,9 +380,12 @@ fun CommentInputDialog(
     var currentTab by remember { mutableLongStateOf(1L) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     var selectedBpxComposerKey by remember { mutableStateOf<String?>(null) }
     var composerUndoStack by remember { mutableStateOf<List<TextFieldValue>>(emptyList()) }
     var loadingStickerUrl by remember { mutableStateOf<String?>(null) }
@@ -376,9 +395,12 @@ fun CommentInputDialog(
     var pendingScriptChoices by remember { mutableStateOf<BpxComposerPendingChoices?>(null) }
     var stickerError by remember { mutableStateOf<String?>(null) }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     var selectedImageUris by rememberSaveable(
         draftKey,
         stateSaver = listSaver<List<Uri>, String>(
@@ -394,6 +416,7 @@ fun CommentInputDialog(
     var inputExpanded by rememberSaveable { mutableStateOf(false) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val text = textFieldValue.text
     val canPublish = canPublishCommentDraft(
         text = text,
@@ -404,15 +427,20 @@ fun CommentInputDialog(
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val latestSend by rememberUpdatedState(onSend)
     val latestCanInput by rememberUpdatedState(canInputComment)
     val latestSending by rememberUpdatedState(isSending)
     val latestAllowImages by rememberUpdatedState(allowImageAttachment)
     val latestAllowSync by rememberUpdatedState(showSyncToDynamic)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -420,9 +448,12 @@ fun CommentInputDialog(
     val inputActive = visible && !dismissRequested
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     // 按钮可能跨输入会话复用。旧会话的点击不能交给新的回复对象。
     fun canSendDraft(): Boolean = currentVisible && !dismissRequested && currentDraftKey == draftKey &&
         canPublishCommentDraft(
@@ -433,9 +464,12 @@ fun CommentInputDialog(
         )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val panelMotion = rememberInputPanelMotion(inputActive) {
         if (dismissRequested) onDismiss()
     }
@@ -488,9 +522,12 @@ fun CommentInputDialog(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun applyComposerKey(resolvedTab: ResolvedBpxComposerTab, key: BpxComposerKey) {
         if (!canInputComment || isSending) return
         stickerError = null
@@ -660,9 +697,12 @@ fun CommentInputDialog(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     // 重置状态
     LaunchedEffect(visible, draftKey) {
@@ -692,9 +732,12 @@ fun CommentInputDialog(
         mentionSearchText = ""
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         composerUndoStack = emptyList()
         selectedBpxComposerKey = null
         loadingStickerUrl = null
@@ -704,9 +747,12 @@ fun CommentInputDialog(
         pendingScriptChoices = null
         stickerError = null
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         selectedImageUris = if (allowImageAttachment) initialImageUris else emptyList()
     }
 
@@ -1017,12 +1063,16 @@ fun CommentInputDialog(
                                             if (!showEmojiPanel) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                                 selectedBpxComposerKey = null
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
                                                 selectedBpxComposerKey = null
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                                selectedBpxComposerKey = null
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                                 imeHandoff.clearHandoff()
                                                 focusManager.clearFocus(force = true)
                                                 keyboardController?.hide()
@@ -1030,9 +1080,12 @@ fun CommentInputDialog(
                                                 showEmojiPanel = true
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                             } else if (selectedBpxComposerKey != null) {
                                                 selectedBpxComposerKey = null
                                                 stickerError = null
@@ -1040,9 +1093,12 @@ fun CommentInputDialog(
                                                 pendingScriptPreview = null
                                                 pendingScriptChoices = null
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                             } else {
                                                 closeEmojiPanelForKeyboard()
                                             }
@@ -1055,19 +1111,25 @@ fun CommentInputDialog(
                                             contentDescription = stringResource(R.string.w10v_emoji),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                             tint = if (showEmojiPanel) AppContentColors.accent() else AppContentColors.secondaryText(),
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                             tint = if (showEmojiPanel && selectedBpxComposerKey == null) {
                                                 AppContentColors.accent()
                                             } else {
                                                 AppContentColors.secondaryText()
                                             },
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                             modifier = Modifier.size(26.dp)
                                         )
                                     }
@@ -1133,9 +1195,12 @@ fun CommentInputDialog(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 if (bpxComposerTabs.isNotEmpty()) {
                                     val composerOpen = showEmojiPanel && selectedBpxComposerKey != null
                                     AppIconButton(
@@ -1173,14 +1238,18 @@ fun CommentInputDialog(
                                 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 Spacer(modifier = Modifier.width(8.dp))
 
                                 // 发送按钮
                                 AppButton(
                                     onClick = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                                         if (canPublish) {
@@ -1194,6 +1263,8 @@ fun CommentInputDialog(
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                         if (canSendDraft()) {
                                             val message = textFieldValue.text.trim()
                                             val images = if (latestAllowImages) selectedImageUris else emptyList()
@@ -1205,9 +1276,12 @@ fun CommentInputDialog(
                                     },
                                     enabled = canSendDraft(),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                     shape = AppShapes.container(ContainerLevel.Floating),
                                     colors = ButtonDefaults.buttonColors(
                                         containerColor = resolveFilledButtonContainerColor(MaterialTheme.colorScheme),
@@ -1247,6 +1321,7 @@ fun CommentInputDialog(
                             if (showEmojiPanel) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 val apiKaomojiPackage = remember(emotePackages) {
                                     emotePackages.firstOrNull { it.text == "颜文字" }
                                 }
@@ -1254,6 +1329,8 @@ fun CommentInputDialog(
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 val activeBpxComposerTab = bpxComposerTabs.firstOrNull {
                                     it.stableKey == selectedBpxComposerKey
                                 }
@@ -1264,15 +1341,19 @@ fun CommentInputDialog(
                                     null
                                 } else when {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                     currentTab == -1L -> apiKaomojiPackage
                                     currentTab == -2L && skinEmojiImages.isNotEmpty() -> null
                                     else -> emotePackages.firstOrNull { it.id == currentTab }
                                         ?: emotePackages.firstOrNull { it.id == 1L }
                                         ?: emotePackages.firstOrNull()
                                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                                 val selectedEmoteTab = selectedEmotePackage?.id
@@ -1300,6 +1381,8 @@ fun CommentInputDialog(
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 val selectedEmoteTabKey = activeBpxComposerTab?.stableKey
                                     ?: selectedEmotePackage?.let { "pkg:${it.id}" }
                                     ?: if (currentTab == -2L && skinEmojiImages.isNotEmpty()) "skin" else "kaomoji"
@@ -1337,9 +1420,12 @@ fun CommentInputDialog(
                                         }
                                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 }
                                 Column(
                                     modifier = Modifier
@@ -1355,11 +1441,14 @@ fun CommentInputDialog(
                                             options = emoteTabOptions,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                             selectedValue = selectedEmoteTab,
                                             onSelectionChange = { currentTab = it },
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                             selectedValue = selectedEmoteTabKey,
                                             onSelectionChange = { key ->
                                                 stickerError = null
@@ -1383,9 +1472,12 @@ fun CommentInputDialog(
                                                 }
                                             },
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                             height = 48.dp,
                                             scrollable = true,
                                             liquidGlassAllowHorizontalOverflow = false,
@@ -1403,10 +1495,13 @@ fun CommentInputDialog(
                                     ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         if (showingKaomojis) {
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                         if (activeBpxComposerTab != null) {
                                                 BpxComposerPanelContent(
                                                 resolvedTab = activeBpxComposerTab,
@@ -1462,14 +1557,18 @@ fun CommentInputDialog(
                                             )
                                         } else if (showingKaomojis) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                             CommentKaomojiGrid(
                                                 emotes = selectedEmotePackage?.let { it.emote.orEmpty() },
                                                 enabled = canInputComment && !isSending,
                                                 onChoose = ::insertTextAtCursor,
                                             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                                         } else if (selectedEmoteTab == -2L && skinEmojiImages.isNotEmpty()) {
@@ -1479,6 +1578,9 @@ fun CommentInputDialog(
 =======
                                         } else if (selectedEmoteTabKey == "skin" && skinEmojiImages.isNotEmpty()) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                        } else if (selectedEmoteTabKey == "skin" && skinEmojiImages.isNotEmpty()) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                             val emotes = skinEmojiImages.toList()
                                             com.android.purebilibili.core.ui.components.AppLazyVerticalGrid(
                                                 columns = androidx.compose.foundation.lazy.grid.GridCells.Adaptive(60.dp),

@@ -102,6 +102,7 @@ internal fun BangumiEpisodeChoices(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val cardHeight = (60f * density.fontScale.coerceAtLeast(1f)).dp
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -109,6 +110,8 @@ internal fun BangumiEpisodeChoices(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         LazyRow(
             state = listState,
             modifier = modifier.nestedScroll(PagePreviewNestedScrollConnection),
@@ -144,6 +147,7 @@ internal fun BangumiEpisodeChoices(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         modifier = Modifier.width(140.dp).height(cardHeight),
 =======
                         modifier = Modifier.width(140.dp),
@@ -154,6 +158,9 @@ internal fun BangumiEpisodeChoices(
 =======
                         modifier = Modifier.width(140.dp),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        modifier = Modifier.width(140.dp),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     )
                 }
             }
@@ -206,6 +213,7 @@ private fun BangumiEpisodeGridCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             modifier = if (compact) Modifier.fillMaxSize() else Modifier.fillMaxWidth().heightIn(min = 68.dp),
 =======
             modifier = Modifier
@@ -222,6 +230,11 @@ private fun BangumiEpisodeGridCard(
                 .fillMaxWidth()
                 .heightIn(min = if (compact) 76.dp else 68.dp),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = if (compact) 76.dp else 68.dp),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         ) {
             Column(
                 modifier = Modifier
@@ -261,6 +274,7 @@ private fun BangumiEpisodeGridCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     minLines = if (compact) 1 else 2,
                     maxLines = if (compact) 1 else 2,
                     overflow = TextOverflow.Ellipsis,
@@ -270,6 +284,8 @@ private fun BangumiEpisodeGridCard(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 )
             }
             if (progressFraction != null && progressFraction > 0f) {

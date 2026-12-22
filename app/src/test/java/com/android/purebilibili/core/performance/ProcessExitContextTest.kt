@@ -36,7 +36,10 @@ class ProcessExitContextTest {
         assertNull(decoded.foreground)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun `compactProcessStageId preserves long startup stages and digits`() {
@@ -68,5 +71,8 @@ class ProcessExitContextTest {
         assertTrue(described.contains("状态=后台"))
         assertTrue(described.contains("3分42秒"))
     }
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

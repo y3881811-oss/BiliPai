@@ -161,6 +161,7 @@ android {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         versionCode = 664
         versionName = "0.13.0"
 =======
@@ -179,6 +180,10 @@ android {
         versionCode = 689
         versionName = "0.14.8"
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        versionCode = 691
+        versionName = "0.14.9"
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -304,7 +309,10 @@ android {
             excludes += "META-INF/maven/**"
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         jniLibs {
             // Keep only the ONNX Runtime Java API in the APK; native .so files are downloaded on demand.
             excludes += listOf(
@@ -312,7 +320,10 @@ android {
                 "**/libonnxruntime4j_jni.so",
             )
         }
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
     
     // 🚀 启用 JUnit 5
@@ -491,9 +502,13 @@ dependencies {
     implementation(project(":network-core"))
     implementation(project(":core-data"))
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     implementation(project(":core-player"))
     implementation(project(":plugin-sdk"))
     implementation(project(":design-system"))
@@ -591,6 +606,7 @@ dependencies {
     implementation("org.jsoup:jsoup:1.23.2")
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     // Sandboxed lightweight QuickJS runtime for BPX v2 external extensions.
     implementation("io.github.dokar3:quickjs-kt:1.1.3")
@@ -599,6 +615,10 @@ dependencies {
     // Sandboxed lightweight QuickJS runtime for BPX v2 external extensions.
     implementation("io.github.dokar3:quickjs-kt:1.1.3")
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    // Sandboxed lightweight QuickJS runtime for BPX v2 external extensions.
+    implementation("io.github.dokar3:quickjs-kt:1.1.3")
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     
     // --- 4. Player (视频播放器 Media3) ---
     implementation("androidx.media3:media3-exoplayer:$media3Version")
@@ -727,9 +747,12 @@ dependencies {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 configurations.configureEach {
     if (name.contains("UnitTest", ignoreCase = true)) {
         resolutionStrategy.dependencySubstitution {
@@ -741,9 +764,12 @@ configurations.configureEach {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 tasks.register("assembleFast") {
     group = "build"
     description = "Assembles the fast local development variant (debug)."

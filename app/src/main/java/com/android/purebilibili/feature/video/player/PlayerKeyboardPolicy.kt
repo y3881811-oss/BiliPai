@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalContext
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -36,6 +37,9 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 =======
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.media3.common.Player
 import com.android.purebilibili.core.ui.rememberVisualWorkActive
 import com.android.purebilibili.core.ui.adaptive.CustomKeyBinding
@@ -44,6 +48,7 @@ import com.android.purebilibili.core.ui.adaptive.CustomShortcutSlot
 import com.android.purebilibili.core.ui.adaptive.LocalKeyboardShortcutOverrides
 import com.android.purebilibili.core.ui.adaptive.normalizeShortcutModifiers
 import com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -64,6 +69,10 @@ import com.android.purebilibili.feature.video.usecase.seekPlayerFromUserAction
 import com.android.purebilibili.core.ui.adaptive.resolveInputDevicePolicy
 import com.android.purebilibili.feature.video.usecase.seekPlayerFromUserAction
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.adaptive.resolveInputDevicePolicy
+import com.android.purebilibili.feature.video.usecase.seekPlayerFromUserAction
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.feature.video.usecase.togglePlayerPlaybackFromUserAction
 
 sealed interface PlayerKeyAction {
@@ -204,6 +213,7 @@ internal fun rememberPlayerKeyboardFocusRequester(shouldRequestFocus: Boolean): 
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     LaunchedEffect(focusRequester, shouldRequestFocus) {
         if (shouldRequestFocus) focusRequester.requestFocus()
 =======
@@ -211,6 +221,8 @@ internal fun rememberPlayerKeyboardFocusRequester(shouldRequestFocus: Boolean): 
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val keyboardController = LocalSoftwareKeyboardController.current
     LaunchedEffect(focusRequester, shouldRequestFocus) {
         if (!shouldRequestFocus) return@LaunchedEffect
@@ -219,11 +231,14 @@ internal fun rememberPlayerKeyboardFocusRequester(shouldRequestFocus: Boolean): 
         keyboardController?.hide()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
     return focusRequester
 }
@@ -327,6 +342,7 @@ internal fun Modifier.basicPlayerKeyboardShortcuts(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -334,6 +350,8 @@ internal fun Modifier.basicPlayerKeyboardShortcuts(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 /**
  * 平板双栏/大屏布局中，当焦点落在右侧评论/推荐或简介列表时，允许不与列表焦点导航
@@ -440,6 +458,7 @@ internal fun Modifier.twoPanePlayerKeyboardFallback(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -447,3 +466,5 @@ internal fun Modifier.twoPanePlayerKeyboardFallback(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35

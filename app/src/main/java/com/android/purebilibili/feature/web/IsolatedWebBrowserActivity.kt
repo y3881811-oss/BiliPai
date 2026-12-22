@@ -18,6 +18,7 @@ import android.view.WindowManager
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.webkit.CookieManager
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -27,6 +28,9 @@ import android.webkit.CookieManager
 =======
 import android.webkit.CookieManager
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import android.webkit.CookieManager
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -176,6 +180,7 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val pageTitle = intent.getStringExtra(EXTRA_TITLE)?.takeIf { it.isNotBlank() }
             ?: getString(R.string.w15_web_browser)
 =======
@@ -193,6 +198,11 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
         val pageTitle = if (report) getString(R.string.annual_report_title) else
             intent.getStringExtra(EXTRA_TITLE)?.takeIf { it.isNotBlank() } ?: getString(R.string.w15_web_browser)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        val report = isAnnualReportUrl(initialUrl)
+        val pageTitle = if (report) getString(R.string.annual_report_title) else
+            intent.getStringExtra(EXTRA_TITLE)?.takeIf { it.isNotBlank() } ?: getString(R.string.w15_web_browser)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val mobileUserAgent = intent.getBooleanExtra(EXTRA_MOBILE_UA, false)
         val darkTheme = intent.getBooleanExtra(EXTRA_DARK_THEME, false)
         val miuix = intent.getBooleanExtra(EXTRA_MIUIX, false)
@@ -254,6 +264,7 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
             layoutParams = LinearLayout.LayoutParams(48.dp(), 48.dp())
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             setOnClickListener { navigateBack() }
 =======
             setOnClickListener { if (report) onBackPressedDispatcher.onBackPressed() else navigateBack() }
@@ -261,6 +272,9 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
 =======
             setOnClickListener { if (report) onBackPressedDispatcher.onBackPressed() else navigateBack() }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            setOnClickListener { if (report) onBackPressedDispatcher.onBackPressed() else navigateBack() }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
         topBar.addView(backButton)
 
@@ -297,12 +311,15 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val openExtBtn = TextView(this).apply {
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val replay = if (report) TextView(this).apply {
             setText(R.string.annual_report_replay)
             setTextColor(accentColor)
@@ -325,6 +342,7 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
             if (glass) applyGlassButtonBackground(darkTheme, 24.dp()) else applySelectableBackground(borderless = true)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             setOnClickListener { openExternal(ANNUAL_REPORT_URL) }
         } else TextView(this).apply {
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -334,6 +352,9 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
 =======
         } else TextView(this).apply {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        } else TextView(this).apply {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             text = getString(R.string.w15_web_open_ext)
             setTextColor(accentColor)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
@@ -389,6 +410,7 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         if (replay != null) {
             AnnualReportWindow(this, root, darkTheme, replay, textColor)
@@ -398,15 +420,20 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         if (replay != null) {
             val window = AnnualReportWindow(this, root, darkTheme, replay, textColor)
             openExtBtn.setOnClickListener { openExternal(window.currentUrl()) }
             return
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         lifecycleScope.launch {
             try {
                 syncBilibiliLoginCookies(this@IsolatedWebBrowserActivity)
@@ -431,11 +458,14 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     @Suppress("DEPRECATION")
     override fun finish() {
         super.finish()
@@ -446,11 +476,14 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private fun navigateBack() {
         val browser = webView
         if (browser != null && browser.canGoBack()) browser.goBack() else finish()
@@ -469,6 +502,7 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         val bilibiliWebPage = shouldEnableThirdPartyCookiesForBilibiliPage(currentPageUrl)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -478,6 +512,9 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
 =======
         val bilibiliWebPage = shouldEnableThirdPartyCookiesForBilibiliPage(currentPageUrl)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        val bilibiliWebPage = shouldEnableThirdPartyCookiesForBilibiliPage(currentPageUrl)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val browser = BrowserWebView(browserThemeContext(this, darkTheme)).apply {
             if (intent.getBooleanExtra(EXTRA_SCROLL_HAPTIC, false)) {
                 onScrollBoundary = {
@@ -501,6 +538,7 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             if (mobileUserAgent || shortReviewReport || creatorWeeklyReport) {
 =======
             if (mobileUserAgent || shortReviewReport || creatorWeeklyReport || bilibiliWebPage) {
@@ -511,6 +549,9 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
 =======
             if (mobileUserAgent || shortReviewReport || creatorWeeklyReport || bilibiliWebPage) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            if (mobileUserAgent || shortReviewReport || creatorWeeklyReport || bilibiliWebPage) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 settings.userAgentString = MOBILE_USER_AGENT
             }
             if (shortReviewReport || creatorWeeklyReport) {
@@ -547,12 +588,15 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     if (!loadedUrl.isNullOrBlank()) currentPageUrl = loadedUrl
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     if (!loadedUrl.isNullOrBlank()) {
                         currentPageUrl = loadedUrl
                         if (shouldEnableThirdPartyCookiesForBilibiliPage(loadedUrl)) {
@@ -562,11 +606,14 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
                     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 }
 
                 override fun onPageFinished(view: WebView, loadedUrl: String?) {
@@ -600,6 +647,7 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         if (bilibiliWebPage) {
             CookieManager.getInstance().setAcceptThirdPartyCookies(browser, true)
@@ -615,6 +663,11 @@ open class IsolatedWebBrowserActivity : ComponentActivity() {
             CookieManager.getInstance().setAcceptThirdPartyCookies(browser, true)
         }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        if (bilibiliWebPage) {
+            CookieManager.getInstance().setAcceptThirdPartyCookies(browser, true)
+        }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         webView = browser
         root.addView(browser)
         if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {

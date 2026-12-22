@@ -1,8 +1,24 @@
 package com.android.purebilibili.feature.video.ui.components
 
+<<<<<<< HEAD
 import com.android.purebilibili.data.model.response.ReplyItem
 
 internal const val MAX_SUB_REPLY_THREAD_INDENT = 2
+=======
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.android.purebilibili.data.model.response.ReplyItem
+
+internal const val MAX_SUB_REPLY_THREAD_INDENT = 2
+private const val MAX_TRACKED_SUB_REPLY_RAIL_DEPTH = 30
+
+internal fun resolveMaxSubReplyThreadIndent(availableWidth: Dp): Int = when {
+    availableWidth >= 840.dp -> 5
+    availableWidth >= 680.dp -> 4
+    availableWidth >= 520.dp -> 3
+    else -> MAX_SUB_REPLY_THREAD_INDENT
+}
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 internal data class SubReplyThreadLink(val replyId: Long, val parentId: Long)
 
@@ -29,7 +45,26 @@ internal data class SubReplyThreadRow(
     val descendantCount: Int = 0,
 ) {
     val showsParentElbow: Boolean
+<<<<<<< HEAD
         get() = !parentUnavailable && depth <= MAX_SUB_REPLY_THREAD_INDENT
+=======
+        get() = showsParentElbow()
+
+    fun showsParentElbow(maxIndent: Int = MAX_SUB_REPLY_THREAD_INDENT): Boolean =
+        !parentUnavailable && depth <= maxIndent
+
+    fun hasNextDeepBranchReply(maxIndent: Int = MAX_SUB_REPLY_THREAD_INDENT): Boolean {
+        if (depth <= maxIndent) return false
+        if (hasNextSibling) return true
+        val deepAncestorCount = depth - 1 - maxIndent
+        if (deepAncestorCount <= 0) return false
+        val safeShift = maxIndent.coerceIn(0, MAX_TRACKED_SUB_REPLY_RAIL_DEPTH)
+        val safeCount = deepAncestorCount.coerceAtMost(MAX_TRACKED_SUB_REPLY_RAIL_DEPTH - safeShift)
+        if (safeCount <= 0) return false
+        val mask = ((1 shl safeCount) - 1) shl safeShift
+        return (continuingRails and mask) != 0
+    }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 private data class SubReplyThreadLevel(
@@ -87,7 +122,11 @@ internal fun buildSubReplyThreadRows(
             )
         )
         val directReplies = children[replyId] ?: continue
+<<<<<<< HEAD
         val continuingRails = if (hasNextSibling && depth <= MAX_SUB_REPLY_THREAD_INDENT) {
+=======
+        val continuingRails = if (hasNextSibling && depth <= MAX_TRACKED_SUB_REPLY_RAIL_DEPTH) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             level.continuingRails or (1 shl (depth - 1))
         } else {
             level.continuingRails

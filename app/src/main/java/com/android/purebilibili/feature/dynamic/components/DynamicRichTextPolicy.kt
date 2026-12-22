@@ -18,6 +18,7 @@ import com.android.purebilibili.data.model.response.DynamicItem
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.model.response.DynamicTopic
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -27,6 +28,9 @@ import com.android.purebilibili.data.model.response.DynamicTopic
 =======
 import com.android.purebilibili.data.model.response.DynamicTopic
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.data.model.response.DynamicTopic
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.data.model.response.OpusContentBlock
 import com.android.purebilibili.data.model.response.plainText
 import com.android.purebilibili.data.model.response.EmojiInfo
@@ -97,11 +101,14 @@ internal fun resolveDynamicRichTextLinkAction(tag: String): DynamicRichTextLinkA
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal data class DynamicTopicChipItem(
     val name: String,
     val topicId: Long? = null,
@@ -312,11 +319,14 @@ private fun trimLeadingCharactersFromRichTextNodes(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal enum class DynamicRichTextOpenMode {
     IN_APP,
     EXTERNAL
@@ -864,6 +874,7 @@ private fun AnnotatedString.Builder.appendDynamicRichTextNode(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         nodeType.equals("TOPIC", ignoreCase = true) -> {
 =======
         isDynamicRichTextTopicLikeNode(nodeType, node) -> {
@@ -874,6 +885,9 @@ private fun AnnotatedString.Builder.appendDynamicRichTextNode(
 =======
         isDynamicRichTextTopicLikeNode(nodeType, node) -> {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        isDynamicRichTextTopicLikeNode(nodeType, node) -> {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             appendDynamicRichTextTopic(
                 node = node,
                 primaryColor = primaryColor,

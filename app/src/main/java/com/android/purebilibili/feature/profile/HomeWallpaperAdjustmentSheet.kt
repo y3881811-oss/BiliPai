@@ -26,6 +26,11 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.store.HomeWallpaperEffectMode
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_BLUR_DP
+import com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_DIM_PERCENT
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.AppModalBottomSheet
 import com.android.purebilibili.core.ui.components.AppCircularProgressIndicator
 import com.android.purebilibili.core.ui.components.AppSlider
@@ -48,6 +53,11 @@ internal fun HomeWallpaperAdjustmentSheet(
     initialMobileTransform: WallpaperTransform = WallpaperTransform(),
     initialTabletTransform: WallpaperTransform = WallpaperTransform(),
     effectMode: HomeWallpaperEffectMode = HomeWallpaperEffectMode.ORIGINAL,
+<<<<<<< HEAD
+=======
+    customBlurRadiusDp: Float = UNSET_HOME_WALLPAPER_BLUR_DP,
+    customDimPercent: Int = UNSET_HOME_WALLPAPER_DIM_PERCENT,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     saving: Boolean = false,
     saveError: String? = null,
     onDismiss: () -> Unit,
@@ -96,6 +106,11 @@ internal fun HomeWallpaperAdjustmentSheet(
         effectMode = effectMode.takeUnless { it == HomeWallpaperEffectMode.OFF } ?: HomeWallpaperEffectMode.ORIGINAL,
         isDarkTheme = baseColor.luminance() < 0.5f,
         isDataSaverActive = dataSaver,
+<<<<<<< HEAD
+=======
+        customBlurRadiusDp = customBlurRadiusDp,
+        customDimPercent = customDimPercent,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     )
     AppModalBottomSheet(
         onDismissRequest = { if (!saving) onDismiss() },

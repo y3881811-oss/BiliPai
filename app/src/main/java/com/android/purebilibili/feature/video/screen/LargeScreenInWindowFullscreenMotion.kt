@@ -32,6 +32,7 @@ internal enum class LargeScreenFullscreenMorphDirection {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal data class LargeScreenFullscreenLayerFrame(
     val translationXPx: Float,
     val translationYPx: Float,
@@ -41,6 +42,8 @@ internal data class LargeScreenFullscreenLayerFrame(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal enum class LargeScreenFullscreenLayerPhase {
     Identity,
     Start,
@@ -54,11 +57,14 @@ internal data class LargeScreenFullscreenLayerFrame(
     val scaleY: Float,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val cornerRadiusDp: Float,
     val clip: Boolean,
 ) {
@@ -66,6 +72,7 @@ internal data class LargeScreenFullscreenLayerFrame(
         val Identity = LargeScreenFullscreenLayerFrame(
             translationXPx = 0f,
             translationYPx = 0f,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -82,6 +89,10 @@ internal data class LargeScreenFullscreenLayerFrame(
             scaleX = 1f,
             scaleY = 1f,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            scaleX = 1f,
+            scaleY = 1f,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             cornerRadiusDp = 0f,
             clip = false,
         )
@@ -90,6 +101,7 @@ internal data class LargeScreenFullscreenLayerFrame(
 
 /**
  * 计算大屏窗口内全屏进场（内联槽位 → 全窗）的纯图层几何帧。
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -103,6 +115,9 @@ internal data class LargeScreenFullscreenLayerFrame(
 =======
  * 两轴按实际矩形宽高分别缩放，且不逐帧重测播放器或控制栏。
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+ * 两轴按实际矩形宽高分别缩放，且不逐帧重测播放器或控制栏。
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
  */
 internal fun resolveLargeScreenFullscreenEnterFrame(
     inlineBounds: Rect?,
@@ -120,6 +135,7 @@ internal fun resolveLargeScreenFullscreenEnterFrame(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val startScale = (inlineBounds.width / windowSize.width).coerceIn(0.35f, 1f)
     val scale = startScale + (1f - startScale) * p
 =======
@@ -134,6 +150,10 @@ internal fun resolveLargeScreenFullscreenEnterFrame(
     val startScaleX = inlineBounds.width / windowSize.width
     val startScaleY = inlineBounds.height / windowSize.height
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val startScaleX = inlineBounds.width / windowSize.width
+    val startScaleY = inlineBounds.height / windowSize.height
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val targetCenterX = windowSize.width / 2f
     val targetCenterY = windowSize.height / 2f
     val currentCenterX = inlineBounds.center.x + (targetCenterX - inlineBounds.center.x) * p
@@ -142,6 +162,7 @@ internal fun resolveLargeScreenFullscreenEnterFrame(
     return LargeScreenFullscreenLayerFrame(
         translationXPx = currentCenterX - targetCenterX,
         translationYPx = currentCenterY - targetCenterY,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -158,6 +179,10 @@ internal fun resolveLargeScreenFullscreenEnterFrame(
         scaleX = startScaleX + (1f - startScaleX) * p,
         scaleY = startScaleY + (1f - startScaleY) * p,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        scaleX = startScaleX + (1f - startScaleX) * p,
+        scaleY = startScaleY + (1f - startScaleY) * p,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         cornerRadiusDp = cornerDp,
         clip = cornerDp > 0.1f,
     )
@@ -165,6 +190,7 @@ internal fun resolveLargeScreenFullscreenEnterFrame(
 
 /**
  * 计算大屏窗口内全屏退场（全窗 → 内联槽位）的纯图层几何帧。
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -178,6 +204,9 @@ internal fun resolveLargeScreenFullscreenEnterFrame(
 =======
  * 播放器以内联槽位中心为原点，从全窗矩形缩回目标槽位。
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+ * 播放器以内联槽位中心为原点，从全窗矩形缩回目标槽位。
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
  */
 internal fun resolveLargeScreenFullscreenExitFrame(
     inlineBounds: Rect?,
@@ -195,6 +224,7 @@ internal fun resolveLargeScreenFullscreenExitFrame(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val startScale = (windowSize.width / inlineBounds.width).coerceIn(1f, 2.8f)
     val scale = startScale + (1f - startScale) * p
 =======
@@ -209,6 +239,10 @@ internal fun resolveLargeScreenFullscreenExitFrame(
     val startScaleX = windowSize.width / inlineBounds.width
     val startScaleY = windowSize.height / inlineBounds.height
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val startScaleX = windowSize.width / inlineBounds.width
+    val startScaleY = windowSize.height / inlineBounds.height
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val startCenterX = windowSize.width / 2f
     val startCenterY = windowSize.height / 2f
     val currentCenterX = startCenterX + (inlineBounds.center.x - startCenterX) * p
@@ -216,6 +250,7 @@ internal fun resolveLargeScreenFullscreenExitFrame(
     return LargeScreenFullscreenLayerFrame(
         translationXPx = currentCenterX - inlineBounds.center.x,
         translationYPx = currentCenterY - inlineBounds.center.y,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -232,6 +267,10 @@ internal fun resolveLargeScreenFullscreenExitFrame(
         scaleX = startScaleX + (1f - startScaleX) * p,
         scaleY = startScaleY + (1f - startScaleY) * p,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        scaleX = startScaleX + (1f - startScaleX) * p,
+        scaleY = startScaleY + (1f - startScaleY) * p,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         cornerRadiusDp = 0f,
         clip = false,
     )
@@ -252,6 +291,7 @@ internal fun resolveLargeScreenFullscreenExitChromeAlpha(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -259,6 +299,8 @@ internal fun resolveLargeScreenFullscreenExitChromeAlpha(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun shouldEnableLargeScreenInWindowFullscreenHost(
     useLargeScreenLayout: Boolean,
     isOrientationDrivenFullscreen: Boolean,
@@ -276,6 +318,7 @@ internal fun shouldEnableLargeScreenInWindowFullscreenHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -283,6 +326,8 @@ internal fun shouldEnableLargeScreenInWindowFullscreenHost(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun shouldAnimateLargeScreenInWindowFullscreen(
     enabled: Boolean,
     previousFullscreen: Boolean?,
@@ -305,11 +350,14 @@ internal fun shouldAnimateLargeScreenInWindowFullscreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun resolveLargeScreenFullscreenLayerPhase(
     transitionEnabled: Boolean,
     surfaceTransformSupported: Boolean,
@@ -338,11 +386,14 @@ internal fun resolveLargeScreenFullscreenLayerPhase(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 @Stable
 internal class LargeScreenInWindowFullscreenMotionState(
     val progress: Animatable<Float, *>,
@@ -352,6 +403,7 @@ internal class LargeScreenInWindowFullscreenMotionState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     var frozenInlineBounds by mutableStateOf<Rect?>(null)
     var frozenWindowSize by mutableStateOf(Size.Zero)
     var reducedMotion by mutableStateOf(initialReducedMotion)
@@ -360,6 +412,8 @@ internal class LargeScreenInWindowFullscreenMotionState(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     var previousFullscreen by mutableStateOf<Boolean?>(null)
     var frozenInlineBounds by mutableStateOf<Rect?>(null)
     var frozenWindowSize by mutableStateOf(Size.Zero)
@@ -368,15 +422,19 @@ internal class LargeScreenInWindowFullscreenMotionState(
     private var transitionGeneration: Long = 0L
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     // SurfaceView renders in an independent BLAST layer; Compose graphicsLayer scale/clip
     // can leave its SurfaceControl stuck at the inline pane bounds on Android 14/15.
     var surfaceTransformSupported by mutableStateOf(false)
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -390,6 +448,8 @@ internal class LargeScreenInWindowFullscreenMotionState(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun beginTransition(): Long = ++transitionGeneration
 
     fun finishTransition(generation: Long) {
@@ -418,11 +478,14 @@ internal class LargeScreenInWindowFullscreenMotionState(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 @Composable
@@ -436,6 +499,7 @@ internal fun rememberLargeScreenInWindowFullscreenMotionState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     var previousFullscreen by remember { mutableStateOf<Boolean?>(null) }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -443,12 +507,15 @@ internal fun rememberLargeScreenInWindowFullscreenMotionState(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val state = remember(progress) {
         LargeScreenInWindowFullscreenMotionState(
             progress = progress,
             initialReducedMotion = reducedMotion,
         )
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -495,6 +562,8 @@ internal fun rememberLargeScreenInWindowFullscreenMotionState(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     state.transitionEnabled = enabled
     state.reducedMotion = reducedMotion
 
@@ -541,11 +610,14 @@ internal fun rememberLargeScreenInWindowFullscreenMotionState(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     return state
@@ -553,6 +625,7 @@ internal fun rememberLargeScreenInWindowFullscreenMotionState(
 
 internal fun Modifier.largeScreenFullscreenEnterLayer(
     state: LargeScreenInWindowFullscreenMotionState,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -576,6 +649,8 @@ internal fun Modifier.largeScreenFullscreenEnterLayer(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     inlineBoundsProvider: () -> Rect?,
 ): Modifier = graphicsLayer {
     val frame = when (resolveLargeScreenFullscreenLayerPhase(
@@ -609,11 +684,14 @@ internal fun Modifier.largeScreenFullscreenEnterLayer(
     scaleY = frame.scaleY
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     clip = frame.clip
     if (frame.clip) {
         shape = RoundedCornerShape(frame.cornerRadiusDp.dp)
@@ -622,6 +700,7 @@ internal fun Modifier.largeScreenFullscreenEnterLayer(
 
 internal fun Modifier.largeScreenFullscreenExitLayer(
     state: LargeScreenInWindowFullscreenMotionState,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -645,6 +724,8 @@ internal fun Modifier.largeScreenFullscreenExitLayer(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     inlineBoundsProvider: () -> Rect?,
     windowSizeProvider: () -> Size,
 ): Modifier = graphicsLayer {
@@ -679,9 +760,12 @@ internal fun Modifier.largeScreenFullscreenExitLayer(
     scaleY = frame.scaleY
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

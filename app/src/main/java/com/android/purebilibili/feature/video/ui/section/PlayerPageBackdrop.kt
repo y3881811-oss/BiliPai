@@ -4,6 +4,7 @@ import androidx.compose.animation.core.animateFloatAsState
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.animation.core.snap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -12,6 +13,8 @@ import androidx.compose.runtime.DisposableEffect
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -20,11 +23,14 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.MutableState
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.compositionLocalOf
@@ -35,6 +41,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -49,6 +56,8 @@ import com.android.purebilibili.feature.video.ui.overlay.PLAYER_GLASS_VISIBILITY
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
@@ -66,11 +75,14 @@ import com.android.purebilibili.feature.video.ui.overlay.PLAYER_GLASS_VISIBILITY
 import kotlin.math.roundToInt
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import top.yukonga.miuix.kmp.blur.Backdrop
 
 /**
@@ -84,6 +96,7 @@ internal class PlayerPageBackdrop(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val cover: ChromeBackdropSource,
     val danmaku: ChromeBackdropSource,
     val subtitles: ChromeBackdropSource,
@@ -94,6 +107,8 @@ internal class PlayerPageBackdrop(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val surfaceFrame: MutableState<AmbientRenderFrame?>?,
     val cover: ChromeBackdropSource,
     val danmaku: ChromeBackdropSource?,
@@ -106,15 +121,19 @@ internal class PlayerPageBackdrop(
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 @Composable
 internal fun rememberPlayerPageBackdrop(
     recordingEnabled: Boolean = LocalChromeBackdropRecordingAllowed.current,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -147,6 +166,8 @@ internal class PlayerPageBackdropCapture {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     drawVideoDirectly: Boolean = true,
     surfaceOutput: Boolean,
 ): PlayerPageBackdrop {
@@ -190,15 +211,19 @@ internal class PlayerPageBackdropCapture {
     val videoModifier = Modifier.composed { activePage?.takeIf { it.surfaceFrame == null }?.video?.modifier ?: Modifier }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val coverModifier = Modifier.composed { activePage?.cover?.modifier ?: Modifier }
     val danmakuModifier = Modifier.composed { activePage?.danmaku?.modifier ?: Modifier }
     val subtitlesModifier = Modifier.composed { activePage?.subtitles?.modifier ?: Modifier }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -209,10 +234,13 @@ internal class PlayerPageBackdropCapture {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val surfaceFrame: MutableState<AmbientRenderFrame?>? get() = activePage?.surfaceFrame
 
     val readyBackdrop: Backdrop?
         get() = activePage?.takeIf { it.ready }?.backdrop
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -220,6 +248,8 @@ internal class PlayerPageBackdropCapture {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 @Composable
@@ -231,6 +261,7 @@ internal fun PlayerPageBackdropCaptureEffect(
     overlaysSuppressed: Boolean,
     requestCapture: () -> Boolean,
     hasTextureView: () -> Boolean,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -269,6 +300,8 @@ internal fun PlayerPageBackdropCaptureEffect(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     drawVideoDirectly: Boolean = true,
 ) {
     val outlet = LocalStagePageBackdropOutlet.current
@@ -309,11 +342,14 @@ internal fun PlayerPageBackdropCaptureEffect(
         val backdrop = if (capturing && page != null && page.ready) page.backdrop else null
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         DisposableEffect(outlet) {
             onDispose {
                 outlet.backdrop = null
@@ -357,6 +393,7 @@ internal fun shouldUsePlayerPageTexture(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     glassSupported: Boolean,
     retainedGlassTexture: Boolean,
 =======
@@ -379,6 +416,14 @@ internal fun shouldUsePlayerPageTexture(
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     (inWindowFullscreenHost || existingTextureRequest)
+=======
+    hdr: Boolean,
+    existingTextureRequest: Boolean,
+    inWindowFullscreenHost: Boolean = false,
+    glassSupported: Boolean = false,
+): Boolean = !hdr &&
+    (inWindowFullscreenHost || glassSupported || existingTextureRequest)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 /** 只在是否允许录制发生变化时更新采样层。画质切档不改变视频输出面。 */
 @Composable
@@ -391,11 +436,14 @@ internal fun playerBackdropRecordingAllowed(): Boolean {
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 /** 采样只服务活跃页面的可见控制层；视觉许可与后台音频播放许可分别控制。 */
 internal fun shouldCapturePlayerPageBackdrop(
@@ -408,6 +456,7 @@ internal fun shouldCapturePlayerPageBackdrop(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Boolean = glassSupported && visualWorkActive && !miniMode && !overlaysSuppressed &&
     (controlsRequestCapture || controlsExitVisible)
 =======
@@ -415,6 +464,8 @@ internal fun shouldCapturePlayerPageBackdrop(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     recordingAllowed: Boolean = true,
     feedbackConsumers: Int = 0,
 ): Boolean = glassSupported && recordingAllowed && visualWorkActive && !miniMode && !overlaysSuppressed &&
@@ -484,8 +535,11 @@ internal fun BoxScope.PlayerSurfaceGlassLayer(
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35

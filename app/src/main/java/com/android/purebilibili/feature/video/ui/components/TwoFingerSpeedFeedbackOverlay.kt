@@ -82,6 +82,7 @@ fun BoxScope.TwoFingerSpeedFeedbackOverlay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val blurModifier = if (hazeState != null) Modifier.unifiedBlur(hazeState) else Modifier
         AppSurface(
             color = if (hazeState != null) {
@@ -90,6 +91,8 @@ fun BoxScope.TwoFingerSpeedFeedbackOverlay(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val glass = playerFeedbackGlassEnabled()
         val blurModifier = when {
             glass -> Modifier.playerFeedbackSurface(shape, Color.Black.copy(alpha = 0.72f))
@@ -100,11 +103,14 @@ fun BoxScope.TwoFingerSpeedFeedbackOverlay(
             color = if (glass) Color.Transparent else if (hazeState != null) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 MaterialTheme.colorScheme.surface.copy(alpha = 0.06f)
             } else {
                 Color.Black.copy(alpha = 0.72f)
@@ -128,6 +134,7 @@ fun BoxScope.TwoFingerSpeedFeedbackOverlay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     .background(Brush.horizontalGradient(gradientColors))
 =======
                     .then(if (glass) Modifier else Modifier.background(Brush.horizontalGradient(gradientColors)))
@@ -138,6 +145,9 @@ fun BoxScope.TwoFingerSpeedFeedbackOverlay(
 =======
                     .then(if (glass) Modifier else Modifier.background(Brush.horizontalGradient(gradientColors)))
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    .then(if (glass) Modifier else Modifier.background(Brush.horizontalGradient(gradientColors)))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     .padding(horizontal = 18.dp, vertical = 12.dp)
             ) {
                 Column(
@@ -165,6 +175,7 @@ fun BoxScope.TwoFingerSpeedFeedbackOverlay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppText(
 =======
                     if (glass) {
@@ -181,6 +192,11 @@ fun BoxScope.TwoFingerSpeedFeedbackOverlay(
                         GlassSpeedNumber(speed, MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
                     } else AppText(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    if (glass) {
+                        GlassSpeedNumber(speed, MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
+                    } else AppText(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         text = PlaybackSpeed.formatSpeedFull(speed),
                         color = Color.White.copy(alpha = 0.98f),
                         style = MaterialTheme.typography.titleLarge,

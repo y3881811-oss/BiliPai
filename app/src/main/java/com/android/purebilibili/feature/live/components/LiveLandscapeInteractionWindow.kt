@@ -17,6 +17,7 @@ import androidx.compose.ui.geometry.Offset
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.unit.DpOffset
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -24,6 +25,8 @@ import androidx.compose.ui.unit.DpOffset
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.platform.LocalConfiguration
 import com.android.purebilibili.core.ui.components.AppGlassMenu
 import com.android.purebilibili.core.ui.components.AppGlassMenuSource
@@ -91,6 +94,7 @@ internal fun LiveLandscapeInteractionWindow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     offset = DpOffset(glassDragX.dp, glassDragY.dp),
 =======
                     dragOffsetPx = { with(density) { androidx.compose.ui.geometry.Offset(glassDragX.dp.toPx(), glassDragY.dp.toPx()) } },
@@ -101,6 +105,9 @@ internal fun LiveLandscapeInteractionWindow(
 =======
                     dragOffsetPx = { with(density) { androidx.compose.ui.geometry.Offset(glassDragX.dp.toPx(), glassDragY.dp.toPx()) } },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    dragOffsetPx = { with(density) { androidx.compose.ui.geometry.Offset(glassDragX.dp.toPx(), glassDragY.dp.toPx()) } },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     minWidth = panelWidth,
                     maxWidth = panelWidth,
                     maxHeight = (configuration.screenHeightDp * 0.85f).dp,

@@ -168,17 +168,22 @@ internal suspend fun prepareHomeFeedVideos(
     appContext: android.content.Context? = null,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     consumedBvids: Set<String> = emptySet(),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
     consumedBvids: Set<String> = emptySet(),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    consumedBvids: Set<String> = emptySet(),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ): PreparedHomeFeedVideos {
     val validVideos = videos.filter { it.bvid.isNotEmpty() && it.title.isNotEmpty() }
     val blockedFiltered = validVideos.filter { video -> video.owner.mid !in blockedMids }
     val feedbackFiltered = feedbackFilter(blockedFiltered)
     val builtinFiltered = PluginManager.filterFeedItemsBeforeContentProjection(feedbackFiltered, feedKind = feedKind)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -192,6 +197,9 @@ internal suspend fun prepareHomeFeedVideos(
 =======
     val ruleFiltered = com.android.purebilibili.feature.plugin.filterVideoTagMatchesCachedAndPrefetch(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val ruleFiltered = com.android.purebilibili.feature.plugin.filterVideoTagMatchesCachedAndPrefetch(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         com.android.purebilibili.core.plugin.json.JsonPluginManager.filterVideos(builtinFiltered),
         bvid = { it.bvid },
         asVideoItem = { it },
@@ -202,12 +210,16 @@ internal suspend fun prepareHomeFeedVideos(
             videos = ruleFiltered,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             consumedBvids = consumedBvids,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
             consumedBvids = consumedBvids,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            consumedBvids = consumedBvids,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         )
     } else {
         ruleFiltered

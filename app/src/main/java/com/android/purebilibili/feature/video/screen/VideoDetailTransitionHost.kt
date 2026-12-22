@@ -42,6 +42,7 @@ import com.android.purebilibili.core.ui.transition.LocalVideoCardTransitionClock
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.transition.VideoSharedTransitionMotionSpec
 import com.android.purebilibili.core.ui.transition.shouldEnableVideoCoverSharedTransition
 import com.android.purebilibili.core.ui.transition.shouldUseVideoCardShellContainerTransform
@@ -50,6 +51,8 @@ import com.android.purebilibili.core.ui.transition.shouldUseVideoCardShellContai
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackgroundPhase
 import com.android.purebilibili.core.ui.transition.VideoSharedTransitionMotionSpec
 import com.android.purebilibili.core.ui.transition.shouldEnableVideoCoverSharedTransition
@@ -57,11 +60,14 @@ import com.android.purebilibili.core.ui.transition.shouldUseVideoCardShellContai
 import com.android.purebilibili.navigation3.LocalVideoDetailPredictiveBackFrozen
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 internal data class VideoDetailTransitionState(
@@ -108,6 +114,7 @@ internal fun rememberVideoDetailTransitionState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val isExitTransitionInProgress = shouldTreatVideoDetailExitTransitionInProgress(
         animatedVisibilityTargetIsPostExit =
             animatedVisibilityScope?.transition?.targetState == EnterExitState.PostExit,
@@ -116,10 +123,13 @@ internal fun rememberVideoDetailTransitionState(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val animatedVisibilityTargetIsPostExit =
         animatedVisibilityScope?.transition?.targetState == EnterExitState.PostExit
     val isExitTransitionInProgress = shouldTreatVideoDetailExitTransitionInProgress(
         animatedVisibilityTargetIsPostExit = animatedVisibilityTargetIsPostExit,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -127,6 +137,8 @@ internal fun rememberVideoDetailTransitionState(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         videoCardBackgroundPhase = scopedVideoCardPhase,
     ) || (entryMiuixTransitionEnabled && (
         miuixCardTransition.isGestureInProgressProvider() ||
@@ -214,6 +226,7 @@ internal fun rememberVideoDetailTransitionState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         isExitTransitionInProgress = isExitTransitionInProgress,
 =======
         isExitTransitionInProgress =
@@ -230,6 +243,11 @@ internal fun rememberVideoDetailTransitionState(
             animatedVisibilityTargetIsPostExit ||
                 scopedVideoCardPhase == VideoCardTransitionBackgroundPhase.RETURNING,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        isExitTransitionInProgress =
+            animatedVisibilityTargetIsPostExit ||
+                scopedVideoCardPhase == VideoCardTransitionBackgroundPhase.RETURNING,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         sharedBoundsActive = sharedBoundsActive,
     )
     return VideoDetailTransitionState(
@@ -404,6 +422,7 @@ internal fun VideoDetailRouteSheetHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val predictiveBackFrozen = LocalVideoDetailPredictiveBackFrozen.current
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -413,6 +432,9 @@ internal fun VideoDetailRouteSheetHost(
 =======
     val predictiveBackFrozen = LocalVideoDetailPredictiveBackFrozen.current
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val predictiveBackFrozen = LocalVideoDetailPredictiveBackFrozen.current
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     Box(
         modifier = modifier
@@ -426,6 +448,7 @@ internal fun VideoDetailRouteSheetHost(
             }
             .graphicsLayer {
                 val frame = frameProvider()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -443,6 +466,10 @@ internal fun VideoDetailRouteSheetHost(
                 scaleX = if (isFullscreenMode || predictiveBackFrozen) 1f else frame.scale
                 scaleY = if (isFullscreenMode || predictiveBackFrozen) 1f else frame.scale
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                scaleX = if (isFullscreenMode || predictiveBackFrozen) 1f else frame.scale
+                scaleY = if (isFullscreenMode || predictiveBackFrozen) 1f else frame.scale
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 translationY = if (isFullscreenMode) 0f else with(density) {
                     frame.translationYDp.dp.toPx()
                 }

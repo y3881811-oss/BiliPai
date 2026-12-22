@@ -12,6 +12,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="pb_title_two_finger_horizontal_speed_enabled">Two-finger horizontal swipe speed</string>
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -24,6 +25,9 @@
 =======
     <string name="pb_title_two_finger_horizontal_speed_enabled">Two-finger horizontal swipe speed</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_title_two_finger_horizontal_speed_enabled">Two-finger horizontal swipe speed</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_title_long_press_speed_hint_hidden">Hide long-press speed overlay</string>
     <string name="pb_title_stop_playback_on_exit">Stop playback on exit</string>
     <string name="pb_title_background_playback_enabled">Background playback</string>
@@ -47,6 +51,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="pb_title_listen_video_auto_resume">Auto-resume when opening Listen</string>
     <string name="pb_listen_video_auto_resume_desc">Resume the last track the first time you open Listen after launch. Turn off to browse and choose a track.</string>
@@ -59,6 +64,10 @@
     <string name="pb_title_listen_video_auto_resume">Auto-resume when opening Listen</string>
     <string name="pb_listen_video_auto_resume_desc">Resume the last track the first time you open Listen after launch. Turn off to browse and choose a track.</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_title_listen_video_auto_resume">Auto-resume when opening Listen</string>
+    <string name="pb_listen_video_auto_resume_desc">Resume the last track the first time you open Listen after launch. Turn off to browse and choose a track.</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_title_startup_auto_play_enabled">Resume playback on reopen</string>
     <string name="pb_title_music_player_ui_style">Audio mode layout</string>
     <string name="pb_title_music_lyrics_ui_style">Audio lyrics style</string>
@@ -80,6 +89,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_title_low_quality_home_cover_in_data_saver">Lower home cover resolution in Data Saver</string>
 =======
     <string name="pb_title_low_quality_home_cover_in_data_saver">Lower cover resolution in Data Saver</string>
@@ -90,6 +100,9 @@
 =======
     <string name="pb_title_low_quality_home_cover_in_data_saver">Lower cover resolution in Data Saver</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_title_low_quality_home_cover_in_data_saver">Lower cover resolution in Data Saver</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_title_subtitle_auto_preference">Auto-enable subtitles</string>
     <string name="pb_title_click_to_play_enabled">Auto-play on open</string>
     <string name="pb_title_resume_playback_prompt_enabled">Resume playback prompt</string>
@@ -133,11 +146,14 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_collapse_only_paused">Only when paused</string>
     <string name="pb_collapse_always">Always</string>
     <string name="pb_collapse_portrait">Portrait, square and 4:3</string>
@@ -150,11 +166,14 @@
     <string name="pb_collapse_hint">Swipe up on the description or comments to shrink taller videos to 16:9. Pause manually first to show the play bar.</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_title_portrait_player_collapse_mode">Shrink player while scrolling</string>
     <string name="pb_title_video_detail_chrome_scroll_hide_enabled">Collapse sort bar when scrolling comments</string>
     <string name="pb_title_pause_on_player_collapse_enabled">Auto-pause when player shrinks</string>
@@ -163,6 +182,10 @@
     <string name="pb_title_portrait_only_vertical_recommendations">Vertical-only feed recommendations (Beta)</string>
     <string name="pb_title_launch_to_portrait_feed_on_startup">Launch directly to vertical feed</string>
     <string name="pb_title_portrait_swipe_down_minimize_enabled">Swipe down to minimize portrait player</string>
+<<<<<<< HEAD
+=======
+    <string name="pb_title_collection_swipe_switch_enabled">Swipe vertically to switch collection/parts</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_title_center_swipe_to_fullscreen_enabled">Center vertical swipe toggles fullscreen</string>
     <string name="pb_title_slide_volume_brightness_enabled">Swipe for brightness and volume</string>
     <string name="pb_title_set_system_brightness_enabled">Adjust system brightness</string>
@@ -198,6 +221,7 @@
     <string name="pb_title_app_screenshot_capture_mode">Screenshot capture area</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_title_app_screenshot_watermark_enabled">Include BiliPai watermark</string>
 =======
     <string name="pb_title_app_screenshot_watermark_enabled">In-app screenshot island watermark</string>
@@ -205,6 +229,9 @@
 =======
     <string name="pb_title_app_screenshot_watermark_enabled">In-app screenshot island watermark</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_title_app_screenshot_watermark_enabled">In-app screenshot island watermark</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_title_global_screenshot_share_overlay_enabled">System screenshot share overlay</string>
     <string name="pb_title_show_online_count">Show live viewer count</string>
     <string name="pb_title_show_fullscreen_battery_level">Show battery level in fullscreen</string>
@@ -247,6 +274,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_two_finger_speed_subtitle">Two-finger vertical swipe adjusts speed when unzoomed, pans when zoomed</string>
 =======
     <string name="pb_two_finger_speed_subtitle">Two-finger vertical swipe adjusts speed when unzoomed, pans when zoomed; disables horizontal two-finger speed</string>
@@ -264,6 +292,10 @@
     <string name="pb_two_finger_speed_subtitle">Two-finger vertical swipe adjusts speed when unzoomed, pans when zoomed; disables horizontal two-finger speed</string>
     <string name="pb_two_finger_horizontal_speed_subtitle">Two-finger horizontal swipe adjusts speed when unzoomed, pans when zoomed; disables vertical two-finger speed</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_two_finger_speed_subtitle">Two-finger vertical swipe adjusts speed when unzoomed, pans when zoomed; disables horizontal two-finger speed</string>
+    <string name="pb_two_finger_horizontal_speed_subtitle">Two-finger horizontal swipe adjusts speed when unzoomed, pans when zoomed; disables vertical two-finger speed</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_hide_speed_hint_on">Long-press speed boost still works without showing the overlay badge</string>
     <string name="pb_hide_speed_hint_off">Show current speed badge while holding</string>
     <string name="pb_speed_hint_scale_title">Speed hint size</string>
@@ -331,6 +363,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_pip_no_danmaku_on">Hide danmaku inside mini player and PiP</string>
     <string name="pb_pip_no_danmaku_off">Show danmaku inside mini player and PiP</string>
     <string name="pb_pip_mode_required">Effective when Mini Player or PiP mode is selected</string>
@@ -354,6 +387,11 @@
     <string name="pb_pip_no_danmaku_off">Show danmaku in system PiP (in-app mini player does not show danmaku)</string>
     <string name="pb_pip_mode_required">Effective when a system PiP mode is selected (in-app mini player does not show danmaku)</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_pip_no_danmaku_on">Hide danmaku in system PiP (in-app mini player never shows danmaku)</string>
+    <string name="pb_pip_no_danmaku_off">Show danmaku in system PiP (in-app mini player does not show danmaku)</string>
+    <string name="pb_pip_mode_required">Effective when a system PiP mode is selected (in-app mini player does not show danmaku)</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_audio_auto_pip_on">Automatically enter PiP when returning home from Audio mode</string>
     <string name="pb_audio_auto_pip_off">Only keep the manual PiP button in Audio mode</string>
     <string name="pb_audio_auto_pip_requires_pip">Effective only in modes supporting system PiP</string>
@@ -381,6 +419,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_low_cover_on">Further reduce home cover resolution in Data Saver</string>
 =======
     <string name="pb_low_cover_on">Further reduce cover resolution across the app in Data Saver</string>
@@ -391,6 +430,9 @@
 =======
     <string name="pb_low_cover_on">Further reduce cover resolution across the app in Data Saver</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_low_cover_on">Further reduce cover resolution across the app in Data Saver</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_low_cover_off">Keep HD cover dimensions; compression still follows Data Saver</string>
     <string name="pb_section_subtitles_autoplay">Subtitles &amp; Autoplay</string>
     <string name="pb_section_interaction_comments">Interaction &amp; Comments</string>
@@ -492,6 +534,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_pause_collapse_on">Pause when player shrinks while scrolling; resume on expand</string>
 =======
     <string name="pb_pause_collapse_on">Pause when fully collapsed. Expanding the player resumes only videos paused this way.</string>
@@ -502,10 +545,14 @@
 =======
     <string name="pb_pause_collapse_on">Pause when fully collapsed. Expanding the player resumes only videos paused this way.</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_pause_collapse_on">Pause when fully collapsed. Expanding the player resumes only videos paused this way.</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_pause_collapse_off">Keep playing when player shrinks</string>
     <string name="pb_portrait_swipe_fs_on">Swipe up in portrait player to quickly enter fullscreen</string>
     <string name="pb_portrait_swipe_fs_off">Disable swipe-up-to-fullscreen in portrait</string>
     <string name="pb_story_direct_on">Open portrait videos in fullscreen story feed with vertical swiping</string>
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -524,6 +571,11 @@
     <string name="pb_video_page_story_desc">Turn off to hide Vertical and swipe up for single-video fullscreen. The startup feed is unaffected.</string>
     <string name="pb_story_direct_disabled">Feed entry is off. Your preference will be restored when you turn it back on.</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_video_page_story">Video feed entry on video pages</string>
+    <string name="pb_video_page_story_desc">Turn off to hide Vertical and swipe up for single-video fullscreen. The startup feed is unaffected.</string>
+    <string name="pb_story_direct_disabled">Feed entry is off. Your preference will be restored when you turn it back on.</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_story_direct_off">Open standard video page first; tap Vertical to enter feed</string>
     <string name="pb_story_vertical_only_on">Recommend vertical-aspect videos only</string>
     <string name="pb_story_vertical_only_off">Recommend both horizontal and vertical videos</string>
@@ -531,6 +583,15 @@
     <string name="pb_startup_story_off">Launch to the Home screen as usual</string>
     <string name="pb_portrait_swipe_down_on">Pull down center of portrait video to dismiss/minimize</string>
     <string name="pb_portrait_swipe_down_off">Disable center pull-down minimize in portrait player</string>
+<<<<<<< HEAD
+=======
+    <string name="pb_collection_swipe_switch_on">Swipe up or down in portrait feed and landscape fullscreen to switch collection or multi-part episodes</string>
+    <string name="pb_collection_swipe_switch_off">Switch collection and multi-part episodes only via the episode menu</string>
+    <string name="vp_gesture_swipe_next_episode">Swipe up for next: %1$s</string>
+    <string name="vp_gesture_release_next_episode">Release for next: %1$s</string>
+    <string name="vp_gesture_swipe_prev_episode">Swipe down for previous: %1$s</string>
+    <string name="vp_gesture_release_prev_episode">Release for previous: %1$s</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_center_swipe_fs_on">Swipe vertically at player center to enter/exit fullscreen</string>
     <string name="pb_center_swipe_fs_off">Disable center vertical swipe fullscreen toggle</string>
     <string name="pb_slide_vb_on">Swipe vertically on left for brightness, right for volume</string>
@@ -551,6 +612,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_horz_adapt_on">Use two-pane detail layout in landscape on phones, tablets, and foldables without forcing portrait</string>
     <string name="pb_horz_adapt_off">Enable to allow two-pane landscape detail layout on phones (default on tablets and foldables)</string>
     <string name="pb_landscape_hold_subtitle">For lying down: stay in auto-landscape until manually exited</string>
@@ -561,6 +623,8 @@
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_auto_rotate_paused_lock_landscape">Paused while global orientation is locked to landscape; your preference is preserved</string>
     <string name="pb_auto_rotate_paused_follow_system">Paused while global orientation follows system; your preference is preserved</string>
     <string name="pb_horz_adapt_on">Use two-pane detail layout in landscape on phones, tablets, and foldables without forcing portrait</string>
@@ -575,6 +639,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -582,6 +647,8 @@
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_landscape_back_subtitle">First back opens comments in landscape fullscreen; second navigates back</string>
     <string name="pb_show_cast_subtitle">Toggle Cast button across portrait, landscape, and vertical fullscreen</string>
     <string name="pb_show_follow_subtitle">Keep UP avatar, name, and space link when hidden</string>
@@ -616,6 +683,7 @@
     <string name="pb_require_app_shot">Requires \"In-app gesture screenshot\" enabled</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_watermark_on">Attach a top BiliPai brand banner when saving in-app screenshots</string>
     <string name="pb_global_shot_subtitle">Show quick share overlay with BiliPai watermark after system screenshots (Android 14+)</string>
 =======
@@ -626,6 +694,10 @@
     <string name="pb_watermark_on">Add a top BiliPai Dynamic Island pill watermark when saving in-app screenshots</string>
     <string name="pb_global_shot_subtitle">Show quick share overlay with BiliPai island watermark and video info after system screenshots (Android 14+)</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_watermark_on">Add a top BiliPai Dynamic Island pill watermark when saving in-app screenshots</string>
+    <string name="pb_global_shot_subtitle">Show quick share overlay with BiliPai island watermark and video info after system screenshots (Android 14+)</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_online_count_subtitle">Show concurrent viewers in video details and player</string>
     <string name="pb_fs_battery_subtitle">Show battery icon and percentage at top-left in landscape</string>
     <string name="pb_fs_time_subtitle">Show current time at top-left in landscape</string>
@@ -676,6 +748,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_collapse_preview_title">Preview: %1$s</string>
     <string name="pb_collapse_preview_off">Keep the player full size while browsing description or comments</string>
     <string name="pb_collapse_preview_intro">Portrait player shrinks smoothly when scrolling description or comments</string>
@@ -691,11 +764,15 @@
 =======
     <string name="pb_collapse_preview_off">Keep the player full size while browsing description or comments</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="pb_collapse_preview_off">Keep the player full size while browsing description or comments</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_opt_quality_dolby_vision">Dolby Vision</string>
     <string name="pb_opt_audio_follow_last">Last Used</string>
     <string name="pb_opt_audio_hires">Hi-Res</string>
     <string name="pb_opt_audio_dolby">Dolby Atmos</string>
     <string name="pb_opt_collapse_off">Off</string>
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -709,6 +786,8 @@
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_opt_fs_auto">Auto</string>
     <string name="pb_opt_fs_none">Keep</string>
     <string name="pb_opt_fs_vertical">Portrait</string>
@@ -805,6 +884,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="pb_enum_collapse_desc_off">Do not shrink while playing; swipe up when paused to collapse</string>
     <string name="pb_enum_collapse_desc_intro">Shrink portrait player when scrolling comments or description</string>
     <string name="pb_enum_collapse_desc_comment">Shrink landscape player only when scrolling details</string>
@@ -816,6 +896,8 @@
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="pb_enum_bottom_prog_show_desc">Always show thin bottom progress bar when controls hide</string>
     <string name="pb_enum_bottom_prog_hide_desc">Never show bottom thin progress bar</string>
     <string name="pb_enum_bottom_prog_fs_show_desc">Show only in landscape fullscreen when controls hide</string>
@@ -844,6 +926,7 @@
     <string name="plug_err_preview_failed">Preview failed</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="plug_beta_banner_title">Plugins &amp; Extensions are in Beta</string>
     <string name="plug_beta_banner_desc">.bpx extensions, skin components, and sandbox APIs are evolving. All third-party extensions run in an isolated credential-free sandbox and trip automatically after 3 consecutive errors.</string>
 <<<<<<< HEAD
@@ -863,6 +946,8 @@
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_beta_banner_title">Plugins &amp; Extensions (Beta)</string>
     <string name="plug_beta_banner_desc">Built-in plugins and external extensions (.bpx / .bilipai.js) enhance feeds, comments, the player, and UI. External scripts run in an isolated sandbox without Bilibili credentials and auto-disable after 3 consecutive errors.</string>
     <string name="plug_section_common">Common Plugins</string>
@@ -874,9 +959,12 @@
     <string name="plug_bpx_manage_sources">Manage Extension Sources</string>
     <string name="plug_bpx_subscribed_count">%1$d sources subscribed (incl. official)</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_bpx_tripped">Tripped</string>
     <string name="plug_bpx_configure">Config</string>
     <string name="plug_bpx_uninstalled_toast">Uninstalled \"%1$s\"</string>
@@ -898,6 +986,7 @@
     <string name="plug_test_failed_msg">Test failed: %1$s</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="plug_tab_builtin">Built-in</string>
     <string name="plug_tab_external">Extensions</string>
@@ -908,10 +997,16 @@
     <string name="plug_tab_external">Extensions</string>
     <string name="plug_tab_external_alert_desc">%1$s, %2$d alerts</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="plug_tab_builtin">Built-in</string>
+    <string name="plug_tab_external">Extensions</string>
+    <string name="plug_tab_external_alert_desc">%1$s, %2$d alerts</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_section_more_builtin">More Built-in Plugins</string>
     <string name="plug_section_extensions">Extensions</string>
     <string name="plug_js_title">JS Media Plugins</string>
     <string name="plug_js_loading_sub">Previewing plugin…</string>
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     <string name="plug_js_idle_sub">Install media sources and open plugins to browse content</string>
@@ -921,10 +1016,14 @@
 =======
     <string name="plug_js_idle_sub">Install third-party content sources (.bilipai.js) and open them once enabled</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="plug_js_idle_sub">Install third-party content sources (.bilipai.js) and open them once enabled</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_btn_import_url">By URL</string>
     <string name="plug_btn_local_file">Local File</string>
     <string name="plug_btn_import_layout">Import Layout</string>
     <string name="plug_btn_remove">Remove</string>
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -933,6 +1032,9 @@
 =======
     <string name="plug_bpx_reset_key">Reset key pin</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="plug_bpx_reset_key">Reset key pin</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_section_skins">UI Skins</string>
     <string name="plug_skin_online">Online Skins</string>
     <string name="plug_skin_online_sub">Browse and preview skins before installing</string>
@@ -998,6 +1100,7 @@
     <string name="plug_skin_delete_failed">Failed to delete skin</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="plug_bpx_verify_title">Extension Verification</string>
     <string name="plug_bpx_verify_heading">Extension Verification (.bpx)</string>
     <string name="plug_bpx_thanks_community">Thanks to community contributors</string>
@@ -1010,6 +1113,8 @@
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_bpx_verify_title">Install Review</string>
     <string name="plug_bpx_verify_heading">Install Review (.bpx)</string>
     <string name="plug_bpx_thanks_community">Thanks to community contributors</string>
@@ -1020,13 +1125,17 @@
     <string name="plug_bpx_sandbox_domains">🌐 Allowed domains only: %1$s\n🔒 Isolated sandbox without Bilibili cookies or login credentials</string>
     <string name="plug_bpx_initial_config">Initial settings (stored locally in isolation):</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_bpx_installed_toast">Extension \"%1$s\" installed and enabled</string>
     <string name="plug_bpx_install_failed">Extension install failed</string>
     <string name="plug_bpx_enabling">Enabling…</string>
     <string name="plug_bpx_authorize_enable">Authorize &amp; Enable</string>
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     <string name="plug_bpx_custom_registries_title">Manage Custom Registries</string>
@@ -1042,6 +1151,11 @@
     <string name="plug_bpx_custom_registries_heading">Extension Sources (registry.json)</string>
     <string name="plug_bpx_custom_registries_desc">Add any HTTPS static registry.json URL following the BPX spec to receive updates. The official source is built in with pinned signature checks; third-party sources pin their key fingerprint on first sync.</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="plug_bpx_custom_registries_title">Manage Extension Sources</string>
+    <string name="plug_bpx_custom_registries_heading">Extension Sources (registry.json)</string>
+    <string name="plug_bpx_custom_registries_desc">Add any HTTPS static registry.json URL following the BPX spec to receive updates. The official source is built in with pinned signature checks; third-party sources pin their key fingerprint on first sync.</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_bpx_invalid_registry">Invalid registry URL</string>
     <string name="plug_bpx_add_and_sync">Add &amp; Sync</string>
     <string name="plug_bpx_params_title">Extension Settings</string>
@@ -1070,6 +1184,7 @@
     <string name="plug_js_test_dialog_title">Test: %1$s</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="plug_js_test_dialog_desc">Verify content loading and latency. Choose \"Open\" to browse normally.</string>
 =======
     <string name="plug_js_test_dialog_desc">Test offline using default parameters, without network or storage access. Enable the plugin and choose Open to load online content.</string>
@@ -1077,6 +1192,9 @@
 =======
     <string name="plug_js_test_dialog_desc">Test offline using default parameters, without network or storage access. Enable the plugin and choose Open to load online content.</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="plug_js_test_dialog_desc">Test offline using default parameters, without network or storage access. Enable the plugin and choose Open to load online content.</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_running">Running…</string>
     <string name="plug_run">Run</string>
     <string name="plug_perm_needs_auth">%1$s · Auth required</string>
@@ -1108,6 +1226,7 @@
     <string name="plug_test_no_match">No test samples matched the filter rules</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="plug_ext_kotlin_title">External Kotlin Plugin (.bpplugin)</string>
     <string name="plug_ext_kotlin_subtitle">In development and currently locked (existing packages can still be managed or removed)</string>
 =======
@@ -1118,6 +1237,10 @@
     <string name="plug_ext_kotlin_title">Native Plugin Package (.bpplugin)</string>
     <string name="plug_ext_kotlin_subtitle">Still in development; new installs are locked (existing packages can be managed or removed)</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="plug_ext_kotlin_title">Native Plugin Package (.bpplugin)</string>
+    <string name="plug_ext_kotlin_subtitle">Still in development; new installs are locked (existing packages can be managed or removed)</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="plug_ext_kotlin_badge">In Dev</string>
     <string name="plug_tone_auto">Auto</string>
     <string name="plug_tone_light">Light BG / Dark Text</string>
@@ -1148,9 +1271,12 @@
     <string name="plug_cap_feed_source_desc">Declare RSS/Atom feed URLs parsed and displayed on Home</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="bpx_actions">Extension actions</string>
     <string name="bpx_link_failed">Unable to open this link</string>
     <string name="bpx_history">Plugin activity</string>
@@ -1179,7 +1305,10 @@
     <string name="bpx_comment_permission">Read the selected comment</string>
     <string name="bpx_player_control_permission">Controlled player actions (seek / speed / pause)</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 </resources>

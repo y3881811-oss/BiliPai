@@ -1,9 +1,12 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 export type BpxSlotId =
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import declickbaitSource from '../../../plugins/bpx-cookbook/declickbait.bpx.json?raw'
 import aisummarySource from '../../../plugins/bpx-cookbook/ai-summary.bpx.js?raw'
 import externaldanmakuSource from '../../../plugins/bpx-cookbook/external-danmaku.bpx.js?raw'
@@ -19,9 +22,12 @@ export type BpxSlotId =
   | 'action.menu'
   | 'comment.composer'
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
   | 'feed.pipe'
   | 'detail.companion'
   | 'player.track'
@@ -49,9 +55,12 @@ export const SLOT_META: Record<
 > = {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
   'action.menu': {
     label: '快捷菜单 (action.menu)',
     mountLocation: '详情、卡片、相关视频、评论、播放器更多菜单',
@@ -63,13 +72,17 @@ export const SLOT_META: Record<
     contractHint: '声明 composer.tabs。脚本按键指定 entry，读取草稿需 draftRead。返回 insertText、replaceText、choices 或 toast。'
   },
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
   'feed.pipe': {
     label: '推荐流净化与角标 (feed.pipe)',
     mountLocation: '首页推荐 / 热门 / 搜索卡片管线',
     contractHint:
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
       '可使用纯 JSON 声明 rules（动作支持 hide / fold / badge / rewriteTitle），或编写批处理函数 transformFeed(cards, settings)（预算 ≤ 16ms）。'
@@ -79,6 +92,9 @@ export const SLOT_META: Record<
 =======
       '在 rules 中声明 hide、fold、badge 或 rewriteTitle。只支持声明式规则。'
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+      '在 rules 中声明 hide、fold、badge 或 rewriteTitle。只支持声明式规则。'
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
   },
   'detail.companion': {
     label: '详情页 AI 与伴侣面板 (detail.companion)',
@@ -90,6 +106,7 @@ export const SLOT_META: Record<
     label: '播放器时间轴与外挂轨 (player.track)',
     mountLocation: '播放器进度条区间层 / 弹幕混流层 / 字幕菜单',
     contractHint:
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
       '导出 async loadTracks(ctx, settings)，返回 { segments?, danmaku?, subtitles? } 纯数据轨道，不直接操作播放器实例。'
@@ -108,6 +125,8 @@ export const SLOT_META: Record<
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
       '导出 async loadTracks(ctx, settings)，返回 { markers?, danmaku?, subtitles? } 纯数据轨道，不直接操作播放器实例。'
   },
   'home.lens': {
@@ -122,9 +141,12 @@ export const SLOT_META: Record<
     contractHint:
       '导出 enhanceComments(snapshot, settings)，返回 { pinnedCard?: { title, timestamps?, summary? }, foldRpids?: (string | number)[] }。'
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
   },
   'theme.skin': {
     label: '三材质光学主题装扮 (theme.skin)',
@@ -140,6 +162,7 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     title: '去标题党与热点刷屏折叠',
     slot: 'feed.pipe',
     slotLabel: 'FeedPipe · 规则快路径',
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     mountPreview: '首页推荐卡片标题与右上角毛玻璃角标',
@@ -193,6 +216,8 @@ export const STARTER_RECIPES: BpxRecipe[] = [
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     mountPreview: '首页推荐卡片标题与推荐理由',
     format: 'json',
     lines: lineCount(declickbaitSource),
@@ -201,9 +226,12 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     docLink: '/cookbook/declickbait',
     code: declickbaitSource
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
   },
   {
     id: 'ai-summary',
@@ -212,6 +240,7 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     slotLabel: 'DetailSheet · 流式玻璃面板',
     mountPreview: '视频简介下方「省流课代表」胶囊 → 半屏玻璃弹窗',
     format: 'js',
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     lines: 62,
@@ -304,21 +333,27 @@ export const STARTER_RECIPES: BpxRecipe[] = [
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     lines: lineCount(aisummarySource),
     summary: '读取当前视频 CC 字幕，通过用户自配的 DeepSeek 接口流式输出核心要点，点击 [秒数] 芯片直接跳转播放器对应画面。',
     highlights: ['BYOK 自带密钥本地加密保存', 'SSE 逐字流式渲染 + 时间戳直跳'],
     docLink: '/cookbook/ai-summary',
     code: aisummarySource
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
   },
   {
     id: 'external-danmaku',
     title: '弹弹Play 外挂弹幕混流',
     slot: 'player.track',
     slotLabel: 'PlayerTrack · 外挂轨道混流',
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     mountPreview: '播放器弹幕层 & 更多菜单轨道开关',
@@ -386,6 +421,8 @@ export const STARTER_RECIPES: BpxRecipe[] = [
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     mountPreview: '播放器弹幕层',
     format: 'js',
     lines: lineCount(externaldanmakuSource),
@@ -394,15 +431,19 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     docLink: '/cookbook/external-danmaku',
     code: externaldanmakuSource
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
   },
   {
     id: 'hidden-gems-lens',
     title: '「冷门宝藏」推荐流透镜',
     slot: 'home.lens',
     slotLabel: 'HomeLens · 算法重排透镜',
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     mountPreview: '首页顶栏「透镜切换器」与推荐理由小标签',
@@ -460,6 +501,8 @@ export const STARTER_RECIPES: BpxRecipe[] = [
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     mountPreview: '首页推荐流与推荐理由',
     format: 'js',
     lines: lineCount(hiddengemslensSource),
@@ -468,9 +511,12 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     docLink: '/cookbook/hidden-gems-lens',
     code: hiddengemslensSource
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
   },
   {
     id: 'comment-rep',
@@ -479,6 +525,7 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     slotLabel: 'CommunityCraft · 社区精炼',
     mountPreview: '评论区首屏顶栏「指路速览卡」+ 刷屏折叠',
     format: 'js',
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     lines: 43,
@@ -536,15 +583,20 @@ export const STARTER_RECIPES: BpxRecipe[] = [
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     lines: lineCount(commentrepSource),
     summary: '自动识别热评中的时间轴指路（如 02:15 正片开始）并提炼为评论顶栏可跳转卡片，同时温和折叠重复刷屏的抽奖评论。',
     highlights: ['评论指路秒变可点章节', '本地处理热评快照'],
     docLink: '/cookbook/comment-rep',
     code: commentrepSource
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
   },
   {
     id: 'three-material-skin',
@@ -553,6 +605,7 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     slotLabel: 'ThemeSkin · 三材质自适应',
     mountPreview: '首页顶底栏氛围 + 液态玻璃折射染色 + 进度条游标',
     format: 'json',
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     lines: 40,
@@ -602,6 +655,8 @@ export const STARTER_RECIPES: BpxRecipe[] = [
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     lines: lineCount(threematerialskinSource),
     summary: '严格遵循 MD3 / Miuix / 液态玻璃正交分工：亮暗双色语义适配，开启液态玻璃时自动退让为 0.22 透光折射染色。',
     highlights: ['0 代码纯数据安全包', '液态玻璃实时折射不糊底'],
@@ -623,9 +678,12 @@ export const STARTER_RECIPES: BpxRecipe[] = [
     highlights: ['按键单独指定处理函数', '仅在用户触发时读取草稿'],
     docLink: '/guides/slots#composer'
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
   }
 ]
 
@@ -637,6 +695,7 @@ export function buildCapsuleAiPrompt(slot: BpxSlotId, userGoal: string): string 
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   return `你现在是 BiliPai 扩展系统 2.0 (.bpx v1) 专家开发者。请根据我的需求，输出一份**可直接粘贴进 BiliPai 在线校验台**的单文件扩展代码（不要省略任何字段，不要输出多余解释）。
 =======
   return `你现在是 BiliPai 扩展系统 2.0 (BPX v2) 专家开发者。请根据我的需求，输出一份**可直接粘贴进 BiliPai 在线校验台**的单文件扩展代码（不要省略任何字段，不要输出多余解释）。
@@ -644,12 +703,16 @@ export function buildCapsuleAiPrompt(slot: BpxSlotId, userGoal: string): string 
 =======
   return `你现在是 BiliPai 扩展系统 2.0 (BPX v2) 专家开发者。请根据我的需求，输出一份**可直接粘贴进 BiliPai 在线校验台**的单文件扩展代码（不要省略任何字段，不要输出多余解释）。
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+  return `你现在是 BiliPai 扩展系统 2.0 (BPX v2) 专家开发者。请根据我的需求，输出一份**可直接粘贴进 BiliPai 在线校验台**的单文件扩展代码（不要省略任何字段，不要输出多余解释）。
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 ## 我的创作需求
 - 目标挂载插槽：${meta.label}（挂载位置：${meta.mountLocation}）
 - 具体功能想法：${goalText}
 
 ## 必须严格遵守的硬性契约（违反任意一条将被校验器拦截）
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 1. 输出格式：纯规则或主题装扮输出单个 JSON 代码块（.bpx.json）；含动态逻辑输出单个 JS 代码块（使用 \`globalThis.BPX = { manifest: {...}, handlers: {...} }\`）。
@@ -665,10 +728,16 @@ export function buildCapsuleAiPrompt(slot: BpxSlotId, userGoal: string): string 
 2. 清单字段：\`bpxVersion\` 固定为 \`2\`；\`id\` 必须匹配 \`^[a-z0-9]+(\\.[a-z0-9_]+){1,4}$\`；\`version\` 为语义化版本（如 \`1.0.0\`）；包含 \`author: { name }\`，主题须有 \`licenseNote\`。
 3. 严禁浏览器全局对象：代码运行在独立 QuickJS 沙盒，**禁止使用 \`window\`、\`document\`、\`fetch\`、\`XMLHttpRequest\`、\`localStorage\`、\`eval\`**。所有网络/解析/存储必须调用 \`BiliPai.http.{get,post,streamSse}\`、\`BiliPai.html.parse\`、\`BiliPai.crypto\`、\`BiliPai.storage\`。
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+1. 输出格式：纯规则、静态键盘或主题装扮输出单个 JSON 代码块（.bpx.json）；含动态逻辑输出单个 JS 代码块（使用 \`globalThis.BPX = { manifest: {...}, handlers: {...} }\`）。
+2. 清单字段：\`bpxVersion\` 固定为 \`2\`；\`id\` 必须匹配 \`^[a-z0-9]+(\\.[a-z0-9_]+){1,4}$\`；\`version\` 为语义化版本（如 \`1.0.0\`）；包含 \`author: { name }\`，主题须有 \`licenseNote\`。
+3. 严禁浏览器全局对象：代码运行在独立 QuickJS 沙盒，**禁止使用 \`window\`、\`document\`、\`fetch\`、\`XMLHttpRequest\`、\`localStorage\`、\`eval\`**。所有网络/解析/存储必须调用 \`BiliPai.http.{get,post,streamSse}\`、\`BiliPai.html.parse\`、\`BiliPai.crypto\`、\`BiliPai.storage\`。
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 4. 精确域名白名单：代码中访问的每一个外部域名，必须精确写入 \`manifest.permissions.networkDomains\`（禁止 \`*\` 通配符）。
 5. 宿主垄断 UI：禁止返回 HTML 界面，必须按插槽契约返回结构化数据块（宿主会自动按 Material 3 / Miuix / 液态玻璃三材质渲染）。
 6. 插槽专属提示：${meta.contractHint}
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 ## 该插槽官方标准参考样板
@@ -678,6 +747,9 @@ export function buildCapsuleAiPrompt(slot: BpxSlotId, userGoal: string): string 
 =======
 ## 该插槽官方标准参考样板（若样板为 v1，请按上面的 v2 规范迁移）
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+## 该插槽官方标准参考样板（若样板为 v1，请按上面的 v2 规范迁移）
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 \`\`\`${sample.format}
 ${sample.code}
 \`\`\`

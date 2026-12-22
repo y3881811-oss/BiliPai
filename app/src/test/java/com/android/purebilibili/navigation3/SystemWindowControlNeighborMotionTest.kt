@@ -3,6 +3,7 @@ package com.android.purebilibili.navigation3
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.animation.core.TargetBasedAnimation
 import androidx.compose.animation.core.VectorConverter
@@ -15,6 +16,10 @@ import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.TargetBasedAnimation
 import androidx.compose.animation.core.VectorConverter
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.animation.core.TargetBasedAnimation
+import androidx.compose.animation.core.VectorConverter
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import org.junit.Assert.assertEquals
@@ -22,6 +27,7 @@ import org.junit.Assert.assertNull
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import org.junit.Assert.assertTrue
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -31,6 +37,9 @@ import org.junit.Assert.assertTrue
 =======
 import org.junit.Assert.assertTrue
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import org.junit.Assert.assertTrue
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import org.junit.Test
 
 class SystemWindowControlNeighborMotionTest {
@@ -108,11 +117,14 @@ class SystemWindowControlNeighborMotionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun sharedNeighborPressurePeaksAtMidpointAndClearsSmoothlyAtBothEndpoints() {
@@ -140,9 +152,12 @@ class SystemWindowControlNeighborMotionTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

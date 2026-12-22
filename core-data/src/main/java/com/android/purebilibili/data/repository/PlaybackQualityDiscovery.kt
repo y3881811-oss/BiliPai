@@ -3,6 +3,7 @@ package com.android.purebilibili.data.repository
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.model.response.DashVideo
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -12,6 +13,9 @@ import com.android.purebilibili.data.model.response.DashVideo
 =======
 import com.android.purebilibili.data.model.response.DashVideo
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.data.model.response.DashVideo
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.data.model.response.PlayUrlData
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withTimeoutOrNull
@@ -19,6 +23,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 private val HDR_OR_DV_QUALITY_IDS = setOf(125, 126, 129)
 
@@ -31,6 +36,10 @@ private val HDR_OR_DV_QUALITY_IDS = setOf(125, 126, 129)
 private val HDR_OR_DV_QUALITY_IDS = setOf(125, 126, 129)
 
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+private val HDR_OR_DV_QUALITY_IDS = setOf(125, 126, 129)
+
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** Actual URLs, rather than advertised tiers or cached account flags, define availability. */
 fun PlayUrlData.playableVideoQualityIds(): List<Int> = dash?.video.orEmpty()
     .filter { it.id > 0 && it.getValidUrl().isNotBlank() }
@@ -61,11 +70,14 @@ fun missingPlaybackQualityBelowHighest(data: PlayUrlData): Int? {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
  * 仅在起播目标画质本身可能依赖补查档位时才阻塞首帧：
  * 1. 首次响应只含 HDR/杜比视界轨（无任意 SDR 轨）时需同步补查，避免不支持 HDR 或 SDR 快起路径缺轨；
  * 2. 用户显式偏好某个较低画质，且该档位未在首次响应中返回、同时不高于缺失档位时需同步补查；
@@ -95,11 +107,14 @@ fun mergeSupplementedDashVideos(
 /**
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
  * 补查最高可用画质之下缺失的一档，限时完成；超时保留首次可播放结果。
  * 保留首次响应的音频、语言、进度与目录信息。
  * Deduplicate by quality AND codec so AVC/HEVC/AV1 variants remain selectable.
@@ -121,6 +136,7 @@ suspend fun supplementPlaybackQualities(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val videos = (dash.video + supplement.dash?.video.orEmpty())
         .filter { it.id > 0 && it.getValidUrl().isNotBlank() }
         .distinctBy { Triple(it.id, it.codecid, it.codecs) }
@@ -134,5 +150,8 @@ suspend fun supplementPlaybackQualities(
 =======
     val videos = mergeSupplementedDashVideos(dash.video, supplement.dash?.video.orEmpty())
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val videos = mergeSupplementedDashVideos(dash.video, supplement.dash?.video.orEmpty())
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     return initial.copy(dash = dash.copy(video = videos))
 }

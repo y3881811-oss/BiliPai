@@ -153,7 +153,10 @@ internal fun RenderAppSettingsNavigationDestination(
             }
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         BiliPaiNavEntryContentRole.SETTINGS_ASSISTANT -> {
             SettingsTabletNavEntryShell(key, onSystemBack, onPushKey) {
                 com.android.purebilibili.feature.settings.SettingsAssistantScreen(
@@ -163,7 +166,10 @@ internal fun RenderAppSettingsNavigationDestination(
                 )
             }
         }
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         BiliPaiNavEntryContentRole.SETTINGS_SEARCH -> {
             SettingsTabletNavEntryShell(
                 key = key,

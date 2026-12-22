@@ -19,6 +19,7 @@ import coil3.request.SuccessResult
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.LocalPageImageMemory
 import com.android.purebilibili.core.ui.components.PageImageMemory
@@ -31,12 +32,17 @@ import com.android.purebilibili.core.ui.components.PageImageMemory
 import com.android.purebilibili.core.ui.components.LocalPageImageMemory
 import com.android.purebilibili.core.ui.components.PageImageMemory
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.components.LocalPageImageMemory
+import com.android.purebilibili.core.ui.components.PageImageMemory
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.util.BackgroundLane
 import com.android.purebilibili.core.util.backgroundImagePreload
 import com.android.purebilibili.core.util.homeCoverDecodePolicy
 import com.android.purebilibili.data.model.response.VideoItem
 import com.android.purebilibili.feature.home.components.cards.warmHomeCardCoverTint
 import kotlinx.coroutines.CoroutineScope
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -50,10 +56,13 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectLatest
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -61,6 +70,8 @@ import kotlinx.coroutines.flow.collectLatest
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlinx.coroutines.launch
 
 /** Headers have no video range; aligned rows and waterfall cards share this mapping. */
@@ -92,6 +103,7 @@ internal fun resolveHomeCoverVisibleRowCount(visibleItemCount: Int, columns: Int
     return (visibleItemCount + safeColumns - 1) / safeColumns
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -145,6 +157,8 @@ private data class HomeCoverPreloadSample(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 @Immutable
 internal data class HomeCoverScrollMotion(
     val scrolling: Boolean,
@@ -154,11 +168,14 @@ internal data class HomeCoverScrollMotion(
 /** 列表或尺寸变化会替换请求；滚动只更新窗口，不中断已开始的图片解码。 */
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 @Composable
 internal fun HomeFeedCoverPreload(
     videos: List<VideoItem>,
@@ -180,6 +197,7 @@ internal fun HomeFeedCoverPreload(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     // ledger 放在效果之外：省流开关、旋转、数据刷新都会重建效果，但"已经预取过"是跨效果的既成事实。
     val ledger = remember { HomeCoverPrefetchLedger() }
     // 配色来源切换时只取消取色子任务，图片预取继续消费当前窗口。
@@ -190,6 +208,8 @@ internal fun HomeFeedCoverPreload(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val memory = LocalPageImageMemory.current
     val enabled = allowed && !memory.released && !isDataSaverActive && aheadCount > 0
     val generation = memory.generation
@@ -199,17 +219,21 @@ internal fun HomeFeedCoverPreload(
         key(videos, requestSpec, ledger) { rememberCoroutineScope() }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     } else null
     val latestTintScope by rememberUpdatedState(tintScope)
 
     LaunchedEffect(
         context,
         loader,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -229,6 +253,8 @@ internal fun HomeFeedCoverPreload(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         ledger,
         gridState,
         visibleVideoRange,
@@ -243,11 +269,14 @@ internal fun HomeFeedCoverPreload(
         if (!enabled) return@LaunchedEffect
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
         val maxItems = resolveCoverPreloadItemBudget(requestSpec.widthPx, requestSpec.heightPx)
         // maxItems 为 0（尺寸还没测量完）时不提前退出：窗口函数会返回空窗口，等尺寸就绪后
@@ -255,6 +284,7 @@ internal fun HomeFeedCoverPreload(
         val windowFlow = MutableStateFlow(HomeCoverPreloadWindow())
         val inFlight = mutableSetOf<String>()
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -272,6 +302,8 @@ internal fun HomeFeedCoverPreload(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         memory.runPreload(generation) {
             launch {
                 produceHomeCoverPreloadWindows(
@@ -291,11 +323,14 @@ internal fun HomeFeedCoverPreload(
                     columns = columns,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     isLowRamDevice = isLowRamDevice,
                     isMeteredNetwork = isMeteredNetwork,
                     maxItems = maxItems,
@@ -324,6 +359,7 @@ internal fun HomeFeedCoverPreload(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         memory = memory,
                         generation = generation,
@@ -336,6 +372,10 @@ internal fun HomeFeedCoverPreload(
                         memory = memory,
                         generation = generation,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        memory = memory,
+                        generation = generation,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     )
                 }
             }
@@ -343,6 +383,7 @@ internal fun HomeFeedCoverPreload(
     }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -366,6 +407,8 @@ private suspend fun produceHomeCoverPreloadWindows(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** 反向、起滚和停滚立即更新；同方向跨行仍限频。只取消旧的采样等待，加载由独立协程持有。 */
 internal suspend fun produceHomeCoverPreloadWindows(
     motion: () -> HomeCoverScrollMotion,
@@ -375,16 +418,20 @@ internal suspend fun produceHomeCoverPreloadWindows(
     columns: Int,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     isLowRamDevice: Boolean,
     isMeteredNetwork: Boolean,
     maxItems: Int,
     windowFlow: MutableStateFlow<HomeCoverPreloadWindow>,
 ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -430,6 +477,8 @@ internal suspend fun produceHomeCoverPreloadWindows(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     snapshotFlow(motion).collectLatest { movement ->
         snapshotFlow { visibleVideoRange.value }.collect { visible ->
             windowFlow.value = resolveHomeCoverPreloadWindow(
@@ -442,15 +491,19 @@ internal suspend fun produceHomeCoverPreloadWindows(
                 isDataSaverActive = false,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 isLowRamDevice = isLowRamDevice,
                 isMeteredNetwork = isMeteredNetwork,
                 maxItems = maxItems,
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -471,6 +524,11 @@ internal suspend fun produceHomeCoverPreloadWindows(
         }
     }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            if (movement.scrolling) delay(HOME_COVER_PRELOAD_SCROLL_THROTTLE_MS)
+        }
+    }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 /** 调度器已复核窗口与许可；同键去重在开始加载时占位，避免远场等待阻塞近场。 */
@@ -488,6 +546,7 @@ private suspend fun preloadHomeCover(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     memory: PageImageMemory,
     generation: Long,
@@ -500,6 +559,10 @@ private suspend fun preloadHomeCover(
     memory: PageImageMemory,
     generation: Long,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    memory: PageImageMemory,
+    generation: Long,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ) {
     val video = videos[index]
     val source = resolveHomeCoverImageSource(video, false, requestSpec)
@@ -521,6 +584,7 @@ private suspend fun preloadHomeCover(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     warmHomeCardCoverTint(context, source.cacheKey, source.url)
 =======
                     memory.runPreload(generation) {
@@ -537,6 +601,11 @@ private suspend fun preloadHomeCover(
                         warmHomeCardCoverTint(context, source.cacheKey, source.url, isCurrent = isCurrent)
                     }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    memory.runPreload(generation) {
+                        warmHomeCardCoverTint(context, source.cacheKey, source.url, isCurrent = isCurrent)
+                    }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 }
             }
         }

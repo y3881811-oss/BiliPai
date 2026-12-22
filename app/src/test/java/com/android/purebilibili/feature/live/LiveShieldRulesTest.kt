@@ -7,6 +7,7 @@ import org.junit.Assert.assertEquals
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import org.junit.Assert.assertFalse
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -14,6 +15,8 @@ import org.junit.Assert.assertFalse
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -28,6 +31,7 @@ class LiveShieldRulesTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 calls += "${rule.apiType}=$value"
 =======
                 calls += "${rule.localLabel}=$value"
@@ -38,6 +42,9 @@ class LiveShieldRulesTest {
 =======
                 calls += "${rule.localLabel}=$value"
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                calls += "${rule.localLabel}=$value"
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 Result.success(Unit)
             },
             read = {
@@ -51,6 +58,7 @@ class LiveShieldRulesTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertFalse(update.confirmed)
 =======
         assertTrue(update.confirmed)
@@ -61,6 +69,9 @@ class LiveShieldRulesTest {
 =======
         assertTrue(update.confirmed)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        assertTrue(update.confirmed)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertEquals(
             LiveShieldInfo(rank = 1, verify = 1, keywords = listOf(LiveShieldKeyword(keyword = "广告"))),
             update.mergeWith(null),
@@ -82,6 +93,7 @@ class LiveShieldRulesTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertFalse(update.confirmed)
 =======
         assertTrue(update.confirmed)
@@ -92,10 +104,14 @@ class LiveShieldRulesTest {
 =======
         assertTrue(update.confirmed)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        assertTrue(update.confirmed)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertEquals(LiveShieldInfo(level = 12, verify = 1), update.mergeWith(LiveShieldInfo(level = 12, rank = 1, verify = 1)))
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -109,6 +125,8 @@ class LiveShieldRulesTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `local persistence treats successful writes as confirmed`() = runBlocking {
         val update = saveLiveShieldRules(
             mapOf(LiveShieldRule.RANK to 1),
@@ -116,11 +134,14 @@ class LiveShieldRulesTest {
             read = { Result.success(LiveShieldInfo(rank = 0)) },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         )
 
         assertTrue(update.confirmed)
@@ -144,11 +165,14 @@ class LiveShieldRulesTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `turning global shield off keeps independent user level threshold`() = runBlocking {
         val calls = mutableListOf<String>()
         val update = saveLiveShieldRules(
@@ -169,11 +193,14 @@ class LiveShieldRulesTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `a failed batch does not read back or change any rules`() = runBlocking {
         val failure = IllegalStateException("write failed")
         val update = saveLiveShieldRules(
@@ -188,11 +215,14 @@ class LiveShieldRulesTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun `explicit local off overrides cloud rank and verify`() {
@@ -212,9 +242,12 @@ class LiveShieldRulesTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

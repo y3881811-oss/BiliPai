@@ -112,6 +112,7 @@ private fun SupplementEntryIcon(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         androidx.compose.material3.Icon(
 =======
         com.android.purebilibili.core.ui.components.AppIcon(
@@ -122,6 +123,9 @@ private fun SupplementEntryIcon(
 =======
         com.android.purebilibili.core.ui.components.AppIcon(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        com.android.purebilibili.core.ui.components.AppIcon(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             imageVector = icon,
             contentDescription = label,
             tint = AppContentColors.secondaryText(),

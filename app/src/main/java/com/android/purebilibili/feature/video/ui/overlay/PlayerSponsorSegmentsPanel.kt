@@ -12,6 +12,7 @@ import androidx.compose.material3.Icon
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.AppIcon
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -21,6 +22,9 @@ import com.android.purebilibili.core.ui.components.AppIcon
 =======
 import com.android.purebilibili.core.ui.components.AppIcon
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.components.AppIcon
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.material3.MaterialTheme
 import com.android.purebilibili.core.ui.components.AppText as Text
 import com.android.purebilibili.core.ui.components.AppText
@@ -187,6 +191,7 @@ fun PlayerSponsorSegmentsPanel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 Icon(Icons.Outlined.MyLocation, null, Modifier.size(18.dp), tint)
 =======
                                 AppIcon(Icons.Outlined.MyLocation, null, Modifier.size(18.dp), tint)
@@ -197,6 +202,9 @@ fun PlayerSponsorSegmentsPanel(
 =======
                                 AppIcon(Icons.Outlined.MyLocation, null, Modifier.size(18.dp), tint)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                AppIcon(Icons.Outlined.MyLocation, null, Modifier.size(18.dp), tint)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                             } else SponsorStepOverIcon(tint)
                         }
                     } else Spacer(Modifier.width(10.dp))

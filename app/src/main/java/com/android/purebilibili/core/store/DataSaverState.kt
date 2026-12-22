@@ -56,6 +56,13 @@ internal class DataSaverState private constructor(context: Context) {
         override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
             if (network == defaultNetwork) {
                 this@DataSaverState.capabilities = capabilities
+<<<<<<< HEAD
+=======
+                com.android.purebilibili.core.util.NetworkQualityGuard.updateNetworkCapabilities(
+                    networkKey = network,
+                    linkDownstreamBandwidthKbps = capabilities.linkDownstreamBandwidthKbps,
+                )
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 publish()
             }
         }
@@ -64,6 +71,10 @@ internal class DataSaverState private constructor(context: Context) {
             if (network == defaultNetwork) {
                 defaultNetwork = null
                 capabilities = null
+<<<<<<< HEAD
+=======
+                com.android.purebilibili.core.util.NetworkQualityGuard.onNetworkLost()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 publish()
             }
         }
@@ -71,6 +82,13 @@ internal class DataSaverState private constructor(context: Context) {
 
     init {
         // 与应用同寿命；所有回调统一在主线程，不为每张图片注册监听器。
+<<<<<<< HEAD
+=======
+        com.android.purebilibili.core.util.NetworkQualityGuard.updateNetworkCapabilities(
+            networkKey = defaultNetwork,
+            linkDownstreamBandwidthKbps = capabilities?.linkDownstreamBandwidthKbps,
+        )
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         preferences.registerOnSharedPreferenceChangeListener(preferenceListener)
         connectivity.registerDefaultNetworkCallback(networkCallback, handler)
     }

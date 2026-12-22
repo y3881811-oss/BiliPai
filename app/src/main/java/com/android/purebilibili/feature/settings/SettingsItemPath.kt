@@ -18,6 +18,7 @@ internal fun settingItemPath(item: PlaybackSettingItem): String {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val section = when (item.sectionKey) {
 =======
     val key = settingsFocusKey(item.settingId, item.sectionKey, section = item.sectionKey)
@@ -31,6 +32,10 @@ internal fun settingItemPath(item: PlaybackSettingItem): String {
     val key = settingsFocusKey(item.settingId, item.sectionKey, section = item.sectionKey)
     val section = settingsDetailFor(key)?.let { localizedString(it.title, it.fallback) } ?: when (key) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val key = settingsFocusKey(item.settingId, item.sectionKey, section = item.sectionKey)
+    val section = settingsDetailFor(key)?.let { localizedString(it.title, it.fallback) } ?: when (key) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         SettingsSearchFocusIds.PLAYBACK_DECODER -> localizedString(R.string.pb_page_decoder, "视频解码")
         SettingsSearchFocusIds.PLAYBACK_SPEED -> localizedString(R.string.pb_section_speed, "播放速度")
         SettingsSearchFocusIds.PLAYBACK_MINI_PLAYER -> localizedString(R.string.pb_section_mini_bg, "小窗与后台")
@@ -41,6 +46,7 @@ internal fun settingItemPath(item: PlaybackSettingItem): String {
         SettingsSearchFocusIds.PLAYBACK_COMMENTS -> localizedString(R.string.pb_jump_comments, "互动与评论")
         SettingsSearchFocusIds.PLAYBACK_FULLSCREEN -> localizedString(R.string.pb_page_fullscreen, "全屏与手势")
         "appearance_display_mode" -> localizedString(R.string.appearance_section_interface_effects, "界面与效果")
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -62,10 +68,13 @@ internal fun settingItemPath(item: PlaybackSettingItem): String {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         "navigation_behavior" -> localizedString(R.string.nav_section_behavior, "导航行为")
         "navigation_top_tabs" -> localizedString(R.string.nav_section_top_tabs, "顶部标签")
         "navigation_tablet" -> localizedString(R.string.nav_section_tablet, "平板导航")
         com.android.purebilibili.core.performance.PERFORMANCE_CAPTURE_SECTION -> com.android.purebilibili.core.performance.PERFORMANCE_CAPTURE_SECTION_TITLE
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -82,6 +91,9 @@ internal fun settingItemPath(item: PlaybackSettingItem): String {
 =======
         "custom_push_options" -> settingsDestinationCopy(SettingsSearchTarget.CUSTOM_PUSH).title
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        "custom_push_options" -> settingsDestinationCopy(SettingsSearchTarget.CUSTOM_PUSH).title
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         "diagnostics_options" -> localizedString(R.string.settings_group_app_logs, "应用日志")
         "help_options" -> if (item.settingId == "help.easter_egg_enabled") localizedString(R.string.about_group_usage_feedback, "使用与反馈") else localizedString(R.string.plug_bpx_update, "更新")
         else -> null

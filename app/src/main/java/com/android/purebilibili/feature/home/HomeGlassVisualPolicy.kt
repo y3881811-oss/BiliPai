@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.Color
 import com.android.purebilibili.core.store.HomeCardInfoGlassMode
 import com.android.purebilibili.core.store.HomeWallpaperEffectMode
 import com.android.purebilibili.core.store.HomeWallpaperEffectScope
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.AppSurfaceTokens
 import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackgroundPhase
 <<<<<<< HEAD
@@ -32,6 +33,22 @@ private const val HOME_WALLPAPER_MAIN_HOST_ROUTE = "main_host"
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.store.MAX_HOME_WALLPAPER_BLUR_DP
+import com.android.purebilibili.core.store.MAX_HOME_WALLPAPER_DIM_PERCENT
+import com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_BLUR_DP
+import com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_DIM_PERCENT
+import com.android.purebilibili.core.store.sanitizeHomeWallpaperCustomBlurDp
+import com.android.purebilibili.core.store.sanitizeHomeWallpaperDimPercent
+import com.android.purebilibili.core.ui.AppSurfaceTokens
+import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackgroundPhase
+import com.android.purebilibili.navigation3.BiliPaiNavKey
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
+
+private const val HOME_WALLPAPER_MAIN_HOST_ROUTE = "main_host"
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 private const val DYNAMIC_WALLPAPER_LOW_BUDGET_MIN_BLUR_DP = 10f
 
 /** 页面在壁纸体系中的归属域；新增 [BiliPaiNavKey] 时由编译器强制归类。 */
@@ -49,11 +66,14 @@ internal enum class WallpaperPageZone {
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 /**
  * 底栏宿主的当前路由是 `main_host`，真正的首页/动态等 tab 在 [mainHostTabRoute]。
@@ -71,6 +91,7 @@ internal fun resolveGlobalHomeWallpaperRoute(
     return normalized
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -94,6 +115,8 @@ private val GLOBAL_WALLPAPER_PAGE_ROUTES = setOf(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 private val WALLPAPER_BROWSING_ROUTES = setOf(
     "dynamic", "subscriptions",
     "search", "search_trending", "topic",
@@ -180,17 +203,21 @@ internal fun shouldRenderGlobalHomeWallpaperBackdrop(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** Whether a destination uses the shared wallpaper rather than its own media background. */
 internal fun shouldRenderGlobalHomeWallpaperBackdrop(
     effectScope: HomeWallpaperEffectScope,
     currentRoute: String?,
     mainHostTabRoute: String? = null,
 ): Boolean {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -208,6 +235,8 @@ internal fun shouldRenderGlobalHomeWallpaperBackdrop(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     if (!effectScope.usesRootWallpaper) return false
     return shouldRenderGlobalHomeWallpaperForZone(
         effectScope = effectScope,
@@ -234,11 +263,14 @@ internal fun resolveEffectiveHomeWallpaperBlurRadiusDp(
         .coerceAtMost(requestedBlurRadiusDp)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 /**
@@ -267,11 +299,14 @@ internal fun shouldExposeGlobalHomeWallpaperChrome(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     key: BiliPaiNavKey?,
     mainHostTabKey: BiliPaiNavKey? = null,
 ): Boolean = shouldRenderGlobalHomeWallpaperBackdrop(
@@ -285,11 +320,14 @@ internal fun shouldExposeGlobalHomeWallpaperChrome(
     hasWallpaperUri: Boolean,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     currentRoute: String?,
     mainHostTabRoute: String? = null,
 ): Boolean = shouldRenderGlobalHomeWallpaperBackdrop(
@@ -493,7 +531,13 @@ internal fun resolveHomeWallpaperBackdropAppearance(
     effectMode: HomeWallpaperEffectMode = HomeWallpaperEffectMode.SOFT_BLUR,
     isDarkTheme: Boolean,
     isDataSaverActive: Boolean,
+<<<<<<< HEAD
     globalWallpaper: Boolean = false
+=======
+    globalWallpaper: Boolean = false,
+    customBlurRadiusDp: Float = UNSET_HOME_WALLPAPER_BLUR_DP,
+    customDimPercent: Int = UNSET_HOME_WALLPAPER_DIM_PERCENT,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ): HomeWallpaperBackdropAppearance {
     if (!hasWallpaper || effectMode == HomeWallpaperEffectMode.OFF) {
         return HomeWallpaperBackdropAppearance(
@@ -506,6 +550,97 @@ internal fun resolveHomeWallpaperBackdropAppearance(
         )
     }
 
+<<<<<<< HEAD
+=======
+    val sanitizedBlur = sanitizeHomeWallpaperCustomBlurDp(customBlurRadiusDp)
+    val sanitizedDim = sanitizeHomeWallpaperDimPercent(customDimPercent)
+    val preset = resolvePresetHomeWallpaperBackdropAppearance(
+        effectMode = effectMode,
+        isDarkTheme = isDarkTheme,
+        isDataSaverActive = isDataSaverActive,
+        globalWallpaper = globalWallpaper,
+    )
+    val withBlur = if (sanitizedBlur >= 0f) {
+        val original = resolvePresetHomeWallpaperBackdropAppearance(
+            effectMode = HomeWallpaperEffectMode.ORIGINAL,
+            isDarkTheme = isDarkTheme,
+            isDataSaverActive = isDataSaverActive,
+            globalWallpaper = globalWallpaper,
+        )
+        val soft = resolvePresetHomeWallpaperBackdropAppearance(
+            effectMode = HomeWallpaperEffectMode.SOFT_BLUR,
+            isDarkTheme = isDarkTheme,
+            isDataSaverActive = isDataSaverActive,
+            globalWallpaper = globalWallpaper,
+        )
+        val strong = resolvePresetHomeWallpaperBackdropAppearance(
+            effectMode = HomeWallpaperEffectMode.STRONG_BLUR,
+            isDarkTheme = isDarkTheme,
+            isDataSaverActive = isDataSaverActive,
+            globalWallpaper = globalWallpaper,
+        )
+        val maxAllowedBlur = when {
+            isDataSaverActive && globalWallpaper -> 8f
+            isDataSaverActive -> 18f
+            else -> MAX_HOME_WALLPAPER_BLUR_DP
+        }
+        val effectiveBlur = sanitizedBlur.coerceIn(0f, maxAllowedBlur)
+        val softAnchor = soft.blurRadiusDp.coerceAtLeast(1f)
+        val strongAnchor = strong.blurRadiusDp.coerceAtLeast(softAnchor + 1f)
+        val interpolated = when {
+            effectiveBlur <= softAnchor -> lerpBackdropAppearance(original, soft, effectiveBlur / softAnchor)
+            else -> lerpBackdropAppearance(
+                soft,
+                strong,
+                ((effectiveBlur - softAnchor) / (strongAnchor - softAnchor)).coerceIn(0f, 1f),
+            )
+        }
+        interpolated.copy(blurRadiusDp = effectiveBlur)
+    } else {
+        preset
+    }
+
+    return if (sanitizedDim >= 0) {
+        val dim = sanitizedDim.coerceIn(0, MAX_HOME_WALLPAPER_DIM_PERCENT) / 100f
+        withBlur.copy(
+            baseBackgroundAlpha = (dim * 0.85f).coerceIn(0f, 0.85f),
+            scrimAlpha = (dim * if (isDarkTheme) 0.65f else 0.35f).coerceIn(0f, 0.65f),
+            bottomScrimAlpha = (dim * if (isDarkTheme) 0.80f else 0.50f).coerceIn(0f, 0.80f),
+        )
+    } else {
+        withBlur
+    }
+}
+
+internal fun estimateHomeWallpaperDimPercent(appearance: HomeWallpaperBackdropAppearance): Int =
+    ((appearance.baseBackgroundAlpha / 0.85f) * 100f)
+        .roundToInt()
+        .coerceIn(0, MAX_HOME_WALLPAPER_DIM_PERCENT)
+
+private fun lerpBackdropAppearance(
+    start: HomeWallpaperBackdropAppearance,
+    end: HomeWallpaperBackdropAppearance,
+    fraction: Float,
+): HomeWallpaperBackdropAppearance {
+    val t = fraction.coerceIn(0f, 1f)
+    fun lerp(a: Float, b: Float): Float = a + (b - a) * t
+    return HomeWallpaperBackdropAppearance(
+        visible = true,
+        baseBackgroundAlpha = lerp(start.baseBackgroundAlpha, end.baseBackgroundAlpha),
+        detailAlpha = lerp(start.detailAlpha, end.detailAlpha),
+        scrimAlpha = lerp(start.scrimAlpha, end.scrimAlpha),
+        bottomScrimAlpha = lerp(start.bottomScrimAlpha, end.bottomScrimAlpha),
+        blurRadiusDp = lerp(start.blurRadiusDp, end.blurRadiusDp),
+    )
+}
+
+private fun resolvePresetHomeWallpaperBackdropAppearance(
+    effectMode: HomeWallpaperEffectMode,
+    isDarkTheme: Boolean,
+    isDataSaverActive: Boolean,
+    globalWallpaper: Boolean,
+): HomeWallpaperBackdropAppearance {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     if (globalWallpaper) {
         if (isDataSaverActive) {
             return HomeWallpaperBackdropAppearance(

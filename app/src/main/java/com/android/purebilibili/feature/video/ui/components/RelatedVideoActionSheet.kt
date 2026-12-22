@@ -2,6 +2,7 @@ package com.android.purebilibili.feature.video.ui.components
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.plugin.bpx.BpxActionTarget
 import com.android.purebilibili.feature.plugin.bpx.rememberBpxMenu
@@ -12,6 +13,11 @@ import com.android.purebilibili.core.plugin.bpx.BpxActionTarget
 import com.android.purebilibili.feature.plugin.bpx.rememberBpxMenu
 import com.android.purebilibili.core.plugin.bpx.relatedActionContext
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.plugin.bpx.BpxActionTarget
+import com.android.purebilibili.feature.plugin.bpx.rememberBpxMenu
+import com.android.purebilibili.core.plugin.bpx.relatedActionContext
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.AppContentColors
 import com.android.purebilibili.core.ui.components.AppHorizontalDivider
 
@@ -69,17 +75,23 @@ fun RelatedVideoActionSheet(
 ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val extensions = if (video.bvid.isNotBlank()) {
         rememberBpxMenu(BpxActionTarget.RELATED, video.bvid to video.cid, onDismissRequest) { video.relatedActionContext() }
     } else null
     if (extensions?.showing == true) return
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val lfmtSheetCtx = LocalContext.current
     val model = remember(video.bvid, video.owner.mid, video.owner.name, lfmtSheetCtx) {
         resolveRelatedVideoActionSheetModel(video, lfmtSheetCtx)
@@ -168,6 +180,7 @@ fun RelatedVideoActionSheet(
             )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             if (extensions != null) {
                 SheetActionRow(text = stringResource(R.string.bpx_actions), onClick = extensions.showPicker)
@@ -178,6 +191,11 @@ fun RelatedVideoActionSheet(
                 SheetActionRow(text = stringResource(R.string.bpx_actions), onClick = extensions.showPicker)
             }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            if (extensions != null) {
+                SheetActionRow(text = stringResource(R.string.bpx_actions), onClick = extensions.showPicker)
+            }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             SheetSectionHeader(
                 title = stringResource(R.string.w10v_feedback),
                 subtitle = stringResource(R.string.w10v_feedback_sub)

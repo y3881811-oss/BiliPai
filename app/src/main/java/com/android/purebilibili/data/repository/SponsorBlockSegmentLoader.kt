@@ -6,13 +6,19 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
@@ -44,6 +50,7 @@ internal class SponsorBlockSegmentLoader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val router: SponsorBlockServerRouter = SponsorBlockServerRouter(nowMs),
     private val fallbackServersProvider: () -> List<String> = { emptyList() },
@@ -56,6 +63,10 @@ internal class SponsorBlockSegmentLoader(
     private val router: SponsorBlockServerRouter = SponsorBlockServerRouter(nowMs),
     private val fallbackServersProvider: () -> List<String> = { emptyList() },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    private val router: SponsorBlockServerRouter = SponsorBlockServerRouter(nowMs),
+    private val fallbackServersProvider: () -> List<String> = { emptyList() },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private val execute: suspend (Request) -> Response,
 ) {
     private data class Query(val server: String, val url: String, val directVideoId: String? = null)
@@ -68,9 +79,13 @@ internal class SponsorBlockSegmentLoader(
         val byVideo: Map<String, List<RemoteSegment>>,
         val expiresAtMs: Long,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         val etag: String? = null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        val etag: String? = null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     )
 
     private val cache = LinkedHashMap<Query, Segments>()
@@ -86,7 +101,10 @@ internal class SponsorBlockSegmentLoader(
     )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private data class BadgeKey(val bvid: String, val server: String)
     private data class Badge(val present: Boolean, val expiresAtMs: Long)
 
@@ -139,16 +157,24 @@ internal class SponsorBlockSegmentLoader(
         }
     }
 
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun clearCache() {
         synchronized(cache) {
             cacheGeneration++
             cache.clear()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             badges.clear()
             badgeRevision.update { it + 1 }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            badges.clear()
+            badgeRevision.update { it + 1 }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
     }
 
@@ -166,27 +192,38 @@ internal class SponsorBlockSegmentLoader(
         if (categories.isEmpty()) return SponsorBlockPlaybackSegments()
         val server = baseUrl.trimEnd('/')
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         val generation = synchronized(cache) { cacheGeneration }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        val generation = synchronized(cache) { cacheGeneration }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         if (!refreshAfterMigration && !supportsHashQueries(server)) {
             val supportedCategories = (categories.toSet() - SponsorCategory.AIGC_CATEGORIES).sorted()
             if (supportedCategories.isEmpty()) return SponsorBlockPlaybackSegments()
             val query = Query(server, buildSponsorBlockSegmentsUrl(server, bvid, cid, supportedCategories), bvid)
 <<<<<<< HEAD
+<<<<<<< HEAD
             return SponsorBlockPlaybackSegments(loadQuery(query).byVideo[bvid].orEmpty().map { it.segment })
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val result = loadQuery(query)
             // Direct queries can be limited to one part or category.
             if (cid <= 0L && SponsorCategory.SPONSOR in supportedCategories) {
                 recordBadge(bvid, server, result, generation)
             }
             return SponsorBlockPlaybackSegments(result.byVideo[bvid].orEmpty().map { it.segment })
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
 
         // The hash response covers every matching video, part and category.
         val prefix = sponsorBlockVideoHashPrefix(bvid)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -211,6 +248,11 @@ internal class SponsorBlockSegmentLoader(
             val query = Query(server, "$server/skipSegments/$prefix")
             loadQuery(query, refreshBvid = bvid) { cached -> fetch(query, cached, revalidate = true) }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        val result = if (refreshAfterMigration) {
+            val query = Query(server, "$server/skipSegments/$prefix")
+            loadQuery(query, refreshBvid = bvid) { cached -> fetch(query, cached, revalidate = true) }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         } else {
             val pool = router.resolveCandidatePool(
                 primaryUrl = server,
@@ -221,6 +263,7 @@ internal class SponsorBlockSegmentLoader(
             loadHashedWithFailover(prefix, pool)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -229,6 +272,10 @@ internal class SponsorBlockSegmentLoader(
         }
         if (!refreshAfterMigration) recordBadge(bvid, server, result, generation)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        }
+        if (!refreshAfterMigration) recordBadge(bvid, server, result, generation)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val entries = result.byVideo[bvid].orEmpty()
         val selectedCategories = categories.toSet()
         return SponsorBlockPlaybackSegments(
@@ -246,6 +293,7 @@ internal class SponsorBlockSegmentLoader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private suspend fun supportsHashQueries(server: String): Boolean {
 =======
     internal suspend fun supportsHashQueries(server: String): Boolean {
@@ -256,6 +304,9 @@ internal class SponsorBlockSegmentLoader(
 =======
     internal suspend fun supportsHashQueries(server: String): Boolean {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    internal suspend fun supportsHashQueries(server: String): Boolean {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         if (server == primaryServer || server == backupServer) return true
         return hashSupport.getOrLoad(server) {
             // The current hash endpoint returns a JSON array even when the bucket is empty.
@@ -276,11 +327,14 @@ internal class SponsorBlockSegmentLoader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private suspend fun loadHashedWithFailover(prefix: String, pool: List<String>): Segments {
         val candidates = router.selectReadCandidates(pool)
         var lastError: Exception? = null
@@ -303,6 +357,7 @@ internal class SponsorBlockSegmentLoader(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -319,6 +374,8 @@ internal class SponsorBlockSegmentLoader(
             cache[query]?.takeIf { it.expiresAtMs > nowMs() }?.let { return it }
             cacheGeneration
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private suspend fun loadQuery(
         query: Query,
         refreshBvid: String? = null,
@@ -335,7 +392,10 @@ internal class SponsorBlockSegmentLoader(
             val cached = if (refreshBvid != null) existing else cache[query]
             if (refreshBvid == null && cached != null && cached.expiresAtMs > nowMs()) return cached
             cached to cacheGeneration
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
         return requests.getOrLoad(query to generation) {
             synchronized(cache) {
@@ -343,10 +403,14 @@ internal class SponsorBlockSegmentLoader(
             }?.let { return@getOrLoad it }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
             val result = fetchSegments()
 =======
             val result = fetchSegments(stale)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            val result = fetchSegments(stale)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             currentCoroutineContext().ensureActive()
             synchronized(cache) {
                 if (generation == cacheGeneration && result.expiresAtMs > nowMs()) {
@@ -360,9 +424,12 @@ internal class SponsorBlockSegmentLoader(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     private suspend fun fetch(query: Query, revalidate: Boolean = false): Segments {
         val request = Request.Builder().url(query.url).apply {
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private suspend fun fetch(
         query: Query,
         cached: Segments?,
@@ -370,7 +437,10 @@ internal class SponsorBlockSegmentLoader(
     ): Segments {
         val request = Request.Builder().url(query.url).apply {
             cached?.etag?.let { header("If-None-Match", it) }
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             if (revalidate) cacheControl(CacheControl.FORCE_NETWORK)
         }.build()
         return execute(request).use { response ->
@@ -394,22 +464,32 @@ internal class SponsorBlockSegmentLoader(
                     }
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 304 -> cached?.byVideo ?: throw IOException("SponsorBlock returned 304 without a cached response")
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                304 -> cached?.byVideo ?: throw IOException("SponsorBlock returned 304 without a cached response")
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 404 -> emptyMap()
                 else -> throw SponsorBlockRepository.SponsorBlockRequestException(response.code, response.body.string().take(160))
             }
             val ttl = if (byVideo.values.all { it.isEmpty() }) EMPTY_TTL_MS else SEGMENTS_TTL_MS
 <<<<<<< HEAD
+<<<<<<< HEAD
             Segments(byVideo, if (response.cacheControl.noStore) 0L else nowMs() + ttl)
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             Segments(
                 byVideo = byVideo,
                 expiresAtMs = if (response.cacheControl.noStore) 0L else nowMs() + ttl,
                 etag = if (response.code == 304) response.header("ETag") ?: cached?.etag else response.header("ETag"),
             )
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
     }
 
@@ -419,16 +499,22 @@ internal class SponsorBlockSegmentLoader(
 
     private companion object {
 <<<<<<< HEAD
+<<<<<<< HEAD
         const val CACHE_LIMIT = 64
         const val HASH_SUPPORT_TTL_MS = 5 * 60 * 1_000L
         const val SEGMENTS_TTL_MS = 5 * 60 * 1_000L
         const val EMPTY_TTL_MS = 30 * 1_000L
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         const val BADGE_LIMIT = 256
         const val CACHE_LIMIT = 64
         const val HASH_SUPPORT_TTL_MS = 5 * 60 * 1_000L
         const val SEGMENTS_TTL_MS = 5 * 60 * 1_000L
         const val EMPTY_TTL_MS = 2 * 60 * 1_000L
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 }

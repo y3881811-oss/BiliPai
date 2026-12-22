@@ -39,6 +39,7 @@ import androidx.compose.ui.res.stringResource
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -48,6 +49,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 /** Material 3 renderer: native AlertDialog hierarchy and standard action buttons. */
 @Composable
@@ -100,6 +104,7 @@ internal fun Material3AppUpdateDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 Button(
 =======
                 AppDialogAction(
@@ -110,6 +115,9 @@ internal fun Material3AppUpdateDialog(
 =======
                 AppDialogAction(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                AppDialogAction(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     onClick = actions.onPrimaryAction,
                     enabled = !isDownloading,
                     modifier = Modifier.appElasticPress(enabled = !isDownloading),

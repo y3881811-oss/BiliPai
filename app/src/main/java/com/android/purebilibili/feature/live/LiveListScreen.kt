@@ -3,6 +3,7 @@ package com.android.purebilibili.feature.live
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.toUserFriendlyMessage
 
@@ -15,6 +16,10 @@ import com.android.purebilibili.core.util.toUserFriendlyMessage
 import com.android.purebilibili.core.util.toUserFriendlyMessage
 
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.util.toUserFriendlyMessage
+
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
@@ -55,6 +60,7 @@ import androidx.compose.material.icons.filled.Widgets
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.AppFilledIconButton
 import com.android.purebilibili.core.ui.components.AppIconButtonDefaults
 =======
@@ -63,6 +69,8 @@ import com.android.purebilibili.core.ui.components.AppIconButtonDefaults
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.DisposableEffect
@@ -115,6 +123,7 @@ import com.android.purebilibili.core.ui.components.AppTextButton
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.AppDropdownMenu
 import com.android.purebilibili.core.ui.components.AppDropdownMenuItem
@@ -130,6 +139,11 @@ import com.android.purebilibili.core.ui.components.AppDropdownMenu
 import com.android.purebilibili.core.ui.components.AppDropdownMenuItem
 import com.android.purebilibili.core.store.LiveBlockField
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.components.AppDropdownMenu
+import com.android.purebilibili.core.ui.components.AppDropdownMenuItem
+import com.android.purebilibili.core.store.LiveBlockField
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.theme.AppUiStyle
 import com.android.purebilibili.core.theme.LocalAppUiStyle
 import com.android.purebilibili.core.ui.AppChromeSizeTokens
@@ -147,6 +161,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.flow.asStateFlow
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -154,6 +169,8 @@ import kotlinx.coroutines.flow.asStateFlow
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlinx.coroutines.launch
 
 @androidx.compose.runtime.Immutable
@@ -214,6 +231,7 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val uiState = _uiState.asStateFlow()
 =======
     val uiState = _uiState.filteredLiveContent(application, viewModelScope)
@@ -224,6 +242,9 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 =======
     val uiState = _uiState.filteredLiveContent(application, viewModelScope)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val uiState = _uiState.filteredLiveContent(viewModelScope)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private val requests = LiveBrowseRequestPolicy()
     private var refreshEpoch = 0L
     private var refreshJob: kotlinx.coroutines.Job? = null
@@ -282,6 +303,7 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         if (snapshot.followError == null) markTopRefreshed()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -291,6 +313,9 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 =======
                         if (snapshot.followError == null) markTopRefreshed()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        if (snapshot.followError == null) markTopRefreshed()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         val mappedFollow = if (snapshot.hasFollowModule && snapshot.followError == null) {
                             snapshot.followRooms.map { it.toLiveRoomItem() }
                         } else null
@@ -321,6 +346,7 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun refreshTop() {
         if (_uiState.value.isLoading || !_uiState.value.initialLoadComplete || refreshJob?.isActive == true) return
         topRefreshJob?.cancel()
@@ -329,6 +355,8 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private var lastTopRefreshMs = 0L
     private var lastTopAccount = com.android.purebilibili.core.store.TokenManager.accountIdentity.value
 
@@ -345,11 +373,14 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
         ) return
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val identity = com.android.purebilibili.core.store.TokenManager.accountIdentity.value
         val epoch = refreshEpoch
         topRefreshJob = viewModelScope.launch {
@@ -358,6 +389,7 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 if (snapshot.followError == null) markTopRefreshed()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -367,6 +399,9 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 =======
                 if (snapshot.followError == null) markTopRefreshed()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                if (snapshot.followError == null) markTopRefreshed()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val mappedFollow = if (snapshot.hasFollowModule && snapshot.followError == null) {
                     snapshot.followRooms.map { it.toLiveRoomItem() }
                 } else null
@@ -569,6 +604,7 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 if (!append && snapshot.followError == null && requests.owns(request)) markTopRefreshed()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -578,6 +614,9 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 =======
                 if (!append && snapshot.followError == null && requests.owns(request)) markTopRefreshed()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                if (!append && snapshot.followError == null && requests.owns(request)) markTopRefreshed()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 publishRooms(snapshot, complete = true)
                 requests.succeed(request)
             },
@@ -586,6 +625,7 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
                 if (!requests.fail(request)) return@fold
                 _uiState.update { current ->
                     current.copy(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -598,10 +638,13 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         isLoading = false,
                         isLoadingMore = false,
                         error = if (!append) error.toUserFriendlyMessage(getApplication<Application>().getString(R.string.sm_live_load_failed)) else current.error,
                         loadMoreError = if (append) error.toUserFriendlyMessage(getApplication<Application>().getString(R.string.sm_live_load_more_failed)) else null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -609,6 +652,8 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     )
                 }
             }
@@ -638,6 +683,7 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         isLoading = !append,
 =======
                         isLoading = false,
@@ -648,6 +694,9 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 =======
                         isLoading = false,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        isLoading = false,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         isLoadingMore = false,
                         // 空关注列表是正常内容状态，仍需保留顶部分类，方便切回推荐直播。
                         error = null,
@@ -662,6 +711,7 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         isLoading = !append,
                         isLoadingMore = false,
                         error = if (!append) error.message ?: getApplication<Application>().getString(R.string.sm_live_follow_load_failed) else current.error,
@@ -671,10 +721,13 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         isLoading = false,
                         isLoadingMore = false,
                         error = if (!append) error.toUserFriendlyMessage(getApplication<Application>().getString(R.string.sm_live_follow_load_failed)) else current.error,
                         loadMoreError = if (append) error.toUserFriendlyMessage(getApplication<Application>().getString(R.string.sm_live_load_more_failed)) else null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -682,6 +735,8 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     )
                 }
             }
@@ -704,6 +759,7 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     isLoading = !append,
 =======
                     isLoading = false,
@@ -714,6 +770,9 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 =======
                     isLoading = false,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    isLoading = false,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     isLoadingMore = false,
                     error = getApplication<Application>().getString(R.string.sm_live_invalid_area)
                 )
@@ -743,6 +802,7 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         isLoading = !append,
 =======
                         isLoading = false,
@@ -753,6 +813,9 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 =======
                         isLoading = false,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        isLoading = false,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         isLoadingMore = false,
                         error = if (merged.isEmpty() && !append) getApplication<Application>().getString(R.string.sm_live_no_content) else null,
                     )
@@ -766,6 +829,7 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         isLoading = !append,
                         isLoadingMore = false,
                         error = if (!append) error.message ?: getApplication<Application>().getString(R.string.sm_live_load_failed) else current.error,
@@ -775,10 +839,13 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         isLoading = false,
                         isLoadingMore = false,
                         error = if (!append) error.toUserFriendlyMessage(getApplication<Application>().getString(R.string.sm_live_load_failed)) else current.error,
                         loadMoreError = if (append) error.toUserFriendlyMessage(getApplication<Application>().getString(R.string.sm_live_load_more_failed)) else null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -786,6 +853,8 @@ class LiveListViewModel(application: Application) : AndroidViewModel(application
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     )
                 }
             }
@@ -827,6 +896,7 @@ internal fun LiveListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     modifier: Modifier = Modifier,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -836,6 +906,9 @@ internal fun LiveListScreen(
 =======
     modifier: Modifier = Modifier,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    modifier: Modifier = Modifier,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     embeddedInHome: Boolean = false,
     isCurrentPage: Boolean = true,
     contentTopPadding: androidx.compose.ui.unit.Dp = AppSpacingTokens.None,
@@ -858,15 +931,19 @@ internal fun LiveListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     var actionCard by remember { mutableStateOf<LiveRoomCardUiModel?>(null) }
     var actionCardBounds by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
     var editingBlockField by remember { mutableStateOf<LiveBlockField?>(null) }
     var editingBlockValue by remember { mutableStateOf("") }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -874,6 +951,8 @@ internal fun LiveListScreen(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     var coverToSave by remember { mutableStateOf<LiveRoomCardUiModel?>(null) }
     var feedbackCard by remember { mutableStateOf<LiveRoomCardUiModel?>(null) }
     var feedbackSource by remember { mutableStateOf<com.android.purebilibili.core.ui.components.AppGlassMenuSource?>(null) }
@@ -966,6 +1045,7 @@ internal fun LiveListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             modifier = Modifier.fillMaxSize().then(if (embeddedInHome) Modifier else Modifier.nestedScroll(bottomBarScrollConnection)),
 =======
             modifier = modifier.fillMaxSize().nestedScroll(bottomBarScrollConnection),
@@ -976,6 +1056,9 @@ internal fun LiveListScreen(
 =======
             modifier = modifier.fillMaxSize().nestedScroll(bottomBarScrollConnection),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            modifier = modifier.fillMaxSize().nestedScroll(bottomBarScrollConnection),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             indicatorTopInset = topInset,
         ) {
             LiveGridPagination(
@@ -1038,16 +1121,20 @@ internal fun LiveListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 onLongPressCard = { coverToSave = it },
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 onLongPressCard = { card, bounds ->
                     actionCardBounds = bounds
                     actionCard = card
                 },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1055,6 +1142,8 @@ internal fun LiveListScreen(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 onFeedback = { card, source -> feedbackSource = source; feedbackCard = card },
             )
         }
@@ -1068,6 +1157,7 @@ internal fun LiveListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val pageBackground = if (wallpaperVisible) {
         Modifier
             .sharedGlobalWallpaperBackground(Color.Transparent)
@@ -1078,6 +1168,8 @@ internal fun LiveListScreen(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     // 全局壁纸根层已统一负责亮度压暗；直播页不再二次叠盖全屏暗罩，避免与首页其他标签产生亮度断层。
     val pageBackground = when {
         wallpaperVisible && embeddedInHome -> Modifier
@@ -1086,11 +1178,14 @@ internal fun LiveListScreen(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     if (embeddedInHome) {
         // 首页负责顶栏，直播内容与独立入口共用同一张壁纸。
         Box(Modifier.fillMaxSize().then(pageBackground)) {
@@ -1149,11 +1244,14 @@ internal fun LiveListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     actionCard?.let { card ->
         LiveCardActionMenu(
             card = card,
@@ -1175,11 +1273,14 @@ internal fun LiveListScreen(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     coverToSave?.let { card -> LiveCoverSaveDialog(card) { coverToSave = null } }
 
 }
@@ -1187,11 +1288,14 @@ internal fun LiveListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 @Composable
 internal fun LiveCardActionMenu(
     card: LiveRoomCardUiModel,
@@ -1224,11 +1328,14 @@ internal fun LiveCardActionMenu(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 private const val LIVE_HOME_CATEGORY_KEY = "live_categories"
 
 @Composable
@@ -1273,6 +1380,7 @@ internal fun LiveHomeContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onLongPressCard: (LiveRoomCardUiModel) -> Unit = {},
     onFeedback: (LiveRoomCardUiModel, com.android.purebilibili.core.ui.components.AppGlassMenuSource) -> Unit = { _, _ -> },
 ) {
@@ -1291,6 +1399,8 @@ internal fun LiveHomeContent(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     onLongPressCard: (LiveRoomCardUiModel, androidx.compose.ui.geometry.Rect) -> Unit = { _, _ -> },
     onFeedback: (LiveRoomCardUiModel, com.android.purebilibili.core.ui.components.AppGlassMenuSource) -> Unit = { _, _ -> },
 ) {
@@ -1307,11 +1417,14 @@ internal fun LiveHomeContent(
         } else LiveSkeletonLayout(0)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val skeletonColor = com.android.purebilibili.core.ui.skeleton.rememberContentSkeletonBlockColor(
             com.android.purebilibili.core.ui.skeleton.rememberSkeletonSweepState(
                 animated = (showInitialSkeleton || showContentSkeleton) && skeletonAnimationGate.active,
@@ -1339,6 +1452,7 @@ internal fun LiveHomeContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 item(key = "live_follow_header", span = { GridItemSpan(maxLineSpan) }) {
 =======
                 item(key = "live_follow_header", contentType = "live_follow_header", span = { GridItemSpan(maxLineSpan) }) {
@@ -1349,6 +1463,9 @@ internal fun LiveHomeContent(
 =======
                 item(key = "live_follow_header", contentType = "live_follow_header", span = { GridItemSpan(maxLineSpan) }) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                item(key = "live_follow_header", contentType = "live_follow_header", span = { GridItemSpan(maxLineSpan) }) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     LiveFollowHeader(
                         livingCount = livingCount,
                         onActionClick = onFollowingClick,
@@ -1437,6 +1554,7 @@ internal fun LiveHomeContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         val cardBounds = remember { androidx.compose.runtime.mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1446,10 +1564,14 @@ internal fun LiveHomeContent(
 =======
                         val cardBounds = remember { androidx.compose.runtime.mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        val cardBounds = remember { androidx.compose.runtime.mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         LiveRoomCard(
                             model = model,
                             enableSharedCoverTransition = true,
                             onClick = { onLiveClick(item.roomId, item.title, item.uname) },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1459,10 +1581,13 @@ internal fun LiveHomeContent(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                             onLongPress = { bounds ->
                                 onLongPressCard(model, bounds)
                             },
                             onBoundsChanged = { cardBounds.value = it },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1470,6 +1595,8 @@ internal fun LiveHomeContent(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                             onFeedback = { source -> onFeedback(model, source) },
                         )
                     }
@@ -1620,6 +1747,7 @@ private fun LiveListHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         contentDescription = allAreasDesc,
 =======
                         contentDescription = null,
@@ -1630,6 +1758,9 @@ private fun LiveListHeader(
 =======
                         contentDescription = null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        contentDescription = null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         tint = palette.primaryText
                     )
                 }
@@ -1672,6 +1803,7 @@ private fun LiveFollowHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             modifier = following.modifier.clickable(onClick = following.onClick),
 =======
             modifier = following.modifier.clickable(onClick = following.onClick).heightIn(min = 48.dp),
@@ -1682,6 +1814,9 @@ private fun LiveFollowHeader(
 =======
             modifier = following.modifier.clickable(onClick = following.onClick).heightIn(min = 48.dp),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            modifier = following.modifier.clickable(onClick = following.onClick).heightIn(min = 48.dp),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             verticalAlignment = Alignment.CenterVertically
         ) {
             AppText(
@@ -1820,6 +1955,7 @@ private fun LiveAreaHomeChipRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val quickActionColors = AppIconButtonDefaults.colors(
         containerColor = com.android.purebilibili.core.ui.AppSurfaceTokens.secondaryContainer(),
         contentColor = com.android.purebilibili.core.ui.AppSurfaceTokens.onSecondaryContainer(),
@@ -1830,6 +1966,8 @@ private fun LiveAreaHomeChipRow(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val liquidGlassEnabled = com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -1852,6 +1990,7 @@ private fun LiveAreaHomeChipRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 modifier = Modifier.weight(1f),
 =======
                 modifier = Modifier
@@ -1868,6 +2007,11 @@ private fun LiveAreaHomeChipRow(
                     .weight(1f)
                     .padding(end = 8.dp),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 8.dp),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             )
         } else {
             LazyRow(
@@ -1884,6 +2028,7 @@ private fun LiveAreaHomeChipRow(
                 }
             }
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1906,6 +2051,11 @@ private fun LiveAreaHomeChipRow(
             onClick = onToggleFirstFrame,
             modifier = Modifier.size(48.dp).then(rememberSystemWindowControlNeighborModifier()),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        AppIconButton(
+            onClick = onToggleFirstFrame,
+            modifier = Modifier.size(48.dp).then(rememberSystemWindowControlNeighborModifier()),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         ) {
             AppIcon(
                 imageVector = if (showFirstFrame) {
@@ -1917,6 +2067,7 @@ private fun LiveAreaHomeChipRow(
                 modifier = Modifier.size(18.dp),
             )
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1940,6 +2091,11 @@ private fun LiveAreaHomeChipRow(
             onClick = matches.onClick,
             modifier = Modifier.size(48.dp).then(matches.modifier),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        AppIconButton(
+            onClick = matches.onClick,
+            modifier = Modifier.size(48.dp).then(matches.modifier),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         ) {
             AppIcon(
                 imageVector = Icons.Filled.Gamepad,
@@ -1947,6 +2103,7 @@ private fun LiveAreaHomeChipRow(
                 modifier = Modifier.size(16.dp),
             )
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1970,6 +2127,11 @@ private fun LiveAreaHomeChipRow(
             onClick = allAreas.onClick,
             modifier = Modifier.size(48.dp).then(allAreas.modifier),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        AppIconButton(
+            onClick = allAreas.onClick,
+            modifier = Modifier.size(48.dp).then(allAreas.modifier),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         ) {
             AppIcon(
                 imageVector = Icons.Filled.Widgets,
@@ -2067,6 +2229,7 @@ internal fun LiveHomeLoadMoreFooter(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private fun LiveAreaChildChipRow(
     items: List<com.android.purebilibili.data.model.response.LiveAreaChild>,
     parentAreaId: Int,
@@ -2114,6 +2277,8 @@ private fun LiveListLoadingState() {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 private fun LiveListErrorState(
     message: String,
     onRetry: () -> Unit

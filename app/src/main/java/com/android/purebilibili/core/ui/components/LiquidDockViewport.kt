@@ -9,6 +9,7 @@ import androidx.compose.ui.draw.drawWithCache
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.RoundRect
@@ -30,6 +31,11 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Path
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.graphics.Path
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
@@ -159,6 +165,7 @@ internal fun Modifier.liquidDockViewport(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val outline = shape.createOutline(
                 Size(size.width, size.height + overflowPx * 2f),
                 layoutDirection,
@@ -172,6 +179,8 @@ internal fun Modifier.liquidDockViewport(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val radius = if (shape == CircleShape) {
                 minOf(size.width, size.height) / 2f
             } else {
@@ -189,11 +198,14 @@ internal fun Modifier.liquidDockViewport(
                 )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             }
             onDrawWithContent {
                 clipPath(path) { this@onDrawWithContent.drawContent() }
@@ -206,6 +218,7 @@ internal fun Modifier.liquidDockViewport(
                 val leftOverflow = if (layoutDirection == LayoutDirection.Ltr) leading else trailing
                 val rightOverflow = if (layoutDirection == LayoutDirection.Ltr) trailing else leading
                 val totalWidth = size.width + leftOverflow + rightOverflow
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -227,6 +240,11 @@ internal fun Modifier.liquidDockViewport(
                     // 按壳体自身高度而非膨胀后总高计算圆角，避免大圆弧向内斜切靠边指示器的高光边缘。
                     minOf(totalWidth, size.height) / 2f
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                val radius = if (shape == CircleShape) {
+                    // 按壳体自身高度而非膨胀后总高计算圆角，避免大圆弧向内斜切靠边指示器的高光边缘。
+                    minOf(totalWidth, size.height) / 2f
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 } else {
                     miuixCardCornerDp.toPx()
                 }

@@ -48,6 +48,7 @@ class NavBackEvent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val touchX: Float = Float.NaN,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -57,6 +58,9 @@ class NavBackEvent(
 =======
     val touchX: Float = Float.NaN,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val touchX: Float = Float.NaN,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 )
 
 /**
@@ -243,6 +247,7 @@ private fun NavigationEvent.toNavBackEvent(): NavBackEvent = NavBackEvent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     touchX = touchX,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -252,4 +257,7 @@ private fun NavigationEvent.toNavBackEvent(): NavBackEvent = NavBackEvent(
 =======
     touchX = touchX,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    touchX = touchX,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 )

@@ -5,11 +5,14 @@ import kotlinx.coroutines.CoroutineScope
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -17,11 +20,14 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 data class DanmakuSessionIdentity(
     val cid: Long,
@@ -33,6 +39,7 @@ object DanmakuSessionFactory {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private data class Entry(
         val manager: DanmakuManager,
         var owners: Int
@@ -41,6 +48,8 @@ object DanmakuSessionFactory {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private const val IDLE_RETENTION_MS = 15_000L
     private const val MAX_IDLE_SESSIONS = 2
     private val retentionScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -51,11 +60,14 @@ object DanmakuSessionFactory {
         var releaseJob: Job? = null,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     )
 
     private val sessions = LinkedHashMap<Any, Entry>()
@@ -70,6 +82,7 @@ object DanmakuSessionFactory {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             entry.releaseJob?.cancel()
             entry.releaseJob = null
@@ -82,6 +95,10 @@ object DanmakuSessionFactory {
             entry.releaseJob?.cancel()
             entry.releaseJob = null
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            entry.releaseJob?.cancel()
+            entry.releaseJob = null
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             entry.owners++
             return entry.manager
         }
@@ -103,6 +120,7 @@ object DanmakuSessionFactory {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         entry.owners--
         if (entry.owners <= 0) {
             sessions.remove(playbackIdentity)
@@ -112,6 +130,8 @@ object DanmakuSessionFactory {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         if (entry.owners <= 0) return
         entry.owners--
         if (entry.owners <= 0) {
@@ -125,16 +145,20 @@ object DanmakuSessionFactory {
             trimExcessIdleSessionsLocked()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
     }
 
     @Synchronized
     fun trimCachesForBackground(releaseParsedData: Boolean = false) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -145,6 +169,8 @@ object DanmakuSessionFactory {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val idleManagers = mutableListOf<DanmakuManager>()
         val iterator = sessions.entries.iterator()
         while (iterator.hasNext()) {
@@ -186,9 +212,12 @@ object DanmakuSessionFactory {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

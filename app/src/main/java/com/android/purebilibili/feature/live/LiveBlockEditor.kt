@@ -31,17 +31,29 @@ internal val LiveBlockField.actionLabel: Int
     get() = when (this) {
         LiveBlockField.TITLE -> R.string.live_block_title
         LiveBlockField.UP_NAME -> R.string.live_block_up
+<<<<<<< HEAD
+=======
+        LiveBlockField.AREA -> R.string.live_block_area
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
 internal val LiveBlockField.settingsLabel: Int
     get() = when (this) {
         LiveBlockField.TITLE -> R.string.live_block_title_rules
         LiveBlockField.UP_NAME -> R.string.live_block_up_rules
+<<<<<<< HEAD
+=======
+        LiveBlockField.AREA -> R.string.live_block_area_rules
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
 internal fun LiveBlockField.prefill(card: LiveRoomCardUiModel): String = when (this) {
     LiveBlockField.TITLE -> card.title
     LiveBlockField.UP_NAME -> card.hostName
+<<<<<<< HEAD
+=======
+    LiveBlockField.AREA -> card.areaName
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }.trim().replace('\r', ' ').replace('\n', ' ')
 
 @Composable
@@ -88,8 +100,16 @@ internal fun LiveBlockEditor(
                 value = text,
                 onValueChange = { if (!saving) { text = it; failed = false } },
                 modifier = Modifier.fillMaxWidth(),
+<<<<<<< HEAD
                 label = stringResource(if (field == LiveBlockField.TITLE)
                     R.string.live_block_title_contains else R.string.live_block_up_contains),
+=======
+                label = stringResource(when (field) {
+                    LiveBlockField.TITLE -> R.string.live_block_title_contains
+                    LiveBlockField.UP_NAME -> R.string.live_block_up_contains
+                    LiveBlockField.AREA -> R.string.live_block_area_contains
+                }),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 singleLine = quick,
                 minLines = if (quick) 1 else 3,
                 maxLines = if (quick) 1 else 8,
@@ -99,6 +119,10 @@ internal fun LiveBlockEditor(
                         failed -> R.string.w15_save_failed
                         !quick -> R.string.live_block_lines
                         field == LiveBlockField.UP_NAME -> R.string.live_block_up_hint
+<<<<<<< HEAD
+=======
+                        field == LiveBlockField.AREA -> R.string.live_block_area_hint
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         else -> R.string.live_block_title_hint
                     }))
                 },

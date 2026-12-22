@@ -77,6 +77,7 @@ internal data class VideoCardSourceCoverPresentation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val keepStatsAtBottom: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -86,6 +87,9 @@ internal data class VideoCardSourceCoverPresentation(
 =======
     val keepStatsAtBottom: Boolean = false,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val keepStatsAtBottom: Boolean = false,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 )
 
 /**

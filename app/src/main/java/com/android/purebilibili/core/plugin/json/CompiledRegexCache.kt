@@ -4,6 +4,7 @@ import androidx.collection.LruCache
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** Patterns are content keys: editing/deleting a rule cannot reuse another rule's matcher.
  * Invalid patterns are cached too; malformed rules must not throw once per video/danmaku.
  */
@@ -12,6 +13,8 @@ internal class CompiledRegexCache(
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /**
  * 规则引擎正则安全与性能边界：
  * - 限制单条正则长度，避免超长恶意模式；
@@ -101,9 +104,12 @@ internal class CompiledRegexCache(
     private val capacity: Int = 128,
     private val maxPatternLength: Int = RuleRegexBudget.MAX_PATTERN_LENGTH,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private val compile: (String) -> Regex = { Regex(it) },
 ) {
     private data class Entry(val regex: Regex?)
@@ -113,12 +119,16 @@ internal class CompiledRegexCache(
     fun get(pattern: String): Regex? {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         if (pattern.length > maxPatternLength) return null
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
         if (pattern.length > maxPatternLength) return null
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        if (pattern.length > maxPatternLength) return null
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         entries.get(pattern)?.let { return it.regex }
         val compiled = try { compile(pattern) } catch (_: IllegalArgumentException) { null }
         entries.put(pattern, Entry(compiled))

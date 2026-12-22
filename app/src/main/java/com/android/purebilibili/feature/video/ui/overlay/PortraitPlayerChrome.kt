@@ -45,6 +45,7 @@ internal fun PortraitPlayerMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     authorMid: Long = 0L,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -54,6 +55,9 @@ internal fun PortraitPlayerMetadata(
 =======
     authorMid: Long = 0L,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    authorMid: Long = 0L,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     isFollowing: Boolean,
     followStatusKnown: Boolean,
     onFollowClick: () -> Unit,
@@ -66,6 +70,7 @@ internal fun PortraitPlayerMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onOpenLiveRoom: ((String) -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -75,6 +80,9 @@ internal fun PortraitPlayerMetadata(
 =======
     onOpenLiveRoom: ((String) -> Unit)? = null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    onOpenLiveRoom: ((String) -> Unit)? = null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     onOpenDetails: (() -> Unit)? = null,
 ) {
     var expanded by remember(bvid, title) { mutableStateOf(false) }
@@ -88,6 +96,7 @@ internal fun PortraitPlayerMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 authorMid = authorMid,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -97,6 +106,9 @@ internal fun PortraitPlayerMetadata(
 =======
                 authorMid = authorMid,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                authorMid = authorMid,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 isFollowing = isFollowing,
                 followStatusKnown = followStatusKnown,
                 onFollowClick = onFollowClick,
@@ -105,6 +117,7 @@ internal fun PortraitPlayerMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 onOpenLiveRoom = onOpenLiveRoom,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -114,6 +127,9 @@ internal fun PortraitPlayerMetadata(
 =======
                 onOpenLiveRoom = onOpenLiveRoom,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                onOpenLiveRoom = onOpenLiveRoom,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             )
         }
         if (title.isNotBlank()) {
@@ -147,6 +163,7 @@ internal fun PortraitPlayerMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             // 只有玻璃开启时添加外壳；原生信息区直接显示选集入口。
 =======
             // 玻璃模式保留分组按压反馈。
@@ -157,6 +174,9 @@ internal fun PortraitPlayerMetadata(
 =======
             // 玻璃模式保留分组按压反馈。
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            // 玻璃模式保留分组按压反馈。
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             PlayerControlGlassGroup(enabled = LocalPlayerControlGlassEnabled.current) {
                 Row(
                     modifier = Modifier

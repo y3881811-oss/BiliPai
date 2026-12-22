@@ -187,6 +187,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w11_hide_charging_exclusive">隐藏充电专属动态</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -196,6 +197,9 @@
 =======
     <string name="w11_hide_charging_exclusive">隐藏充电专属动态</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="w11_hide_charging_exclusive">隐藏充电专属动态</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     <string name="w11_filter_keyword_tip">关键词屏蔽已并入「插件中心 → 内容过滤 → 共享屏蔽词」，勾选「动态内容」即可跨页面生效。</string>
     <string name="w11_img_load_failed_retry">图片加载失败，请重试</string>
     <string name="w11_crop_image">裁剪图片</string>
@@ -477,6 +481,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w11_charging_dynamic_title">充电专属动态</string>
     <string name="w11_charging_dynamic_hint">该内容为充电专属动态，充电后可查看完整内容</string>
@@ -492,4 +497,9 @@
     <string name="w11_charging_dynamic_hint">该内容为充电专属动态，充电后可查看完整内容</string>
     <string name="w11_dynamic_comments_unsupported">该动态暂不支持评论</string>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    <string name="w11_charging_dynamic_title">充电专属动态</string>
+    <string name="w11_charging_dynamic_hint">该内容为充电专属动态，充电后可查看完整内容</string>
+    <string name="w11_dynamic_comments_unsupported">该动态暂不支持评论</string>
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 </resources>

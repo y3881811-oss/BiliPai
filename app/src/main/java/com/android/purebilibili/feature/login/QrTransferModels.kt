@@ -48,9 +48,12 @@ data class BiliPaiTransferredJsPlugin(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 @Serializable
 data class BiliPaiTransferredBpxExtension(
     val id: String,
@@ -61,9 +64,12 @@ data class BiliPaiTransferredBpxExtension(
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** Raw installable package (skin or external Kotlin plugin) re-shared from local storage. */
 @Serializable
 data class BiliPaiTransferredPackage(
@@ -91,17 +97,22 @@ data class BiliPaiTransferPayload(
     val jsPlugins: List<BiliPaiTransferredJsPlugin> = emptyList(),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val bpxExtensions: List<BiliPaiTransferredBpxExtension> = emptyList(),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
     val bpxExtensions: List<BiliPaiTransferredBpxExtension> = emptyList(),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val bpxExtensions: List<BiliPaiTransferredBpxExtension> = emptyList(),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val skins: List<BiliPaiTransferredPackage> = emptyList(),
     val kotlinPlugins: List<BiliPaiTransferredPackage> = emptyList(),
     val keepsakes: List<com.android.purebilibili.feature.personal.CompletionKeepsakeRecord> = emptyList(),
 ) {
     fun isContentEmpty(): Boolean = settingsJson == null && jsonRules == null &&
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         jsPlugins.isEmpty() && skins.isEmpty() && kotlinPlugins.isEmpty() && keepsakes.isEmpty()
@@ -111,6 +122,9 @@ data class BiliPaiTransferPayload(
 =======
         jsPlugins.isEmpty() && bpxExtensions.isEmpty() && skins.isEmpty() && kotlinPlugins.isEmpty() && keepsakes.isEmpty()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        jsPlugins.isEmpty() && bpxExtensions.isEmpty() && skins.isEmpty() && kotlinPlugins.isEmpty() && keepsakes.isEmpty()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 object BiliPaiTransferCodec {

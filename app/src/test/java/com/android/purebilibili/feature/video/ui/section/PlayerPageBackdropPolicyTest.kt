@@ -3,6 +3,7 @@ package com.android.purebilibili.feature.video.ui.section
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlin.test.Test
 import kotlin.test.assertFalse
 =======
@@ -10,6 +11,8 @@ import kotlin.test.assertFalse
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.geometry.Rect
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -17,15 +20,19 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlin.test.assertTrue
 
 class PlayerPageBackdropPolicyTest {
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -37,6 +44,8 @@ class PlayerPageBackdropPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun interactionRateLastsUntilTheFinalGestureOrHintLeaves() {
         val capture = PlayerPageBackdropCapture()
         assertFalse(capture.feedbackVisible)
@@ -92,11 +101,14 @@ class PlayerPageBackdropPolicyTest {
         assertTrue(shouldUsePlayerPageTexture(hdr = false, existingTextureRequest = true))
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         // 取消返回，控制层可见时立刻恢复；普通淡出尾段仍允许采样。
         assertTrue(shouldCapturePlayerPageBackdrop(true, true, false, true, false, false))
         assertTrue(shouldCapturePlayerPageBackdrop(true, false, true, true, false, false))
@@ -141,6 +153,7 @@ class PlayerPageBackdropPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun hdrOverridesEveryTextureRequestIncludingRetainedGlass() {
         for (glass in listOf(false, true)) {
             for (retained in listOf(false, true)) {
@@ -169,6 +182,34 @@ class PlayerPageBackdropPolicyTest {
         assertTrue(
             com.android.purebilibili.feature.video.danmaku.shouldUseIndependentDanmakuSurface(
                 useTextureVideoSurface = texture,
+=======
+    fun glassUsesTextureForSdrAndKeepsSurfaceForHdr() {
+        assertTrue(shouldCapturePlayerPageBackdrop(true, true, false, true, false, false))
+        val sdrGlassTexture = shouldUsePlayerPageTexture(
+            hdr = false,
+            existingTextureRequest = false,
+            glassSupported = true,
+        )
+        assertTrue(sdrGlassTexture)
+        assertFalse(
+            com.android.purebilibili.feature.video.danmaku.shouldUseIndependentDanmakuSurface(
+                useTextureVideoSurface = sdrGlassTexture,
+                anime4kActive = false,
+                isInPipMode = false,
+                sdkInt = android.os.Build.VERSION_CODES.TIRAMISU,
+                preferCompatibleTextureSurface = false,
+            )
+        )
+        val glassOffTexture = shouldUsePlayerPageTexture(
+            hdr = false,
+            existingTextureRequest = false,
+            glassSupported = false,
+        )
+        assertFalse(glassOffTexture)
+        assertTrue(
+            com.android.purebilibili.feature.video.danmaku.shouldUseIndependentDanmakuSurface(
+                useTextureVideoSurface = glassOffTexture,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 anime4kActive = false,
                 isInPipMode = false,
                 sdkInt = android.os.Build.VERSION_CODES.TIRAMISU,
@@ -176,6 +217,7 @@ class PlayerPageBackdropPolicyTest {
             )
         )
         assertTrue(shouldUsePlayerPageTexture(hdr = false, existingTextureRequest = true))
+<<<<<<< HEAD
         assertFalse(shouldUsePlayerPageTexture(hdr = true, existingTextureRequest = true))
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -184,11 +226,15 @@ class PlayerPageBackdropPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        assertFalse(shouldUsePlayerPageTexture(hdr = true, existingTextureRequest = true, glassSupported = true))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     @Test
     fun inWindowFullscreenKeepsSdrTextureWithPlayerGlassOff() {
         fun usesTexture(hdr: Boolean) = shouldUsePlayerPageTexture(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -200,6 +246,8 @@ class PlayerPageBackdropPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             hdr = hdr,
             existingTextureRequest = false,
             inWindowFullscreenHost = true,
@@ -211,11 +259,14 @@ class PlayerPageBackdropPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun surfaceGlassBoundsPreferLiveViewportOverStaleCapturedBounds() {
@@ -238,9 +289,12 @@ class PlayerPageBackdropPolicyTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

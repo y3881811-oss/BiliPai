@@ -6,6 +6,7 @@ import androidx.compose.runtime.remember
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.media3.common.Player
 import androidx.media3.ui.PlayerView
 
@@ -18,6 +19,8 @@ internal fun rememberPortraitAmbientPresentation(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.runtime.MutableState
 import androidx.media3.common.Player
 import androidx.media3.ui.PlayerView
@@ -28,11 +31,14 @@ import androidx.media3.ui.PlayerView
 internal fun rememberStandaloneAmbientPresentation(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     player: Player,
     playerView: PlayerView?,
     identity: Any,
@@ -43,6 +49,7 @@ internal fun rememberStandaloneAmbientPresentation(
     firstFrameReady: Boolean,
     hdr: Boolean,
     anime4k: Boolean,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -64,6 +71,11 @@ internal fun rememberStandaloneAmbientPresentation(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    glassFrame: MutableState<AmbientRenderFrame?>? = null,
+): AmbientPresentation? {
+    if (!enabled && glassFrame == null) return null
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val presentation = remember(player, identity) { AmbientPresentation() }
     val controller = remember(presentation) { AmbientFrameController(presentation) }
     CompositionLocalProvider(
@@ -87,6 +99,7 @@ internal fun rememberStandaloneAmbientPresentation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             diagnosticLogging = false,
         )
     }
@@ -98,6 +111,9 @@ internal fun rememberStandaloneAmbientPresentation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
             glassFrame = glassFrame,
             glassFeedbackVisible = glassFeedbackVisible,
+=======
+            glassFrame = glassFrame,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             allowGlow = enabled,
             diagnosticLogging = false,
         )
@@ -105,9 +121,12 @@ internal fun rememberStandaloneAmbientPresentation(
     return presentation.takeIf { enabled }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

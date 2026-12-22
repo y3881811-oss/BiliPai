@@ -28,6 +28,7 @@ import com.android.purebilibili.core.ui.components.AppText
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.asyncListItemMotion
 import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
@@ -40,6 +41,10 @@ import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
 import com.android.purebilibili.core.ui.components.asyncListItemMotion
 import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.components.asyncListItemMotion
+import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
@@ -292,11 +297,14 @@ fun ReplyMeScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val listMotionPhase = rememberAsyncListMotionPhase(
                     scopeKey = Unit,
                     showSkeleton = uiState.isLoading,
@@ -304,11 +312,14 @@ fun ReplyMeScreen(
                 )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 LazyColumn(
                     state = rememberStatusBarLazyListState(),
                     modifier = Modifier.fillMaxSize().responsiveContentWidth(),
@@ -327,6 +338,7 @@ fun ReplyMeScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     modifier = Modifier.animateItem(),
 =======
                                     modifier = asyncListItemMotion(listMotionPhase),
@@ -337,6 +349,9 @@ fun ReplyMeScreen(
 =======
                                     modifier = asyncListItemMotion(listMotionPhase),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                    modifier = asyncListItemMotion(listMotionPhase),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 )
                             }
                         }
@@ -374,6 +389,7 @@ fun ReplyMeScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     modifier = Modifier.animateItem(),
 =======
                                     modifier = asyncListItemMotion(listMotionPhase),
@@ -384,6 +400,9 @@ fun ReplyMeScreen(
 =======
                                     modifier = asyncListItemMotion(listMotionPhase),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                    modifier = asyncListItemMotion(listMotionPhase),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                     item = item,
                                     onClick = {
                                         item.item?.let { content ->

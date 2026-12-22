@@ -49,6 +49,7 @@ internal fun SettingsTabletNavEntryShell(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     SettingsOpaqueSurfaceHost {
         SettingsTabletRouteShell(
             key = key,
@@ -62,6 +63,8 @@ internal fun SettingsTabletNavEntryShell(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     androidx.compose.runtime.CompositionLocalProvider(
         com.android.purebilibili.feature.settings.LocalSettingsSectionPush provides onPushKey,
     ) {
@@ -76,11 +79,14 @@ internal fun SettingsTabletNavEntryShell(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 }
 
@@ -106,10 +112,14 @@ internal fun SettingsTabletRouteShell(
             onBack = onBack,
             onSearchOpen = onSearchOpen,
 <<<<<<< HEAD
+<<<<<<< HEAD
             isSearchActive = isSettingsSearchNavKey(key),
 =======
             isSearchActive = isSettingsSearchNavKey(key) || key == BiliPaiNavKey.SettingsAssistant,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            isSearchActive = isSettingsSearchNavKey(key) || key == BiliPaiNavKey.SettingsAssistant,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             isNestedInCategory = isNestedInCategory,
             rightPane = {
                 Box(modifier = Modifier.fillMaxSize()) {

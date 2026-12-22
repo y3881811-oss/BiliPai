@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableIntStateOf
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.mutableStateOf
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -23,6 +24,9 @@ import androidx.compose.runtime.mutableStateOf
 =======
 import androidx.compose.runtime.mutableStateOf
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.runtime.mutableStateOf
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -42,6 +46,7 @@ internal class MainBottomPagerState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val snapTargetPageState: androidx.compose.runtime.MutableState<Int?>,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -51,6 +56,9 @@ internal class MainBottomPagerState(
 =======
     private val snapTargetPageState: androidx.compose.runtime.MutableState<Int?>,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    private val snapTargetPageState: androidx.compose.runtime.MutableState<Int?>,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ) {
     private var lastSettledPage by mutableIntStateOf(transitionState.currentState)
     val selectedPage: Int get() = transitionState.targetState
@@ -69,6 +77,7 @@ internal class MainBottomPagerState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun recordSettledPage() {
         if (transitionState.isIdle) lastSettledPage = transitionState.currentState
 =======
@@ -76,6 +85,8 @@ internal class MainBottomPagerState(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun shouldSnapTo(targetIndex: Int): Boolean = snapTargetPageState.value == targetIndex
 
     fun recordSettledPage() {
@@ -87,17 +98,21 @@ internal class MainBottomPagerState(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     fun switchToPage(targetIndex: Int) {
         val lastPage = pageCount.value - 1
         if (lastPage < 0) return
         // Transition 从正在显示的位置改向；连续点击不取消旧协程再跳回 Pager 的预跳位置。
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -108,6 +123,8 @@ internal class MainBottomPagerState(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         snapTargetPageState.value = null
         transitionState.targetState = targetIndex.coerceIn(0, lastPage)
     }
@@ -122,11 +139,14 @@ internal class MainBottomPagerState(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 @Composable
@@ -144,6 +164,7 @@ internal fun rememberMainBottomPagerState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val transition = rememberTransition(transitionState, label = "bottom-tab")
     val indicatorPosition = transition.animateFloat(
         transitionSpec = {
@@ -153,6 +174,8 @@ internal fun rememberMainBottomPagerState(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val snapTargetPageState = remember { mutableStateOf<Int?>(null) }
     val transition = rememberTransition(transitionState, label = "bottom-tab")
     val indicatorPosition = transition.animateFloat(
@@ -164,16 +187,20 @@ internal fun rememberMainBottomPagerState(
             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         },
         label = "bottom-tab-indicator",
     ) { it.toFloat() }
     val latestPageCount = rememberUpdatedState(pageCount)
     val latestReduceMotion = rememberUpdatedState(reduceMotion)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -184,6 +211,8 @@ internal fun rememberMainBottomPagerState(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val state = remember(transitionState, transition, indicatorPosition, snapTargetPageState) {
         MainBottomPagerState(
             transitionState = transitionState,
@@ -195,11 +224,14 @@ internal fun rememberMainBottomPagerState(
         )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
     SideEffect { state.recordSettledPage() }
     return state

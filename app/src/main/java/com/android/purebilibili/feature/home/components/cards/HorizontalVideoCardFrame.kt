@@ -60,6 +60,7 @@ internal fun HorizontalVideoCardFrame(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val requestedAspectRatio = coverAspectRatio ?: if (stacked) {
         com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
     } else {
@@ -74,6 +75,8 @@ internal fun HorizontalVideoCardFrame(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val effectiveAspectRatio = resolveHorizontalVideoCardAspectRatio(
         explicitAspectRatio = coverAspectRatio,
         globalAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio(),
@@ -81,11 +84,14 @@ internal fun HorizontalVideoCardFrame(
     )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val infoPadding = if (plainRow) 0.dp else if (compactPartition) 4.dp else HORIZONTAL_VIDEO_CARD_INFO_PADDING_DP.dp
 
     Box(modifier = modifier) {
@@ -170,6 +176,7 @@ internal fun HorizontalVideoCardFrame(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     resolvePlainHorizontalVideoCoverWidthDp(widthDp)
                         .dp.toPx().toInt().coerceAtMost(width - gap)
                 } else {
@@ -179,10 +186,13 @@ internal fun HorizontalVideoCardFrame(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     resolvePlainHorizontalVideoCoverWidthDp(widthDp, effectiveAspectRatio)
                         .dp.toPx().toInt().coerceAtMost(width - gap)
                 } else {
                     resolveHorizontalVideoCoverWidthDp(widthDp, effectiveAspectRatio)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -190,6 +200,8 @@ internal fun HorizontalVideoCardFrame(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         .dp.roundToPx().coerceAtMost(width - gap)
                 }
                 // 入口可进一步收窄横卡封面；竖排卡片不经过此处。

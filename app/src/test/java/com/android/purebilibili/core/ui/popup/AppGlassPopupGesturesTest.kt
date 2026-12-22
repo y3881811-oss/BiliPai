@@ -112,6 +112,7 @@ class AppGlassPopupGesturesTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(base.rect.center + Offset(30f, -20f), actual.rect.center)
 =======
         val expectedCenter = base.rect.center + Offset(30f, -20f)
@@ -128,6 +129,11 @@ class AppGlassPopupGesturesTest {
         assertEquals(expectedCenter.x, actual.rect.center.x, 0.001f)
         assertEquals(expectedCenter.y, actual.rect.center.y, 0.001f)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        val expectedCenter = base.rect.center + Offset(30f, -20f)
+        assertEquals(expectedCenter.x, actual.rect.center.x, 0.001f)
+        assertEquals(expectedCenter.y, actual.rect.center.y, 0.001f)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     @Test

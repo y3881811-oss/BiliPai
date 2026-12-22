@@ -45,6 +45,7 @@ import com.android.purebilibili.navigation3.BiliPaiNavKey
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.navigation3.rememberSystemWindowNavigationControl
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -52,6 +53,8 @@ import com.android.purebilibili.navigation3.rememberSystemWindowNavigationContro
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.adaptiveSquircleBackground
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppPreference
@@ -116,6 +119,7 @@ internal fun SettingsHomeSearchEntry(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val search = rememberSystemWindowNavigationControl(BiliPaiNavKey.SettingsSearch, CircleShape, onClick)
     Box(modifier = modifier.padding(horizontal = visualSpec.screenHorizontalPadding).then(search.modifier)) {
         // Material boundary: keep the disabled MD3/Miuix entry and its defaults intact.
@@ -166,6 +170,8 @@ internal fun SettingsHomeSearchEntry(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     SettingsNavigationContainerOrigin(
         target = BiliPaiNavKey.SettingsSearch,
         shape = CircleShape,
@@ -218,11 +224,14 @@ internal fun SettingsHomeSearchEntry(
                 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             }
         }
     }
@@ -307,6 +316,7 @@ internal fun resolveSettingsSearchResultTextLayout(
 
 @Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun SettingsSearchResultRow(
     result: SettingsSearchResult,
     settingsState: SettingsUiState,
@@ -340,6 +350,8 @@ internal fun SettingsSearchResultRow(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
     val valueFlow = remember(item, context) { item?.observeValue?.invoke(context) }
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun rememberSettingsSearchCurrentValue(
     result: SettingsSearchResult,
     settingsState: SettingsUiState,
@@ -349,7 +361,10 @@ internal fun rememberSettingsSearchCurrentValue(
     val valueFlow = remember(item, result.settingId, context) {
         item?.observeValue?.invoke(context) ?: legacySettingsValueFlow(context, result.settingId)
     }
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val seedValue = when (result.settingId) {
         SETTINGS_ICON_GLYPHS_SETTING_ID -> stringResource(currentSettingsIconGlyphs().labelResId)
         "appearance.app_font_size_preset" -> stringResource(
@@ -386,10 +401,15 @@ internal fun rememberSettingsSearchCurrentValue(
         }
         else -> item?.readState?.invoke(settingsState)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             ?: legacySettingsCurrentValue(result.settingId, settingsState)
                 .takeIf { it.isNotBlank() }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            ?: legacySettingsCurrentValue(result.settingId, settingsState)
+                .takeIf { it.isNotBlank() }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             ?: playbackSettingStateValue(result.settingId, settingsState)
     }
     val rawCurrentValue = if (valueFlow != null) {
@@ -399,10 +419,14 @@ internal fun rememberSettingsSearchCurrentValue(
         seedValue
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val currentValue = when (rawCurrentValue) {
 =======
     return when (rawCurrentValue) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    return when (rawCurrentValue) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         "开启" -> stringResource(R.string.pb_sub_opt_on)
         "关闭" -> stringResource(R.string.pb_sub_opt_off)
         "跟随上次" -> stringResource(R.string.pb_follow_last)
@@ -410,7 +434,10 @@ internal fun rememberSettingsSearchCurrentValue(
         else -> rawCurrentValue
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 @Composable
@@ -431,7 +458,10 @@ internal fun SettingsSearchResultRow(
     val summaryResId = settingsSearchResultSummaryResource(result.settingId)
     val localizedSummary = if (summaryResId != null) stringResource(summaryResId) else result.subtitle
     val currentValue = rememberSettingsSearchCurrentValue(result, settingsState)
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val localizedPath = remember(result.path, context) {
         localizeSettingsSearchPath(result.path, context)
     }
@@ -451,6 +481,7 @@ internal fun SettingsSearchResultRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppPreference(
                 icon = visual.icon,
                 iconPainter = visual.iconResId?.let { painterResource(id = it) },
@@ -465,6 +496,8 @@ internal fun SettingsSearchResultRow(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val target = remember(result) {
                 if (result.target == SettingsSearchTarget.NEARBY_HANDOFF) null
                 else resolveSettingsSearchNavigation(result)
@@ -483,11 +516,14 @@ internal fun SettingsSearchResultRow(
             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
     }
 }

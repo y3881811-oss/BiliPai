@@ -1,5 +1,10 @@
 package com.android.purebilibili.core.ui.components
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.drawGlassFrontRim
+
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.ui.animation.LiquidIndicatorMotion
 import com.android.purebilibili.core.ui.animation.LiquidIndicatorVelocity
 
@@ -391,6 +396,7 @@ private fun LiquidValueThumb(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val surfaceModifier = if (opticsActive) {
 =======
     val lowBlurBudgetForced = com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
@@ -411,6 +417,11 @@ private fun LiquidValueThumb(
     val lowBlurBudgetForced = com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
     val surfaceModifier = if (opticsActive && !lowBlurBudgetForced && qualityTier.allowsRefraction) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val qualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current.value
+    val lowBlurBudgetForced = com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
+    val surfaceModifier = if (opticsActive && !lowBlurBudgetForced && qualityTier.allowsRefraction) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         Modifier
             .drawBackdrop(
                 backdrop = track,
@@ -426,7 +437,10 @@ private fun LiquidValueThumb(
                         )
                     }
                 },
+<<<<<<< HEAD
                 onDrawFront = { drawEdgeStroke(CircleShape, liquidValueThumbRim, motion.press.value.coerceIn(0f, 1f)) },
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 layerBlock = {
                     val velocity = motion.stretchVelocity
                     scaleX = LiquidIndicatorMotion.scaleX(motion.scaleX.value, velocity)
@@ -436,6 +450,12 @@ private fun LiquidValueThumb(
                     drawRect(thumbColor().copy(alpha = 1f - motion.press.value.coerceIn(0f, 1f)))
                 },
             )
+<<<<<<< HEAD
+=======
+            .drawGlassFrontRim {
+                drawEdgeStroke(CircleShape, liquidValueThumbRim, motion.press.value.coerceIn(0f, 1f))
+            }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .innerShadow(CircleShape) {
                 radius = 4.dp.toPx() * motion.press.value
                 alpha = motion.press.value.coerceIn(0f, 1f)

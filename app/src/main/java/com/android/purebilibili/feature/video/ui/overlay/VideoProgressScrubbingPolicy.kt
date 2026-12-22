@@ -5,6 +5,7 @@ import androidx.compose.runtime.compositionLocalOf
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.data.model.response.ViewPoint
 import com.android.purebilibili.feature.video.progress.PbpRidgeSample
 import kotlin.math.abs
@@ -13,6 +14,8 @@ import kotlin.math.abs
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.data.model.response.VideoshotData
 import com.android.purebilibili.data.model.response.ViewPoint
 import com.android.purebilibili.feature.video.progress.PbpRidgeSample
@@ -21,11 +24,14 @@ import kotlin.math.ceil
 import kotlin.math.floor
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlin.math.roundToLong
 
 @Immutable
@@ -181,6 +187,7 @@ internal class ProgressScrubSession {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private var fineActive: Boolean = false
     private var fineAnchorPosMs: Long = 0L
     private var fineAnchorTouchX: Float = 0f
@@ -190,6 +197,8 @@ internal class ProgressScrubSession {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private var lastTouchX: Float = 0f
     private var fineActive: Boolean = false
     private var disabledFineAttempt = false
@@ -199,11 +208,14 @@ internal class ProgressScrubSession {
     private var reanchoredAfterFineExit: Boolean = false
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private var relativeAnchorPosMs: Long = 0L
     private var relativeAnchorTouchX: Float = 0f
     private var hasLeftOrigin: Boolean = false
@@ -234,6 +246,7 @@ internal class ProgressScrubSession {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         fineActive = false
         fineAnchorPosMs = targetPositionMs
         fineAnchorTouchX = touchX
@@ -243,6 +256,8 @@ internal class ProgressScrubSession {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         lastTouchX = touchX
         fineActive = false
         disabledFineAttempt = false
@@ -252,11 +267,14 @@ internal class ProgressScrubSession {
         reanchoredAfterFineExit = false
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         relativeAnchorPosMs = targetPositionMs
         relativeAnchorTouchX = touchX
         hasLeftOrigin = hasLeftOriginThreshold(targetPositionMs, safeOriginMs, durationMs)
@@ -279,6 +297,7 @@ internal class ProgressScrubSession {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     ): ProgressScrubUpdateResult {
         val upwardDragPx = dragStartY - touchY
 =======
@@ -286,6 +305,8 @@ internal class ProgressScrubSession {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         context: android.content.Context? = null,
     ): ProgressScrubUpdateResult {
         val upwardDragPx = dragStartY - touchY
@@ -299,11 +320,14 @@ internal class ProgressScrubSession {
         )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val nextFineActive = resolveFineScrubbingActive(
             currentlyActive = fineActive,
             enabled = config.fineScrubbingEnabled && allowFineScrubbing,
@@ -319,6 +343,7 @@ internal class ProgressScrubSession {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 fineAnchorTouchX = touchX
             } else {
                 relativeAnchorPosMs = latestDragPositionMs
@@ -328,6 +353,8 @@ internal class ProgressScrubSession {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 fineAnchorTouchX = lastTouchX
             } else {
                 // 绝对拖动模式退出精准时间轴后本手势内改为相对锚点续滑，避免位置突然跳变到手指绝对 X 坐标。
@@ -336,11 +363,14 @@ internal class ProgressScrubSession {
                 relativeAnchorTouchX = lastTouchX
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             }
         }
         val rawTargetPositionMs = if (fineActive) {
@@ -354,6 +384,7 @@ internal class ProgressScrubSession {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         } else if (relativeDragActive) {
 =======
         } else if (relativeDragActive || reanchoredAfterFineExit) {
@@ -364,6 +395,9 @@ internal class ProgressScrubSession {
 =======
         } else if (relativeDragActive || reanchoredAfterFineExit) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        } else if (relativeDragActive || reanchoredAfterFineExit) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val step = resolveRelativeScrubStep(
                 anchorPositionMs = relativeAnchorPosMs,
                 anchorTouchX = relativeAnchorTouchX,
@@ -395,6 +429,7 @@ internal class ProgressScrubSession {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             context = context,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -404,6 +439,9 @@ internal class ProgressScrubSession {
 =======
             context = context,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            context = context,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         )
         val targetPositionMs = resolution.positionMs
         cancelledAtOrigin = resolution.cancelledAtOrigin
@@ -415,6 +453,7 @@ internal class ProgressScrubSession {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         lastTouchX = touchX
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -424,6 +463,9 @@ internal class ProgressScrubSession {
 =======
         lastTouchX = touchX
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        lastTouchX = touchX
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         return ProgressScrubUpdateResult(
             targetPositionMs = targetPositionMs,
             fineScrubbingActive = fineActive,
@@ -437,6 +479,7 @@ internal class ProgressScrubSession {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     fun shouldOfferFineScrubbingOnRelease(): Boolean = disabledFineAttempt && !cancelledAtOrigin
 
@@ -449,6 +492,10 @@ internal class ProgressScrubSession {
     fun shouldOfferFineScrubbingOnRelease(): Boolean = disabledFineAttempt && !cancelledAtOrigin
 
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    fun shouldOfferFineScrubbingOnRelease(): Boolean = disabledFineAttempt && !cancelledAtOrigin
+
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     /** Returns null when cancelled at origin; otherwise the target seek position in ms. */
     fun resolveCommitPositionMs(): Long? {
         if (cancelledAtOrigin) return null
@@ -469,6 +516,7 @@ internal fun resolveProgressSeekPreviewStatusLabel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     showFineScrubbingGuide: Boolean = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -478,12 +526,16 @@ internal fun resolveProgressSeekPreviewStatusLabel(
 =======
     showFineScrubbingGuide: Boolean = true,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    showFineScrubbingGuide: Boolean = true,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ): String? {
     if (isPointerHovering) {
         return context?.getString(com.android.purebilibili.R.string.w9v_scrub_pointer_hover)
             ?: "手写笔/指针悬停预览 · 点击跳转"
     }
     if (!activeSnapLabel.isNullOrBlank()) return activeSnapLabel
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -497,6 +549,9 @@ internal fun resolveProgressSeekPreviewStatusLabel(
 =======
     if (isFineScrubbingActive || (fineScrubbingAllowed && !showFineScrubbingGuide)) return null
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    if (isFineScrubbingActive || (fineScrubbingAllowed && !showFineScrubbingGuide)) return null
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     return when {
         relativeDragEnabled && fineScrubbingAllowed ->
             context?.getString(com.android.purebilibili.R.string.w9v_scrub_rel_fine) ?: "相对拖动 · 上滑精准"
@@ -635,11 +690,14 @@ internal fun resolveFilmstripFramePositionsMs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 @Immutable
 internal data class FilmstripTileLayout(
     val tileIndex: Int,
@@ -778,11 +836,14 @@ internal fun resolveActiveChapterLabelAtPosition(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /**
  * 双击快进后的高能空降建议（Jump Ahead）：
  * 优先查找前方 8s~120s 内的弹幕热度峰值，其次查找前方下一章节起点。

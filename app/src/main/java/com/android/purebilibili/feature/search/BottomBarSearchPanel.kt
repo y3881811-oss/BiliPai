@@ -113,6 +113,7 @@ internal class BottomBarSearchPanelViewModel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             (loaded.exceptionOrNull() as? kotlinx.coroutines.CancellationException)?.let { throw it }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -125,6 +126,9 @@ internal class BottomBarSearchPanelViewModel(
 =======
             (loaded.exceptionOrNull() as? kotlinx.coroutines.CancellationException)?.let { throw it }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            (loaded.exceptionOrNull() as? kotlinx.coroutines.CancellationException)?.let { throw it }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             val models = loaded.getOrDefault(emptyList())
             val stale = nextGeneration != generation
             // 过期结果依旧不能覆盖较新输入的结果，诊断只额外记录是否被采用。

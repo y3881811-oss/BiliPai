@@ -15,9 +15,13 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.layout.asPaddingValues
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.foundation.layout.asPaddingValues
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.offset
@@ -280,6 +284,7 @@ internal fun LinkedBottomDock(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -289,6 +294,9 @@ internal fun LinkedBottomDock(
 =======
                         visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     )
                 }
             },
@@ -306,6 +314,7 @@ internal fun LinkedBottomDock(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -315,6 +324,9 @@ internal fun LinkedBottomDock(
 =======
                         visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     )
                 }
             },
@@ -332,6 +344,7 @@ internal fun LinkedBottomDock(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -341,6 +354,9 @@ internal fun LinkedBottomDock(
 =======
                         visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     )
                 }
             },
@@ -384,13 +400,19 @@ internal fun LinkedBottomDock(
             com.android.purebilibili.core.ui.AppNavigationColorRole.BAR,
         )?.selectedContent ?: accentColor
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val navBarBottomPadding = WindowInsets.navigationBarsIgnoringVisibility
             .asPaddingValues()
             .calculateBottomPadding()
         // 未开启系统底部导航条时保证最小 20dp 底部抬高间距，避免悬浮底栏贴边过低。
         val effectiveDockBottomPadding = maxOf(navBarBottomPadding + 8.dp, 20.dp)
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         BoxWithConstraints(
             // 仅底栏自己的输入态避让键盘。顶部搜索或其他页面收键盘时，
             // 首页底栏保持原落点，不能跟随尚未归零的 IME inset 上下跳动。
@@ -401,11 +423,15 @@ internal fun LinkedBottomDock(
                     else WindowInsets(0, 0, 0, 0),
                 )
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility)
                 .padding(horizontal = 12.dp, vertical = 8.dp),
 =======
                 .padding(start = 12.dp, top = 8.dp, end = 12.dp, bottom = effectiveDockBottomPadding),
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                .padding(start = 12.dp, top = 8.dp, end = 12.dp, bottom = effectiveDockBottomPadding),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             contentAlignment = Alignment.TopCenter,
         ) {
             val density = LocalDensity.current

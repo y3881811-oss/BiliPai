@@ -63,6 +63,7 @@ class DanmakuController(private var mDanmakuView: View): ConfigChangeListener, I
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     internal val densityTracker = DanmakuDensity()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -72,6 +73,9 @@ class DanmakuController(private var mDanmakuView: View): ConfigChangeListener, I
 =======
     internal val densityTracker = DanmakuDensity()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    internal val densityTracker = DanmakuDensity()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private val renderClock = RenderClock()
     internal val renderTimeMs: Long get() = renderClock.timeMs
     @Volatile
@@ -126,6 +130,7 @@ class DanmakuController(private var mDanmakuView: View): ConfigChangeListener, I
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             densityTracker.reset()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -135,6 +140,9 @@ class DanmakuController(private var mDanmakuView: View): ConfigChangeListener, I
 =======
             densityTracker.reset()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            densityTracker.reset()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             mDataManager.onStop()
             mRenderEngine.clear(LAYER_TYPE_UNDEFINE)
             mRenderEngine.trimCachePool()
@@ -157,7 +165,10 @@ class DanmakuController(private var mDanmakuView: View): ConfigChangeListener, I
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     /** Release pooled draw items after a complete timeline replacement. */
     fun trimCachePool() {
         synchronized(renderLock) {
@@ -165,7 +176,10 @@ class DanmakuController(private var mDanmakuView: View): ConfigChangeListener, I
         }
     }
 
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     /**
      * Add your custom RenderLayer to RenderEngine.
      * Make sure your LayerType is not the same as the others.
@@ -206,6 +220,7 @@ class DanmakuController(private var mDanmakuView: View): ConfigChangeListener, I
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             densityTracker.reset()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -215,6 +230,9 @@ class DanmakuController(private var mDanmakuView: View): ConfigChangeListener, I
 =======
             densityTracker.reset()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            densityTracker.reset()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             mDataManager.setData(dataList)
             if (current > 0) {
                 mDataManager.onPlay(current)
@@ -239,6 +257,7 @@ class DanmakuController(private var mDanmakuView: View): ConfigChangeListener, I
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             densityTracker.reset()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -248,6 +267,9 @@ class DanmakuController(private var mDanmakuView: View): ConfigChangeListener, I
 =======
             densityTracker.reset()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            densityTracker.reset()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             mDataManager.seekTo(playTime)
         }
         mDanmakuView.postInvalidateCompat()
@@ -455,11 +477,14 @@ class DanmakuController(private var mDanmakuView: View): ConfigChangeListener, I
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 densityTracker.update(
                     typesettingCount,
                     renderTimeMs,
@@ -467,11 +492,14 @@ class DanmakuController(private var mDanmakuView: View): ConfigChangeListener, I
                 )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 if (profileEnabled) {
                     mProfiler.profilerDrawTimeCost(canvas, t0, t1, t2, t3, t4)
                 }

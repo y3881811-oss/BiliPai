@@ -26,6 +26,7 @@ import com.android.purebilibili.feature.video.danmaku.rememberEffectiveUserDispl
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.danmaku.rememberPlaybackDisplayMode
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -35,6 +36,9 @@ import com.android.purebilibili.feature.video.danmaku.rememberPlaybackDisplayMod
 =======
 import com.android.purebilibili.feature.video.danmaku.rememberPlaybackDisplayMode
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.feature.video.danmaku.rememberPlaybackDisplayMode
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.feature.video.danmaku.resolveDanmakuTargetFrameRateHz
 
 /**
@@ -52,6 +56,7 @@ internal fun VideoSurfaceFrameRateEffect(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val refreshPreference = rememberDanmakuRefreshPreference()
     val effectiveUserLock = rememberEffectiveUserDisplayModeId()
     val thermalTier by DeviceThermalBudgetState.tierFlow.collectAsStateWithLifecycle()
@@ -62,6 +67,8 @@ internal fun VideoSurfaceFrameRateEffect(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val refreshPreference = rememberDanmakuRefreshPreference() ?: return
     val displayMode = rememberPlaybackDisplayMode(host)
     val sustainedJank = refreshPreference == com.android.purebilibili.danmaku.engine.DanmakuRefreshPreference.AUTO &&
@@ -72,11 +79,14 @@ internal fun VideoSurfaceFrameRateEffect(
     DisposableEffect(player, host, refreshPreference, effectiveUserLock, thermalTier, displayMode, sustainedJank) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val holder = host.holder
         var appliedRate: Float? = null
         var appliedCompatibility = -1
@@ -96,6 +106,7 @@ internal fun VideoSurfaceFrameRateEffect(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 sustainedJank = sustainedJank,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -105,6 +116,9 @@ internal fun VideoSurfaceFrameRateEffect(
 =======
                 sustainedJank = sustainedJank,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                sustainedJank = sustainedJank,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             )
             val compatibility = processedSurfaceFrameRateCompatibility(
                 rate = rate,

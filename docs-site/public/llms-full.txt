@@ -1,5 +1,6 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 # BiliPai Extension 2.0 (.bpx) — Complete LLM Authoring Context
 
 You are generating a **BiliPai Extension (`.bpx`)** for BiliPai (an Android Bilibili client featuring Material 3, Miuix, and Android 13+ Liquid Glass optics).
@@ -176,6 +177,8 @@ Actions:
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 # BPX v2 扩展开发契约
 
 新扩展使用 BPX v2。宿主负责渲染界面，作者提供规则或脚本。传统内容源 `.bilipai.js` 使用独立的 `BiliPaiPlugin` 和 `requiredApi`（当前支持 1、2）。传统接口使用同步 HTTP、`response.code` 和 `BiliPai.dom.parse`，请勿直接套用 BPX 示例。
@@ -184,13 +187,17 @@ Actions:
 
 保存为 `hello.bpx.js`。在插件中心导入并启用后，从视频详情快捷菜单触发。省略 `entry` 时，宿主调用 `onAction`。
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 ```js
 globalThis.BPX = {
   manifest: {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     bpxVersion: 1,
@@ -296,6 +303,8 @@ Declares `tokens.light`, `tokens.dark`, and `tokens.liquidGlass` (`tintOpacity` 
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     bpxVersion: 2,
     id: "community.example.hello",
     name: "查看标题",
@@ -999,6 +1008,9 @@ declare const BiliPai: BiliPaiBridge;
 /** Extension entry point assigned by every `.bpx.js` file. */
 declare var BPX: BpxPackage;
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35

@@ -176,6 +176,7 @@ internal fun VideoDetailPortraitOverlayAdapter(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 collectDanmakuReceipts = showPortraitFullscreen,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -185,6 +186,9 @@ internal fun VideoDetailPortraitOverlayAdapter(
 =======
                 collectDanmakuReceipts = showPortraitFullscreen,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                collectDanmakuReceipts = showPortraitFullscreen,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 onBack = onExitFullscreen,
                 onHomeClick = onHomeClick,
                 onVideoChange = onVideoChange,

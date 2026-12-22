@@ -63,6 +63,7 @@ object WatchLaterRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         response.data?.list.orEmpty()
 =======
                         val data = response.data
@@ -79,6 +80,11 @@ object WatchLaterRepository {
                         check(data != null && (data.list != null || data.count == 0)) { "无法读取稍后再看列表" }
                         data.list.orEmpty()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        val data = response.data
+                        check(data != null && (data.list != null || data.count == 0)) { "无法读取稍后再看列表" }
+                        data.list.orEmpty()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     }
                 }
                 if (effectiveSession == currentWatchLaterSession()) result
@@ -90,6 +96,7 @@ object WatchLaterRepository {
             }
         }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -106,10 +113,15 @@ object WatchLaterRepository {
     suspend fun add(aid: Long, session: Any = currentWatchLaterSession()): Result<Boolean> = dataRequest {
         check(session == currentWatchLaterSession()) { "账号已切换，请重试" }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    suspend fun add(aid: Long, session: Any = currentWatchLaterSession()): Result<Boolean> = dataRequest {
+        check(session == currentWatchLaterSession()) { "账号已切换，请重试" }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val response = api.addToWatchLater(aid, requireCsrf())
         if (response.code != 0) throw ContentRequestException(response.code, when (response.code) {
             90001 -> coreDataLocalizedString(R.string.cd_wl_full, "稍后再看列表已满"); 90003 -> coreDataLocalizedString(R.string.cd_video_deleted, "视频已被删除"); else -> response.message
         })
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -122,6 +134,8 @@ object WatchLaterRepository {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         check(session == currentWatchLaterSession()) { "账号已切换，请重试" }
         invalidateWatchLaterListCache()
         true
@@ -130,11 +144,14 @@ object WatchLaterRepository {
         check(session == currentWatchLaterSession()) { "账号已切换，请重试" }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val response = api.deleteFromWatchLater(aid = aid, csrf = requireCsrf())
         if (response.code != 0) throw ContentRequestException(response.code, when (response.code) {
             90001 -> coreDataLocalizedString(R.string.cd_wl_full, "稍后再看列表已满"); 90003 -> coreDataLocalizedString(R.string.cd_video_deleted, "视频已被删除"); else -> response.message
@@ -142,6 +159,7 @@ object WatchLaterRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         check(session == currentWatchLaterSession()) { "账号已切换，请重试" }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -151,6 +169,9 @@ object WatchLaterRepository {
 =======
         check(session == currentWatchLaterSession()) { "账号已切换，请重试" }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        check(session == currentWatchLaterSession()) { "账号已切换，请重试" }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         invalidateWatchLaterListCache()
         true
     }

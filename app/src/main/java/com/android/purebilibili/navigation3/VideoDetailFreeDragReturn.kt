@@ -30,6 +30,10 @@ internal class VideoFreeDragRegionState {
     var playerBottomPx: Int = 0
     var allowHorizontalSwipe: Boolean = false
     var allowPullDown: Boolean = false
+<<<<<<< HEAD
+=======
+    var allowBottomSwipeUp: Boolean = false
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     var pointerBelowPlayer: Boolean = false
     var postScrollUnconsumedX: Float = 0f
     var postScrollUnconsumedY: Float = 0f
@@ -44,6 +48,10 @@ internal class VideoFreeDragRegionState {
         playerBottomPx = 0
         allowHorizontalSwipe = false
         allowPullDown = false
+<<<<<<< HEAD
+=======
+        allowBottomSwipeUp = false
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         pointerBelowPlayer = false
         resetPostScroll()
     }
@@ -66,6 +74,11 @@ internal enum class VideoFreeDragArbitrationResult {
  * - 子容器已消费（`HorizontalPager` / `LazyColumn` / `LazyRow`）时仅在 `NestedScrollConnection.onPostScroll`
  *   上报到达滚动边界后的未消费余量时接管，避免误抢页签切换或剧集横滑。
  */
+<<<<<<< HEAD
+=======
+internal const val FREE_DRAG_BOTTOM_SWIPE_UP_EDGE_DP = 64f
+
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun resolveVideoFreeDragClaim(
     enabled: Boolean,
     downY: Float,
@@ -79,6 +92,12 @@ internal fun resolveVideoFreeDragClaim(
     postScrollUnconsumedX: Float,
     postScrollUnconsumedY: Float,
     density: Float,
+<<<<<<< HEAD
+=======
+    allowBottomSwipeUp: Boolean = false,
+    hostHeightPx: Float = 0f,
+    downLocalY: Float = downY,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ): VideoFreeDragArbitrationResult {
     if (!enabled) return VideoFreeDragArbitrationResult.Yield
     if (playerBottomPx > 0 && downY <= playerBottomPx.toFloat()) {
@@ -94,7 +113,21 @@ internal fun resolveVideoFreeDragClaim(
     val isHorizontal = absX >= absY * 1.1f
     val isDownward = totalDy > 0f && absY >= absX * 1.1f
     val isUpward = totalDy < 0f && absY >= absX * 1.1f
+<<<<<<< HEAD
     if (isUpward) return VideoFreeDragArbitrationResult.Yield
+=======
+    if (isUpward) {
+        val safeDensity = density.coerceAtLeast(1f)
+        val inBottomSwipeZone = allowBottomSwipeUp &&
+            hostHeightPx > 0f &&
+            downLocalY >= hostHeightPx - FREE_DRAG_BOTTOM_SWIPE_UP_EDGE_DP * safeDensity
+        return if (inBottomSwipeZone) {
+            VideoFreeDragArbitrationResult.Claim
+        } else {
+            VideoFreeDragArbitrationResult.Yield
+        }
+    }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     if (!childConsumed) {
         if (isHorizontal && allowHorizontalSwipe) return VideoFreeDragArbitrationResult.Claim
@@ -209,6 +242,12 @@ internal fun Modifier.videoDetailFreeDragReturnHost(
                         postScrollUnconsumedX = stableRegion.postScrollUnconsumedX,
                         postScrollUnconsumedY = stableRegion.postScrollUnconsumedY,
                         density = density,
+<<<<<<< HEAD
+=======
+                        allowBottomSwipeUp = stableRegion.allowBottomSwipeUp,
+                        hostHeightPx = size.height.toFloat(),
+                        downLocalY = down.position.y,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     )
                 ) {
                     VideoFreeDragArbitrationResult.Continue -> Unit

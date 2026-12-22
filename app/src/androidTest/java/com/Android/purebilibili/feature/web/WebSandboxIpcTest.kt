@@ -35,6 +35,7 @@ class WebSandboxIpcTest {
                 storageDirPath = storage.absolutePath,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 allowStorage = false,
                 slot = "detail.companion",
@@ -43,6 +44,10 @@ class WebSandboxIpcTest {
                 allowStorage = false,
                 slot = "detail.companion",
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                allowStorage = false,
+                slot = "detail.companion",
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 script = script,
                 entryFunction = "open",
                 arg1Json = "{}",

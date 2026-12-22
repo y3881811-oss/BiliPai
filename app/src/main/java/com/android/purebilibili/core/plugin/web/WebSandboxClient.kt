@@ -14,12 +14,15 @@ import android.os.SystemClock
 import com.android.purebilibili.core.coroutines.AppScope
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -27,9 +30,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.TimeoutCancellationException
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
@@ -38,11 +44,14 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import java.util.UUID
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
 internal object WebSandboxClient {
     private const val BIND_TIMEOUT_MS = 5_000L
@@ -56,6 +65,7 @@ internal object WebSandboxClient {
     private val lock = Any()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private val pendingCalls = mutableMapOf<String, Channel<Reply>>()
 =======
     private class Pending(val ownerId: String, val replies: Channel<Reply>, val valid: () -> Boolean)
@@ -67,6 +77,11 @@ internal object WebSandboxClient {
     private val pendingCalls = mutableMapOf<String, Pending>()
     private val failurePolicy = SandboxFailurePolicy()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    private class Pending(val ownerId: String, val replies: Channel<Reply>, val valid: () -> Boolean)
+    private val pendingCalls = mutableMapOf<String, Pending>()
+    private val failurePolicy = SandboxFailurePolicy()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private var binding: Binding? = null
     private var idleUnbindJob: Job? = null
     private var idleUnbindGeneration = 0
@@ -79,6 +94,7 @@ internal object WebSandboxClient {
             val calls = synchronized(lock) { runId?.let(pendingCalls::get) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             if (calls?.trySend(reply)?.isSuccess != true) reply.close()
         }
     })
@@ -86,6 +102,8 @@ internal object WebSandboxClient {
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             if (calls?.replies?.trySend(reply)?.isSuccess != true) reply.close()
         }
     })
@@ -94,9 +112,12 @@ internal object WebSandboxClient {
         IllegalStateException(if (pauseAll) "扩展进程反复退出，已暂停全部外部脚本" else "扩展进程已退出，本次调用已中止")
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private class Binding(val context: Context) : ServiceConnection {
         val ready = CompletableDeferred<Messenger>()
 
@@ -111,9 +132,12 @@ internal object WebSandboxClient {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     // Never run a session predicate under the binding lock.
     fun cancelExpired() {
         val calls = synchronized(lock) { pendingCalls.values.toList() }
@@ -127,13 +151,17 @@ internal object WebSandboxClient {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private fun disconnect(connection: Binding) {
         AppScope.ioScope.launch {
             synchronized(lock) {
                 if (binding !== connection) return@synchronized
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 val error = IllegalStateException("WebSandboxService disconnected")
@@ -142,6 +170,8 @@ internal object WebSandboxClient {
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val soleOwner = pendingCalls.values.mapTo(linkedSetOf()) { it.ownerId }.singleOrNull()
                 val pauseAll = if (pendingCalls.isNotEmpty()) {
                     failurePolicy.recordDisconnect(PluginSafety.generation, soleOwner)
@@ -152,9 +182,12 @@ internal object WebSandboxClient {
                 connection.ready.completeExceptionally(error)
                 pendingCalls.values.forEach { it.replies.close(error) }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 unbind()
             }
         }
@@ -213,18 +246,24 @@ internal object WebSandboxClient {
         storageDirPath: String,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         allowStorage: Boolean,
         slot: String,
         verifyOnly: Boolean = false,
         valid: () -> Boolean = { true },
         onLog: ((String) -> Unit)? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         script: String,
         entryFunction: String,
         arg1Json: String,
@@ -235,18 +274,24 @@ internal object WebSandboxClient {
         context = context,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         command = WebSandboxIpcProtocol.MSG_RUN_BPX,
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         ownerId = extensionId,
         command = if (verifyOnly) WebSandboxIpcProtocol.MSG_VERIFY else WebSandboxIpcProtocol.MSG_RUN_BPX,
         onLog = onLog,
         valid = valid,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         timeoutMs = timeoutMs,
         text = mapOf(
             WebSandboxIpcProtocol.KEY_SCRIPT to script,
@@ -257,6 +302,7 @@ internal object WebSandboxClient {
     ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         putString(WebSandboxIpcProtocol.KEY_SLOT, slot)
         putBoolean(WebSandboxIpcProtocol.KEY_STORAGE, allowStorage)
@@ -265,6 +311,10 @@ internal object WebSandboxClient {
         putString(WebSandboxIpcProtocol.KEY_SLOT, slot)
         putBoolean(WebSandboxIpcProtocol.KEY_STORAGE, allowStorage)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        putString(WebSandboxIpcProtocol.KEY_SLOT, slot)
+        putBoolean(WebSandboxIpcProtocol.KEY_STORAGE, allowStorage)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         putString(WebSandboxIpcProtocol.KEY_EXTENSION_ID, extensionId)
         putStringArrayList(WebSandboxIpcProtocol.KEY_ALLOWED_DOMAINS, ArrayList(allowedDomains))
         putString(WebSandboxIpcProtocol.KEY_STORAGE_DIR, storageDirPath)
@@ -277,6 +327,7 @@ internal object WebSandboxClient {
         storageRootPath: String,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         valid: () -> Boolean = { true },
         allowNetwork: Boolean,
@@ -287,6 +338,11 @@ internal object WebSandboxClient {
         allowNetwork: Boolean,
         allowStorage: Boolean,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        valid: () -> Boolean = { true },
+        allowNetwork: Boolean,
+        allowStorage: Boolean,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         script: String,
         expression: String,
         timeoutMs: Long,
@@ -294,6 +350,7 @@ internal object WebSandboxClient {
         context = context,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         command = WebSandboxIpcProtocol.MSG_RUN_JS_PLUGIN,
 =======
         ownerId = pluginId,
@@ -305,6 +362,11 @@ internal object WebSandboxClient {
         command = WebSandboxIpcProtocol.MSG_RUN_JS_PLUGIN,
         valid = valid,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        ownerId = pluginId,
+        command = WebSandboxIpcProtocol.MSG_RUN_JS_PLUGIN,
+        valid = valid,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         timeoutMs = timeoutMs,
         text = mapOf(
             WebSandboxIpcProtocol.KEY_SCRIPT to script,
@@ -313,6 +375,7 @@ internal object WebSandboxClient {
     ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         putBoolean(WebSandboxIpcProtocol.KEY_NETWORK, allowNetwork)
         putBoolean(WebSandboxIpcProtocol.KEY_STORAGE, allowStorage)
@@ -321,6 +384,10 @@ internal object WebSandboxClient {
         putBoolean(WebSandboxIpcProtocol.KEY_NETWORK, allowNetwork)
         putBoolean(WebSandboxIpcProtocol.KEY_STORAGE, allowStorage)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        putBoolean(WebSandboxIpcProtocol.KEY_NETWORK, allowNetwork)
+        putBoolean(WebSandboxIpcProtocol.KEY_STORAGE, allowStorage)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         putString(WebSandboxIpcProtocol.KEY_PLUGIN_ID, pluginId)
         putString(WebSandboxIpcProtocol.KEY_STORAGE_ROOT, storageRootPath)
     }
@@ -329,16 +396,21 @@ internal object WebSandboxClient {
         context: Context,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         ownerId: String,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
         ownerId: String,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        ownerId: String,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         command: Int,
         timeoutMs: Long,
         text: Map<String, String>,
         onEmit: ((String) -> Unit)? = null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         fill: Bundle.() -> Unit,
@@ -346,6 +418,8 @@ internal object WebSandboxClient {
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         onLog: ((String) -> Unit)? = null,
         valid: () -> Boolean = { true },
         fill: Bundle.() -> Unit,
@@ -353,9 +427,12 @@ internal object WebSandboxClient {
         if (PluginSafety.isPaused(context)) throw PluginsPaused()
         val generation = PluginSafety.generation
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val runId = UUID.randomUUID().toString()
         val replies = Channel<Reply>(Channel.UNLIMITED, onUndeliveredElement = Reply::close)
         var remote: Messenger? = null
@@ -363,6 +440,7 @@ internal object WebSandboxClient {
         var terminalReceived = false
         try {
             val connection = synchronized(lock) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 if (pendingCalls.isEmpty()) releaseWhenIdle = false
@@ -377,6 +455,11 @@ internal object WebSandboxClient {
                 if (pendingCalls.isEmpty()) releaseWhenIdle = false
                 pendingCalls[runId] = Pending(ownerId, replies, valid)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                if (generation != PluginSafety.generation || PluginSafety.paused.value) throw PluginsPaused()
+                if (pendingCalls.isEmpty()) releaseWhenIdle = false
+                pendingCalls[runId] = Pending(ownerId, replies, valid)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 idleUnbindJob?.cancel()
                 idleUnbindJob = null
                 bind(context.applicationContext)
@@ -386,6 +469,7 @@ internal object WebSandboxClient {
             val deadline = SystemClock.elapsedRealtime() + timeoutMs
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             withTimeout(timeoutMs) {
 =======
             withTimeout(timeoutMs + 1_000L) {
@@ -393,6 +477,9 @@ internal object WebSandboxClient {
 =======
             withTimeout(timeoutMs + 1_000L) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            withTimeout(timeoutMs + 1_000L) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val request = Bundle()
                 try {
                     request.fill()
@@ -405,6 +492,7 @@ internal object WebSandboxClient {
                     ensureActive()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     if (generation != PluginSafety.generation || PluginSafety.paused.value) throw PluginsPaused()
                     check(valid()) { "扩展会话已变化" }
@@ -413,6 +501,10 @@ internal object WebSandboxClient {
                     if (generation != PluginSafety.generation || PluginSafety.paused.value) throw PluginsPaused()
                     check(valid()) { "扩展会话已变化" }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    if (generation != PluginSafety.generation || PluginSafety.paused.value) throw PluginsPaused()
+                    check(valid()) { "扩展会话已变化" }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     service.send(Message.obtain(null, command).apply {
                         data = request
                         replyTo = replyMessenger
@@ -425,10 +517,13 @@ internal object WebSandboxClient {
                     try {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         when (reply.what) {
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         if (generation != PluginSafety.generation) throw PluginsPaused()
                         check(valid()) { "扩展会话已变化" }
                         when (reply.what) {
@@ -436,9 +531,12 @@ internal object WebSandboxClient {
                                 WebSandboxIpcProtocol.readText(reply.data, WebSandboxIpcProtocol.KEY_PAYLOAD)
                             )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                             WebSandboxIpcProtocol.MSG_EMIT -> {
                                 val value = WebSandboxIpcProtocol.readText(reply.data, WebSandboxIpcProtocol.KEY_PAYLOAD)
                                 ensureActive()
@@ -448,24 +546,32 @@ internal object WebSandboxClient {
                                 terminalReceived = true
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 failurePolicy.recordHealthyResponse(generation, ownerId)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
                                 failurePolicy.recordHealthyResponse(generation, ownerId)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                failurePolicy.recordHealthyResponse(generation, ownerId)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 return@withTimeout WebSandboxIpcProtocol.readText(reply.data, WebSandboxIpcProtocol.KEY_PAYLOAD)
                             }
                             WebSandboxIpcProtocol.MSG_ERROR -> {
                                 terminalReceived = true
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 failurePolicy.recordHealthyResponse(generation, ownerId)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
                                 failurePolicy.recordHealthyResponse(generation, ownerId)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                failurePolicy.recordHealthyResponse(generation, ownerId)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 error(reply.data.getString(WebSandboxIpcProtocol.KEY_ERROR_MESSAGE).orEmpty())
                             }
                         }
@@ -477,9 +583,12 @@ internal object WebSandboxClient {
             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         } catch (dead: SandboxDisconnected) {
             if (requestSent && dead.pauseAll) {
                 withContext(NonCancellable) { PluginSafety.setPaused(context, true) }
@@ -492,9 +601,12 @@ internal object WebSandboxClient {
             }
             throw IllegalStateException("扩展进程响应超时", timeout)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         } finally {
             if (requestSent && !terminalReceived) {
                 val cancel = Message.obtain(null, WebSandboxIpcProtocol.MSG_CANCEL).apply {

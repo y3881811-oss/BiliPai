@@ -5,6 +5,7 @@ import com.android.purebilibili.data.model.response.BangumiEpisode
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.model.response.UserStatus
 import com.android.purebilibili.data.model.response.WatchProgress
@@ -17,6 +18,10 @@ import com.android.purebilibili.data.model.response.WatchProgress
 import com.android.purebilibili.data.model.response.UserStatus
 import com.android.purebilibili.data.model.response.WatchProgress
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.data.model.response.UserStatus
+import com.android.purebilibili.data.model.response.WatchProgress
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -26,11 +31,14 @@ class BangumiResumePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     @Test
     fun `current episode prefers route then progress then first episode`() {
         val detail = BangumiDetail(
@@ -58,11 +66,14 @@ class BangumiResumePolicyTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun `bangumi heartbeat allows initial zero progress while playing`() {

@@ -13,6 +13,7 @@ import androidx.compose.material.icons.outlined.Subtitles
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 =======
@@ -20,6 +21,8 @@ import androidx.compose.runtime.Composable
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.platform.LocalFontFamilyResolver
@@ -27,11 +30,14 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.TextMeasurer
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -48,6 +54,7 @@ import com.android.purebilibili.core.ui.feedContentTypography
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 // 共享空格布局缓存，测量参数仍取卡片所在的字体、密度和书写方向。
 internal val LocalVideoStatTextMeasurer = compositionLocalOf<TextMeasurer?> { null }
@@ -63,6 +70,11 @@ internal val LocalVideoStatTextMeasurer = compositionLocalOf<TextMeasurer?> { nu
 internal val LocalVideoStatTextMeasurer = compositionLocalOf<TextMeasurer?> { null }
 
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+// 共享空格布局缓存，测量参数仍取卡片所在的字体、密度和书写方向。
+internal val LocalVideoStatTextMeasurer = compositionLocalOf<TextMeasurer?> { null }
+
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /**
  * Shared statistics row for every horizontal video card.
  *
@@ -85,6 +97,7 @@ internal fun HorizontalVideoStatRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val textMeasurer = rememberTextMeasurer(cacheSize = 1)
     val spacing = with(LocalDensity.current) {
         textMeasurer.measure(" ", style = textStyle, maxLines = 1).size.width.toDp()
@@ -100,6 +113,8 @@ internal fun HorizontalVideoStatRow(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val hasPlay = playText.isNotBlank()
     val hasDanmaku = danmakuText.isNotBlank()
     val spacing = if (hasPlay && hasDanmaku) {
@@ -125,11 +140,14 @@ internal fun HorizontalVideoStatRow(
             if (hasDanmaku) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 HorizontalVideoStatItem(danmakuIcon, danmakuText, Modifier.weight(1f, fill = false), contentColor, textStyle, constrainText = true)
             }
         }
@@ -144,6 +162,7 @@ internal fun HorizontalVideoStatRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (playText.isNotBlank()) {
 =======
         if (hasPlay) {
@@ -154,6 +173,9 @@ internal fun HorizontalVideoStatRow(
 =======
         if (hasPlay) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        if (hasPlay) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             HorizontalVideoStatItem(
                 icon = playIcon,
                 text = playText,
@@ -161,6 +183,7 @@ internal fun HorizontalVideoStatRow(
                 textStyle = textStyle,
             )
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -174,6 +197,9 @@ internal fun HorizontalVideoStatRow(
 =======
         if (hasDanmaku) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        if (hasDanmaku) {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             HorizontalVideoStatItem(
                 icon = danmakuIcon,
                 text = danmakuText,

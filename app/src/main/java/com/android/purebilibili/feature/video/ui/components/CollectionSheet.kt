@@ -296,6 +296,7 @@ fun CollectionSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         Icon(
 =======
                         AppIcon(
@@ -306,6 +307,9 @@ fun CollectionSheet(
 =======
                         AppIcon(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                        AppIcon(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                             sortIcon,
                             contentDescription = stringResource(R.string.w10v_sort_mode_cd_fmt, mode.localizedLabel()),
                             tint = AppContentColors.secondaryText(),

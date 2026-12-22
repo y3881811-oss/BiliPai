@@ -3,6 +3,7 @@ package com.android.purebilibili.core.ui.transition
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.adaptive.MotionTier
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -11,6 +12,8 @@ import kotlin.test.assertEquals
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.IntSize
 import com.android.purebilibili.core.ui.adaptive.MotionTier
@@ -19,11 +22,14 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlin.test.assertTrue
 
 class NavigationBlurBlendTest {
@@ -31,11 +37,14 @@ class NavigationBlurBlendTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun smallRadiusPreviewUsesHalfSizeUntilTheFinalTwoPixels() {
         val viewport = Size(1081f, 2401f)
         val scales = listOf(8f, 6f, 2.5f, 2f, 1f, 2f, 2.5f, 6f, 8f).map {
@@ -46,6 +55,21 @@ class NavigationBlurBlendTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun lockedDownsampledPreviewFadesSmoothlyIntoClearTailWithoutResolutionSnap() {
+        assertEquals(1f, resolveNavigationBlurDisplayAlpha(1f, radiusPx = 12f, fineRadiusSteps = true, rasterScale = 0.5f))
+        assertEquals(1f, resolveNavigationBlurDisplayAlpha(1f, radiusPx = 3f, fineRadiusSteps = true, rasterScale = 0.5f))
+        val mid = resolveNavigationBlurDisplayAlpha(1f, radiusPx = 1.5f, fineRadiusSteps = true, rasterScale = 0.5f)
+        assertEquals(0.5f, mid, 0.001f)
+        assertEquals(0f, resolveNavigationBlurDisplayAlpha(1f, radiusPx = 0f, fineRadiusSteps = true, rasterScale = 0.5f))
+        // Full-res or non-preview keeps original alpha unchanged.
+        assertEquals(1f, resolveNavigationBlurDisplayAlpha(1f, radiusPx = 1.5f, fineRadiusSteps = true, rasterScale = 1f))
+        assertEquals(1f, resolveNavigationBlurDisplayAlpha(1f, radiusPx = 1.5f, fineRadiusSteps = false, rasterScale = 0.5f))
+    }
+
+    @Test
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun freeDragShrinksTheRadiusAndOnlyFadesBelowOnePixel() {
         fun at(step: Int) = resolveQuantizedNavigationBlurBlendFrame(
             progress = step / 108f, density = 3f, sdkInt = 35, fineRadiusSteps = true,
@@ -113,11 +137,14 @@ class NavigationBlurBlendTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun smallGestureChangesVaryBlendContinuouslyWithoutChangingEffectRadius() {
         for (light in listOf(false, true)) {
             val full = resolveNavigationBlurBlendFrame(1f, isLightBackground = light, sdkInt = 35)
@@ -188,11 +215,14 @@ class NavigationBlurBlendTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun opaqueMidFlightFrozenSourceSkipsRedundantRecordingUntilTailOrViewportChange() {
@@ -271,9 +301,36 @@ class NavigationBlurBlendTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+
+    @Test
+    fun blurRegistryReleasesActiveHandlesAndIgnoresUnregisteredOnes() {
+        var activeReleases = 0
+        var removedReleases = 0
+        val active = NavigationBlurBlendReleaseHandle { activeReleases++ }
+        val removed = NavigationBlurBlendReleaseHandle { removedReleases++ }
+
+        NavigationBlurBlendRegistry.register(active)
+        NavigationBlurBlendRegistry.register(removed)
+        try {
+            NavigationBlurBlendRegistry.releaseAll()
+            assertEquals(1, activeReleases)
+            assertEquals(1, removedReleases)
+
+            NavigationBlurBlendRegistry.unregister(removed)
+            NavigationBlurBlendRegistry.releaseAll()
+            assertEquals(2, activeReleases)
+            assertEquals(1, removedReleases)
+        } finally {
+            NavigationBlurBlendRegistry.unregister(active)
+            NavigationBlurBlendRegistry.unregister(removed)
+        }
+    }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

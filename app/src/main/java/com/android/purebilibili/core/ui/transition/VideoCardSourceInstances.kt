@@ -38,6 +38,7 @@ internal class VideoCardSourceInstance(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val sourceLayout: VideoCardSourceLayout? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -47,6 +48,9 @@ internal class VideoCardSourceInstance(
 =======
     val sourceLayout: VideoCardSourceLayout? = null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val sourceLayout: VideoCardSourceLayout? = null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ) {
     var coordinates: LayoutCoordinates? = null
     val returnLanding = if (returnHandledByOwner) null else sharedSource?.origin?.returnLanding ?: NavigationReturnLanding()
@@ -156,6 +160,7 @@ internal class VideoCardSourceAnchor(source: VideoCardSourceInstance) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun requestReturnLanding() {
         reference.get()?.takeIf { VideoCardSourceInstances.isAttached(it) }?.returnLanding?.request()
 =======
@@ -163,6 +168,8 @@ internal class VideoCardSourceAnchor(source: VideoCardSourceInstance) {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun requestReturnLanding(triggerImmediately: Boolean = false) {
         val source = reference.get() ?: return
         // 系统结束回调可能晚于窗口切换，不能留到来源窗口下次恢复时播放。
@@ -174,11 +181,14 @@ internal class VideoCardSourceAnchor(source: VideoCardSourceInstance) {
         )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     fun prepareSharedFallback(target: com.android.purebilibili.navigation3.BiliPaiNavKey): Boolean {
@@ -188,11 +198,14 @@ internal class VideoCardSourceAnchor(source: VideoCardSourceInstance) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val matchesClickedVideo = matchesClickedVideoCardSource(
             lastClickedSourceKey = com.android.purebilibili.core.util.CardPositionManager.lastClickedVideoSourceKey,
             lastClickedInstanceId = com.android.purebilibili.core.util.CardPositionManager.lastClickedVideoSourceInstanceId,
@@ -214,11 +227,14 @@ internal class VideoCardSourceAnchor(source: VideoCardSourceInstance) {
         } else null
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         com.android.purebilibili.navigation3.SystemWindowControlNeighbors.linkShared(this, shared.origin)
         return true
     }
@@ -315,6 +331,7 @@ internal object VideoCardSourceInstances {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 internal data class VideoCardSharedIdentity(val bvid: String, val instanceId: Long)
 
@@ -324,6 +341,8 @@ internal data class VideoCardSharedIdentity(val bvid: String, val instanceId: Lo
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal data class VideoCardSharedIdentity(val bvid: String, val instanceId: Long)
 
 /**
@@ -350,11 +369,14 @@ internal fun matchesClickedVideoCardSource(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 /** 只登记卡片实例和实测位置；像素复用既有卡片录制层，不重复捕获。 */
 @Composable
 internal fun Modifier.videoCardSourceAnchor(
@@ -369,6 +391,7 @@ internal fun Modifier.videoCardSourceAnchor(
     landingStyle: NavigationReturnLandingStyle = NavigationReturnLandingStyle.CONTROL,
     // 卡片自身布局：系统接口落位按它取与引擎一致的压缩行程。
     sourceLayout: VideoCardSourceLayout? = null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -390,6 +413,8 @@ internal fun Modifier.videoCardSourceAnchor(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     sourceInstanceId: Long? = null,
     sourceFeedback: Modifier = Modifier,
     onPositioned: ((LayoutCoordinates) -> Unit)? = null,
@@ -402,16 +427,20 @@ internal fun Modifier.videoCardSourceAnchor(
     val direction = LocalLayoutDirection.current
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val fallback = sharedSource ?: com.android.purebilibili.navigation3.rememberNavigationSharedContainerSource(
         if (sourceInstanceId == null) bvid else remember(bvid, sourceInstanceId) {
             VideoCardSharedIdentity(bvid, sourceInstanceId)
         },
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -430,6 +459,10 @@ internal fun Modifier.videoCardSourceAnchor(
     val source = remember(bvid, view, shape, density, direction, fallback, returnHandledByOwner, sourceLayout) {
         VideoCardSourceInstance(bvid, view, shape, density, direction, fallback, returnHandledByOwner, sourceLayout)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val source = remember(bvid, view, shape, density, direction, fallback, returnHandledByOwner, sourceLayout) {
+        VideoCardSourceInstance(bvid, view, shape, density, direction, fallback, returnHandledByOwner, sourceLayout)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
     DisposableEffect(source) {
         VideoCardSourceInstances.attach(source)
@@ -450,6 +483,7 @@ internal fun Modifier.videoCardSourceAnchor(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     ).then(
 =======
     // 系统窗口锚点保留布局原尺寸，共享录制只取内容，按压比例由容器接续一次。
@@ -463,6 +497,10 @@ internal fun Modifier.videoCardSourceAnchor(
     // 系统窗口锚点保留布局原尺寸，共享录制只取内容，按压比例由容器接续一次。
     ).then(sourceFeedback).then(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    // 系统窗口锚点保留布局原尺寸，共享录制只取内容，按压比例由容器接续一次。
+    ).then(sourceFeedback).then(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         if (drawSharedContent) com.android.purebilibili.navigation3.navigationSharedContainerSourceModifier(
             source = fallback,
             shape = shape,

@@ -105,6 +105,7 @@ internal fun BangumiCommentPanel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val progressiveHeaderEnabled = themeConfig.progressiveTopBlurEnabled && !themeConfig.headerBlurEnabled
     val solidHeaderEnabled = themeConfig.progressiveTopFadeEnabled && !themeConfig.headerBlurEnabled
 =======
@@ -112,10 +113,13 @@ internal fun BangumiCommentPanel(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val progressiveHeaderEnabled = liquidGlassEnabled &&
         themeConfig.progressiveTopBlurEnabled && !themeConfig.headerBlurEnabled
     val solidHeaderEnabled = liquidGlassEnabled &&
         themeConfig.progressiveTopFadeEnabled && !themeConfig.headerBlurEnabled
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -123,6 +127,8 @@ internal fun BangumiCommentPanel(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val floatingHeader = liquidGlassEnabled || progressiveHeaderEnabled || solidHeaderEnabled
     val backdropSource = if (liquidGlassEnabled || progressiveHeaderEnabled || commentBarGlassEnabled) {
         com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource()
@@ -142,6 +148,7 @@ internal fun BangumiCommentPanel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     }.collectAsStateWithLifecycle(initialValue = false)
 =======
     }.collectAsStateWithLifecycle(initialValue = true)
@@ -152,6 +159,9 @@ internal fun BangumiCommentPanel(
 =======
     }.collectAsStateWithLifecycle(initialValue = true)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    }.collectAsStateWithLifecycle(initialValue = true)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val headerCollapsePx = remember(listState) { mutableFloatStateOf(0f) }
     val headerScroll = rememberVideoCommentHeaderScrollConnection(
         listState = listState,
@@ -274,18 +284,40 @@ internal fun BangumiCommentPanel(
                 onSearchClick = { showSearch = true },
             )
             if (progressiveHeaderEnabled || solidHeaderEnabled) {
+<<<<<<< HEAD
+=======
+                val surface = MaterialTheme.colorScheme.surface
+                val blurActive = com.android.purebilibili.feature.home.components.shouldUseBiliPaiProgressiveTopBlur(
+                    enabled = progressiveHeaderEnabled,
+                    hasBackdrop = backdrop != null,
+                ) && !com.android.purebilibili.core.ui.performance.isLowBlurBudgetForced()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 // 渐变从标签顶部开始，延伸到排序栏的可见底边，整段只采样评论列表。
                 // 原生标签在分页外，传入的顶部占位为 0，渐变从排序栏开始。
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .videoContentHeight { topContentInsetPx() + visibleHeaderHeight() }
+<<<<<<< HEAD
                         .biliPaiProgressiveTopBlur(
                             backdrop = backdrop,
                             enabled = progressiveHeaderEnabled,
                         )
                         .topSolidProgressiveFade(
                             surfaceColor = MaterialTheme.colorScheme.surface,
+=======
+                        .then(
+                            if (!blurActive && !solidHeaderEnabled) Modifier.background(surface) else Modifier,
+                        )
+                        .biliPaiProgressiveTopBlur(
+                            backdrop = backdrop,
+                            enabled = blurActive,
+                            shape = androidx.compose.ui.graphics.RectangleShape,
+                        )
+                        .topSolidProgressiveFade(
+                            surfaceColor = surface,
+                            fadeHeight = androidx.compose.ui.unit.Dp.Unspecified,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                             enabled = solidHeaderEnabled,
                         ),
                 )

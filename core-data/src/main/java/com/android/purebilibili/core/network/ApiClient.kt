@@ -11,6 +11,7 @@ import com.android.purebilibili.data.model.response.*
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -18,6 +19,8 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
@@ -239,6 +242,7 @@ interface BilibiliApi {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @GET("x/member/app/up/realname")
     suspend fun getUpRealName(@QueryMap params: Map<String, String>): UpRealNameResponse
@@ -254,6 +258,11 @@ interface BilibiliApi {
     suspend fun getUpRealName(@QueryMap params: Map<String, String>): UpRealNameResponse
 
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    @GET("x/member/app/up/realname")
+    suspend fun getUpRealName(@QueryMap params: Map<String, String>): UpRealNameResponse
+
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     @retrofit2.http.FormUrlEncoded
     @POST("x/member/web/sign/update")
     suspend fun updateMemberSign(
@@ -836,6 +845,7 @@ interface BilibiliApi {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         @retrofit2.http.Field("csrf_token") csrfToken: String
 =======
         @retrofit2.http.Field("csrf_token") csrfToken: String,
@@ -849,6 +859,10 @@ interface BilibiliApi {
         @retrofit2.http.Field("csrf_token") csrfToken: String,
         @retrofit2.http.Tag accountSession: AccountCookieSession,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        @retrofit2.http.Field("csrf_token") csrfToken: String,
+        @retrofit2.http.Tag accountSession: AccountCookieSession,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     ): SimpleApiResponse
 
 
@@ -870,6 +884,7 @@ interface BilibiliApi {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         @retrofit2.http.Field("csrf_token") csrfToken: String
 =======
         @retrofit2.http.Field("csrf_token") csrfToken: String,
@@ -883,6 +898,10 @@ interface BilibiliApi {
         @retrofit2.http.Field("csrf_token") csrfToken: String,
         @retrofit2.http.Tag accountSession: AccountCookieSession,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        @retrofit2.http.Field("csrf_token") csrfToken: String,
+        @retrofit2.http.Tag accountSession: AccountCookieSession,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     ): SimpleApiResponse
 
     //  [新增] 获取直播弹幕表情
@@ -902,6 +921,7 @@ interface BilibiliApi {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         @retrofit2.http.Field("csrf_token") csrfToken: String
 =======
         @retrofit2.http.Field("csrf_token") csrfToken: String,
@@ -915,6 +935,10 @@ interface BilibiliApi {
         @retrofit2.http.Field("csrf_token") csrfToken: String,
         @retrofit2.http.Tag accountSession: AccountCookieSession,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        @retrofit2.http.Field("csrf_token") csrfToken: String,
+        @retrofit2.http.Tag accountSession: AccountCookieSession,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     ): SimpleApiResponse
 
     @GET("https://api.live.bilibili.com/xlive/web-room/v1/index/getInfoByUser")
@@ -940,6 +964,7 @@ interface BilibiliApi {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     suspend fun wearLiveMedal(@FieldMap fields: Map<String, String>): SimpleApiResponse
 
     @FormUrlEncoded
@@ -950,6 +975,8 @@ interface BilibiliApi {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     suspend fun wearLiveMedal(
         @FieldMap fields: Map<String, String>,
         @retrofit2.http.Tag accountSession: AccountCookieSession,
@@ -963,11 +990,14 @@ interface BilibiliApi {
     ): SimpleApiResponse
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @GET("https://api.live.bilibili.com/xlive/web-ucenter/v1/labs/ConfigPlugs")
     suspend fun getLiveMedalVisibility(): ResponseBody
@@ -977,16 +1007,20 @@ interface BilibiliApi {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     suspend fun updateLiveMedalVisibility(@FieldMap fields: Map<String, String>): SimpleApiResponse
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     suspend fun updateLiveMedalVisibility(
         @FieldMap fields: Map<String, String>,
         @retrofit2.http.Tag accountSession: AccountCookieSession,
     ): SimpleApiResponse
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -994,6 +1028,8 @@ interface BilibiliApi {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @retrofit2.http.FormUrlEncoded
     @retrofit2.http.POST("https://api.live.bilibili.com/liveact/user_silent")
@@ -1013,6 +1049,7 @@ interface BilibiliApi {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         @retrofit2.http.Field("csrf_token") csrfToken: String
 =======
         @retrofit2.http.Field("csrf_token") csrfToken: String,
@@ -1026,6 +1063,10 @@ interface BilibiliApi {
         @retrofit2.http.Field("csrf_token") csrfToken: String,
         @retrofit2.http.Tag accountSession: AccountCookieSession,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        @retrofit2.http.Field("csrf_token") csrfToken: String,
+        @retrofit2.http.Tag accountSession: AccountCookieSession,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     ): SimpleApiResponse
 
     @retrofit2.http.FormUrlEncoded
@@ -1036,6 +1077,7 @@ interface BilibiliApi {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         @retrofit2.http.Field("csrf_token") csrfToken: String
 =======
         @retrofit2.http.Field("csrf_token") csrfToken: String,
@@ -1049,6 +1091,10 @@ interface BilibiliApi {
         @retrofit2.http.Field("csrf_token") csrfToken: String,
         @retrofit2.http.Tag accountSession: AccountCookieSession,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        @retrofit2.http.Field("csrf_token") csrfToken: String,
+        @retrofit2.http.Tag accountSession: AccountCookieSession,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     ): SimpleApiResponse
 
     @retrofit2.http.FormUrlEncoded
@@ -1070,6 +1116,7 @@ interface BilibiliApi {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         @retrofit2.http.Field("visit_id") visitId: String = ""
 =======
         @retrofit2.http.Field("visit_id") visitId: String = "",
@@ -1083,6 +1130,10 @@ interface BilibiliApi {
         @retrofit2.http.Field("visit_id") visitId: String = "",
         @retrofit2.http.Tag accountSession: AccountCookieSession,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        @retrofit2.http.Field("visit_id") visitId: String = "",
+        @retrofit2.http.Tag accountSession: AccountCookieSession,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     ): SimpleApiResponse
 
     @retrofit2.http.FormUrlEncoded
@@ -1103,6 +1154,7 @@ interface BilibiliApi {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         @retrofit2.http.Field("visit_id") visitId: String = ""
 =======
         @retrofit2.http.Field("visit_id") visitId: String = "",
@@ -1116,6 +1168,10 @@ interface BilibiliApi {
         @retrofit2.http.Field("visit_id") visitId: String = "",
         @retrofit2.http.Tag accountSession: AccountCookieSession,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        @retrofit2.http.Field("visit_id") visitId: String = "",
+        @retrofit2.http.Tag accountSession: AccountCookieSession,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     ): SimpleApiResponse
 
     @GET("https://api.live.bilibili.com/av/v1/SuperChat/getMessageList")
@@ -1159,6 +1215,7 @@ interface BilibiliApi {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     @GET("x/tag/archive/tags")
     suspend fun getVideoTags(@Query("bvid") bvid: String): VideoTagResponse
 =======
@@ -1166,6 +1223,8 @@ interface BilibiliApi {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     @GET("x/web-interface/view/detail/tag")
     suspend fun getVideoTags(
         @Query("bvid") bvid: String,
@@ -1173,11 +1232,14 @@ interface BilibiliApi {
     ): VideoTagResponse
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     // [新增] 获取 AI 视频总结 (WBI 签名)
     @GET("x/web-interface/view/conclusion/get")
@@ -1194,6 +1256,7 @@ interface BilibiliApi {
     @GET("x/player/wbi/playurl")
     suspend fun getPlayUrlHtml5(@QueryMap params: Map<String, String>): PlayUrlResponse
     
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1215,6 +1278,11 @@ interface BilibiliApi {
     @retrofit2.http.FormUrlEncoded
     @POST("x/report/heartbeat/mobile")
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    //  官方客户端心跳
+    @retrofit2.http.FormUrlEncoded
+    @POST("x/report/heartbeat/mobile")
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     suspend fun reportHeartbeat(
         @retrofit2.http.FieldMap fields: Map<String, String>
     ): BaseResponse
@@ -1963,6 +2031,7 @@ interface SearchApi {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     @Headers(
         "Origin: https://search.bilibili.com",
         "Referer: https://search.bilibili.com/"
@@ -2043,6 +2112,8 @@ interface SearchApi {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     @Headers("Origin: https://search.bilibili.com")
     @GET("x/web-interface/wbi/search/all/v2")
     suspend fun searchAll(
@@ -2120,11 +2191,14 @@ interface SearchApi {
     ): com.android.purebilibili.data.model.response.SearchPhotoResponse
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     
     //  搜索建议/联想
     @GET("https://s.search.bilibili.com/main/suggest")
@@ -3583,6 +3657,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Volatile
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -3595,6 +3670,9 @@ object NetworkModule {
 =======
     @Volatile
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    @Volatile
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     var appContext: Context? = null
         private set
     private val appSessionCookieJar = AppSessionCookieJar()
@@ -3624,6 +3702,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         com.android.purebilibili.core.store.NetworkProxyStore.init(context.applicationContext)
         com.android.purebilibili.core.store.AppDohStore.init(context.applicationContext)
         com.android.purebilibili.core.store.GithubMirrorStore.init(context.applicationContext)
@@ -3637,6 +3716,8 @@ object NetworkModule {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         dnsNetworkMonitorScope.launch { prewarmNetworkSettings(context.applicationContext) }
         registerDnsInvalidationOnNetworkChange(context.applicationContext)
     }
@@ -3651,6 +3732,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -3658,6 +3740,8 @@ object NetworkModule {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private fun registerDnsInvalidationOnNetworkChange(context: Context) {
         if (!dnsNetworkCallbackRegistered.compareAndSet(false, true)) return
         val appContext = context.applicationContext
@@ -3788,6 +3872,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         for (ref in extraConnectionPools) {
             ref.get()?.let { pool -> runCatching { pool.evictAll() } }
@@ -3803,6 +3888,11 @@ object NetworkModule {
             ref.get()?.let { pool -> runCatching { pool.evictAll() } }
         }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        for (ref in extraConnectionPools) {
+            ref.get()?.let { pool -> runCatching { pool.evictAll() } }
+        }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         synchronized(playbackClientLock) {
             cachedPlaybackOkHttpClient = null
         }
@@ -3893,6 +3983,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType()))
@@ -3903,6 +3994,9 @@ object NetworkModule {
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType()))
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType()))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .build()
         playbackAccountApi = retrofit.create(BilibiliApi::class.java)
         playbackAccountBangumiApi = retrofit.create(BangumiApi::class.java)
@@ -4002,6 +4096,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     // HTTP 缓存目录必须落在应用私有 cacheDir；context 未就绪时不挂磁盘缓存，
     // 不能回退到 /tmp —— Android 上该路径不可写，okhttp3.Cache 重建目录会抛
     // "failed to create directory: /tmp/okhttp_cache" 并阻断清理缓存流程。
@@ -4013,6 +4108,8 @@ object NetworkModule {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     // 插件只继承媒体选路，不继承业务拦截器、账号 Cookie 或 API 磁盘缓存。
     val externalMediaOkHttpClient: OkHttpClient by lazy {
         OkHttpClient.Builder()
@@ -4028,11 +4125,14 @@ object NetworkModule {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     // HTTP 缓存目录必须落在应用私有 cacheDir，且仅由主进程独占；
     // 轻量后台进程（:message / :playback / :web）跳过磁盘缓存，避免多进程并发写同一 OkHttp DiskLruCache 导致 journal 损坏。
     // context 未就绪时不挂磁盘缓存，不能回退到 /tmp（Android 上不可写）。
@@ -4055,6 +4155,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -4062,6 +4163,8 @@ object NetworkModule {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     private val sharedConnectionPool = okhttp3.ConnectionPool(
         maxIdleConnections = 10,
@@ -4076,11 +4179,14 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private val imageConnectionPool = okhttp3.ConnectionPool(
         maxIdleConnections = 12,
         keepAliveDuration = 3,
@@ -4158,11 +4264,14 @@ object NetworkModule {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     @Volatile
     private var okHttpClientInitialized = false
 
@@ -4217,6 +4326,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val request = bindRequestAccountPurpose(chain.request())
                 val selectedSession = request.tag(AccountCookieSession::class.java) ?: AccountCookieSession.main()
                 val session = selectedSession.copy(
@@ -4232,6 +4342,9 @@ object NetworkModule {
 =======
                 chain.proceed(bindBilibiliAccountSession(chain.request()))
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                chain.proceed(bindBilibiliAccountSession(chain.request()))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             }
             .addInterceptor { chain ->
                 val original = chain.request()
@@ -4398,6 +4511,7 @@ object NetworkModule {
 
                 val request = builder.build()
 <<<<<<< HEAD
+<<<<<<< HEAD
                 com.android.purebilibili.core.network.CoreDataLog.d(
                     "ApiClient",
                     " Sending request to ${original.url}, Referer: ${request.header("Referer") ?: "OMITTED"}, hasSess=${!TokenManager.sessDataCache.isNullOrEmpty()}, hasCsrf=${!TokenManager.csrfCache.isNullOrEmpty()}"
@@ -4410,6 +4524,8 @@ object NetworkModule {
                         " Network protocol: ${response.protocol} ${request.url.host}${request.url.encodedPath}"
                     )
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 val shouldLogRoutineHttp = shouldLogRoutineApiRequest(request.url.host, request.url.encodedPath)
                 val requestStartNs = if (shouldLogRoutineHttp) System.nanoTime() else 0L
 
@@ -4429,7 +4545,10 @@ object NetworkModule {
                             "${request.method} ${request.url.host}${request.url.encodedPath} -> ${response.code} (${response.protocol}, ${elapsedMs}ms, $authLabel)"
                         )
                     }
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     if (response.code >= 500 || response.code == 429 || response.code == 412) {
                         CoreDataLog.reportApiError(
                             endpoint = "${request.method} ${request.url.encodedPath}",
@@ -4590,6 +4709,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType())).build()
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
@@ -4600,6 +4720,9 @@ object NetworkModule {
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .create(BilibiliApi::class.java)
     }
 
@@ -4608,6 +4731,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType())).build()
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
@@ -4618,6 +4742,9 @@ object NetworkModule {
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .create(BilibiliApi::class.java)
     }
     val passportApi: PassportApi by lazy {
@@ -4625,6 +4752,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType())).build()
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
@@ -4635,6 +4763,9 @@ object NetworkModule {
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .create(PassportApi::class.java)
     }
     /** Strict TLS and fixed destinations even in Debug builds, with no credential redirects. */
@@ -4644,6 +4775,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType())).build()
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
@@ -4654,6 +4786,9 @@ object NetworkModule {
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .create(PassportApi::class.java)
     }
     val searchApi: SearchApi by lazy {
@@ -4661,6 +4796,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType())).build()
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
@@ -4671,6 +4807,9 @@ object NetworkModule {
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .create(SearchApi::class.java)
     }
 
@@ -4679,6 +4818,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType())).build()
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
@@ -4689,6 +4829,9 @@ object NetworkModule {
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .create(ArticleApi::class.java)
     }
     
@@ -4698,6 +4841,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType())).build()
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
@@ -4708,6 +4852,9 @@ object NetworkModule {
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .create(DynamicApi::class.java)
     }
 
@@ -4717,6 +4864,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType())).build()
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
@@ -4727,6 +4875,9 @@ object NetworkModule {
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .create(DynamicApi::class.java)
     }
     
@@ -4736,6 +4887,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType())).build()
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
@@ -4746,6 +4898,9 @@ object NetworkModule {
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .create(BuvidApi::class.java)
     }
     
@@ -4755,6 +4910,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType())).build()
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
@@ -4765,6 +4921,9 @@ object NetworkModule {
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .create(SpaceApi::class.java)
     }
     
@@ -4774,6 +4933,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType())).build()
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
@@ -4784,6 +4944,9 @@ object NetworkModule {
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .create(BangumiApi::class.java)
     }
     
@@ -4793,6 +4956,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType())).build()
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
@@ -4803,6 +4967,9 @@ object NetworkModule {
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .create(StoryApi::class.java)
     }
     
@@ -4812,6 +4979,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType())).build()
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
@@ -4822,6 +4990,9 @@ object NetworkModule {
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .create(SplashApi::class.java)
     }
     
@@ -4831,6 +5002,7 @@ object NetworkModule {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType())).build()
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
@@ -4841,12 +5013,16 @@ object NetworkModule {
 =======
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .create(MessageApi::class.java)
     }
     
     //  [新增] 音频 API - 使用 www.bilibili.com
     val audioApi: AudioApi by lazy {
         Retrofit.Builder().baseUrl("https://www.bilibili.com/").client(okHttpClient)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4861,6 +5037,8 @@ object NetworkModule {
     }
 }
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .addConverterFactory(json.asStreamingConverterFactory("application/json".toMediaType())).build()
             .create(AudioApi::class.java)
     }
@@ -4878,4 +5056,7 @@ internal fun shouldLogRoutineApiRequest(host: String, encodedPath: String): Bool
     }
     return true
 }
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35

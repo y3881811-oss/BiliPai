@@ -48,6 +48,7 @@ internal fun VideoDetailPlaybackEventEffects(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isPortraitFullscreen: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -57,6 +58,9 @@ internal fun VideoDetailPlaybackEventEffects(
 =======
     isPortraitFullscreen: Boolean,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    isPortraitFullscreen: Boolean,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ) {
     val likeBulletinController by rememberUpdatedState(
         LocalAppBulletinController.current.takeIf { isPageVisible },
@@ -98,6 +102,7 @@ internal fun VideoDetailPlaybackEventEffects(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     LaunchedEffect(viewModel, state.danmakuManager) {
         viewModel.danmakuSentEvent.collect { danmakuData ->
             state.danmakuManager.addLocalDanmaku(
@@ -106,6 +111,8 @@ internal fun VideoDetailPlaybackEventEffects(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     if (!isPortraitFullscreen) {
         LocalDanmakuSentEffect(viewModel, state.danmakuManager) { viewModel.subjectSnapshot.value?.cid }
     }
@@ -131,11 +138,14 @@ internal fun LocalDanmakuSentEffect(
             manager.addLocalDanmaku(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 text = danmakuData.text,
                 color = danmakuData.color,
                 mode = danmakuData.mode,
@@ -144,6 +154,7 @@ internal fun LocalDanmakuSentEffect(
             )
         }
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -157,4 +168,6 @@ internal fun LocalDanmakuSentEffect(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

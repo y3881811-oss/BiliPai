@@ -31,6 +31,7 @@ class HomeFeedRequestPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("1", initial["column"])
         assertEquals("1", next["column"])
 =======
@@ -45,6 +46,10 @@ class HomeFeedRequestPolicyTest {
         assertEquals("4", initial["column"])
         assertEquals("4", next["column"])
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        assertEquals("4", initial["column"])
+        assertEquals("4", next["column"])
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertEquals("5", initial["flush"])
         assertEquals("8", next["flush"])
         assertEquals("124", next["ts"])
@@ -90,6 +95,7 @@ class HomeFeedRequestPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("android_i", initial["mobi_app"])
         assertEquals("phone", initial["device"])
         assertEquals("8430300", initial["build"])
@@ -100,6 +106,8 @@ class HomeFeedRequestPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertEquals("android_hd", initial["mobi_app"])
         assertEquals("pad", initial["device"])
         assertEquals("2001100", initial["build"])
@@ -108,17 +116,21 @@ class HomeFeedRequestPolicyTest {
         assertNull(initial["window_size_type"])
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertEquals("0", initial["idx"])
         assertEquals("true", initial["pull"])
         assertNull(initial["access_key"])
         assertEquals(AppSignUtils.ANDROID_HD_APP_KEY, initial["appkey"])
         assertNotNull(initial["sign"])
         assertEquals("1", next["idx"])
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -132,11 +144,15 @@ class HomeFeedRequestPolicyTest {
 =======
         assertEquals("true", next["pull"])
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        assertEquals("true", next["pull"])
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         assertEquals("test-token", next["access_key"])
         assertNotEquals(initial["sign"], next["sign"])
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -151,10 +167,14 @@ class HomeFeedRequestPolicyTest {
 =======
     fun bothMobileRoutesSendActualGridColumns() {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    fun bothMobileRoutesSendActualGridColumns() {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val phone = buildSignedHomePhoneFeedParams(
             idx = 3,
             accessToken = "test-token",
             platform = TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -176,11 +196,17 @@ class HomeFeedRequestPolicyTest {
             flush = HOME_FEED_FLUSH_PULL_UP,
             timestampSec = 123L,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            columns = 5,
+            flush = HOME_FEED_FLUSH_PULL_UP,
+            timestampSec = 123L,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         )
         val hd = buildSignedHomeHdCredentialFeedParams(
             pageIndex = 0,
             accessToken = null,
             timestampSec = 123L,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -195,6 +221,8 @@ class HomeFeedRequestPolicyTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             columns = 5,
         )
         assertEquals("4", phone["column"])
@@ -209,11 +237,14 @@ class HomeFeedRequestPolicyTest {
         )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 
     @Test
@@ -290,11 +321,14 @@ class HomeFeedRequestPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun mobileFeedCursorUsesLastCardIdx() {
         val mobile = listOf(
             VideoItem(id = 1797308814L, bvid = "BV1"),
@@ -313,11 +347,14 @@ class HomeFeedRequestPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun orderedMergeHonorsUserOrderAndProducesMultiSourceFallbackNotice() {
         val merged = mergeOrderedHomeFeedResults(
             listOf(

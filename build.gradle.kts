@@ -23,6 +23,7 @@ plugins {
     // 2. Kotlin 插件（AGP 9+ 内置 Kotlin，无需 org.jetbrains.kotlin.android）
     // Compose 编译器插件
 <<<<<<< HEAD
+<<<<<<< HEAD
     id("org.jetbrains.kotlin.plugin.compose") version "2.4.21" apply false
     // 序列化插件
     id("org.jetbrains.kotlin.plugin.serialization") version "2.4.21" apply false
@@ -31,6 +32,11 @@ plugins {
     // 序列化插件
     id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0" apply false
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0" apply false
+    // 序列化插件
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0" apply false
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     // 3. Firebase 相关插件
     id("com.google.gms.google-services") version "4.4.2" apply false

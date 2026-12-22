@@ -27,6 +27,7 @@ import kotlin.test.assertNotSame
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlin.test.assertNull
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -36,6 +37,9 @@ import kotlin.test.assertNull
 =======
 import kotlin.test.assertNull
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import kotlin.test.assertNull
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlin.test.assertTrue
 
 class DynamicInteractionPolicyTest {
@@ -125,9 +129,12 @@ class DynamicInteractionPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `repost sync uses the space card without requiring a timeline entry`() {
         val card = DynamicItem(
             id_str = "801",
@@ -142,9 +149,12 @@ class DynamicInteractionPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `resolve dynamic delete action uses three point params`() {
         val item = DynamicItem(
             id_str = "fallback-id",
@@ -496,11 +506,14 @@ class DynamicInteractionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     @Test
     fun `live room dynamic without basic comment subject is treated as comment unsupported`() {
@@ -576,11 +589,14 @@ class DynamicInteractionPolicyTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 private fun buildDynamicItem(id: String) = DynamicItem(id_str = id)

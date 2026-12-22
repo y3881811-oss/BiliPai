@@ -5,10 +5,18 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 
+<<<<<<< HEAD
 /** 只作用于本地直播列表展示。两个字段分别存储，关键词按字面包含匹配。 */
 enum class LiveBlockField(val reason: ContentFilterReason, key: String) {
     TITLE(ContentFilterReason.LIVE_TITLE, "content.live_title_terms"),
     UP_NAME(ContentFilterReason.LIVE_UP_NAME, "content.live_up_name_terms");
+=======
+/** 只作用于本地直播列表展示。各字段分别存储，关键词按字面包含匹配。 */
+enum class LiveBlockField(val reason: ContentFilterReason, key: String) {
+    TITLE(ContentFilterReason.LIVE_TITLE, "content.live_title_terms"),
+    UP_NAME(ContentFilterReason.LIVE_UP_NAME, "content.live_up_name_terms"),
+    AREA(ContentFilterReason.LIVE_AREA, "content.live_area_terms");
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     internal val preference = stringSetPreferencesKey(key)
 }
@@ -18,13 +26,24 @@ private fun String.oneLine(): String = trim().replace('\r', ' ').replace('\n', '
 data class LiveBlockRules(
     val titles: Set<String> = emptySet(),
     val upNames: Set<String> = emptySet(),
+<<<<<<< HEAD
+=======
+    val areas: Set<String> = emptySet(),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ) {
     fun entries(field: LiveBlockField): Set<String> = when (field) {
         LiveBlockField.TITLE -> titles
         LiveBlockField.UP_NAME -> upNames
+<<<<<<< HEAD
     }
 
     fun firstMatch(title: String, upName: String): Pair<LiveBlockField, String>? {
+=======
+        LiveBlockField.AREA -> areas
+    }
+
+    fun firstMatch(title: String, upName: String, areaName: String = ""): Pair<LiveBlockField, String>? {
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         if (titles.isNotEmpty()) {
             val text = title.oneLine()
             titles.firstOrNull { it.isNotBlank() && text.contains(it, ignoreCase = true) }
@@ -35,6 +54,14 @@ data class LiveBlockRules(
             upNames.firstOrNull { it.isNotBlank() && name.contains(it, ignoreCase = true) }
                 ?.let { return LiveBlockField.UP_NAME to it }
         }
+<<<<<<< HEAD
+=======
+        if (areas.isNotEmpty()) {
+            val area = areaName.oneLine()
+            areas.firstOrNull { it.isNotBlank() && area.contains(it, ignoreCase = true) }
+                ?.let { return LiveBlockField.AREA to it }
+        }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         return null
     }
 
@@ -42,6 +69,10 @@ data class LiveBlockRules(
         internal fun read(prefs: Preferences) = LiveBlockRules(
             titles = prefs[LiveBlockField.TITLE.preference].orEmpty(),
             upNames = prefs[LiveBlockField.UP_NAME.preference].orEmpty(),
+<<<<<<< HEAD
+=======
+            areas = prefs[LiveBlockField.AREA.preference].orEmpty(),
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         )
     }
 }

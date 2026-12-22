@@ -3,6 +3,7 @@ package com.android.purebilibili.core.player
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.AccountSessionIdentity
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -12,6 +13,9 @@ import com.android.purebilibili.core.store.AccountSessionIdentity
 =======
 import com.android.purebilibili.core.store.AccountSessionIdentity
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.store.AccountSessionIdentity
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -22,11 +26,14 @@ class PlaybackProgressManagerTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `three argument save round trips the position regardless of cid magnitude`() {
         for (mid in listOf(0L, 1001L, 2002L)) {
             val manager = PlaybackProgressManager(accountMidProvider = { mid })
@@ -127,11 +134,14 @@ class PlaybackProgressManagerTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     fun `progress entries are isolated across accounts and restored when switching back`() {
         var activeMid = 1001L
         val manager = PlaybackProgressManager(accountMidProvider = { activeMid })
@@ -171,6 +181,7 @@ class PlaybackProgressManagerTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
         activeMid = 0L
         manager.clearPosition("BV1legacy", 88L)
@@ -181,6 +192,8 @@ class PlaybackProgressManagerTest {
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         manager.savePosition("BV1legacy", 88L, 60_000L)
 
         activeMid = 0L
@@ -203,10 +216,13 @@ class PlaybackProgressManagerTest {
         assertEquals(2, manager.getCacheSize())
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     }
 }

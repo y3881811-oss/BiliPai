@@ -85,6 +85,7 @@ fun UiSkinAnimatedAsset(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val progress by animateLottieCompositionAsState(
 =======
         val progressState = animateLottieCompositionAsState(
@@ -98,6 +99,9 @@ fun UiSkinAnimatedAsset(
 =======
         val progressState = animateLottieCompositionAsState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+        val progressState = animateLottieCompositionAsState(
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             composition = composition,
             iterations = iterations,
             isPlaying = animationGate.active,
@@ -105,6 +109,7 @@ fun UiSkinAnimatedAsset(
         )
         LottieAnimation(
             composition = composition,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -122,6 +127,9 @@ fun UiSkinAnimatedAsset(
 =======
             progress = { progressState.value },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            progress = { progressState.value },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             modifier = modifier.size(size).then(animationGate.modifier),
         )
     } else {

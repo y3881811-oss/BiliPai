@@ -22,4 +22,15 @@ class PlaybackNetworkSpeedFormatPolicyTest {
     fun `media load speed is shown in megabytes per second`() {
         assertEquals("1.5 MB/s", formatPlaybackNetworkSpeed(1_572_864L))
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun `player loading text keeps inline speed and falls back to zero`() {
+        assertEquals("正在缓冲... 0.00 KB/s", formatPlayerLoadingText("正在缓冲", null))
+        assertEquals("正在缓冲... 0.00 KB/s", formatPlayerLoadingText("正在缓冲...", 0L))
+        assertEquals("正在加载... 64 KB/s", formatPlayerLoadingText("正在加载", 64L * 1024L))
+        assertEquals("正在加载… 1.5 MB/s", formatPlayerLoadingText("正在加载…", 1_572_864L))
+    }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }

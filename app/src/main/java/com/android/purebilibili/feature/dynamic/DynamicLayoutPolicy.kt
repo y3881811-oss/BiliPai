@@ -91,11 +91,20 @@ internal const val DYNAMIC_SIDEBAR_PREFETCH_SCROLLING_COUNT = 15
 internal const val DYNAMIC_SIDEBAR_FLING_VELOCITY_MULTIPLIER = 0.70f
 
 internal fun shouldAnimateSidebarItemCascade(
+<<<<<<< HEAD
     index: Int,
     hasScrolled: Boolean,
     initialEntranceActive: Boolean
 ): Boolean {
     return initialEntranceActive && !hasScrolled && index < DYNAMIC_SIDEBAR_MAX_CASCADE_ITEMS
+=======
+    @Suppress("UNUSED_PARAMETER") index: Int,
+    @Suppress("UNUSED_PARAMETER") hasScrolled: Boolean,
+    @Suppress("UNUSED_PARAMETER") initialEntranceActive: Boolean
+): Boolean {
+    // 首次进入动态侧边栏直接呈现后台排好序的结果，不再播放瀑布/排序入场动画。
+    return false
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 internal fun resolveDynamicSidebarBeyondBoundsItemCount(

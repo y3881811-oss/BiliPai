@@ -66,6 +66,7 @@ import kotlinx.coroutines.launch
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.async
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -75,6 +76,9 @@ import kotlinx.coroutines.async
 =======
 import kotlinx.coroutines.async
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import kotlinx.coroutines.async
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.ui.AppStatusPillBus
@@ -112,6 +116,7 @@ internal fun LiveAreaScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         favorites = SettingsManager.getLiveFavoriteTags(context, owner.mid).first()
         if (canSync) {
             LiveRepository.getLiveFavoriteTags().onSuccess {
@@ -125,6 +130,8 @@ internal fun LiveAreaScreen(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val areaRequest = async { LiveRepository.getLiveAreaIndex() }
         favorites = SettingsManager.getLiveFavoriteTags(context, owner.mid).first()
         if (canSync) {
@@ -137,11 +144,14 @@ internal fun LiveAreaScreen(
         areaRequest.await().onSuccess { areas = it }.onFailure { error = it.toUserFriendlyMessage(context.getString(R.string.w12_live_tags_load_failed)) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         loading = false
     }
     fun finishEditing() {
@@ -164,11 +174,14 @@ internal fun LiveAreaScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val favoriteIds = remember(favorites) { favorites.mapTo(hashSetOf()) { it.parentAreaId to it.areaId } }
     var confirmExit by remember(accountIdentity) { mutableStateOf(false) }
     val requestBack: () -> Unit = {
@@ -191,17 +204,21 @@ internal fun LiveAreaScreen(
     )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     AppScaffold(
         blurContentReady = !loading,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             AppTopBar(
                 title = stringResource(R.string.w12_live_all_tags),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -215,6 +232,9 @@ internal fun LiveAreaScreen(
 =======
                 navigationIcon = { AppIconButton(onClick = requestBack) { AppIcon(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.w12_back)) } },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                navigationIcon = { AppIconButton(onClick = requestBack) { AppIcon(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.w12_back)) } },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 actions = {
                     AppTextButton(enabled = !loading && !saving && favoritesError == null, onClick = { if (editing) finishEditing() else editing = true }) {
                         AppText(stringResource(if (saving) R.string.w12_saving else if (editing) R.string.w12_done else R.string.w12_edit))
@@ -255,6 +275,7 @@ internal fun LiveAreaScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     options = areas.mapIndexed { index, parent -> AppSegmentOption(index, parent.name) },
 =======
                     options = remember(areas) { areas.mapIndexed { index, parent -> AppSegmentOption(index, parent.name) } },
@@ -265,6 +286,9 @@ internal fun LiveAreaScreen(
 =======
                     options = remember(areas) { areas.mapIndexed { index, parent -> AppSegmentOption(index, parent.name) } },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    options = remember(areas) { areas.mapIndexed { index, parent -> AppSegmentOption(index, parent.name) } },
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     selectedValue = pager.tabSelectedPage,
                     onSelectionChange = { target -> scope.launch { animatePagerSelection(pager, target) } },
                     scrollable = true,
@@ -300,6 +324,7 @@ internal fun LiveAreaScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             items(parent.list.orEmpty(), key = { it.id }) { child ->
 =======
                             items(parent.list.orEmpty(), key = { it.id }, contentType = { "live_area" }) { child ->
@@ -310,10 +335,14 @@ internal fun LiveAreaScreen(
 =======
                             items(parent.list.orEmpty(), key = { it.id }, contentType = { "live_area" }) { child ->
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                            items(parent.list.orEmpty(), key = { it.id }, contentType = { "live_area" }) { child ->
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 val tag = child.toLiveFavoriteTagEntry(parent)
                                 LiveAreaGridItem(
                                     child = child,
                                     isEditing = editing,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -327,6 +356,9 @@ internal fun LiveAreaScreen(
 =======
                                     isFavorite = (tag.parentAreaId to tag.areaId) in favoriteIds,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                                    isFavorite = (tag.parentAreaId to tag.areaId) in favoriteIds,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                     parentAreaId = tag.parentAreaId,
                                     onAreaContainerClick = onAreaContainerClick,
                                     onClick = {
@@ -362,6 +394,7 @@ private fun LiveFavoriteTagsPanel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val positions = remember { mutableStateMapOf<Int, Rect>() }
 =======
     val positions = remember { HashMap<Int, Rect>() }
@@ -372,6 +405,9 @@ private fun LiveFavoriteTagsPanel(
 =======
     val positions = remember { HashMap<Int, Rect>() }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val positions = remember { HashMap<Int, Rect>() }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     var draggedId by remember { mutableStateOf<Int?>(null) }
     var dragPosition by remember { mutableStateOf(Offset.Zero) }
     val tagShape = RoundedCornerShape(4.dp)
@@ -394,6 +430,7 @@ private fun LiveFavoriteTagsPanel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     val bounds = positions[tag.areaId]
                     val offset = if (draggedId == tag.areaId && bounds != null) dragPosition - bounds.center else Offset.Zero
 =======
@@ -408,6 +445,10 @@ private fun LiveFavoriteTagsPanel(
 
 
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+
+
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     Box(
                         Modifier
                             .zIndex(if (draggedId == tag.areaId) 1f else 0f)
@@ -445,12 +486,15 @@ private fun LiveFavoriteTagsPanel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 .graphicsLayer(translationX = offset.x, translationY = offset.y)
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 .graphicsLayer {
                                     val bounds = positions[tag.areaId]
                                     val offset = if (draggedId == tag.areaId && bounds != null) dragPosition - bounds.center else Offset.Zero
@@ -459,11 +503,14 @@ private fun LiveFavoriteTagsPanel(
                                 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                                 .then(openTag?.modifier ?: Modifier),
                         ) {
                             AppText(tag.title + if (isEditing) " −" else "", modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp))

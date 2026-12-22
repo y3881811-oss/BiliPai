@@ -18,11 +18,17 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.delay
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlinx.coroutines.withContext
 import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
@@ -45,10 +51,15 @@ object DynamicRepository {
     )
     private var accountPagination: AccountPagination? = null
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val _unreadClearedSignal = MutableSharedFlow<AccountSessionIdentity>(extraBufferCapacity = 4)
     val unreadClearedSignal: SharedFlow<AccountSessionIdentity> = _unreadClearedSignal.asSharedFlow()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    private val _unreadClearedSignal = MutableSharedFlow<AccountSessionIdentity>(extraBufferCapacity = 4)
+    val unreadClearedSignal: SharedFlow<AccountSessionIdentity> = _unreadClearedSignal.asSharedFlow()
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     private val feedPagination get() = paginationForAccount().feed
     private val userFeedPagination get() = paginationForAccount().users
     private val detailSeeds = object : LinkedHashMap<String, DynamicItem>(16, 0.75f, true) {
@@ -173,11 +184,14 @@ object DynamicRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     fun syncUpdateBaseline(
         scope: DynamicFeedScope = DynamicFeedScope.DYNAMIC_SCREEN,
@@ -191,17 +205,23 @@ object DynamicRepository {
             updateBaseline = updateBaseline,
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
     }
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         if (type == "all") {
             _unreadClearedSignal.tryEmit(TokenManager.accountIdentity.value)
         }
     }
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     
     /**
      *  [新增] 获取指定用户的动态列表
@@ -561,6 +581,7 @@ object DynamicRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 if (updateBaseline.isBlank()) {
                     return@withContext Result.success(0)
@@ -576,6 +597,11 @@ object DynamicRepository {
                     return@withContext Result.success(0)
                 }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                if (updateBaseline.isBlank()) {
+                    return@withContext Result.success(0)
+                }
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 // 轻量未读接口：只返回新动态条数，避免轮询时拉全量 feed。
                 val updateResponse = NetworkModule.dynamicApi.getDynamicUpdateCount(
                     type = type,
@@ -691,11 +717,14 @@ internal fun resolveDynamicUpdateCountBaseline(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun shouldSyncDynamicUpdateBaseline(
     currentBaseline: String,
     advanceBaseline: Boolean,
@@ -703,11 +732,14 @@ internal fun shouldSyncDynamicUpdateBaseline(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 internal fun shouldUseDynamicIncrementalRefresh(
     refresh: Boolean,
     incrementalRefreshEnabled: Boolean,

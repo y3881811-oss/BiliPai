@@ -43,6 +43,7 @@ internal data class HomeCoverPreloadWindow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val backward: Boolean = false,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -55,6 +56,9 @@ internal data class HomeCoverPreloadWindow(
 =======
     val backward: Boolean = false,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    val backward: Boolean = false,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 ) {
     /** 两个窗口都为空时，调用方可以直接跳过整条预取链路。 */
     val isEmpty: Boolean
@@ -88,6 +92,7 @@ private fun IntRange?.countInclusive(): Int {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
  * 由“上一次可见首项”和“本次可见首项”推导滚动方向。
  *
  * 首项变小说明内容在往上走（用户往下回滚），此时下一屏在可见区上方；
@@ -113,6 +118,8 @@ internal fun resolveHomeScrollDirection(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
  * 计算一次封面预取窗口。
  *
  * 决策顺序刻意固定，因为每一步的代价不同：
@@ -168,6 +175,7 @@ internal fun resolveHomeCoverPreloadWindow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     // 正在滚动但方向未知（首次布局 / 刚 settle）时按向下预取，这是信息流的主方向。
     val effectiveDirection = if (isScrolling && direction == HomeScrollDirection.IDLE) {
         HomeScrollDirection.FORWARD
@@ -187,6 +195,10 @@ internal fun resolveHomeCoverPreloadWindow(
     // 首次布局没有滚动方向时按向下预取。
     val isForward = direction != HomeScrollDirection.BACKWARD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    // 首次布局没有滚动方向时按向下预取。
+    val isForward = direction != HomeScrollDirection.BACKWARD
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val maxIndex = totalItemCount - 1
 
     val nearCandidate = if (isForward) {
@@ -255,6 +267,7 @@ internal fun resolveHomeCoverPreloadWindow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     return HomeCoverPreloadWindow(near = near, far = far)
 =======
     return HomeCoverPreloadWindow(near = near, far = far, backward = !isForward)
@@ -268,6 +281,9 @@ internal fun resolveHomeCoverPreloadWindow(
 =======
     return HomeCoverPreloadWindow(near = near, far = far, backward = !isForward)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    return HomeCoverPreloadWindow(near = near, far = far, backward = !isForward)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 }
 
 /**

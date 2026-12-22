@@ -25,6 +25,7 @@ import com.android.purebilibili.core.ui.wallpaper.WallpaperReadabilityProfile
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.wallpaper.resolveWallpaperBodyTintAlpha
 import com.android.purebilibili.core.ui.wallpaper.resolveWallpaperProtectionAlpha
 =======
@@ -36,6 +37,9 @@ import com.android.purebilibili.core.ui.wallpaper.resolveWallpaperBackdropOverla
 =======
 import com.android.purebilibili.core.ui.wallpaper.resolveWallpaperBackdropOverlaySpec
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import com.android.purebilibili.core.ui.wallpaper.resolveWallpaperBackdropOverlaySpec
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.feature.home.components.cards.LocalWallpaperPalette
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
@@ -48,6 +52,7 @@ import androidx.compose.ui.graphics.Color
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.graphics.luminance
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -57,6 +62,9 @@ import androidx.compose.ui.graphics.luminance
 =======
 import androidx.compose.ui.graphics.luminance
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+import androidx.compose.ui.graphics.luminance
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -95,6 +103,7 @@ internal fun DepthSyncedGlobalHomeWallpaperBackdrop(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isStaticWallpaper: Boolean? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -104,6 +113,9 @@ internal fun DepthSyncedGlobalHomeWallpaperBackdrop(
 =======
     isStaticWallpaper: Boolean? = null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    isStaticWallpaper: Boolean? = null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     modifier: Modifier = Modifier,
 ) {
     val phase = depthPhaseProvider()
@@ -153,6 +165,7 @@ internal fun DepthSyncedGlobalHomeWallpaperBackdrop(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             isStaticWallpaper = isStaticWallpaper,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -162,6 +175,9 @@ internal fun DepthSyncedGlobalHomeWallpaperBackdrop(
 =======
             isStaticWallpaper = isStaticWallpaper,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+            isStaticWallpaper = isStaticWallpaper,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             playbackPriority = -10,
         )
     }
@@ -179,6 +195,7 @@ internal fun HomeWallpaperBackdrop(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isStaticWallpaper: Boolean? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -188,6 +205,9 @@ internal fun HomeWallpaperBackdrop(
 =======
     isStaticWallpaper: Boolean? = null,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+    isStaticWallpaper: Boolean? = null,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     transformProvider: (() -> WallpaperTransform)? = null,
     playbackPriority: Int = 0,
     onMediaLoadState: (WallpaperMediaLoadState) -> Unit = {},
@@ -225,6 +245,7 @@ internal fun HomeWallpaperBackdrop(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val bodyAlpha = if (readability != null) resolveWallpaperBodyTintAlpha(appearance.baseBackgroundAlpha)
             else appearance.baseBackgroundAlpha
         val scrimAlpha = if (readability != null) appearance.scrimAlpha * 0.35f else appearance.scrimAlpha
@@ -236,6 +257,8 @@ internal fun HomeWallpaperBackdrop(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val isDarkTheme = baseColor.luminance() < 0.5f
         val overlaySpec = resolveWallpaperBackdropOverlaySpec(
             readability = readability,
@@ -249,11 +272,14 @@ internal fun HomeWallpaperBackdrop(
         )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val context = LocalContext.current
         val configuration = LocalConfiguration.current
         val density = LocalDensity.current
@@ -287,6 +313,7 @@ internal fun HomeWallpaperBackdrop(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val imageModifier = Modifier
             .fillMaxSize()
             .then(
@@ -304,6 +331,8 @@ internal fun HomeWallpaperBackdrop(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val resolvedStaticWallpaper = isStaticWallpaper
             ?: com.android.purebilibili.core.ui.wallpaper.rememberIsStaticWallpaper(wallpaperUri)
         // 静态壁纸在列表滚动时不会逐帧变更，不应订阅运行时模糊降级或退化为原图。
@@ -324,11 +353,14 @@ internal fun HomeWallpaperBackdrop(
                     Modifier.blur(effectiveBlurRadiusDp.dp)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 } else {
                     Modifier
                 }
@@ -350,6 +382,7 @@ internal fun HomeWallpaperBackdrop(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .background(baseColor.copy(alpha = bodyAlpha))
 =======
                 .background(baseColor.copy(alpha = overlaySpec.bodyAlpha))
@@ -360,10 +393,14 @@ internal fun HomeWallpaperBackdrop(
 =======
                 .background(baseColor.copy(alpha = overlaySpec.bodyAlpha))
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                .background(baseColor.copy(alpha = overlaySpec.bodyAlpha))
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         )
         Box(
             modifier = Modifier
                 .fillMaxSize()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -374,6 +411,8 @@ internal fun HomeWallpaperBackdrop(
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                 .background(MediaContrastPalette.Scrim.copy(alpha = overlaySpec.scrimAlpha))
         )
         if (overlaySpec.topScrimAlpha > 0.001f) {
@@ -394,11 +433,14 @@ internal fun HomeWallpaperBackdrop(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         Box(
             modifier = Modifier
                 .then(
@@ -415,6 +457,7 @@ internal fun HomeWallpaperBackdrop(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             baseColor.copy(alpha = bottomAlpha)
 =======
                             baseColor.copy(alpha = overlaySpec.bottomScrimAlpha)
@@ -425,6 +468,9 @@ internal fun HomeWallpaperBackdrop(
 =======
                             baseColor.copy(alpha = overlaySpec.bottomScrimAlpha)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                            baseColor.copy(alpha = overlaySpec.bottomScrimAlpha)
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         )
                     )
                 )

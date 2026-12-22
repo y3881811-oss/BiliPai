@@ -36,9 +36,12 @@ class JsonRuleAuthoringTest {
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val oversizedRegex = "a".repeat(RuleRegexBudget.MAX_PATTERN_LENGTH + 1)
         assertFailsWith<IllegalArgumentException> {
             JsonPluginManager.parsePluginSource(source.replace("纪录片$", oversizedRegex))
@@ -58,9 +61,12 @@ class JsonRuleAuthoringTest {
             JsonPluginManager.parsePluginSource("""{"id":"many","name":"过多","type":"danmaku","rules":[$tooManyRules]}""")
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val plugin = JsonPluginManager.parsePluginSource(source)
         assertFails { previewJsonRules(plugin, """[{"content":"弹幕不是视频样例"}]""") }
     }

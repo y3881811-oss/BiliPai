@@ -13,15 +13,19 @@ import com.android.purebilibili.feature.video.ui.section.UpInfoSection
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import com.android.purebilibili.core.store.VideoDetailSettingsCache
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeout
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -29,6 +33,8 @@ import kotlinx.coroutines.withTimeout
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Rule
@@ -48,12 +54,15 @@ class FollowButtonVisibilityUiRegressionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         runBlocking { SettingsManager.setShowVideoFollowButton(context, false) }
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val settings = runBlocking {
             SettingsManager.setShowVideoFollowButton(context, false)
             withTimeout(5_000) {
@@ -62,11 +71,14 @@ class FollowButtonVisibilityUiRegressionTest {
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
         composeTestRule.setContent {
             MaterialTheme {
@@ -74,6 +86,7 @@ class FollowButtonVisibilityUiRegressionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     showFollowButton = settings.showFollowButton,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -83,6 +96,9 @@ class FollowButtonVisibilityUiRegressionTest {
 =======
                     showFollowButton = settings.showFollowButton,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
+=======
+                    showFollowButton = settings.showFollowButton,
+>>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                     info = ViewInfo(
                         bvid = "BV_TEST",
                         owner = Owner(mid = 1L, name = "测试UP主")
