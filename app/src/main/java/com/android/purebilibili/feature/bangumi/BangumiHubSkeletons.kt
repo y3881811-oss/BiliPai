@@ -37,6 +37,7 @@ internal fun BangumiPosterSkeletonItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
@@ -51,6 +52,8 @@ internal fun BangumiPosterSkeletonItem(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val gateModifier: Modifier
     val color: () -> Color
     if (blockColor != null) {
@@ -68,6 +71,7 @@ internal fun BangumiPosterSkeletonItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -77,6 +81,8 @@ internal fun BangumiPosterSkeletonItem(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         ContentSkeletonBlock(
             color = color,
             shape = AppShapes.container(ContainerLevel.Chip),
@@ -112,6 +118,7 @@ internal fun BangumiPosterSkeletonRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
@@ -127,6 +134,8 @@ internal fun BangumiPosterSkeletonRow(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val gateModifier: Modifier
     val color: () -> Color
     if (blockColor != null) {
@@ -145,6 +154,7 @@ internal fun BangumiPosterSkeletonRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -154,10 +164,13 @@ internal fun BangumiPosterSkeletonRow(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         contentPadding = PaddingValues(horizontal = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         userScrollEnabled = false,
     ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -173,11 +186,14 @@ internal fun BangumiPosterSkeletonRow(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         items(
             items = List(itemCount.coerceAtLeast(0)) { it },
             key = { "bangumi_poster_row_skeleton_$it" },
             contentType = { "bangumi_poster_row_skeleton" },
         ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -191,6 +207,8 @@ internal fun BangumiPosterSkeletonRow(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             BangumiPosterSkeletonItem(
                 modifier = Modifier.width(104.dp),
                 blockColor = color,
@@ -322,6 +340,7 @@ internal fun BangumiFollowManagerSkeleton(modifier: Modifier = Modifier) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         items(6, key = { "bangumi_follow_manager_skeleton_$it" }) {
 =======
 =======
@@ -332,11 +351,14 @@ internal fun BangumiFollowManagerSkeleton(modifier: Modifier = Modifier) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         items(
             count = 6,
             key = { "bangumi_follow_manager_skeleton_$it" },
             contentType = { "bangumi_follow_manager_skeleton" },
         ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -350,6 +372,8 @@ internal fun BangumiFollowManagerSkeleton(modifier: Modifier = Modifier) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

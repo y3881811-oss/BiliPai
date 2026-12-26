@@ -23,6 +23,7 @@ class DynamicNeutralUiStructureTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun `dynamic cards consume neutral surface values without vendor branching`() {
         val source = File(sourceRoot, "components/DynamicComponents.kt").readText()
 
@@ -34,6 +35,8 @@ class DynamicNeutralUiStructureTest {
     }
 
     @Test
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun `dynamic overlays use neutral dialog and sheet entry points`() {
         val cardSource = File(sourceRoot, "components/DynamicCard.kt").readText()
         val commentSource = File(sourceRoot, "components/DynamicCommentSheet.kt").readText()
@@ -64,21 +67,32 @@ class DynamicNeutralUiStructureTest {
         val actionSource = File(sourceRoot, "components/ActionButton.kt").readText()
         val cardSource = File(sourceRoot, "components/DynamicCard.kt").readText()
 
+<<<<<<< HEAD
         assertTrue(actionSource.contains("rememberAppShareIcon()"))
         assertTrue(actionSource.contains("Icons.Outlined.ChatBubbleOutline"))
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertTrue(actionSource.contains("rememberAppLikeIcon()"))
         assertTrue(actionSource.contains("rememberAppLikeFilledIcon()"))
         assertFalse(cardSource.contains("icon = io.github.alexzhirkevich.cupertino"))
     }
 
     @Test
+<<<<<<< HEAD
     fun `dynamic native action buttons reserve width for complete labels`() {
+=======
+    fun `dynamic native action buttons reserve width and minimum touch targets`() {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val actionSource = File(sourceRoot, "components/ActionButton.kt").readText()
 
         assertTrue(actionSource.contains("insideMargin = PaddingValues("))
         assertTrue(actionSource.contains("horizontal = AppSpacingTokens.Small"))
+<<<<<<< HEAD
         assertTrue(actionSource.contains("useFilledShell = !isComment && LocalAppUiStyle.current != AppUiStyle.MATERIAL3"))
         assertTrue(actionSource.contains("if (isForward && LocalAppUiStyle.current == AppUiStyle.MIUIX)"))
+=======
+        assertTrue(actionSource.contains("AppChromeSizeTokens.MinimumTouchTarget"))
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertFalse(actionSource.contains("FilledTonalButton("))
         assertFalse(actionSource.contains("shape = AppShapes.container(ContainerLevel.Card)"))
     }

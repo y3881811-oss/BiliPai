@@ -309,6 +309,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w12_live_block_image_only_danmaku">Block emoticon-only danmaku</string>
     <string name="w12_live_block_image_only_danmaku_summary">Hide messages made only of emoticons. Messages with text and emoticons stay visible.</string>
@@ -325,6 +326,10 @@
     <string name="w12_live_block_image_only_danmaku">Block emoticon-only danmaku</string>
     <string name="w12_live_block_image_only_danmaku_summary">Hide messages made only of emoticons. Messages with text and emoticons stay visible.</string>
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    <string name="w12_live_block_image_only_danmaku">Block emoticon-only danmaku</string>
+    <string name="w12_live_block_image_only_danmaku_summary">Hide messages made only of emoticons. Messages with text and emoticons stay visible.</string>
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     <string name="w12_live_global_block">Global Blocking</string>
     <string name="w12_live_block_enabled">Blocking enabled</string>
     <string name="w12_live_block_disabled">Blocking disabled</string>
@@ -676,6 +681,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w12_pgm_now_playing_label">Now playing:</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -688,6 +694,9 @@
 =======
     <string name="w12_pgm_now_playing_label">Now playing:</string>
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    <string name="w12_pgm_now_playing_label">Now playing:</string>
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     <string name="w12_pgm_can_preview">Preview</string>
     <string name="w12_pgm_purchased">Purchased</string>
     <string name="w12_pgm_buy_to_watch">Purchase required</string>

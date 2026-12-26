@@ -47,6 +47,7 @@ import com.android.purebilibili.core.ui.AppDialogAction
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
 import com.android.purebilibili.core.ui.LocalSystemReduceMotion
 =======
@@ -57,6 +58,8 @@ import com.android.purebilibili.core.ui.LocalSystemReduceMotion
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.resolveAppContentDialogLayoutPolicy
 import com.android.purebilibili.core.ui.rememberDecorativeAnimationGate
@@ -90,6 +93,7 @@ internal fun LiveSuperChatStrip(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val countdownGate = rememberDecorativeAnimationGate()
     val showProgress = !persistent && LocalComponentMotionEnabled.current && !LocalSystemReduceMotion.current
 =======
@@ -99,11 +103,14 @@ internal fun LiveSuperChatStrip(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val countdownGate = rememberDecorativeAnimationGate(
         respectComponentMotion = false,
         respectSystemReduceMotion = false,
     )
     val showProgress = !persistent
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -114,6 +121,8 @@ internal fun LiveSuperChatStrip(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val ticking = countdownEnabled && showProgress && countdownGate.active
     val nowEpochSeconds = remember { mutableLongStateOf(System.currentTimeMillis() / 1_000L) }
     LaunchedEffect(ticking) {
@@ -140,6 +149,7 @@ internal fun LiveSuperChatStrip(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val duration = resolveLiveSuperChatDurationSec(item.superChatDuration).toFloat()
 =======
 =======
@@ -148,10 +158,13 @@ internal fun LiveSuperChatStrip(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val duration = resolveLiveSuperChatDurationSec(
                     item.superChatDuration,
                     item.superChatPrice,
                 ).toFloat()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -162,6 +175,8 @@ internal fun LiveSuperChatStrip(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 LiveSuperChatBadge(
                     item = item,
                     opacity = opacity,
@@ -204,6 +219,7 @@ internal fun LiveSuperChatStrip(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     remainingSeconds = remainingSeconds,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -216,6 +232,9 @@ internal fun LiveSuperChatStrip(
 =======
                     remainingSeconds = remainingSeconds,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    remainingSeconds = remainingSeconds,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     onExpired = dismiss,
                     onUserClick = {
                         dismiss()

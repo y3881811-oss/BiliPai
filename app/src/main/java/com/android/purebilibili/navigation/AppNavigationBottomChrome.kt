@@ -11,7 +11,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
+=======
+import androidx.compose.foundation.layout.navigationBars
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -317,6 +321,7 @@ internal fun AppNavigationBottomBarDock(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -324,6 +329,8 @@ internal fun AppNavigationBottomBarDock(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 // 联动播放条退场时仍会保留上一帧的内容，直到槽位真正移除。
                                 if (nowPlayingGlassEnabled && !bottomBarHomeSettings.bottomDockGlassEnabled &&
                                     !isBottomBarBlurEnabled && bottomBarBackdrop != null
@@ -339,6 +346,7 @@ internal fun AppNavigationBottomBarDock(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -346,6 +354,8 @@ internal fun AppNavigationBottomBarDock(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 val playbackManager = miniPlayerManager ?: MiniPlayerManager.getInstance(context)
                                 AudioNowPlayingBar(
                                     state = AudioNowPlayingBarState(
@@ -640,7 +650,11 @@ internal fun AppNavigationIndependentAudioNowPlayingHost(
                     Modifier
                         .windowInsetsPadding(
                             verticalPhoneDockProtectedEdges().only(WindowInsetsSides.Horizontal)
+<<<<<<< HEAD
                                 .union(WindowInsets.navigationBarsIgnoringVisibility.only(WindowInsetsSides.Bottom)),
+=======
+                                .union(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         )
                         .fillMaxWidth()
                         .onPlaced { playbackHostRootX = it.positionInRoot().x }

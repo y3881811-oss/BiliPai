@@ -1,12 +1,16 @@
 package com.android.purebilibili.core.ui.blur
 
 import java.io.File
+<<<<<<< HEAD
 import org.junit.Assert.assertFalse
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ChromeBackdropReadinessStructureTest {
     @Test
+<<<<<<< HEAD
     fun scaffoldWarmsDuringSkeletonsWithoutExposingAnUnrecordedSource() {
         val source = source("core/ui/ImmersiveAppScaffold.kt")
         assertTrue(source.contains("if (progressive) rememberChromeBackdropSource()"))
@@ -36,6 +40,8 @@ class ChromeBackdropReadinessStructureTest {
     }
 
     @Test
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun inboxAndEveryMessageFeedSuspendCaptureDuringSkeletonLoading() {
         listOf("InboxScreen", "feed/AtMeScreen", "feed/LikeMeScreen", "feed/ReplyMeScreen", "feed/SystemNoticeScreen")
             .forEach { screen ->

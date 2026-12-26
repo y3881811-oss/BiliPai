@@ -5,6 +5,7 @@ import android.content.Context
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.datastore.preferences.core.Preferences
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -17,6 +18,9 @@ import androidx.datastore.preferences.core.Preferences
 =======
 import androidx.datastore.preferences.core.Preferences
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.datastore.preferences.core.Preferences
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
@@ -67,6 +71,7 @@ internal enum class PlayerMenuStore(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun configuration(context: Context) = context.settingsDataStore.data.map { preferences ->
 =======
     fun configuration(context: Context) = context.settingsDataStore.data.map(::readConfiguration)
@@ -88,6 +93,11 @@ internal enum class PlayerMenuStore(
 
     internal fun readConfiguration(preferences: Preferences): PlayerMenuConfiguration =
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    fun configuration(context: Context) = context.settingsDataStore.data.map(::readConfiguration)
+
+    internal fun readConfiguration(preferences: Preferences): PlayerMenuConfiguration =
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         PlayerMenuConfiguration(
             order = preferences[orderKey]?.split(',').orEmpty(),
             hidden = preferences[hiddenKey] ?: defaultHidden,
@@ -102,6 +112,7 @@ internal enum class PlayerMenuStore(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -111,6 +122,8 @@ internal enum class PlayerMenuStore(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     suspend fun save(context: Context, configuration: PlayerMenuConfiguration) {
         context.settingsDataStore.edit { preferences ->

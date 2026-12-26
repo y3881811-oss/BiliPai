@@ -3,6 +3,10 @@ package com.android.purebilibili.feature.dynamic
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.store.SettingsManager
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppContentWidthTokens
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.util.FormatUtils
 import kotlin.math.roundToInt
 
@@ -11,7 +15,11 @@ internal enum class DynamicVideoCardLayoutMode {
     HORIZONTAL
 }
 
+<<<<<<< HEAD
 internal fun resolveDynamicFeedMaxWidth(): Dp = 480.dp
+=======
+internal fun resolveDynamicFeedMaxWidth(): Dp = AppContentWidthTokens.DynamicDetailMaxWidth
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 internal fun resolveDynamicTimelineMaxWidth(): Dp = 1840.dp
 
@@ -92,19 +100,25 @@ internal const val DYNAMIC_SIDEBAR_FLING_VELOCITY_MULTIPLIER = 0.70f
 
 internal fun shouldAnimateSidebarItemCascade(
 <<<<<<< HEAD
+<<<<<<< HEAD
     index: Int,
     hasScrolled: Boolean,
     initialEntranceActive: Boolean
 ): Boolean {
     return initialEntranceActive && !hasScrolled && index < DYNAMIC_SIDEBAR_MAX_CASCADE_ITEMS
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     @Suppress("UNUSED_PARAMETER") index: Int,
     @Suppress("UNUSED_PARAMETER") hasScrolled: Boolean,
     @Suppress("UNUSED_PARAMETER") initialEntranceActive: Boolean
 ): Boolean {
     // 首次进入动态侧边栏直接呈现后台排好序的结果，不再播放瀑布/排序入场动画。
     return false
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 internal fun resolveDynamicSidebarBeyondBoundsItemCount(

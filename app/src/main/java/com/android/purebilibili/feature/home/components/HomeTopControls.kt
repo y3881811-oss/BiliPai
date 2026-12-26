@@ -157,6 +157,7 @@ internal fun HomeTopUnreadBadge(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             tapToCopyEnabled = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -169,6 +170,9 @@ internal fun HomeTopUnreadBadge(
 =======
             tapToCopyEnabled = false,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            tapToCopyEnabled = false,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             color = OpticalContrastPalette.Highlight,
             fontSize = MaterialTheme.typography.labelSmall.fontSize,
             lineHeight = MaterialTheme.typography.labelSmall.lineHeight,

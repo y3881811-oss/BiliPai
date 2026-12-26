@@ -162,6 +162,7 @@ internal fun resolveDynamicUpPanelUsers(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     selfFace: String
 =======
     selfFace: String,
@@ -183,12 +184,18 @@ internal fun resolveDynamicUpPanelUsers(
     hiddenUserIds: Set<Long>,
     showHidden: Boolean,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    selfFace: String,
+    hiddenUserIds: Set<Long>,
+    showHidden: Boolean,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ): List<SidebarUser> {
     val allItem = SidebarUser(
         uid = DYNAMIC_UP_PANEL_ALL_UID,
         name = w11DynStr(R.string.w11_all_dynamics, "全部动态"),
         face = ""
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -205,6 +212,8 @@ internal fun resolveDynamicUpPanelUsers(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     // “我”在关注列表过滤后单独插入，仍需遵守当前账号的隐藏设置。
     val selfHidden = selfUid in hiddenUserIds
     val selfItem = selfUid.takeIf { it > 0L && (showHidden || !selfHidden) }?.let { uid ->
@@ -216,6 +225,7 @@ internal fun resolveDynamicUpPanelUsers(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -223,6 +233,8 @@ internal fun resolveDynamicUpPanelUsers(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
     val rest = users.filterNot { user ->
@@ -271,6 +283,15 @@ internal fun sortDynamicFollowedUsers(
         .sortedWith(comparator)
 }
 
+<<<<<<< HEAD
+=======
+internal fun resolveSortAnchorUpdateMidsAfterClear(
+    currentAnchors: Set<Long>,
+    clearedMid: Long,
+    sinkOnClear: Boolean,
+): Set<Long> = if (sinkOnClear) currentAnchors - clearedMid else currentAnchors
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun isDynamicUpPanelAllShortcut(uid: Long?): Boolean {
     return uid == DYNAMIC_UP_PANEL_ALL_UID
 }
@@ -283,6 +304,7 @@ internal fun isDynamicUpPanelShortcut(uid: Long, selfUid: Long): Boolean {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -290,6 +312,8 @@ internal fun isDynamicUpPanelShortcut(uid: Long, selfUid: Long): Boolean {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal enum class DynamicUpPanelMenu(val canHide: Boolean, val canPin: Boolean) {
     NONE(canHide = false, canPin = false),
     HIDE_ONLY(canHide = true, canPin = false),
@@ -305,6 +329,7 @@ internal fun resolveDynamicUpPanelMenu(uid: Long, selfUid: Long): DynamicUpPanel
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -312,6 +337,8 @@ internal fun resolveDynamicUpPanelMenu(uid: Long, selfUid: Long): DynamicUpPanel
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun isDynamicUpPanelItemSelected(
     selectedUserId: Long?,
     itemUid: Long
@@ -921,6 +948,7 @@ internal fun resolveDynamicFeedStateAfterFailure(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 /**
  * 合并服务端未读 UP 集合与本会话已读集合：
  * - 已读 UP 在服务端仍返回未读且无更新动态时继续隐藏红点，避免下拉刷新后红点复现；
@@ -952,6 +980,8 @@ internal fun reconcileDynamicUplistUpdateMids(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal data class DynamicPostMark(val id: String, val pubTs: Long) {
     fun isNewerThan(other: DynamicPostMark): Boolean {
         if (id == other.id) return false
@@ -1058,6 +1088,7 @@ internal fun resolveDisplayedDynamicUplistUpdateMids(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1065,3 +1096,5 @@ internal fun resolveDisplayedDynamicUplistUpdateMids(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b

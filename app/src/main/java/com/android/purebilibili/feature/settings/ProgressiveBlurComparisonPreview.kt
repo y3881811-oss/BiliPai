@@ -33,6 +33,7 @@ import androidx.compose.ui.draw.clip
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.layout.onVisibilityChanged
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -45,6 +46,9 @@ import androidx.compose.ui.layout.onVisibilityChanged
 =======
 import androidx.compose.ui.layout.onVisibilityChanged
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.ui.layout.onVisibilityChanged
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
@@ -80,6 +84,7 @@ internal fun ProgressiveBlurComparisonPreviewEntry(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     var open by rememberSaveable { mutableStateOf(false) }
     val description = stringResource(R.string.preview_blur_compare_title)
     AppIconButton(
@@ -91,10 +96,13 @@ internal fun ProgressiveBlurComparisonPreviewEntry(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     var comparisonVisible by rememberSaveable { mutableStateOf(false) }
     val description = stringResource(R.string.preview_blur_compare_title)
     AppIconButton(
         onClick = { comparisonVisible = true },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -105,6 +113,8 @@ internal fun ProgressiveBlurComparisonPreviewEntry(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         modifier = modifier
             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             .semantics { contentDescription = description },
@@ -116,6 +126,7 @@ internal fun ProgressiveBlurComparisonPreviewEntry(
             modifier = Modifier.size(20.dp),
         )
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -138,10 +149,15 @@ internal fun ProgressiveBlurComparisonPreviewEntry(
     if (comparisonVisible) {
         ProgressiveBlurComparisonDialog(advancedSettings, onDismiss = { comparisonVisible = false })
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    if (comparisonVisible) {
+        ProgressiveBlurComparisonDialog(advancedSettings, onDismiss = { comparisonVisible = false })
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 }
 
 @Composable
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -159,11 +175,15 @@ internal fun ProgressiveBlurComparisonDialog(
 =======
 internal fun ProgressiveBlurComparisonDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+internal fun ProgressiveBlurComparisonDialog(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     advancedSettings: LiquidGlassAdvancedSettings,
     onDismiss: () -> Unit,
 ) {
     val scrollPosition = remember { mutableFloatStateOf(0.35f) }
     val positionProvider = remember { { scrollPosition.floatValue } }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -176,10 +196,13 @@ internal fun ProgressiveBlurComparisonDialog(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     var strength by rememberSaveable { mutableFloatStateOf(0.5f) }
     val tuning = remember(advancedSettings, strength) {
         resolveLiquidGlassTuning(0.5f, advancedSettings.copy(progressiveBlurRadius = strength))
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -190,6 +213,8 @@ internal fun ProgressiveBlurComparisonDialog(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val gradient = remember(tuning) {
         ProgressiveBlur.Top.copy(
             startFraction = tuning.progressiveBlurStartFraction,
@@ -214,6 +239,7 @@ internal fun ProgressiveBlurComparisonDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -221,6 +247,8 @@ internal fun ProgressiveBlurComparisonDialog(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val strengthLabel = stringResource(R.string.blur_sample_strength)
                 AppText(strengthLabel, style = MaterialTheme.typography.labelMedium)
                 AppSegmentedControl(
@@ -235,6 +263,7 @@ internal fun ProgressiveBlurComparisonDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -242,10 +271,13 @@ internal fun ProgressiveBlurComparisonDialog(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
                     if (maxWidth >= 480.dp) {
                         val panelWidth = (maxWidth - 12.dp) / 2
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -264,6 +296,8 @@ internal fun ProgressiveBlurComparisonDialog(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             ProgressiveBlurComparisonPanel(false, radius, gradient, positionProvider, Modifier.width(panelWidth))
                             ProgressiveBlurComparisonPanel(true, radius, gradient, positionProvider, Modifier.width(panelWidth))
                         }
@@ -274,6 +308,7 @@ internal fun ProgressiveBlurComparisonDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -281,6 +316,8 @@ internal fun ProgressiveBlurComparisonDialog(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         }
                     }
                 }
@@ -319,6 +356,7 @@ private fun ProgressiveBlurComparisonPanel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val source = if (!official) rememberChromeBackdropSource() else null
     val supported = if (official) isOfficialProgressiveBlurSupported() else Build.VERSION.SDK_INT >= 33
     val platformVersionTooLow = official && (Build.VERSION.SDK_INT < 36 ||
@@ -331,10 +369,13 @@ private fun ProgressiveBlurComparisonPanel(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val supported = if (official) isOfficialProgressiveBlurSupported() else Build.VERSION.SDK_INT >= 33
     val platformVersionTooLow = official && (Build.VERSION.SDK_INT < 36 ||
         Build.VERSION.SDK_INT_FULL < OFFICIAL_BACKDROP_MIN_FULL_SDK)
     var visible by remember { mutableStateOf(true) }
+<<<<<<< HEAD
     val active = visible && com.android.purebilibili.core.ui.rememberVisualWorkActive() &&
         com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current &&
         !com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
@@ -351,6 +392,15 @@ private fun ProgressiveBlurComparisonPanel(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val active = visible && com.android.purebilibili.core.ui.blur.LocalProgressiveBackdropExposed.current &&
+        !com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
+    val source = if (!official && supported && active && radius > 0.001f) {
+        rememberChromeBackdropSource(progressiveTopBlur = true)
+    } else null
+    val effect = when {
+        !active -> null
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         !supported -> null
         radius <= 0.001f -> Modifier
         official -> rememberOfficialProgressiveTopBlur(RectangleShape, radius, gradient)
@@ -375,6 +425,7 @@ private fun ProgressiveBlurComparisonPanel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 .onVisibilityChanged(minFractionVisible = 0f) { visible = it }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -387,6 +438,9 @@ private fun ProgressiveBlurComparisonPanel(
 =======
                 .onVisibilityChanged(minFractionVisible = 0f) { visible = it }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                .onVisibilityChanged(minFractionVisible = 0f) { visible = it }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 .clip(RoundedCornerShape(16.dp))
                 .background(MaterialTheme.colorScheme.surfaceVariant)
                 .semantics { contentDescription = label },
@@ -398,7 +452,11 @@ private fun ProgressiveBlurComparisonPanel(
                     accent = accent,
                     modifier = Modifier.fillMaxSize().then(source?.modifier ?: Modifier),
                 )
+<<<<<<< HEAD
                 if (source == null || source.isReady) {
+=======
+                if (source == null || source.canDrawTopChrome) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -418,6 +476,7 @@ private fun ProgressiveBlurComparisonPanel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     if (platformVersionTooLow) {
 =======
                     if (!active) stringResource(R.string.settings_preview_paused) else if (platformVersionTooLow) {
@@ -431,6 +490,9 @@ private fun ProgressiveBlurComparisonPanel(
 =======
                     if (!active) stringResource(R.string.settings_preview_paused) else if (platformVersionTooLow) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    if (!active) stringResource(R.string.settings_preview_paused) else if (platformVersionTooLow) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         val currentApi = if (Build.VERSION.SDK_INT >= 36) {
                             val full = Build.VERSION.SDK_INT_FULL
                             "${full / 100_000}.${full % 100_000}"

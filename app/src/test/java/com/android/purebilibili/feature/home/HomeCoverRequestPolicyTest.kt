@@ -18,6 +18,7 @@ class HomeCoverRequestPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("${video.pic}@640w.webp", source.url)
 =======
         assertEquals("${video.pic}@640w_400h_1c.webp", source.url)
@@ -31,6 +32,9 @@ class HomeCoverRequestPolicyTest {
 =======
         assertEquals("${video.pic}@640w_400h_1c.webp", source.url)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        assertEquals("${video.pic}@640w_400h_1c.webp", source.url)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertEquals(resolveVideoCardCoverCacheKey(video, false, spec), source.cacheKey)
         assertTrue(source.cacheKey.endsWith("source_640x400"))
     }
@@ -90,17 +94,26 @@ class HomeCoverRequestPolicyTest {
     fun `each frame uses its own decode size and shares the proportional data saver thumbnail`() {
         val url = "https://i0.hdslb.com/bfs/archive/cover.jpg"
         val cases = listOf(
+<<<<<<< HEAD
             HOME_FEED_FULL_COVER_ASPECT_RATIO to 135,
             HOME_FEED_OFFICIAL_COVER_ASPECT_RATIO to 180,
             HOME_FEED_BILIPAI_COVER_ASPECT_RATIO to 150,
         )
         val cacheKeys = cases.map { (ratio, height) ->
+=======
+            Triple(HOME_FEED_FULL_COVER_ASPECT_RATIO, 135, false),
+            Triple(HOME_FEED_OFFICIAL_COVER_ASPECT_RATIO, 180, true),
+            Triple(HOME_FEED_BILIPAI_COVER_ASPECT_RATIO, 150, true),
+        )
+        val cacheKeys = cases.map { (ratio, height, expectCrop) ->
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val spec = resolveHomeCoverRequestSpec(
                 cardWidthDp = 600f,
                 density = 4f,
                 useLowQualityCover = true,
                 coverAspectRatio = ratio,
             )
+<<<<<<< HEAD
             assertEquals(HomeCoverRequestSpec(240, height), spec)
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -119,6 +132,23 @@ class HomeCoverRequestPolicyTest {
 =======
             assertEquals("$url@240w_${height}h_1c.webp", spec.resolveUrl(url))
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            assertEquals(
+                HomeCoverRequestSpec(
+                    widthPx = 240,
+                    heightPx = height,
+                    preferOfficial43Cover = isOfficialFourByThreeCoverRatio(ratio),
+                    crop = expectCrop,
+                ),
+                spec,
+            )
+            val expectedUrl = if (expectCrop) {
+                "$url@240w_${height}h_1c.webp"
+            } else {
+                "$url@240w_${height}h.webp"
+            }
+            assertEquals(expectedUrl, spec.resolveUrl(url))
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             spec.cacheKeySuffix
         }
         assertEquals(cases.size, cacheKeys.toSet().size)

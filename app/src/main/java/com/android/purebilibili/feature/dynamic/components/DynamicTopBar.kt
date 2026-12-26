@@ -12,6 +12,7 @@ import com.android.purebilibili.core.ui.AppSurfaceTokens
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -24,6 +25,9 @@ import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
 =======
 import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.globalWallpaperAwareChromeColor
 
 import androidx.compose.animation.AnimatedVisibility
@@ -164,6 +168,7 @@ fun DynamicTopBarWithTabs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     BiliPaiImmersiveTopBar(
         backdrop = dockBackdrop,
         enabled = isProgressiveBlurActive,
@@ -179,6 +184,8 @@ fun DynamicTopBarWithTabs(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val headerBlurActive = headerBlurEnabled && hazeState?.let { recoverableBlurEnabled(it) } == true
     BiliPaiImmersiveTopBar(
         backdrop = dockBackdrop,
@@ -190,6 +197,7 @@ fun DynamicTopBarWithTabs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -197,6 +205,8 @@ fun DynamicTopBarWithTabs(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             AppSurfaceTokens.cardContainer().copy(alpha = AppSurfaceTokens.FrostedScrimAlpha)
         } else Color.Transparent,
         surfaceColor = globalWallpaperAwareChromeColor(MaterialTheme.colorScheme.background),
@@ -204,6 +214,7 @@ fun DynamicTopBarWithTabs(
         // 顶栏自身渐进模糊效果保持不变，仅收敛其向下延伸。
         extendBelowBounds = false,
         modifier = modifier.then(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -221,6 +232,9 @@ fun DynamicTopBarWithTabs(
 =======
             if (headerBlurActive && hazeState != null) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            if (headerBlurActive && hazeState != null) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 Modifier
                     .unifiedBlur(hazeState = hazeState, surfaceType = BlurSurfaceType.HEADER)
                     .background(AppSurfaceTokens.cardContainer().copy(alpha = AppSurfaceTokens.FrostedScrimAlpha))
@@ -247,6 +261,7 @@ fun DynamicTopBarWithTabs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             val tabOptions = remember(tabs) {
                 tabs.mapIndexed { index, label -> AppSegmentOption(index, label) }
@@ -272,10 +287,16 @@ fun DynamicTopBarWithTabs(
                 tabs.mapIndexed { index, label -> AppSegmentOption(index, label) }
             }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            val tabOptions = remember(tabs) {
+                tabs.mapIndexed { index, label -> AppSegmentOption(index, label) }
+            }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             AppThemeAdaptiveTabRow(
                 // Glass indicator fills the measured slot; native geometry keeps its defaults.
                 liquidGlassAdaptIndicatorToLabel = !com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled,
                 role = com.android.purebilibili.core.ui.components.AppTabRowRole.PRIMARY,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -297,6 +318,9 @@ fun DynamicTopBarWithTabs(
 =======
                 options = tabOptions,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                options = tabOptions,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 selectedValue = selectedTab,
                 onSelectionChange = onTabSelected,
                 modifier = Modifier.weight(1f).height(tabHeight),

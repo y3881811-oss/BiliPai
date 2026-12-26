@@ -6,17 +6,28 @@ import com.android.purebilibili.data.model.response.FavFolder
 import androidx.compose.runtime.MutableState
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
+<<<<<<< HEAD
 import com.android.purebilibili.navigation.tabIndicatorPosition
+=======
+import com.android.purebilibili.navigation.isTabSelectionInProgress
+import com.android.purebilibili.navigation.tabIndicatorPosition
+import com.android.purebilibili.navigation.tabSelectedPage
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.feature.home.effectiveGridColumnCountForWindow
 import com.android.purebilibili.feature.home.effectiveGridColumnCountCompact
 import com.android.purebilibili.feature.home.gridColumnPinchEnabled
 import com.android.purebilibili.core.ui.common.verticalPriorityHorizontalPagerSwipe
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.navigation3.pageFreeDragNestedScroll
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.components.appActionWithFeedback
 
 import com.android.purebilibili.core.ui.components.wallpaperMediaCardSurface
 import com.android.purebilibili.core.ui.adaptive.adaptiveCardHoverEffect
 import com.android.purebilibili.core.ui.adaptive.onSecondaryClick
 import com.android.purebilibili.core.ui.AppContentColors
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -33,10 +44,14 @@ import com.android.purebilibili.core.ui.rememberPlatformIcon
 =======
 import com.android.purebilibili.core.ui.rememberPlatformIcon
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.rememberPlatformIcon
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.clipRect
 import com.android.purebilibili.navigation.animatePagerSelection
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -58,6 +73,10 @@ import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
 import com.android.purebilibili.core.ui.components.asyncStaggeredItemMotion
 import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.components.asyncStaggeredItemMotion
+import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.feature.home.GridPinchColumnHudPill
 import com.android.purebilibili.feature.common.ListLoadError
 import com.android.purebilibili.feature.download.BatchDownloadReportDialog
@@ -119,6 +138,10 @@ import androidx.compose.ui.platform.LocalDensity // [New]
 import androidx.compose.ui.zIndex // [New]
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned // [New]
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.layout.onPlaced
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.store.SettingsManager // [New]
 import com.android.purebilibili.core.store.CommonListHeaderCollapseMode
 import com.android.purebilibili.core.store.HomeDurationStyle
@@ -172,6 +195,7 @@ import androidx.compose.material.icons.outlined.Download
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material.icons.outlined.Sort
 =======
 import androidx.compose.material.icons.outlined.ArrowDownward
@@ -189,6 +213,10 @@ import androidx.compose.material.icons.outlined.ArrowUpward
 import androidx.compose.material.icons.outlined.ArrowDownward
 import androidx.compose.material.icons.outlined.ArrowUpward
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.material.icons.outlined.ArrowDownward
+import androidx.compose.material.icons.outlined.ArrowUpward
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
@@ -201,6 +229,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.key
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -251,6 +283,7 @@ import com.android.purebilibili.core.ui.LocalSharedTransitionScope
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.navigation3.rememberSystemWindowNavigationControl
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -263,6 +296,9 @@ import com.android.purebilibili.navigation3.rememberSystemWindowNavigationContro
 =======
 import com.android.purebilibili.navigation3.rememberSystemWindowNavigationControl
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.navigation3.rememberSystemWindowNavigationControl
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.LocalSharedTransitionEnabled
 import com.android.purebilibili.core.ui.rememberAppBackIcon
 import com.android.purebilibili.core.ui.blur.recoverableBlurEnabled
@@ -273,6 +309,7 @@ import com.android.purebilibili.core.ui.rememberAppFolderIcon
 import com.android.purebilibili.core.ui.rememberAppHeadphonesIcon
 import com.android.purebilibili.core.ui.transition.BiliPaiSharedElementKey
 import com.android.purebilibili.core.util.FormatUtils
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -294,6 +331,9 @@ import com.android.purebilibili.core.ui.skeleton.ContentVideoGridItemSkeleton
 =======
 import com.android.purebilibili.core.ui.skeleton.ContentVideoGridItemSkeleton
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.skeleton.ContentVideoGridItemSkeleton
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.util.CardPositionManager
 import com.android.purebilibili.feature.home.components.cards.ElegantVideoCard
 import com.android.purebilibili.core.util.LocalWindowSizeClass
@@ -326,6 +366,7 @@ import com.android.purebilibili.core.ui.components.showOrToast
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -338,6 +379,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 internal enum class FavoriteContentMode {
     BASE_LIST,
@@ -505,6 +549,7 @@ fun CommonListScreen(
     val columns = pinchListColumns
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val configuration = LocalConfiguration.current
     val commonListViewportWidthPx = with(density) {
         configuration.screenWidthDp.dp.roundToPx()
@@ -518,6 +563,8 @@ fun CommonListScreen(
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val paneWidthDp = windowSizeClass.widthDp
     val commonListViewportWidthPx = with(density) {
         paneWidthDp.roundToPx()
@@ -529,9 +576,12 @@ fun CommonListScreen(
             widthSizeClass = windowSizeClass.widthSizeClass,
             contentWidthDp = paneWidthDp.value.toInt(),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
     val pinchToZoomColumnsEnabled = homeSettings.gridColumnPinchEnabled
@@ -600,6 +650,17 @@ fun CommonListScreen(
         ?: androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     val historyDeleteSession by historyViewModel?.deleteSession?.collectAsStateWithLifecycle()
         ?: androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<HistoryDeleteSession?>(null) }
+<<<<<<< HEAD
+=======
+    val historyEntryVisible = top.yukonga.miuix.kmp.nav.core.LocalNavEntryContentVisible.current
+    val historyVisualWorkActive = com.android.purebilibili.core.ui.rememberVisualWorkActive()
+    val historySurfaceActive = historyEntryVisible && historyVisualWorkActive
+    LaunchedEffect(historyViewModel, historySurfaceActive, historyDeleteSession != null) {
+        if (historyViewModel != null && !historySurfaceActive && historyDeleteSession != null) {
+            historyViewModel.finalizeActiveDeleteSessionImmediately()
+        }
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val isHistoryPaused by historyViewModel?.isHistoryPausedState?.collectAsStateWithLifecycle()
         ?: androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     val isHistoryManagementBusy by historyViewModel?.isHistoryManagementBusyState?.collectAsStateWithLifecycle()
@@ -921,12 +982,32 @@ fun CommonListScreen(
         historyFilters.size
     }
 
+<<<<<<< HEAD
     LaunchedEffect(historyPagerState.currentPage) {
         val targetFilter = historyFilters.getOrNull(historyPagerState.currentPage) ?: HistoryContentFilter.ALL
         if (historyContentFilter != targetFilter) {
             historyContentFilter = targetFilter
             selectedHistoryKeys = emptySet()
         }
+=======
+    var historyTabSwitchJob by remember { mutableStateOf<Job?>(null) }
+    LaunchedEffect(historyPagerState, historyFilters) {
+        androidx.compose.runtime.snapshotFlow {
+            resolveSettledHistoryFilter(
+                filters = historyFilters,
+                settledPage = historyPagerState.settledPage,
+                isScrollInProgress = historyPagerState.isScrollInProgress,
+                isTabSelectionInProgress = historyPagerState.isTabSelectionInProgress,
+            )
+        }
+            .distinctUntilChanged()
+            .collect { targetFilter ->
+                if (targetFilter != null && historyContentFilter != targetFilter) {
+                    historyContentFilter = targetFilter
+                    selectedHistoryKeys = emptySet()
+                }
+            }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     val genericFavoriteCategoryGridState = com.android.purebilibili.core.ui.rememberCompatibleStaggeredGridState()
@@ -972,6 +1053,7 @@ fun CommonListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -979,11 +1061,14 @@ fun CommonListScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     CommonListReturnScrollAnchorEffect(
         isCurrentPage = isCurrentPage,
         accountGeneration = accountIdentity.generation,
         activeCommonListScrollState = activeCommonListScrollState,
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -994,6 +1079,8 @@ fun CommonListScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     // [Fix] 协程作用域 (用于 UI 事件触发的滚动)
     val coroutineScope = androidx.compose.runtime.rememberCoroutineScope()
@@ -1164,12 +1251,22 @@ fun CommonListScreen(
         else -> state.isLoading && state.items.isEmpty()
     }
     val commonListChromeSource = if (isProgressiveTopBlurEnabled || liquidGlassEnabled) {
+<<<<<<< HEAD
         com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource()
+=======
+        com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource(
+            progressiveTopBlur = isProgressiveTopBlurEnabled && !isHeaderBlurEnabled,
+        )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     } else {
         null
     }
     val commonListChromeBackdrop = commonListChromeSource?.takeIf {
+<<<<<<< HEAD
         !loadingChromeContent && it.isReady
+=======
+        !loadingChromeContent && it.canDrawTopChrome
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }?.backdrop
     val videoCardAppearance = remember(homeSettings, liquidGlassEnabled) {
         resolveCommonListVideoCardAppearance(
@@ -1296,6 +1393,7 @@ fun CommonListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         topBarBlurHandledExternally = true,
         topBarIconBackdropSource = commonListChromeSource,
@@ -1312,6 +1410,10 @@ fun CommonListScreen(
         topBarBlurHandledExternally = true,
         topBarIconBackdropSource = commonListChromeSource,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        topBarBlurHandledExternally = true,
+        topBarIconBackdropSource = commonListChromeSource,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         containerColor = if (globalWallpaperVisible) {
             Color.Transparent
         } else {
@@ -1434,6 +1536,7 @@ fun CommonListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 onFavoriteFolderClick?.invoke(
                                     resolveFavoriteFolderMediaId(folder),
                                     folder.mid,
@@ -1456,10 +1559,15 @@ fun CommonListScreen(
                                 val target = favoriteFolderDetailKey(folder)
                                 onFavoriteFolderClick?.invoke(target.id, target.mid, target.title, target.ownerName)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                val target = favoriteFolderDetailKey(folder)
+                                onFavoriteFolderClick?.invoke(target.id, target.mid, target.title, target.ownerName)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             }
                         }
                     )
                 } else if (favoriteViewModel != null) {
+<<<<<<< HEAD
                     // PiliPlus 结构：收藏视频 Tab 以收藏夹卡片列表呈现，点击进入收藏夹详情
                     FavoriteFolderCardList(
                         folders = filterFavoriteFoldersByQuery(foldersState, searchQuery),
@@ -1533,6 +1641,124 @@ fun CommonListScreen(
                         },
                         onCoverPrefetch = { candidates ->
                             favoriteViewModel.ensureFavoriteFolderCovers(candidates)
+=======
+                    val filteredFolders = filterFavoriteFoldersByQuery(foldersState, searchQuery)
+                    val listAdaptiveInfo = com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo.current
+                    val useFavoriteSplit = resolveUseFavoriteSplitMasterDetail(
+                        widthDp = windowSizeClass.widthDp.value.toInt(),
+                        heightSizeClass = windowSizeClass.heightSizeClass,
+                        isTabletop = listAdaptiveInfo.posture == com.android.purebilibili.core.util.AppFoldPosture.Tabletop,
+                        hasFolders = filteredFolders.isNotEmpty(),
+                        isSelectionMode = isFavoriteFolderSelectionMode,
+                        hasSearchQuery = searchQuery.isNotBlank(),
+                    )
+                    val activeFolderIndex = selectedFolderIndex.coerceIn(0, foldersState.lastIndex.coerceAtLeast(0))
+                    val activeFolder = foldersState.getOrNull(activeFolderIndex)
+                    val activeFolderMediaId = activeFolder?.let(::resolveFavoriteFolderMediaId)
+                    LaunchedEffect(useFavoriteSplit, activeFolderIndex, selectedFolderIndex, foldersState.size) {
+                        if (useFavoriteSplit && activeFolderIndex in foldersState.indices) {
+                            if (activeFolderIndex != selectedFolderIndex) {
+                                favoriteViewModel.switchFolder(activeFolderIndex)
+                            }
+                            favoriteViewModel.loadFolder(activeFolderIndex)
+                        }
+                    }
+                    FavoriteFolderMasterDetailLayout(
+                        useSplitLayout = useFavoriteSplit,
+                        activeFolder = activeFolder,
+                        padding = PaddingValues(top = headerHeightDp, bottom = commonListBottomPadding),
+                        onOpenFullFolderDetail = { folder ->
+                            val target = favoriteFolderDetailKey(folder)
+                            onFavoriteFolderClick?.invoke(target.id, target.mid, target.title, target.ownerName)
+                        },
+                        listContent = {
+                            FavoriteFolderCardList(
+                                folders = filteredFolders,
+                                subscribedFoldersCount = subscribedFoldersState.size,
+                                searchQuery = searchQuery,
+                                padding = PaddingValues(top = headerHeightDp, bottom = commonListBottomPadding),
+                                transitionEnabled = homeSettings.cardTransitionEnabled,
+                                listState = favoriteFolderListState,
+                                selectionMode = isFavoriteFolderSelectionMode,
+                                selectedMediaIds = selectedFavoriteFolderIds,
+                                selectionEnabled = !isFavoriteManaging,
+                                activeFolderMediaId = activeFolderMediaId,
+                                compactPane = useFavoriteSplit,
+                                onToggleSelection = { folder ->
+                                    val id = resolveFavoriteFolderMediaId(folder)
+                                    selectedFavoriteFolderIds = if (id in selectedFavoriteFolderIds) {
+                                        selectedFavoriteFolderIds - id
+                                    } else selectedFavoriteFolderIds + id
+                                },
+                                onStartSelection = { folder ->
+                                    isFavoriteFolderSelectionMode = true
+                                    selectedFavoriteFolderIds = selectedFavoriteFolderIds + resolveFavoriteFolderMediaId(folder)
+                                },
+                                onFolderClick = { folder ->
+                                    val clickedIndex = foldersState.indexOfFirst {
+                                        resolveFavoriteFolderMediaId(it) == resolveFavoriteFolderMediaId(folder)
+                                    }
+                                    if (useFavoriteSplit && clickedIndex >= 0 && clickedIndex != activeFolderIndex) {
+                                        favoriteViewModel.switchFolder(clickedIndex)
+                                        favoriteViewModel.loadFolder(clickedIndex)
+                                    } else {
+                                        val target = favoriteFolderDetailKey(folder)
+                                        onFavoriteFolderClick?.invoke(target.id, target.mid, target.title, target.ownerName)
+                                    }
+                                },
+                                onSubscribedClick = {
+                                    favoriteBrowseSection = FavoriteBrowseSection.SUBSCRIBED
+                                    isFavoriteBatchMode = false
+                                    selectedFavoriteResourceIds = emptySet()
+                                    searchQuery = ""
+                                },
+                                onCoverPrefetch = { candidates ->
+                                    favoriteViewModel.ensureFavoriteFolderCovers(candidates)
+                                },
+                            )
+                        },
+                        detailContent = { detailColumns, detailPaneWidthDp, detailPadding ->
+                            key(activeFolderMediaId) {
+                                val splitDetailGridState =
+                                    androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState()
+                                CommonListContent(
+                                    allowAutomaticLoadMore = isCurrentPage,
+                                    items = selectedFolderUiState.items,
+                                    isLoading = selectedFolderUiState.isLoading,
+                                    error = selectedFolderUiState.error,
+                                    loadMoreError = selectedFolderUiState.loadMoreError,
+                                    searchQuery = "",
+                                    columns = detailColumns,
+                                    containerWidthDp = detailPaneWidthDp,
+                                    singleColumnCardStyle = homeSettings.singleColumnCardStyle,
+                                    isFavoritePersonalList = true,
+                                    spacing = spacing.medium,
+                                    padding = detailPadding,
+                                    scrollUnderHeader = false,
+                                    cardAnimationEnabled = homeSettings.cardAnimationEnabled,
+                                    cardTransitionEnabled = homeSettings.cardTransitionEnabled,
+                                    cardMotionTier = cardMotionTier,
+                                    showOnlineCount = showOnlineCount,
+                                    videoCardAppearance = videoCardAppearance,
+                                    onVideoClick = { bvid, cid, coverUrl, isVertical ->
+                                        onVideoClick(bvid, cid, coverUrl, isVertical)
+                                    },
+                                    onCollectionClick = onCollectionClick,
+                                    onRetry = { favoriteViewModel.loadFolder(activeFolderIndex) },
+                                    onRetryLoadMore = {
+                                        favoriteViewModel.loadMoreForFolder(activeFolderIndex, retry = true)
+                                    },
+                                    onLoadMore = { favoriteViewModel.loadMoreForFolder(activeFolderIndex) },
+                                    onUnfavorite = if (selectedFolderUiState.canRemoveItems) {
+                                        { favoriteViewModel.removeVideo(it) }
+                                    } else {
+                                        null
+                                    },
+                                    onUpClick = onUpClick,
+                                    gridState = splitDetailGridState,
+                                )
+                            }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         },
                     )
                 } else {
@@ -1541,6 +1767,10 @@ fun CommonListScreen(
                             state = historyPagerState,
                             userScrollEnabled = false,
                             modifier = Modifier.fillMaxSize()
+<<<<<<< HEAD
+=======
+                                .pageFreeDragNestedScroll()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 .verticalPriorityHorizontalPagerSwipe(historyPagerState, enabled = !isHistoryBatchMode),
                             beyondViewportPageCount = 0,
                         ) { pageIndex ->
@@ -1626,6 +1856,7 @@ fun CommonListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 showHistoryPlaybackStats = true,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1635,6 +1866,8 @@ fun CommonListScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 onVideoClick = { bvid, cid, coverUrl, isVertical ->
                                     historyViewModel.markPendingRefreshOnReturn()
                                     onVideoClick(bvid, cid, coverUrl, isVertical)
@@ -1893,6 +2126,7 @@ fun CommonListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 liquidGlassActive = liquidGlassEnabled,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1905,6 +2139,9 @@ fun CommonListScreen(
 =======
                 liquidGlassActive = liquidGlassEnabled,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                liquidGlassActive = liquidGlassEnabled,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 surfaceColor = headerBackgroundColor,
                 iconSurfaceColor = if (useProgressiveHeaderBlur ||
                     (isProgressiveTopFadeEnabled && !isHeaderBlurEnabled) || historyUsesFloatingLiquidDocks
@@ -1914,6 +2151,7 @@ fun CommonListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 opaqueBackgroundFallback = !globalWallpaperVisible,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1926,6 +2164,9 @@ fun CommonListScreen(
 =======
                 opaqueBackgroundFallback = !globalWallpaperVisible,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                opaqueBackgroundFallback = !globalWallpaperVisible,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 extendBelowBounds = false,
                 modifier = Modifier
                     .zIndex(1f)
@@ -1951,6 +2192,7 @@ fun CommonListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 androidx.compose.runtime.CompositionLocalProvider(
                     com.android.purebilibili.core.ui.components.LocalAppTopBarIconBackdrop provides visibleHeaderBackdrop,
@@ -1971,6 +2213,11 @@ fun CommonListScreen(
                     com.android.purebilibili.core.ui.components.LocalAppTopBarIconBackdrop provides visibleHeaderBackdrop,
                 ) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                androidx.compose.runtime.CompositionLocalProvider(
+                    com.android.purebilibili.core.ui.components.LocalAppTopBarIconBackdrop provides visibleHeaderBackdrop,
+                ) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 Layout(
                     modifier = if (supportsCollapsibleCommonListHeader) {
                         Modifier
@@ -2022,6 +2269,7 @@ fun CommonListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             AppIconButton(
 =======
                             com.android.purebilibili.core.ui.transition.AppTopBarBackCapsule(
@@ -2035,12 +2283,16 @@ fun CommonListScreen(
 =======
                             com.android.purebilibili.core.ui.transition.AppTopBarBackCapsule(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            com.android.purebilibili.core.ui.transition.AppTopBarBackCapsule(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 onClick = {
                                     if (isBatchActionMode) {
                                         exitBatchActionMode()
                                     } else {
                                         onBack()
                                     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2059,12 +2311,15 @@ fun CommonListScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 },
                                 contentDescription = stringResource(if (isBatchActionMode) R.string.pm_lst_exit_multi_select else R.string.common_back),
                                 allowAutoLabel = !isBatchActionMode,
                                 icon = if (isBatchActionMode) Icons.Rounded.Close else rememberAppBackIcon(),
                                 isCloseIcon = isBatchActionMode,
                             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2075,6 +2330,8 @@ fun CommonListScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         },
                         actions = {
                             val glassActions =
@@ -2150,6 +2407,7 @@ fun CommonListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         FavoriteFolderOverviewMenu(
 =======
 =======
@@ -2158,12 +2416,15 @@ fun CommonListScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                         var chooseDestination by rememberSaveable(accountIdentity) { mutableStateOf(false) }
                                         if (chooseDestination) {
                                             WatchLaterDestinationDialog(accountIdentity, foldersState) { chooseDestination = false }
                                         }
                                         FavoriteFolderOverviewMenu(
                                             onChooseWatchLater = if (currentAccountMid > 0L) ({ chooseDestination = true }) else null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2174,6 +2435,8 @@ fun CommonListScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                             busy = isFavoriteManaging,
                                             canSelect = foldersState.isNotEmpty(),
                                             canRandomBrowse = canRandomBrowseAll,
@@ -2255,6 +2518,7 @@ fun CommonListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                                 icon = Icons.Outlined.ArrowUpward,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2267,6 +2531,9 @@ fun CommonListScreen(
 =======
                                                 icon = Icons.Outlined.ArrowUpward,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                                icon = Icons.Outlined.ArrowUpward,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                                 selected = archiveOrder == com.android.purebilibili.core.store.CollectionArchiveOrder.ASCENDING,
                                                 enabled = !isFavoriteDetailBusy,
                                                 onClick = {
@@ -2279,6 +2546,7 @@ fun CommonListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                                 icon = Icons.Outlined.ArrowDownward,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2291,6 +2559,9 @@ fun CommonListScreen(
 =======
                                                 icon = Icons.Outlined.ArrowDownward,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                                icon = Icons.Outlined.ArrowDownward,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                                 selected = archiveOrder == com.android.purebilibili.core.store.CollectionArchiveOrder.DESCENDING,
                                                 enabled = !isFavoriteDetailBusy,
                                                 onClick = {
@@ -2304,6 +2575,7 @@ fun CommonListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                             imageVector = Icons.Outlined.Sort,
 =======
 =======
@@ -2312,6 +2584,8 @@ fun CommonListScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                             imageVector = rememberPlatformIcon(
                                                 if (
                                                     archiveOrder == com.android.purebilibili.core.store.CollectionArchiveOrder.ASCENDING
@@ -2324,6 +2598,7 @@ fun CommonListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2331,6 +2606,8 @@ fun CommonListScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                             contentDescription = stringResource(R.string.w14_sort),
                                         )
                                     }
@@ -2551,6 +2828,7 @@ fun CommonListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         val favoriteSectionOptions = FavoriteSection.entries.map { section ->
                             AppSegmentOption(value = section, label = localizedFavoriteSectionLabel(section))
 =======
@@ -2562,6 +2840,8 @@ fun CommonListScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         val favoriteSectionLabels = FavoriteSection.entries.map { section ->
                             localizedFavoriteSectionLabel(section)
                         }
@@ -2569,6 +2849,7 @@ fun CommonListScreen(
                             FavoriteSection.entries.mapIndexed { index, section ->
                                 AppSegmentOption(value = section, label = favoriteSectionLabels[index])
                             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2582,6 +2863,8 @@ fun CommonListScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         }
                         val glassEnabled = LocalAppThemeConfig.current.liquidGlassEnabled
                         val useNativeMd3Tabs = !glassEnabled && LocalAppUiStyle.current == AppUiStyle.MATERIAL3
@@ -2674,6 +2957,7 @@ fun CommonListScreen(
 
                     if (historyViewModel != null) {
                         val onHistoryFilterSelected: (HistoryContentFilter) -> Unit = { filter ->
+<<<<<<< HEAD
                             if (filter != historyContentFilter) {
                                 historyContentFilter = filter
                                 selectedHistoryKeys = emptySet()
@@ -2682,6 +2966,35 @@ fun CommonListScreen(
                                     if (historyPagerState.currentPage != targetPage) {
                                         animatePagerSelection(historyPagerState, targetPage)
                                     }
+=======
+                            val targetPage = historyFilters.indexOf(filter).coerceAtLeast(0)
+                            val changed = filter != historyContentFilter
+                            if (changed) {
+                                historyContentFilter = filter
+                                selectedHistoryKeys = emptySet()
+                            }
+                            val needsPagerSync = shouldSyncHistoryPagerToTarget(
+                                currentPage = historyPagerState.currentPage,
+                                currentPageOffsetFraction = historyPagerState.currentPageOffsetFraction,
+                                targetPage = targetPage,
+                                isTabSelectionInProgress = historyPagerState.isTabSelectionInProgress,
+                            )
+                            val alreadyTargetingPage =
+                                historyPagerState.tabSelectedPage == targetPage &&
+                                    historyTabSwitchJob?.isActive == true
+                            if (needsPagerSync && !alreadyTargetingPage) {
+                                historyTabSwitchJob?.cancel()
+                                historyTabSwitchJob = scope.launch(
+                                    start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED,
+                                ) {
+                                    animatePagerSelection(historyPagerState, targetPage)
+                                    if (changed) {
+                                        historyPagerGridStates[targetPage]?.scrollToItem(0)
+                                    }
+                                }
+                            } else if (changed && !needsPagerSync) {
+                                scope.launch {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     historyPagerGridStates[targetPage]?.scrollToItem(0)
                                 }
                             }
@@ -2690,6 +3003,10 @@ fun CommonListScreen(
                             isHistoryPaused = isHistoryPaused,
                             onToggleHistoryPause = historyViewModel::toggleHistoryPause,
                             commonListTabsVisible = commonListTabsVisible,
+<<<<<<< HEAD
+=======
+                            historyFilters = historyFilters,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             historyContentFilter = historyContentFilter,
                             onHistoryFilterSelected = onHistoryFilterSelected,
                             isHistoryBatchMode = isHistoryBatchMode,
@@ -2714,6 +3031,7 @@ fun CommonListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2726,6 +3044,9 @@ fun CommonListScreen(
 =======
                 }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
 
             CommonListBottomOverlays(
@@ -3768,6 +4089,7 @@ private fun CommonListConfirmationDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(enabled = confirmEnabled, onClick = onConfirm) {
 =======
             AppDialogAction(enabled = confirmEnabled, onClick = onConfirm) {
@@ -3781,10 +4103,14 @@ private fun CommonListConfirmationDialog(
 =======
             AppDialogAction(enabled = confirmEnabled, onClick = onConfirm) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            AppDialogAction(enabled = confirmEnabled, onClick = onConfirm) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 AppText(confirmLabel)
             }
         },
         dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3802,6 +4128,9 @@ private fun CommonListConfirmationDialog(
 =======
             AppDialogAction(onClick = onDismiss) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            AppDialogAction(onClick = onDismiss) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 AppText(dismissLabel ?: stringResource(R.string.common_cancel))
             }
         },
@@ -3841,6 +4170,7 @@ internal fun CommonListContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     showHistoryPlaybackStats: Boolean = false,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -3850,6 +4180,8 @@ internal fun CommonListContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onVideoClick: (String, Long, String, Boolean) -> Unit,
     onCollectionClick: ((FavoriteCollectionRoute) -> Unit)? = null,
     onRetry: (() -> Unit)? = null,
@@ -3880,6 +4212,10 @@ internal fun CommonListContent(
     onPinchColumnsChange: (Int) -> Unit = {},
     onPinchColumnsEnd: (Int) -> Unit = {},
     gridState: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState? = null,
+<<<<<<< HEAD
+=======
+    containerWidthDp: Int? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     headerContent: (@Composable () -> Unit)? = null,
 ) {
     val context = LocalContext.current
@@ -3890,6 +4226,7 @@ internal fun CommonListContent(
         useSearchResultCard = useSearchResultCard,
     )
     val homeFeedCardStyle by remember(context) { SettingsManager.getHomeFeedCardStyle(context) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3907,11 +4244,48 @@ internal fun CommonListContent(
 =======
         .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val cardLayout = remember(homeFeedCardStyle) {
         com.android.purebilibili.feature.home.resolveHomeFeedCardLayout(homeFeedCardStyle)
     }
     val gridOuterPaddingDp = if (isPersonalList) 12 else cardLayout.outerPaddingDp
     val gridItemSpacingDp = if (isPersonalList) 12 else cardLayout.itemSpacingDp
+<<<<<<< HEAD
+=======
+    val listDensity = LocalDensity.current
+    val effectiveContainerWidthDp = (
+        containerWidthDp ?: LocalWindowSizeClass.current.widthDp.value.toInt()
+    ).coerceAtLeast(1)
+    val commonListCoverRequestSpec = remember(
+        homeFeedCardStyle,
+        effectiveContainerWidthDp,
+        listDensity.density,
+        columns,
+        gridOuterPaddingDp,
+        gridItemSpacingDp,
+        isHistoryPersonalList,
+    ) {
+        val safeColumns = columns.coerceAtLeast(1)
+        val viewportWidthDp = if (safeColumns == 1 && !isHistoryPersonalList) {
+            minOf(
+                effectiveContainerWidthDp.toFloat(),
+                resolveCommonListSingleColumnMaxWidth().value,
+            )
+        } else {
+            effectiveContainerWidthDp.toFloat()
+        }
+        val cardWidthDp = ((viewportWidthDp - gridOuterPaddingDp * 2 - gridItemSpacingDp * (safeColumns - 1)) / safeColumns)
+            .coerceAtLeast(0f)
+        com.android.purebilibili.feature.home.resolveHomeCoverRequestSpec(
+            cardWidthDp = cardWidthDp,
+            density = listDensity.density,
+            useLowQualityCover = false,
+            coverAspectRatio = cardLayout.coverAspectRatio,
+        )
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val skeletonCoverAspectRatio = cardLayout.coverAspectRatio
     val resolvedGridState = gridState ?: rememberCompatibleStaggeredGridState()
     val fixedHeaderInset = resolveCommonListViewportTopPadding(padding.calculateTopPadding())
@@ -3937,6 +4311,7 @@ internal fun CommonListContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val historySkeletonBlockColor = if (showInitialSkeleton && isPersonalList) {
 =======
     val skeletonBlockColor = if (showInitialSkeleton) {
@@ -3953,6 +4328,9 @@ internal fun CommonListContent(
 =======
     val skeletonBlockColor = if (showInitialSkeleton) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val skeletonBlockColor = if (showInitialSkeleton) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         com.android.purebilibili.core.ui.skeleton.rememberContentSkeletonBlockColor(
             com.android.purebilibili.core.ui.skeleton.rememberContentSkeletonPulseState(animated = skeletonAnimationGate.active)
         )
@@ -4112,6 +4490,10 @@ internal fun CommonListContent(
                 replaceOwnerWithPublishTime,
                 showOnlineCount,
                 singleColumnCardStyle,
+<<<<<<< HEAD
+=======
+                commonListCoverRequestSpec,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             ) {
                 com.android.purebilibili.feature.home.components.cards.VideoCardStyleConfig(
                     animationEnabled = false, // The stable item wrapper owns column-switch motion.
@@ -4121,6 +4503,10 @@ internal fun CommonListContent(
                     blurEnabled = videoCardAppearance.blurEnabled,
                     showCoverGlassBadges = videoCardAppearance.showCoverGlassBadges,
                     showInfoGlassBadges = videoCardAppearance.showInfoGlassBadges,
+<<<<<<< HEAD
+=======
+                    coverRequestSpec = commonListCoverRequestSpec,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     coverAspectRatio = cardLayout.coverAspectRatio,
                     compactMetadata = cardLayout.compactMetadata,
                     compactCornerFooter = true,
@@ -4147,6 +4533,7 @@ internal fun CommonListContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -4154,11 +4541,14 @@ internal fun CommonListContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val listMotionPhase = rememberAsyncListMotionPhase(
                 scopeKey = cardVariant to isHistoryPersonalList,
                 showSkeleton = showInitialSkeleton,
                 contentAvailable = filteredItems.isNotEmpty(),
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4169,6 +4559,8 @@ internal fun CommonListContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             LazyVerticalStaggeredGrid(
                 columns = StaggeredGridCells.Fixed(columns),
                 state = resolvedGridState,
@@ -4219,6 +4611,7 @@ internal fun CommonListContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 modifier = Modifier.animateItem(),
 <<<<<<< HEAD
                                 blockColor = historySkeletonBlockColor,
@@ -4232,11 +4625,14 @@ internal fun CommonListContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 modifier = asyncStaggeredItemMotion(
                                     listMotionPhase,
                                     enabled = cardAnimationEnabled,
                                 ),
                                 blockColor = skeletonBlockColor,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4247,10 +4643,13 @@ internal fun CommonListContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             )
                         } else if (cardVariant == CommonListVideoCardVariant.FAVORITE_PERSONAL) {
                             FavoritePersonalCardSkeleton(
                                 stacked = columns > 1,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4268,11 +4667,14 @@ internal fun CommonListContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 blockColor = requireNotNull(skeletonBlockColor),
                                 modifier = asyncStaggeredItemMotion(
                                     listMotionPhase,
                                     enabled = cardAnimationEnabled,
                                 ),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4283,10 +4685,13 @@ internal fun CommonListContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             )
                         } else if (cardVariant == CommonListVideoCardVariant.FAVORITE_SEARCH_RESULT) {
                             HistoryPersonalCardSkeleton(
                                 stacked = columns > 1,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4315,6 +4720,8 @@ internal fun CommonListContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 blockColor = skeletonBlockColor,
                                 modifier = asyncStaggeredItemMotion(
                                     listMotionPhase,
@@ -4332,6 +4739,7 @@ internal fun CommonListContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -4339,6 +4747,8 @@ internal fun CommonListContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     horizontal = useHorizontalSingleColumnCard(columns, singleColumnCardStyle),
                                 )
                             }
@@ -4404,6 +4814,7 @@ internal fun CommonListContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     FavoriteCollectionRow(
                                         item = video,
                                         onClick = {
@@ -4424,6 +4835,9 @@ internal fun CommonListContent(
 =======
                                     FavoriteCollectionRow(item = video, onCollectionClick = onCollectionClick)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                    FavoriteCollectionRow(item = video, onCollectionClick = onCollectionClick)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 } else if (historyItem != null) {
                                     HistoryPersonalCard(
                                         item = historyItem,
@@ -4462,6 +4876,7 @@ internal fun CommonListContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         showPlaybackStats = showHistoryPlaybackStats,
                                         compactStatsOnCover = compactStatsOnCover,
 =======
@@ -4472,6 +4887,8 @@ internal fun CommonListContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     )
                                 } else if (cardVariant == CommonListVideoCardVariant.FAVORITE_PERSONAL) {
                                     FavoritePersonalCard(
@@ -4657,6 +5074,7 @@ internal fun CommonListContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         renderCard(index, videoListItemModifier(enabled = cardAnimationEnabled))
 =======
 =======
@@ -4665,6 +5083,8 @@ internal fun CommonListContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         renderCard(
                             index,
                             asyncStaggeredItemMotion(
@@ -4675,6 +5095,7 @@ internal fun CommonListContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -4682,6 +5103,8 @@ internal fun CommonListContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     }
                 } else {
                     alignedRows.forEach { row ->
@@ -4695,6 +5118,7 @@ internal fun CommonListContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 renderCard(row.indices.first, videoListItemModifier(enabled = cardAnimationEnabled))
 =======
 =======
@@ -4703,6 +5127,8 @@ internal fun CommonListContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 renderCard(
                                     row.indices.first,
                                     asyncStaggeredItemMotion(
@@ -4713,6 +5139,7 @@ internal fun CommonListContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -4720,12 +5147,15 @@ internal fun CommonListContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             } else {
                                 com.android.purebilibili.feature.home.HomeAlignedVideoRow(
                                     indices = row.indices,
                                     itemKeys = renderKeys,
                                     columns = columns,
                                     horizontalArrangement = Arrangement.spacedBy(gridItemSpacingDp.dp),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4738,10 +5168,13 @@ internal fun CommonListContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     modifier = asyncStaggeredItemMotion(
                                         listMotionPhase,
                                         enabled = cardAnimationEnabled,
                                     ).fillMaxWidth(),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4752,6 +5185,8 @@ internal fun CommonListContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     content = renderCard,
                                 )
                             }
@@ -4792,13 +5227,21 @@ private fun HistoryArticleCard(
     val coverTransitionKey = remember(articleId) {
         resolveArticleSharedTransitionKey(articleId, ArticleSharedElementSlot.COVER)
     }
+<<<<<<< HEAD
     val cardBoundsRef = remember { object { var value: androidx.compose.ui.geometry.Rect? = null } }
+=======
+    val cardCoordsRef = remember { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val triggerArticleClick = articleCardClick@{
         if (CardPositionManager.isVideoNavigationDebounceActive()) {
             // 防抖窗口内的点击注定被导航层拒绝；recordCardPosition 同样会清空在飞转场的冻结像素。
             return@articleCardClick
         }
+<<<<<<< HEAD
         cardBoundsRef.value?.let { bounds ->
+=======
+        cardCoordsRef[0]?.takeIf { it.isAttached }?.boundsInRoot()?.let { bounds ->
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             CardPositionManager.recordCardPosition(
                 bounds = bounds,
                 screenWidth = screenWidthPx,
@@ -4834,8 +5277,13 @@ private fun HistoryArticleCard(
             .fillMaxWidth()
             .adaptiveCardHoverEffect(shape = AppShapes.container(ContainerLevel.Sheet))
             .then(cardSurface.modifier)
+<<<<<<< HEAD
             .onGloballyPositioned { coordinates ->
                 cardBoundsRef.value = coordinates.boundsInRoot()
+=======
+            .onPlaced { coordinates ->
+                cardCoordsRef[0] = coordinates
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
             .onSecondaryClick(secondaryClickHandler)
             .appCombinedClickable(
@@ -5025,6 +5473,7 @@ private sealed interface CommonListScrollState {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -5032,6 +5481,8 @@ private sealed interface CommonListScrollState {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 private fun CommonListReturnScrollAnchorEffect(
     isCurrentPage: Boolean,
     accountGeneration: Long,
@@ -5057,6 +5508,7 @@ private fun CommonListReturnScrollAnchorEffect(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -5064,6 +5516,8 @@ private fun CommonListReturnScrollAnchorEffect(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 private fun FavoriteSubscribedFolderRow(
     folder: com.android.purebilibili.data.model.response.FavFolder,
     action: FavoriteViewModel.SubscribedFolderActionState,
@@ -5081,6 +5535,7 @@ private fun FavoriteSubscribedFolderRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -5088,11 +5543,14 @@ private fun FavoriteSubscribedFolderRow(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val control = rememberSystemWindowNavigationControl(
         target = sharedElementRoute?.toDetailKey() ?: favoriteFolderDetailKey(folder),
         shape = AppShapes.container(ContainerLevel.Card),
         onClick = onClick,
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5103,6 +5561,8 @@ private fun FavoriteSubscribedFolderRow(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val cardSurface = wallpaperMediaCardSurface(
         MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.32f),
         AppShapes.container(ContainerLevel.Card),
@@ -5114,6 +5574,7 @@ private fun FavoriteSubscribedFolderRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             .then(control.modifier)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -5126,11 +5587,15 @@ private fun FavoriteSubscribedFolderRow(
 =======
             .then(control.modifier)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            .then(control.modifier)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .favoriteCollectionSharedBounds(
                 route = sharedElementRoute,
                 transitionEnabled = transitionEnabled
             )
             .then(cardSurface.modifier)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5148,6 +5613,9 @@ private fun FavoriteSubscribedFolderRow(
 =======
             .appActionClickable(onClick = control.onClick),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            .appActionClickable(onClick = control.onClick),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         color = cardSurface.containerColor,
         shape = AppShapes.container(ContainerLevel.Card)
     ) {
@@ -5210,6 +5678,7 @@ private fun FavoriteSubscribedFolderPreview(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     Box(
         modifier = Modifier
             .width(resolveFavoriteSubscribedFolderPreviewWidth())
@@ -5222,10 +5691,14 @@ private fun FavoriteSubscribedFolderPreview(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+=======
+    val coverAspectRatio = com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     Box(
         modifier = Modifier
             .width(resolveFavoriteSubscribedFolderPreviewWidth())
             .aspectRatio(coverAspectRatio)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5236,6 +5709,8 @@ private fun FavoriteSubscribedFolderPreview(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceVariant),
         contentAlignment = Alignment.Center
@@ -5246,6 +5721,7 @@ private fun FavoriteSubscribedFolderPreview(
                 model = FormatUtils.fixImageUrl(coverUrl),
                 contentDescription = stringResource(R.string.pm_lst_latest_cover_desc, title),
                 modifier = Modifier.fillMaxSize(),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5263,6 +5739,9 @@ private fun FavoriteSubscribedFolderPreview(
 =======
                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             )
         } else {
             AppIcon(
@@ -5317,6 +5796,7 @@ private fun FavoriteCollectionRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onClick: () -> Unit
 ) {
 =======
@@ -5326,6 +5806,8 @@ private fun FavoriteCollectionRow(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onCollectionClick: ((FavoriteCollectionRoute) -> Unit)?,
 ) {
     val route = resolveFavoriteCollectionRoute(item)
@@ -5337,6 +5819,7 @@ private fun FavoriteCollectionRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -5344,6 +5827,8 @@ private fun FavoriteCollectionRow(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val videoCountText = if (item.collectionMediaCount > 0) stringResource(R.string.pm_lst_video_count, item.collectionMediaCount) else null
     val subtitleParts = remember(item.owner.name, videoCountText, item.collectionSubtitle) {
         buildList {
@@ -5361,6 +5846,7 @@ private fun FavoriteCollectionRow(
     AppSurface(
         modifier = Modifier
             .fillMaxWidth()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5387,6 +5873,11 @@ private fun FavoriteCollectionRow(
             .then(cardSurface.modifier)
             .appActionClickable(onClick = control.onClick),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            .then(control.modifier)
+            .then(cardSurface.modifier)
+            .appActionClickable(onClick = control.onClick),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         color = cardSurface.containerColor,
         shape = AppShapes.container(ContainerLevel.Card)
     ) {
@@ -5425,6 +5916,7 @@ private fun FavoriteCollectionRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 onClick = onClick,
 =======
                 onClick = control.onClick,
@@ -5438,6 +5930,9 @@ private fun FavoriteCollectionRow(
 =======
                 onClick = control.onClick,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                onClick = control.onClick,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 label = { AppText(stringResource(R.string.pm_lst_collection)) }
             )
         }
@@ -5656,6 +6151,7 @@ private fun LikedVideoManagementDialogs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         items(likedFavoriteFolders, key = { it.id }) { folder ->
 =======
                         items(likedFavoriteFolders, key = { it.id }, contentType = { "liked_favorite_folder" }) { folder ->
@@ -5672,6 +6168,9 @@ private fun LikedVideoManagementDialogs(
 =======
                         items(likedFavoriteFolders, key = { it.id }, contentType = { "liked_favorite_folder" }) { folder ->
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        items(likedFavoriteFolders, key = { it.id }, contentType = { "liked_favorite_folder" }) { folder ->
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             com.android.purebilibili.core.ui.components.AppSingleChoiceRow(
                                 selected = selectedLikedFolderId == folder.id,
                                 onClick = { selectedLikedFolderId = folder.id },
@@ -5682,6 +6181,7 @@ private fun LikedVideoManagementDialogs(
                 }
             },
             confirmButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5709,6 +6209,11 @@ private fun LikedVideoManagementDialogs(
                     val aids = videosProvider().filter { favoriteDetailRenderKey(it) in selectedLikedKeys && it.id > 0 }.map { it.id }
                     val folderId = selectedLikedFolderId ?: return@AppDialogAction
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppDialogAction(enabled = selectedLikedFolderId != null && !isLoadingLikedFolders && !isManagingLikes, onClick = {
+                    val aids = videosProvider().filter { favoriteDetailRenderKey(it) in selectedLikedKeys && it.id > 0 }.map { it.id }
+                    val folderId = selectedLikedFolderId ?: return@AppDialogAction
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     showLikedFolders = false
                     likedVideosViewModel.manageLikedVideos(aids, removeLike = false, folderId = folderId) { message ->
                         AppStatusPillBus.showOrToast(context, message)
@@ -5717,6 +6222,7 @@ private fun LikedVideoManagementDialogs(
                     }
                 }) { AppText(stringResource(R.string.common_confirm)) }
             },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5734,6 +6240,9 @@ private fun LikedVideoManagementDialogs(
 =======
             dismissButton = { AppDialogAction(onClick = { showLikedFolders = false }) { AppText(stringResource(R.string.common_cancel)) } },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            dismissButton = { AppDialogAction(onClick = { showLikedFolders = false }) { AppText(stringResource(R.string.common_cancel)) } },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
 
@@ -5813,6 +6322,7 @@ private fun CreateFavoriteFolderDialogHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -5826,6 +6336,9 @@ private fun CreateFavoriteFolderDialogHost(
 =======
                 AppDialogAction(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppDialogAction(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     enabled = favoriteFolderEditorTitle.isNotBlank() && isFavoriteManaging.not(),
                     onClick = {
                         favoriteViewModel?.createFavoriteFolder(
@@ -5845,6 +6358,7 @@ private fun CreateFavoriteFolderDialogHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { showCreateFavoriteFolder = false }) {
 =======
                 AppDialogAction(onClick = { showCreateFavoriteFolder = false }) {
@@ -5858,6 +6372,9 @@ private fun CreateFavoriteFolderDialogHost(
 =======
                 AppDialogAction(onClick = { showCreateFavoriteFolder = false }) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppDialogAction(onClick = { showCreateFavoriteFolder = false }) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     AppText(stringResource(R.string.common_cancel))
                 }
             },
@@ -5895,6 +6412,7 @@ private fun FavoriteFolderTransferDialogHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         contentType = { "favorite_transfer_folder" },
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -5910,6 +6428,9 @@ private fun FavoriteFolderTransferDialogHost(
 =======
                         contentType = { "favorite_transfer_folder" },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        contentType = { "favorite_transfer_folder" },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     ) { folder ->
                         AppSurface(
                             onClick = {
@@ -5939,6 +6460,7 @@ private fun FavoriteFolderTransferDialogHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { pendingFavoriteTransferCopy = null }) {
 =======
                 AppDialogAction(onClick = { pendingFavoriteTransferCopy = null }) {
@@ -5952,6 +6474,9 @@ private fun FavoriteFolderTransferDialogHost(
 =======
                 AppDialogAction(onClick = { pendingFavoriteTransferCopy = null }) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppDialogAction(onClick = { pendingFavoriteTransferCopy = null }) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     AppText(stringResource(R.string.common_cancel))
                 }
             },
@@ -5999,6 +6524,7 @@ private fun FavoriteDetailTransferDialogHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 contentType = { "favorite_detail_transfer_folder" },
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -6014,6 +6540,9 @@ private fun FavoriteDetailTransferDialogHost(
 =======
                                 contentType = { "favorite_detail_transfer_folder" },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                contentType = { "favorite_detail_transfer_folder" },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             ) { folder ->
                                 AppSurface(
                                     onClick = { selectedFavoriteDetailTransferFolderId = folder.id },
@@ -6040,6 +6569,7 @@ private fun FavoriteDetailTransferDialogHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(
 =======
                     AppDialogAction(
@@ -6053,6 +6583,9 @@ private fun FavoriteDetailTransferDialogHost(
 =======
                     AppDialogAction(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    AppDialogAction(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         enabled = selectedFavoriteDetailTransferFolderId != null,
                         onClick = {
                             selectedFavoriteDetailTransferFolderId?.let { targetId ->
@@ -6079,6 +6612,7 @@ private fun FavoriteDetailTransferDialogHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(onClick = { pendingFavoriteDetailTransferCopy = null }) {
 =======
                     AppDialogAction(onClick = { pendingFavoriteDetailTransferCopy = null }) {
@@ -6092,6 +6626,9 @@ private fun FavoriteDetailTransferDialogHost(
 =======
                     AppDialogAction(onClick = { pendingFavoriteDetailTransferCopy = null }) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    AppDialogAction(onClick = { pendingFavoriteDetailTransferCopy = null }) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         AppText(stringResource(R.string.common_cancel))
                     }
                 },
@@ -6138,6 +6675,10 @@ private fun CommonListHistoryFilters(
     isHistoryPaused: Boolean,
     onToggleHistoryPause: () -> Unit,
     commonListTabsVisible: Boolean,
+<<<<<<< HEAD
+=======
+    historyFilters: List<HistoryContentFilter>,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     historyContentFilter: HistoryContentFilter,
     onHistoryFilterSelected: (HistoryContentFilter) -> Unit,
     isHistoryBatchMode: Boolean,
@@ -6177,7 +6718,11 @@ private fun CommonListHistoryFilters(
             liquidGlassAdaptIndicatorToLabel = !com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled,
             role = com.android.purebilibili.core.ui.components.AppTabRowRole.FILTER,
             options = historyFilterOptions,
+<<<<<<< HEAD
             selectedValue = historyContentFilter,
+=======
+            selectedValue = historyFilters.getOrElse(historyPagerState.tabSelectedPage) { historyContentFilter },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             onSelectionChange = onHistoryFilterSelected,
             enabled = !isHistoryBatchMode,
             scrollable = historyFilterChrome.itemWidthDp != null,
@@ -6200,7 +6745,14 @@ private fun CommonListHistoryFilters(
             indicatorPositionProvider = {
                 historyPagerState.tabIndicatorPosition
             },
+<<<<<<< HEAD
             isScrollInProgressProvider = { historyPagerState.isScrollInProgress },
+=======
+            isScrollInProgressProvider = {
+                historyPagerState.isScrollInProgress || historyPagerState.isTabSelectionInProgress
+            },
+            pagerTargetPositionProvider = { historyPagerState.tabSelectedPage.toFloat() },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
     Spacer(modifier = Modifier.height(AppSpacingTokens.Small))
@@ -6381,6 +6933,7 @@ private fun rememberCommonListScrollAndBackToTopState(
         isBottomBarVisible = isBottomBarVisibleForPadding,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     ) + if (com.android.purebilibili.core.ui.rememberNowPlayingBarOverlayVisible()) {
         com.android.purebilibili.core.ui.NowPlayingBarOverlayAvoidancePadding
     } else {
@@ -6392,6 +6945,9 @@ private fun rememberCommonListScrollAndBackToTopState(
 =======
     )
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val commonListBottomPadding = bottomOverlayPadding + if (isAnyBatchOrSelectionMode) 80.dp else 0.dp
     val activeCommonListScrollState = remember(
         favoriteViewModel,

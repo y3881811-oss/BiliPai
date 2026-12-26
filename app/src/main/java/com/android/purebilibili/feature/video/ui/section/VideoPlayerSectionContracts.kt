@@ -5,6 +5,7 @@ package com.android.purebilibili.feature.video.ui.section
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.flow.SharedFlow
 import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
@@ -25,6 +26,10 @@ import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
 import kotlinx.coroutines.flow.SharedFlow
 import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import kotlinx.coroutines.flow.SharedFlow
+import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.feature.video.viewmodel.SponsorContributionEditorAction
 import android.os.Bundle
 import androidx.compose.ui.unit.Dp
@@ -61,6 +66,10 @@ internal data class VideoPlayerSectionState(
     val transitionEnabled: Boolean = true,
     val transitionChromeAlphaProvider: () -> Float = { 1f },
     val danmakuHostActive: Boolean = true,
+<<<<<<< HEAD
+=======
+    val keepScreenOnEnabled: Boolean = true,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val suppressTransientOverlaysForTransition: Boolean = false,
     val endDrawerRequestKey: Int = 0,
     val commentStateHandle: androidx.compose.runtime.State<com.android.purebilibili.feature.video.viewmodel.CommentUiState>? = null,
@@ -142,6 +151,7 @@ internal data class VideoPlayerSectionActions(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -157,6 +167,9 @@ internal data class VideoPlayerSectionActions(
 =======
     val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val onToggleFullscreen: () -> Unit,
     val onQualityChange: (Int) -> Unit,
     val onBack: () -> Unit,

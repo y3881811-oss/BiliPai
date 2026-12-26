@@ -3,9 +3,13 @@ package com.android.purebilibili.core.network
 import android.os.Build
 import android.os.SystemClock
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.security.NetworkSecurityPolicy
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import android.security.NetworkSecurityPolicy
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.network.policy.resolveHardcodedDnsFallback
 import com.android.purebilibili.core.network.policy.shouldBypassDohForHost
 import com.android.purebilibili.core.store.AppDohStore
@@ -15,17 +19,22 @@ import okhttp3.DnsCache
 import okhttp3.android.AndroidDns
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import java.io.IOException
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 import java.io.IOException
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import java.io.IOException
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import java.net.InetAddress
 import java.net.UnknownHostException
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ExecutionException
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 import java.util.concurrent.atomic.AtomicLong
@@ -40,6 +49,8 @@ internal const val APP_DNS_STALE_FALLBACK_TTL_MS = 300_000L
 private const val APP_DNS_CACHE_MAX_HOSTS = 128
 
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
@@ -54,7 +65,10 @@ private const val APP_DNS_CACHE_MAX_HOSTS = 128
 
 internal typealias MetadataTimeoutScheduler = (delayMs: Long, task: Runnable) -> () -> Unit
 
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun buildNetworkDnsSignature(
     dnsServerAddresses: List<String>,
     isPrivateDnsActive: Boolean,
@@ -155,7 +169,10 @@ internal class AppDnsCache(
 private val sharedAppDnsCache = AppDnsCache()
 private val sharedAndroidDnsCacheLock = Any()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 private val sharedMetadataDnsTrippedGeneration = AtomicLong(Long.MIN_VALUE)
 private val sharedMetadataTimeoutExecutor: ScheduledExecutorService by lazy {
     Executors.newSingleThreadScheduledExecutor { runnable ->
@@ -168,7 +185,10 @@ private val defaultMetadataTimeoutScheduler: MetadataTimeoutScheduler = { delayM
     val cancel: () -> Unit = { future.cancel(false) }
     cancel
 }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 @Volatile
 private var sharedAndroidDnsCache: DnsCache? = null
@@ -180,6 +200,7 @@ private fun getOrCreateAndroidDnsCache(): DnsCache {
     }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -210,6 +231,11 @@ fun currentNetworkDnsGeneration(): Long = sharedAppDnsCache.currentGeneration()
 fun currentNetworkDnsGeneration(): Long = sharedAppDnsCache.currentGeneration()
 
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+/** 默认网络、DNS 或代理切换后，旧线路的传输记录不再适用。 */
+fun currentNetworkDnsGeneration(): Long = sharedAppDnsCache.currentGeneration()
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 fun clearAppDnsCache() {
     sharedAppDnsCache.clear()
     sharedAndroidDnsCache?.evictAll()
@@ -249,13 +275,19 @@ fun buildAppDns(
             systemMetadataDns = systemMetadataDns,
             cachedAppDns = cachedAppDns,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             trippedGeneration = sharedMetadataDnsTrippedGeneration,
             isMetadataRequired = { hostname ->
                 NetworkSecurityPolicy.getInstance().getDomainEncryptionMode(hostname) ==
                     NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_ENABLED
             },
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
     return cachedAppDns
@@ -265,6 +297,7 @@ internal fun buildSwitchingAppDns(
     useSystemMetadataDns: () -> Boolean,
     systemMetadataDns: Dns,
     cachedAppDns: Dns,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 ): Dns = object : Dns {
@@ -292,6 +325,8 @@ internal fun buildSwitchingAppDns(
                 "ApiClient",
                 "AndroidDns failed for $hostname (${reason?.message ?: "empty"}), " +
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     currentGeneration: () -> Long = ::currentNetworkDnsGeneration,
     trippedGeneration: AtomicLong = AtomicLong(Long.MIN_VALUE),
     isMetadataRequired: (String) -> Boolean = { false },
@@ -312,7 +347,10 @@ internal fun buildSwitchingAppDns(
             CoreDataLog.w(
                 "ApiClient",
                 "AndroidDns degraded for $hostname ($reason), " +
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     "falling back to cachedAppDns for network generation=$generation",
             )
         }
@@ -321,10 +359,14 @@ internal fun buildSwitchingAppDns(
     override fun lookup(hostname: String): List<InetAddress> {
         val generation = currentGeneration()
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (!shouldUseSystemMetadata(generation)) {
 =======
         if (!shouldUseSystemMetadata(generation, hostname)) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        if (!shouldUseSystemMetadata(generation, hostname)) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             return cachedAppDns.lookup(hostname)
         }
         val failure = try {
@@ -336,12 +378,17 @@ internal fun buildSwitchingAppDns(
         }
         val fallback = cachedAppDns.lookup(hostname)
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (fallback.isNotEmpty()) {
             tripForGeneration(generation, hostname, failure)
 =======
         if (fallback.isNotEmpty() && !isMetadataRequired(hostname)) {
             tripForGeneration(generation, hostname, failure?.message ?: "empty")
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        if (fallback.isNotEmpty() && !isMetadataRequired(hostname)) {
+            tripForGeneration(generation, hostname, failure?.message ?: "empty")
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
         return fallback
     }
@@ -349,8 +396,11 @@ internal fun buildSwitchingAppDns(
     override fun newCall(request: Dns.Request): Dns.Call {
         val generation = currentGeneration()
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (!shouldUseSystemMetadata(generation)) {
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         if (!useSystemMetadataDns()) {
             return cachedAppDns.newCall(request)
         }
@@ -358,7 +408,10 @@ internal fun buildSwitchingAppDns(
             return systemMetadataDns.newCall(request)
         }
         if (trippedGeneration.get() == generation) {
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             return cachedAppDns.newCall(request)
         }
         return FallbackMetadataDnsCall(
@@ -366,8 +419,11 @@ internal fun buildSwitchingAppDns(
             primary = systemMetadataDns.newCall(request),
             createFallback = { cachedAppDns.newCall(request) },
 <<<<<<< HEAD
+<<<<<<< HEAD
             onFallbackSucceeded = { cause -> tripForGeneration(generation, request.hostname, cause) },
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             allowOptionalMetadataTimeout = optionalMetadataTimeoutMs > 0L,
             optionalMetadataTimeoutMs = optionalMetadataTimeoutMs,
             scheduleMetadataTimeout = scheduleMetadataTimeout,
@@ -381,7 +437,10 @@ internal fun buildSwitchingAppDns(
                     reason = "optional HTTPS metadata timed out after ${optionalMetadataTimeoutMs}ms",
                 )
             },
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
 }
@@ -391,12 +450,15 @@ private class FallbackMetadataDnsCall(
     private val primary: Dns.Call,
     private val createFallback: () -> Dns.Call,
 <<<<<<< HEAD
+<<<<<<< HEAD
     private val onFallbackSucceeded: (Throwable?) -> Unit,
 ) : Dns.Call {
     private val canceled = AtomicBoolean(false)
     private val receivedIpRecord = AtomicBoolean(false)
     private val fallbackCall = AtomicReference<Dns.Call?>(null)
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private val allowOptionalMetadataTimeout: Boolean,
     private val optionalMetadataTimeoutMs: Long,
     private val scheduleMetadataTimeout: MetadataTimeoutScheduler,
@@ -410,12 +472,16 @@ private class FallbackMetadataDnsCall(
     private var receivedIpRecord = false
     private var fallbackStarted = false
     private var terminal = false
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     override fun enqueue(callback: Dns.Callback) {
         val outerCall = this
         primary.enqueue(object : Dns.Callback {
             override fun onRecords(call: Dns.Call, last: Boolean, records: List<Dns.Record>) {
+<<<<<<< HEAD
 <<<<<<< HEAD
                 if (records.any { it is Dns.Record.IpAddress }) {
                     receivedIpRecord.set(true)
@@ -434,6 +500,8 @@ private class FallbackMetadataDnsCall(
                 }
                 startFallback(callback, cause = e)
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 var shouldStartFallback = false
                 var cancelTimeout: (() -> Unit)? = null
                 synchronized(callbackLock) {
@@ -500,13 +568,19 @@ private class FallbackMetadataDnsCall(
                 if (shouldStartFallback) {
                     startFallback(callback, cause = e)
                 }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
         })
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private fun handleOptionalMetadataTimeout(callback: Dns.Callback) {
         val outerCall = this
         var timedOut = false
@@ -525,7 +599,10 @@ private class FallbackMetadataDnsCall(
         }
     }
 
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private fun startFallback(callback: Dns.Callback, cause: IOException?) {
         val outerCall = this
         val fallback = createFallback()
@@ -533,19 +610,26 @@ private class FallbackMetadataDnsCall(
         if (canceled.get()) {
             fallback.cancel()
 <<<<<<< HEAD
+<<<<<<< HEAD
             callback.onFailure(outerCall, cause ?: IOException("Canceled"))
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             synchronized(callbackLock) {
                 if (!terminal) {
                     terminal = true
                     callback.onFailure(outerCall, cause ?: IOException("Canceled"))
                 }
             }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             return
         }
         fallback.enqueue(object : Dns.Callback {
             override fun onRecords(call: Dns.Call, last: Boolean, records: List<Dns.Record>) {
+<<<<<<< HEAD
 <<<<<<< HEAD
                 if (records.any { it is Dns.Record.IpAddress }) {
                     onFallbackSucceeded(cause)
@@ -556,6 +640,8 @@ private class FallbackMetadataDnsCall(
             override fun onFailure(call: Dns.Call, e: IOException) {
                 callback.onFailure(outerCall, e)
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 var succeededWithIp = false
                 synchronized(callbackLock) {
                     if (terminal) return
@@ -578,7 +664,10 @@ private class FallbackMetadataDnsCall(
                     terminal = true
                     callback.onFailure(outerCall, e)
                 }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
         })
     }
@@ -586,9 +675,13 @@ private class FallbackMetadataDnsCall(
     override fun cancel() {
         canceled.set(true)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         timeoutCancelHandle.getAndSet(null)?.invoke()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        timeoutCancelHandle.getAndSet(null)?.invoke()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         primary.cancel()
         fallbackCall.get()?.cancel()
     }
@@ -596,9 +689,12 @@ private class FallbackMetadataDnsCall(
     override fun isCanceled(): Boolean =
         canceled.get() || primary.isCanceled() || (fallbackCall.get()?.isCanceled() == true)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 internal fun buildCachedAppDns(

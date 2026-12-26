@@ -40,6 +40,7 @@ internal const val HOME_DESKTOP_FEED_DEFAULT_PAGE_SIZE = 30
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -47,6 +48,8 @@ internal const val HOME_DESKTOP_FEED_DEFAULT_PAGE_SIZE = 30
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal const val DEFAULT_HOME_FEED_COLUMNS = 4
 
 /** 服务端只接受 column 1~4，≥5 返回 -400；界面列数不受限。 */
@@ -62,6 +65,7 @@ internal fun resolveFeedWindowSizeType(columns: Int): Int = when {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -69,11 +73,14 @@ internal fun resolveFeedWindowSizeType(columns: Int): Int = when {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal data class HomeFeedSourceCursors(
     val cursors: Map<HomeFeedSource, Int> = emptyMap(),
 ) {
     fun indexFor(source: HomeFeedSource): Int = (cursors[source] ?: 0).coerceAtLeast(0)
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -90,6 +97,8 @@ internal data class HomeFeedSourceCursors(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun advance(
         succeededSources: Set<HomeFeedSource>,
         nextCursors: Map<HomeFeedSource, Int> = emptyMap(),
@@ -102,6 +111,7 @@ internal data class HomeFeedSourceCursors(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -109,6 +119,8 @@ internal data class HomeFeedSourceCursors(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
         return HomeFeedSourceCursors(updated)
     }
@@ -150,6 +162,7 @@ internal data class HomeFeedPage(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 )
 
 =======
@@ -162,6 +175,34 @@ internal data class HomeFeedPage(
     val nextSourceCursors: Map<HomeFeedSource, Int> = emptyMap(),
 )
 
+=======
+    val nextSourceCursors: Map<HomeFeedSource, Int> = emptyMap(),
+)
+
+/** 旧登录可能只拿到 tv/android token，缺少 android_hd 时 HD 推荐会退回手机端条数。 */
+internal fun resolveHomeFeedMissingTokenNotice(
+    loggedIn: Boolean,
+    accessToken: String?,
+    accessTokenPlatform: String,
+): String? {
+    if (!loggedIn) return null
+    val hasToken = !accessToken.isNullOrBlank()
+    if (hasToken && accessTokenPlatform == TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID_HD) return null
+    val hasMobileToken = hasToken && accessTokenPlatform == TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID
+    return if (hasMobileToken) {
+        localizedString(R.string.w17_home_missing_hd_token, "当前账户缺少hd token，请重新登录")
+    } else {
+        localizedString(R.string.w17_home_missing_mobile_hd_token, "当前账户缺少手机token和hd token，请重新登录")
+    }
+}
+
+internal fun mergeHomeFeedNotices(vararg notices: String?): String? =
+    notices.mapNotNull { notice -> notice?.takeIf { it.isNotBlank() } }
+        .distinct()
+        .joinToString("；")
+        .ifBlank { null }
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /** 手机端推荐的 idx 是上一批最后一张卡的 idx（不是页码）；其它来源返回 null 走页码。 */
 internal fun resolveNextHomeFeedCursor(source: HomeFeedSource, videos: List<VideoItem>): Int? {
     if (source != HomeFeedSource.MOBILE) return null
@@ -172,6 +213,7 @@ internal fun resolveNextHomeFeedCursor(source: HomeFeedSource, videos: List<Vide
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -179,6 +221,8 @@ internal fun resolveNextHomeFeedCursor(source: HomeFeedSource, videos: List<Vide
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /** 首次进入 / 冷启动。 */
 internal const val HOME_FEED_FLUSH_DEFAULT = 5
 /** 下拉刷新。 */
@@ -197,6 +241,7 @@ internal fun mobileFeedCoverColumn(wideMobileCovers: Boolean): Int =
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -204,6 +249,8 @@ internal fun mobileFeedCoverColumn(wideMobileCovers: Boolean): Int =
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /** 官方 IndexParamInterceptor 在 feed/index 上补的页面状态参数（HD 2.5.1 / 6.5.0 一致）。 */
 private fun MutableMap<String, String>.putHomeFeedOfficialParams(
     guidance: String,
@@ -238,6 +285,7 @@ private fun MutableMap<String, String>.putHomeFeedOfficialParams(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -245,10 +293,13 @@ private fun MutableMap<String, String>.putHomeFeedOfficialParams(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun buildSignedHomeHdCredentialFeedParams(
     pageIndex: Int,
     accessToken: String?,
     timestampSec: Long = AppSignUtils.getTimestamp(),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -272,6 +323,8 @@ internal fun buildSignedHomeHdCredentialFeedParams(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     columns: Int = DEFAULT_HOME_FEED_COLUMNS,
     /** 请求场景：5=首次进入，6=下拉刷新，8=上滑加载更多。 */
     flush: Int = HOME_FEED_FLUSH_DEFAULT,
@@ -287,6 +340,7 @@ internal fun buildSignedHomeHdCredentialFeedParams(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -294,10 +348,13 @@ internal fun buildSignedHomeHdCredentialFeedParams(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         put("fnval", "976")
         put("fnver", "0")
         put("force_host", "2")
         put("fourk", "1")
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -317,11 +374,14 @@ internal fun buildSignedHomeHdCredentialFeedParams(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         put("idx", pageIndex.toString())
         put("mobi_app", HD_SIGNED_HOME_FEED_MOBI_APP)
         put("platform", "android")
         put("player_net", "1")
         put("pull", if (flush == HOME_FEED_FLUSH_PULL_UP) "false" else "true")
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -332,10 +392,13 @@ internal fun buildSignedHomeHdCredentialFeedParams(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         put("qn", "32")
         put("recsys_mode", "0")
         put("s_locale", "zh_CN")
         put("splash_id", "")
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -350,10 +413,13 @@ internal fun buildSignedHomeHdCredentialFeedParams(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         put("statistics", """{"appId":5,"platform":3,"version":"2.0.1","abtest":""}""")
         put("ts", timestampSec.toString())
         put("voice_balance", "0")
         putHomeFeedOfficialParams(guidance = "0", httpsUrlReq = "0")
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -364,6 +430,8 @@ internal fun buildSignedHomeHdCredentialFeedParams(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         if (accessToken != null) put("access_key", accessToken)
     }
     return AppSignUtils.signForAndroidHdLogin(params)
@@ -379,6 +447,7 @@ internal fun buildSignedHomePhoneFeedParams(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     /** 请求场景：5=首次进入，6=下拉刷新，8=上滑加载更多。 */
     flush: Int = HOME_FEED_FLUSH_DEFAULT,
     timestampSec: Long = AppSignUtils.getTimestamp(),
@@ -390,10 +459,13 @@ internal fun buildSignedHomePhoneFeedParams(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     columns: Int = DEFAULT_HOME_FEED_COLUMNS,
     /** 请求场景：5=首次进入，6=下拉刷新，8=上滑加载更多。 */
     flush: Int = HOME_FEED_FLUSH_DEFAULT,
     timestampSec: Long = AppSignUtils.getTimestamp(),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -404,11 +476,15 @@ internal fun buildSignedHomePhoneFeedParams(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    wideMobileCovers: Boolean = true,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ): Map<String, String> {
     require(accessToken.isNotBlank()) { localizedString(R.string.w17_no_app_token, "缺少移动端登录凭证") }
     require(platform == TokenManager.ACCESS_TOKEN_PLATFORM_TV ||
         platform == TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID) { localizedString(R.string.w17_home_mob_unauth, "当前授权不支持手机端推荐") }
     val android = platform == TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -434,11 +510,20 @@ internal fun buildSignedHomePhoneFeedParams(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val windowSizeType = resolveFeedWindowSizeType(columns)
+=======
+    val windowSizeType = resolveFeedWindowSizeType(columns)
+    // column=1 服务端只给单列 16:9 大封面，4:3 档要 column≥2 才是 small_cover_v2 的 4:3 封面。
+    val minColumn = mobileFeedCoverColumn(wideMobileCovers)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val params = buildMap {
         put("idx", idx.toString())
         put("pull", if (flush == HOME_FEED_FLUSH_PULL_UP) "false" else "true")
         put("flush", flush.toString())
+<<<<<<< HEAD
         put("column", columns.coerceIn(1, MAX_HOME_FEED_REQUEST_COLUMNS).toString())
+=======
+        put("column", columns.coerceIn(minColumn, MAX_HOME_FEED_REQUEST_COLUMNS).toString())
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         put("window_size_type", windowSizeType.toString())
         put("raw_window_size_type", windowSizeType.toString())
         put("autoplay_card", "11")
@@ -453,6 +538,7 @@ internal fun buildSignedHomePhoneFeedParams(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -460,6 +546,8 @@ internal fun buildSignedHomePhoneFeedParams(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     return if (android) AppSignUtils.signForAndroidApi(params) else AppSignUtils.signForTvLogin(params)
 }
 
@@ -544,6 +632,7 @@ internal fun mergeOrderedHomeFeedResults(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -551,10 +640,13 @@ internal fun mergeOrderedHomeFeedResults(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             nextSourceCursors = orderedResults.mapNotNull { (source, result) ->
                 result.getOrNull()?.let { videos -> resolveNextHomeFeedCursor(source, videos) }
                     ?.let { cursor -> source to cursor }
             }.toMap(),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -565,6 +657,8 @@ internal fun mergeOrderedHomeFeedResults(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     )
 }

@@ -1,11 +1,17 @@
 package com.android.purebilibili.core.ui.adaptive
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.app.ActivityManager
 import android.content.Context
 import android.os.Build
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import android.app.ActivityManager
+import android.content.Context
+import android.os.Build
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.util.AppFoldPosture
 import com.android.purebilibili.core.util.WindowWidthSizeClass
 
@@ -17,10 +23,13 @@ data class DeviceUiProfile(
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 fun resolveDeviceUiProfile(
     widthSizeClass: WindowWidthSizeClass,
     foldPosture: AppFoldPosture = AppFoldPosture.None,
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 fun resolveLowEndDeviceBaseline(context: Context): Boolean {
     val activityManager = context.getSystemService(ActivityManager::class.java)
     return isLowEndDeviceHardware(
@@ -35,15 +44,22 @@ fun resolveDeviceUiProfile(
     widthSizeClass: WindowWidthSizeClass,
     foldPosture: AppFoldPosture = AppFoldPosture.None,
     isLowEndDevice: Boolean = false,
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ): DeviceUiProfile {
     val spec = resolveDeviceUiProfileSpec(
         widthClass = widthSizeClass.toAdaptiveWidthClass(),
         foldPosture = foldPosture.toAdaptiveFoldPosture(),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         isLowEndDevice = isLowEndDevice,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        isLowEndDevice = isLowEndDevice,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     )
     return DeviceUiProfile(
         widthSizeClass = widthSizeClass,

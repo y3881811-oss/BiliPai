@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.remember
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -22,6 +23,8 @@ import androidx.compose.runtime.remember
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -31,6 +34,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -57,6 +61,11 @@ import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCardAuxiliaryWorkAllowed
 import com.android.purebilibili.feature.home.components.cards.rememberCardImageWorkAllowed
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
+import com.android.purebilibili.feature.home.components.cards.LocalHomeCardAuxiliaryWorkAllowed
+import com.android.purebilibili.feature.home.components.cards.rememberCardImageWorkAllowed
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.feature.home.components.cards.rememberVideoCardVisibility
 import org.junit.Rule
 import org.junit.Test
@@ -68,6 +77,7 @@ class VideoCardVisibilityTest {
     fun homeAndCardAgreeAcrossClippingHidingAndRestoringWithPagePermissionKeptSeparate() {
         var offset by mutableStateOf(220)
         var pageActive by mutableStateOf(true)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -87,6 +97,8 @@ class VideoCardVisibilityTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val loadWindow = mutableStateOf<Set<Any>>(setOf("card"))
         val auxiliary = mutableStateOf(true)
         rule.setContent {
@@ -104,6 +116,7 @@ class VideoCardVisibilityTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -111,6 +124,8 @@ class VideoCardVisibilityTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         }
                     }
                 }
@@ -121,6 +136,7 @@ class VideoCardVisibilityTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         rule.runOnIdle { offset = 0 }
         assertPermission(true)
 =======
@@ -130,12 +146,15 @@ class VideoCardVisibilityTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         rule.onNodeWithText("cover:true").assertExists()
         rule.runOnIdle { offset = 0 }
         assertPermission(true)
         rule.runOnIdle { auxiliary.value = false }
         assertPermission(true, auxiliary = false)
         rule.runOnIdle { auxiliary.value = true }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -146,6 +165,8 @@ class VideoCardVisibilityTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         // Less than 1% visible remains in the layout but must not enable card work.
         rule.runOnIdle { offset = 199 }
         assertPermission(false)
@@ -157,6 +178,7 @@ class VideoCardVisibilityTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         rule.onNodeWithText("cover:false").assertExists()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -169,6 +191,9 @@ class VideoCardVisibilityTest {
 =======
         rule.onNodeWithText("cover:false").assertExists()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        rule.onNodeWithText("cover:false").assertExists()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         rule.runOnIdle { pageActive = true }
         assertPermission(true)
         rule.runOnIdle { offset = 220 }
@@ -199,6 +224,7 @@ class VideoCardVisibilityTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private fun assertPermission(allowed: Boolean) {
 =======
     private fun assertPermission(allowed: Boolean, auxiliary: Boolean = allowed) {
@@ -216,6 +242,10 @@ class VideoCardVisibilityTest {
     private fun assertPermission(allowed: Boolean, auxiliary: Boolean = allowed) {
         rule.onNodeWithText("aux:$auxiliary").assertExists()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    private fun assertPermission(allowed: Boolean, auxiliary: Boolean = allowed) {
+        rule.onNodeWithText("aux:$auxiliary").assertExists()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         rule.onNodeWithText("home:$allowed").assertExists()
         rule.onNodeWithText("card:$allowed", useUnmergedTree = true).assertExists()
     }
@@ -223,6 +253,7 @@ class VideoCardVisibilityTest {
     @Composable
     private fun VisibilityCard(
         modifier: Modifier = Modifier,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -240,12 +271,15 @@ class VideoCardVisibilityTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         label: String = "card",
     ) {
         val visibility = rememberVideoCardVisibility("BV_same", 1L)
         val allowed = rememberCardImageWorkAllowed(visibility)
         Box(modifier.size(200.dp).then(visibility.observerModifier)) {
             BasicText("$label:${allowed.value}")
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -256,6 +290,8 @@ class VideoCardVisibilityTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
     }
 }

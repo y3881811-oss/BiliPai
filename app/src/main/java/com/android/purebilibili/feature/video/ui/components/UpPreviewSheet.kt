@@ -2,12 +2,16 @@ package com.android.purebilibili.feature.video.ui.components
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import com.android.purebilibili.core.ui.AppSpacingTokens
 import com.android.purebilibili.core.ui.components.rememberFollowActionWithConfirmation
@@ -679,6 +683,7 @@ private fun UpPreviewVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -691,10 +696,15 @@ private fun UpPreviewVideoCard(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+=======
+        // UP 主预览卡固定走完整封面显示样式（16:9 + Fit），不受首页卡片比例设置影响。
+        val coverAspectRatio = com.android.purebilibili.feature.home.HOME_FEED_FULL_COVER_ASPECT_RATIO
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(coverAspectRatio)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -705,6 +715,8 @@ private fun UpPreviewVideoCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 .clip(AppShapes.container(ContainerLevel.Field))
                 .background(colors.coverPlaceholderColor)
         ) {
@@ -712,6 +724,7 @@ private fun UpPreviewVideoCard(
                 model = FormatUtils.fixImageUrl(item.coverUrl),
                 contentDescription = item.title,
                 modifier = Modifier.fillMaxSize(),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -728,14 +741,19 @@ private fun UpPreviewVideoCard(
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
             )
             FeedVideoStatusBadges(
                 bvid = item.bvid,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 labels = item.statusLabels,
                 modifier = Modifier
                     .align(Alignment.TopEnd)

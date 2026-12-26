@@ -21,8 +21,13 @@ class DynamicLayoutPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
     fun `dynamic feed uses the compact single-column content width`() {
         assertEquals(480.dp, resolveDynamicFeedMaxWidth())
+=======
+    fun `dynamic feed uses the unified dynamic detail max width`() {
+        assertEquals(640.dp, resolveDynamicFeedMaxWidth())
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     @Test
@@ -126,6 +131,7 @@ class DynamicLayoutPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun `dynamic sidebar cascade animation only animates initial visible items before scroll`() {
         // Initial entrance on first visible items
         assertTrue(
@@ -133,6 +139,10 @@ class DynamicLayoutPolicyTest {
     fun `dynamic sidebar cascade animation is disabled on initial entrance and scroll`() {
         assertFalse(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    fun `dynamic sidebar cascade animation is disabled on initial entrance and scroll`() {
+        assertFalse(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             shouldAnimateSidebarItemCascade(
                 index = 0,
                 hasScrolled = false,
@@ -140,16 +150,21 @@ class DynamicLayoutPolicyTest {
             )
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertTrue(
 =======
         assertFalse(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        assertFalse(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             shouldAnimateSidebarItemCascade(
                 index = 7,
                 hasScrolled = false,
                 initialEntranceActive = true
             )
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 
         // Beyond max cascade items - should not delay or animate
@@ -171,6 +186,8 @@ class DynamicLayoutPolicyTest {
         // After user scrolled - should never delay or animate
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertFalse(
             shouldAnimateSidebarItemCascade(
                 index = 0,
@@ -180,6 +197,7 @@ class DynamicLayoutPolicyTest {
         )
         assertFalse(
             shouldAnimateSidebarItemCascade(
+<<<<<<< HEAD
 <<<<<<< HEAD
                 index = 3,
                 hasScrolled = true,
@@ -192,6 +210,8 @@ class DynamicLayoutPolicyTest {
             shouldAnimateSidebarItemCascade(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 index = 0,
                 hasScrolled = false,
                 initialEntranceActive = false

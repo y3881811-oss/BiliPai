@@ -47,6 +47,7 @@ import androidx.compose.ui.platform.LocalContext
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -59,6 +60,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 internal data class DanmakuSendSelectionState(
     val color: Int,
@@ -470,6 +474,7 @@ internal fun DanmakuCustomColorPickerDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(
 =======
             AppDialogAction(
@@ -483,6 +488,9 @@ internal fun DanmakuCustomColorPickerDialog(
 =======
             AppDialogAction(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            AppDialogAction(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 enabled = parsedColorArgb != null,
                 onClick = {
                     val confirmedRgb = (parsedColorArgb?.toInt() ?: pickerRgb) and 0xFFFFFF
@@ -493,6 +501,7 @@ internal fun DanmakuCustomColorPickerDialog(
             }
         },
         dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -510,6 +519,9 @@ internal fun DanmakuCustomColorPickerDialog(
 =======
             AppDialogAction(onClick = onDismiss) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            AppDialogAction(onClick = onDismiss) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 AppText(stringResource(R.string.w9v_cancel))
             }
         }

@@ -17,6 +17,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.R
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.store.ContentDisplaySettings
 import com.android.purebilibili.core.store.ContentFilterRules
 import com.android.purebilibili.core.store.ContentFilterSnapshot
@@ -28,6 +29,8 @@ import com.android.purebilibili.core.ui.components.AppPreferenceDivider
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.store.AiReplyDisplayMode
 import com.android.purebilibili.core.store.AiReplyEngineMode
 import com.android.purebilibili.core.store.ContentDisplaySettings
@@ -46,6 +49,7 @@ import com.android.purebilibili.feature.comment.dualengine.DualEngineModelStatus
 import com.android.purebilibili.feature.comment.dualengine.DualEngineModelStore
 import com.android.purebilibili.feature.comment.dualengine.DualEngineOrtLoader
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -59,6 +63,8 @@ import com.android.purebilibili.core.ui.AppAlertDialog
 import com.android.purebilibili.core.ui.AppContentColors
 import com.android.purebilibili.core.ui.AppSurfaceTokens
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -77,20 +83,27 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import com.android.purebilibili.core.ui.AppAlertDialog
 import com.android.purebilibili.core.ui.AppContentColors
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.components.AppContentCard
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppIconButton
 import com.android.purebilibili.core.ui.components.AppPreferenceDivider
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.AppPreferenceGroup
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.components.AppSwitchPreference
 import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.components.AppTextButton
 import com.android.purebilibili.core.ui.components.AppTextField
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 import kotlinx.coroutines.launch
@@ -106,15 +119,20 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.android.purebilibili.core.util.localizedString
 import com.android.purebilibili.core.ui.AppDialogAction
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 @Composable
 internal fun ContentDisplayPreferences() {
@@ -174,9 +192,12 @@ internal fun AiReplyFilterPreference() {
     val allowlistTitle = stringResource(R.string.ai_reply_filter_allowlist)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val engineMode = rules?.aiReplyEngineMode ?: AiReplyEngineMode.HEURISTIC
     val displayMode = rules?.aiReplyDisplayMode ?: AiReplyDisplayMode.FOLD
     val threshold = DualEngineFilterConfig.clampAiThreshold(
@@ -204,9 +225,12 @@ internal fun AiReplyFilterPreference() {
         DualEngineModelStore.downloadSource = downloadSource
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     AppSwitchPreference(
         title = stringResource(R.string.ai_reply_filter_title),
@@ -241,9 +265,12 @@ internal fun AiReplyFilterPreference() {
     )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     if (rules?.hideAiReplies == true) {
         AiReplyDualEngineSettings(
             displayMode = displayMode,
@@ -314,9 +341,12 @@ internal fun AiReplyFilterPreference() {
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     if (editing) AppAlertDialog(
         onDismissRequest = { editing = false },
         title = { AppText(allowlistTitle) },
@@ -341,6 +371,7 @@ internal fun AiReplyFilterPreference() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(enabled = valid, onClick = {
 =======
             AppDialogAction(enabled = valid, onClick = {
@@ -354,6 +385,9 @@ internal fun AiReplyFilterPreference() {
 =======
             AppDialogAction(enabled = valid, onClick = {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            AppDialogAction(enabled = valid, onClick = {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val original = originalUids.lineSequence().mapNotNull(String::toLongOrNull).toSet()
                 val desired = allowedMids.filterNotNull().toSet()
                 scope.launch {
@@ -363,6 +397,7 @@ internal fun AiReplyFilterPreference() {
             }) { AppText(stringResource(R.string.ai_reply_filter_save)) }
         },
         dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -377,6 +412,8 @@ internal fun AiReplyFilterPreference() {
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             AppDialogAction(onClick = { editing = false }) { AppText(stringResource(android.R.string.cancel)) }
         },
     )
@@ -532,9 +569,13 @@ private fun DualEngineDownloadDialog(
     onDismiss: () -> Unit,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val sectionContainerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val sectionContainerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     AppAlertDialog(
         onDismissRequest = onDismiss,
         title = { AppText(stringResource(R.string.ai_reply_filter_model_download_title)) },
@@ -546,10 +587,14 @@ private fun DualEngineDownloadDialog(
                 AppText(
                     text = stringResource(R.string.ai_reply_filter_model_download_intro),
 <<<<<<< HEAD
+<<<<<<< HEAD
                     style = MaterialTheme.typography.bodyMedium,
 =======
                     style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 20.sp),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 20.sp),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     color = AppContentColors.secondaryText(),
                     textAlign = TextAlign.Start,
                     modifier = Modifier.fillMaxWidth(),
@@ -557,19 +602,25 @@ private fun DualEngineDownloadDialog(
                 AppContentCard(
                     modifier = Modifier.fillMaxWidth(),
 <<<<<<< HEAD
+<<<<<<< HEAD
                     containerColor = AppSurfaceTokens.surfaceContainer(),
                 ) {
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     containerColor = sectionContainerColor,
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
                 ) {
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     ) {
                         DualEngineDownloadPayloadRow(
                             name = stringResource(R.string.ai_reply_filter_model_download_runtime_name),
@@ -577,12 +628,18 @@ private fun DualEngineDownloadDialog(
                             size = stringResource(R.string.ai_reply_filter_model_download_approx_size, runtimeSize),
                         )
 <<<<<<< HEAD
+<<<<<<< HEAD
                         AppPreferenceDivider()
 =======
                         HorizontalDivider(
                             color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
                         )
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        HorizontalDivider(
+                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                        )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         DualEngineDownloadPayloadRow(
                             name = stringResource(R.string.ai_reply_filter_model_download_model_name),
                             files = "builtin_yubagu_onnx_v4.zip",
@@ -591,13 +648,19 @@ private fun DualEngineDownloadDialog(
                     }
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppPreferenceGroup {
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 AppContentCard(
                     modifier = Modifier.fillMaxWidth(),
                     containerColor = sectionContainerColor,
                 ) {
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     SettingsSingleChoicePreference(
                         title = stringResource(R.string.ai_reply_filter_download_source_title),
                         options = listOf(
@@ -636,14 +699,19 @@ private fun DualEngineDownloadPayloadRow(
     size: String,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val accentColor = AppContentColors.accent()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val accentColor = AppContentColors.accent()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             AppText(
@@ -651,17 +719,23 @@ private fun DualEngineDownloadPayloadRow(
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium,
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             AppText(
                 text = name,
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 color = AppContentColors.primaryText(),
                 textAlign = TextAlign.Start,
             )
             AppText(
                 text = files,
+<<<<<<< HEAD
 <<<<<<< HEAD
                 style = MaterialTheme.typography.bodySmall,
                 color = AppContentColors.secondaryText(),
@@ -674,6 +748,8 @@ private fun DualEngineDownloadPayloadRow(
             color = AppContentColors.accent(),
         )
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 style = MaterialTheme.typography.bodySmall.copy(lineHeight = 16.sp),
                 color = AppContentColors.secondaryText().copy(alpha = 0.8f),
                 textAlign = TextAlign.Start,
@@ -695,7 +771,10 @@ private fun DualEngineDownloadPayloadRow(
                 softWrap = false,
             )
         }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 }
 
@@ -718,9 +797,12 @@ private fun DualEngineDeleteDialog(
                 AppText(stringResource(android.R.string.cancel))
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         },
     )
 }

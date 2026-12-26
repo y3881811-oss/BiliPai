@@ -1,6 +1,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import { inspectBpxSource } from '../../../plugins/tools/bpx-validation.mjs'
 
@@ -13,6 +14,10 @@ import { inspectBpxSource } from '../../../plugins/tools/bpx-validation.mjs'
 import { inspectBpxSource } from '../../../plugins/tools/bpx-validation.mjs'
 
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import { inspectBpxSource } from '../../../plugins/tools/bpx-validation.mjs'
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 export interface ValidationIssue {
   severity: 'error' | 'warning'
   code: string
@@ -25,6 +30,7 @@ export interface ParsedBpxSummary {
   manifest: Record<string, any> | null
   issues: ValidationIssue[]
   rawBytes: number
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -420,6 +426,8 @@ export function validateBpxSource(rawSource: string): ParsedBpxSummary {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
   minAppVersionCode?: number
 }
 
@@ -433,11 +441,14 @@ export function validateBpxSource(rawSource: string): ParsedBpxSummary {
   }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 export function buildAiFixPrompt(source: string, issues: ValidationIssue[]): string {
@@ -445,6 +456,7 @@ export function buildAiFixPrompt(source: string, issues: ValidationIssue[]): str
     .map((it, idx) => `${idx + 1}. [${it.code}] ${it.message}\n   修复要求：${it.fixHint}`)
     .join('\n')
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -458,6 +470,9 @@ export function buildAiFixPrompt(source: string, issues: ValidationIssue[]): str
 =======
   return `我把你生成的 BiliPai 扩展代码放进了官方 .bpx v2 校验台，发现了以下问题，请按修复要求直接输出修正后的完整单文件代码（不要省略任何部分）：
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+  return `我把你生成的 BiliPai 扩展代码放进了官方 .bpx v2 校验台，发现了以下问题，请按修复要求直接输出修正后的完整单文件代码（不要省略任何部分）：
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 ## 校验器报错清单
 ${problemList}
@@ -487,6 +502,7 @@ export async function encodeBpxOfflineUri(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   if (typeof CompressionStream !== 'undefined') {
     const cs = new CompressionStream('deflate-raw')
     const writer = cs.writable.getWriter()
@@ -498,6 +514,8 @@ export async function encodeBpxOfflineUri(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
   let cs: CompressionStream | undefined
   if (typeof CompressionStream !== 'undefined') {
     try {
@@ -512,11 +530,14 @@ export async function encodeBpxOfflineUri(
     const buf = await new Response(stream).arrayBuffer()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     compressed = new Uint8Array(buf)
     codec = 'deflate'
   }

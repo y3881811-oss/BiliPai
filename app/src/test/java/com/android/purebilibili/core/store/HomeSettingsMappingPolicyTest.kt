@@ -53,7 +53,11 @@ class HomeSettingsMappingPolicyTest {
         assertEquals(HomeHeaderCollapseMode.BOTH, result.homeHeaderCollapseMode)
         assertEquals(HomeBarHideType.SYNC, result.homeBarHideType)
         assertEquals(
+<<<<<<< HEAD
             CommonListHeaderCollapseMode.SHOW_AT_TOP_ONLY,
+=======
+            CommonListHeaderCollapseMode.SHOW_ON_REVERSE_SCROLL,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             result.commonListHeaderCollapseMode
         )
         assertTrue(result.isHeaderCollapseEnabled)
@@ -85,6 +89,7 @@ class HomeSettingsMappingPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertFalse(result.cardTransitionEnabled)
         assertEquals(CardRemovalDissolveMode.STANDARD, result.cardRemovalDissolveMode)
         assertFalse(result.smartVisualGuardEnabled)
@@ -100,6 +105,8 @@ class HomeSettingsMappingPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertTrue(result.cardTransitionEnabled)
         assertEquals(CardTransitionMethod.ANDROID_SHARED, result.cardTransitionMethod)
         assertEquals(CardRemovalDissolveMode.STANDARD, result.cardRemovalDissolveMode)
@@ -112,6 +119,7 @@ class HomeSettingsMappingPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -119,6 +127,8 @@ class HomeSettingsMappingPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertFalse(result.lowQualityHomeCoverInDataSaver)
         assertFalse(result.showHomeUpBadges)
         assertFalse(result.showHomeUpAvatars)
@@ -190,6 +200,7 @@ class HomeSettingsMappingPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             stringPreferencesKey("card_transition_method") to "auto",
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -202,6 +213,9 @@ class HomeSettingsMappingPolicyTest {
 =======
             stringPreferencesKey("card_transition_method") to "auto",
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            stringPreferencesKey("card_transition_method") to "auto",
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             booleanPreferencesKey("card_removal_dissolve_quick") to true,
             booleanPreferencesKey("smart_visual_guard_enabled") to false,
             booleanPreferencesKey("compact_video_stats_on_cover") to false,
@@ -261,6 +275,7 @@ class HomeSettingsMappingPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         assertEquals(CardTransitionMethod.AUTO, result.cardTransitionMethod)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -273,6 +288,9 @@ class HomeSettingsMappingPolicyTest {
 =======
         assertEquals(CardTransitionMethod.AUTO, result.cardTransitionMethod)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        assertEquals(CardTransitionMethod.AUTO, result.cardTransitionMethod)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertEquals(CardRemovalDissolveMode.QUICK, result.cardRemovalDissolveMode)
         assertFalse(result.smartVisualGuardEnabled)
         assertFalse(result.compactVideoStatsOnCover)
@@ -480,6 +498,7 @@ class HomeSettingsMappingPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun legacyAndroidNativeTopTabLiquidGlassKey_mapsToGlobalOptIn() {
 =======
     fun legacyAndroidNativeTopTabLiquidGlassKey_doesNotAutoEnableRetiredFlag() {
@@ -493,12 +512,16 @@ class HomeSettingsMappingPolicyTest {
 =======
     fun legacyAndroidNativeTopTabLiquidGlassKey_doesNotAutoEnableRetiredFlag() {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    fun legacyAndroidNativeTopTabLiquidGlassKey_doesNotAutoEnableRetiredFlag() {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val prefs = mutablePreferencesOf(
             booleanPreferencesKey("android_native_top_tab_liquid_glass_enabled") to true
         )
 
         val result = mapHomeSettingsFromPreferences(prefs)
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -516,6 +539,9 @@ class HomeSettingsMappingPolicyTest {
 =======
         assertFalse(result.androidNativeLiquidGlassEnabled)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        assertFalse(result.androidNativeLiquidGlassEnabled)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     @Test
@@ -574,6 +600,7 @@ class HomeSettingsMappingPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(0.5f, result.liquidGlassProgress)
 =======
         assertEquals(0.5064f, result.liquidGlassProgress, 0.0001f)
@@ -587,6 +614,9 @@ class HomeSettingsMappingPolicyTest {
 =======
         assertEquals(0.5064f, result.liquidGlassProgress, 0.0001f)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        assertEquals(0.5064f, result.liquidGlassProgress, 0.0001f)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     @Test
@@ -616,6 +646,7 @@ class HomeSettingsMappingPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertTrue(result.isLiquidGlassEnabled)
 =======
         assertFalse(result.isLiquidGlassEnabled)
@@ -629,6 +660,9 @@ class HomeSettingsMappingPolicyTest {
 =======
         assertFalse(result.isLiquidGlassEnabled)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        assertFalse(result.isLiquidGlassEnabled)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     @Test
@@ -646,6 +680,7 @@ class HomeSettingsMappingPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(HomeFeedCardStyle.CURRENT, explicit.homeFeedCardStyle)
 =======
         assertEquals(HomeFeedCardStyle.DEFAULT, explicit.homeFeedCardStyle)
@@ -659,6 +694,9 @@ class HomeSettingsMappingPolicyTest {
 =======
         assertEquals(HomeFeedCardStyle.DEFAULT, explicit.homeFeedCardStyle)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        assertEquals(HomeFeedCardStyle.DEFAULT, explicit.homeFeedCardStyle)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     @Test

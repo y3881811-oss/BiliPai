@@ -205,6 +205,7 @@ object TodayWatchFeedbackStore {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun clear(context: Context) {
         synchronized(lock) {
 =======
@@ -223,10 +224,15 @@ object TodayWatchFeedbackStore {
     fun clear(context: Context): Boolean {
         return synchronized(lock) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    fun clear(context: Context): Boolean {
+        return synchronized(lock) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             context
                 .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                 .edit()
                 .remove(KEY_PAYLOAD)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -244,6 +250,9 @@ object TodayWatchFeedbackStore {
 =======
                 .commit()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                .commit()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
     }
 }

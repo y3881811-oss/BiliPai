@@ -51,6 +51,25 @@ class BlurRenderEffectCacheTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun unboundedAndClampedTileModesCacheSeparately() {
+        val cache = BlurRenderEffectCache()
+        val clamped = cache.resolve(8f, unbounded = false)
+        val unbounded = cache.resolve(8f, unbounded = true)
+        assertNotNull(clamped)
+        assertNotNull(unbounded)
+        assertNotSame(clamped, unbounded)
+        assertSame(clamped, cache.resolve(8f, unbounded = false))
+        assertSame(unbounded, cache.resolve(8f, unbounded = true))
+        assertSame(
+            BlurRenderEffectCache.resolveShared(10f, unbounded = true),
+            BlurRenderEffectCache.resolveShared(10f, unbounded = true),
+        )
+    }
+
+    @Test
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     @Config(sdk = [30])
     fun androidBeforeRenderEffectSupportReturnsNoEffect() {
         val cache = BlurRenderEffectCache()

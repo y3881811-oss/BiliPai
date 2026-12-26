@@ -153,7 +153,11 @@ class VideoInfoDisplayPolicyTest {
         val info = ViewInfo(
             isUpowerExclusive = true,
             isUpowerPreview = true,
+<<<<<<< HEAD
             rights = VideoDetailRights(isCooperation = 1)
+=======
+            rights = VideoDetailRights(isCooperation = 1, isSteinGate = 1)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
 
         assertEquals(
@@ -163,6 +167,21 @@ class VideoInfoDisplayPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun videoBadgesShowInteractiveVideoWhenSteinGateEnabled() {
+        val info = ViewInfo(
+            rights = VideoDetailRights(isSteinGate = 1)
+        )
+
+        assertEquals(
+            listOf("互动视频"),
+            resolveVideoDetailBadges(info)
+        )
+    }
+
+    @Test
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun creatorTeamShownOnlyWhenStaffListExists() {
         assertTrue(
             shouldShowCreatorTeamSection(

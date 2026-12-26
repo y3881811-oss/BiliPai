@@ -488,6 +488,7 @@ fun BottomBarLiquidSegmentedControl(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val shellModifier = if (fixedItemWidth != null) {
 =======
 =======
@@ -496,11 +497,14 @@ fun BottomBarLiquidSegmentedControl(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val androidNativeLiquidGlassEnabled =
         com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled
     val shellModifier = if (!androidNativeLiquidGlassEnabled) {
         modifier
     } else if (fixedItemWidth != null) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -511,6 +515,8 @@ fun BottomBarLiquidSegmentedControl(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         modifier.width(fixedItemWidth * items.size + horizontalPadding * 2)
     } else {
         modifier.fillMaxWidth()
@@ -536,6 +542,7 @@ fun BottomBarLiquidSegmentedControl(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val androidNativeLiquidGlassEnabled =
             com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled
 =======
@@ -546,6 +553,8 @@ fun BottomBarLiquidSegmentedControl(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         if (!androidNativeLiquidGlassEnabled) {
             val nativeOptions = remember(items) {
                 items.mapIndexed { index, label -> AppSegmentOption(index, label) }

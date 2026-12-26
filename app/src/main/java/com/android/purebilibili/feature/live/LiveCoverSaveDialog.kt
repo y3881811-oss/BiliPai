@@ -14,6 +14,7 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -26,6 +27,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 @Composable
 internal fun LiveCoverSaveDialog(card: LiveRoomCardUiModel, onDismiss: () -> Unit) {
@@ -36,6 +40,7 @@ internal fun LiveCoverSaveDialog(card: LiveRoomCardUiModel, onDismiss: () -> Uni
         title = { AppText(stringResource(R.string.w12_live_save_cover)) },
         text = { AppText(card.title) },
         confirmButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -53,6 +58,9 @@ internal fun LiveCoverSaveDialog(card: LiveRoomCardUiModel, onDismiss: () -> Uni
 =======
             AppDialogAction(onClick = {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            AppDialogAction(onClick = {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 scope.launch {
                     val saved = DownloadManager.saveImageToGallery(context, card.coverUrl, card.title)
                     AppStatusPillBus.showOrToast(context, context.getString(if (saved) R.string.w12_live_cover_saved else R.string.w12_live_cover_save_failed))
@@ -60,6 +68,7 @@ internal fun LiveCoverSaveDialog(card: LiveRoomCardUiModel, onDismiss: () -> Uni
                 }
             }) { AppText(stringResource(R.string.w12_save)) }
         },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -77,5 +86,8 @@ internal fun LiveCoverSaveDialog(card: LiveRoomCardUiModel, onDismiss: () -> Uni
 =======
         dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w12_cancel)) } },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w12_cancel)) } },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     )
 }

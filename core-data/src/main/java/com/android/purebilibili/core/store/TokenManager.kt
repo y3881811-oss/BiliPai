@@ -235,6 +235,7 @@ object TokenManager {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     //  数据同步：如果 DataStore 有值但 SP 没值 (或值不同)，同步写入 SP (从 V1 迁移到 V2)
                     if (sessDataCache != null && sessDataCache != sp.getString(SP_KEY_SESS, null)) {
 =======
@@ -246,10 +247,13 @@ object TokenManager {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     val storedSpSess = sp.getString(SP_KEY_SESS, null)?.let(SessionStorageCipher::decrypt)
                     val storedSpBuvid = sp.getString(SP_KEY_BUVID, null)?.let(SessionStorageCipher::decrypt)
                     // 数据同步：仅当 DataStore 明文与 SP 解密后值不一致时才加密写回，避免每次发射重复加密写盘。
                     if (sessDataCache != null && sessDataCache != storedSpSess) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -263,10 +267,13 @@ object TokenManager {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         sessDataCache?.let(SessionStorageCipher::encrypt)?.let { encrypted ->
                             sp.edit().putString(SP_KEY_SESS, encrypted).apply()
                         }
                     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -288,6 +295,9 @@ object TokenManager {
 =======
                     if (buvid3Cache != null && buvid3Cache != storedSpBuvid) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    if (buvid3Cache != null && buvid3Cache != storedSpBuvid) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         buvid3Cache?.let(SessionStorageCipher::encrypt)?.let { encrypted ->
                             sp.edit().putString(SP_KEY_BUVID, encrypted).apply()
                         }
@@ -583,6 +593,7 @@ object TokenManager {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 .remove(SP_KEY_ACCESS_TOKEN_PLATFORM)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -598,6 +609,9 @@ object TokenManager {
 =======
                 .remove(SP_KEY_ACCESS_TOKEN_PLATFORM)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                .remove(SP_KEY_ACCESS_TOKEN_PLATFORM)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 .apply()
 
             // 清除 DataStore

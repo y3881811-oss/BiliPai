@@ -13,18 +13,26 @@ internal enum class BiliPaiNavEntryContentRole {
     SETTINGS_SEARCH,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     SETTINGS_ASSISTANT,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
     SETTINGS_ASSISTANT,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    SETTINGS_ASSISTANT,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     PROCESS_MEMORY,
     PERFORMANCE_HISTORY,
     OPEN_SOURCE_LICENSES,
     APPEARANCE_SETTINGS,
     HOME_SETTINGS,
     ICON_SETTINGS,
+<<<<<<< HEAD
+=======
+    THEME_SKINS,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ANIMATION_SETTINGS,
     PLAYBACK_SETTINGS,
     PERMISSION_SETTINGS,
@@ -121,12 +129,16 @@ private fun resolveCoreNavEntryContentRole(key: BiliPaiNavKey): BiliPaiNavEntryC
     is BiliPaiNavKey.SettingsCategory -> BiliPaiNavEntryContentRole.SETTINGS_CATEGORY
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     BiliPaiNavKey.SettingsAssistant -> BiliPaiNavEntryContentRole.SETTINGS_ASSISTANT
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
     BiliPaiNavKey.SettingsAssistant -> BiliPaiNavEntryContentRole.SETTINGS_ASSISTANT
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    BiliPaiNavKey.SettingsAssistant -> BiliPaiNavEntryContentRole.SETTINGS_ASSISTANT
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     BiliPaiNavKey.SettingsSearch -> BiliPaiNavEntryContentRole.SETTINGS_SEARCH
     BiliPaiNavKey.ProcessMemory -> BiliPaiNavEntryContentRole.PROCESS_MEMORY
     BiliPaiNavKey.PerformanceHistory -> BiliPaiNavEntryContentRole.PERFORMANCE_HISTORY
@@ -147,6 +159,7 @@ private fun resolveSettingsNavEntryContentRole(key: BiliPaiNavKey): BiliPaiNavEn
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     is BiliPaiNavKey.SettingsSection -> resolveSettingsNavEntryContentRole(key.detail.parent)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -162,6 +175,13 @@ private fun resolveSettingsNavEntryContentRole(key: BiliPaiNavKey): BiliPaiNavEn
     BiliPaiNavKey.AppearanceSettings -> BiliPaiNavEntryContentRole.APPEARANCE_SETTINGS
     BiliPaiNavKey.HomeSettings -> BiliPaiNavEntryContentRole.HOME_SETTINGS
     BiliPaiNavKey.IconSettings -> BiliPaiNavEntryContentRole.ICON_SETTINGS
+=======
+    is BiliPaiNavKey.SettingsSection -> resolveSettingsNavEntryContentRole(key.detail.parent)
+    BiliPaiNavKey.AppearanceSettings -> BiliPaiNavEntryContentRole.APPEARANCE_SETTINGS
+    BiliPaiNavKey.HomeSettings -> BiliPaiNavEntryContentRole.HOME_SETTINGS
+    BiliPaiNavKey.IconSettings -> BiliPaiNavEntryContentRole.ICON_SETTINGS
+    BiliPaiNavKey.ThemeSkins -> BiliPaiNavEntryContentRole.THEME_SKINS
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     BiliPaiNavKey.AnimationSettings -> BiliPaiNavEntryContentRole.ANIMATION_SETTINGS
     BiliPaiNavKey.PlaybackSettings -> BiliPaiNavEntryContentRole.PLAYBACK_SETTINGS
     BiliPaiNavKey.PermissionSettings -> BiliPaiNavEntryContentRole.PERMISSION_SETTINGS

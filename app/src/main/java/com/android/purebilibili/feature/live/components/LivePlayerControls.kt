@@ -3,6 +3,7 @@ package com.android.purebilibili.feature.live.components
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.ui.overlay.BindTabletopDetailControls
 import com.android.purebilibili.feature.video.ui.overlay.LocalTabletopDetailControls
@@ -19,6 +20,10 @@ import com.android.purebilibili.feature.video.ui.overlay.LocalTabletopDetailCont
 import com.android.purebilibili.feature.video.ui.overlay.BindTabletopDetailControls
 import com.android.purebilibili.feature.video.ui.overlay.LocalTabletopDetailControls
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.feature.video.ui.overlay.BindTabletopDetailControls
+import com.android.purebilibili.feature.video.ui.overlay.LocalTabletopDetailControls
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.components.appElasticPress
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppText
@@ -45,6 +50,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
@@ -61,6 +67,10 @@ import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.launch
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.Alignment
 import com.android.purebilibili.feature.video.ui.gesture.detectEdgeSafeVerticalDragGestures
 import com.android.purebilibili.feature.video.ui.gesture.detectPlayerTapGestures
@@ -138,6 +148,7 @@ import androidx.compose.foundation.gestures.calculateZoom
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateCentroidSize
@@ -154,6 +165,10 @@ import androidx.compose.foundation.gestures.calculateCentroidSize
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateCentroidSize
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateCentroidSize
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.android.purebilibili.feature.live.rememberLiveChromePalette
 import com.android.purebilibili.feature.live.resolveLivePlayerControlVisualSpec
@@ -260,6 +275,7 @@ private enum class LiveGestureZone {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 @Composable
 =======
 =======
@@ -268,6 +284,8 @@ private enum class LiveGestureZone {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 @Immutable
 data class LivePlayerSubtitle(
@@ -285,6 +303,7 @@ data class LivePlayerSubtitle(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -292,11 +311,14 @@ data class LivePlayerSubtitle(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 fun LivePlayerControls(
     isPlaying: Boolean,
     isFullscreen: Boolean,
     showTopBar: Boolean = true,
     title: String,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -314,6 +336,9 @@ fun LivePlayerControls(
 =======
     subtitleContent: @Composable () -> LivePlayerSubtitle = { LivePlayerSubtitle() },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    subtitleContent: @Composable () -> LivePlayerSubtitle = { LivePlayerSubtitle() },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onPlayPause: () -> Unit,
     onToggleFullscreen: () -> Unit,
     onBack: () -> Unit,
@@ -353,6 +378,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     videoScale: Float = 1f,
     onScale: (Float) -> Unit = {},
 =======
@@ -375,6 +401,11 @@ fun LivePlayerControls(
     onScale: (Float) -> Unit = {},
     onPan: (androidx.compose.ui.geometry.Offset, androidx.compose.ui.unit.IntSize) -> Unit = { _, _ -> },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    videoScale: () -> Float = { 1f },
+    onScale: (Float) -> Unit = {},
+    onPan: (androidx.compose.ui.geometry.Offset, androidx.compose.ui.unit.IntSize) -> Unit = { _, _ -> },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onResetScale: () -> Unit = {},
     showPipButton: Boolean = false,
     canEnterPip: Boolean = true,
@@ -384,6 +415,10 @@ fun LivePlayerControls(
     bottomControlsBottomPadding: Dp = AppSpacingTokens.None,
     // [新增] 全屏锁屏：锁定后隐藏控制栏并禁用全部手势，仅保留解锁按钮
     showLockButton: Boolean = false,
+<<<<<<< HEAD
+=======
+    externalLocked: Boolean? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onLockedChange: (Boolean) -> Unit = {},
     // [新增] 截图当前帧并保存到相册
     onCaptureScreenshot: () -> Unit = {},
@@ -394,6 +429,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     slideVolumeBrightnessEnabled: Boolean = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -406,6 +442,9 @@ fun LivePlayerControls(
 =======
     slideVolumeBrightnessEnabled: Boolean = true,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    slideVolumeBrightnessEnabled: Boolean = true,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     captureDanmakuTap: (androidx.compose.ui.geometry.Offset) -> com.android.purebilibili.danmaku.engine.DanmakuClickCapture? = { null },
     onDanmakuInteractionEnabledChange: (Boolean) -> Unit = {},
     // 玻璃调用方显式开启，横竖屏共用材质；原生路径沿用既有尺寸和背景。
@@ -414,6 +453,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onBackdropRequiredChange: (Boolean) -> Unit = {},
 =======
 =======
@@ -422,10 +462,13 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onControlsVisibilityChange: (Boolean) -> Unit = {},
     onControlMenuChange: (Boolean) -> Unit = {},
     onBackdropRequiredChange: (Boolean) -> Unit = {},
     gestureGlassVisible: MutableState<Boolean>? = null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -436,6 +479,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     // 手势按请求意图判定方向，旋转尚未完成时重复上滑不会反向取消全屏。
     fullscreenRequested: Boolean = isFullscreen,
 ) {
@@ -447,6 +492,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -454,11 +500,14 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     DisposableEffect(menuExpanded, onControlMenuChange) {
         val open = menuExpanded
         if (open) onControlMenuChange(true)
         onDispose { if (open) onControlMenuChange(false) }
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -473,6 +522,28 @@ fun LivePlayerControls(
     var isLocked by rememberSaveable { mutableStateOf(false) }
     fun unlockControls() {
         isLocked = false
+=======
+    // 全屏锁屏状态（仅 showLockButton 场景生效）；解锁按钮与普通视频一致：锁定瞬间显示、2 秒自动隐藏，单击屏幕可再唤出。
+    var isLocked by rememberSaveable { mutableStateOf(false) }
+    var lockedUnlockButtonVisible by remember { mutableStateOf(false) }
+    LaunchedEffect(externalLocked) {
+        if (externalLocked != null && externalLocked != isLocked) {
+            isLocked = externalLocked
+            if (!externalLocked) {
+                lockedUnlockButtonVisible = false
+                isControlsVisible = true
+            } else {
+                lockedUnlockButtonVisible = true
+            }
+        }
+    }
+    LaunchedEffect(isLocked) {
+        lockedUnlockButtonVisible = isLocked
+    }
+    fun unlockControls() {
+        isLocked = false
+        lockedUnlockButtonVisible = false
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         isControlsVisible = true
     }
     LocalNavigationBackHandler(enabled = isFullscreen && isLocked, onBackCompleted = ::unlockControls)
@@ -490,7 +561,11 @@ fun LivePlayerControls(
     val controlVisualSpec = remember { resolveLivePlayerControlVisualSpec() }
 
     val autoHide = com.android.purebilibili.feature.video.ui.overlay.rememberPlayerControlsAutoHide(3_000L)
+<<<<<<< HEAD
     // 自动隐藏控制器（锁定时保持隐藏）
+=======
+    // 自动隐藏控制器（锁定时由解锁按钮独立计时，读屏探索期间不自动隐藏）
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     LaunchedEffect(isControlsVisible, isPlaying, isLocked, menuExpanded, danmakuSettingsVisible, autoHide.timeoutMillis) {
         val timeout = autoHide.timeoutMillis ?: return@LaunchedEffect
         if (isControlsVisible && !isLocked && isPlaying && !menuExpanded && !danmakuSettingsVisible) {
@@ -498,6 +573,15 @@ fun LivePlayerControls(
             if (autoHide.canHide()) isControlsVisible = false
         }
     }
+<<<<<<< HEAD
+=======
+    LaunchedEffect(isLocked, lockedUnlockButtonVisible, autoHide.timeoutMillis) {
+        if (!isLocked || !lockedUnlockButtonVisible) return@LaunchedEffect
+        if (autoHide.timeoutMillis == null) return@LaunchedEffect
+        kotlinx.coroutines.delay(2_000L)
+        if (autoHide.canHide()) lockedUnlockButtonVisible = false
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     // 退出全屏时自动解锁，避免非全屏卡在锁定状态
     LaunchedEffect(isFullscreen) {
@@ -519,6 +603,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val playIcon = rememberAppPlayIcon()
     val refreshIcon = rememberAppRefreshIcon()
 =======
@@ -529,6 +614,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     var gestureKind by remember { mutableStateOf(GestureLevelKind.Volume) }
     var gesturePercent by remember { mutableFloatStateOf(0f) }
     // 中部手势按当前全屏状态决定进入或退出。
@@ -541,6 +628,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val latestOnScale by rememberUpdatedState(onScale)
 =======
 =======
@@ -549,6 +637,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val latestSlideVolumeBrightnessEnabled by rememberUpdatedState(slideVolumeBrightnessEnabled)
     val latestOnScale by rememberUpdatedState(onScale)
     val latestOnPan by rememberUpdatedState(onPan)
@@ -565,6 +655,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -572,11 +663,14 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     // 锁定/解锁、双击播放与手势切全屏的状态切换反馈；按钮点击由 LivePlayerIconButton 统一触发。
     val stateHaptic = rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.PLAYER_GESTURES)
 
     // 锁定时控制栏强制隐藏
     val effectiveControlsVisible = (isControlsVisible || interactionWindowVisible) && !isLocked
+<<<<<<< HEAD
     // 将需求交给页面控制录制周期；锁定时解锁按钮仍消费玻璃背景。
     SideEffect {
 <<<<<<< HEAD
@@ -596,6 +690,19 @@ fun LivePlayerControls(
         onControlsVisibilityChange(effectiveControlsVisible)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         onBackdropRequiredChange(effectiveControlsVisible || isLocked || isGestureVisible || menuExpanded || danmakuSettingsVisible)
+=======
+    val latestEffectiveControlsVisible by rememberUpdatedState(effectiveControlsVisible)
+    // 将需求交给页面控制录制周期；锁屏仅在解锁按钮可见期间录制玻璃背景，按钮自动隐藏后停录省电。
+    SideEffect {
+        onControlsVisibilityChange(effectiveControlsVisible)
+        onBackdropRequiredChange(
+            effectiveControlsVisible ||
+                (isLocked && lockedUnlockButtonVisible) ||
+                isGestureVisible ||
+                menuExpanded ||
+                danmakuSettingsVisible
+        )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     val glass = glassEnabled && com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled
@@ -606,14 +713,29 @@ fun LivePlayerControls(
             .fillMaxSize()
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
             .onGloballyPositioned { controlsWindowOffset = it.positionInWindow() }
+<<<<<<< HEAD
             // 锁定时移除全部手势（单击/双击/亮度/音量拖拽）
             .then(
                 if (isLocked) {
                     Modifier
+=======
+            // 锁定时仅保留单击显隐解锁按钮，屏蔽双击/缩放/亮度音量等全部播放手势
+            .then(
+                if (isLocked) {
+                    Modifier.pointerInput(Unit) {
+                        detectPlayerTapGestures(
+                            detectDoubleTap = false,
+                            doubleTapSlopPx = android.view.ViewConfiguration.get(context).scaledDoubleTapSlop.toFloat(),
+                            onTap = { lockedUnlockButtonVisible = !lockedUnlockButtonVisible },
+                            onDoubleTap = {},
+                        )
+                    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 } else {
                     Modifier
                         .pointerInput(Unit) {
                             awaitEachGesture {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -633,23 +755,59 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 awaitFirstDown(
                                     requireUnconsumed = false,
                                     pass = androidx.compose.ui.input.pointer.PointerEventPass.Initial,
                                 )
+<<<<<<< HEAD
+=======
+                                var observedMultiTouch = false
+                                var multiTouchEnded = false
+                                var blockedByThreeOrMorePointers = false
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 var transforming = false
                                 var zoom = 1f
                                 var pan = androidx.compose.ui.geometry.Offset.Zero
                                 while (true) {
                                     val event = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
                                     val count = event.changes.count { it.pressed }
+<<<<<<< HEAD
                                     if (count == 0 || count > 2) break
                                     if (count != 2) {
                                         if (transforming) event.changes.forEach { it.consume() }
+=======
+                                    if (count >= 3 && !transforming) {
+                                        blockedByThreeOrMorePointers = true
+                                        observedMultiTouch = false
+                                        continue
+                                    }
+                                    if (blockedByThreeOrMorePointers) {
+                                        if (count == 0) break
+                                        continue
+                                    }
+                                    if (count == 2 || observedMultiTouch) {
+                                        event.changes.forEach { it.consume() }
+                                    }
+                                    if (count == 0) break
+                                    if (count != 2) {
+                                        multiTouchEnded = observedMultiTouch
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                         zoom = 1f
                                         pan = androidx.compose.ui.geometry.Offset.Zero
                                         continue
                                     }
+<<<<<<< HEAD
+=======
+                                    if (multiTouchEnded) continue
+                                    if (!observedMultiTouch) {
+                                        observedMultiTouch = true
+                                        isGestureVisible = false
+                                        gestureZone = LiveGestureZone.None
+                                        continue
+                                    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     zoom *= event.calculateZoom()
                                     pan += event.calculatePan()
                                     if (!transforming) {
@@ -660,12 +818,16 @@ fun LivePlayerControls(
                                         isGestureVisible = false
                                         gestureZone = LiveGestureZone.None
                                     }
+<<<<<<< HEAD
                                     event.changes.forEach { it.consume() }
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     if (zoom != 1f) latestOnScale(zoom)
                                     latestOnPan(pan, size)
                                     zoom = 1f
                                     pan = androidx.compose.ui.geometry.Offset.Zero
                                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -676,11 +838,14 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             }
                         }
                         .pointerInput(gesturePolicy.doubleTapPlayback) {
                             detectPlayerTapGestures(
                                 detectDoubleTap = gesturePolicy.doubleTapPlayback,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -698,6 +863,9 @@ fun LivePlayerControls(
 =======
                                 doubleTapSlopPx = android.view.ViewConfiguration.get(context).scaledDoubleTapSlop.toFloat(),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                doubleTapSlopPx = android.view.ViewConfiguration.get(context).scaledDoubleTapSlop.toFloat(),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 captureSingleTap = { latestCaptureDanmakuTap(it + controlsWindowOffset) },
                                 onTap = { isControlsVisible = !isControlsVisible },
                                 onDoubleTap = { if (gesturePolicy.doubleTapPlayback) {
@@ -712,6 +880,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             var volumeAccumulator = 0f
                             var brightnessAccumulator = 0f
 =======
@@ -721,10 +890,13 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             var volumeFraction = 0f
                             var lastAppliedVolumeStep = -1
                             var brightnessAccumulator = 0f
                             var lastAppliedBrightness = -1f
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -735,6 +907,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             var centerDragAccumulator = 0f
                             var centerDragResolved = false
 
@@ -745,11 +919,20 @@ fun LivePlayerControls(
                                     // 直播间横竖屏/全屏复用同一组合节点，每次手势必须读取当前实时尺寸。
                                     val containerHeight = size.height.toFloat()
                                     val containerWidth = size.width.toFloat()
+<<<<<<< HEAD
                                     val exclusions = resolveVideoPlayerGestureVerticalExclusions(
                                         containerHeightPx = containerHeight,
                                         isFullscreen = latestFullscreen,
                                         controlsVisible = false,
                                         requestedBottomControlsExclusionPx = 0f,
+=======
+                                    val controlsShown = latestEffectiveControlsVisible
+                                    val exclusions = resolveVideoPlayerGestureVerticalExclusions(
+                                        containerHeightPx = containerHeight,
+                                        isFullscreen = latestFullscreen,
+                                        controlsVisible = controlsShown,
+                                        requestedBottomControlsExclusionPx = if (controlsShown) 96.dp.toPx() else 0f,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                         inlineTopExclusionPx = INLINE_PLAYER_TOP_GESTURE_EXCLUSION_DP.dp.toPx(),
                                         inlineBottomExclusionPx = INLINE_PLAYER_BOTTOM_GESTURE_EXCLUSION_DP.dp.toPx(),
                                         fullscreenEdgeExclusionPx = FULLSCREEN_PLAYER_EDGE_GESTURE_EXCLUSION_DP.dp.toPx(),
@@ -773,6 +956,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     // 三分区：左 1/3 亮度、右 1/3 音量、中间 1/3 上下滑切换全屏
                                     gestureZone = when {
                                         offset.x < containerWidth / 3f -> LiveGestureZone.Brightness
@@ -785,6 +969,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     val allowLevelGestures = latestSlideVolumeBrightnessEnabled
                                     // 三分区：左 1/3 亮度、右 1/3 音量、中间 1/3 上下滑切换全屏
                                     gestureZone = when {
@@ -795,6 +981,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -802,6 +989,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                         else -> LiveGestureZone.None
                                     }
                                     centerDragAccumulator = 0f
@@ -811,6 +1000,7 @@ fun LivePlayerControls(
                                             // 左侧：亮度
                                             val windowAttr = activity?.window?.attributes?.screenBrightness ?: -1f
                                             brightnessAccumulator = if (windowAttr >= 0) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -839,6 +1029,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                                 windowAttr.coerceIn(0f, 1f)
                                             } else {
                                                 com.android.purebilibili.core.util.SystemBrightnessController
@@ -850,6 +1042,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -857,11 +1050,14 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                         }
                                         LiveGestureZone.Volume -> {
                                             // 右侧：音量
                                             val currentVol = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
                                             maxVolume = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -874,6 +1070,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                             volumeFraction = if (maxVolume > 0) {
                                                 (currentVol.toFloat() / maxVolume.toFloat()).coerceIn(0f, 1f)
                                             } else {
@@ -885,6 +1083,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -892,6 +1091,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                         }
                                         else -> {}
                                     }
@@ -903,6 +1104,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -910,6 +1112,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     if (gestureZone == LiveGestureZone.Brightness && latestSetSystemBrightnessEnabled) {
                                         val finalBrightness = brightnessAccumulator.coerceIn(0f, 1f)
                                         liveScope.launch(kotlinx.coroutines.Dispatchers.IO) {
@@ -920,6 +1124,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -927,6 +1132,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     isGestureVisible = false
                                     gestureZone = LiveGestureZone.None
                                 },
@@ -935,6 +1142,7 @@ fun LivePlayerControls(
                                     gestureZone = LiveGestureZone.None
                                 },
                                 onVerticalDrag = { _, dragAmount ->
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -960,6 +1168,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     val sensitivity = com.android.purebilibili.feature.video.ui.section
                                         .resolveVerticalLevelGestureHeightPx(
                                             containerHeightPx = size.height.toFloat(),
@@ -988,6 +1198,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -995,11 +1206,14 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
                                             gestureKind = GestureLevelKind.Brightness
                                             gesturePercent = targetBrightness
                                         }
                                         LiveGestureZone.Volume -> {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1032,6 +1246,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                             // 调节音量（连续滑动标尺，仅在离散步进变化时写入 AudioManager）
                                             if (maxVolume > 0) {
                                                 val targetFraction = com.android.purebilibili.feature.video.ui.section
@@ -1058,6 +1274,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1065,6 +1282,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                             }
                                         }
                                         LiveGestureZone.FullscreenToggle -> {
@@ -1105,6 +1324,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             percent = gesturePercent,
             glassBackdrop = com.android.purebilibili.feature.video.ui.overlay.LocalPlayerPageBackdrop.current
                 .takeIf { glass },
@@ -1116,11 +1336,14 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             percentProvider = { gesturePercent },
             glassBackdrop = com.android.purebilibili.feature.video.ui.overlay.LocalPlayerPageBackdrop.current
                 .takeIf { glass },
             glassEnabled = glass,
             gestureGlassVisible = gestureGlassVisible,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1131,10 +1354,13 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             // 44dp 提示与顶部 34dp 玻璃按钮共用中心线（顶部间距 13dp）。
             glassTopInset = if (isFullscreen) 8.dp else 16.dp,
             glassApplyTopSystemInsets = applyTopSystemBarPadding,
             glassTopSystemInsets = WindowInsets.statusBars,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1148,6 +1374,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
 
         // 横竖屏共用按钮顺序；短窗口仅把放不下的文字工具收进同一菜单。
@@ -1158,6 +1386,7 @@ fun LivePlayerControls(
         ) {
             BoxWithConstraints {
                 val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1179,6 +1408,10 @@ fun LivePlayerControls(
                 val subtitle = if (isFullscreen) subtitleContent() else LivePlayerSubtitle()
                 val compactTop = maxWidth < (600 * fontScale.coerceAtLeast(1f)).dp
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                val subtitle = if (isFullscreen) subtitleContent() else LivePlayerSubtitle()
+                val compactTop = maxWidth < (600 * fontScale.coerceAtLeast(1f)).dp
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val showShareButton = maxWidth >= (720 * fontScale).dp
                 Row(
                     modifier = Modifier
@@ -1194,6 +1427,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     Column(Modifier.weight(1f).padding(end = 10.dp)) {
                         AppText(title, color = Color.White, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (isFullscreen && subtitle.isNotBlank()) {
@@ -1205,6 +1439,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     Column(
                         Modifier.weight(1f).padding(end = 10.dp).then(
                             if (isFullscreen && subtitle.hasContent) Modifier.appActionClickable(onClick = onOpenRank).heightIn(min = 48.dp)
@@ -1249,12 +1485,21 @@ fun LivePlayerControls(
                                     )
                                 }
                                 if (subtitle.watched.isNotBlank()) {
+<<<<<<< HEAD
                                     AppText(
                                         subtitle.watched,
                                         color = Color.White,
                                         style = MaterialTheme.typography.bodySmall,
                                         maxLines = 1,
                                         softWrap = false,
+=======
+                                    com.android.purebilibili.core.ui.components.AppAnimatedCounterText(
+                                        text = subtitle.watched,
+                                        color = Color.White,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        identity = subtitle.host.ifBlank { "live_watched" },
+                                        tabularFigures = true,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     )
                                 }
                                 if (subtitle.duration.isNotBlank()) {
@@ -1271,6 +1516,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1278,6 +1524,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         }
                     }
                     if (isFullscreen && !compactTop) {
@@ -1329,6 +1577,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         anchorModifier = if (glass) Modifier.size(PlayerGlassIconButtonSize) else Modifier.size(30.dp),
 =======
                         anchorModifier = if (glass) Modifier.size(PlayerGlassIconButtonSize) else Modifier.size(48.dp),
@@ -1342,6 +1591,9 @@ fun LivePlayerControls(
 =======
                         anchorModifier = if (glass) Modifier.size(PlayerGlassIconButtonSize) else Modifier.size(48.dp),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        anchorModifier = if (glass) Modifier.size(PlayerGlassIconButtonSize) else Modifier.size(48.dp),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         groups = listOf(buildList {
                             if (compactTop) {
                                 if (isFullscreen) add(AppWindowAction(menuSendDm, onClick = onOpenSend))
@@ -1371,6 +1623,7 @@ fun LivePlayerControls(
                 }
             }
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1502,6 +1755,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val dock = LocalTabletopDetailControls.current?.takeIf { !isFullscreen && !isLocked }
         val bottomControls: @Composable () -> Unit = {
             LiveBottomControls(
@@ -1534,6 +1789,7 @@ fun LivePlayerControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1541,11 +1797,14 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
         if (effectiveControlsVisible && showLockButton) {
             LivePlayerIconButton(Icons.Outlined.LockOpen, stringResource(R.string.w12_live_ctrl_lock), false, true, { isLocked = true }, hapticType = HapticType.MEDIUM, hapticScene = com.android.purebilibili.core.ui.AppHapticScene.PLAYER_GESTURES, glassShape = CircleShape, modifier = Modifier.align(Alignment.CenterStart).padding(start = AppSpacingTokens.Small))
             LivePlayerIconButton(Icons.Outlined.PhotoCamera, stringResource(R.string.w12_live_ctrl_screenshot), false, true, onCaptureScreenshot, glassShape = CircleShape, modifier = Modifier.align(Alignment.CenterEnd).padding(end = AppSpacingTokens.Small))
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1567,6 +1826,10 @@ fun LivePlayerControls(
         val zoomed by remember(videoScale) { androidx.compose.runtime.derivedStateOf { videoScale() != 1f } }
         if (effectiveControlsVisible && zoomed) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        val zoomed by remember(videoScale) { androidx.compose.runtime.derivedStateOf { videoScale() != 1f } }
+        if (effectiveControlsVisible && zoomed) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             LivePlayerGlassDock(
                 enabled = glass,
                 modifier = Modifier.align(Alignment.CenterEnd).padding(end = 56.dp),
@@ -1580,8 +1843,20 @@ fun LivePlayerControls(
                 }
             }
         }
+<<<<<<< HEAD
         // 4. 锁定状态解锁按钮（垂直居左，始终可见）
         if (isLocked) {
+=======
+        // 4. 锁定状态解锁按钮（垂直居左，2 秒自动隐藏，单击屏幕可唤出）
+        AnimatedVisibility(
+            visible = isLocked && lockedUnlockButtonVisible,
+            enter = fadeIn(),
+            exit = fadeOut(),
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .padding(start = AppSpacingTokens.Large),
+        ) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             LivePlayerIconButton(
                 icon = Icons.Outlined.Lock,
                 label = stringResource(R.string.w12_live_ctrl_unlock),
@@ -1592,14 +1867,18 @@ fun LivePlayerControls(
                 onClick = ::unlockControls,
                 hapticScene = com.android.purebilibili.core.ui.AppHapticScene.PLAYER_GESTURES,
                 stateDescription = stringResource(R.string.w12_live_ctrl_locked_hint),
+<<<<<<< HEAD
                 modifier = Modifier
                     .align(Alignment.CenterStart)
                     .padding(start = AppSpacingTokens.Large)
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             )
         }
     }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1611,6 +1890,8 @@ fun LivePlayerControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 @Composable
 private fun LiveBottomControls(
     isPlaying: Boolean,
@@ -1753,6 +2034,7 @@ private fun LiveBottomControls(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1760,6 +2042,8 @@ private fun LiveBottomControls(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /** 菜单沿用真实触发源，横竖屏玻璃材质与普通视频控件共用背景。 */
 @Composable
 private fun LivePlayerActionMenu(

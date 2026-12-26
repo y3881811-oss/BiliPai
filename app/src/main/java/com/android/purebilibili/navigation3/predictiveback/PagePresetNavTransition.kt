@@ -43,6 +43,7 @@ internal const val PAGE_PRESET_BACK_COMMIT_MILLIS = 220
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 internal const val FULLSCREEN_VIDEO_SWITCH_DURATION_MILLIS = 280
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -58,6 +59,9 @@ internal const val FULLSCREEN_VIDEO_SWITCH_DURATION_MILLIS = 280
 =======
 internal const val FULLSCREEN_VIDEO_SWITCH_DURATION_MILLIS = 280
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+internal const val FULLSCREEN_VIDEO_SWITCH_DURATION_MILLIS = 280
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 internal val PagePresetMotion = NavMotion(
     programmatic = NavSettleSpec.Tween(PAGE_PRESET_DURATION_MILLIS, AppMotionEasing.Md3Standard),
@@ -65,6 +69,7 @@ internal val PagePresetMotion = NavMotion(
     cancel = NavSettleSpec.Spring(stiffness = 1500f),
 )
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -79,6 +84,8 @@ internal val PagePresetMotion = NavMotion(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal val FullscreenVideoSwitchMotion = NavMotion(
     programmatic = NavSettleSpec.Tween(FULLSCREEN_VIDEO_SWITCH_DURATION_MILLIS, AppMotionEasing.Md3Standard),
     commit = NavSettleSpec.Tween(PAGE_PRESET_BACK_COMMIT_MILLIS, AppMotionEasing.Md3Standard, matchReleaseVelocity = true),
@@ -95,6 +102,7 @@ internal fun shouldUseFullscreenVideoSwitchTransition(
 
 internal fun fullscreenVideoSwitchNavTransition(
     reduceMotion: Boolean = false,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -118,6 +126,8 @@ internal fun fullscreenVideoSwitchNavTransition(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ): NavTransition = if (reduceMotion) {
     InstantPageNavTransition
 } else {
@@ -135,6 +145,7 @@ internal fun fullscreenVideoSwitchNavTransition(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -142,10 +153,13 @@ internal fun fullscreenVideoSwitchNavTransition(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val scale = 0.965f + 0.035f * progress
             scaleX = scale
             scaleY = scale
             translationX = snapTranslationToPixelEdge(0.06f * remaining * width, scale, width)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -175,6 +189,11 @@ internal fun fullscreenVideoSwitchNavTransition(
             val cover = coverProgress(depth)
             alpha = (1f - 0.85f * cover).coerceIn(0f, 1f)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        } else {
+            val cover = coverProgress(depth)
+            alpha = (1f - 0.85f * cover).coerceIn(0f, 1f)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val scale = 1f - 0.03f * cover
             scaleX = scale
             scaleY = scale
@@ -183,6 +202,7 @@ internal fun fullscreenVideoSwitchNavTransition(
     }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -199,6 +219,8 @@ internal fun pagePresetNavTransition(style: BiliPaiPredictiveBackAnimationStyle)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /** 仅右侧进场或四角缩放预设使用宿主圆角裁切，纵向/左向/纯淡入避免只裁左侧出现不对称圆角。 */
 internal fun pagePresetUsesHostCornerClip(style: BiliPaiPredictiveBackAnimationStyle): Boolean =
     when (style) {
@@ -215,6 +237,7 @@ internal fun pagePresetNavTransition(style: BiliPaiPredictiveBackAnimationStyle)
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -222,6 +245,8 @@ internal fun pagePresetNavTransition(style: BiliPaiPredictiveBackAnimationStyle)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         opaqueDepth = 1f,
         motion = PagePresetMotion,
         scrim = { 0f },
@@ -249,6 +274,7 @@ internal fun pagePresetNavTransition(style: BiliPaiPredictiveBackAnimationStyle)
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -256,6 +282,8 @@ internal fun pagePresetNavTransition(style: BiliPaiPredictiveBackAnimationStyle)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     return if (pagePresetUsesHostCornerClip(style)) {
         base
     } else {
@@ -266,6 +294,7 @@ internal fun pagePresetNavTransition(style: BiliPaiPredictiveBackAnimationStyle)
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -273,4 +302,6 @@ internal fun pagePresetNavTransition(style: BiliPaiPredictiveBackAnimationStyle)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

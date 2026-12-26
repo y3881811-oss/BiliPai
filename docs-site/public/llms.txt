@@ -1,6 +1,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 # BiliPai Extension 2.0 (.bpx) Developer Docs
 
 > BiliPai 扩展生态官方文档索引：插件只输出结构化语义数据，宿主 100% 接管 Material 3 / Miuix / 液态玻璃三材质渲染与帧率安全。
@@ -23,6 +24,8 @@
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 # BiliPai BPX v2
 
 - [离线上下文](./llms-full.txt) 包含八个插槽、权限、迁移说明、最小示例和完整 TypeScript 声明。
@@ -33,8 +36,11 @@
 - [社区投稿](https://github.com/jay3-yy/BiliPai-Plugins/blob/main/CONTRIBUTING.md) 说明发布流程。
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b

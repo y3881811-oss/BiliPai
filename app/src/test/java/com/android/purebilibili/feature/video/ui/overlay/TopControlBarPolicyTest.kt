@@ -102,4 +102,46 @@ class TopControlBarPolicyTest {
             }
         }
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun fullscreenTopBarItemVisibility_appliesToSingleVideoPortraitFullscreenWithoutAffectingInlineOrSimplified() {
+        val visible = setOf(com.android.purebilibili.core.store.FullscreenTopBarItem.HOME)
+        // 单视频竖屏全屏与横屏全屏均使用完整顶栏（simplifiedPortrait = false），遵循全屏顶栏按钮显示配置。
+        assertTrue(
+            shouldShowFullscreenTopBarItem(
+                isFullscreen = true,
+                simplifiedPortrait = false,
+                item = com.android.purebilibili.core.store.FullscreenTopBarItem.HOME,
+                visibleTopBarItems = visible,
+            )
+        )
+        assertFalse(
+            shouldShowFullscreenTopBarItem(
+                isFullscreen = true,
+                simplifiedPortrait = false,
+                item = com.android.purebilibili.core.store.FullscreenTopBarItem.PIP,
+                visibleTopBarItems = visible,
+            )
+        )
+        // 非全屏与精简竖屏不受全屏顶栏按钮开关隐藏。
+        assertTrue(
+            shouldShowFullscreenTopBarItem(
+                isFullscreen = false,
+                simplifiedPortrait = false,
+                item = com.android.purebilibili.core.store.FullscreenTopBarItem.PIP,
+                visibleTopBarItems = visible,
+            )
+        )
+        assertTrue(
+            shouldShowFullscreenTopBarItem(
+                isFullscreen = true,
+                simplifiedPortrait = true,
+                item = com.android.purebilibili.core.store.FullscreenTopBarItem.PIP,
+                visibleTopBarItems = visible,
+            )
+        )
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

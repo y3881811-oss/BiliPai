@@ -921,6 +921,7 @@ private fun EmptyState(
     modifier: Modifier,
     text: String
 ) {
+<<<<<<< HEAD
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
         AppText(
             text = text,
@@ -928,6 +929,12 @@ private fun EmptyState(
             color = AppContentColors.secondaryText()
         )
     }
+=======
+    com.android.purebilibili.core.ui.components.AppEmptyState(
+        title = text,
+        modifier = modifier,
+    )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 private fun buildBiliPaiJsModuleParamsJson(

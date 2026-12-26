@@ -57,6 +57,15 @@
     <string name="w10v_sleep_cancel_stop_after_track">Cancel stop after current track</string>
     <string name="w10v_extend_15m">+15 min</string>
     <string name="w10v_extend_min_fmt">+%1$d min</string>
+<<<<<<< HEAD
+=======
+    <string name="w10v_sleep_timer_finished_title">Sleep timer finished</string>
+    <string name="w10v_sleep_timer_repeat_minutes_prompt">Repeat the previous %1$d-minute timer?</string>
+    <string name="w10v_sleep_timer_repeat_after_current_prompt">Repeat once more (stop after current track)?</string>
+    <string name="w10v_sleep_timer_repeat_minutes_btn">Repeat %1$d min</string>
+    <string name="w10v_sleep_timer_repeat_once">Repeat once</string>
+    <string name="w10v_sleep_timer_keep_paused">Not now</string>
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     <string name="w10v_play_mode_seq">In order</string>
     <string name="w10v_play_mode_shuffle">Shuffle</string>
     <string name="w10v_play_mode_repeat_one">Repeat one</string>
@@ -582,6 +591,10 @@
     <string name="w10v_videos_stat_fmt">%1$s videos</string>
     <string name="w10v_charge_exclusive_preview">Charged exclusive · Preview</string>
     <string name="w10v_charge_exclusive">Charged exclusive</string>
+<<<<<<< HEAD
+=======
+    <string name="w10v_interactive_video">Interactive</string>
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     <string name="w10v_joint_submission">Co-creation</string>
     <string name="w10v_pub_time_fmt">Published %1$s</string>
     <string name="w10v_pub_time_rel_fmt">Published %1$s  ·  %2$s</string>

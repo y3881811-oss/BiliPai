@@ -31,6 +31,10 @@ class BiliPaiFeedFilterPluginTest {
         view: Int = 100_000,
         like: Int = 5_000,
         tname: String = "",
+<<<<<<< HEAD
+=======
+        tid: Int = 0,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         isFollowed: Boolean = false
     ) = VideoItem(
         bvid = "BV1",
@@ -39,6 +43,10 @@ class BiliPaiFeedFilterPluginTest {
         stat = Stat(view = view, like = like),
         duration = duration,
         tname = tname,
+<<<<<<< HEAD
+=======
+        tid = tid,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         isFollowed = isFollowed
     )
 
@@ -148,6 +156,30 @@ class BiliPaiFeedFilterPluginTest {
         assertTrue(show(cfg, video(tname = "音乐区")))
     }
 
+<<<<<<< HEAD
+=======
+    @Test
+    fun `zone keywords fall back to known tid when tname is missing`() {
+        val cfg = rules(zoneWords = "游戏")
+        assertFalse(show(cfg, video(tname = "", tid = 4)))
+        assertFalse(show(cfg, video(tname = "", tid = 17)))
+        assertFalse(show(rules(zoneWords = "单机游戏"), video(tname = "", tid = 17)))
+        assertTrue(show(cfg, video(tname = "", tid = 3)))
+        assertTrue(show(cfg, video(tname = "", tid = 0)))
+    }
+
+    @Test
+    fun `merge and remove zone block keywords deduplicate and undo cleanly`() {
+        val (merged, added) = mergeZoneBlockKeywords("音乐\n游戏", listOf("游戏", "单机游戏", " "))
+        assertEquals("音乐\n游戏\n单机游戏", merged)
+        assertEquals(listOf("单机游戏"), added)
+
+        val (restored, removed) = removeZoneBlockKeywordsText(merged, added)
+        assertEquals("音乐\n游戏", restored)
+        assertEquals(listOf("单机游戏"), removed)
+    }
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     // ==================== 已关注豁免 ====================
 
     @Test

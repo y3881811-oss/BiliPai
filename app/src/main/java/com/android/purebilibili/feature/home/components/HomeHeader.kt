@@ -1,12 +1,24 @@
 // 文件路径: feature/home/components/HomeHeader.kt
 package com.android.purebilibili.feature.home.components
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.AppContentColors
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.appElasticPress
+=======
+import com.android.purebilibili.core.ui.components.AppElasticElevationHost
+import com.android.purebilibili.core.ui.components.AppElasticElevationScope
+import com.android.purebilibili.core.ui.components.AppIcon
+import com.android.purebilibili.core.ui.components.appElasticPress
+import com.android.purebilibili.core.ui.components.rememberAppElasticElevationScope
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.components.rememberAppElasticPressState
 import kotlin.math.roundToInt
 import com.android.purebilibili.core.ui.components.AppSearchEntry
@@ -125,20 +137,26 @@ import java.io.File
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.extended.Messages
 import top.yukonga.miuix.kmp.icon.extended.Search
 import top.yukonga.miuix.kmp.icon.extended.Settings
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.symbol.Messages
 import top.yukonga.miuix.kmp.icon.symbol.Search
 import top.yukonga.miuix.kmp.icon.symbol.Settings
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import top.yukonga.miuix.kmp.blur.drawBackdrop as miuixDrawBackdrop
 import top.yukonga.miuix.kmp.blur.blur as miuixBlur
 import top.yukonga.miuix.kmp.blur.ProgressiveBlur
@@ -161,6 +179,7 @@ internal fun resolveHomeTopActionIcons(iconFamily: AppSemanticIconFamily): HomeT
         AppSemanticIconFamily.MIUIX -> HomeTopActionIcons(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             search = MiuixIcons.Search,
             settings = MiuixIcons.Settings,
             inbox = MiuixIcons.Messages,
@@ -174,6 +193,11 @@ internal fun resolveHomeTopActionIcons(iconFamily: AppSemanticIconFamily): HomeT
             settings = MiuixIcons.Symbol.Settings.toCachedImageVector(),
             inbox = MiuixIcons.Symbol.Messages.toCachedImageVector(),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            search = MiuixIcons.Symbol.Search.toCachedImageVector(),
+            settings = MiuixIcons.Symbol.Settings.toCachedImageVector(),
+            inbox = MiuixIcons.Symbol.Messages.toCachedImageVector(),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
 
@@ -835,6 +859,7 @@ internal fun resolveHomeNativeTopProtectionAlpha(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     progressiveChromeActive -> 0.24f * contentRevealFraction.coerceIn(0f, 1f)
 =======
     // 非玻璃渐进模糊顶栏需要足够的可读性遮罩保护状态栏与分类文字，同时保留柔和透色层次。
@@ -852,6 +877,10 @@ internal fun resolveHomeNativeTopProtectionAlpha(
     // 非玻璃渐进模糊顶栏需要足够的可读性遮罩保护状态栏与分类文字，同时保留柔和透色层次。
     progressiveChromeActive -> 0.52f * contentRevealFraction.coerceIn(0f, 1f)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    // 非玻璃渐进模糊顶栏需要足够的可读性遮罩保护状态栏与分类文字，同时保留柔和透色层次。
+    progressiveChromeActive -> 0.52f * contentRevealFraction.coerceIn(0f, 1f)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     blurActive -> 0.96f * contentRevealFraction.coerceIn(0f, 1f)
     else -> contentRevealFraction.coerceIn(0f, 1f)
 }
@@ -1565,12 +1594,24 @@ private fun HomeTopRightActionButton(
     returnMotion: Modifier = Modifier,
     surfaceModifier: Modifier = Modifier,
     anchor: Modifier = Modifier,
+<<<<<<< HEAD
+=======
+    elevationScope: AppElasticElevationScope? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     overlay: @Composable BoxScope.() -> Unit = {},
     content: @Composable () -> Unit,
 ) {
     val descriptionModifier = Modifier.semantics { this.contentDescription = contentDescription }
     // 顶栏场景关闭玻璃时由原生按钮处理按压；其余材质保留既有形变。
+<<<<<<< HEAD
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
+=======
+    AppElasticElevationHost(
+        modifier = modifier,
+        contentAlignment = Alignment.Center,
+        scope = elevationScope,
+    ) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val innerModifier = if (anchor != Modifier) {
             Modifier.size(visualSize).then(anchor)
         } else {
@@ -1624,6 +1665,7 @@ internal fun HomeTopAvatarButton(
     anchor: Modifier,
     returnMotion: Modifier,
     onClick: () -> Unit,
+<<<<<<< HEAD
     content: @Composable () -> Unit,
 ) {
     val profileContentDesc = stringResource(R.string.bottom_nav_profile_desc)
@@ -1631,6 +1673,17 @@ internal fun HomeTopAvatarButton(
         Modifier.size(touchSize).appActionClickable(onClick = onClick)
             .semantics { contentDescription = profileContentDesc },
         contentAlignment = Alignment.Center,
+=======
+    elevationScope: AppElasticElevationScope? = null,
+    content: @Composable () -> Unit,
+) {
+    val profileContentDesc = stringResource(R.string.bottom_nav_profile_desc)
+    AppElasticElevationHost(
+        modifier = Modifier.size(touchSize).appActionClickable(onClick = onClick)
+            .semantics { contentDescription = profileContentDesc },
+        contentAlignment = Alignment.Center,
+        scope = elevationScope,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ) {
         // 共享元素锚点必须包裹可见头像内容（并留在按压缩放外层），
         // 否则安卓共享容器返回时只采样到空容器底色，会缩回一个纯黑圆。
@@ -1731,7 +1784,11 @@ internal fun HomeHeader(
             presentation = topChromePolicy.tabPresentation,
         )
     }
+<<<<<<< HEAD
     val edgeButtonShape = resolveHomeTopEdgeButtonShape(topChromePolicy)
+=======
+    val edgeButtonShape = resolveHomeTopEdgeButtonShape(topChromePolicy).withGlassCorners(topChromeLiquidGlassEnabled)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val themeTopActionIcons = resolveHomeTopActionIcons(semanticVisualPolicy.effectiveIconFamily)
     val phosphorSearchIcon = com.android.purebilibili.core.ui.rememberAppPhosphorIconOrNull("Search")
     val phosphorSettingsIcon = com.android.purebilibili.core.ui.rememberAppPhosphorIconOrNull("Settings")
@@ -1806,6 +1863,7 @@ internal fun HomeHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val returnPressure = remember { Animatable(0f) }
     val motionEnabled = LocalComponentMotionEnabled.current && !LocalSystemReduceMotion.current
     val windowActive = rememberVisualWorkActive()
@@ -1834,12 +1892,15 @@ internal fun HomeHeader(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val entryNavigationRunning =
         com.android.purebilibili.core.ui.LocalVideoDetailNavigationTransitionScope.current?.isRunning == true
     LaunchedEffect(headerReturn, entryNavigationRunning) {
         if (headerReturn != null && headerReturn.canLand(entryNavigationRunning)) {
             // 容器本身已完成单段连续落位，直接消费返回事件，不再在落位后追加二次按压回弹。
             headerReturn.consumeWhenLanded(navigationRunning = false)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1850,6 +1911,8 @@ internal fun HomeHeader(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
     }
     fun linkedControlMotion(control: HomeHeaderControl): Modifier = when (control) {
@@ -1857,6 +1920,7 @@ internal fun HomeHeader(
         HomeHeaderControl.END_ACTION -> endSource.neighborMotionModifier()
         HomeHeaderControl.SEARCH -> Modifier
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1908,6 +1972,9 @@ internal fun HomeHeader(
 =======
     fun landingMotion(@Suppress("UNUSED_PARAMETER") control: HomeHeaderControl): Modifier = Modifier
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    fun landingMotion(@Suppress("UNUSED_PARAMETER") control: HomeHeaderControl): Modifier = Modifier
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val avatarMotion = landingMotion(HomeHeaderControl.AVATAR).then(linkedControlMotion(HomeHeaderControl.AVATAR))
     val endActionLandingMotion = landingMotion(HomeHeaderControl.END_ACTION)
     val endActionLinkedMotion = linkedControlMotion(HomeHeaderControl.END_ACTION)
@@ -2019,7 +2086,11 @@ internal fun HomeHeader(
     val surfaceContainerColor = MaterialTheme.colorScheme.surfaceContainer
     val surfaceContainerHighColor = MaterialTheme.colorScheme.surfaceContainerHigh
     val outlineVariantColor = MaterialTheme.colorScheme.outlineVariant
+<<<<<<< HEAD
     val tabShape = RoundedCornerShape(if (isTabFloating) AppSpacingTokens.ExtraLarge - AppSpacingTokens.Micro else AppSpacingTokens.None)
+=======
+    val tabShape = RoundedCornerShape(if (isTabFloating) AppSpacingTokens.ExtraLarge - AppSpacingTokens.Micro else AppSpacingTokens.None).withGlassCorners(isTabGlassEnabled)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val tabSurfaceColor = surfaceColor
     val isLightMode = surfaceColor.luminance() > 0.5f
     val effectiveTabMaterialMode = resolveEffectiveHomeHeaderTabMaterialMode(
@@ -2140,10 +2211,44 @@ internal fun HomeHeader(
         useUnifiedPanel = useUnifiedTopPanel
     )
     val useTopControlBlur = searchChromeMaterialMode == TopTabMaterialMode.BLUR
+<<<<<<< HEAD
     // Only sample the sibling feed source supplied by HomeScreen. The navigation-wide
     // backdrop captures this header too, so using it as a fallback creates a RenderNode cycle.
     // Until the feed source is ready, keep the tinted/blur fallback without recording ourselves.
     val topActionBackdrop = miuixBackdrop
+=======
+    val hideTopTabs = homeSettings?.hideTopTabs == true
+    val searchRowElevationScope = rememberAppElasticElevationScope()
+    // 仅在顶部控件（设置/消息/头像/搜索）被按压或拖拽时按需录制下方频道栏，
+    // 让 Miuix backdrop 实时折射频道栏像素，静止态零额外录制开销且无循环依赖。
+    val topTabsBackdropSource = if (
+        (topChromeLiquidGlassEnabled || searchLiquidGlassEnabled) &&
+        miuixBackdrop != null &&
+        !hideTopTabs
+    ) {
+        com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource(
+            recordingEnabled = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current &&
+                searchRowElevationScope.isActive,
+        )
+    } else {
+        null
+    }
+    val searchRowBackdrop = if (
+        miuixBackdrop != null &&
+        topTabsBackdropSource != null &&
+        searchRowElevationScope.isActive
+    ) {
+        com.android.purebilibili.feature.home.components.liquid.rememberCombinedBackdrop(
+            first = miuixBackdrop,
+            second = topTabsBackdropSource.backdrop,
+        )
+    } else {
+        miuixBackdrop
+    }
+    // Only sample the sibling feed source supplied by HomeScreen (plus on-demand tabs capture while dragging).
+    // The navigation-wide backdrop captures this header too, so using it as a fallback creates a RenderNode cycle.
+    val topActionBackdrop = searchRowBackdrop
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val topActionGlassActive = topChromeLiquidGlassEnabled && topActionBackdrop != null
     val useNativeTopAction = LocalAppUiStyle.current == AppUiStyle.MIUIX && !topChromeLiquidGlassEnabled
     val topActionElasticState = rememberAppElasticPressState(
@@ -2166,7 +2271,10 @@ internal fun HomeHeader(
     // 顶栏与嵌入页使用连续偏移，避免慢拖时按固定 dp 阶梯跳动。
     val currentHeaderOffsetProvider by rememberUpdatedState(headerOffsetProvider)
 
+<<<<<<< HEAD
     val hideTopTabs = homeSettings?.hideTopTabs == true
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val bottomBarSearchEnabled = homeSettings?.isBottomBarSearchEnabled == true &&
         homeSettings?.keepHomeTopSearchWithBottomSearch != true
     val topActionsBesideTabs = bottomBarSearchEnabled && !hideTopTabs
@@ -2298,7 +2406,14 @@ internal fun HomeHeader(
     val searchRowFullyRevealed by remember(revealFractionProvider) {
         derivedStateOf { revealFractionProvider() >= 1f }
     }
+<<<<<<< HEAD
     val topActionSurfaceModifier = if (!searchRowMounted && !(topActionsBesideTabs && tabRowMounted)) {
+=======
+    val topActionSurfaceModifier = if (
+        usePlainIllustratedTopTabs ||
+        (!searchRowMounted && !(topActionsBesideTabs && tabRowMounted))
+    ) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         Modifier
     } else if (topActionGlassActive) {
         Modifier.biliPaiFloatingDockShell(
@@ -2346,7 +2461,11 @@ internal fun HomeHeader(
     val unifiedPanelShape = if (unifiedPanelCornerRadius == AppSpacingTokens.None) {
         androidx.compose.ui.graphics.RectangleShape
     } else {
+<<<<<<< HEAD
         RoundedCornerShape(unifiedPanelCornerRadius)
+=======
+        RoundedCornerShape(unifiedPanelCornerRadius).withGlassCorners(topChromeLiquidGlassEnabled)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
     val unifiedPanelHorizontalPadding = resolveHomeTopUnifiedPanelHorizontalPadding(topChromePolicy)
     val unifiedPanelInnerPadding = resolveHomeTopUnifiedPanelInnerPadding(
@@ -2354,6 +2473,7 @@ internal fun HomeHeader(
         collapsedIntoStatusBar = integratedCollapsedTopBar
     )
     val searchToTabsSpacing = topSearchMetrics.tabsSpacing
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2375,6 +2495,9 @@ internal fun HomeHeader(
 =======
     val tabHorizontalPaddingState = animateDpAsState(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val tabHorizontalPaddingState = animateDpAsState(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         targetValue = resolveHomeTopTabHorizontalPadding(
             isTabFloating = isTabFloating,
             chromePolicy = topChromePolicy,
@@ -2382,6 +2505,7 @@ internal fun HomeHeader(
         animationSpec = AppMotionTokens.standardSpec(),
         label = "tabHorizontalPadding"
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2403,10 +2527,14 @@ internal fun HomeHeader(
 =======
     val tabVerticalPaddingState = animateDpAsState(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val tabVerticalPaddingState = animateDpAsState(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         targetValue = resolveHomeTopTabVerticalPaddingDp(isTabFloating).dp,
         animationSpec = AppMotionTokens.standardSpec(),
         label = "tabVerticalPadding"
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2428,10 +2556,14 @@ internal fun HomeHeader(
 =======
     val tabVerticalOffsetState = animateDpAsState(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val tabVerticalOffsetState = animateDpAsState(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         targetValue = resolveHomeTopTabYOffsetDp(isTabFloating).dp,
         animationSpec = AppMotionTokens.standardSpec(),
         label = "tabVerticalOffset"
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2453,6 +2585,9 @@ internal fun HomeHeader(
 =======
     val tabShadowElevationState = animateDpAsState(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val tabShadowElevationState = animateDpAsState(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         targetValue = if (useDetachedTopTabDock && usesNativeContainerTreatment) {
             // Native (MIUIX) detached capsule dock always lifts a hair so the long pill
             // reads as a floating segment over the feed below.
@@ -2686,6 +2821,7 @@ internal fun HomeHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             tabVerticalOffset = tabVerticalOffset,
 =======
             tabVerticalOffsetState = tabVerticalOffsetState,
@@ -2702,6 +2838,9 @@ internal fun HomeHeader(
 =======
             tabVerticalOffsetState = tabVerticalOffsetState,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            tabVerticalOffsetState = tabVerticalOffsetState,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             progressiveBlurBottomExtension = progressiveBlurBottomExtension,
             nativeProgressiveLayout = nativeProgressiveLayout,
             nativeProgressiveProtection = nativeProgressiveProtection,
@@ -2740,6 +2879,7 @@ internal fun HomeHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             tabShadowElevation = tabShadowElevation,
 =======
             tabShadowElevationState = tabShadowElevationState,
@@ -2756,6 +2896,9 @@ internal fun HomeHeader(
 =======
             tabShadowElevationState = tabShadowElevationState,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            tabShadowElevationState = tabShadowElevationState,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             uiSkinDecoration = uiSkinDecoration,
             topChromeLiquidGlassEnabled = topChromeLiquidGlassEnabled,
             currentTabHeight = currentTabHeight,
@@ -2766,6 +2909,7 @@ internal fun HomeHeader(
             useUnifiedTopPanel = useUnifiedTopPanel,
             embedTopTabsInUnifiedPanel = embedTopTabsInUnifiedPanel,
             topChromePolicy = topChromePolicy,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2799,6 +2943,11 @@ internal fun HomeHeader(
             tabVerticalPaddingState = tabVerticalPaddingState,
             tabVerticalOffsetState = tabVerticalOffsetState,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            tabHorizontalPaddingState = tabHorizontalPaddingState,
+            tabVerticalPaddingState = tabVerticalPaddingState,
+            tabVerticalOffsetState = tabVerticalOffsetState,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             topTabInnerOwnsFloatingDockShell = topTabInnerOwnsFloatingDockShell,
             isTabFloating = isTabFloating,
             tabShape = tabShape,
@@ -2864,6 +3013,11 @@ internal fun HomeHeader(
             topActionSurfaceModifier = topActionSurfaceModifier,
             topRightActionIcon = topRightActionIcon,
             topForegroundColor = topForegroundColor,
+<<<<<<< HEAD
+=======
+            tabsBackdropModifier = topTabsBackdropSource?.modifier ?: Modifier,
+            sideActionElevationScope = searchRowElevationScope,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
 
@@ -3046,7 +3200,12 @@ internal fun HomeHeader(
                             localTopChromeRenderMode = localTopChromeRenderMode,
                             headerChromeColors = headerChromeColors,
                             hazeState = hazeState,
+<<<<<<< HEAD
                             miuixBackdrop = miuixBackdrop,
+=======
+                            miuixBackdrop = searchRowBackdrop,
+                            elevationScope = searchRowElevationScope,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             liquidStyle = liquidStyle,
                             liquidGlassTuning = liquidGlassTuning,
                             bottomBarLiquidGlassPreset = bottomBarLiquidGlassPreset,
@@ -3143,6 +3302,7 @@ private fun HomeHeaderMaterialLayers(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     tabVerticalOffset: Dp,
 =======
     tabVerticalOffsetState: State<Dp>,
@@ -3159,6 +3319,9 @@ private fun HomeHeaderMaterialLayers(
 =======
     tabVerticalOffsetState: State<Dp>,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    tabVerticalOffsetState: State<Dp>,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     progressiveBlurBottomExtension: Dp,
     nativeProgressiveLayout: Boolean,
     nativeProgressiveProtection: Boolean,
@@ -3223,6 +3386,7 @@ private fun HomeHeaderMaterialLayers(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         } else 0.dp) + (if (embedTopTabsInUnifiedPanel) 0.dp else tabVerticalOffset)
 =======
         } else 0.dp) + (if (embedTopTabsInUnifiedPanel) 0.dp else tabVerticalOffsetState.value)
@@ -3239,6 +3403,9 @@ private fun HomeHeaderMaterialLayers(
 =======
         } else 0.dp) + (if (embedTopTabsInUnifiedPanel) 0.dp else tabVerticalOffsetState.value)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        } else 0.dp) + (if (embedTopTabsInUnifiedPanel) 0.dp else tabVerticalOffsetState.value)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val protectionTabBottom = protectionTabTop + currentTabHeight
     val protectionContentBottom = maxOf(
         pinnedChromeContentHeight + panelVerticalInset * 2,
@@ -3361,6 +3528,7 @@ private fun HomeHeaderTopTabsSlot(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     tabShadowElevation: Dp,
 =======
     tabShadowElevationState: State<Dp>,
@@ -3377,6 +3545,9 @@ private fun HomeHeaderTopTabsSlot(
 =======
     tabShadowElevationState: State<Dp>,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    tabShadowElevationState: State<Dp>,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     uiSkinDecoration: HomeUiSkinDecoration?,
     topChromeLiquidGlassEnabled: Boolean,
     currentTabHeight: Dp,
@@ -3387,6 +3558,7 @@ private fun HomeHeaderTopTabsSlot(
     useUnifiedTopPanel: Boolean,
     embedTopTabsInUnifiedPanel: Boolean,
     topChromePolicy: AppTopChromePolicy,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3420,6 +3592,11 @@ private fun HomeHeaderTopTabsSlot(
     tabVerticalPaddingState: State<Dp>,
     tabVerticalOffsetState: State<Dp>,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    tabHorizontalPaddingState: State<Dp>,
+    tabVerticalPaddingState: State<Dp>,
+    tabVerticalOffsetState: State<Dp>,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     topTabInnerOwnsFloatingDockShell: Boolean,
     isTabFloating: Boolean,
     tabShape: androidx.compose.ui.graphics.Shape,
@@ -3485,6 +3662,7 @@ private fun HomeHeaderTopTabsSlot(
     topActionSurfaceModifier: Modifier,
     topRightActionIcon: androidx.compose.ui.graphics.vector.ImageVector,
     topForegroundColor: Color,
+<<<<<<< HEAD
 ) {
     val effectiveTabShadowElevation = if (interactionBudget == HomeInteractionMotionBudget.REDUCED) {
         AppSpacingTokens.None
@@ -3520,6 +3698,27 @@ private fun HomeHeaderTopTabsSlot(
                     alpha = if (topChromeLiquidGlassEnabled) 0.42f else 1.0f,
                     modifier = Modifier.matchParentSize().clearAndSetSemantics {},
                 )
+=======
+    tabsBackdropModifier: Modifier = Modifier,
+    sideActionElevationScope: AppElasticElevationScope? = null,
+) {
+    val effectiveTabShadowElevation = if (interactionBudget == HomeInteractionMotionBudget.REDUCED) {
+        AppSpacingTokens.None
+    } else tabShadowElevationState.value
+    val renderTabs: @Composable () -> Unit = {
+        AppElasticElevationHost(modifier = Modifier.fillMaxWidth().then(tabsBackdropModifier)) {
+            if (!topActionsBesideTabs && uiSkinDecoration?.topAtmosphereImagePath.isNullOrBlank()) {
+                uiSkinDecoration?.topTabBackgroundImagePath?.let { tabBackground ->
+                    PageAwareAsyncImage(
+                        model = File(tabBackground),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        alignment = Alignment.BottomCenter,
+                        alpha = if (topChromeLiquidGlassEnabled) 0.42f else 1.0f,
+                        modifier = Modifier.matchParentSize().clearAndSetSemantics {},
+                    )
+                }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
             HomeTopTabChrome(
                 tabHeightState = currentTabHeightState,
@@ -3532,6 +3731,7 @@ private fun HomeHeaderTopTabsSlot(
                 tabHorizontalPadding = if (embedTopTabsInUnifiedPanel) {
                     resolveNonNegativeHomeTopPadding(resolveHomeTopEmbeddedTabHorizontalPadding(topChromePolicy))
                 } else {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3553,10 +3753,14 @@ private fun HomeHeaderTopTabsSlot(
 =======
                     resolveNonNegativeHomeTopPadding(tabHorizontalPaddingState.value)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    resolveNonNegativeHomeTopPadding(tabHorizontalPaddingState.value)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 },
                 tabVerticalPadding = if (embedTopTabsInUnifiedPanel || topTabInnerOwnsFloatingDockShell) {
                     AppSpacingTokens.None
                 } else {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3590,6 +3794,11 @@ private fun HomeHeaderTopTabsSlot(
                 },
                 tabVerticalOffset = if (embedTopTabsInUnifiedPanel) AppSpacingTokens.None else tabVerticalOffsetState.value,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    resolveNonNegativeHomeTopPadding(tabVerticalPaddingState.value)
+                },
+                tabVerticalOffset = if (embedTopTabsInUnifiedPanel) AppSpacingTokens.None else tabVerticalOffsetState.value,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 isTabFloating = if (usePlainIllustratedTopTabs || embedTopTabsInUnifiedPanel) false else isTabFloating,
                 effectiveTabShadowElevation = if (embedTopTabsInUnifiedPanel) AppSpacingTokens.None else effectiveTabShadowElevation,
                 tabShape = if (useUnifiedTopPanel) {
@@ -3715,6 +3924,10 @@ private fun HomeHeaderTopTabsSlot(
                 anchor = avatarAnchor,
                 returnMotion = avatarMotion,
                 onClick = openAvatar,
+<<<<<<< HEAD
+=======
+                elevationScope = sideActionElevationScope,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             ) {
                 Box(
                     modifier = Modifier.size(resolveHomeTopAvatarInnerSize())
@@ -3740,6 +3953,10 @@ private fun HomeHeaderTopTabsSlot(
                 modifier = Modifier.size(48.dp).then(endActionLandingMotion),
                 returnMotion = endActionLinkedMotion,
                 anchor = topRightActionSourceModifier,
+<<<<<<< HEAD
+=======
+                elevationScope = sideActionElevationScope,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 overlay = {
                     if (topRightUnreadBadge != null) {
                         HomeTopUnreadBadge(
@@ -3761,7 +3978,12 @@ private fun HomeHeaderTopTabsSlot(
                     AppIcon(
                         imageVector = topRightActionIcon,
                         contentDescription = null,
+<<<<<<< HEAD
                         tint = topForegroundColor,
+=======
+                        tint = resolvedSkinHeaderForeground?.takeIf { usePlainIllustratedTopTabs }
+                            ?: topForegroundColor,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         modifier = Modifier.size(resolveHomeTopSettingsIconSize(topChromePolicy)),
                     )
                 }
@@ -3853,6 +4075,10 @@ private fun HomeHeaderSearchControlRow(
     headerChromeColors: HomeGlassResolvedColors,
     hazeState: HazeState?,
     miuixBackdrop: top.yukonga.miuix.kmp.blur.Backdrop?,
+<<<<<<< HEAD
+=======
+    elevationScope: AppElasticElevationScope? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     liquidStyle: LiquidGlassStyle,
     liquidGlassTuning: LiquidGlassTuning,
     bottomBarLiquidGlassPreset: BottomBarLiquidGlassPreset,
@@ -3890,7 +4116,11 @@ private fun HomeHeaderSearchControlRow(
     endActionBadgeMotion: Modifier,
 ) {
     val appThemeConfig = com.android.purebilibili.core.ui.LocalAppThemeConfig.current
+<<<<<<< HEAD
     Box(
+=======
+    AppElasticElevationHost(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         modifier = Modifier
             .fillMaxWidth()
             .homeHeaderScrollWindowHeight(
@@ -3903,7 +4133,12 @@ private fun HomeHeaderSearchControlRow(
                 if (!searchRowFullyRevealed) {
                     Modifier.clip(androidx.compose.ui.graphics.RectangleShape)
                 } else Modifier
+<<<<<<< HEAD
             )
+=======
+            ),
+        scope = elevationScope,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ) {
         Row(
             modifier = Modifier
@@ -4025,7 +4260,11 @@ private fun HomeHeaderSearchControlRow(
             if (bottomBarSearchEnabled) {
                 Spacer(modifier = Modifier.weight(1f))
             } else {
+<<<<<<< HEAD
                 Box(
+=======
+                AppElasticElevationHost(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     modifier = Modifier
                         .weight(1f)
                         .widthIn(max = AppSpacingTokens.TripleExtraLarge * 13 + AppSpacingTokens.Large)
@@ -4035,7 +4274,11 @@ private fun HomeHeaderSearchControlRow(
                         .then(searchLandingMotion)
                         .then(searchAnchor),
                 ) {
+<<<<<<< HEAD
                     val searchContainerShape = resolveHomeTopSearchContainerShape(topChromePolicy)
+=======
+                    val searchContainerShape = resolveHomeTopSearchContainerShape(topChromePolicy).withGlassCorners(searchLiquidGlassEnabled)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     if (!skinSearchImagePath.isNullOrBlank()) {
                         PageAwareAsyncImage(
                             model = File(skinSearchImagePath),
@@ -4138,7 +4381,11 @@ private fun HomeHeaderSearchControlRow(
 
             Spacer(modifier = Modifier.width(resolveHomeTopEdgeControlGap(topChromePolicy, topChromeLiquidGlassEnabled)))
 
+<<<<<<< HEAD
             Box(
+=======
+            AppElasticElevationHost(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 modifier = Modifier
                     .fillMaxHeight()
                     .width(

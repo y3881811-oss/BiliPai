@@ -116,6 +116,11 @@ internal fun SearchResultPageContent(
     resultBottomPadding: androidx.compose.ui.unit.Dp,
     onLoadMore: () -> Unit,
     onRetrySearch: (String) -> Unit,
+<<<<<<< HEAD
+=======
+    hasActiveVideoFilters: Boolean = false,
+    onResetVideoFilters: (() -> Unit)? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onSwitchSearchType: ((SearchType) -> Unit)? = null,
     onWatchLater: (String, Long) -> Unit,
     onNavigateSearchTarget: (BilibiliNavigationTarget) -> Boolean,
@@ -317,6 +322,7 @@ internal fun SearchResultPageContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             Box(
                 Modifier
                     .fillMaxSize()
@@ -335,10 +341,14 @@ internal fun SearchResultPageContent(
 =======
             com.android.purebilibili.core.ui.ContentStateViewport(Modifier.fillMaxSize().padding(resultPadding)) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            com.android.purebilibili.core.ui.ContentStateViewport(Modifier.fillMaxSize().padding(resultPadding)) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
+<<<<<<< HEAD
                     com.android.purebilibili.core.ui.EmptyState(
                         message = copy.title,
                         subtitle = copy.subtitle,
@@ -361,6 +371,26 @@ internal fun SearchResultPageContent(
 =======
                     ExternalVideoSearch(pageResultState.emptyStateReason, targetSearchType, pageResultState.query)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    val emptyPrimaryAction = resolveSearchEmptyPrimaryAction(
+                        reason = pageResultState.emptyStateReason,
+                        searchType = targetSearchType,
+                        hasActiveVideoFilters = hasActiveVideoFilters,
+                    )
+                    val useResetFilters = emptyPrimaryAction == SearchEmptyPrimaryAction.RESET_FILTERS &&
+                        onResetVideoFilters != null
+                    com.android.purebilibili.core.ui.EmptyState(
+                        message = copy.title,
+                        subtitle = copy.subtitle,
+                        actionText = if (useResetFilters) "清除筛选条件" else stringResource(R.string.search_again),
+                        onAction = if (useResetFilters) {
+                            onResetVideoFilters
+                        } else {
+                            { onRetrySearch(pageResultState.query) }
+                        },
+                    )
+                    ExternalVideoSearch(pageResultState.emptyStateReason, targetSearchType, pageResultState.query)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     if (onSwitchSearchType != null) {
                         val alternativeTypes = remember(targetSearchType) {
                             listOf(
@@ -484,7 +514,22 @@ internal fun SearchResultPageContent(
                         coverAspectRatio = searchGridCardLayout.coverAspectRatio,
                     )
                 }
+<<<<<<< HEAD
                 val creatorRelatedCoverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
+=======
+                // UP 主关联视频横滑卡片固定使用完整封面显示（16:9 + Fit + 不裁切），不受首页比例设置影响。
+                val creatorRelatedCoverAspectRatio = com.android.purebilibili.feature.home.HOME_FEED_FULL_COVER_ASPECT_RATIO
+                val creatorRelatedCoverRequestSpec = remember(
+                    searchCardWidthDp, density.density,
+                ) {
+                    resolveHomeCoverRequestSpec(
+                        cardWidthDp = searchCardWidthDp,
+                        density = density.density,
+                        useLowQualityCover = false,
+                        coverAspectRatio = creatorRelatedCoverAspectRatio,
+                    )
+                }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val creatorRelatedCardStyleConfig = remember(
                     nativeMiuixGrid,
                     cardMotionTier,
@@ -494,6 +539,10 @@ internal fun SearchResultPageContent(
                     videoCardAppearance,
                     homeDurationStyle,
                     creatorRelatedCoverAspectRatio,
+<<<<<<< HEAD
+=======
+                    creatorRelatedCoverRequestSpec,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 ) {
                     com.android.purebilibili.feature.home.components.cards.VideoCardStyleConfig(
                         animationEnabled = false,
@@ -507,6 +556,10 @@ internal fun SearchResultPageContent(
                         showCoverGlassBadges = videoCardAppearance.showCoverGlassBadges,
                         showInfoGlassBadges = videoCardAppearance.showInfoGlassBadges,
                         homeDurationStyle = homeDurationStyle,
+<<<<<<< HEAD
+=======
+                        coverRequestSpec = creatorRelatedCoverRequestSpec,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         coverAspectRatio = creatorRelatedCoverAspectRatio,
                         cardWidthDp = 160f.takeIf { nativeMiuixGrid },
                     )
@@ -593,6 +646,24 @@ internal fun SearchResultPageContent(
                         }
                     )
                     .then(if (searchHazeEnabled) Modifier.hazeSourceCompat(state = hazeState) else Modifier)
+<<<<<<< HEAD
+=======
+            val searchVideoKeys = remember(pageResultState.searchResults, targetSearchType) {
+                pageResultState.searchResults.mapIndexed { index, video ->
+                    resolveSearchResultLazyItemKey(targetSearchType, index, video.bvid, video.id)
+                }
+            }
+            val alignedSearchRows = remember(searchVideoKeys, showFullCardContent, effectiveSearchGridColumns) {
+                if (showFullCardContent || effectiveSearchGridColumns == 1) emptyList() else {
+                    com.android.purebilibili.feature.home.resolveHomeFeedAlignedRows(
+                        searchVideoKeys.size, effectiveSearchGridColumns,
+                    ).map { row ->
+                        val rowKey = row.joinToString(prefix = "search_video_row_", separator = "_") { searchVideoKeys[it] }
+                        rowKey to row
+                    }
+                }
+            }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             LazyVerticalStaggeredGrid(
                 columns = StaggeredGridCells.Fixed(effectiveSearchGridColumns),
                 state = activePageGridState,
@@ -600,6 +671,7 @@ internal fun SearchResultPageContent(
                 horizontalArrangement = searchGridHorizontalArrangement,
                 verticalItemSpacing = searchGridCardLayout.verticalItemSpacingDp.dp,
                 modifier = videoGridModifier
+<<<<<<< HEAD
     ) {
             val searchVideoKeys = pageResultState.searchResults.mapIndexed { index, video ->
                 resolveSearchResultLazyItemKey(targetSearchType, index, video.bvid, video.id)
@@ -612,6 +684,9 @@ internal fun SearchResultPageContent(
                     rowKey to row
                 }
             }
+=======
+            ) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             if (targetSearchType == SearchType.ALL) {
                 pageResultState.correctionTip?.let { tip ->
                     item(key = "all_correction_tip", contentType = "search_correction", span = StaggeredGridItemSpan.FullLine) {
@@ -646,6 +721,7 @@ internal fun SearchResultPageContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -653,6 +729,8 @@ internal fun SearchResultPageContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 if (pageResultState.activityResults.isNotEmpty()) {
                     itemsIndexed(
                         items = pageResultState.activityResults,
@@ -674,6 +752,7 @@ internal fun SearchResultPageContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -681,6 +760,8 @@ internal fun SearchResultPageContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 if (pageResultState.upResults.isNotEmpty()) {
                     itemsIndexed(
                         items = pageResultState.upResults,
@@ -910,6 +991,7 @@ internal fun SearchResultPageContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -935,11 +1017,17 @@ internal fun SearchResultPageContent(
                             modifier = Modifier.fillMaxWidth().padding(vertical = 64.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 64.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         ) {
                             com.android.purebilibili.core.ui.EmptyState(
                                 message = pageEmptyStateCopy.title,
                                 subtitle = pageEmptyStateCopy.subtitle,
                             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -956,6 +1044,9 @@ internal fun SearchResultPageContent(
 =======
                             ExternalVideoSearch(pageResultState.emptyStateReason, targetSearchType, pageResultState.query)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            ExternalVideoSearch(pageResultState.emptyStateReason, targetSearchType, pageResultState.query)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         }
                     }
                 }
@@ -1594,6 +1685,7 @@ private fun SearchRelatedQueriesSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1601,6 +1693,8 @@ private fun SearchRelatedQueriesSection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 @Composable
 private fun ExternalVideoSearch(reason: SearchEmptyStateReason, type: SearchType, query: String) {
@@ -1617,6 +1711,7 @@ private fun ExternalVideoSearch(reason: SearchEmptyStateReason, type: SearchType
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1624,3 +1719,5 @@ private fun ExternalVideoSearch(reason: SearchEmptyStateReason, type: SearchType
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b

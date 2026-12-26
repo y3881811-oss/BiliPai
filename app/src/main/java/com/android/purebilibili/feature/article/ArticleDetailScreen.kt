@@ -77,12 +77,25 @@ import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import com.android.purebilibili.R
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.AppContentWidthTokens
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.ImmersiveAppScaffold as AppScaffold
 import com.android.purebilibili.core.ui.AppSurfaceTokens
 import com.android.purebilibili.core.ui.AppTopBar
 import com.android.purebilibili.core.ui.LocalAnimatedVisibilityScope
 import com.android.purebilibili.core.ui.LocalSharedTransitionScope
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.rememberAppBackIcon
+=======
+import com.android.purebilibili.core.ui.components.AppAdaptiveSplitLayout
+import com.android.purebilibili.core.ui.rememberAppBackIcon
+import com.android.purebilibili.core.util.AppFoldPosture
+import com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo
+import com.android.purebilibili.core.util.LocalWindowSizeClass
+import com.android.purebilibili.core.util.WindowHeightSizeClass
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.util.responsiveContentWidth
 import com.android.purebilibili.data.repository.ArticleDetailUiModel
 import com.android.purebilibili.data.repository.ArticleRepository
@@ -239,6 +252,10 @@ fun ArticleDetailScreen(
 
 
     // Container entries let the host seek the whole card during predictive back.
+<<<<<<< HEAD
+=======
+    com.android.purebilibili.navigation3.SuppressPageFreeDragReturn(articleSubReplyState.visible || showShare)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     BackHandler(enabled = backHandlerEnabled) {
         onBack(sharedReturnReady)
     }
@@ -668,11 +685,27 @@ private fun ArticleDetailContent(
         isBottomBarVisible = bottomBarVisible,
     )
     val commentState by comments.commentUiState.collectAsStateWithLifecycle()
+<<<<<<< HEAD
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val splitComments = maxWidth >= 840.dp
         StatusBarScrollableContent(
             if (splitComments && (commentEntry || commentJumpToken > 0)) commentListState else listState,
             enabled = !showOutline && imagePreviewRequest == null && pendingVoteId == null,
+=======
+    val articleWindowSizeClass = LocalWindowSizeClass.current
+    val articleAdaptiveInfo = LocalAppWindowAdaptiveInfo.current
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val splitComments = resolveArticleDetailSplitComments(
+            availableWidthDp = maxWidth.value.toInt(),
+            heightSizeClass = articleWindowSizeClass.heightSizeClass,
+            isTabletop = articleAdaptiveInfo.posture == AppFoldPosture.Tabletop,
+        )
+        val articleOverlayActive = showOutline || imagePreviewRequest != null || pendingVoteId != null
+        com.android.purebilibili.navigation3.SuppressPageFreeDragReturn(articleOverlayActive)
+        StatusBarScrollableContent(
+            if (splitComments && (commentEntry || commentJumpToken > 0)) commentListState else listState,
+            enabled = !articleOverlayActive,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
         val commentHeaderIndex = bodyHeaderCount + article.blocks.size + if (collectionId != null) 1 else 0
         LaunchedEffect(commentJumpToken, splitComments) {
@@ -707,12 +740,25 @@ private fun ArticleDetailContent(
                 ) current.nextPage else null
             }.distinctUntilChanged().filterNotNull().collect { comments.loadMoreComments() }
         }
+<<<<<<< HEAD
         Row(Modifier.fillMaxSize()) {
             LazyColumn(
                 modifier = Modifier
                     .weight(if (splitComments) 0.6f else 1f)
                     .fillMaxHeight()
                     .responsiveContentWidth().nestedScroll(bodyScrollConnection),
+=======
+        AppAdaptiveSplitLayout(
+            useSplitLayout = splitComments,
+            primaryRatio = 0.6f,
+            modifier = Modifier.fillMaxSize(),
+            primaryContent = {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .responsiveContentWidth(maxWidth = AppContentWidthTokens.ReadableArticleMaxWidth)
+                    .nestedScroll(bodyScrollConnection),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 state = listState,
                 contentPadding = PaddingValues(
                     start = 20.dp,
@@ -992,6 +1038,7 @@ private fun ArticleDetailContent(
                 }
                 if (!splitComments) commentContent()
             }
+<<<<<<< HEAD
             if (splitComments) {
                 LazyColumn(
                     state = commentListState,
@@ -1005,6 +1052,22 @@ private fun ArticleDetailContent(
                 )
             }
         }
+=======
+            },
+            secondaryContent = {
+                LazyColumn(
+                    state = commentListState,
+                    modifier = Modifier.fillMaxSize().nestedScroll(commentScrollConnection),
+                    contentPadding = PaddingValues(
+                        start = 16.dp, end = 20.dp,
+                        top = paddingValues.calculateTopPadding() + 12.dp,
+                        bottom = maxOf(bottomSafeAreaPadding, stableBottomBarPadding + 24.dp),
+                    ),
+                    content = commentContent,
+                )
+            },
+        )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     pendingVoteId?.let { voteId ->
@@ -1068,6 +1131,17 @@ private fun ArticleSelectableText(
     }
 }
 
+<<<<<<< HEAD
+=======
+internal fun resolveArticleDetailSplitComments(
+    availableWidthDp: Int,
+    heightSizeClass: WindowHeightSizeClass = WindowHeightSizeClass.Medium,
+    isTabletop: Boolean = false,
+): Boolean = availableWidthDp >= 840 &&
+    heightSizeClass != WindowHeightSizeClass.Compact &&
+    !isTabletop
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /**
  * 专栏正文阅读进度解算：
  * 位于页面顶部时返回 `0f` 隐藏进度线；滚至正文末尾（评论区前）平滑收敛至 `1f`。

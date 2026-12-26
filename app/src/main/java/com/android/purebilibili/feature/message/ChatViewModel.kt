@@ -504,6 +504,7 @@ class ChatViewModel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val user = MessageUserInfoLoader.fetch(talkerId)
 =======
             val user = MessageUserInfoLoader.fetch(talkerId, verifySpaceProfile = true)
@@ -517,6 +518,9 @@ class ChatViewModel(
 =======
             val user = MessageUserInfoLoader.fetch(talkerId, verifySpaceProfile = true)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            val user = MessageUserInfoLoader.fetch(talkerId, verifySpaceProfile = true)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             _uiState.update { it.copy(userInfo = InboxUserInfoResolver.mergeFetchedUserInfo(it.userInfo, user)) }
         }
     }

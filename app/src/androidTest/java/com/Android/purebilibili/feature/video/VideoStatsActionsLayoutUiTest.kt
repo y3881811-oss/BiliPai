@@ -4,6 +4,7 @@ package com.Android.purebilibili.feature.video
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.SettingsManager
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -16,6 +17,9 @@ import com.android.purebilibili.core.store.SettingsManager
 =======
 import com.android.purebilibili.core.store.SettingsManager
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.store.SettingsManager
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -78,6 +82,7 @@ class VideoStatsActionsLayoutUiTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -85,6 +90,8 @@ class VideoStatsActionsLayoutUiTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 headerSettings = SettingsManager.VideoDetailHeaderSettings(
                                     showCommentCount = true,
                                     showOnlineCount = true,
@@ -95,6 +102,7 @@ class VideoStatsActionsLayoutUiTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -102,6 +110,8 @@ class VideoStatsActionsLayoutUiTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 info = ViewInfo(
                                     bvid = "stats-actions", title = "统计与操作入口",
                                     pubdate = 1_793_588_400L,
@@ -134,6 +144,7 @@ class VideoStatsActionsLayoutUiTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     Triple(380, 1f, "1人正在看"),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -146,6 +157,9 @@ class VideoStatsActionsLayoutUiTest {
 =======
                     Triple(380, 1f, "1人正在看"),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    Triple(380, 1f, "1人正在看"),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     Triple(840, 1f, "0人正在看"),
                 )) {
                     for ((ai, note) in listOf(true to true, true to false, false to true)) {
@@ -163,6 +177,7 @@ class VideoStatsActionsLayoutUiTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         rule.runOnIdle { online.value = count }
                         val countBounds = rule.onNodeWithText(count, useUnmergedTree = true)
                             .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
@@ -176,6 +191,8 @@ class VideoStatsActionsLayoutUiTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         val publishText = FormatUtils.formatPrecisePublishTime(timestampSeconds = 1_793_588_400L)
                         val publishBefore = rule.onNodeWithText(publishText, useUnmergedTree = true)
                             .fetchSemanticsNode().boundsInRoot
@@ -190,6 +207,7 @@ class VideoStatsActionsLayoutUiTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -197,6 +215,8 @@ class VideoStatsActionsLayoutUiTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         for (label in labels) {
                             val action = rule.onNodeWithContentDescription(label).assertIsDisplayed()
                             val actionBounds = action.fetchSemanticsNode().boundsInRoot

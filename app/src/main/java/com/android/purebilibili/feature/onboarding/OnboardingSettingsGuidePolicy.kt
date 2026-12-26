@@ -7,6 +7,7 @@ import com.android.purebilibili.core.store.HomeTopLayoutOrder
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.DEFAULT_CARD_TRANSITION_ENABLED
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -19,6 +20,9 @@ import com.android.purebilibili.core.store.DEFAULT_CARD_TRANSITION_ENABLED
 =======
 import com.android.purebilibili.core.store.DEFAULT_CARD_TRANSITION_ENABLED
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.store.DEFAULT_CARD_TRANSITION_ENABLED
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.store.SkeletonSettingsStore
 import com.android.purebilibili.core.store.applyOnboardingRecommendedUiStyle
@@ -39,6 +43,7 @@ enum class OnboardingSettingsProfile(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         subtitle = localizedString(R.string.w15_ob_preset_smooth_sub, "原生材质与底栏，关闭卡片展开与加载占位动效")
     ),
     DATA_SAVER(
@@ -52,10 +57,14 @@ enum class OnboardingSettingsProfile(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         subtitle = localizedString(R.string.w15_ob_preset_smooth_sub, "原生材质与底栏，开启一镜到底，关闭加载占位动效")
+=======
+        subtitle = localizedString(R.string.w15_ob_preset_smooth_sub, "原生材质与底栏，关闭一镜到底与入场动效，减少视觉开销")
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ),
     DATA_SAVER(
         title = localizedString(R.string.w15_ob_preset_saver, "省流量"),
         subtitle = localizedString(R.string.w15_ob_preset_saver_sub, "移动网络自动省流量，封面更克制")
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -66,6 +75,8 @@ enum class OnboardingSettingsProfile(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     )
 }
 
@@ -82,6 +93,10 @@ data class OnboardingSettingsGuidePreset(
     val dataSaverMode: SettingsManager.DataSaverMode,
     val lowQualityHomeCoverInDataSaver: Boolean,
     val cardTransitionEnabled: Boolean,
+<<<<<<< HEAD
+=======
+    val uiEntranceAnimationEnabled: Boolean = true,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val summaryLines: List<String>
 )
 
@@ -96,6 +111,7 @@ private val DEFAULT_ONBOARDING_TOP_TAB_IDS = listOf(
 fun resolveOnboardingSettingsGuidePreset(
     profile: OnboardingSettingsProfile
 ): OnboardingSettingsGuidePreset {
+<<<<<<< HEAD
     val sharedSummary = listOf(
         localizedString(R.string.w15_ob_s_md3, "默认使用 MD3 / Material 3"),
         localizedString(R.string.w15_ob_s_native, "使用原生材质和底栏，液态玻璃按需开启"),
@@ -118,6 +134,14 @@ fun resolveOnboardingSettingsGuidePreset(
         localizedString(R.string.w15_ob_s_nomotion, "开启一镜到底，关闭直播实时画面过渡和加载占位动效")
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     )
+=======
+    val baseSummary = listOf(
+        localizedString(R.string.w15_ob_s_md3, "默认使用 MD3 / Material 3"),
+        localizedString(R.string.w15_ob_s_native, "使用原生材质和底栏，液态玻璃按需开启"),
+        localizedString(R.string.w15_ob_s_tabs, "首页顶部标签纯文字显示 5 个"),
+    )
+    val standardMotionLine = localizedString(R.string.w15_ob_s_nomotion, "开启一镜到底，关闭直播实时画面过渡和加载占位动效")
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     return when (profile) {
         OnboardingSettingsProfile.RECOMMENDED -> OnboardingSettingsGuidePreset(
             profile = profile,
@@ -129,6 +153,7 @@ fun resolveOnboardingSettingsGuidePreset(
             topTabOrderIds = DEFAULT_ONBOARDING_TOP_TAB_IDS,
             topTabVisibleIds = DEFAULT_ONBOARDING_TOP_TAB_IDS.toSet(),
             homeTopLayoutOrder = HomeTopLayoutOrder.SEARCH_THEN_TABS,
+<<<<<<< HEAD
             dataSaverMode = SettingsManager.DataSaverMode.MOBILE_ONLY,
             lowQualityHomeCoverInDataSaver = false,
 <<<<<<< HEAD
@@ -149,6 +174,13 @@ fun resolveOnboardingSettingsGuidePreset(
             cardTransitionEnabled = DEFAULT_CARD_TRANSITION_ENABLED,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             summaryLines = sharedSummary
+=======
+            dataSaverMode = SettingsManager.DataSaverMode.OFF,
+            lowQualityHomeCoverInDataSaver = false,
+            cardTransitionEnabled = DEFAULT_CARD_TRANSITION_ENABLED,
+            uiEntranceAnimationEnabled = true,
+            summaryLines = baseSummary + standardMotionLine,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
 
         OnboardingSettingsProfile.PERFORMANCE -> OnboardingSettingsGuidePreset(
@@ -161,6 +193,7 @@ fun resolveOnboardingSettingsGuidePreset(
             topTabOrderIds = DEFAULT_ONBOARDING_TOP_TAB_IDS,
             topTabVisibleIds = DEFAULT_ONBOARDING_TOP_TAB_IDS.toSet(),
             homeTopLayoutOrder = HomeTopLayoutOrder.SEARCH_THEN_TABS,
+<<<<<<< HEAD
             dataSaverMode = SettingsManager.DataSaverMode.MOBILE_ONLY,
             lowQualityHomeCoverInDataSaver = false,
 <<<<<<< HEAD
@@ -181,6 +214,13 @@ fun resolveOnboardingSettingsGuidePreset(
             cardTransitionEnabled = DEFAULT_CARD_TRANSITION_ENABLED,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             summaryLines = sharedSummary
+=======
+            dataSaverMode = SettingsManager.DataSaverMode.OFF,
+            lowQualityHomeCoverInDataSaver = false,
+            cardTransitionEnabled = false,
+            uiEntranceAnimationEnabled = false,
+            summaryLines = baseSummary + "关闭一镜到底、页面入场淡入与模糊特效，优先保证流畅",
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
 
         OnboardingSettingsProfile.DATA_SAVER -> OnboardingSettingsGuidePreset(
@@ -195,6 +235,7 @@ fun resolveOnboardingSettingsGuidePreset(
             homeTopLayoutOrder = HomeTopLayoutOrder.SEARCH_THEN_TABS,
             dataSaverMode = SettingsManager.DataSaverMode.MOBILE_ONLY,
             lowQualityHomeCoverInDataSaver = true,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -217,6 +258,12 @@ fun resolveOnboardingSettingsGuidePreset(
             cardTransitionEnabled = DEFAULT_CARD_TRANSITION_ENABLED,
             summaryLines = sharedSummary + localizedString(R.string.w15_ob_s_lowres, "省流量时封面使用低清晰度")
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            cardTransitionEnabled = DEFAULT_CARD_TRANSITION_ENABLED,
+            uiEntranceAnimationEnabled = true,
+            summaryLines = baseSummary + standardMotionLine +
+                localizedString(R.string.w15_ob_s_lowres, "省流量时封面使用低清晰度"),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
 }
@@ -244,7 +291,11 @@ suspend fun applyOnboardingSettingsGuidePreset(
         value = preset.lowQualityHomeCoverInDataSaver
     )
     SettingsManager.setCardTransitionEnabled(context, preset.cardTransitionEnabled)
+<<<<<<< HEAD
     // 三种首次引导方案共用轻量视觉配置；玻璃开关不改写 MD3 / Miuix 的组件样式。
+=======
+    // 三种首次引导方案均保持原生材质，玻璃开关按需开启。
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     SettingsManager.setLiveSurfaceCardTransitionEnabled(context, false)
     SkeletonSettingsStore.setBreathingEnabled(context, false)
     SettingsManager.setHeaderBlurEnabled(context, false)
@@ -252,7 +303,11 @@ suspend fun applyOnboardingSettingsGuidePreset(
     SettingsManager.setVideoTransitionRealtimeBlurEnabled(context, false)
     SettingsManager.setMiuixTransitionBlurEnabled(context, false)
     SettingsManager.setCardAnimationEnabled(context, false)
+<<<<<<< HEAD
     SettingsManager.setUiEntranceAnimationEnabled(context, false)
+=======
+    SettingsManager.setUiEntranceAnimationEnabled(context, preset.uiEntranceAnimationEnabled)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     SettingsManager.setHomeHeroCarouselEnabled(context, false)
     SettingsManager.setHomeHeroCarouselAutoplayEnabled(context, false)
 }

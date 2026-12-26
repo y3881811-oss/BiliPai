@@ -4,6 +4,7 @@ package com.android.purebilibili.core.ui.transition
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -15,6 +16,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -34,6 +37,7 @@ import androidx.compose.ui.test.onNodeWithTag
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -41,6 +45,8 @@ import androidx.compose.ui.test.onNodeWithTag
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.adaptive.MotionTier
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 import org.junit.Assert.assertEquals
@@ -49,6 +55,7 @@ import org.junit.Assert.assertSame
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
@@ -65,6 +72,10 @@ import org.junit.Assume.assumeTrue
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import org.junit.Rule
 import org.junit.Test
 
@@ -76,6 +87,7 @@ class PredictiveBackBackgroundStateUiTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -83,6 +95,8 @@ class PredictiveBackBackgroundStateUiTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun oddSizedLivePageKeepsItsEdgesAndUpdatesContentDuringBlurAndCancellation() {
         assumeTrue(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
         val radius = mutableFloatStateOf(0f)
@@ -119,6 +133,7 @@ class PredictiveBackBackgroundStateUiTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -126,6 +141,8 @@ class PredictiveBackBackgroundStateUiTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun retainedBackgroundUsesLatestTargetProgressAndAppearanceWithoutReplacingProviders() {
         val target = mutableStateOf<BiliPaiNavKey?>(BiliPaiNavKey.MainHost)
         val progress = mutableFloatStateOf(0.2f)

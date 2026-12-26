@@ -40,6 +40,11 @@ internal fun DynamicFilterSheet(
     isLoadingGroupMembers: Boolean,
     upListSortMode: DynamicUpListSortMode = DynamicUpListSortMode.UPDATES_FIRST,
     onUpListSortModeChange: (DynamicUpListSortMode) -> Unit = {},
+<<<<<<< HEAD
+=======
+    upListRedDotSink: Boolean = false,
+    onUpListRedDotSinkChange: (Boolean) -> Unit = {},
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onFilterChange: (DynamicFeedFilterState) -> Unit,
     onSelectFollowGroup: (Long?) -> Unit,
     onDismiss: () -> Unit,
@@ -82,6 +87,15 @@ internal fun DynamicFilterSheet(
                 style = com.android.purebilibili.core.ui.appSectionLabelTextStyle(),
                 color = AppContentColors.secondaryText(),
             )
+<<<<<<< HEAD
+=======
+            com.android.purebilibili.core.ui.components.AppSwitchPreference(
+                title = "消除红点后头像沉底",
+                subtitle = "开启后消除未读红点时立刻重排沉底；关闭则保持原位，下次刷新再重排",
+                checked = upListRedDotSink,
+                onCheckedChange = onUpListRedDotSinkChange,
+            )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -176,6 +190,7 @@ internal fun DynamicFilterSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -183,11 +198,14 @@ internal fun DynamicFilterSheet(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 AppFilterChip(
                     selected = filterState.hideChargingExclusive,
                     onClick = { onFilterChange(filterState.copy(hideChargingExclusive = !filterState.hideChargingExclusive)) },
                     label = { AppText(stringResource(R.string.w11_hide_charging_exclusive)) },
                 )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -198,6 +216,8 @@ internal fun DynamicFilterSheet(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
 
             AppHorizontalDivider()

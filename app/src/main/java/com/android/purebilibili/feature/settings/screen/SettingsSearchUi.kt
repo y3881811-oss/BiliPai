@@ -1,5 +1,9 @@
 package com.android.purebilibili.feature.settings
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import android.os.Build
 
 import com.android.purebilibili.core.ui.AppContentColors
@@ -46,6 +50,7 @@ import com.android.purebilibili.navigation3.BiliPaiNavKey
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.navigation3.rememberSystemWindowNavigationControl
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -55,6 +60,8 @@ import com.android.purebilibili.navigation3.rememberSystemWindowNavigationContro
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.adaptiveSquircleBackground
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppPreference
@@ -120,6 +127,7 @@ internal fun SettingsHomeSearchEntry(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val search = rememberSystemWindowNavigationControl(BiliPaiNavKey.SettingsSearch, CircleShape, onClick)
     Box(modifier = modifier.padding(horizontal = visualSpec.screenHorizontalPadding).then(search.modifier)) {
         // Material boundary: keep the disabled MD3/Miuix entry and its defaults intact.
@@ -175,6 +183,12 @@ internal fun SettingsHomeSearchEntry(
     SettingsNavigationContainerOrigin(
         target = BiliPaiNavKey.SettingsSearch,
         shape = CircleShape,
+=======
+    val entryShape = if (LocalAppThemeConfig.current.liquidGlassEnabled) GlassCapsuleShape else CircleShape
+    SettingsNavigationContainerOrigin(
+        target = BiliPaiNavKey.SettingsSearch,
+        shape = entryShape,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         onClick = onClick,
     ) { sourceModifier, open ->
         Box(modifier = modifier.padding(horizontal = visualSpec.screenHorizontalPadding).then(sourceModifier)) {
@@ -187,7 +201,11 @@ internal fun SettingsHomeSearchEntry(
                 return@Box
             }
             BottomBarMatchedReusableLiquidDock(
+<<<<<<< HEAD
                 shape = CircleShape,
+=======
+                shape = entryShape,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 backdrop = settingsSearchBackdrop(contentBackdrop),
                 reuseEnabled = true,
                 elasticFeedbackEnabled = true,
@@ -202,7 +220,11 @@ internal fun SettingsHomeSearchEntry(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = AppChromeSizeTokens.LiquidSearchFieldHeightDp.dp)
+<<<<<<< HEAD
                         .clip(CircleShape)
+=======
+                        .clip(entryShape)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         .clickable(onClick = open)
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -225,6 +247,7 @@ internal fun SettingsHomeSearchEntry(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -232,6 +255,8 @@ internal fun SettingsHomeSearchEntry(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
         }
     }
@@ -317,6 +342,7 @@ internal fun resolveSettingsSearchResultTextLayout(
 @Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun SettingsSearchResultRow(
     result: SettingsSearchResult,
     settingsState: SettingsUiState,
@@ -352,6 +378,8 @@ internal fun SettingsSearchResultRow(
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun rememberSettingsSearchCurrentValue(
     result: SettingsSearchResult,
     settingsState: SettingsUiState,
@@ -362,9 +390,12 @@ internal fun rememberSettingsSearchCurrentValue(
         item?.observeValue?.invoke(context) ?: legacySettingsValueFlow(context, result.settingId)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val seedValue = when (result.settingId) {
         SETTINGS_ICON_GLYPHS_SETTING_ID -> stringResource(currentSettingsIconGlyphs().labelResId)
         "appearance.app_font_size_preset" -> stringResource(
@@ -402,6 +433,7 @@ internal fun rememberSettingsSearchCurrentValue(
         else -> item?.readState?.invoke(settingsState)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             ?: legacySettingsCurrentValue(result.settingId, settingsState)
                 .takeIf { it.isNotBlank() }
@@ -410,6 +442,10 @@ internal fun rememberSettingsSearchCurrentValue(
             ?: legacySettingsCurrentValue(result.settingId, settingsState)
                 .takeIf { it.isNotBlank() }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            ?: legacySettingsCurrentValue(result.settingId, settingsState)
+                .takeIf { it.isNotBlank() }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             ?: playbackSettingStateValue(result.settingId, settingsState)
     }
     val rawCurrentValue = if (valueFlow != null) {
@@ -420,6 +456,7 @@ internal fun rememberSettingsSearchCurrentValue(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val currentValue = when (rawCurrentValue) {
 =======
     return when (rawCurrentValue) {
@@ -427,6 +464,9 @@ internal fun rememberSettingsSearchCurrentValue(
 =======
     return when (rawCurrentValue) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    return when (rawCurrentValue) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         "开启" -> stringResource(R.string.pb_sub_opt_on)
         "关闭" -> stringResource(R.string.pb_sub_opt_off)
         "跟随上次" -> stringResource(R.string.pb_follow_last)
@@ -435,9 +475,12 @@ internal fun rememberSettingsSearchCurrentValue(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 @Composable
@@ -459,9 +502,12 @@ internal fun SettingsSearchResultRow(
     val localizedSummary = if (summaryResId != null) stringResource(summaryResId) else result.subtitle
     val currentValue = rememberSettingsSearchCurrentValue(result, settingsState)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val localizedPath = remember(result.path, context) {
         localizeSettingsSearchPath(result.path, context)
     }
@@ -482,6 +528,7 @@ internal fun SettingsSearchResultRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppPreference(
                 icon = visual.icon,
                 iconPainter = visual.iconResId?.let { painterResource(id = it) },
@@ -498,6 +545,8 @@ internal fun SettingsSearchResultRow(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val target = remember(result) {
                 if (result.target == SettingsSearchTarget.NEARBY_HANDOFF) null
                 else resolveSettingsSearchNavigation(result)
@@ -517,6 +566,7 @@ internal fun SettingsSearchResultRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -524,6 +574,8 @@ internal fun SettingsSearchResultRow(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
     }
 }

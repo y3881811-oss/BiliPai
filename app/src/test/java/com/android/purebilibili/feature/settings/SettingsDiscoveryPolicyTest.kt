@@ -6,6 +6,7 @@ import android.os.Build
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -21,6 +22,9 @@ import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 =======
 import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.store.PlaybackCompletionBehavior
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -119,6 +123,7 @@ class SettingsDiscoveryPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun `collectCustomizedAppearanceAndPlaybackSettings only returns non-default items`() {
         assertTrue(
 =======
@@ -141,12 +146,17 @@ class SettingsDiscoveryPolicyTest {
     fun appearanceSummaryUsesLightweightDefaultsAndReportsScheduleAndRetoning() {
         fun summary(glass: Boolean, schedule: Boolean, source: Md3ColorSource) =
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    fun appearanceSummaryUsesLightweightDefaultsAndReportsScheduleAndRetoning() {
+        fun summary(glass: Boolean, schedule: Boolean, source: Md3ColorSource) =
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             collectCustomizedAppearanceSettings(
                 uiStyleLabel = "Material 3",
                 isDefaultUiStyle = true,
                 themeModeLabel = "跟随系统",
                 isFollowSystemTheme = true,
                 amoledDarkEnabled = false,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -189,6 +199,8 @@ class SettingsDiscoveryPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 liquidGlassEnabled = glass,
                 colorSource = source,
                 focusViewingHideStatsEnabled = false,
@@ -205,10 +217,17 @@ class SettingsDiscoveryPolicyTest {
     @Test
     fun playbackSummaryIncludesCompletionAndHiddenFadeDuration() {
         fun summary(defaults: Boolean) = collectCustomizedPlaybackSettings(
+<<<<<<< HEAD
             autoPlayEnabled = !defaults,
             bgPlayEnabled = !defaults,
             completion = if (defaults) PlaybackCompletionBehavior.STOP_AFTER_CURRENT
                 else PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC,
+=======
+            autoPlayEnabled = defaults,
+            bgPlayEnabled = !defaults,
+            completion = if (defaults) PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC
+                else PlaybackCompletionBehavior.STOP_AFTER_CURRENT,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             stopOnExit = defaults,
             ambientEnabled = !defaults,
             loudnessEnabled = false,
@@ -220,6 +239,7 @@ class SettingsDiscoveryPolicyTest {
         assertTrue(summary(true).isEmpty())
         val changes = summary(false)
         assertEquals(7, changes.size)
+<<<<<<< HEAD
         assertTrue(changes.any { it.title == "视频播完后" && it.defaultValue == "播完暂停" })
         assertTrue(changes.any { it.title == "渐弱淡出时长" && it.currentValue == "25 秒" })
 <<<<<<< HEAD
@@ -235,5 +255,9 @@ class SettingsDiscoveryPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        assertTrue(changes.any { it.title == "视频播完后" && it.defaultValue == PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC.label })
+        assertTrue(changes.any { it.title == "渐弱淡出时长" && it.currentValue == "25 秒" })
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 }

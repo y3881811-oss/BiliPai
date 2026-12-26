@@ -98,8 +98,12 @@ internal class BottomBarSearchPanelViewModel(
         val nextGeneration = ++generation
         suggestJob?.cancel()
         val trimmed = rawQuery.trim()
+<<<<<<< HEAD
         // 临时真机诊断：只记长度/空白态，不把用户输入原文写进日志。
         Logger.w(BOTTOM_SUGGEST_DIAG_TAG) {
+=======
+        Logger.d(BOTTOM_SUGGEST_DIAG_TAG) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             "stage=input, gen=$nextGeneration, qLen=${rawQuery.length}, " +
                 "trimLen=${trimmed.length}, qBlank=${trimmed.isEmpty()}"
         }
@@ -109,6 +113,7 @@ internal class BottomBarSearchPanelViewModel(
         suggestJob = viewModelScope.launch {
             delay(BOTTOM_BAR_SUGGEST_DEBOUNCE_MS)
             val loaded = runCatching { suggestionLoader(trimmed) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -129,11 +134,18 @@ internal class BottomBarSearchPanelViewModel(
 =======
             (loaded.exceptionOrNull() as? kotlinx.coroutines.CancellationException)?.let { throw it }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            (loaded.exceptionOrNull() as? kotlinx.coroutines.CancellationException)?.let { throw it }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val models = loaded.getOrDefault(emptyList())
             val stale = nextGeneration != generation
             // 过期结果依旧不能覆盖较新输入的结果，诊断只额外记录是否被采用。
             if (!stale) _suggestions.value = models
+<<<<<<< HEAD
             Logger.w(BOTTOM_SUGGEST_DIAG_TAG) {
+=======
+            Logger.d(BOTTOM_SUGGEST_DIAG_TAG) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 "stage=result, ok=${loaded.isSuccess}, gen=$nextGeneration, stale=$stale, " +
                     "raw=${models.size}, applied=${!stale}, " +
                     "err=${loaded.exceptionOrNull()?.javaClass?.simpleName ?: "-"}, " +

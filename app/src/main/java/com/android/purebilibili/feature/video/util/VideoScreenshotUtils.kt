@@ -264,6 +264,7 @@ internal suspend fun captureSurfaceViewBitmap(
                 } else {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     Logger.w("VideoScreenshot", "PixelCopy failed with code: $result")
 =======
                     val reason = describePixelCopyError(result)
@@ -273,6 +274,10 @@ internal suspend fun captureSurfaceViewBitmap(
                     val reason = describePixelCopyError(result)
                     Logger.w("VideoScreenshot", "视频截图失败：$reason (code=$result)")
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    val reason = describePixelCopyError(result)
+                    Logger.w("VideoScreenshot", "视频截图失败：$reason (code=$result)")
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     sourceBitmap.recycle()
                     continuation.resume(null)
                 }
@@ -331,9 +336,12 @@ private suspend fun captureSurfaceViewAmbientBitmap(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 private fun describePixelCopyError(code: Int): String = when (code) {
     PixelCopy.ERROR_UNKNOWN -> "未知错误"
     PixelCopy.ERROR_TIMEOUT -> "等待画面超时"
@@ -344,9 +352,12 @@ private fun describePixelCopyError(code: Int): String = when (code) {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 private fun resizeBitmapIfNeeded(bitmap: Bitmap, targetWidth: Int, targetHeight: Int): Bitmap {
     val safeWidth = maxOf(targetWidth, 1)
     val safeHeight = maxOf(targetHeight, 1)

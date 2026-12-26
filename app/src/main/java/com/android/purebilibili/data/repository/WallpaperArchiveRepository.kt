@@ -16,6 +16,7 @@ import retrofit2.Retrofit
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 =======
 import com.android.purebilibili.core.network.asStreamingConverterFactory
@@ -29,6 +30,9 @@ import com.android.purebilibili.core.network.asStreamingConverterFactory
 =======
 import com.android.purebilibili.core.network.asStreamingConverterFactory
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.network.asStreamingConverterFactory
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import retrofit2.http.GET
 import retrofit2.http.Url
 import com.android.purebilibili.R
@@ -62,6 +66,7 @@ internal object WallpaperArchiveRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .addConverterFactory(Json { ignoreUnknownKeys = true }.asConverterFactory("application/json".toMediaType()))
 =======
             .addConverterFactory(Json { ignoreUnknownKeys = true }.asStreamingConverterFactory("application/json".toMediaType()))
@@ -75,6 +80,9 @@ internal object WallpaperArchiveRepository {
 =======
             .addConverterFactory(Json { ignoreUnknownKeys = true }.asStreamingConverterFactory("application/json".toMediaType()))
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            .addConverterFactory(Json { ignoreUnknownKeys = true }.asStreamingConverterFactory("application/json".toMediaType()))
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .build()
             .create(WallpaperArchiveApi::class.java)
     }

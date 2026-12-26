@@ -264,6 +264,7 @@ private fun SubtitleColorPreference(label: String, value: Int, onChange: (Int) -
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         .padding(vertical = 10.dp),
 =======
                         .padding(horizontal = 8.dp, vertical = 10.dp),
@@ -277,6 +278,9 @@ private fun SubtitleColorPreference(label: String, value: Int, onChange: (Int) -
 =======
                         .padding(horizontal = 8.dp, vertical = 10.dp),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        .padding(horizontal = 8.dp, vertical = 10.dp),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(stringResource(R.string.w9v_subtitle_preview_sample), color = activeColor, style = MaterialTheme.typography.titleMedium)

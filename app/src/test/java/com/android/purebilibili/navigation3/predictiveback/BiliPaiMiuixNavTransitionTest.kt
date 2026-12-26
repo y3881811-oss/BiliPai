@@ -6,6 +6,7 @@ import kotlin.test.assertEquals
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -22,6 +23,10 @@ import kotlin.test.assertTrue
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
@@ -34,6 +39,7 @@ import top.yukonga.miuix.kmp.nav.transition.NavSettlePhase
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -46,6 +52,9 @@ import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
 =======
 import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import top.yukonga.miuix.kmp.nav.transition.NavSwipeEdge
 import top.yukonga.miuix.kmp.nav.transition.NavTransitionScope
 import top.yukonga.miuix.kmp.nav.transition.NavTransitions
@@ -65,7 +74,10 @@ class BiliPaiMiuixNavTransitionTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun coveredPageBlurUsesFineContinuousStepsDownToOnePixelBeforeFading() {
         val mid = resolveMiuixNavCoveredBlurFrame(
             progress = 26.5f / 54f,
@@ -94,7 +106,10 @@ class BiliPaiMiuixNavTransitionTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun blurWrapperPreservesEachStylesSettleTiming() {
         val styles = listOf(
             BiliPaiPredictiveBackAnimationStyle.AOSP to AospNavTransition,
@@ -155,6 +170,7 @@ class BiliPaiMiuixNavTransitionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -162,6 +178,8 @@ class BiliPaiMiuixNavTransitionTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     @Test
     fun pagePresetClippingAvoidsAsymmetricLeadingClipOnVerticalLeftAndFadeStyles() {
@@ -200,6 +218,7 @@ class BiliPaiMiuixNavTransitionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -207,4 +226,6 @@ class BiliPaiMiuixNavTransitionTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

@@ -19,6 +19,7 @@ class SettingsItemSearchPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             "跟手旋转" to "animation.video_free_drag_return_enabled",
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -31,6 +32,9 @@ class SettingsItemSearchPolicyTest {
 =======
             "跟手旋转" to "animation.video_free_drag_return_enabled",
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            "跟手旋转" to "animation.video_free_drag_return_enabled",
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             "磨砂强度" to "animation.blur_intensity",
         )
         entries.forEach { (query, settingId) ->
@@ -60,6 +64,7 @@ class SettingsItemSearchPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("设置 / 界面外观 / 文字与大小", result.path)
 =======
         assertEquals("设置 / 界面外观 / 字体与显示大小", result.path)
@@ -73,6 +78,9 @@ class SettingsItemSearchPolicyTest {
 =======
         assertEquals("设置 / 界面外观 / 字体与显示大小", result.path)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        assertEquals("设置 / 界面外观 / 字体与显示大小", result.path)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertEquals(BiliPaiNavKey.AppearanceSettings, resolveSettingsSearchNavigation(result))
     }
 
@@ -80,6 +88,7 @@ class SettingsItemSearchPolicyTest {
     fun liquidGlassSearchOpensTheIndependentAnimationPage() {
         val result = resolveSettingsSearchResults("液态玻璃").first()
         assertEquals("appearance.effective_liquid_glass_enabled", result.settingId)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -97,10 +106,14 @@ class SettingsItemSearchPolicyTest {
 =======
         assertEquals("设置 / 动效与反馈", result.path)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        assertEquals("设置 / 动效与反馈", result.path)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertEquals(BiliPaiNavKey.AnimationSettings, resolveSettingsSearchNavigation(result))
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -115,6 +128,8 @@ class SettingsItemSearchPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun searchLocatesStyleChaptersAndFocusViewingInTheirSections() {
         val style = resolveSettingsSearchResults("界面风格").first()
         assertEquals("appearance.ui_style", style.settingId)
@@ -132,6 +147,7 @@ class SettingsItemSearchPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -141,6 +157,8 @@ class SettingsItemSearchPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun directoryIdsAreUniqueAndHaveConcreteDestinations() {
         assertEquals(playbackSettingDirectory.size, playbackSettingDirectory.map { it.settingId }.toSet().size)
         playbackSettingDirectory.forEach { item ->

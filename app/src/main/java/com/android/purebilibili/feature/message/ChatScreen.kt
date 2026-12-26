@@ -6,6 +6,7 @@ import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.transition.AppTopBarBackCapsule
 import com.android.purebilibili.core.ui.transition.LocalNavBackButtonAutoLabel
@@ -26,6 +27,11 @@ import com.android.purebilibili.core.ui.transition.AppTopBarBackCapsule
 import com.android.purebilibili.core.ui.transition.LocalNavBackButtonAutoLabel
 import com.android.purebilibili.core.ui.transition.NavBackButtonLabelSpec
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.transition.AppTopBarBackCapsule
+import com.android.purebilibili.core.ui.transition.LocalNavBackButtonAutoLabel
+import com.android.purebilibili.core.ui.transition.NavBackButtonLabelSpec
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.transition.NavigationReturnLandingStyle
 import com.android.purebilibili.core.ui.AppContentColors
 import android.os.Build
@@ -44,6 +50,7 @@ import androidx.compose.foundation.clickable
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.interaction.MutableInteractionSource
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -56,6 +63,9 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 =======
 import androidx.compose.foundation.interaction.MutableInteractionSource
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.foundation.interaction.MutableInteractionSource
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.components.appCombinedClickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
@@ -125,6 +135,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
+<<<<<<< HEAD
 import androidx.compose.ui.platform.LocalDensity
 import com.android.purebilibili.core.util.CardPositionManager
 import com.android.purebilibili.core.ui.transition.LocalVideoCardSharedElementSourceRoute
@@ -139,12 +150,19 @@ import com.android.purebilibili.core.ui.transition.LocalVideoCardSharedElementSo
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import com.android.purebilibili.core.util.CardPositionManager
+import com.android.purebilibili.core.ui.transition.LocalVideoCardSharedElementSourceRoute
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 import com.android.purebilibili.navigation3.ChatSpaceBackBoundsRef
 import com.android.purebilibili.navigation3.chatSpaceAvatarSourceVisibility
 import com.android.purebilibili.navigation3.chatSpaceBackButtonSource
 import com.android.purebilibili.navigation3.navigationSharedContainerSourceModifier
 import com.android.purebilibili.navigation3.rememberChatSpaceSource
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -155,6 +173,8 @@ import com.android.purebilibili.navigation3.rememberChatSpaceSource
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.transition.VideoCardSourceLayout
 import com.android.purebilibili.core.ui.transition.VideoCardSourceChromeSnapshot
 import com.android.purebilibili.core.ui.transition.VideoCardSourceCoverPresentation
@@ -222,6 +242,7 @@ import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -234,6 +255,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 private const val MESSAGE_LARGE_VIDEO_COVER_ASPECT_RATIO = 4f / 3f
 private val CHAT_INPUT_DOCK_HEIGHT = AppSpacingTokens.TripleExtraLarge + AppSpacingTokens.Small
@@ -250,7 +274,11 @@ private fun resolveChatMiniPlayerBottomAvoidance(): Dp {
         ?: return AppSpacingTokens.None
     if (!miniPlayerManager.isMiniMode) return AppSpacingTokens.None
     val policy = com.android.purebilibili.feature.video.ui.overlay.resolveMiniPlayerOverlayLayoutPolicy(
+<<<<<<< HEAD
         widthDp = LocalConfiguration.current.screenWidthDp
+=======
+        widthDp = com.android.purebilibili.core.util.LocalWindowSizeClass.current.widthDp.value.toInt()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     )
     return (policy.miniPlayerHeightDp + policy.outerPaddingDp).dp + AppSpacingTokens.Small
 }
@@ -336,6 +364,24 @@ fun ChatScreen(
     }
 
     LaunchedEffect(uiState.reportSuccessVersion) { if (uiState.reportSuccessVersion > 0) reportMessage = null }
+<<<<<<< HEAD
+=======
+    val chatDensity = androidx.compose.ui.platform.LocalDensity.current
+    val chatImeInsets = WindowInsets.ime
+    val chatImeVisible by remember(chatDensity, chatImeInsets) {
+        derivedStateOf { chatImeInsets.getBottom(chatDensity) > 0 }
+    }
+    com.android.purebilibili.navigation3.SuppressPageFreeDragReturn(
+        showSettings ||
+            showEmotes ||
+            chatImeVisible ||
+            previewImage != null ||
+            actionMessage != null ||
+            reportMessage != null ||
+            showInterceptConfirm ||
+            showBlockConfirm
+    )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     if (showSettings && sessionType == 1) {
         ChatSettingsScreen(talkerId, userName, uiState, viewModel, onBack = { showSettings = false }, onOpenLink = onOpenBilibiliLink)
         return
@@ -362,7 +408,11 @@ fun ChatScreen(
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             !lowBlurBudget
     ) {
+<<<<<<< HEAD
         rememberChromeBackdropSource()
+=======
+        rememberChromeBackdropSource(progressiveTopBlur = true)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     } else {
         null
     }
@@ -396,14 +446,27 @@ fun ChatScreen(
     }
     val miniPlayerBottomAvoidance = resolveChatMiniPlayerBottomAvoidance()
     val configuration = LocalConfiguration.current
+<<<<<<< HEAD
+=======
+    val chatWindowSizeClass = com.android.purebilibili.core.util.LocalWindowSizeClass.current
+    var measuredPaneWidthDp by remember { mutableIntStateOf(0) }
+    val chatPaneWidthDp = measuredPaneWidthDp.takeIf { it > 0 }
+        ?: chatWindowSizeClass.widthDp.value.toInt()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val imeHandoff = com.android.purebilibili.core.ui.components.rememberImePanelHandoffState(
         active = !showSettings,
         showPanel = showEmotes,
         orientationKey = configuration.orientation,
         sessionKey = "${talkerId}_$sessionType",
     )
+<<<<<<< HEAD
     val fallbackEmoteHeightDp = (configuration.screenHeightDp * 0.36f).toInt().coerceIn(140, 260)
     val maxEmoteHeightDp = (configuration.screenHeightDp * 0.48f).toInt().coerceAtLeast(180)
+=======
+    val chatWindowHeightDp = chatWindowSizeClass.heightDp.value
+    val fallbackEmoteHeightDp = (chatWindowHeightDp * 0.36f).toInt().coerceIn(140, 260)
+    val maxEmoteHeightDp = (chatWindowHeightDp * 0.48f).toInt().coerceAtLeast(180)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val resolvedEmoteHeightDp = imeHandoff.resolvePanelHeightDp(
         fallbackHeightDp = fallbackEmoteHeightDp,
         availableHeightDp = maxEmoteHeightDp,
@@ -424,6 +487,7 @@ fun ChatScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -431,6 +495,8 @@ fun ChatScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val peerName = if (sessionType == 1) uiState.userInfo?.name?.takeIf { it.isNotBlank() } ?: userName else userName
     val face = uiState.userInfo?.face?.takeIf { it.isNotBlank() } ?: userFace
     val foregroundMessageSnapshot by ForegroundMessageSync.snapshot.collectAsStateWithLifecycle()
@@ -441,7 +507,11 @@ fun ChatScreen(
     val chatBackLabel = resolveChatBackUnreadLabel(
         unreadTotal = accountUnreadTotal,
         showCloseButton = showCloseButton,
+<<<<<<< HEAD
         screenWidthDp = LocalConfiguration.current.screenWidthDp,
+=======
+        screenWidthDp = chatPaneWidthDp,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ) ?: if (!showCloseButton) LocalNavBackButtonAutoLabel.current else null
     val chatBackBoundsRef = remember(accountIdentity, talkerId) { ChatSpaceBackBoundsRef() }
     val lastBoundFace = remember(chatBackBoundsRef) { arrayOf(face) }
@@ -479,6 +549,7 @@ fun ChatScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -487,6 +558,15 @@ fun ChatScreen(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     AppScaffold(
+=======
+    AppScaffold(
+        modifier = Modifier.onSizeChanged { size ->
+            if (size.width > 0) {
+                val widthDp = (size.width / chatDensity.density).toInt()
+                if (widthDp != measuredPaneWidthDp) measuredPaneWidthDp = widthDp
+            }
+        },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         containerColor = Color.Transparent,
         topBarSurfaceColor = AppSurfaceTokens.chromeBackground(),
         preferProgressiveTopBlur = chatThemeConfig.progressiveTopBlurEnabled,
@@ -495,6 +575,7 @@ fun ChatScreen(
         blurContentReady = !uiState.isLoading,
         topBar = {
             AppTopBar(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -525,6 +606,8 @@ fun ChatScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 title = peerName,
                 modifier = if (canOpenPeerSpace) {
                     Modifier.clickable(
@@ -605,6 +688,7 @@ fun ChatScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -612,6 +696,8 @@ fun ChatScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             }
                         }
                     }
@@ -918,6 +1004,7 @@ fun ChatScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -931,6 +1018,9 @@ fun ChatScreen(
 =======
                 AppDialogAction(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppDialogAction(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     onClick = {
                         viewModel.toggleIntercept()
                         showInterceptConfirm = false
@@ -940,6 +1030,7 @@ fun ChatScreen(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -957,6 +1048,9 @@ fun ChatScreen(
 =======
                 AppDialogAction(onClick = { showInterceptConfirm = false }) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppDialogAction(onClick = { showInterceptConfirm = false }) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     AppText(stringResource(R.string.common_cancel))
                 }
             }
@@ -983,12 +1077,18 @@ private fun ChatWallpaperHost(
     val wallpaperEffectMode by SettingsManager.getHomeWallpaperEffectMode(context)
         .collectAsStateWithLifecycle(initialValue = HomeWallpaperEffectMode.SOFT_BLUR)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val wallpaperCustomBlurDp by SettingsManager.getHomeWallpaperCustomBlurDp(context)
         .collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_BLUR_DP)
     val wallpaperDimPercent by SettingsManager.getHomeWallpaperDimPercent(context)
         .collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_DIM_PERCENT)
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val wallpaperUri = remember(configuredHomeWallpaperUri, splashWallpaperUri) {
         resolveHomeWallpaperUri(
             homeWallpaperUri = configuredHomeWallpaperUri,
@@ -1006,10 +1106,15 @@ private fun ChatWallpaperHost(
         wallpaperUri,
         wallpaperEffectMode,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         wallpaperCustomBlurDp,
         wallpaperDimPercent,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        wallpaperCustomBlurDp,
+        wallpaperDimPercent,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         wallpaperAllowed,
         isLightBackground,
         isDataSaverActive,
@@ -1020,10 +1125,15 @@ private fun ChatWallpaperHost(
             isDarkTheme = !isLightBackground,
             isDataSaverActive = isDataSaverActive,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             customBlurRadiusDp = wallpaperCustomBlurDp,
             customDimPercent = wallpaperDimPercent,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            customBlurRadiusDp = wallpaperCustomBlurDp,
+            customDimPercent = wallpaperDimPercent,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
     val wallpaperVisible = wallpaperAppearance.visible && wallpaperUri.isNotBlank()
@@ -1646,6 +1756,7 @@ private fun MessageLargeVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .videoCardSourceAnchor(preview.bvid, cardShape, landingStyle = NavigationReturnLandingStyle.VIDEO_CARD)
 =======
 =======
@@ -1654,12 +1765,15 @@ private fun MessageLargeVideoCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .videoCardSourceAnchor(
                 preview.bvid,
                 cardShape,
                 landingStyle = NavigationReturnLandingStyle.VIDEO_CARD,
                 sourceLayout = VideoCardSourceLayout.STACKED,
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1670,6 +1784,8 @@ private fun MessageLargeVideoCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .then(nativeSnapshot.modifier)
             .clip(cardShape)
             .messageGlassContainer(
@@ -2181,6 +2297,7 @@ private fun formatMessageTime(timestamp: Long): String {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2188,6 +2305,8 @@ private fun formatMessageTime(timestamp: Long): String {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 /**
  * 聊天页返回胶囊未读数展示策略（如 `< 12` / `< 1219` / `< 9999+`）：
@@ -2208,6 +2327,7 @@ internal fun resolveChatBackUnreadLabel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2215,3 +2335,5 @@ internal fun resolveChatBackUnreadLabel(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b

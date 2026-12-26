@@ -52,4 +52,29 @@ class PlayerPipEntryActionTest {
             ),
         )
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun systemPipModeFallsBackToMiniWhenExitStopOrBackgroundDisabled() {
+        assertEquals(
+            PlayerPipEntryAction.InAppMini,
+            resolvePlayerPipEntryAction(
+                mode = SettingsManager.MiniPlayerMode.SYSTEM_PIP,
+                systemPipSupported = true,
+                stopPlaybackOnExit = true,
+                backgroundPlaybackEnabled = true,
+            ),
+        )
+        assertEquals(
+            PlayerPipEntryAction.InAppMini,
+            resolvePlayerPipEntryAction(
+                mode = SettingsManager.MiniPlayerMode.SYSTEM_PIP,
+                systemPipSupported = true,
+                stopPlaybackOnExit = false,
+                backgroundPlaybackEnabled = false,
+            ),
+        )
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

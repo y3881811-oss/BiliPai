@@ -119,6 +119,7 @@ fun resolveAudioStreamSelection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val normalizedRequestedAudioQuality = normalizeAudioQualityPreference(requestedAudioQuality)
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -128,11 +129,14 @@ fun resolveAudioStreamSelection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val candidates = collectAudioStreamCandidates(
         dash = dash,
         isDolbyAudioSupported = isDolbyAudioSupported,
         isDolbyAudioSoftwareDecoded = isDolbyAudioSoftwareDecoded
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -144,6 +148,8 @@ fun resolveAudioStreamSelection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     return resolveAudioStreamSelection(candidates, requestedAudioQuality, playbackSpeed)
 }
 
@@ -156,6 +162,7 @@ internal fun resolveAudioStreamSelection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -163,6 +170,8 @@ internal fun resolveAudioStreamSelection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val availableOptions = buildAvailableAudioQualityOptions(candidates)
     if (candidates.isEmpty()) {
         return AudioSelectionDecision(

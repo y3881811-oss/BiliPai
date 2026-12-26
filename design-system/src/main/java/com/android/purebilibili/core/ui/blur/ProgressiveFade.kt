@@ -88,10 +88,13 @@ fun Modifier.topSolidProgressiveFade(
     enabled: Boolean = true,
 ): Modifier {
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (!enabled || surfaceColor.alpha <= 0.001f || fadeHeight <= 0.dp) return this
     return this.drawWithCache {
         val fadePx = fadeHeight.toPx().coerceAtMost(size.height)
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     if (!enabled || surfaceColor.alpha <= 0.001f || (fadeHeight != Dp.Unspecified && fadeHeight <= 0.dp)) return this
     return this.drawWithCache {
         val fadePx = if (fadeHeight == Dp.Unspecified) {
@@ -99,7 +102,10 @@ fun Modifier.topSolidProgressiveFade(
         } else {
             fadeHeight.toPx().coerceAtMost(size.height)
         }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val brush = if (fadePx > 0f) {
             ProgressiveFadeDefaults.createVerticalBrush(
                 baseColor = surfaceColor,

@@ -1,5 +1,9 @@
 package com.android.purebilibili.feature.home.components.miuix
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.setGlassRoundRect
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Path
@@ -18,6 +22,7 @@ import kotlinx.coroutines.CoroutineScope
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.CoroutineStart
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -30,6 +35,9 @@ import kotlinx.coroutines.CoroutineStart
 =======
 import kotlinx.coroutines.CoroutineStart
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import kotlinx.coroutines.CoroutineStart
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -40,6 +48,10 @@ class InteractiveHighlight(
     val pressProgressProvider: (() -> Float)? = null,
     /** Optional motion light, combined with the pointer light without replacing its lifetime. */
     val motionProgressProvider: (() -> Float)? = null,
+<<<<<<< HEAD
+=======
+    private val continuousCorners: Boolean = false,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ) {
 
     private val pressProgressAnimationSpec = interactiveHighlightPressSpec()
@@ -90,7 +102,12 @@ class InteractiveHighlight(
 
     // 轮廓只随绘制尺寸重建；按压进度和指尖位置仍在绘制阶段读取。
     private fun createClipPath(size: Size): Path = Path().apply {
+<<<<<<< HEAD
         addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(size.minDimension / 2f)))
+=======
+        if (continuousCorners) setGlassRoundRect(androidx.compose.ui.geometry.Rect(Offset.Zero, size), size.minDimension / 2f)
+        else addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(size.minDimension / 2f)))
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     private fun DrawScope.drawHighlight(pill: Path) {
@@ -120,6 +137,7 @@ class InteractiveHighlight(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         positionJob = animationScope.launch { positionAnimation.snapTo(point) }
 =======
         positionJob = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
@@ -141,6 +159,11 @@ class InteractiveHighlight(
             positionAnimation.snapTo(point)
         }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        positionJob = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            positionAnimation.snapTo(point)
+        }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     fun release() {

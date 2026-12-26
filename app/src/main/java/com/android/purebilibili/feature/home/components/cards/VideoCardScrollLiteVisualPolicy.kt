@@ -340,6 +340,7 @@ internal fun isVideoCardSharedReturnTarget(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     // 大部分邻卡无需规范化路由或拼接完整键；后缀相同仍须校验分类与完整视频身份。
     if (lastClickedVideoSourceKey == null || !lastClickedVideoSourceKey.endsWith(bvid.trim())) return false
@@ -356,6 +357,10 @@ internal fun isVideoCardSharedReturnTarget(
     // 大部分邻卡无需规范化路由或拼接完整键；后缀相同仍须校验分类与完整视频身份。
     if (lastClickedVideoSourceKey == null || !lastClickedVideoSourceKey.endsWith(bvid.trim())) return false
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    // 大部分邻卡无需规范化路由或拼接完整键；后缀相同仍须校验分类与完整视频身份。
+    if (lastClickedVideoSourceKey == null || !lastClickedVideoSourceKey.endsWith(bvid.trim())) return false
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val key = resolveVideoCardSharedReturnTargetKey(bvid, sourceRoute) ?: return false
     return key == lastClickedVideoSourceKey
 }

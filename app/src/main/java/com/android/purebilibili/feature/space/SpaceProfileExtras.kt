@@ -39,6 +39,7 @@ import androidx.compose.ui.res.stringResource
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -51,6 +52,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 @androidx.compose.runtime.Immutable
 data class SpaceProfileNotice(
@@ -164,6 +168,7 @@ internal fun SpaceProfileDialogs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = onDismissFollowedUsers) { AppText(stringResource(R.string.w14_close)) } },
 =======
             confirmButton = { AppDialogAction(onClick = onDismissFollowedUsers) { AppText(stringResource(R.string.w14_close)) } },
@@ -177,6 +182,9 @@ internal fun SpaceProfileDialogs(
 =======
             confirmButton = { AppDialogAction(onClick = onDismissFollowedUsers) { AppText(stringResource(R.string.w14_close)) } },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            confirmButton = { AppDialogAction(onClick = onDismissFollowedUsers) { AppText(stringResource(R.string.w14_close)) } },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
     if (showReservations) {
@@ -217,6 +225,7 @@ internal fun SpaceProfileDialogs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = onDismissReservations) { AppText(stringResource(R.string.w14_close)) } },
 =======
             confirmButton = { AppDialogAction(onClick = onDismissReservations) { AppText(stringResource(R.string.w14_close)) } },
@@ -230,6 +239,9 @@ internal fun SpaceProfileDialogs(
 =======
             confirmButton = { AppDialogAction(onClick = onDismissReservations) { AppText(stringResource(R.string.w14_close)) } },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            confirmButton = { AppDialogAction(onClick = onDismissReservations) { AppText(stringResource(R.string.w14_close)) } },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
     state.medalWall?.let { wall ->
@@ -306,6 +318,7 @@ internal fun SpaceProfileDialogs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = onDismissMedals) { AppText(stringResource(R.string.w14_close)) } },
 =======
             confirmButton = { AppDialogAction(onClick = onDismissMedals) { AppText(stringResource(R.string.w14_close)) } },
@@ -319,10 +332,14 @@ internal fun SpaceProfileDialogs(
 =======
             confirmButton = { AppDialogAction(onClick = onDismissMedals) { AppText(stringResource(R.string.w14_close)) } },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            confirmButton = { AppDialogAction(onClick = onDismissMedals) { AppText(stringResource(R.string.w14_close)) } },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
     state.profileNotice?.let { notice ->
         AppAlertDialog(onDismissRequest = { onDismissNotice(notice.id) }, title = { AppText(notice.title) },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -340,5 +357,8 @@ internal fun SpaceProfileDialogs(
 =======
             text = { AppText(notice.text) }, confirmButton = { AppDialogAction(onClick = { onDismissNotice(notice.id) }) { AppText(stringResource(R.string.w14_close)) } })
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            text = { AppText(notice.text) }, confirmButton = { AppDialogAction(onClick = { onDismissNotice(notice.id) }) { AppText(stringResource(R.string.w14_close)) } })
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 }

@@ -490,6 +490,33 @@ internal fun buildPlaybackVideoUrlCandidates(
     }
 }
 
+<<<<<<< HEAD
+=======
+/** 镜像没有同步到冷门文件时返回这些状态码；同一文件换签名重取仍会失败。 */
+internal fun isMissingMediaFileStatus(code: Int): Boolean = code == 403 || code == 404 || code == 567
+
+/** 同一媒体文件在各镜像上路径相同，用 host + path 标识「某镜像缺某文件」，不受签名参数变化影响。 */
+internal fun mediaFileKey(url: String): String? {
+    val uri = runCatching { java.net.URI(url) }.getOrNull() ?: return null
+    val host = uri.host?.lowercase() ?: return null
+    return host + uri.rawPath.orEmpty()
+}
+
+internal fun isMissingMediaFile(url: String?, missingMediaFiles: Set<String>): Boolean =
+    url?.let(::mediaFileKey)?.let { it in missingMediaFiles } == true
+
+/** 排除已知缺文件的线路；全部命中时保留原列表，交给后续重取或报错流程。 */
+internal fun excludeMissingMediaFileCandidates(
+    candidates: List<PlaybackCdnCandidate>,
+    missingMediaFiles: Set<String>,
+): List<PlaybackCdnCandidate> {
+    if (missingMediaFiles.isEmpty()) return candidates
+    return candidates.filterNot {
+        isMissingMediaFile(it.videoUrl, missingMediaFiles) || isMissingMediaFile(it.audioUrl, missingMediaFiles)
+    }.ifEmpty { candidates }
+}
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun shouldFallbackFromCdnRewrite(
     state: PlaybackCdnFallbackState,
     playbackReady: Boolean
@@ -780,6 +807,7 @@ internal fun formatQualitySwitchCooldownMessage(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         w10bStr(R.string.w10b_wait_min_sec_fmt, w10bStr(R.string.w10b_wait_min_sec_fmt, w10bStr(R.string.w10b_wait_min_sec_fmt, "大约 ${minutes} 分 ${seconds} 秒后", minutes, seconds), minutes, seconds), minutes, seconds)
     } else {
         w10bStr(R.string.w10b_wait_sec_fmt, w10bStr(R.string.w10b_wait_sec_fmt, w10bStr(R.string.w10b_wait_sec_fmt, "大约 ${seconds} 秒后", seconds), seconds), seconds)
@@ -808,6 +836,11 @@ internal fun formatQualitySwitchCooldownMessage(
     } else {
         w10bStr(R.string.w10b_wait_sec_fmt, "大约 ${seconds} 秒后", seconds)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        w10bStr(R.string.w10b_wait_min_sec_fmt, "大约 ${minutes} 分 ${seconds} 秒后", minutes, seconds)
+    } else {
+        w10bStr(R.string.w10b_wait_sec_fmt, "大约 ${seconds} 秒后", seconds)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
     return w10bStr(R.string.w10b_q_fail_risk_fmt, "$requestedQualityLabel 当前受接口风控影响，暂时拿不到可切换轨道。请 $waitHint 再试，或切换网络后重试。", requestedQualityLabel, waitHint)
 }
@@ -829,6 +862,7 @@ internal fun resolveQualitySwitchFailureMessage(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 w10bStr(R.string.w10b_q_fail_data_saver_fmt, w10bStr(R.string.w10b_q_fail_data_saver_fmt, w10bStr(R.string.w10b_q_fail_data_saver_fmt, "本次加载受省流量模式限制，已按 480P 请求。关闭应用内的省流量模式后，可在播放器中重新选择 $requestedQualityLabel。", requestedQualityLabel), requestedQualityLabel), requestedQualityLabel)
             InitialQualityUnavailableReason.LOGIN_REQUIRED ->
                 w10bStr(R.string.w10b_q_fail_auth_cookie_fmt, w10bStr(R.string.w10b_q_fail_auth_cookie_fmt, w10bStr(R.string.w10b_q_fail_auth_cookie_fmt, "$requestedQualityLabel 需要有效登录 Cookie，当前取流接口没有通过登录鉴权，所以服务端只返回了低画质。", requestedQualityLabel), requestedQualityLabel), requestedQualityLabel)
@@ -845,6 +879,8 @@ internal fun resolveQualitySwitchFailureMessage(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 w10bStr(R.string.w10b_q_fail_data_saver_fmt, "本次加载受省流量模式限制，已按 480P 请求。关闭应用内的省流量模式后，可在播放器中重新选择 $requestedQualityLabel。", requestedQualityLabel)
             InitialQualityUnavailableReason.LOGIN_REQUIRED ->
                 w10bStr(R.string.w10b_q_fail_auth_cookie_fmt, "$requestedQualityLabel 需要有效登录 Cookie，当前取流接口没有通过登录鉴权，所以服务端只返回了低画质。", requestedQualityLabel)
@@ -852,6 +888,7 @@ internal fun resolveQualitySwitchFailureMessage(
                 w10bStr(R.string.w10b_q_fail_vip_auto_fmt, "$requestedQualityLabel 属于大会员画质，当前账号不是大会员，已自动使用可播放的较低画质。", requestedQualityLabel)
             InitialQualityUnavailableReason.SERVER_DOWNGRADED ->
                 w10bStr(R.string.w10b_q_fail_no_track_server_fmt, "服务端没有返回 $requestedQualityLabel 的可播放轨道，可能是该分P不支持、接口临时降档或当前 Cookie 已失效。", requestedQualityLabel)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -865,6 +902,8 @@ internal fun resolveQualitySwitchFailureMessage(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
     }
 
@@ -923,6 +962,7 @@ internal fun buildQualitySwitchFailureDialogState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             w10bStr(R.string.w10b_q_fail_unable_title_fmt, w10bStr(R.string.w10b_q_fail_unable_title_fmt, w10bStr(R.string.w10b_q_fail_unable_title_fmt, "未能使用 $requestedQualityLabel", requestedQualityLabel), requestedQualityLabel), requestedQualityLabel)
         } else {
             w10bStr(R.string.w10b_q_fail_switch_title_fmt, w10bStr(R.string.w10b_q_fail_switch_title_fmt, w10bStr(R.string.w10b_q_fail_switch_title_fmt, "切换到 $requestedQualityLabel 失败", requestedQualityLabel), requestedQualityLabel), requestedQualityLabel)
@@ -951,6 +991,11 @@ internal fun buildQualitySwitchFailureDialogState(
         } else {
             w10bStr(R.string.w10b_q_fail_switch_title_fmt, "切换到 $requestedQualityLabel 失败", requestedQualityLabel)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            w10bStr(R.string.w10b_q_fail_unable_title_fmt, "未能使用 $requestedQualityLabel", requestedQualityLabel)
+        } else {
+            w10bStr(R.string.w10b_q_fail_switch_title_fmt, "切换到 $requestedQualityLabel 失败", requestedQualityLabel)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         },
         message = resolveQualitySwitchFailureMessage(
             requestedQualityLabel = requestedQualityLabel,

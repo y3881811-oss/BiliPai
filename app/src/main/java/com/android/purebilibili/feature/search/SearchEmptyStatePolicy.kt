@@ -56,6 +56,7 @@ internal fun resolveSearchEmptyStateCopy(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -63,6 +64,26 @@ internal fun resolveSearchEmptyStateCopy(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+
+enum class SearchEmptyPrimaryAction {
+    RETRY_SEARCH,
+    RESET_FILTERS,
+}
+
+internal fun resolveSearchEmptyPrimaryAction(
+    reason: SearchEmptyStateReason,
+    searchType: SearchType,
+    hasActiveVideoFilters: Boolean,
+): SearchEmptyPrimaryAction {
+    val supportsVideoFilters = searchType == SearchType.ALL || searchType == SearchType.VIDEO
+    return if (supportsVideoFilters && hasActiveVideoFilters && reason != SearchEmptyStateReason.NONE) {
+        SearchEmptyPrimaryAction.RESET_FILTERS
+    } else {
+        SearchEmptyPrimaryAction.RETRY_SEARCH
+    }
+}
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 internal fun externalVideoSearchUrl(reason: SearchEmptyStateReason, type: SearchType, query: String): String? {
     if (reason != SearchEmptyStateReason.NO_RESULTS || query.isBlank() ||
@@ -74,6 +95,7 @@ internal fun externalVideoSearchUrl(reason: SearchEmptyStateReason, type: Search
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -81,3 +103,5 @@ internal fun externalVideoSearchUrl(reason: SearchEmptyStateReason, type: Search
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b

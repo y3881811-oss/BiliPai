@@ -75,6 +75,7 @@ internal fun PlayerControlProgressBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     fineScrubBottomOffsetDp: Dp = 0.dp,
     onFineScrubbingChanged: (Boolean) -> Unit = {},
@@ -91,6 +92,11 @@ internal fun PlayerControlProgressBar(
     fineScrubBottomOffsetDp: Dp = 0.dp,
     onFineScrubbingChanged: (Boolean) -> Unit = {},
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    fineScrubBottomOffsetDp: Dp = 0.dp,
+    onFineScrubbingChanged: (Boolean) -> Unit = {},
+    videoAspectRatio: Float? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ) {
     val duration by remember(progressProvider) {
         derivedStateOf { progressProvider().duration }
@@ -136,6 +142,7 @@ internal fun PlayerControlProgressBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         fineScrubBottomOffsetDp = fineScrubBottomOffsetDp,
         onFineScrubbingChanged = onFineScrubbingChanged,
@@ -152,6 +159,11 @@ internal fun PlayerControlProgressBar(
         fineScrubBottomOffsetDp = fineScrubBottomOffsetDp,
         onFineScrubbingChanged = onFineScrubbingChanged,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        fineScrubBottomOffsetDp = fineScrubBottomOffsetDp,
+        onFineScrubbingChanged = onFineScrubbingChanged,
+        videoAspectRatio = videoAspectRatio,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     )
 }
 

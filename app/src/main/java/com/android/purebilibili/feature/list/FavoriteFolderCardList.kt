@@ -25,6 +25,10 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+<<<<<<< HEAD
+=======
+import androidx.compose.foundation.layout.BoxWithConstraints
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -61,12 +65,21 @@ import com.android.purebilibili.core.ui.AppChromeSizeTokens
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.AppSpacingTokens
 import com.android.purebilibili.core.ui.ContainerLevel
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppText
+=======
+import com.android.purebilibili.core.ui.components.AppAdaptiveSplitLayout
+import com.android.purebilibili.core.ui.components.AppEmptyState
+import com.android.purebilibili.core.ui.components.AppIcon
+import com.android.purebilibili.core.ui.components.AppText
+import com.android.purebilibili.core.ui.components.AppTextButton
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.rememberAppBookmarkIcon
 import com.android.purebilibili.core.ui.rememberAppChevronForwardIcon
 import com.android.purebilibili.core.ui.rememberAppFolderIcon
 import com.android.purebilibili.core.util.FormatUtils
+<<<<<<< HEAD
 import com.android.purebilibili.core.util.responsiveContentWidth
 import com.android.purebilibili.data.model.response.FavFolder
 <<<<<<< HEAD
@@ -88,6 +101,105 @@ import com.android.purebilibili.navigation3.rememberSystemWindowNavigationContro
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 
+=======
+import com.android.purebilibili.core.util.WindowHeightSizeClass
+import com.android.purebilibili.core.util.responsiveContentWidth
+import com.android.purebilibili.data.model.response.FavFolder
+import com.android.purebilibili.navigation3.rememberSystemWindowNavigationControl
+import com.android.purebilibili.R
+import androidx.compose.ui.res.stringResource
+
+internal fun resolveUseFavoriteSplitMasterDetail(
+    widthDp: Int,
+    heightSizeClass: WindowHeightSizeClass = WindowHeightSizeClass.Medium,
+    isTabletop: Boolean = false,
+    hasFolders: Boolean = true,
+    isSelectionMode: Boolean = false,
+    hasSearchQuery: Boolean = false,
+): Boolean = widthDp >= 840 &&
+    heightSizeClass != WindowHeightSizeClass.Compact &&
+    !isTabletop &&
+    hasFolders &&
+    !isSelectionMode &&
+    !hasSearchQuery
+
+internal fun resolveFavoriteSplitDetailColumns(
+    detailPaneWidthDp: Int,
+): Int = when {
+    detailPaneWidthDp >= 780 -> 3
+    detailPaneWidthDp >= 460 -> 2
+    else -> 1
+}
+
+@Composable
+internal fun FavoriteFolderMasterDetailLayout(
+    useSplitLayout: Boolean,
+    activeFolder: FavFolder?,
+    padding: PaddingValues,
+    onOpenFullFolderDetail: (FavFolder) -> Unit,
+    listContent: @Composable () -> Unit,
+    detailContent: @Composable (detailColumns: Int, detailPaneWidthDp: Int, detailPadding: PaddingValues) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    AppAdaptiveSplitLayout(
+        useSplitLayout = useSplitLayout,
+        primaryRatio = 0.36f,
+        modifier = modifier.fillMaxSize(),
+        primaryContent = listContent,
+        secondaryContent = {
+            Column(modifier = Modifier.fillMaxSize()) {
+                if (activeFolder != null) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(
+                                start = AppSpacingTokens.Large,
+                                end = AppSpacingTokens.Medium,
+                                top = padding.calculateTopPadding() + AppSpacingTokens.Small,
+                                bottom = AppSpacingTokens.ExtraSmall,
+                            ),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(AppSpacingTokens.Small),
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            AppText(
+                                text = activeFolder.title,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            AppText(
+                                text = "${activeFolder.media_count}${stringResource(R.string.w13_items_dot_prefix)}${stringResource(if (isFavoriteFolderPrivate(activeFolder.attr)) R.string.w13_folder_private else R.string.w13_folder_public)}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = AppContentColors.secondaryText(),
+                                maxLines = 1,
+                            )
+                        }
+                        AppTextButton(onClick = { onOpenFullFolderDetail(activeFolder) }) {
+                            AppText(text = stringResource(R.string.w13_view_all))
+                        }
+                    }
+                }
+                BoxWithConstraints(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
+                ) {
+                    val detailPaneWidthDp = maxWidth.value.toInt()
+                    val detailColumns = resolveFavoriteSplitDetailColumns(detailPaneWidthDp)
+                    val detailPadding = PaddingValues(
+                        top = if (activeFolder != null) AppSpacingTokens.Small else padding.calculateTopPadding(),
+                        bottom = padding.calculateBottomPadding(),
+                    )
+                    detailContent(detailColumns, detailPaneWidthDp, detailPadding)
+                }
+            }
+        },
+    )
+}
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /**
  * PiliPlus 式收藏夹卡片列表：视频 Tab 下收藏夹以横卡形式罗列，
  * 每张卡展示封面（16:10）、标题、简介、内容数与公开/私密信息，
@@ -113,6 +225,11 @@ internal fun FavoriteFolderCardList(
     selectionEnabled: Boolean = true,
     onToggleSelection: (FavFolder) -> Unit = {},
     onStartSelection: (FavFolder) -> Unit = {},
+<<<<<<< HEAD
+=======
+    activeFolderMediaId: Long? = null,
+    compactPane: Boolean = false,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ) {
     // 只在列表真正可见时跟踪滚动前沿，避免未挂载时反复回调。
     val coverPrefetchFrontier by remember(listState) {
@@ -134,6 +251,7 @@ internal fun FavoriteFolderCardList(
 
     if (folders.isEmpty() && subscribedFoldersCount == 0) {
         val message = stringResource(if (searchQuery.isNotBlank()) R.string.w13_no_matching_folders else R.string.w13_no_folders_yet)
+<<<<<<< HEAD
         Box(
             modifier = modifier
                 .fillMaxSize()
@@ -142,13 +260,28 @@ internal fun FavoriteFolderCardList(
         ) {
             AppText(text = message, color = AppContentColors.secondaryText())
         }
+=======
+        AppEmptyState(
+            title = message,
+            modifier = modifier
+                .fillMaxSize()
+                .padding(top = padding.calculateTopPadding()),
+        )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         return
     }
 
     LazyColumn(
         state = listState,
         modifier = modifier
+<<<<<<< HEAD
             .responsiveContentWidth(resolveCommonListSingleColumnMaxWidth())
+=======
+            .then(
+                if (compactPane) Modifier
+                else Modifier.responsiveContentWidth(resolveCommonListSingleColumnMaxWidth())
+            )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .fillMaxSize(),
         contentPadding = PaddingValues(
             start = AppSpacingTokens.Medium,
@@ -159,16 +292,29 @@ internal fun FavoriteFolderCardList(
         verticalArrangement = Arrangement.spacedBy(AppSpacingTokens.Medium),
     ) {
         items(items = folders, key = { "favorite_folder_${it.id}_${it.fid}" }, contentType = { "favorite_folder" }) { folder ->
+<<<<<<< HEAD
             FavoriteFolderCard(
                 folder = folder,
                 transitionEnabled = transitionEnabled,
+=======
+            val mediaId = resolveFavoriteFolderMediaId(folder)
+            FavoriteFolderCard(
+                folder = folder,
+                transitionEnabled = transitionEnabled && !compactPane,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onClick = {
                     if (selectionMode) {
                         if (selectionEnabled) onToggleSelection(folder)
                     } else onFolderClick(folder)
                 },
                 selectionMode = selectionMode,
+<<<<<<< HEAD
                 selected = resolveFavoriteFolderMediaId(folder) in selectedMediaIds,
+=======
+                selected = mediaId in selectedMediaIds,
+                activeInSplitPane = compactPane && activeFolderMediaId != null && mediaId == activeFolderMediaId,
+                compactPane = compactPane,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onLongClick = { if (selectionEnabled) onStartSelection(folder) },
             )
         }
@@ -189,6 +335,11 @@ private fun FavoriteFolderCard(
     onClick: () -> Unit,
     selectionMode: Boolean,
     selected: Boolean,
+<<<<<<< HEAD
+=======
+    activeInSplitPane: Boolean,
+    compactPane: Boolean,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -218,6 +369,7 @@ private fun FavoriteFolderCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -226,11 +378,20 @@ private fun FavoriteFolderCard(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val shape = AppShapes.container(ContainerLevel.Card)
+=======
+    val shape = AppShapes.container(ContainerLevel.Card)
+    val activeContainerColor = if (activeInSplitPane) {
+        MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.72f)
+    } else {
+        androidx.compose.ui.graphics.Color.Transparent
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val control = rememberSystemWindowNavigationControl(
         target = if (transitionEnabled && !selectionMode) favoriteFolderDetailKey(folder) else null,
         shape = shape,
         onClick = onClick,
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -274,6 +435,24 @@ private fun FavoriteFolderCard(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .padding(vertical = AppSpacingTokens.ExtraSmall),
+=======
+    androidx.compose.foundation.layout.Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = if (compactPane) 76.dp else 96.dp)
+            .then(control.modifier)
+            .clip(shape)
+            .background(activeContainerColor)
+            .semantics {
+                if (selectionMode) this.selected = selected
+                else if (compactPane) this.selected = activeInSplitPane
+            }
+            .appCombinedClickable(onClick = appActionWithFeedback(control.onClick), onLongClick = onLongClick)
+            .padding(
+                horizontal = if (compactPane) AppSpacingTokens.Small else AppSpacingTokens.None,
+                vertical = AppSpacingTokens.ExtraSmall,
+            ),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         horizontalArrangement = Arrangement.Start,
     ) {
         AnimatedVisibility(
@@ -309,6 +488,7 @@ private fun FavoriteFolderCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         Box(
             modifier = Modifier
                 .width(150.dp)
@@ -335,6 +515,13 @@ private fun FavoriteFolderCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        val coverAspectRatio = com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio()
+        Box(
+            modifier = Modifier
+                .width(if (compactPane) 96.dp else 150.dp)
+                .aspectRatio(coverAspectRatio)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 .clip(AppShapes.mediaCover())
                 .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center,
@@ -344,6 +531,7 @@ private fun FavoriteFolderCard(
                     dimInDarkTheme = true,
                     model = FormatUtils.fixImageUrl(coverUrl),
                     contentDescription = folder.title,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -361,6 +549,9 @@ private fun FavoriteFolderCard(
 =======
                     contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     modifier = Modifier.fillMaxSize(),
                 )
             } else {

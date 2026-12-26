@@ -37,6 +37,7 @@ internal fun <T> glassDockHorizontalMorphSpring(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): SpringSpec<T> = if (!glassEnabled) {
     bottomBarSearchMorphSpring()
 } else {
@@ -48,12 +49,15 @@ internal fun <T> glassDockHorizontalMorphSpring(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     visibilityThreshold: T? = null,
 ): SpringSpec<T> = if (!glassEnabled) {
     bottomBarSearchMorphSpring(visibilityThreshold)
 } else {
     (if (expanding) GlassMorphSprings.DockExpandX else GlassMorphSprings.DockCollapseX)
         .asComposeSpring(visibilityThreshold)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -64,6 +68,8 @@ internal fun <T> glassDockHorizontalMorphSpring(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 /** 液态玻璃底栏垂直轴（播放条上浮/落槽）默认弹簧；收起略慢于水平轴，展开略快于水平轴以形成自然弧线。 */
@@ -71,6 +77,7 @@ internal fun <T> glassDockVerticalMorphSpring(
     glassEnabled: Boolean,
     style: GlassMotionStyle,
     expanding: Boolean,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -86,12 +93,15 @@ internal fun <T> glassDockVerticalMorphSpring(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     visibilityThreshold: T? = null,
 ): SpringSpec<T> = if (!glassEnabled) {
     bottomBarSearchMorphSpring(visibilityThreshold)
 } else {
     (if (expanding) GlassMorphSprings.DockExpandY else GlassMorphSprings.DockCollapseY)
         .asComposeSpring(visibilityThreshold)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -102,6 +112,8 @@ internal fun <T> glassDockVerticalMorphSpring(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 /** 两行收为一行时先按外壳方向选节奏；同一行内再由搜索框展开方向决定。 */

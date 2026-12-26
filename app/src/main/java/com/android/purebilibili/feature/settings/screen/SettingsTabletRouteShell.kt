@@ -10,7 +10,13 @@ import com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo
 import com.android.purebilibili.core.util.LocalWindowSizeClass
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+<<<<<<< HEAD
 import androidx.compose.ui.Modifier
+=======
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
+import com.android.purebilibili.feature.settings.SettingsRootCategory
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.feature.settings.isSettingsSearchNavKey
 import com.android.purebilibili.feature.settings.isSettingsSubtreeNavKey
 import com.android.purebilibili.feature.settings.resolveSettingsCategoryNavKey
@@ -19,6 +25,15 @@ import com.android.purebilibili.feature.settings.shouldUseSettingsSplitLayout
 import com.android.purebilibili.feature.settings.ui.SettingsOpaqueSurfaceHost
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 
+<<<<<<< HEAD
+=======
+/** 平板/双栏侧栏切换一级分类的同层替换回调，由设置导航分发层统一提供。 */
+internal val LocalSettingsRootCategorySelect =
+    staticCompositionLocalOf<((SettingsRootCategory) -> Unit)?> { null }
+
+internal val DEFAULT_TABLET_SETTINGS_ROOT_CATEGORY = SettingsRootCategory.APPEARANCE_THEME
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 @Composable
 private fun rememberSettingsHasVerticalSeparatingHinge(): Boolean {
     val adaptiveInfo = LocalAppWindowAdaptiveInfo.current
@@ -44,6 +59,7 @@ internal fun SettingsTabletNavEntryShell(
     key: BiliPaiNavKey,
     onSystemBack: () -> Unit,
     onPushKey: (BiliPaiNavKey) -> Unit,
+<<<<<<< HEAD
     content: @Composable () -> Unit,
 ) {
 <<<<<<< HEAD
@@ -65,6 +81,12 @@ internal fun SettingsTabletNavEntryShell(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    defaultTabletDetailContent: (@Composable () -> Unit)? = null,
+    content: @Composable () -> Unit,
+) {
+    val rootCategorySelect = LocalSettingsRootCategorySelect.current
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     androidx.compose.runtime.CompositionLocalProvider(
         com.android.purebilibili.feature.settings.LocalSettingsSectionPush provides onPushKey,
     ) {
@@ -72,6 +94,7 @@ internal fun SettingsTabletNavEntryShell(
             SettingsTabletRouteShell(
                 key = key,
                 onBack = onSystemBack,
+<<<<<<< HEAD
                 onCategoryClick = { category -> onPushKey(resolveSettingsCategoryNavKey(category)) },
                 onSearchOpen = { onPushKey(BiliPaiNavKey.SettingsSearch) },
                 phoneContent = content,
@@ -87,6 +110,20 @@ internal fun SettingsTabletNavEntryShell(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                onCategoryClick = { category ->
+                    if (rootCategorySelect != null) {
+                        rootCategorySelect(category)
+                    } else {
+                        onPushKey(resolveSettingsCategoryNavKey(category))
+                    }
+                },
+                onSearchOpen = { onPushKey(BiliPaiNavKey.SettingsSearch) },
+                defaultTabletDetailContent = defaultTabletDetailContent,
+                phoneContent = content,
+            )
+        }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 }
 
@@ -94,8 +131,14 @@ internal fun SettingsTabletNavEntryShell(
 internal fun SettingsTabletRouteShell(
     key: BiliPaiNavKey,
     onBack: () -> Unit,
+<<<<<<< HEAD
     onCategoryClick: (com.android.purebilibili.feature.settings.SettingsRootCategory) -> Unit,
     onSearchOpen: () -> Unit,
+=======
+    onCategoryClick: (SettingsRootCategory) -> Unit,
+    onSearchOpen: () -> Unit,
+    defaultTabletDetailContent: (@Composable () -> Unit)? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     phoneContent: @Composable () -> Unit,
 ) {
     val windowWidthDp = LocalWindowSizeClass.current.widthDp.value.toInt()
@@ -103,14 +146,28 @@ internal fun SettingsTabletRouteShell(
     if (shouldUseSettingsSplitLayout(widthDp = windowWidthDp, hasVerticalSeparatingHinge = hasVerticalHinge) &&
         isSettingsSubtreeNavKey(key)
     ) {
+<<<<<<< HEAD
         val selectedCategory = resolveSettingsTabletShellCategory(key)
         val isNestedInCategory = selectedCategory != null &&
+=======
+        val showDefaultDetail = key == BiliPaiNavKey.Settings &&
+            defaultTabletDetailContent != null &&
+            settingsHasPersistentPanes()
+        val selectedCategory = if (showDefaultDetail) {
+            DEFAULT_TABLET_SETTINGS_ROOT_CATEGORY
+        } else {
+            resolveSettingsTabletShellCategory(key)
+        }
+        val isNestedInCategory = !showDefaultDetail &&
+            selectedCategory != null &&
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             key != resolveSettingsCategoryNavKey(selectedCategory)
         SettingsTabletShell(
             selectedCategory = selectedCategory,
             onCategoryClick = onCategoryClick,
             onBack = onBack,
             onSearchOpen = onSearchOpen,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             isSearchActive = isSettingsSearchNavKey(key),
@@ -124,6 +181,17 @@ internal fun SettingsTabletRouteShell(
             rightPane = {
                 Box(modifier = Modifier.fillMaxSize()) {
                     phoneContent()
+=======
+            isSearchActive = isSettingsSearchNavKey(key) || key == BiliPaiNavKey.SettingsAssistant,
+            isNestedInCategory = isNestedInCategory,
+            rightPane = {
+                Box(modifier = Modifier.fillMaxSize()) {
+                    if (showDefaultDetail) {
+                        defaultTabletDetailContent.invoke()
+                    } else {
+                        phoneContent()
+                    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 }
             },
         )

@@ -2,6 +2,11 @@ package com.android.purebilibili.navigation3
 
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -10,10 +15,19 @@ import androidx.compose.ui.composed
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChangeIgnoreConsumed
 import androidx.compose.ui.input.pointer.util.VelocityTracker
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import top.yukonga.miuix.kmp.nav.gesture.NavFreeDragDriver
 import kotlin.math.abs
 import kotlin.math.hypot
@@ -29,6 +43,7 @@ internal class VideoFreeDragRegionState {
     var enabled: Boolean = false
     var playerBottomPx: Int = 0
     var allowHorizontalSwipe: Boolean = false
+<<<<<<< HEAD
     var allowPullDown: Boolean = false
 <<<<<<< HEAD
 =======
@@ -37,6 +52,38 @@ internal class VideoFreeDragRegionState {
     var pointerBelowPlayer: Boolean = false
     var postScrollUnconsumedX: Float = 0f
     var postScrollUnconsumedY: Float = 0f
+=======
+    var horizontalSwipeMode: FreeDragHorizontalSwipeMode = FreeDragHorizontalSwipeMode.BIDIRECTIONAL
+    var allowPullDown: Boolean = false
+    var allowBottomSwipeUp: Boolean = false
+    var pointerBelowPlayer: Boolean = false
+    var postScrollUnconsumedX: Float = 0f
+    var postScrollUnconsumedY: Float = 0f
+    private var suppressCount: Int = 0
+
+    val isSuppressed: Boolean
+        get() = suppressCount > 0
+
+    val isEffectivelyEnabled: Boolean
+        get() = enabled && !isSuppressed
+
+    fun acquireSuppression() {
+        suppressCount += 1
+    }
+
+    fun releaseSuppression() {
+        if (suppressCount > 0) suppressCount -= 1
+    }
+
+    fun applyPolicy(policy: PageFreeDragPolicy) {
+        enabled = policy.enabled
+        playerBottomPx = 0
+        allowHorizontalSwipe = policy.allowHorizontalSwipe
+        horizontalSwipeMode = policy.horizontalSwipeMode
+        allowPullDown = policy.allowPullDown
+        allowBottomSwipeUp = policy.allowBottomSwipeUp
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     fun resetPostScroll() {
         postScrollUnconsumedX = 0f
@@ -47,11 +94,17 @@ internal class VideoFreeDragRegionState {
         enabled = false
         playerBottomPx = 0
         allowHorizontalSwipe = false
+<<<<<<< HEAD
         allowPullDown = false
 <<<<<<< HEAD
 =======
         allowBottomSwipeUp = false
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        horizontalSwipeMode = FreeDragHorizontalSwipeMode.BIDIRECTIONAL
+        allowPullDown = false
+        allowBottomSwipeUp = false
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         pointerBelowPlayer = false
         resetPostScroll()
     }
@@ -59,6 +112,32 @@ internal class VideoFreeDragRegionState {
 
 internal val LocalVideoFreeDragRegionState = staticCompositionLocalOf<VideoFreeDragRegionState?> { null }
 
+<<<<<<< HEAD
+=======
+/** 在页内局部模式（搜索、图片预览、输入态、弹层等）激活期间临时抑制自由跟手返回。 */
+@Composable
+internal fun SuppressPageFreeDragReturn(suppressed: Boolean) {
+    val region = LocalVideoFreeDragRegionState.current ?: return
+    DisposableEffect(region, suppressed) {
+        if (suppressed) {
+            region.acquireSuppression()
+            onDispose { region.releaseSuppression() }
+        } else {
+            onDispose { }
+        }
+    }
+}
+
+/** 为带 HorizontalPager / LazyRow / LazyColumn 的非媒体页挂接边界越界滚动观察器。 */
+@Composable
+internal fun Modifier.pageFreeDragNestedScroll(): Modifier {
+    val region = LocalVideoFreeDragRegionState.current ?: return this
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val observer = remember(region, isRtl) { createVideoFreeDragNestedScrollObserver(region, isRtl) }
+    return this.nestedScroll(observer)
+}
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal enum class VideoFreeDragArbitrationResult {
     Continue,
     Claim,
@@ -75,10 +154,15 @@ internal enum class VideoFreeDragArbitrationResult {
  *   上报到达滚动边界后的未消费余量时接管，避免误抢页签切换或剧集横滑。
  */
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 internal const val FREE_DRAG_BOTTOM_SWIPE_UP_EDGE_DP = 64f
 
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+internal const val FREE_DRAG_BOTTOM_SWIPE_UP_EDGE_DP = 64f
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun resolveVideoFreeDragClaim(
     enabled: Boolean,
     downY: Float,
@@ -93,11 +177,19 @@ internal fun resolveVideoFreeDragClaim(
     postScrollUnconsumedY: Float,
     density: Float,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     allowBottomSwipeUp: Boolean = false,
     hostHeightPx: Float = 0f,
     downLocalY: Float = downY,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    allowBottomSwipeUp: Boolean = false,
+    hostHeightPx: Float = 0f,
+    downLocalY: Float = downY,
+    horizontalSwipeMode: FreeDragHorizontalSwipeMode = FreeDragHorizontalSwipeMode.BIDIRECTIONAL,
+    isRtl: Boolean = false,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ): VideoFreeDragArbitrationResult {
     if (!enabled) return VideoFreeDragArbitrationResult.Yield
     if (playerBottomPx > 0 && downY <= playerBottomPx.toFloat()) {
@@ -114,8 +206,11 @@ internal fun resolveVideoFreeDragClaim(
     val isDownward = totalDy > 0f && absY >= absX * 1.1f
     val isUpward = totalDy < 0f && absY >= absX * 1.1f
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (isUpward) return VideoFreeDragArbitrationResult.Yield
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     if (isUpward) {
         val safeDensity = density.coerceAtLeast(1f)
         val inBottomSwipeZone = allowBottomSwipeUp &&
@@ -127,10 +222,22 @@ internal fun resolveVideoFreeDragClaim(
             VideoFreeDragArbitrationResult.Yield
         }
     }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 
     if (!childConsumed) {
         if (isHorizontal && allowHorizontalSwipe) return VideoFreeDragArbitrationResult.Claim
+=======
+
+    val horizontalDirectionAllowed = allowHorizontalSwipe && when (horizontalSwipeMode) {
+        FreeDragHorizontalSwipeMode.NONE -> false
+        FreeDragHorizontalSwipeMode.BIDIRECTIONAL -> true
+        FreeDragHorizontalSwipeMode.START_TO_END -> if (isRtl) totalDx < 0f else totalDx > 0f
+    }
+
+    if (!childConsumed) {
+        if (isHorizontal && horizontalDirectionAllowed) return VideoFreeDragArbitrationResult.Claim
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         if (isDownward && allowPullDown) return VideoFreeDragArbitrationResult.Claim
         return if (dist > safeSlop * 2f) {
             VideoFreeDragArbitrationResult.Yield
@@ -140,7 +247,11 @@ internal fun resolveVideoFreeDragClaim(
     }
 
     val boundarySlop = 6f * density.coerceAtLeast(1f)
+<<<<<<< HEAD
     if (isHorizontal && allowHorizontalSwipe &&
+=======
+    if (isHorizontal && horizontalDirectionAllowed &&
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         abs(postScrollUnconsumedX) >= boundarySlop &&
         postScrollUnconsumedX * totalDx > 0f
     ) {
@@ -156,22 +267,42 @@ internal fun resolveVideoFreeDragClaim(
 }
 
 /**
+<<<<<<< HEAD
  * 挂在视频详情页内容容器上的轻量嵌套滚动观察器：
+=======
+ * 挂在页面内容容器上的轻量嵌套滚动观察器：
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
  * 仅在触摸起点位于播放器下方且功能开启时，记录 `HorizontalPager` / `LazyColumn` / `LazyRow`
  * 到达边界后未消费的滚动余量，供外层静止识别器在同帧 `Final` 阶段无冲突接管。
  */
 internal fun createVideoFreeDragNestedScrollObserver(
     regionState: VideoFreeDragRegionState,
+<<<<<<< HEAD
+=======
+    isRtl: Boolean = false,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ): NestedScrollConnection = object : NestedScrollConnection {
     override fun onPostScroll(
         consumed: Offset,
         available: Offset,
         source: NestedScrollSource,
     ): Offset {
+<<<<<<< HEAD
         if (source != NestedScrollSource.UserInput || !regionState.enabled || !regionState.pointerBelowPlayer) {
             return Offset.Zero
         }
         val interceptX = if (regionState.allowHorizontalSwipe && abs(available.x) > 0f) {
+=======
+        if (source != NestedScrollSource.UserInput || !regionState.isEffectivelyEnabled || !regionState.pointerBelowPlayer) {
+            return Offset.Zero
+        }
+        val horizontalOverflowAllowed = regionState.allowHorizontalSwipe && when (regionState.horizontalSwipeMode) {
+            FreeDragHorizontalSwipeMode.NONE -> false
+            FreeDragHorizontalSwipeMode.BIDIRECTIONAL -> abs(available.x) > 0f
+            FreeDragHorizontalSwipeMode.START_TO_END -> if (isRtl) available.x < 0f else available.x > 0f
+        }
+        val interceptX = if (horizontalOverflowAllowed) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             regionState.postScrollUnconsumedX += available.x
             available.x
         } else 0f
@@ -194,12 +325,21 @@ internal fun Modifier.videoDetailFreeDragReturnHost(
 ): Modifier = composed {
     if (!enabled || driver == null) return@composed this
     val stableRegion = remember(regionState) { regionState }
+<<<<<<< HEAD
     this.pointerInput(enabled, driver, stableRegion) {
+=======
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    this.pointerInput(enabled, driver, stableRegion, isRtl) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false)
             stableRegion.resetPostScroll()
             val downRootY = down.position.y + hostOriginYProvider()
+<<<<<<< HEAD
             val belowPlayer = stableRegion.enabled &&
+=======
+            val belowPlayer = stableRegion.isEffectivelyEnabled &&
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 (stableRegion.playerBottomPx <= 0 || downRootY > stableRegion.playerBottomPx.toFloat())
             stableRegion.pointerBelowPlayer = belowPlayer
             if (!belowPlayer) return@awaitEachGesture
@@ -230,7 +370,11 @@ internal fun Modifier.videoDetailFreeDragReturnHost(
                 totalDy += delta.y
                 when (
                     resolveVideoFreeDragClaim(
+<<<<<<< HEAD
                         enabled = stableRegion.enabled,
+=======
+                        enabled = stableRegion.isEffectivelyEnabled,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         downY = downRootY,
                         playerBottomPx = stableRegion.playerBottomPx,
                         totalDx = totalDx,
@@ -243,11 +387,19 @@ internal fun Modifier.videoDetailFreeDragReturnHost(
                         postScrollUnconsumedY = stableRegion.postScrollUnconsumedY,
                         density = density,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         allowBottomSwipeUp = stableRegion.allowBottomSwipeUp,
                         hostHeightPx = size.height.toFloat(),
                         downLocalY = down.position.y,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        allowBottomSwipeUp = stableRegion.allowBottomSwipeUp,
+                        hostHeightPx = size.height.toFloat(),
+                        downLocalY = down.position.y,
+                        horizontalSwipeMode = stableRegion.horizontalSwipeMode,
+                        isRtl = isRtl,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     )
                 ) {
                     VideoFreeDragArbitrationResult.Continue -> Unit

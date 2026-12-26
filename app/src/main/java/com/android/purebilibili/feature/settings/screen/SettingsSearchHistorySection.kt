@@ -61,6 +61,7 @@ internal fun SettingsSearchQuickTopicsSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     color = AppSurfaceTokens.cardContainer(),
 =======
                     color = adaptivePreferenceGroupContainerColor(),
@@ -74,6 +75,9 @@ internal fun SettingsSearchQuickTopicsSection(
 =======
                     color = adaptivePreferenceGroupContainerColor(),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    color = adaptivePreferenceGroupContainerColor(),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     modifier = Modifier
                         .clip(chipShape)
                         .clickable { onTopicClick(topic) },
@@ -102,6 +106,7 @@ internal fun SettingsSearchHistorySection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     Column(modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
 =======
@@ -111,11 +116,14 @@ internal fun SettingsSearchHistorySection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -126,6 +134,8 @@ internal fun SettingsSearchHistorySection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             AppText(stringResource(R.string.settings_search_history_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             if (history.isNotEmpty()) {
                 AppTextButton(onClick = onClear, modifier = Modifier.heightIn(min = 48.dp)) {
@@ -138,6 +148,7 @@ internal fun SettingsSearchHistorySection(
                 stringResource(R.string.settings_search_history_empty),
                 style = MaterialTheme.typography.bodyMedium,
                 color = AppContentColors.secondaryText(),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -157,6 +168,8 @@ internal fun SettingsSearchHistorySection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
             )
         } else AppPreferenceGroup {
@@ -175,6 +188,7 @@ internal fun SettingsSearchHistorySection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -182,6 +196,8 @@ internal fun SettingsSearchHistorySection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         contentAlignment = Alignment.CenterStart,
                     ) {
                         AppText(query, maxLines = 2, overflow = TextOverflow.Ellipsis)

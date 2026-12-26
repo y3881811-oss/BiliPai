@@ -49,6 +49,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.android.purebilibili.core.ui.AppScaffold
 import com.android.purebilibili.core.ui.AppTopBar
 import com.android.purebilibili.core.ui.components.AppCircularProgressIndicator
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.components.AppContentStateAction
+import com.android.purebilibili.core.ui.components.AppEmptyState
+import com.android.purebilibili.core.ui.components.AppErrorState
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppIconButton
 import com.android.purebilibili.core.ui.components.AppNativeTabRow
@@ -451,6 +457,7 @@ private fun SpaceSupporterErrorState(
     message: String,
     onRetry: () -> Unit,
 ) {
+<<<<<<< HEAD
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -467,10 +474,21 @@ private fun SpaceSupporterErrorState(
             AppText(stringResource(R.string.w14_retry))
         }
     }
+=======
+    AppErrorState(
+        title = message,
+        primaryAction = AppContentStateAction(
+            label = stringResource(R.string.w14_retry),
+            onClick = onRetry,
+        ),
+        modifier = Modifier.fillMaxSize(),
+    )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 @Composable
 private fun SpaceSupporterEmptyState(text: String) {
+<<<<<<< HEAD
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
@@ -481,6 +499,12 @@ private fun SpaceSupporterEmptyState(text: String) {
             color = AppContentColors.secondaryText(),
         )
     }
+=======
+    AppEmptyState(
+        title = text,
+        modifier = Modifier.fillMaxSize(),
+    )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 private fun resolveSpaceGuardLevelLabel(level: Int): String = when (level) {

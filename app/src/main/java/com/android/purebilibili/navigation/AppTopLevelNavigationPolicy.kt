@@ -1,9 +1,28 @@
 package com.android.purebilibili.navigation
 
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.feature.home.components.BottomNavItem
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 import com.android.purebilibili.navigation3.toLegacyRoute
 
+<<<<<<< HEAD
+=======
+/**
+ * 保存局部函数引用的最新实例。
+ * Kotlin 局部函数引用（`::localFun`）的 `equals` 不比较捕获的局部变量，
+ * 直接传给使用结构相等策略的 `rememberUpdatedState` 会在重组后保留首帧闭包。
+ */
+internal class LatestNavigationCallbackRef<T>(var value: T)
+
+@Composable
+internal fun <T> rememberLatestNavigationCallback(callback: T): LatestNavigationCallbackRef<T> =
+    remember { LatestNavigationCallbackRef(callback) }.apply { value = callback }
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal enum class TopLevelNavigationAction {
     SKIP,
     POP_EXISTING,

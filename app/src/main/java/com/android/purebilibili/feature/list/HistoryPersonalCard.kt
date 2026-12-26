@@ -40,6 +40,7 @@ import androidx.compose.ui.layout.ContentScale
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.transition.videoCardSourceBoundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 =======
@@ -50,6 +51,8 @@ import androidx.compose.ui.layout.onGloballyPositioned
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.annotation.StringRes
 import androidx.compose.ui.platform.LocalContext
@@ -82,6 +85,7 @@ import com.android.purebilibili.core.ui.components.UpBadgeName
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.home.components.cards.HorizontalVideoStatRow
 import com.android.purebilibili.feature.home.components.cards.PersonalVideoCardCoverMetadata
 import com.android.purebilibili.feature.home.components.cards.rememberVideoCardVisibility
@@ -94,6 +98,8 @@ import com.android.purebilibili.core.ui.LocalAppThemeConfig
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.util.LocalizedFormatUtils
 import com.android.purebilibili.core.ui.feedContentTypography
 import com.android.purebilibili.core.ui.skeleton.ContentSkeletonBlock
@@ -134,6 +140,7 @@ internal fun resolveHistoryProgressLabel(progress: Int, duration: Int): String =
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 历史列表在打开统计后才显示播放和弹幕；位置跟首页封面统计开关。 */
 =======
 /** 收藏和稍后再看的统计位置跟随首页封面统计设置。 */
@@ -147,6 +154,9 @@ internal fun resolveHistoryProgressLabel(progress: Int, duration: Int): String =
 =======
 /** 收藏和稍后再看的统计位置跟随首页封面统计设置。 */
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+/** 收藏和稍后再看的统计位置跟随首页封面统计设置。 */
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal enum class PersonalCardPlaybackStatPlacement { HIDDEN, INFO, COVER }
 
 internal fun resolvePersonalCardPlaybackStatPlacement(
@@ -172,6 +182,7 @@ internal fun HistoryPersonalCardSkeleton(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
@@ -185,6 +196,8 @@ internal fun HistoryPersonalCardSkeleton(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val gateModifier: Modifier
     val color: () -> Color
     if (blockColor != null) {
@@ -201,6 +214,7 @@ internal fun HistoryPersonalCardSkeleton(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -210,11 +224,14 @@ internal fun HistoryPersonalCardSkeleton(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val blockShape = AppShapes.container(ContainerLevel.Card)
 
     HorizontalVideoCardFrame(
         stacked = stacked,
         fillInfoHeight = !stacked,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -236,6 +253,9 @@ internal fun HistoryPersonalCardSkeleton(
 =======
         modifier = modifier.then(gateModifier)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        modifier = modifier.then(gateModifier)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .fillMaxWidth(),
         coverContent = {
             ContentSkeletonBlock(
@@ -295,6 +315,7 @@ internal fun HistoryPersonalCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     showPlaybackStats: Boolean = false,
     compactStatsOnCover: Boolean = false,
 =======
@@ -305,6 +326,8 @@ internal fun HistoryPersonalCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     stacked: Boolean = false,
     matchRowHeight: Boolean = false,
     deleteActionLabel: String = "删除记录",
@@ -330,7 +353,11 @@ internal fun HistoryPersonalCard(
             viewAt = video.view_at,
         )
     }
+<<<<<<< HEAD
     val stationaryCoverUrl = remember(video.pic) { FormatUtils.fixImageUrl(video.pic) }
+=======
+    val stationaryCoverUrl = com.android.purebilibili.feature.home.rememberPersonalCardCoverUrl(video)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val stationaryCoverRequest = remember(stationaryCoverUrl) {
         ImageRequest.Builder(context)
             .data(stationaryCoverUrl)
@@ -339,6 +366,7 @@ internal fun HistoryPersonalCard(
             .diskCacheKey(stationaryCoverUrl)
             .build()
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -360,6 +388,8 @@ internal fun HistoryPersonalCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val legacyTriggerClick = {
         if (transitionEnabled && usesVideoTransition) {
             transition.recordPosition(
@@ -371,6 +401,7 @@ internal fun HistoryPersonalCard(
                     ownerName = video.owner.name.takeIf { it.isNotBlank() }
                         ?: context.getString(if (item.business == HistoryBusiness.PGC) R.string.w9u_history_kind_pgc else R.string.w9u_unknown_author),
                     ownerFaceUrl = video.owner.face,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -389,6 +420,8 @@ internal fun HistoryPersonalCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     durationText = resolveHistoryProgressLabel(progressState.progressSec, video.duration),
                     infoPresentation = com.android.purebilibili.core.ui.transition
                         .resolveVideoCardSourceInfoPresentation(
@@ -397,6 +430,7 @@ internal fun HistoryPersonalCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -404,6 +438,8 @@ internal fun HistoryPersonalCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             ownerBeforePublish = true,
                             showOverflowMenu = !batchMode,
                         ),
@@ -412,6 +448,7 @@ internal fun HistoryPersonalCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         usePersonalCoverMetadata = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -424,6 +461,9 @@ internal fun HistoryPersonalCard(
 =======
                         usePersonalCoverMetadata = true,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        usePersonalCoverMetadata = true,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         showDurationOnCover = true,
                         showHistoryProgressBar = progressState.showProgressBar,
                         historyProgressFraction = progressState.progressFraction,
@@ -457,6 +497,7 @@ internal fun HistoryPersonalCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val viewedAt = com.android.purebilibili.core.util.LocalizedFormatUtils.formatHistoryViewTime(lfmtContext, video.view_at)
     val titleMaxLines = com.android.purebilibili.core.ui.videoCardTitleMaxLines()
     // 观看时间始终保留。播放和弹幕只在历史列表打开后，按首页封面统计开关换位置。
@@ -476,6 +517,10 @@ internal fun HistoryPersonalCard(
     val viewedAt = LocalizedFormatUtils.formatHistoryViewTime(lfmtContext, video.view_at)
     val titleMaxLines = com.android.purebilibili.core.ui.videoCardTitleMaxLines()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val viewedAt = LocalizedFormatUtils.formatHistoryViewTime(lfmtContext, video.view_at)
+    val titleMaxLines = com.android.purebilibili.core.ui.videoCardTitleMaxLines()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val actionContent: (@Composable () -> Unit)? = if (batchMode) null else {
         {
             val visitUpLabel = stringResource(R.string.w9u_visit_up)
@@ -540,6 +585,7 @@ internal fun HistoryPersonalCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             modifier = cardModifier
                 .then(contentContainer?.modifier ?: transition.shellModifier)
                 .onGloballyPositioned { transition.bounds.cardBounds = it.videoCardSourceBoundsInRoot() },
@@ -555,12 +601,15 @@ internal fun HistoryPersonalCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             modifier = modifier
                 .then(contentContainer?.modifier ?: transition.shellModifier)
                 .then(transition.bounds.cardModifier),
             nativeSnapshotModifier = transition.nativeCardSnapshot.modifier,
             coverOverlayModifier = transition.nativeCardSnapshot.coverOverlayModifier,
             coverModifier = transition.bounds.coverModifier,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -571,6 +620,8 @@ internal fun HistoryPersonalCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             headlineContent = {
                 AppText(text = video.title, style = contentTypography.title, maxLines = titleMaxLines, overflow = com.android.purebilibili.core.ui.videoCardTitleOverflow())
             },
@@ -579,6 +630,7 @@ internal fun HistoryPersonalCard(
                     ownerName = owner,
                     ownerFaceUrl = video.owner.face,
                     viewedAt = viewedAt,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -594,6 +646,8 @@ internal fun HistoryPersonalCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     nameStyle = contentTypography.author,
                 )
             },
@@ -601,6 +655,7 @@ internal fun HistoryPersonalCard(
                 PageAwareAsyncImage(
                     model = stationaryCoverRequest,
                     contentDescription = null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -626,6 +681,11 @@ internal fun HistoryPersonalCard(
                         com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
                     ),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(
+                        com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio()
+                    ),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     modifier = Modifier.fillMaxSize(),
                     dimInDarkTheme = true,
                 )
@@ -636,6 +696,7 @@ internal fun HistoryPersonalCard(
                     modifier = Modifier.align(Alignment.TopEnd).padding(AppSpacingTokens.ExtraSmall),
                 )
                 HistoryCoverMetadata(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -666,6 +727,11 @@ internal fun HistoryPersonalCard(
                     textStyle = contentTypography.coverBadge.merge(coverOverlayTextStyle),
                     modifier = Modifier.align(Alignment.BottomEnd).padding(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    progressText = resolveHistoryProgressLabel(progressState.progressSec, video.duration),
+                    textStyle = contentTypography.coverBadge.merge(coverOverlayTextStyle),
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         start = 6.dp,
                         end = 6.dp,
                         bottom = if (progressState.showProgressBar) 10.dp else 6.dp,
@@ -690,6 +756,7 @@ internal fun HistoryPersonalCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         modifier = cardModifier
 =======
         modifier = modifier
@@ -703,6 +770,9 @@ internal fun HistoryPersonalCard(
 =======
         modifier = modifier
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        modifier = modifier
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .fillMaxWidth()
             .then(contentContainer?.modifier ?: transition.shellModifier)
             .clip(coverShape)
@@ -712,6 +782,7 @@ internal fun HistoryPersonalCard(
                 onClick = triggerClick,
                 onLongClick = onLongClick,
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -736,12 +807,17 @@ internal fun HistoryPersonalCard(
             .then(transition.bounds.cardModifier),
         coverModifier = transition.bounds.coverModifier,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            .then(transition.bounds.cardModifier),
+        coverModifier = transition.bounds.coverModifier,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         coverOverlayModifier = transition.nativeCardSnapshot.coverOverlayModifier,
         coverContent = {
             PageAwareAsyncImage(
                 dimInDarkTheme = true,
                 model = stationaryCoverRequest,
                 contentDescription = video.title,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -767,6 +843,11 @@ internal fun HistoryPersonalCard(
                     com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
                 ),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(
+                    com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio()
+                ),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 modifier = Modifier.fillMaxSize(),
             )
         },
@@ -776,6 +857,7 @@ internal fun HistoryPersonalCard(
                 modifier = Modifier.align(Alignment.TopEnd).padding(AppSpacingTokens.ExtraSmall),
             )
             HistoryCoverMetadata(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -791,10 +873,13 @@ internal fun HistoryPersonalCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 progressText = resolveHistoryProgressLabel(progressState.progressSec, video.duration),
                 textStyle = feedContentTypography().coverBadge
                     .copy(fontWeight = FontWeight.Medium)
                     .merge(coverOverlayTextStyle),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -812,6 +897,9 @@ internal fun HistoryPersonalCard(
 =======
                 modifier = Modifier.align(Alignment.BottomEnd).padding(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                modifier = Modifier.align(Alignment.BottomEnd).padding(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     start = 6.dp,
                     end = 6.dp,
                     bottom = if (progressState.showProgressBar) 10.dp else 8.dp,
@@ -846,6 +934,7 @@ internal fun HistoryPersonalCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 statPlacement = statPlacement,
                 playText = playText,
                 danmakuText = danmakuText,
@@ -857,6 +946,8 @@ internal fun HistoryPersonalCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 nameStyle = contentTypography.author,
             )
         },
@@ -873,6 +964,7 @@ private fun HistoryOwnerMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     statPlacement: PersonalCardPlaybackStatPlacement,
     playText: String,
     danmakuText: String,
@@ -884,6 +976,8 @@ private fun HistoryOwnerMetadata(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     nameStyle: TextStyle,
 ) {
     val showAvatar = LocalUpBadgeVisibility.current.showAvatars && ownerFaceUrl.isNotBlank()
@@ -915,6 +1009,7 @@ private fun HistoryOwnerMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (statPlacement == PersonalCardPlaybackStatPlacement.INFO) {
         HorizontalVideoStatRow(
             playText = playText,
@@ -930,10 +1025,13 @@ private fun HistoryOwnerMetadata(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 @Composable
 private fun HistoryCoverMetadata(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -949,10 +1047,13 @@ private fun HistoryCoverMetadata(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     progressText: String,
     textStyle: TextStyle,
     modifier: Modifier = Modifier,
 ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -978,6 +1079,8 @@ private fun HistoryCoverMetadata(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     AppText(
         text = progressText,
         modifier = modifier,
@@ -989,6 +1092,7 @@ private fun HistoryCoverMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -996,6 +1100,8 @@ private fun HistoryCoverMetadata(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 @Composable

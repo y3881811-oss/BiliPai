@@ -6,6 +6,7 @@ import kotlinx.coroutines.CoroutineScope
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -13,11 +14,14 @@ import kotlinx.coroutines.CoroutineScope
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -28,6 +32,8 @@ import kotlinx.coroutines.launch
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 data class DanmakuSessionIdentity(
     val cid: Long,
@@ -36,6 +42,7 @@ data class DanmakuSessionIdentity(
 
 /** Single construction and ownership point for playback-identity scoped sessions. */
 object DanmakuSessionFactory {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -50,6 +57,8 @@ object DanmakuSessionFactory {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private const val IDLE_RETENTION_MS = 15_000L
     private const val MAX_IDLE_SESSIONS = 2
     private val retentionScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -61,6 +70,7 @@ object DanmakuSessionFactory {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -68,6 +78,8 @@ object DanmakuSessionFactory {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     )
 
     private val sessions = LinkedHashMap<Any, Entry>()
@@ -83,6 +95,7 @@ object DanmakuSessionFactory {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             entry.releaseJob?.cancel()
             entry.releaseJob = null
@@ -99,6 +112,10 @@ object DanmakuSessionFactory {
             entry.releaseJob?.cancel()
             entry.releaseJob = null
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            entry.releaseJob?.cancel()
+            entry.releaseJob = null
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             entry.owners++
             return entry.manager
         }
@@ -121,6 +138,7 @@ object DanmakuSessionFactory {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         entry.owners--
         if (entry.owners <= 0) {
             sessions.remove(playbackIdentity)
@@ -132,6 +150,8 @@ object DanmakuSessionFactory {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         if (entry.owners <= 0) return
         entry.owners--
         if (entry.owners <= 0) {
@@ -146,6 +166,7 @@ object DanmakuSessionFactory {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -153,11 +174,14 @@ object DanmakuSessionFactory {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
     }
 
     @Synchronized
     fun trimCachesForBackground(releaseParsedData: Boolean = false) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -171,6 +195,8 @@ object DanmakuSessionFactory {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val idleManagers = mutableListOf<DanmakuManager>()
         val iterator = sessions.entries.iterator()
         while (iterator.hasNext()) {
@@ -213,6 +239,7 @@ object DanmakuSessionFactory {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -220,4 +247,6 @@ object DanmakuSessionFactory {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

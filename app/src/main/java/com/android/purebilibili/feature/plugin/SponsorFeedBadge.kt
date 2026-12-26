@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.getValue
 =======
 import androidx.compose.runtime.State
@@ -24,6 +25,10 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.State
 import androidx.compose.runtime.compositionLocalOf
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.runtime.State
+import androidx.compose.runtime.compositionLocalOf
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.runtime.key
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -31,19 +36,25 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.platform.LocalContext
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.android.purebilibili.core.ui.components.VideoStatusBadges
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.core.coroutines.AppScope
 import com.android.purebilibili.core.plugin.BuiltinPluginIds
@@ -51,6 +62,7 @@ import com.android.purebilibili.core.plugin.PluginManager
 import com.android.purebilibili.core.ui.components.LocalListAuxiliaryWorkAllowed
 import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
 import com.android.purebilibili.core.ui.rememberVisualWorkActive
+<<<<<<< HEAD
 import com.android.purebilibili.core.util.Logger
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -60,6 +72,10 @@ import com.android.purebilibili.data.model.response.SponsorSegment
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.util.IdUtils
+import com.android.purebilibili.core.util.Logger
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.data.repository.SponsorBlockRepository
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCardAuxiliaryWorkAllowed
 import kotlinx.coroutines.CancellationException
@@ -75,16 +91,20 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 /** 本地库或当前社区服务器存在恰饭片段时显示。 */
 internal const val SPONSOR_FEED_BADGE_LABEL = "恰饭"
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 internal fun resolveSponsorFeedBadgeLabel(segments: List<SponsorSegment>): String? {
@@ -122,6 +142,28 @@ internal object SponsorFeedBadgeStore {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 private const val FEED_BADGE_RETRY_BASE_MS = 5_000L
 private const val FEED_BADGE_RETRY_MAX_MS = 60_000L
+=======
+private const val FEED_BADGE_RETRY_BASE_MS = 5_000L
+private const val FEED_BADGE_RETRY_MAX_MS = 60_000L
+private const val MAX_SPONSOR_AID = 1L shl 51
+
+/**
+ * 统一规范化视频卡片标识：App 端推荐流等接口可能只返回 aid（表现为 `av12345`），
+ * 需先转为标准 BV 号再查询社区与本地空降角标；非视频条目（如 `bangumi:` / `dynamic:`）返回 null。
+ */
+internal fun resolveSponsorFeedBadgeBvid(videoId: String): String? {
+    val trimmed = videoId.trim()
+    if (trimmed.isEmpty()) return null
+    if (trimmed.startsWith("BV")) return trimmed
+    if (trimmed.startsWith("bv")) return "BV" + trimmed.substring(2)
+    if (trimmed.startsWith("av", ignoreCase = true)) {
+        val aid = trimmed.substring(2).toLongOrNull() ?: return null
+        if (aid !in 1L until MAX_SPONSOR_AID) return null
+        return IdUtils.av2bv(aid).takeIf { it.startsWith("BV") }
+    }
+    return null
+}
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 internal data class SponsorFeedBadgeDisplay(
     val label: String?,
@@ -146,9 +188,12 @@ internal object SponsorFeedBadgeStore {
     )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     @Volatile
     private var sharedGate: StateFlow<ActiveGateConfig?>? = null
 
@@ -168,6 +213,7 @@ internal object SponsorFeedBadgeStore {
                 LocalSponsorStore.revision,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             ) { pluginEnabled, config, revision ->
                 if (!pluginEnabled || !config.enabled) null
                 else ActiveGateConfig(
@@ -175,6 +221,8 @@ internal object SponsorFeedBadgeStore {
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 SponsorBlockRepository.feedBadgeRevision,
             ) { pluginEnabled, config, revision, remoteRevision ->
                 if (!pluginEnabled || !config.enabled) null
@@ -184,9 +232,12 @@ internal object SponsorFeedBadgeStore {
                         config.dataSourceMode == SponsorBlockDataSourceMode.LOCAL_ONLY
                     },
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     localRevision = revision.takeUnless {
                         config.dataSourceMode == SponsorBlockDataSourceMode.REMOTE_ONLY
                     },
@@ -199,6 +250,7 @@ internal object SponsorFeedBadgeStore {
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     internal fun peekCachedRemoteBadge(bvid: String, config: SponsorBlockFeedBadgeConfig): CachedFeedBadge? {
@@ -224,6 +276,8 @@ internal object SponsorFeedBadgeStore {
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun peekRemote(bvid: String, config: SponsorBlockFeedBadgeConfig): Boolean? =
         if (config.dataSourceMode == SponsorBlockDataSourceMode.LOCAL_ONLY) null
         else SponsorBlockRepository.peekFeedBadge(bvid, config.serverBaseUrl)
@@ -253,14 +307,18 @@ internal object SponsorFeedBadgeStore {
                         refreshAfterMs = SponsorBlockRepository.feedBadgeRefreshDelayMs(bvid, config.serverBaseUrl),
                     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
                 Logger.w("SponsorFeedBadge", "查询社区恰饭角标失败: ${error.message}")
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 null
@@ -294,6 +352,8 @@ internal object SponsorFeedBadgeStore {
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 retryableFailure = true
                 if (config.dataSourceMode == SponsorBlockDataSourceMode.REMOTE_ONLY) {
                     return SponsorFeedBadgeDisplay(
@@ -331,13 +391,17 @@ internal object SponsorFeedBadgeStore {
                 retryableFailure = true,
             )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
     }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -352,6 +416,8 @@ internal object SponsorFeedBadgeStore {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 // 宿主只传递 State，开关变动仅通知读取它的卡片。
 internal val LocalSponsorFeedBadgeGate =
     compositionLocalOf<State<SponsorFeedBadgeStore.ActiveGateConfig?>?> { null }
@@ -365,6 +431,7 @@ internal fun rememberSponsorFeedBadgeGate(): State<SponsorFeedBadgeStore.ActiveG
 
 /**
  * 视频卡片按 bvid 获取角标。关闭空降助手或列表标记时，不启动卡片级查询。
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -411,11 +478,21 @@ internal fun rememberSponsorFeedBadgeLabel(bvid: String): String? {
     val gate = gateState.value ?: return null
     val context = LocalContext.current
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+ */
+@Composable
+internal fun rememberSponsorFeedBadgeLabel(bvid: String): String? {
+    val resolvedBvid = resolveSponsorFeedBadgeBvid(bvid) ?: return null
+    val gateState = LocalSponsorFeedBadgeGate.current ?: rememberSponsorFeedBadgeGate()
+    val gate = gateState.value ?: return null
+    val context = LocalContext.current
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val visualWorkActive = rememberVisualWorkActive()
     val pageImageLoadingAllowed = LocalPageImageLoadingAllowed.current
     val listAuxiliaryWorkAllowed = LocalListAuxiliaryWorkAllowed.current
     val homeCardAuxiliaryWorkAllowed = LocalHomeCardAuxiliaryWorkAllowed.current
     val latestBaseAllowed = rememberUpdatedState(visualWorkActive && pageImageLoadingAllowed)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     return key(bvid) {
@@ -430,14 +507,23 @@ internal fun rememberSponsorFeedBadgeLabel(bvid: String): String? {
     return key(bvid, gate) {
         val initial = remember {
             SPONSOR_FEED_BADGE_LABEL.takeIf { SponsorFeedBadgeStore.peekRemote(bvid, gate.config) == true }
+=======
+    val homeVisibility = com.android.purebilibili.feature.home.components.cards.LocalHomeCardVisibility.current
+    return key(resolvedBvid, gate) {
+        val initial = remember {
+            SPONSOR_FEED_BADGE_LABEL.takeIf { SponsorFeedBadgeStore.peekRemote(resolvedBvid, gate.config) == true }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
         produceState<String?>(
             initialValue = initial,
             homeVisibility,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             listAuxiliaryWorkAllowed,
             homeCardAuxiliaryWorkAllowed,
         ) {
@@ -451,6 +537,7 @@ internal fun rememberSponsorFeedBadgeLabel(bvid: String): String? {
                     if (!allowed) return@collectLatest
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     delay(180L)
                     value = SponsorFeedBadgeStore.badgeLabel(context, bvid, gate.config)
 =======
@@ -460,12 +547,22 @@ internal fun rememberSponsorFeedBadgeLabel(bvid: String): String? {
                     var firstLookup = true
                     while (true) {
                         val cached = SponsorFeedBadgeStore.peekRemote(bvid, gate.config)
+=======
+                    var failureAttempt = 0
+                    var firstLookup = true
+                    while (true) {
+                        val cached = SponsorFeedBadgeStore.peekRemote(resolvedBvid, gate.config)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         // 首页卡片已有滚动停止等待，其他列表仍过滤快速滑过的卡片。
                         if (firstLookup && homeVisibility == null && cached == null) delay(180L)
                         firstLookup = false
                         val display = SponsorFeedBadgeStore.loadBadge(
                             context.applicationContext,
+<<<<<<< HEAD
                             bvid,
+=======
+                            resolvedBvid,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             gate.config,
                         )
                         currentCoroutineContext().ensureActive()
@@ -487,18 +584,24 @@ internal fun rememberSponsorFeedBadgeLabel(bvid: String): String? {
                         )
                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 }
         }.value
     }
 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 internal fun mergeFeedStatusLabels(labels: List<String>, sponsor: String?): List<String> =
     if (sponsor == null || sponsor in labels) labels else labels + sponsor
@@ -516,6 +619,9 @@ internal fun FeedVideoStatusBadges(
     )
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b

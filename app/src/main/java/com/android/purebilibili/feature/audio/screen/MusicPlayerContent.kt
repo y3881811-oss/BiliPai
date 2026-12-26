@@ -1,5 +1,9 @@
 package com.android.purebilibili.feature.audio.screen
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
@@ -268,6 +272,7 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -280,6 +285,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 internal enum class MusicGlassMaterialMode {
     LIQUID,
@@ -450,6 +458,10 @@ internal fun MusicPlayerContent(
     positionMsFlow: kotlinx.coroutines.flow.StateFlow<Long>? = null,
     customizeMoreMenu: Boolean = false,
     onBack: () -> Unit,
+<<<<<<< HEAD
+=======
+    onMinimize: (() -> Unit)? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onPlayPause: () -> Unit,
     onSeek: (Long) -> Unit,
     onPrevious: (() -> Unit)? = null,
@@ -2121,7 +2133,11 @@ internal fun MusicPlayerContent(
                             }
                             add(MusicMoreMenuEntry.QUEUE) { showQueue = true }
                             add(MusicMoreMenuEntry.IMPORT_PLAYLIST) { showImportDialog = true }
+<<<<<<< HEAD
                             onVideoModeClick?.let { add(MusicMoreMenuEntry.VIDEO_MODE, action = it) }
+=======
+                            onVideoModeClick?.let { add(MusicMoreMenuEntry.VIDEO_MODE, action = it) }; onMinimize?.let { add(MusicMoreMenuEntry.MINI_PLAYER, action = it) }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             onNearbyHandoffClick?.let { add(MusicMoreMenuEntry.NEARBY_HANDOFF, action = it) }
                             onCollectionClick?.let { add(MusicMoreMenuEntry.COLLECTION, action = it) }
                             onSpeedClick?.let { add(MusicMoreMenuEntry.SPEED, currentValue = speedValue, action = it) }
@@ -2790,8 +2806,19 @@ private fun ImmersiveBottomQueueShelf(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+<<<<<<< HEAD
     val panelShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
     val queueListState = rememberLazyListState()
+=======
+    val panelShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp).withGlassCorners(glassEnabled)
+    val initialQueueScrollIndex = resolveMusicQueueInitialScrollIndex(
+        queueSize = queue.size,
+        currentIndex = currentIndex,
+    )
+    val queueListState = rememberLazyListState(
+        initialFirstVisibleItemIndex = initialQueueScrollIndex,
+    )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     var draggedKey by remember { mutableStateOf<String?>(null) }
     val dragCenter = remember { mutableFloatStateOf(0f) }
     val latestQueue by rememberUpdatedState(queue)
@@ -2809,6 +2836,19 @@ private fun ImmersiveBottomQueueShelf(
         surfaceColor = MaterialTheme.colorScheme.surface,
     ).copy(alpha = 0.92f)
     val coverFlowMode = isQueueCoverFlow && queue.isNotEmpty()
+<<<<<<< HEAD
+=======
+    LaunchedEffect(coverFlowMode) {
+        if (!coverFlowMode && queue.isNotEmpty() && draggedKey == null) {
+            queueListState.scrollToItem(
+                resolveMusicQueueInitialScrollIndex(
+                    queueSize = queue.size,
+                    currentIndex = currentIndex,
+                )
+            )
+        }
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     // 跟手拖拽：下拉随手偏移，松手按阈值决定关闭或回弹，可中途打断反向。
     val dragScope = rememberCoroutineScope()
     val dragOffsetY = remember { Animatable(0f) }
@@ -2939,7 +2979,11 @@ private fun ImmersiveBottomQueueShelf(
                     if (queue.isNotEmpty()) {
                         AppSurface(
                             onClick = onToggleQueueCoverFlow,
+<<<<<<< HEAD
                             shape = AppShapes.container(ContainerLevel.Pill),
+=======
+                            shape = AppShapes.container(ContainerLevel.Pill).withGlassCorners(glassEnabled),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             color = if (glassEnabled && miuixBackdrop != null) Color.Transparent
                                 else resolveMusicGlassContainerColor(glassTintColor, isDarkEnvironment),
                             border = if (glassEnabled && miuixBackdrop != null) null
@@ -2955,7 +2999,11 @@ private fun ImmersiveBottomQueueShelf(
                                                 liquidGlassTuning = liquidGlassTuning,
                                             ),
                                             pressProgress = 0f,
+<<<<<<< HEAD
                                             shape = AppShapes.container(ContainerLevel.Pill),
+=======
+                                            shape = AppShapes.container(ContainerLevel.Pill).withGlassCorners(glassEnabled),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                             liquidGlassTuning = liquidGlassTuning,
                                             darkTheme = isDarkEnvironment,
                                         )
@@ -3270,6 +3318,7 @@ private fun ImmersiveBottomQueueShelf(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = { onQueueClear(); confirmClear = false }) { AppText(stringResource(R.string.pm_aud_clear_queue)) } },
             dismissButton = { AppTextButton(onClick = { confirmClear = false }) { AppText(stringResource(R.string.common_cancel)) } },
 =======
@@ -3288,6 +3337,10 @@ private fun ImmersiveBottomQueueShelf(
             confirmButton = { AppDialogAction(onClick = { onQueueClear(); confirmClear = false }) { AppText(stringResource(R.string.pm_aud_clear_queue)) } },
             dismissButton = { AppDialogAction(onClick = { confirmClear = false }) { AppText(stringResource(R.string.common_cancel)) } },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            confirmButton = { AppDialogAction(onClick = { onQueueClear(); confirmClear = false }) { AppText(stringResource(R.string.pm_aud_clear_queue)) } },
+            dismissButton = { AppDialogAction(onClick = { confirmClear = false }) { AppText(stringResource(R.string.common_cancel)) } },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
 }
@@ -3372,6 +3425,7 @@ private fun MusicQueueActionButton(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = { expanded = false }) { AppText(stringResource(R.string.common_close)) } },
 =======
             confirmButton = { AppDialogAction(onClick = { expanded = false }) { AppText(stringResource(R.string.common_close)) } },
@@ -3385,6 +3439,9 @@ private fun MusicQueueActionButton(
 =======
             confirmButton = { AppDialogAction(onClick = { expanded = false }) { AppText(stringResource(R.string.common_close)) } },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            confirmButton = { AppDialogAction(onClick = { expanded = false }) { AppText(stringResource(R.string.common_close)) } },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
 }
@@ -5313,7 +5370,11 @@ private fun LyricsPrimaryControls(
         onLightBackground = themeOnLight,
         onDarkBackground = themeOnDark,
     )
+<<<<<<< HEAD
     val panelShape = AppShapes.borderedContainer(ContainerLevel.Card)
+=======
+    val panelShape = AppShapes.borderedContainer(ContainerLevel.Card).withGlassCorners(glassEnabled)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val panelMaterial = LocalMusicPlayerMaterial.current.copy(
         surfaceColor = panelColor,
         contentColor = panelContentColor,
@@ -5826,11 +5887,14 @@ private fun LyricLineContent(
         transitionSpec = { if (reduceMotion) snap() else AppMotionTokens.standardSpec() },
         label = "lyric_alpha"
     ) { it.alphaPercent / 100f }
+<<<<<<< HEAD
     val focusModifier = if (Build.VERSION.SDK_INT >= 31 && blurRadius.value > 0.dp) {
         Modifier.blur(blurRadius.value, edgeTreatment = BlurredEdgeTreatment.Unbounded)
     } else {
         Modifier
     }
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val textStyle = when {
         immersive && isCurrent -> MaterialTheme.typography.headlineLarge
         immersive -> MaterialTheme.typography.titleMedium
@@ -5849,8 +5913,21 @@ private fun LyricLineContent(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+<<<<<<< HEAD
             .then(focusModifier)
             .graphicsLayer { this.alpha = alpha.value }
+=======
+            .graphicsLayer {
+                this.alpha = alpha.value
+                val blurDp = blurRadius.value
+                renderEffect = if (blurDp > 0.dp) {
+                    com.android.purebilibili.core.ui.transition.BlurRenderEffectCache
+                        .resolveShared(blurDp.toPx(), unbounded = true)
+                } else {
+                    null
+                }
+            }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .appActionClickable(onClick = onClick),
         horizontalAlignment = if (centerAligned) Alignment.CenterHorizontally else Alignment.Start,
     ) {
@@ -6104,7 +6181,11 @@ private fun GlassTextButton(
 ) {
     val elasticState = rememberAppElasticPressState()
     val useLiquidGlass = glassEnabled && miuixBackdrop != null
+<<<<<<< HEAD
     val shape = CircleShape
+=======
+    val shape = CircleShape.withGlassCorners(glassEnabled)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val containerColor = if (isSelected) {
         MusicAccentColor.copy(alpha = 0.26f)
     } else {
@@ -6444,7 +6525,27 @@ private fun ExpandedQueuePane(
     modifier: Modifier = Modifier
 ) {
     var isCoverFlowView by remember { mutableStateOf(true) }
+<<<<<<< HEAD
     val panelShape = AppShapes.borderedContainer(ContainerLevel.Card)
+=======
+    val queueListState = rememberLazyListState(
+        initialFirstVisibleItemIndex = resolveMusicQueueInitialScrollIndex(
+            queueSize = queue.size,
+            currentIndex = currentIndex,
+        )
+    )
+    LaunchedEffect(isCoverFlowView) {
+        if (!isCoverFlowView && queue.isNotEmpty()) {
+            queueListState.scrollToItem(
+                resolveMusicQueueInitialScrollIndex(
+                    queueSize = queue.size,
+                    currentIndex = currentIndex,
+                )
+            )
+        }
+    }
+    val panelShape = AppShapes.borderedContainer(ContainerLevel.Card).withGlassCorners(glassEnabled)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val panelColor = resolveMusicImmersivePanelColor(
         glassTintColor,
         MaterialTheme.colorScheme.surface,
@@ -6559,6 +6660,10 @@ private fun ExpandedQueuePane(
                 }
             } else {
                 LazyColumn(
+<<<<<<< HEAD
+=======
+                    state = queueListState,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
@@ -6796,6 +6901,18 @@ internal fun formatMusicTime(ms: Long): String {
     return "%02d:%02d".format(totalSeconds / 60L, totalSeconds % 60L)
 }
 
+<<<<<<< HEAD
+=======
+internal fun resolveMusicQueueInitialScrollIndex(
+    queueSize: Int,
+    currentIndex: Int,
+): Int {
+    if (queueSize <= 0) return 0
+    val safeIndex = currentIndex.coerceIn(0, queueSize - 1)
+    return (safeIndex - 1).coerceAtLeast(0)
+}
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 @Composable
 private fun localizedAudioArcTiltLabel(intensity: com.android.purebilibili.core.store.ArcLyricsTiltIntensity): String =

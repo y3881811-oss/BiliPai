@@ -7,6 +7,7 @@ internal fun resolveDynamicArchiveBadgeLabel(archive: ArchiveMajor): String? {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     archive.badge?.text?.trim()
         ?.takeIf { it.isNotBlank() && it != "投稿视频" }
         ?.let { return it }
@@ -29,10 +30,13 @@ internal fun resolveDynamicArchiveBadgeLabel(archive: ArchiveMajor): String? {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     if (archive.isChargingExclusive) {
         return com.android.purebilibili.feature.dynamic.w11DynStr(com.android.purebilibili.R.string.w11_badge_charge_exclusive, "充电专属")
     }
     return archive.badge?.text?.trim()?.takeIf { it.isNotBlank() && it != "投稿视频" }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -43,4 +47,6 @@ internal fun resolveDynamicArchiveBadgeLabel(archive: ArchiveMajor): String? {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

@@ -267,6 +267,10 @@
     <string name="w17_skin_conv_note_1">由使用者本機 Rovniced/bilibili-skin 或官方裝扮封存轉換，包含原裝扮素材；</string>
     <string name="w17_skin_conv_note_2">僅供本機私用或經授權分享，勿將官方付費原圖、立繪或動效作為社群包分發。</string>
     <string name="w17_skin_no_pkg_url">佈景 JSON 缺少 package_url，無法匯入資源包</string>
+<<<<<<< HEAD
+=======
+    <string name="w17_skin_clipboard_invalid_json">剪貼簿內容不是有效的佈景 JSON</string>
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     <string name="w17_theme_no_renderable">此裝扮沒有目前版本可算繪的資源</string>
     <string name="w17_skin_dl_pkg_url_err">佈景 JSON 需下載 package_url，請檢查網路後重試</string>
     <string name="w17_local_theme_pack">本機裝扮資源包</string>
@@ -817,6 +821,11 @@
     <string name="w17_home_feed_fail">取得推薦流失敗</string>
     <string name="w17_home_fb_one_fmt">%1$s推薦無法使用，目前僅使用%2$s推薦</string>
     <string name="w17_home_fb_multi_fmt">%1$s推薦無法使用，目前改用%2$s推薦</string>
+<<<<<<< HEAD
+=======
+    <string name="w17_home_missing_hd_token">目前帳號缺少hd token，請重新登入</string>
+    <string name="w17_home_missing_mobile_hd_token">目前帳號缺少手機token和hd token，請重新登入</string>
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     <string name="w17_coin_vid_fail_fmt">取得投幣影片失敗：%1$d</string>
     <string name="w17_like_vid_fail_fmt">取得按讚影片失敗：%1$d</string>
     <string name="w17_live_area_fail">載入分區直播失敗</string>

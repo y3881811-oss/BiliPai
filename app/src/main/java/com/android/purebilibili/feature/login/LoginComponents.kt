@@ -64,13 +64,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+<<<<<<< HEAD
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+=======
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.graphics.drawscope.translate
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalContext
@@ -262,6 +272,7 @@ fun LoginBackground() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         Box(
             modifier = Modifier
                 // lambda 版 offset 在放置阶段求值，drift 变化不再触发重组与重新测量
@@ -381,6 +392,56 @@ fun GlassCard(
                 )
         )
         content()
+=======
+        // 用单层缓存径向渐变光晕替代 4 个 72-115dp 超大离屏高斯模糊圆，
+        // 视觉柔焦近似一致，省去每帧 4 块离屏目标和多 Pass 卷积，低预算下也能保留氛围光。
+        Spacer(
+            modifier = Modifier
+                .fillMaxSize()
+                .drawWithCache {
+                    fun softOrbBrush(color: Color, radiusPx: Float): Brush = Brush.radialGradient(
+                        0.0f to color.copy(alpha = color.alpha * 0.85f),
+                        0.34f to color.copy(alpha = color.alpha * 0.62f),
+                        0.60f to color.copy(alpha = color.alpha * 0.26f),
+                        0.82f to color.copy(alpha = color.alpha * 0.08f),
+                        1.0f to Color.Transparent,
+                        center = Offset.Zero,
+                        radius = radiusPx,
+                    )
+                    val blueRadius = 285.dp.toPx()
+                    val purpleRadius = 315.dp.toPx()
+                    val mintRadius = 238.dp.toPx()
+                    val accentRadius = 187.dp.toPx()
+                    val blueBrush = softOrbBrush(palette.orbBlue, blueRadius)
+                    val purpleBrush = softOrbBrush(palette.orbPurple, purpleRadius)
+                    val mintBrush = softOrbBrush(palette.orbMint, mintRadius)
+                    val accentBrush = softOrbBrush(palette.accentGlow, accentRadius)
+                    val blueBaseX = 18.dp.toPx()
+                    val blueBaseY = 58.dp.toPx()
+                    val purpleCenterX = size.width - 58.dp.toPx()
+                    val purpleCenterY = size.height - 36.dp.toPx()
+                    val mintBaseX = 34.dp.toPx()
+                    val mintBaseY = size.height * 0.5f + 180.dp.toPx()
+                    val accentCenterX = size.width - 22.dp.toPx()
+                    val accentCenterY = 56.dp.toPx()
+                    onDrawBehind {
+                        val driftPx = drift.value.dp.toPx()
+                        translate(left = blueBaseX + driftPx, top = blueBaseY) {
+                            drawCircle(brush = blueBrush, radius = blueRadius, center = Offset.Zero)
+                        }
+                        translate(left = purpleCenterX, top = purpleCenterY) {
+                            drawCircle(brush = purpleBrush, radius = purpleRadius, center = Offset.Zero)
+                        }
+                        translate(left = mintBaseX - driftPx, top = mintBaseY) {
+                            drawCircle(brush = mintBrush, radius = mintRadius, center = Offset.Zero)
+                        }
+                        translate(left = accentCenterX, top = accentCenterY) {
+                            drawCircle(brush = accentBrush, radius = accentRadius, center = Offset.Zero)
+                        }
+                    }
+                }
+        )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 }
 

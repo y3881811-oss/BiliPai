@@ -140,9 +140,12 @@ internal fun selectLatestAbnormalMainProcessExitIndex(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun resolveProcessImportanceLabel(importance: Int): String = when (importance) {
     ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND -> "前台可见 ($importance)"
     ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND_SERVICE -> "前台服务 ($importance)"
@@ -163,9 +166,12 @@ internal fun formatDiagnosticMemoryKb(kb: Long): String = when {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /**
  * 解析 API 31+ 的 ApplicationExitInfo 子原因（subReason）。
  */
@@ -367,6 +373,7 @@ internal object Android17Diagnostics {
                         append(resolveProcessExitReasonLabel(exitInfo.reason))
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         append(" · status=")
                         append(exitInfo.status)
                         append(" · importance=")
@@ -385,6 +392,8 @@ internal object Android17Diagnostics {
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         append(" · 退出码=")
                         append(exitInfo.status)
                         append(" · 进程状态=")
@@ -401,9 +410,12 @@ internal object Android17Diagnostics {
                         if (subReasonCode != 0) {
                             append(" · 子原因=")
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             append(resolveProcessExitSubReasonLabel(subReasonCode))
                         }
                         exitInfo.description
@@ -413,6 +425,7 @@ internal object Android17Diagnostics {
                             ?.let { description ->
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 append(" · description=")
 =======
                                 append(" · 系统说明=")
@@ -420,6 +433,9 @@ internal object Android17Diagnostics {
 =======
                                 append(" · 系统说明=")
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                append(" · 系统说明=")
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 append(description.replace('\n', ' ').replace('\r', ' '))
                             }
                     }
@@ -527,6 +543,7 @@ internal object Android17Diagnostics {
                     .format(Date(exitInfo.timestamp)))
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 append("；status=")
                 append(exitInfo.status)
                 append("；importance=")
@@ -539,6 +556,8 @@ internal object Android17Diagnostics {
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 append("；退出码=")
                 append(exitInfo.status)
                 append("；进程状态=")
@@ -549,9 +568,12 @@ internal object Android17Diagnostics {
                 append(formatDiagnosticMemoryKb(exitInfo.rss))
                 append("(RSS)")
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 append(localizedString(R.string.w18_exit_trace_kv, "；系统回溯="))
                 append(
                     if (trace.isNullOrBlank()) localizedString(R.string.w18_exit_trace_unavail, "不可用（系统未保留、已覆盖或读取失败）")

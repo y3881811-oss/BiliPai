@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.text.TextStyle
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -33,6 +34,9 @@ import androidx.compose.ui.text.TextStyle
 =======
 import androidx.compose.ui.text.TextStyle
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.ui.text.TextStyle
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import com.android.purebilibili.core.ui.components.AppText
@@ -102,6 +106,7 @@ fun AnimatedGesturePercentText(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     enableHaptic: Boolean = true
 =======
     enableHaptic: Boolean = true,
@@ -119,6 +124,10 @@ fun AnimatedGesturePercentText(
     enableHaptic: Boolean = true,
     showPercentSign: Boolean = true,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    enableHaptic: Boolean = true,
+    showPercentSign: Boolean = true,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ) {
     val normalizedPercent = percent.coerceIn(0, 100)
     val motionEnabled = com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current &&
@@ -181,6 +190,7 @@ fun AnimatedGesturePercentText(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             text = "$targetPercent%",
             color = color,
             fontSize = fontSize,
@@ -192,6 +202,8 @@ fun AnimatedGesturePercentText(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             text = if (showPercentSign) "$targetPercent%" else "$targetPercent",
             color = color,
             fontSize = fontSize,
@@ -202,6 +214,7 @@ fun AnimatedGesturePercentText(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -209,6 +222,8 @@ fun AnimatedGesturePercentText(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             modifier = modifier
         )
     }

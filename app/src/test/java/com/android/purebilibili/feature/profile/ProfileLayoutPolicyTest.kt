@@ -97,6 +97,7 @@ class ProfileLayoutPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun tabletDockClearance_reservesOnlyOccupiedEdge() {
         assertEquals(
             ProfileDockClearanceDp(leftDp = 0f, rightDp = 0f),
@@ -121,12 +122,15 @@ class ProfileLayoutPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun tabletBannerAndParallax_alignWithTopBarAndScrollDepth() {
         assertEquals(0f, resolveProfileTabletBannerHeightDp(topBarInsetDp = 88f, revealHeightDp = 0))
         assertEquals(312f, resolveProfileTabletBannerHeightDp(topBarInsetDp = 88f, revealHeightDp = 224))
         assertEquals(0f, resolveProfileTabletBannerParallaxShiftPx(scrollOffsetPx = 0f, bannerHeightPx = 300f))
         assertEquals(-35f, resolveProfileTabletBannerParallaxShiftPx(scrollOffsetPx = 100f, bannerHeightPx = 300f))
         assertEquals(-135f, resolveProfileTabletBannerParallaxShiftPx(scrollOffsetPx = 1000f, bannerHeightPx = 300f))
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -138,6 +142,8 @@ class ProfileLayoutPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertEquals(
             0f,
             resolveProfileTabletFeedScrollOffsetPx(
@@ -169,6 +175,7 @@ class ProfileLayoutPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -176,6 +183,8 @@ class ProfileLayoutPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertEquals(0f, resolveProfileTabletTopChromeProgress(scrollOffsetPx = 0f, fadeRangePx = 120f))
         assertEquals(0.5f, resolveProfileTabletTopChromeProgress(scrollOffsetPx = 60f, fadeRangePx = 120f))
         assertEquals(1f, resolveProfileTabletTopChromeProgress(scrollOffsetPx = 240f, fadeRangePx = 120f))

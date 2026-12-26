@@ -8,9 +8,13 @@ enum class WallpaperPickerTarget {
     SPLASH,
     HOME,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     HOME_DARK,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    HOME_DARK,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     SUBSCRIPTION_ARTICLE
 }
 

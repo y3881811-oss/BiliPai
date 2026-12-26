@@ -52,6 +52,7 @@ import kotlinx.coroutines.awaitCancellation
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.flow.first
 
 =======
@@ -61,6 +62,8 @@ import kotlinx.coroutines.flow.first
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -96,6 +99,7 @@ internal class PreparedVideoEntry(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -103,6 +107,19 @@ internal class PreparedVideoEntry(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+internal fun shouldShowVideoDetailOpeningPreview(
+    hasMountedStateHolder: Boolean,
+    reuseAtEntry: Boolean,
+    hasPreparedPlayer: Boolean,
+): Boolean = !hasMountedStateHolder && !reuseAtEntry && !hasPreparedPlayer
+
+internal fun shouldSkipVideoDetailEntryPlayerPrepare(
+    hasMountedStateHolder: Boolean,
+    reuseAtEntry: Boolean,
+): Boolean = hasMountedStateHolder || reuseAtEntry
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /** 详情接管前由入场协程持有新实例；返回或切走当前路由时释放尚未交接的实例。 */
 @Composable
 internal fun rememberVideoDetailEntryPlayer(
@@ -124,6 +141,7 @@ internal fun rememberVideoDetailEntryPlayer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         startVideoEntryMetadata(this, bvid, cid)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -136,6 +154,9 @@ internal fun rememberVideoDetailEntryPlayer(
 =======
         startVideoEntryMetadata(this, bvid, cid)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        startVideoEntryMetadata(this, bvid, cid)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val pending = prepareVideoDetailPlayer(context)
         try {
             // 构造期间页面可能已被覆盖，等会话重新可用再创建完整详情。

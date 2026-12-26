@@ -57,12 +57,18 @@ internal class DataSaverState private constructor(context: Context) {
             if (network == defaultNetwork) {
                 this@DataSaverState.capabilities = capabilities
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 com.android.purebilibili.core.util.NetworkQualityGuard.updateNetworkCapabilities(
                     networkKey = network,
                     linkDownstreamBandwidthKbps = capabilities.linkDownstreamBandwidthKbps,
                 )
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 publish()
             }
         }
@@ -72,9 +78,13 @@ internal class DataSaverState private constructor(context: Context) {
                 defaultNetwork = null
                 capabilities = null
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 com.android.purebilibili.core.util.NetworkQualityGuard.onNetworkLost()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                com.android.purebilibili.core.util.NetworkQualityGuard.onNetworkLost()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 publish()
             }
         }
@@ -83,12 +93,18 @@ internal class DataSaverState private constructor(context: Context) {
     init {
         // 与应用同寿命；所有回调统一在主线程，不为每张图片注册监听器。
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         com.android.purebilibili.core.util.NetworkQualityGuard.updateNetworkCapabilities(
             networkKey = defaultNetwork,
             linkDownstreamBandwidthKbps = capabilities?.linkDownstreamBandwidthKbps,
         )
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         preferences.registerOnSharedPreferenceChangeListener(preferenceListener)
         connectivity.registerDefaultNetworkCallback(networkCallback, handler)
     }

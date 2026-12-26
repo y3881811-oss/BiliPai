@@ -20,6 +20,10 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.semantics.stateDescription
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -276,6 +280,46 @@ internal fun PlayerControlPlayPauseAction(
 }
 
 @Composable
+<<<<<<< HEAD
+=======
+internal fun PlayerControlMuteAction(
+    isMuted: Boolean,
+    description: String,
+    stateText: String,
+    width: Dp,
+    height: Dp,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    iconSize: Dp = 20.dp,
+) {
+    val glass = com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled
+    PlayerControlGlassDock(
+        enabled = true,
+        modifier = modifier.then(if (glass) Modifier.size(PlayerGlassIconButtonSize) else Modifier.width(width).height(height)),
+        shape = if (glass) androidx.compose.foundation.shape.CircleShape else RoundedCornerShape(8.dp),
+    ) {
+        AppExactTouchTargets {
+            Box(
+                modifier = Modifier.fillMaxSize().semantics {
+                    contentDescription = description
+                    stateDescription = stateText
+                    selected = isMuted
+                }.appCombinedClickable(role = Role.Button, onClick = appActionWithFeedback(onClick)),
+                contentAlignment = Alignment.Center,
+            ) {
+                com.android.purebilibili.core.ui.components.AppMorphingMuteIcon(
+                    isMuted = isMuted,
+                    contentDescription = null,
+                    tint = if (isMuted) com.android.purebilibili.core.ui.AppContentColors.accent() else Color.White,
+                    modifier = Modifier.size(iconSize),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun PlayerControlTextAction(
     text: String,
     onClick: () -> Unit,

@@ -26,7 +26,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
+=======
+import androidx.compose.foundation.layout.navigationBars
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -100,6 +104,10 @@ import com.android.purebilibili.core.store.navigation.PhoneDockPlacement
 import com.android.purebilibili.core.ui.AppActionHaptics
 import com.android.purebilibili.core.ui.AppContentColors
 import com.android.purebilibili.core.ui.AppHapticScene
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.AppSurfaceTokens
 import com.android.purebilibili.core.ui.ContainerLevel
@@ -148,6 +156,7 @@ import top.yukonga.miuix.kmp.blur.Backdrop
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.extended.Search
 =======
 import com.android.purebilibili.core.ui.toCachedImageVector
@@ -157,6 +166,10 @@ import top.yukonga.miuix.kmp.icon.symbol.Search
 import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.symbol.Search
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.toCachedImageVector
+import top.yukonga.miuix.kmp.icon.symbol.Search
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 
 internal val VerticalPhoneDockEdgePadding = 8.dp
@@ -431,6 +444,7 @@ internal fun VerticalPhoneDock(
         hasUiSkinDecoration = uiSkinDecoration != null,
     )
 
+<<<<<<< HEAD
     val shellShape: Shape = if (
         glassBackdrop != null ||
         iconStyle == SharedFloatingBottomBarIconStyle.MIUIX ||
@@ -439,6 +453,12 @@ internal fun VerticalPhoneDock(
         CircleShape
     } else {
         AppShapes.container(ContainerLevel.Floating)
+=======
+    val shellShape: Shape = when {
+        glassBackdrop != null -> GlassCapsuleShape
+        iconStyle == SharedFloatingBottomBarIconStyle.MIUIX || !expanded -> CircleShape
+        else -> AppShapes.container(ContainerLevel.Floating)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     val selection = rememberFloatingBottomBarSelectionColors(
@@ -506,6 +526,7 @@ internal fun VerticalPhoneDock(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             glassMorph -> glassDockHorizontalMorphSpring(true, dockMotionStyle, expanding = expanded)
             expanded -> expandCollapseSpec
             else -> shrinkCollapseSpec
@@ -517,6 +538,8 @@ internal fun VerticalPhoneDock(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             glassMorph -> glassDockHorizontalMorphSpring(
                 true,
                 dockMotionStyle,
@@ -530,6 +553,7 @@ internal fun VerticalPhoneDock(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -537,6 +561,8 @@ internal fun VerticalPhoneDock(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         label = "vertical-dock-collapse",
     )
     val playbackPresence = rememberLinkedDockPlaybackPresence(
@@ -558,6 +584,7 @@ internal fun VerticalPhoneDock(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             glassDockHorizontalMorphSpring(glassMorph, dockMotionStyle, expanding = expandSearchField)
         } else snap(),
 =======
@@ -567,6 +594,8 @@ internal fun VerticalPhoneDock(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             glassDockHorizontalMorphSpring(
                 glassMorph,
                 dockMotionStyle,
@@ -578,6 +607,7 @@ internal fun VerticalPhoneDock(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -585,6 +615,8 @@ internal fun VerticalPhoneDock(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         label = "vertical-dock-search-width",
     )
     val searchFieldProgress = remember(searchWidthProgress) { { searchWidthProgress.value.coerceIn(0f, 1f) } }
@@ -600,6 +632,7 @@ internal fun VerticalPhoneDock(
     val expandLabel = stringResource(R.string.vertical_dock_expand)
     val shellPressProgress = remember { mutableStateOf<(() -> Float)?>(null) }
     val dockScope = rememberCoroutineScope()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -630,6 +663,13 @@ internal fun VerticalPhoneDock(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val globalDragFeedbackEnabled = LocalAppThemeConfig.current.globalDragFeedbackEnabled
+    val dragHighlight = if (glassBackdrop != null && animate) {
+        remember(dockScope) { InteractiveHighlight(dockScope, pressProgressProvider = { 0f }, continuousCorners = true) }
+    } else null
+    val dragShift = if (dragHighlight != null && globalDragFeedbackEnabled) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         Modifier.graphicsLayer {
             translationX = resolveDockDragTranslationPx(
                 crossAxisExtentPx = dockWidth.toPx(),
@@ -650,7 +690,11 @@ internal fun VerticalPhoneDock(
         modifier = modifier
             .fillMaxWidth()
             .windowInsetsPadding(protectedEdges)
+<<<<<<< HEAD
             .windowInsetsPadding(WindowInsets.navigationBarsIgnoringVisibility.only(WindowInsetsSides.Bottom))
+=======
+            .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .then(
                 if (shouldLinkedDockAvoidIme(phase, isTopLevelDestination)) {
                     Modifier.windowInsetsPadding(WindowInsets.ime.only(WindowInsetsSides.Bottom))
@@ -1104,6 +1148,7 @@ private fun VerticalDockAnchorButton(
                             ?: if (iconStyle == SharedFloatingBottomBarIconStyle.MIUIX) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 MiuixIcons.Search
 =======
                                 MiuixIcons.Symbol.Search.toCachedImageVector()
@@ -1111,6 +1156,9 @@ private fun VerticalDockAnchorButton(
 =======
                                 MiuixIcons.Symbol.Search.toCachedImageVector()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                MiuixIcons.Symbol.Search.toCachedImageVector()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             } else {
                                 Icons.Outlined.Search
                             },
@@ -1187,7 +1235,11 @@ private fun VerticalDockEntries(
         indicatorSlotExtentDp = indicatorHeight.value,
     )
     val indicatorShape: Shape = if (glassBackdrop != null) {
+<<<<<<< HEAD
         CircleShape
+=======
+        GlassCapsuleShape
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     } else {
         RoundedCornerShape(indicatorCornerRadiusDp.dp)
     }
@@ -1323,6 +1375,7 @@ private fun VerticalDockEntries(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val dragActive = interactive && gravityGate.active && selectedIndex >= 0 && entryCount > 1
 =======
     // 功能拖动在可见且页面活跃时保持可用，不因分屏失焦失效；装饰性分页跟随仍遵守窗口焦点。
@@ -1340,6 +1393,10 @@ private fun VerticalDockEntries(
     // 功能拖动在可见且页面活跃时保持可用，不因分屏失焦失效；装饰性分页跟随仍遵守窗口焦点。
     val dragActive = interactive && gravityGate.interactiveVisible && selectedIndex >= 0 && entryCount > 1
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    // 功能拖动在可见且页面活跃时保持可用，不因分屏失焦失效；装饰性分页跟随仍遵守窗口焦点。
+    val dragActive = interactive && gravityGate.interactiveVisible && selectedIndex >= 0 && entryCount > 1
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val indicatorDrag = if (dragActive) {
         indicator.verticalModifier
     } else {
@@ -1373,6 +1430,7 @@ private fun VerticalDockEntries(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val pagerEffectsEnabled = isLiquidGlassMode && animate && dragActive
 =======
     val pagerEffectsEnabled = isLiquidGlassMode && animate && interactive && gravityGate.active && selectedIndex >= 0 && entryCount > 1
@@ -1386,6 +1444,9 @@ private fun VerticalDockEntries(
 =======
     val pagerEffectsEnabled = isLiquidGlassMode && animate && interactive && gravityGate.active && selectedIndex >= 0 && entryCount > 1
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val pagerEffectsEnabled = isLiquidGlassMode && animate && interactive && gravityGate.active && selectedIndex >= 0 && entryCount > 1
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     LaunchedEffect(indicator, lastIndex, pagerEffectsEnabled) {
         var previousPagerPosition: Float? = null
         var pagerBloomActive = false
@@ -1592,6 +1653,7 @@ private fun VerticalDockEntries(
                     ?: if (iconStyle == SharedFloatingBottomBarIconStyle.MIUIX) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         MiuixIcons.Search
 =======
                         MiuixIcons.Symbol.Search.toCachedImageVector()
@@ -1599,6 +1661,9 @@ private fun VerticalDockEntries(
 =======
                         MiuixIcons.Symbol.Search.toCachedImageVector()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        MiuixIcons.Symbol.Search.toCachedImageVector()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     } else {
                         Icons.Outlined.Search
                     }

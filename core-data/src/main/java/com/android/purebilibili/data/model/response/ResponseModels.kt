@@ -257,6 +257,7 @@ data class ReplyItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Transient val localCommentBlocked: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -269,6 +270,9 @@ data class ReplyItem(
 =======
     @Transient val localCommentBlocked: Boolean = false,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    @Transient val localCommentBlocked: Boolean = false,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 )
 
 //  UP主操作信息
@@ -683,7 +687,13 @@ data class ReplyPicture(
     @SerialName("img_src") val imgSrc: String = "",
     @SerialName("img_width") val imgWidth: Int = 0,
     @SerialName("img_height") val imgHeight: Int = 0,
+<<<<<<< HEAD
     @SerialName("img_size") val imgSize: Float = 0f
+=======
+    @SerialName("img_size") val imgSize: Float = 0f,
+    @SerialName("top_right_icon") val topRightIcon: String = "",
+    @SerialName("play_gif_thumbnail") val playGifThumbnail: Boolean = false,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 )
 
 @Serializable

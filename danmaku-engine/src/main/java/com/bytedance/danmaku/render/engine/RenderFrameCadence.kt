@@ -4,6 +4,7 @@ package com.bytedance.danmaku.render.engine
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -71,6 +72,8 @@ internal class RenderFrameCadence {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /** 以目标时间线选取 VSync。保留小数余量，90Hz 上的 60fps 不会退成每两帧一次。 */
 internal class RenderFrameCadence {
     private var lastFrameNs = Long.MIN_VALUE
@@ -108,6 +111,7 @@ internal class RenderFrameCadence {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -115,5 +119,7 @@ internal class RenderFrameCadence {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 }

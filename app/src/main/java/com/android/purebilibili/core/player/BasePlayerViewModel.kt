@@ -155,7 +155,11 @@ abstract class BasePlayerViewModel : ViewModel() {
     internal fun restoreSponsorMutedVolume() {
         val mute = sponsorMute ?: return
         sponsorMute = null
+<<<<<<< HEAD
         mute.player.volume = mute.originalVolume
+=======
+        mute.player.volume = PlayerVolumeController.resolveRestoredVolume(mute.originalVolume)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     protected fun resetSponsorState() {

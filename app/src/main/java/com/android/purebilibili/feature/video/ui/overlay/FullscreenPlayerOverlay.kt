@@ -5,6 +5,7 @@ package com.android.purebilibili.feature.video.ui.overlay
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.ui.components.PlayerFeedbackNumber
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -17,6 +18,9 @@ import com.android.purebilibili.feature.video.ui.components.PlayerFeedbackNumber
 =======
 import com.android.purebilibili.feature.video.ui.components.PlayerFeedbackNumber
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.feature.video.ui.components.PlayerFeedbackNumber
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.AppContentColors
@@ -31,6 +35,7 @@ import com.android.purebilibili.feature.video.player.MiniPlayerManager
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.player.rememberPlayerKeyboardFocusRequester
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -43,6 +48,9 @@ import com.android.purebilibili.feature.video.player.rememberPlayerKeyboardFocus
 =======
 import com.android.purebilibili.feature.video.player.rememberPlayerKeyboardFocusRequester
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.feature.video.player.rememberPlayerKeyboardFocusRequester
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.feature.video.ui.section.isInSeekCancelEscapeZone
 import com.android.purebilibili.feature.video.ui.section.resolveHorizontalSeekDeltaMs
 import com.android.purebilibili.feature.video.ui.section.rebindPlayerSurfaceIfNeeded
@@ -98,6 +106,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.focus.FocusRequester
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -107,6 +116,8 @@ import androidx.compose.ui.focus.FocusRequester
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -157,6 +168,7 @@ import com.android.purebilibili.feature.video.ui.section.shouldIgnoreVideoPlayer
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -164,10 +176,13 @@ import com.android.purebilibili.feature.video.ui.section.shouldIgnoreVideoPlayer
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.feature.video.ui.section.DANMAKU_DURATION_READY_WAIT_INTERVAL_MS
 import com.android.purebilibili.feature.video.ui.section.DANMAKU_DURATION_READY_WAIT_MAX_MS
 import com.android.purebilibili.feature.video.ui.section.resolveDanmakuDurationHintMs
 import com.android.purebilibili.feature.video.ui.section.shouldWaitForDanmakuDuration
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -178,6 +193,8 @@ import com.android.purebilibili.feature.video.ui.section.shouldWaitForDanmakuDur
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.media3.common.Player
 import androidx.media3.ui.PlayerView
 import com.android.purebilibili.core.util.FormatUtils
@@ -365,6 +382,7 @@ private fun FullscreenPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val rootFocusRequester = remember { FocusRequester() }
     val inputDevicePolicy = com.android.purebilibili.core.ui.adaptive.resolveInputDevicePolicy(
         com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo.current,
@@ -377,6 +395,8 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     // Tabletop 姿态：画面限在铰链上屏，控制条自然落在下屏；非 tabletop 返回 null 走整窗布局。
     val appWindowAdaptiveInfo = com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo.current
     val latestDisplayContext by rememberUpdatedState(appWindowAdaptiveInfo.displayContext)
@@ -385,6 +405,7 @@ private fun FullscreenPlayerOverlayContent(
         ?.takeIf { it.frame.player === player }
     val waitingForLandscape = fullscreenExpansion != null &&
         configuration.orientation != Configuration.ORIENTATION_LANDSCAPE
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -408,11 +429,14 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val visualWorkActive = com.android.purebilibili.core.ui.rememberVisualWorkActive()
     val rootFocusRequester = rememberPlayerKeyboardFocusRequester(
         shouldRequestFocus = visualWorkActive && !waitingForLandscape,
     )
     val tabletopLayoutPolicy = fullscreenTabletopLayout(appWindowAdaptiveInfo, configuration, density.density)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -423,6 +447,8 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val scope = rememberCoroutineScope()
     var playerViewRef by remember { mutableStateOf<PlayerView?>(null) }
     val latestPlayerView by rememberUpdatedState(playerViewRef)
@@ -449,6 +475,7 @@ private fun FullscreenPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     }.collectAsStateWithLifecycle<DanmakuSettings?>(initialValue = null)
 =======
 =======
@@ -457,10 +484,13 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }.collectAsStateWithLifecycle<DanmakuSettings?>(
         initialValue = com.android.purebilibili.core.store.danmaku.DanmakuSettingsStore
             .getCachedDanmakuSettings(danmakuScope)
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -471,6 +501,8 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val danmakuSettings = loadedDanmakuSettings ?: DanmakuSettings()
     val danmakuSettingsLoaded = loadedDanmakuSettings != null
     val danmakuEnabled = loadedDanmakuSettings?.enabled == true
@@ -539,6 +571,7 @@ private fun FullscreenPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             try {
                 Settings.System.getInt(context.contentResolver, Settings.System.SCREEN_BRIGHTNESS) / 255f
             } catch (e: Exception) { 0.5f }
@@ -562,6 +595,10 @@ private fun FullscreenPlayerOverlayContent(
             com.android.purebilibili.core.util.SystemBrightnessController
                 .readSystemBrightnessFraction(context)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            com.android.purebilibili.core.util.SystemBrightnessController
+                .readSystemBrightnessFraction(context)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
 
@@ -714,8 +751,13 @@ private fun FullscreenPlayerOverlayContent(
                 AppWindowSystemUiController.requestDesktopFullscreen(activity, enter = false)
             }
 
+<<<<<<< HEAD
             // 取消屏幕常亮
             window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+=======
+            // 取消屏幕常亮（若无其他活跃播放租约）
+            com.android.purebilibili.feature.video.screen.AppWindowKeepScreenOnCoordinator.clearIfIdle(window)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
     }
 
@@ -727,6 +769,7 @@ private fun FullscreenPlayerOverlayContent(
         )
     }
 
+<<<<<<< HEAD
     DisposableEffect(context, keepFullscreenPlaybackAwake) {
         val hostWindow = context.findHostActivity()?.window
         if (keepFullscreenPlaybackAwake) {
@@ -740,6 +783,12 @@ private fun FullscreenPlayerOverlayContent(
             }
         }
     }
+=======
+    com.android.purebilibili.feature.video.screen.WindowKeepScreenOnEffect(
+        window = context.findHostActivity()?.window,
+        keepAwake = keepFullscreenPlaybackAwake,
+    )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     val progressSamplingActive = rememberPlayerProgressSamplingActive()
     val needsProgressTicks = showControls || gestureMode == FullscreenGestureMode.Seek ||
@@ -818,6 +867,7 @@ private fun FullscreenPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     LaunchedEffect(rootFocusRequester, inputDevicePolicy.enableKeyboardNavigation, waitingForLandscape) {
         if (inputDevicePolicy.enableKeyboardNavigation && !waitingForLandscape) {
             runCatching { rootFocusRequester.requestFocus() }
@@ -831,6 +881,8 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     // 横屏布局就绪前让点击时的小窗画面承接系统旋转。
     if (waitingForLandscape) return
 
@@ -920,11 +972,15 @@ private fun FullscreenPlayerOverlayContent(
                     }
                 }
                 com.android.purebilibili.core.input.gamepad.GamepadPlayerAction.ToggleMute -> {
+<<<<<<< HEAD
                     audioManager.adjustStreamVolume(
                         AudioManager.STREAM_MUSIC,
                         AudioManager.ADJUST_TOGGLE_MUTE,
                         AudioManager.FLAG_SHOW_UI,
                     )
+=======
+                    com.android.purebilibili.core.player.PlayerVolumeController.toggleMuted(targetPlayer)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 }
                 com.android.purebilibili.core.input.gamepad.GamepadPlayerAction.ToggleDanmaku -> {
                     val newValue = !latestGamepadDanmakuEnabled
@@ -990,6 +1046,7 @@ private fun FullscreenPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     shortcutsEnabled = inputDevicePolicy.enableKeyboardNavigation &&
                         (gesturesEnabled || event.key == Key.Escape),
 =======
@@ -1004,6 +1061,9 @@ private fun FullscreenPlayerOverlayContent(
 =======
                     shortcutsEnabled = gesturesEnabled || event.key == Key.Escape,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    shortcutsEnabled = gesturesEnabled || event.key == Key.Escape,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 )
                 when (action) {
                     FullscreenKeyboardAction.PlayPause -> {
@@ -1036,12 +1096,16 @@ private fun FullscreenPlayerOverlayContent(
                         true
                     }
                     FullscreenKeyboardAction.ToggleMute -> {
+<<<<<<< HEAD
                         val currentVolume = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
                         if (currentVolume > 0) {
                             audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, 0, AudioManager.FLAG_SHOW_UI)
                         } else {
                             audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, maxVolume / 3, AudioManager.FLAG_SHOW_UI)
                         }
+=======
+                        com.android.purebilibili.core.player.PlayerVolumeController.toggleMuted(player)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         true
                     }
                     FullscreenKeyboardAction.ToggleDanmaku -> {
@@ -1060,6 +1124,7 @@ private fun FullscreenPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .focusable(enabled = inputDevicePolicy.enableKeyboardNavigation)
 =======
             .focusable()
@@ -1073,6 +1138,9 @@ private fun FullscreenPlayerOverlayContent(
 =======
             .focusable()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            .focusable()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .semantics {
                 contentDescription = context.getString(R.string.vp_ov_fs_player_desc)
                 stateDescription = context.getString(if (isPlaying) R.string.vp_ov_state_playing else R.string.vp_ov_state_paused)
@@ -1167,6 +1235,7 @@ private fun FullscreenPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 var dragGestureActive = false
 =======
 =======
@@ -1175,10 +1244,13 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val minDragThreshold = 20.dp.toPx()
                 var dragGestureActive = false
                 var dragStartX = 0f
                 var startBrightness = currentBrightness
+<<<<<<< HEAD
                 var startVolumeStep = 0
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1190,6 +1262,11 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                var lastAppliedBrightness = -1f
+                var startVolumeStep = 0
+                var lastAppliedVolumeStep = -1
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
                 detectEdgeSafeDragGestures(
                     shouldIgnoreStart = { downOffset ->
@@ -1215,6 +1292,7 @@ private fun FullscreenPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
                         showControls = true
 =======
@@ -1229,11 +1307,15 @@ private fun FullscreenPlayerOverlayContent(
 =======
                         dragStartX = offset.x
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        dragStartX = offset.x
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         lastInteractionTime = System.currentTimeMillis()
                         dragDelta = 0f
                         dragVerticalDelta = 0f
                         swipeExitAccumulatedY = 0f
                         seekCancelPending = false
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1272,6 +1354,12 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
                         startBrightness = currentBrightness
                         startVolumeStep = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
+=======
+                        startBrightness = currentBrightness
+                        lastAppliedBrightness = currentBrightness
+                        startVolumeStep = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
+                        lastAppliedVolumeStep = startVolumeStep
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         val startPosition = player?.currentPosition?.coerceAtLeast(0L) ?: currentPosition
                         seekPreviewPosition = startPosition
                         gestureSeekStartPosition = startPosition
@@ -1286,6 +1374,7 @@ private fun FullscreenPlayerOverlayContent(
                             } else {
                                 swipeExitAccumulatedY > exitThresholdPx
                             }
+<<<<<<< HEAD
                         if (triggeredExit) {
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1297,6 +1386,18 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        if (gestureMode == FullscreenGestureMode.Brightness &&
+                            playerInteractionSettings.setSystemBrightnessEnabled
+                        ) {
+                            val finalBrightness = currentBrightness.coerceIn(0f, 1f)
+                            scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                                com.android.purebilibili.core.util.SystemBrightnessController
+                                    .writeSystemBrightnessFraction(context, finalBrightness)
+                            }
+                        }
+                        if (triggeredExit) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             haptic.performHapticFeedback(
                                 androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress
                             )
@@ -1327,6 +1428,7 @@ private fun FullscreenPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         seekCancelPending = false
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1339,10 +1441,14 @@ private fun FullscreenPlayerOverlayContent(
 =======
                         seekCancelPending = false
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        seekCancelPending = false
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     },
                     onDrag = { change, dragAmount ->
                         if (!dragGestureActive) return@detectEdgeSafeDragGestures
                         change.consume()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1357,12 +1463,15 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         dragDelta += dragAmount.x
                         dragVerticalDelta += dragAmount.y
                         if (gestureMode == FullscreenGestureMode.None) {
                             if (kotlin.math.hypot(dragDelta, dragVerticalDelta) < minDragThreshold) {
                                 return@detectEdgeSafeDragGestures
                             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1373,11 +1482,14 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             if (shouldEngageHorizontalPlayerSeek(dragDelta, dragVerticalDelta)) {
                                 gestureMode = FullscreenGestureMode.Seek
                                 seekSceneHaptic.performHapticFeedback(
                                     androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove
                                 )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1399,6 +1511,8 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             } else {
                                 val allowLevelGestures = playerInteractionSettings.slideVolumeBrightnessEnabled
                                 gestureMode = when {
@@ -1411,6 +1525,10 @@ private fun FullscreenPlayerOverlayContent(
                                         FullscreenGestureMode.Volume
                                     }
                                     dragStartX in (screenWidth * 0.3f)..(screenWidth * 0.7f) &&
+<<<<<<< HEAD
+=======
+                                        playerInteractionSettings.centerSwipeToFullscreenEnabled &&
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                         abs(dragVerticalDelta) >= 1f &&
                                         abs(dragVerticalDelta) > abs(dragDelta) * 1.2f -> {
                                         swipeExitAccumulatedY = dragVerticalDelta
@@ -1425,6 +1543,7 @@ private fun FullscreenPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1432,11 +1551,14 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         } else if (gestureMode == FullscreenGestureMode.SwipeToExit) {
                             swipeExitAccumulatedY += dragAmount.y
                         }
                         when (gestureMode) {
                             FullscreenGestureMode.Brightness -> {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1476,15 +1598,29 @@ private fun FullscreenPlayerOverlayContent(
                                 if (abs(newBrightness - gestureValue) > 0.02f) {
                                     gestureValue = newBrightness
                                     currentBrightness = newBrightness
+=======
+                                val deltaPercent = -dragVerticalDelta / screenHeight.coerceAtLeast(1f) *
+                                    playerInteractionSettings.gestureSensitivity
+                                val newBrightness = (startBrightness + deltaPercent).coerceIn(0f, 1f)
+                                gestureValue = newBrightness
+                                currentBrightness = newBrightness
+                                if (com.android.purebilibili.feature.video.ui.section
+                                        .shouldApplyGestureBrightnessUpdate(newBrightness, lastAppliedBrightness)
+                                ) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     context.findHostActivity()?.window?.let { window ->
                                         val params = window.attributes
                                         params.screenBrightness = newBrightness
                                         window.attributes = params
                                     }
+<<<<<<< HEAD
                                     if (playerInteractionSettings.setSystemBrightnessEnabled) {
                                         com.android.purebilibili.core.util.SystemBrightnessController
                                             .writeSystemBrightnessFraction(context, newBrightness)
                                     }
+=======
+                                    lastAppliedBrightness = newBrightness
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 }
                             }
                             FullscreenGestureMode.Volume -> {
@@ -1493,6 +1629,7 @@ private fun FullscreenPlayerOverlayContent(
                                 val startPercent = if (maxVolume > 0) startVolumeStep.toFloat() / maxVolume else 0f
                                 val newPercent = (startPercent + deltaPercent).coerceIn(0f, 1f)
                                 val targetStep = kotlin.math.round(newPercent * maxVolume).toInt().coerceIn(0, maxVolume)
+<<<<<<< HEAD
                                 audioManager.setStreamVolume(
                                     AudioManager.STREAM_MUSIC,
                                     targetStep,
@@ -1509,6 +1646,17 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                if (targetStep != lastAppliedVolumeStep) {
+                                    audioManager.setStreamVolume(
+                                        AudioManager.STREAM_MUSIC,
+                                        targetStep,
+                                        0
+                                    )
+                                    lastAppliedVolumeStep = targetStep
+                                }
+                                gestureValue = newPercent
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             }
                             FullscreenGestureMode.Seek -> {
                                 val seekDelta = resolveHorizontalSeekDeltaMs(
@@ -1636,6 +1784,7 @@ private fun FullscreenPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 // 等待播放器 duration 可用后再加载弹幕，启用 Protobuf API
                 var durationMs = player?.duration ?: 0L
                 var retries = 0
@@ -1650,6 +1799,8 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val metadataDurationMs = miniPlayerManager.cachedUiState
                     ?.info
                     ?.pages
@@ -1678,6 +1829,7 @@ private fun FullscreenPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1685,6 +1837,8 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 }
 
                 danmakuManager.loadDanmaku(
@@ -2007,6 +2161,7 @@ private fun FullscreenPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         applyPlaybackButtonUserAction(
                                             player = it,
                                             isShowingPauseIcon = isPlaying
@@ -2017,11 +2172,14 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                         applyPlaybackButtonUserAction(player = it)
                                         isPlaying = resolveOverlayPlaybackButtonPlayingState(
                                             isPlaying = it.isPlaying,
                                             playWhenReady = it.playWhenReady,
                                             playbackState = it.playbackState,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2032,6 +2190,8 @@ private fun FullscreenPlayerOverlayContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                         )
                                     }
                                 },
@@ -2445,6 +2605,7 @@ private fun GestureIndicator(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppText(
                     "${FormatUtils.formatDuration(((seekTime ?: 0) / 1000).toInt())} / ${FormatUtils.formatDuration((duration / 1000).toInt())}",
 =======
@@ -2467,6 +2628,11 @@ private fun GestureIndicator(
                     value = (seekTime ?: 0L) / 1000L,
                     text = "${FormatUtils.formatDuration(((seekTime ?: 0) / 1000).toInt())} / ${FormatUtils.formatDuration((duration / 1000).toInt())}",
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                PlayerFeedbackNumber(
+                    value = (seekTime ?: 0L) / 1000L,
+                    text = "${FormatUtils.formatDuration(((seekTime ?: 0) / 1000).toInt())} / ${FormatUtils.formatDuration((duration / 1000).toInt())}",
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     color = Color.White,
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
@@ -2542,6 +2708,7 @@ private fun formatCurrentClock(): String =
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2551,6 +2718,8 @@ private fun formatCurrentClock(): String =
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 private fun fullscreenTabletopLayout(
     appWindowAdaptiveInfo: com.android.purebilibili.core.util.AppWindowAdaptiveInfo,
@@ -2569,6 +2738,7 @@ private fun fullscreenTabletopLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2578,3 +2748,5 @@ private fun fullscreenTabletopLayout(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b

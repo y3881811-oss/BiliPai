@@ -16,7 +16,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+<<<<<<< HEAD
 import androidx.compose.foundation.shape.RoundedCornerShape
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -164,7 +167,11 @@ fun GlassVerticalTrackControl(
         motionEnabled = decision.motionEnabled,
     )
     val totalHeightDp = with(density) { geometry.totalTrackWidthPx.toDp() }
+<<<<<<< HEAD
     val dockShape = RoundedCornerShape(dockWidth / 2)
+=======
+    val dockShape = GlassCapsuleShape
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val indicatorWidthPx = with(density) { indicatorWidth.toPx() }
     val indicatorHeightPx = with(density) { indicatorHeight.toPx() }
     val dockWidthPx = with(density) { dockWidth.toPx() }

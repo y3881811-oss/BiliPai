@@ -15,9 +15,13 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.runtime.Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.DisposableEffect
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.runtime.DisposableEffect
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
@@ -28,6 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -44,16 +49,24 @@ import com.android.purebilibili.core.ui.AppContentColors
 =======
 import com.android.purebilibili.core.ui.AppContentColors
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.AppContentColors
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppIconButton
 import com.android.purebilibili.core.ui.components.AppSurface
 import com.android.purebilibili.core.ui.motion.continuityTween
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.ui.section.LocalPlayerFeedbackCapture
 import com.android.purebilibili.feature.video.ui.section.playerBackdropRecordingAllowed
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.feature.video.ui.section.LocalPlayerFeedbackCapture
+import com.android.purebilibili.feature.video.ui.section.playerBackdropRecordingAllowed
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 
@@ -79,10 +92,14 @@ internal fun CenterPlaybackControl(
     loading: Boolean = false,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     val glass = LocalAppThemeConfig.current.liquidGlassEnabled
 =======
     val glassEnabled = LocalAppThemeConfig.current.playerGlassEnabled
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val glassEnabled = LocalAppThemeConfig.current.playerGlassEnabled
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     // Inline chrome also covers the status-bar backdrop; that band is not part of the video viewport.
     Box(
         modifier = modifier.fillMaxSize().padding(top = viewportTopInset),
@@ -95,7 +112,10 @@ internal fun CenterPlaybackControl(
             exit = fadeOut(continuityTween(200)),
         ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val capture = LocalPlayerFeedbackCapture.current
             val backdropAllowed = glassEnabled && playerBackdropRecordingAllowed()
             if (backdropAllowed && capture != null) {
@@ -109,20 +129,29 @@ internal fun CenterPlaybackControl(
             } else null
             val glassSurfaceActive = glassEnabled && resolvedBackdrop != null
 
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             PlayerControlTouchBounds(height = diameter) {
                 PlayerControlGlassDock(
                     enabled = true,
                     shape = CircleShape,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     feedbackBackdrop = resolvedBackdrop,
                     minimumReadabilityScrimAlpha = 0.22f,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    feedbackBackdrop = resolvedBackdrop,
+                    minimumReadabilityScrimAlpha = 0.22f,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     modifier = Modifier.size(diameter),
                 ) {
                     AppSurface(
                         shape = CircleShape,
+<<<<<<< HEAD
 <<<<<<< HEAD
                         color = if (glass) Color.Transparent else Color.Black.copy(alpha = 0.38f),
                         border = if (glass) null else BorderStroke(1.dp, Color.White.copy(alpha = 0.18f)),
@@ -130,6 +159,10 @@ internal fun CenterPlaybackControl(
                         color = if (glassSurfaceActive) Color.Transparent else Color.Black.copy(alpha = 0.38f),
                         border = if (glassSurfaceActive) null else BorderStroke(1.dp, Color.White.copy(alpha = 0.18f)),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        color = if (glassSurfaceActive) Color.Transparent else Color.Black.copy(alpha = 0.38f),
+                        border = if (glassSurfaceActive) null else BorderStroke(1.dp, Color.White.copy(alpha = 0.18f)),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         modifier = Modifier.fillMaxSize(),
                     ) {
                         AppIconButton(
@@ -153,6 +186,7 @@ internal fun CenterPlaybackControl(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             tint = Color.White,
 =======
                             tint = AppContentColors.accent(),
@@ -166,6 +200,9 @@ internal fun CenterPlaybackControl(
 =======
                             tint = AppContentColors.accent(),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            tint = AppContentColors.accent(),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             size = 20.dp,
                             modifier = Modifier.align(Alignment.TopEnd).offset(x = 6.dp, y = (-6).dp),
                         )

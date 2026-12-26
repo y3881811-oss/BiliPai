@@ -167,11 +167,16 @@ internal fun miuixAmbientGradientBackground(
     val motionEnabled = LocalComponentMotionEnabled.current && !LocalSystemReduceMotion.current
     val pageActive = rememberVisualWorkActive() && LocalNavEntryContentVisible.current
 <<<<<<< HEAD
+<<<<<<< HEAD
     val animating = motionAllowed && motionEnabled && pageActive && inViewport && gradientVisible
 =======
     val containerSettled = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current
     val animating = motionAllowed && motionEnabled && pageActive && inViewport && gradientVisible && containerSettled
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val containerSettled = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current
+    val animating = motionAllowed && motionEnabled && pageActive && inViewport && gradientVisible && containerSettled
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     LaunchedEffect(animating) {
         if (!animating) return@LaunchedEffect
         val initialPhase = phase.floatValue
@@ -495,6 +500,11 @@ internal fun AboutCommunitySection(
     onTelegramClick: () -> Unit,
     onTelegramGroupClick: () -> Unit,
     onDisclaimerClick: () -> Unit,
+<<<<<<< HEAD
+=======
+    onTwitterClick: (() -> Unit)? = null,
+    onDonateClick: (() -> Unit)? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
@@ -512,6 +522,27 @@ internal fun AboutCommunitySection(
                 subtitle = stringResource(R.string.w16b_about_tg_group_sub),
                 onClick = onTelegramGroupClick,
             )
+<<<<<<< HEAD
+=======
+            if (onTwitterClick != null) {
+                val copy = settingsDestinationCopy(SettingsSearchTarget.TWITTER)
+                AppPreference(
+                    icon = com.android.purebilibili.core.ui.AppIcons.Twitter,
+                    title = copy.title,
+                    subtitle = copy.summary,
+                    onClick = onTwitterClick,
+                )
+            }
+            if (onDonateClick != null) {
+                val copy = settingsDestinationCopy(SettingsSearchTarget.DONATE)
+                AppPreference(
+                    icon = rememberSettingsSemanticIcon(SettingsIconRole.DONATE),
+                    title = copy.title,
+                    subtitle = copy.summary,
+                    onClick = onDonateClick,
+                )
+            }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             AppPreference(
                 icon = rememberSettingsSemanticIcon(SettingsIconRole.DISCLAIMER),
                 title = stringResource(R.string.w16b_about_terms),

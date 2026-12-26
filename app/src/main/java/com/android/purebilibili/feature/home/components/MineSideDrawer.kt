@@ -1,5 +1,9 @@
 package com.android.purebilibili.feature.home.components
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
@@ -28,7 +32,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+<<<<<<< HEAD
 import androidx.compose.ui.platform.LocalConfiguration
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -92,6 +99,7 @@ fun MineSideDrawer(
     skinBackgroundTint: Color? = null,
 ) {
     val scope = rememberCoroutineScope()
+<<<<<<< HEAD
     val configuration = LocalConfiguration.current
     val layoutPolicy = remember(configuration.screenWidthDp) {
         resolveMineSideDrawerLayoutPolicy(
@@ -102,6 +110,18 @@ fun MineSideDrawer(
     val drawerWidth = remember(configuration.screenWidthDp, layoutPolicy) {
         resolveMineSideDrawerWidthDp(
             screenWidthDp = configuration.screenWidthDp,
+=======
+    val windowWidthDp = com.android.purebilibili.core.util.LocalWindowSizeClass.current.widthDp.value.toInt()
+    val layoutPolicy = remember(windowWidthDp) {
+        resolveMineSideDrawerLayoutPolicy(
+            widthDp = windowWidthDp
+        )
+    }
+    // 侧边栏宽度自适应：中屏/大屏不再沿用手机上限 360dp
+    val drawerWidth = remember(windowWidthDp, layoutPolicy) {
+        resolveMineSideDrawerWidthDp(
+            screenWidthDp = windowWidthDp,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             policy = layoutPolicy
         ).dp
     }
@@ -169,7 +189,11 @@ fun MineSideDrawer(
     }
     val chevronColor = secondaryContentColor.copy(alpha = if (isDark) 0.92f else 0.84f)
 
+<<<<<<< HEAD
     val drawerShape = AppShapes.endRounded(layoutPolicy.drawerEdgeRadiusDp.dp)
+=======
+    val drawerShape = AppShapes.endRounded(layoutPolicy.drawerEdgeRadiusDp.dp).withGlassCorners(liquidGlassActive)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     // 使用 Surface 替代 ModalDrawerSheet 以绕过最小宽度限制 (240dp)
     AppSurface(

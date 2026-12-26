@@ -122,6 +122,7 @@ class MainActivityAppCompatContractTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             artworkWidthRatio in 0.64f..0.67f && artworkHeightRatio in 0.57f..0.60f,
             "BiliPai white TV and wordmark should stay large enough to read at launcher size"
         )
@@ -133,6 +134,8 @@ class MainActivityAppCompatContractTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             artworkWidthRatio in 0.52f..0.58f && artworkHeightRatio in 0.46f..0.52f,
             "BiliPai white TV and wordmark should fit inside Android's 66dp circular adaptive safe zone while remaining readable"
         )
@@ -142,11 +145,14 @@ class MainActivityAppCompatContractTest {
             "BiliPai white TV and wordmark should remain centered in the adaptive foreground"
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
 
@@ -592,6 +598,7 @@ class MainActivityAppCompatContractTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     .contains("@drawable/ic_launcher_blue_snow_maid_announcement_background"),
                 "$fileName should keep the announcement icon's white background"
 =======
@@ -606,6 +613,10 @@ class MainActivityAppCompatContractTest {
                     .contains("@drawable/ic_launcher_blue_snow_maid_announcement_background_light"),
                 "$fileName should keep the announcement icon's fixed light white background"
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    .contains("@drawable/ic_launcher_blue_snow_maid_announcement_background_light"),
+                "$fileName should keep the announcement icon's fixed light white background"
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             )
         }
         listOf(

@@ -157,6 +157,7 @@ internal fun LiquidGlassSavedPresets(modifier: Modifier = Modifier) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(enabled = !busy && name.isNotBlank(), onClick = {
 =======
                 AppDialogAction(enabled = !busy && name.isNotBlank(), onClick = {
@@ -170,6 +171,9 @@ internal fun LiquidGlassSavedPresets(modifier: Modifier = Modifier) {
 =======
                 AppDialogAction(enabled = !busy && name.isNotBlank(), onClick = {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppDialogAction(enabled = !busy && name.isNotBlank(), onClick = {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     val presetName = name.trim()
                     runOperation {
                         service.saveLiquidGlassProfile(presetName)
@@ -180,6 +184,7 @@ internal fun LiquidGlassSavedPresets(modifier: Modifier = Modifier) {
                 }) { AppText(if (busy) localizedString(R.string.w16b_saving, "正在保存") else localizedString(R.string.w11_save, "保存")) }
             },
             dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -197,6 +202,9 @@ internal fun LiquidGlassSavedPresets(modifier: Modifier = Modifier) {
 =======
                 AppDialogAction(enabled = !busy, onClick = { showSave = false }) { AppText(localizedString(R.string.w11_cancel, "取消")) }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppDialogAction(enabled = !busy, onClick = { showSave = false }) { AppText(localizedString(R.string.w11_cancel, "取消")) }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             },
         )
     }
@@ -220,6 +228,7 @@ internal fun LiquidGlassSavedPresets(modifier: Modifier = Modifier) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(enabled = !busy, onClick = { deleteTarget = null }) { AppText(localizedString(R.string.w11_cancel, "取消")) }
 =======
                 AppDialogAction(enabled = !busy, onClick = { deleteTarget = null }) { AppText(localizedString(R.string.w11_cancel, "取消")) }
@@ -233,6 +242,9 @@ internal fun LiquidGlassSavedPresets(modifier: Modifier = Modifier) {
 =======
                 AppDialogAction(enabled = !busy, onClick = { deleteTarget = null }) { AppText(localizedString(R.string.w11_cancel, "取消")) }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppDialogAction(enabled = !busy, onClick = { deleteTarget = null }) { AppText(localizedString(R.string.w11_cancel, "取消")) }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             },
         )
     }

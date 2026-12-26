@@ -61,6 +61,7 @@ internal fun HorizontalVideoCardFrame(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val requestedAspectRatio = coverAspectRatio ?: if (stacked) {
         com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
     } else {
@@ -92,6 +93,13 @@ internal fun HorizontalVideoCardFrame(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val effectiveAspectRatio = resolveHorizontalVideoCardAspectRatio(
+        explicitAspectRatio = coverAspectRatio,
+        globalAspectRatio = com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio(),
+        allowPortraitCover = allowPortraitCover,
+    )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val infoPadding = if (plainRow) 0.dp else if (compactPartition) 4.dp else HORIZONTAL_VIDEO_CARD_INFO_PADDING_DP.dp
 
     Box(modifier = modifier) {
@@ -177,6 +185,7 @@ internal fun HorizontalVideoCardFrame(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     resolvePlainHorizontalVideoCoverWidthDp(widthDp)
                         .dp.toPx().toInt().coerceAtMost(width - gap)
                 } else {
@@ -188,10 +197,13 @@ internal fun HorizontalVideoCardFrame(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     resolvePlainHorizontalVideoCoverWidthDp(widthDp, effectiveAspectRatio)
                         .dp.toPx().toInt().coerceAtMost(width - gap)
                 } else {
                     resolveHorizontalVideoCoverWidthDp(widthDp, effectiveAspectRatio)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -202,6 +214,8 @@ internal fun HorizontalVideoCardFrame(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         .dp.roundToPx().coerceAtMost(width - gap)
                 }
                 // 入口可进一步收窄横卡封面；竖排卡片不经过此处。

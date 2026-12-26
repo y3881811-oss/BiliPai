@@ -1,5 +1,9 @@
 package com.android.purebilibili.core.ui.components
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
@@ -202,7 +206,11 @@ fun AppLiquidGlassBackToTopButton(
                             Modifier.background(dockColor, CircleShape)
                         }
                     )
+<<<<<<< HEAD
                     .clip(CircleShape)
+=======
+                    .clip(if (glassActive) GlassCapsuleShape else CircleShape)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     .then(
                         if (draggable) {
                             Modifier.pointerInput(minOffsetX, maxOffsetX, minOffsetY, maxOffsetY, haptic) {

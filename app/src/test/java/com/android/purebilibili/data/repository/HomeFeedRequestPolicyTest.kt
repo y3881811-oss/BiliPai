@@ -32,6 +32,7 @@ class HomeFeedRequestPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("1", initial["column"])
         assertEquals("1", next["column"])
 =======
@@ -50,6 +51,10 @@ class HomeFeedRequestPolicyTest {
         assertEquals("4", initial["column"])
         assertEquals("4", next["column"])
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        assertEquals("4", initial["column"])
+        assertEquals("4", next["column"])
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertEquals("5", initial["flush"])
         assertEquals("8", next["flush"])
         assertEquals("124", next["ts"])
@@ -96,6 +101,7 @@ class HomeFeedRequestPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("android_i", initial["mobi_app"])
         assertEquals("phone", initial["device"])
         assertEquals("8430300", initial["build"])
@@ -108,12 +114,15 @@ class HomeFeedRequestPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertEquals("android_hd", initial["mobi_app"])
         assertEquals("pad", initial["device"])
         assertEquals("2001100", initial["build"])
         assertEquals("4", initial["column"])
         assertEquals("5", initial["flush"])
         assertNull(initial["window_size_type"])
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -124,12 +133,15 @@ class HomeFeedRequestPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertEquals("0", initial["idx"])
         assertEquals("true", initial["pull"])
         assertNull(initial["access_key"])
         assertEquals(AppSignUtils.ANDROID_HD_APP_KEY, initial["appkey"])
         assertNotNull(initial["sign"])
         assertEquals("1", next["idx"])
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -147,11 +159,15 @@ class HomeFeedRequestPolicyTest {
 =======
         assertEquals("true", next["pull"])
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        assertEquals("true", next["pull"])
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertEquals("test-token", next["access_key"])
         assertNotEquals(initial["sign"], next["sign"])
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -170,10 +186,14 @@ class HomeFeedRequestPolicyTest {
 =======
     fun bothMobileRoutesSendActualGridColumns() {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    fun bothMobileRoutesSendActualGridColumns() {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val phone = buildSignedHomePhoneFeedParams(
             idx = 3,
             accessToken = "test-token",
             platform = TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -201,11 +221,17 @@ class HomeFeedRequestPolicyTest {
             flush = HOME_FEED_FLUSH_PULL_UP,
             timestampSec = 123L,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            columns = 5,
+            flush = HOME_FEED_FLUSH_PULL_UP,
+            timestampSec = 123L,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
         val hd = buildSignedHomeHdCredentialFeedParams(
             pageIndex = 0,
             accessToken = null,
             timestampSec = 123L,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -223,6 +249,8 @@ class HomeFeedRequestPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             columns = 5,
         )
         assertEquals("4", phone["column"])
@@ -238,6 +266,7 @@ class HomeFeedRequestPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -245,6 +274,40 @@ class HomeFeedRequestPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    }
+
+    @Test
+    fun fourThreeCoverStyleAsksServerForFourThreeCovers() {
+        val phone = buildSignedHomePhoneFeedParams(
+            idx = 0,
+            accessToken = "test-token",
+            platform = TokenManager.ACCESS_TOKEN_PLATFORM_TV,
+            columns = 1,
+            timestampSec = 123L,
+            wideMobileCovers = false,
+        )
+        assertEquals("2", phone["column"])
+
+        val widePhone = buildSignedHomePhoneFeedParams(
+            idx = 0,
+            accessToken = "test-token",
+            platform = TokenManager.ACCESS_TOKEN_PLATFORM_TV,
+            columns = 1,
+            timestampSec = 123L,
+        )
+        assertEquals("1", widePhone["column"])
+
+        val hd = buildSignedHomeHdCredentialFeedParams(
+            pageIndex = 0,
+            accessToken = "test-token",
+            columns = 1,
+            timestampSec = 123L,
+        )
+        assertEquals("android_hd", hd["mobi_app"])
+        assertEquals("pad", hd["device"])
+        assertEquals("2001100", hd["build"])
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     @Test
@@ -257,6 +320,36 @@ class HomeFeedRequestPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun missingTokenNoticeDependsOnStoredCredentialPlatform() {
+        assertNull(resolveHomeFeedMissingTokenNotice(false, null, TokenManager.ACCESS_TOKEN_PLATFORM_TV))
+        assertNull(resolveHomeFeedMissingTokenNotice(true, "hd-token", TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID_HD))
+
+        val hdMissing = resolveHomeFeedMissingTokenNotice(true, "android-token", TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID)
+        assertNotNull(hdMissing)
+        assertTrue(hdMissing.contains("hd token") && !hdMissing.contains("手机token"))
+
+        for ((token, platform) in listOf(
+            "tv-token" to TokenManager.ACCESS_TOKEN_PLATFORM_TV,
+            null to TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID_HD,
+            " " to TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID_HD,
+            "unknown-token" to "unknown",
+        )) {
+            val notice = resolveHomeFeedMissingTokenNotice(true, token, platform)
+            assertNotNull(notice)
+            assertTrue(notice.contains("手机token") && notice.contains("hd token"))
+        }
+    }
+
+    @Test
+    fun mergedNoticesKeepFallbackAndHdTokenHintsOnce() {
+        assertEquals("a；b", mergeHomeFeedNotices("a", null, "b", "a"))
+        assertNull(mergeHomeFeedNotices(null, " "))
+    }
+
+    @Test
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun mergedFeedsDeduplicateAndKeepTheirActualSources() {
         val web = listOf(VideoItem(bvid = "shared"), VideoItem(bvid = "web"))
         val mobile = listOf(VideoItem(bvid = "phone"), VideoItem(bvid = "shared"))
@@ -322,6 +415,7 @@ class HomeFeedRequestPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -329,6 +423,8 @@ class HomeFeedRequestPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun mobileFeedCursorUsesLastCardIdx() {
         val mobile = listOf(
             VideoItem(id = 1797308814L, bvid = "BV1"),
@@ -348,6 +444,7 @@ class HomeFeedRequestPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -355,6 +452,8 @@ class HomeFeedRequestPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun orderedMergeHonorsUserOrderAndProducesMultiSourceFallbackNotice() {
         val merged = mergeOrderedHomeFeedResults(
             listOf(

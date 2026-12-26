@@ -22,6 +22,7 @@ import com.android.purebilibili.R
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.adaptive.AppHingePaneLayout
 =======
 import com.android.purebilibili.feature.video.ui.overlay.PlayerHingePaneLayout
@@ -35,6 +36,9 @@ import com.android.purebilibili.feature.video.ui.overlay.PlayerHingePaneLayout
 =======
 import com.android.purebilibili.feature.video.ui.overlay.PlayerHingePaneLayout
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.feature.video.ui.overlay.PlayerHingePaneLayout
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.util.AppFoldPosture
 import com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo
 
@@ -87,6 +91,7 @@ internal fun LiveRoomLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppHingePaneLayout(
 =======
             PlayerHingePaneLayout(
@@ -100,6 +105,9 @@ internal fun LiveRoomLayout(
 =======
             PlayerHingePaneLayout(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            PlayerHingePaneLayout(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 modifier = Modifier.fillMaxSize(),
                 primaryContent = {
                     Column(Modifier.fillMaxSize().focusGroup()) {

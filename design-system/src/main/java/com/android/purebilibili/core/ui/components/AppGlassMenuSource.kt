@@ -14,8 +14,15 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
+<<<<<<< HEAD
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+=======
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.unit.toSize
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 /** 记录实际触发控件，保留布局与指针命中，只在菜单形变期间接管其绘制。 */
 @Stable
@@ -23,11 +30,54 @@ class AppGlassMenuSource internal constructor(
     internal val enabled: Boolean,
     internal val layer: GraphicsLayer?,
 ) {
+<<<<<<< HEAD
     internal var bounds by mutableStateOf<Rect?>(null)
+=======
+    // 仅持有坐标引用，滚动期间不遍历坐标树也不回写快照状态；
+    // 仅在首次挂载或卸载时翻转 attached，保证菜单早于首帧布局展开时仍可被唤醒。
+    private var coordinates: LayoutCoordinates? = null
+    private var attached by mutableStateOf(false)
+
+    internal val bounds: Rect?
+        get() {
+            if (!attached) return null
+            val coords = coordinates?.takeIf { it.isAttached } ?: return null
+            return coords.boundsInWindow()
+        }
+
+    // 菜单定位与可用性按可见区域判断，回放完整图层时不能按裁切后的宽高缩放。
+    internal val returnBounds: Rect?
+        get() {
+            if (!attached) return null
+            val coords = coordinates?.takeIf { it.isAttached } ?: return null
+            val visibleBounds = coords.boundsInWindow()
+            val clipped = visibleBounds.size != coords.size.toSize()
+            return if (clipped && (!visibleBounds.isEmpty || !visible)) {
+                coords.boundsInWindow(clipBounds = false)
+            } else null
+        }
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val anchorBounds: Rect? get() = bounds
     internal var visible by mutableStateOf(true)
     internal var press: AppSingleChoicePopupPress? = null
     val isAvailable: Boolean get() = enabled && bounds?.isEmpty == false && layer?.isReleased == false
+<<<<<<< HEAD
+=======
+
+    internal fun updateCoordinates(coords: LayoutCoordinates) {
+        coordinates = coords
+        if (!attached) attached = true
+    }
+
+    internal fun clear() {
+        press?.cancel()
+        press = null
+        coordinates = null
+        attached = false
+        visible = true
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 @Composable
@@ -37,10 +87,14 @@ fun rememberAppGlassMenuSource(): AppGlassMenuSource {
     val source = remember(enabled, layer) { AppGlassMenuSource(enabled, layer) }
     DisposableEffect(source) {
         onDispose {
+<<<<<<< HEAD
             source.press?.cancel()
             source.press = null
             source.bounds = null
             source.visible = true
+=======
+            source.clear()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val l = source.layer
             if (l != null && !l.isReleased && (l.size.width > 1 || l.size.height > 1)) {
                 l.record(
@@ -54,6 +108,21 @@ fun rememberAppGlassMenuSource(): AppGlassMenuSource {
     return source
 }
 
+<<<<<<< HEAD
+=======
+private fun Modifier.appGlassMenuSourceCapture(source: AppGlassMenuSource): Modifier =
+    onPlaced { source.updateCoordinates(it) }
+        .drawWithContent {
+            val targetLayer = source.layer
+            if (targetLayer == null) {
+                if (source.visible) drawContent()
+            } else {
+                targetLayer.record { this@drawWithContent.drawContent() }
+                if (source.visible) drawLayer(targetLayer)
+            }
+        }
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 fun Modifier.appGlassMenuSource(
     source: AppGlassMenuSource,
     onOpen: (() -> Unit)? = null,
@@ -65,6 +134,7 @@ fun Modifier.appGlassMenuSource(
 ): Modifier {
     if (!source.enabled) {
         return if (trackAnchorWhenDisabled) {
+<<<<<<< HEAD
             onGloballyPositioned { source.bounds = it.boundsInWindow() }
         } else this
     }
@@ -87,6 +157,24 @@ fun Modifier.appGlassMenuSource(
                     if (source.visible) drawLayer(targetLayer)
                 }
             }
+=======
+            onPlaced { source.updateCoordinates(it) }
+        } else this
+    }
+    val hasPressGesture = enabled && onOpen != null
+    if (!hasPressGesture) {
+        return if (captureSurface) this.appGlassMenuSourceCapture(source) else this
+    }
+    return this.composed {
+        val pressModifier = rememberChoicePopupPressModifier(
+            enabled = true,
+            consumeInInitial = true,
+            toWindow = { (source.bounds?.topLeft ?: androidx.compose.ui.geometry.Offset.Zero) + it },
+            onOpen = { press -> source.press?.cancel(); source.press = press; onOpen.invoke() },
+        )
+        if (!captureSurface) return@composed pressModifier
+        Modifier.then(pressModifier).appGlassMenuSourceCapture(source)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 }
 

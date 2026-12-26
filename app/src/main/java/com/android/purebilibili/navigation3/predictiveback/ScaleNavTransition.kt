@@ -75,6 +75,7 @@ internal fun resolveScaleGestureCardTransform(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private val ScaleExitMotion = NavMotion(
     commit = NavSettleSpec.Tween(durationMillis = 450, easing = FastOutExtraSlowIn),
 =======
@@ -84,11 +85,14 @@ private val ScaleExitMotion = NavMotion(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal const val SCALE_COMMIT_DURATION_MILLIS = 220
 private const val SCALE_COMMIT_FADE_DURATION_MILLIS = 140f
 
 private val ScaleExitMotion = NavMotion(
     commit = NavSettleSpec.Tween(durationMillis = SCALE_COMMIT_DURATION_MILLIS, easing = FastOutExtraSlowIn),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -99,6 +103,8 @@ private val ScaleExitMotion = NavMotion(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     cancel = NavSettleSpec.Spring(stiffness = 1500f),
     programmatic = NavSettleSpec.Tween(
         durationMillis = 200,
@@ -117,6 +123,7 @@ internal fun scaleNavTransition(exitDirection: BiliPaiPredictiveBackExitDirectio
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     (1f - (scope.settle?.elapsedMillis ?: 0f) / 450f).coerceIn(0f, 1f)
 =======
                     (1f - (scope.settle?.elapsedMillis ?: 0f) / SCALE_COMMIT_DURATION_MILLIS.toFloat()).coerceIn(0f, 1f)
@@ -130,6 +137,9 @@ internal fun scaleNavTransition(exitDirection: BiliPaiPredictiveBackExitDirectio
 =======
                     (1f - (scope.settle?.elapsedMillis ?: 0f) / SCALE_COMMIT_DURATION_MILLIS.toFloat()).coerceIn(0f, 1f)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    (1f - (scope.settle?.elapsedMillis ?: 0f) / SCALE_COMMIT_DURATION_MILLIS.toFloat()).coerceIn(0f, 1f)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
                 scope.gesture != null -> 1f
                 else -> coverProgress(scope.relativeDepth)
@@ -216,6 +226,7 @@ internal fun scaleNavTransition(exitDirection: BiliPaiPredictiveBackExitDirectio
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 alpha = (1f - 5f * (elapsedMillis / 450f)).coerceAtLeast(0f)
 =======
                 alpha = (1f - elapsedMillis / SCALE_COMMIT_FADE_DURATION_MILLIS).coerceAtLeast(0f)
@@ -229,6 +240,9 @@ internal fun scaleNavTransition(exitDirection: BiliPaiPredictiveBackExitDirectio
 =======
                 alpha = (1f - elapsedMillis / SCALE_COMMIT_FADE_DURATION_MILLIS).coerceAtLeast(0f)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                alpha = (1f - elapsedMillis / SCALE_COMMIT_FADE_DURATION_MILLIS).coerceAtLeast(0f)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
         }
     }

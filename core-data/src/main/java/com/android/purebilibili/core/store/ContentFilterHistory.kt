@@ -11,6 +11,7 @@ enum class ContentFilterReason {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 }
 
 enum class FilteredContentKind { COMMENT, VIDEO, DYNAMIC }
@@ -33,13 +34,18 @@ enum class FilteredContentKind { COMMENT, VIDEO, DYNAMIC, LIVE }
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     DYNAMIC_CHARGING_EXCLUSIVE, LOCAL_COMMENT_RULE,
     LIVE_DANMAKU_KEYWORD, LIVE_DANMAKU_USER,
     RECOMMEND_TITLE, RECOMMEND_UP_NAME, LIVE_TITLE, LIVE_UP_NAME, LIVE_AREA,
 }
 
 enum class FilteredContentKind { COMMENT, VIDEO, DYNAMIC, LIVE }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 data class ContentFilterHit(
     val id: String,
@@ -62,6 +68,7 @@ object ContentFilterHistory {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val lives = LinkedHashMap<String, ContentFilterHit>()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -74,6 +81,9 @@ object ContentFilterHistory {
 =======
     private val lives = LinkedHashMap<String, ContentFilterHit>()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    private val lives = LinkedHashMap<String, ContentFilterHit>()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private val mutableRevision = MutableStateFlow(0L)
     val revision = mutableRevision.asStateFlow()
     private var account = TokenManager.accountIdentity.value
@@ -94,6 +104,7 @@ object ContentFilterHistory {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             lives.clear()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -106,6 +117,9 @@ object ContentFilterHistory {
 =======
             lives.clear()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            lives.clear()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
         val entries = entries(kind)
         if (entries[hit.id] == hit) return
@@ -144,6 +158,7 @@ object ContentFilterHistory {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         FilteredContentKind.LIVE -> lives
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -156,5 +171,8 @@ object ContentFilterHistory {
 =======
         FilteredContentKind.LIVE -> lives
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        FilteredContentKind.LIVE -> lives
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 }

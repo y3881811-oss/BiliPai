@@ -23,7 +23,10 @@ class PlaybackNetworkSpeedFormatPolicyTest {
         assertEquals("1.5 MB/s", formatPlaybackNetworkSpeed(1_572_864L))
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     @Test
     fun `player loading text keeps inline speed and falls back to zero`() {
@@ -32,5 +35,8 @@ class PlaybackNetworkSpeedFormatPolicyTest {
         assertEquals("正在加载... 64 KB/s", formatPlayerLoadingText("正在加载", 64L * 1024L))
         assertEquals("正在加载… 1.5 MB/s", formatPlayerLoadingText("正在加载…", 1_572_864L))
     }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

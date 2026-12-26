@@ -15,6 +15,7 @@ const { Layout } = DefaultTheme
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         <span>.bpx v1 扩展生态</span>
 =======
         <span>BPX v2 扩展生态</span>
@@ -25,6 +26,9 @@ const { Layout } = DefaultTheme
 =======
         <span>BPX v2 扩展生态</span>
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        <span>BPX v2 扩展生态</span>
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
       </div>
     </template>
 

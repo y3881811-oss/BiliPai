@@ -14,6 +14,7 @@ class PortraitDetailPresentationPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -21,6 +22,8 @@ class PortraitDetailPresentationPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun storedCollapseRulesApplyToDescriptionCommentsAndReplies() {
         // Each row lists portrait playing/paused, then landscape playing/paused.
         val expected = listOf(
@@ -54,6 +57,7 @@ class PortraitDetailPresentationPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -61,6 +65,8 @@ class PortraitDetailPresentationPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun portraitPagerStage_staysFullBleedUntilTheWindowIsWiderThanAFullHeightVerticalVideo() {
         assertNull(
             resolvePortraitPagerStageWidthDp(
@@ -98,6 +104,7 @@ class PortraitDetailPresentationPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun collapsedPlayToolbarJoinsTheScrollTransitionBeforeTheViewportReachesItsEndpoint() {
         // 横、竖视频都收向工具栏时，途中就必须绘制渐显层，不能等收起到位才突然出现。
         listOf(0.25f, 0.7f, 1f).forEach { progress ->
@@ -119,6 +126,8 @@ class PortraitDetailPresentationPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun widePlaybackCollapsesToControlsButCompactVideoAndFullscreenStayVisible() {
         val wide = resolvePlayingCollapseHeightDp(false, 202.5f, 202.5f)
         val compact = resolvePlayingCollapseHeightDp(true, 360f, 202.5f)
@@ -140,6 +149,7 @@ class PortraitDetailPresentationPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -147,6 +157,8 @@ class PortraitDetailPresentationPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     @Test

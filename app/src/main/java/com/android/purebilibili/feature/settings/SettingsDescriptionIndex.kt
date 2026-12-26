@@ -9,6 +9,7 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     "animation.app_navigation_settings.liquid_indicator_dynamic_length_enabled" to localizedString(R.string.w16a_sdesc_lg_dyn_len, "玻璃文字标签的选中指示器随内容长度变化；关闭后覆盖完整槽位，不影响原生 MD3 与 Miuix"),
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -18,12 +19,15 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     "animation.app_navigation_settings.liquid_indicator_wobble_enabled" to localizedString(R.string.animation_indicator_wobble_summary, "点按切换与拖动松手时追加形变回弹，仅作用于液态玻璃指示器；关闭后保留原有位移和按压反馈"),
     "animation.video_transition_realtime_blur_enabled" to localizedString(R.string.w16a_sdesc_realtime_blur, "控制卡片共享转场与容器形变进入和返回时的背景模糊"),
     "animation.app_navigation_settings.settings_container_morph_enabled" to localizedString(R.string.w16a_sdesc_set_morph, "设置页入口以条目容器形变展开进入页面；关闭后使用默认导航转场"),
     "animation.app_navigation_settings.miuix_transition_blur_enabled" to localizedString(R.string.w16a_sdesc_miuix_blur, "滑动返回时，模糊后方页面；返回时不模糊后方页面"),
     "animation.bottom_bar_blur_enabled" to localizedString(R.string.animation_bottom_blur_summary, "模糊底栏背后的内容，不含折射和光效"),
     "animation.card_animation_enabled" to localizedString(R.string.animation_card_entrance_summary, "打开首页时卡片依次淡入"),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -44,12 +48,15 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     "animation.card_transition_enabled" to localizedString(R.string.w16a_sdesc_card_trans, "默认使用安卓共享元素，从来源卡片或按钮连续展开和返回"),
     CARD_TRANSITION_METHOD_SETTING_ID to localizedString(R.string.w16a_sdesc_trans_method, "手动选择测试接口，查看当前可用接口和最近播放入口使用的接口"),
     CARD_TRANSITION_MOTION_SETTING_ID to localizedString(R.string.animation_card_transition_motion_desc, "调节一镜到底展开与返回的预设、缓动或物理弹簧、时长及返回节奏"),
     CARD_REMOVAL_DISSOLVE_SETTING_ID to localizedString(R.string.w16a_sdesc_dissolve, "首页不感兴趣和稍后再看单条移除支持标准、快速和关闭三档消散效果"),
     "animation.full_screen_swipe_back_enabled" to localizedString(R.string.w16a_sdesc_fs_swipe, "列表和设置页可从屏幕中间右滑返回；使用屏幕边缘的系统返回手势"),
     "animation.video_free_drag_return_enabled" to localizedString(R.string.w16a_sdesc_video_free_drag, "在播放器外横滑、滑到顶部后下拉或使用系统返回手势，可向任意方向拖动视频，松手确认返回时弹回原卡片"),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -60,6 +67,8 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     "animation.global_drag_feedback_enabled" to localizedString(R.string.animation_drag_feedback_summary, "统一控制按钮与胶囊的拖动形变，关闭后保留按压反馈"),
     "animation.external_drag_share_enabled" to localizedString(R.string.w16a_sdesc_ext_drag, "允许长按分享卡片或用键鼠拖拽内容至系统全局中转站、原子岛与分屏聊天窗口"),
     "animation.global_text_tap_copy_enabled" to localizedString(R.string.animation_tap_copy_summary, "点按正文文字即可复制"),
@@ -99,6 +108,7 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     "appearance.home_wallpaper_effect_scope" to localizedString(R.string.w16a_sdesc_wp_scope, "仅首页使用该壁纸背景效果；首页、动态、个人页、设置及消息等页面使用同一壁纸"),
 =======
     "appearance.home_wallpaper_effect_scope" to localizedString(R.string.w16a_sdesc_wp_scope, "可选仅首页、浏览页面（含搜索和列表）或全局页面（含正文详情）。设置页始终使用主题背景"),
@@ -112,6 +122,9 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
 =======
     "appearance.home_wallpaper_effect_scope" to localizedString(R.string.w16a_sdesc_wp_scope, "可选仅首页、浏览页面（含搜索和列表）或全局页面（含正文详情）。设置页始终使用主题背景"),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    "appearance.home_wallpaper_effect_scope" to localizedString(R.string.w16a_sdesc_wp_scope, "可选仅首页、浏览页面（含搜索和列表）或全局页面（含正文详情）。设置页始终使用主题背景"),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     "appearance.is_header_collapse_enabled" to localizedString(R.string.w16a_sdesc_hdr_collapse, "选择首页滚动时保留或收起的搜索框和分类标签"),
     "notification.foreground_toast_enabled" to localizedString(R.string.notify_foreground_toast_summary, "应用在前台收到新消息时弹出底部提示"),
     "appearance.is_splash_enabled" to localizedString(R.string.appearance_splash_enabled_summary, "应用启动时显示官方或相册壁纸"),
@@ -144,6 +157,7 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     "home.dynamic_up_update_red_dot_visible" to localizedString(R.string.feed_dynamic_up_update_red_dot_summary, "在动态页 UP 主头像右上角显示未读更新红点；关闭后仅隐藏红点，不影响排序"),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -156,6 +170,9 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
 =======
     "home.dynamic_up_update_red_dot_visible" to localizedString(R.string.feed_dynamic_up_update_red_dot_summary, "在动态页 UP 主头像右上角显示未读更新红点；关闭后仅隐藏红点，不影响排序"),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    "home.dynamic_up_update_red_dot_visible" to localizedString(R.string.feed_dynamic_up_update_red_dot_summary, "在动态页 UP 主头像右上角显示未读更新红点；关闭后仅隐藏红点，不影响排序"),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     "home.dynamic_image_preview_text_visible" to localizedString(R.string.feed_dynamic_image_preview_text_summary, "打开图文动态图片时默认显示下方文字，可用右上角眼睛临时切换"),
     "home.dynamic_top_bar_collapse_on_scroll" to localizedString(R.string.w16a_sdesc_dyn_header_col, "浏览下方动态时收起分类栏；UP 主栏独立收起；分类栏固定在顶部；UP 主栏独立收起"),
     "home.incremental_timeline_refresh_enabled" to localizedString(R.string.w16a_sdesc_dyn_keep_list, "下拉刷新只把新动态加到顶部，不重新排列已看到的内容"),
@@ -189,6 +206,7 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     "playback.app_screenshot_watermark_enabled" to localizedString(R.string.pb_watermark_on, "开启后，应用内手势截图或区域截图保存时将在顶部拼接 BiliPai 品牌水印条"),
     "playback.global_screenshot_share_overlay_enabled" to localizedString(R.string.pb_global_shot_subtitle, "系统截屏后弹出快捷浮层，一键生成带顶部 BiliPai 水印的分享图（Android 14+）"),
 =======
@@ -203,6 +221,10 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
     "playback.app_screenshot_watermark_enabled" to localizedString(R.string.pb_watermark_on, "开启后，应用内手势截图或区域截图保存时将在顶部生成 BiliPai 灵动岛胶囊水印"),
     "playback.global_screenshot_share_overlay_enabled" to localizedString(R.string.pb_global_shot_subtitle, "系统截屏后弹出快捷浮层，一键生成带 BiliPai 灵动岛水印与视频信息的分享图（Android 14+）"),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    "playback.app_screenshot_watermark_enabled" to localizedString(R.string.pb_watermark_on, "开启后，应用内手势截图或区域截图保存时将在顶部生成 BiliPai 灵动岛胶囊水印"),
+    "playback.global_screenshot_share_overlay_enabled" to localizedString(R.string.pb_global_shot_subtitle, "系统截屏后弹出快捷浮层，一键生成带 BiliPai 灵动岛水印与视频信息的分享图（Android 14+）"),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     "playback.audio_focus_enabled" to localizedString(R.string.w16a_sdesc_audio_focus, "播放视频时会请求其他音乐或视频应用暂停；关闭后可能与其他应用同时发声"),
     "playback.audio_mode_auto_pip_enabled" to localizedString(R.string.w16a_sdesc_auto_pip, "回到桌面或使用离开手势时，自动进入画中画；关闭后仅保留听视频页内的画中画按钮；仅支持系统画中画的模式下生效"),
     "playback.audio_now_playing_bar_enabled" to localizedString(R.string.w16a_sdesc_now_bar, "离开视频页后，底部保留当前视频入口；关闭后返回首页等页面时不显示底部视频入口"),
@@ -245,6 +267,7 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     "playback.home_settings.low_quality_home_cover_in_data_saver" to localizedString(R.string.w16a_sdesc_lq_cover, "省流量时进一步降低首页封面分辨率；关闭时保留高清尺寸，图片压缩质量仍遵循省流量模式"),
 =======
     "playback.home_settings.low_quality_home_cover_in_data_saver" to localizedString(R.string.w16a_sdesc_lq_cover, "省流量时进一步降低全局封面分辨率；关闭时保留高清尺寸，图片压缩质量仍遵循省流量模式"),
@@ -258,6 +281,9 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
 =======
     "playback.home_settings.low_quality_home_cover_in_data_saver" to localizedString(R.string.w16a_sdesc_lq_cover, "省流量时进一步降低全局封面分辨率；关闭时保留高清尺寸，图片压缩质量仍遵循省流量模式"),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    "playback.home_settings.low_quality_home_cover_in_data_saver" to localizedString(R.string.w16a_sdesc_lq_cover, "省流量时进一步降低全局封面分辨率；关闭时保留高清尺寸，图片压缩质量仍遵循省流量模式"),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     "playback.hw_decode" to localizedString(R.string.pb_hw_decode_subtitle, "开启优先硬解，遇到绿屏可尝试关闭以优先系统软解；不可用时尝试其他解码器。软解可能更耗电，下次创建播放器时生效"),
     "playback.image_preview3d_page_enabled" to localizedString(R.string.w16a_sdesc_img_3d, "滑动图片时，使用立体翻页效果；普通图片浏览使用平面横滑"),
     "playback.image_preview_long_press_save_enabled" to localizedString(R.string.w16a_sdesc_img_lp, "查看图片时长按可分享、复制链接或保存；关闭后不响应图片长按操作"),
@@ -279,6 +305,7 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     "playback.pip_no_danmaku_enabled" to localizedString(R.string.w16a_sdesc_pip_dm, "需先开启后台播放；小窗和画中画中不显示弹幕；小窗和画中画中显示弹幕；选择小窗或画中画模式后生效"),
 =======
     "playback.pip_no_danmaku_enabled" to localizedString(R.string.w16a_sdesc_pip_dm, "需先开启后台播放并选择支持系统画中画的模式；系统画中画中不显示弹幕，应用内小窗始终不显示弹幕"),
@@ -295,6 +322,9 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
 =======
     "playback.pip_no_danmaku_enabled" to localizedString(R.string.w16a_sdesc_pip_dm, "需先开启后台播放并选择支持系统画中画的模式；系统画中画中不显示弹幕，应用内小窗始终不显示弹幕"),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    "playback.pip_no_danmaku_enabled" to localizedString(R.string.w16a_sdesc_pip_dm, "需先开启后台播放并选择支持系统画中画的模式；系统画中画中不显示弹幕，应用内小窗始终不显示弹幕"),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     "playback.playback_cdn_preference" to localizedString(R.string.w16a_sdesc_cdn_pref, "新视频优先使用此线路；不可用时换备用线路"),
     "playback.playback_completion_behavior" to localizedString(R.string.w16a_sdesc_comp_beh, "分 P 与视频合集分别处理；外部列表内先续播当前视频分 P，再按列表切视频。“自动”受下方两个连播开关控制"),
     "playback.player_control_visibility.compact_player_chrome" to localizedString(R.string.pb_compact_chrome_subtitle, "减少按钮间距和遮罩；分享移至“更多”"),
@@ -336,6 +366,7 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     "playback.two_finger_vertical_speed_enabled" to localizedString(R.string.pb_two_finger_speed_subtitle, "全屏未放大时双指上下滑动调速，放大后双指拖动画面；开启后自动关闭双指左右调速"),
     "playback.two_finger_horizontal_speed_enabled" to localizedString(R.string.pb_two_finger_horizontal_speed_subtitle, "全屏未放大时双指左右滑动调速，放大后双指拖动画面；开启后自动关闭双指上下调速"),
@@ -354,11 +385,16 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
     "playback.portrait_swipe_down_minimize_enabled" to localizedString(R.string.w16a_sdesc_port_min, "竖屏非全屏时在播放器画面中部向下滑动收起播放页（遵循离开播放页方式设置）；开启全屏手势反向时自动让位"),
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     "playback.two_finger_vertical_speed_enabled" to localizedString(R.string.pb_two_finger_speed_subtitle, "全屏未放大时双指上下滑动调速，放大后双指拖动画面；开启后自动关闭双指左右调速"),
     "playback.two_finger_horizontal_speed_enabled" to localizedString(R.string.pb_two_finger_horizontal_speed_subtitle, "全屏未放大时双指左右滑动调速，放大后双指拖动画面；开启后自动关闭双指上下调速"),
     "playback.portrait_swipe_down_minimize_enabled" to localizedString(R.string.w16a_sdesc_port_min, "竖屏非全屏时在播放器画面中部向下滑动收起播放页（遵循离开播放页方式设置）；开启全屏手势反向时自动让位"),
     "playback.collection_swipe_switch_enabled" to localizedString(R.string.pb_collection_swipe_switch_on, "在竖屏沉浸和横屏全屏播放合集或分P视频时，上下滑动切换上一集/下一集；横屏普通视频仍保持下滑退出全屏"),
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     "playback.show_video_detail_comment_count" to localizedString(R.string.w16a_sdesc_cmt_cnt, "在视频详情页“评论”标签旁显示视频评论总数；关闭后只显示“评论”"),
     "playback.slide_volume_brightness_enabled" to localizedString(R.string.w16a_sdesc_vol_bright, "左侧上下滑调亮度，右侧上下滑调音量；关闭后仅保留中部全屏手势和左右拖动进度"),
     "playback.space_played_video_locate_prompt_enabled" to localizedString(R.string.w16a_sdesc_space_loc, "在 UP 主主页和投稿中显示“刚刚看过”或“上次观看”的快捷定位提示，播放记录内也可定位投稿"),
@@ -402,6 +438,10 @@ internal val settingsStaticDescriptionIndex: Map<String, String>
     "animation.modal_sheet_depth_enabled" to "Miuix 与液态玻璃下打开大屏底部弹窗时，底层页面随拖动微缩退让",
     "animation.interactive_ime_scroll_enabled" to "私信等对话列表支持手指沿边缘推拉收放软键盘（需 Android 11+）",
     "animation.seek_preview_pendulum_enabled" to "拖动视频进度条时，预览气泡按拖动速度轻度惯性倾斜；关闭后保持水平稳定",
+<<<<<<< HEAD
+=======
+    "animation.official_vibration_track_enabled" to "跟随视频官方 .ahap / RichTap 振动轨播放（Android 16 支持逐点包络）",
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     SETTINGS_ICON_GLYPHS_SETTING_ID to "切换设置页或全局 Phosphor 与主题原版图标",
     "privacy.search_autocomplete_enabled" to "输入关键词时显示下拉联想词；关闭后不再请求和展示搜索联想",
 )

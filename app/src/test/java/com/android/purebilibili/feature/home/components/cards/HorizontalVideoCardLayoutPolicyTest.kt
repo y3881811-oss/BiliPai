@@ -23,6 +23,7 @@ class HorizontalVideoCardLayoutPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun minimumHeightAccommodatesSelectedCoverAndLargeText() {
         assertEquals(105f, resolveHorizontalVideoCardMinimumHeightDp(1f, 4f / 3f))
 =======
@@ -32,6 +33,8 @@ class HorizontalVideoCardLayoutPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun horizontalAspectRatio_followsGlobalRatioUnlessExplicitOverrideIsProvided() {
         assertEquals(16f / 10f, HORIZONTAL_VIDEO_CARD_COVER_ASPECT_RATIO, absoluteTolerance = 0.0001f)
         assertEquals(16f / 10f, resolveHorizontalVideoCardAspectRatio(null, 16f / 10f), absoluteTolerance = 0.0001f)
@@ -55,6 +58,7 @@ class HorizontalVideoCardLayoutPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -62,6 +66,8 @@ class HorizontalVideoCardLayoutPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertEquals(90f, resolveHorizontalVideoCardMinimumHeightDp(1f, 16f / 10f))
         assertEquals(90f, resolveHorizontalVideoCardMinimumHeightDp(1f, 16f / 9f))
         assertEquals(180f, resolveHorizontalVideoCardMinimumHeightDp(2f, 4f / 3f))
@@ -70,6 +76,7 @@ class HorizontalVideoCardLayoutPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -77,6 +84,8 @@ class HorizontalVideoCardLayoutPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     @Test
     fun fourByThreeHorizontalCoverWidthCapsHeightWithoutShrinkingWideRatios() {
@@ -89,6 +98,7 @@ class HorizontalVideoCardLayoutPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -96,4 +106,30 @@ class HorizontalVideoCardLayoutPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+
+    @Test
+    fun nonGridCoverAspectRatio_keepsWideRatiosAndFallsBackFromFourByThree() {
+        assertEquals(
+            16f / 10f,
+            com.android.purebilibili.core.ui.resolveNonGridVideoCardCoverAspectRatio(4f / 3f),
+            absoluteTolerance = 0.0001f,
+        )
+        assertEquals(
+            16f / 10f,
+            com.android.purebilibili.core.ui.resolveNonGridVideoCardCoverAspectRatio(16f / 10f),
+            absoluteTolerance = 0.0001f,
+        )
+        assertEquals(
+            16f / 9f,
+            com.android.purebilibili.core.ui.resolveNonGridVideoCardCoverAspectRatio(16f / 9f),
+            absoluteTolerance = 0.0001f,
+        )
+        assertEquals(
+            16f / 10f,
+            com.android.purebilibili.core.ui.resolveNonGridVideoCardCoverAspectRatio(Float.NaN),
+            absoluteTolerance = 0.0001f,
+        )
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

@@ -10,9 +10,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.layout.BoxWithConstraints
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.foundation.layout.BoxWithConstraints
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -913,12 +917,18 @@ internal fun SubReplyDetailContent(
                 modifier = Modifier.fillMaxSize(),
             ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 LazyColumn(
 =======
                 BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
                     val maxThreadIndent = resolveMaxSubReplyThreadIndent(maxWidth)
                     LazyColumn(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                    val maxThreadIndent = resolveMaxSubReplyThreadIndent(maxWidth)
+                    LazyColumn(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     state = listState,
                     modifier = listModifier
                         .fillMaxSize()
@@ -1111,9 +1121,13 @@ internal fun SubReplyDetailContent(
                                 },
                                 modifier = Modifier.fillMaxWidth(),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 maxIndent = maxThreadIndent,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                maxIndent = maxThreadIndent,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             ) { indent ->
                                 val itemMenuBindings = resolveSubReplyDetailRowBindings(
                                     item = item,
@@ -1160,10 +1174,14 @@ internal fun SubReplyDetailContent(
                                     onAvatarClick = { onAvatarClick?.invoke(it) ?: Unit },
                                     enableAiFeedback = true,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     threadReplyToName = threadRow?.takeIf { it.depth > MAX_SUB_REPLY_THREAD_INDENT }
 =======
                                     threadReplyToName = threadRow?.takeIf { it.depth > maxThreadIndent }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                    threadReplyToName = threadRow?.takeIf { it.depth > maxThreadIndent }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                         ?.parentSourceIndex?.let { visibleReplies[it].member.uname },
                                     threadParentUnavailable = threadRow?.parentUnavailable == true,
                                     onConversationClick = if (shouldRenderSubReplyConversationAction(item, true)) {
@@ -1244,9 +1262,13 @@ internal fun SubReplyDetailContent(
                     }
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
         }
     }

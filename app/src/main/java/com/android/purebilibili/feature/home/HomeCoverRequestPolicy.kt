@@ -7,6 +7,7 @@ import com.android.purebilibili.feature.home.components.cards.resolveVideoCardCo
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
@@ -25,6 +26,8 @@ internal data class HomeCoverRequestSpec(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.roundToInt
@@ -40,6 +43,7 @@ internal data class HomeCoverRequestSpec(
     val widthPx: Int,
     val heightPx: Int,
     val preferOfficial43Cover: Boolean = false,
+<<<<<<< HEAD
 ) {
     val cacheKeySuffix: String = "source_${widthPx}x$heightPx"
 
@@ -56,6 +60,15 @@ internal data class HomeCoverRequestSpec(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val crop: Boolean = true,
+) {
+    val cacheKeySuffix: String = if (crop) "source_${widthPx}x$heightPx" else "source_full_${widthPx}x$heightPx"
+
+    // 完整显示档不让 CDN 居中裁切（crop = false），其他档位按卡片框比例裁切（_1c）。
+    fun resolveUrl(url: String?): String =
+        FormatUtils.buildSizedImageUrl(url, width = widthPx, height = heightPx, crop = crop)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 /** Shared identity for the visible cover and its ahead-of-scroll preload. */
@@ -65,6 +78,7 @@ internal fun resolveHomeCoverImageSource(
     video: VideoItem,
     useLowQualityCover: Boolean,
     requestSpec: HomeCoverRequestSpec? = null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -81,6 +95,8 @@ internal fun resolveHomeCoverImageSource(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     coverAspectRatio: Float? = null,
 ): HomeCoverImageSource {
     val preferOfficial43 = requestSpec?.preferOfficial43Cover
@@ -100,6 +116,7 @@ internal fun resolveHomeCoverImageSource(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -107,6 +124,8 @@ internal fun resolveHomeCoverImageSource(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 internal fun resolveHomeCoverRequestSpec(
     cardWidthDp: Float,
@@ -128,6 +147,7 @@ internal fun resolveHomeCoverRequestSpec(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         preferOfficial43Cover = isOfficialFourByThreeCoverRatio(coverAspectRatio),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -140,5 +160,9 @@ internal fun resolveHomeCoverRequestSpec(
 =======
         preferOfficial43Cover = isOfficialFourByThreeCoverRatio(coverAspectRatio),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        preferOfficial43Cover = isOfficialFourByThreeCoverRatio(coverAspectRatio),
+        crop = coverAspectRatio != HOME_FEED_FULL_COVER_ASPECT_RATIO,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     )
 }

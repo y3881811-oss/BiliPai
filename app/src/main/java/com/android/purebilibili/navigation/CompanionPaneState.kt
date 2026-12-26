@@ -13,6 +13,7 @@ internal enum class CompanionPaneMode { Split, Feed, Video }
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -20,6 +21,8 @@ internal enum class CompanionPaneMode { Split, Feed, Video }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal const val COMPANION_COLLAPSE_VIDEO_THRESHOLD = 0.15f
 internal const val COMPANION_COLLAPSE_FEED_THRESHOLD = 0.85f
 internal const val COMPANION_FLING_VELOCITY_THRESHOLD_DP_PER_SEC = 900f
@@ -54,6 +57,7 @@ internal fun resolveCompanionPaneDragReleaseMode(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -61,6 +65,8 @@ internal fun resolveCompanionPaneDragReleaseMode(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /** 拖动值只供测量读取，松手后才提交列表列数和详情分档使用的宽度。 */
 @Stable
 internal class CompanionPaneState(
@@ -100,6 +106,7 @@ internal class CompanionPaneState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun endDrag(widthDp: Float) {
         if (!isDragging) return
         when {
@@ -114,6 +121,8 @@ internal class CompanionPaneState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun dragPreviewZone(): CompanionPaneDragZone? =
         if (isDragging) resolveCompanionPaneDragZone(dragFraction) else null
 
@@ -142,6 +151,7 @@ internal class CompanionPaneState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -149,6 +159,8 @@ internal class CompanionPaneState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 splitCommitRevision++
                 mode = CompanionPaneMode.Split
             }

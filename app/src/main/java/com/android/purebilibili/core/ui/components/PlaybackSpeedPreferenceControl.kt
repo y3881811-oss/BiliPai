@@ -46,6 +46,7 @@ import com.android.purebilibili.core.ui.currentAppSemanticIconFamily
 import com.android.purebilibili.core.ui.rememberAppPhosphorIconOrNull
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.basic.ArrowUpDown
 import top.yukonga.miuix.kmp.icon.basic.Check as NativeCheck
@@ -61,6 +62,8 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.CallOutMenu
@@ -69,9 +72,12 @@ import top.yukonga.miuix.kmp.symbol.SymbolWeights
 import kotlin.math.roundToInt
 import com.android.purebilibili.core.ui.AppDialogAction
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 fun formatPlaybackSpeed(speed: Float): String {
     val hundredths = (speed * 100f).roundToInt()
@@ -94,9 +100,13 @@ fun LongPressSpeedPreferenceControl(
 ) {
     val displayedSpeed = normalizeLongPressSpeed(currentSpeed)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val rowTextStyles = rememberAppPreferenceRowTextStyles()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val rowTextStyles = rememberAppPreferenceRowTextStyles()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     var showSpeedEditor by rememberSaveable { mutableStateOf(false) }
     var speedInput by rememberSaveable { mutableStateOf("") }
     val useGlassAnchorMenu = appGlassMenuAvailable()
@@ -123,19 +133,27 @@ fun LongPressSpeedPreferenceControl(
                         AppText(
                             text = title,
 <<<<<<< HEAD
+<<<<<<< HEAD
                             style = MaterialTheme.typography.bodyLarge,
 =======
                             style = rowTextStyles.title,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            style = rowTextStyles.title,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     } else {
                         Row(verticalAlignment = Alignment.CenterVertically) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                             AppText(text = title, style = MaterialTheme.typography.bodyLarge,
 =======
                             AppText(text = title, style = rowTextStyles.title,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            AppText(text = title, style = rowTextStyles.title,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
                             titleTrailingContent()
                         }
@@ -145,10 +163,14 @@ fun LongPressSpeedPreferenceControl(
                     AppText(
                         text = subtitle,
 <<<<<<< HEAD
+<<<<<<< HEAD
                         style = MaterialTheme.typography.bodySmall,
 =======
                         style = rowTextStyles.subtitle,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        style = rowTextStyles.subtitle,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -189,6 +211,7 @@ fun LongPressSpeedPreferenceControl(
                             imageVector = phosphorUnfold
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 ?: if (useMiuixIcons) MiuixIcons.Basic.ArrowUpDown else Icons.Default.UnfoldMore,
 =======
                                 ?: if (useMiuixIcons) MiuixIcons.Symbol.CallOutMenu.toCachedImageVector(SymbolWeights.Light) else Icons.Default.UnfoldMore,
@@ -196,6 +219,9 @@ fun LongPressSpeedPreferenceControl(
 =======
                                 ?: if (useMiuixIcons) MiuixIcons.Symbol.CallOutMenu.toCachedImageVector(SymbolWeights.Light) else Icons.Default.UnfoldMore,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                ?: if (useMiuixIcons) MiuixIcons.Symbol.CallOutMenu.toCachedImageVector(SymbolWeights.Light) else Icons.Default.UnfoldMore,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             contentDescription = null,
                             tint = valueTint,
                             modifier = if (useMiuixIcons) Modifier.size(width = 10.dp, height = 16.dp) else Modifier.size(16.dp),
@@ -221,6 +247,7 @@ fun LongPressSpeedPreferenceControl(
                                                 imageVector = phosphorCheck
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                     ?: if (useMiuixIcons) MiuixIcons.Basic.NativeCheck else Icons.Default.Check,
 =======
                                                     ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeCheck.toCachedImageVector() else Icons.Default.Check,
@@ -228,6 +255,9 @@ fun LongPressSpeedPreferenceControl(
 =======
                                                     ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeCheck.toCachedImageVector() else Icons.Default.Check,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                                    ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeCheck.toCachedImageVector() else Icons.Default.Check,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                                 contentDescription = null,
                                                 modifier = Modifier.size(18.dp),
                                             )
@@ -254,6 +284,7 @@ fun LongPressSpeedPreferenceControl(
                                             imageVector = phosphorCheck
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                 ?: if (useMiuixIcons) MiuixIcons.Basic.NativeCheck else Icons.Default.Check,
 =======
                                                 ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeCheck.toCachedImageVector() else Icons.Default.Check,
@@ -261,6 +292,9 @@ fun LongPressSpeedPreferenceControl(
 =======
                                                 ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeCheck.toCachedImageVector() else Icons.Default.Check,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                                ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeCheck.toCachedImageVector() else Icons.Default.Check,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                             contentDescription = null,
                                             modifier = Modifier.size(18.dp),
                                         )
@@ -349,6 +383,7 @@ fun LongPressSpeedPreferenceControl(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -362,6 +397,9 @@ fun LongPressSpeedPreferenceControl(
 =======
                 AppDialogAction(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppDialogAction(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     onClick = {
                         candidate?.let { speed ->
                             onSpeedChange(speed)
@@ -374,6 +412,7 @@ fun LongPressSpeedPreferenceControl(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -391,6 +430,9 @@ fun LongPressSpeedPreferenceControl(
 =======
                 AppDialogAction(onClick = { showSpeedEditor = false }) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppDialogAction(onClick = { showSpeedEditor = false }) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     AppText(stringResource(R.string.w8s_action_cancel))
                 }
             }
@@ -410,9 +452,13 @@ fun PlaybackSpeedPreferenceControl(
     showCurrentValue: Boolean = true
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val rowTextStyles = rememberAppPreferenceRowTextStyles()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val rowTextStyles = rememberAppPreferenceRowTextStyles()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (title != null || subtitle != null || showCurrentValue) {
             Row(
@@ -424,10 +470,14 @@ fun PlaybackSpeedPreferenceControl(
                         AppText(
                             text = title,
 <<<<<<< HEAD
+<<<<<<< HEAD
                             style = MaterialTheme.typography.bodyLarge,
 =======
                             style = rowTextStyles.title,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            style = rowTextStyles.title,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }
@@ -435,10 +485,14 @@ fun PlaybackSpeedPreferenceControl(
                         AppText(
                             text = subtitle,
 <<<<<<< HEAD
+<<<<<<< HEAD
                             style = MaterialTheme.typography.bodySmall,
 =======
                             style = rowTextStyles.subtitle,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            style = rowTextStyles.subtitle,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }

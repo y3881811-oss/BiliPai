@@ -2,6 +2,7 @@ package com.android.purebilibili.feature.plugin
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.data.model.response.SponsorActionType
 import com.android.purebilibili.data.model.response.SponsorCategory
 import com.android.purebilibili.data.model.response.SponsorSegment
@@ -51,6 +52,12 @@ class SponsorFeedBadgePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 import kotlin.test.Test
 import kotlin.test.assertEquals
+=======
+import com.android.purebilibili.core.util.IdUtils
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import kotlin.test.assertSame
 
 class SponsorFeedBadgePolicyTest {
@@ -73,8 +80,28 @@ class SponsorFeedBadgePolicyTest {
         assertSame(merged, mergeFeedStatusLabels(merged, SPONSOR_FEED_BADGE_LABEL))
         assertEquals(listOf("恰饭"), mergeFeedStatusLabels(emptyList(), SPONSOR_FEED_BADGE_LABEL))
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    }
+
+    @Test
+    fun resolveSponsorFeedBadgeBvid_convertsAppFeedAvIdsAndRejectsNonVideos() {
+        val expectedBv = IdUtils.av2bv(170001L)
+        assertEquals(expectedBv, resolveSponsorFeedBadgeBvid(expectedBv))
+        assertEquals(expectedBv, resolveSponsorFeedBadgeBvid("  $expectedBv  "))
+        assertEquals(expectedBv, resolveSponsorFeedBadgeBvid("bv" + expectedBv.substring(2)))
+        assertEquals(expectedBv, resolveSponsorFeedBadgeBvid("av170001"))
+        assertEquals(expectedBv, resolveSponsorFeedBadgeBvid("AV170001"))
+        assertNull(resolveSponsorFeedBadgeBvid(""))
+        assertNull(resolveSponsorFeedBadgeBvid("av0"))
+        assertNull(resolveSponsorFeedBadgeBvid("av-1"))
+        assertNull(resolveSponsorFeedBadgeBvid("avabc"))
+        assertNull(resolveSponsorFeedBadgeBvid("av2251799813685248"))
+        assertNull(resolveSponsorFeedBadgeBvid("bangumi:12345"))
+        assertNull(resolveSponsorFeedBadgeBvid("dynamic:67890"))
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 }

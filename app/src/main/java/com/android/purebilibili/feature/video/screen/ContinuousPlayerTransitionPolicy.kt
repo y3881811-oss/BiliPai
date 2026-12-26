@@ -35,6 +35,22 @@ internal fun shouldKeepContinuousPlayerEnterPhaseWhilePortrait(
     return !isLandscape && phase == ContinuousPlayerTransitionPhase.AwaitingLandscape
 }
 
+<<<<<<< HEAD
+=======
+/**
+ * 连续全屏过渡仅用于横屏全屏与竖屏内联之间的旋转收起。
+ * 竖屏同窗全屏（窗口未旋转到横屏）退出时直接回到内联高度，不应落入横屏收起相位。
+ */
+internal fun resolveSettledContinuousPlayerPhase(
+    isFullscreenMode: Boolean,
+    isLandscape: Boolean,
+): ContinuousPlayerTransitionPhase = if (isFullscreenMode && isLandscape) {
+    ContinuousPlayerTransitionPhase.Fullscreen
+} else {
+    ContinuousPlayerTransitionPhase.Inline
+}
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun reduceContinuousPlayerTransition(
     phase: ContinuousPlayerTransitionPhase,
     event: ContinuousPlayerTransitionEvent,

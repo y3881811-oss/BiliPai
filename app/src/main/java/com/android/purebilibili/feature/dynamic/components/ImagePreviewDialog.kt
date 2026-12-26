@@ -1,6 +1,10 @@
 // 文件路径: feature/dynamic/components/ImagePreviewDialog.kt
 package com.android.purebilibili.feature.dynamic.components
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import kotlinx.coroutines.ensureActive
 import com.android.purebilibili.core.ui.AppContentColors
@@ -215,6 +219,7 @@ private data class ImagePreviewOverlayRequest(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val hostWindowId: Int,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -227,6 +232,9 @@ private data class ImagePreviewOverlayRequest(
 =======
     val hostWindowId: Int,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val hostWindowId: Int,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val images: List<String>,
     val livePhotoVideos: Map<String, String>,
     val initialIndex: Int,
@@ -248,6 +256,7 @@ private data class ImagePreviewOverlayRequest(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -255,6 +264,8 @@ private data class ImagePreviewOverlayRequest(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun doesImagePreviewMatchWindow(
     requestHostWindowId: Int?,
     currentHostWindowId: Int,
@@ -278,6 +289,7 @@ private fun rememberImagePreviewHostWindowId(): Int {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -285,6 +297,8 @@ private fun rememberImagePreviewHostWindowId(): Int {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /**
  * 源缩略图在图片预览打开期间应隐藏，否则飞出的图片会与原位卡片重影；
  * overlay request 在回位动画结束后才清空，因此卡片等「飞回落地」才恢复。
@@ -294,6 +308,7 @@ private fun rememberImagePreviewHostWindowId(): Int {
 fun isImagePreviewSourceHidden(
     bounds: androidx.compose.ui.geometry.Rect?,
     sourceKey: String? = null,
+<<<<<<< HEAD
 ): Boolean {
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -348,10 +363,41 @@ fun isImagePreviewSourceHidden(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     if (bounds == null) return false
     return sourceRect.inflate(8f).contains(bounds.center)
+=======
+): Boolean = isImagePreviewSourceHidden(sourceKey = sourceKey) { bounds }
+
+/**
+ * 惰性判定原位缩略图是否应隐藏：
+ * - 直接订阅 Compose 快照状态，避免每张缩略图启动 2 个 Lifecycle Flow 收集协程；
+ * - 预览未打开或已通过 [sourceKey] 判定时完全不调用 [boundsProvider]，消除滚动组合期无谓的 `boundsInWindow()`。
+ */
+@Composable
+fun isImagePreviewSourceHidden(
+    sourceKey: String? = null,
+    boundsProvider: () -> androidx.compose.ui.geometry.Rect?,
+): Boolean {
+    val hostWindowId = rememberImagePreviewHostWindowId()
+    val latestBoundsProvider = rememberUpdatedState(boundsProvider)
+    val hidden by remember(hostWindowId, sourceKey) {
+        derivedStateOf {
+            val activeKey = ImagePreviewOverlayController.activeSourceKeysState.value[hostWindowId]
+            // 身份匹配优先：九宫格等入口用图片 URL 判定，不受窗口坐标/缩放差异影响。
+            if (sourceKey != null && activeKey != null) {
+                return@derivedStateOf sourceKey == activeKey
+            }
+            val sourceRect = ImagePreviewOverlayController.activeSourceRectsState.value[hostWindowId]
+                ?: return@derivedStateOf false
+            val bounds = latestBoundsProvider.value() ?: return@derivedStateOf false
+            sourceRect.inflate(8f).contains(bounds.center)
+        }
+    }
+    return hidden
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 @Composable
 internal fun rememberImagePreviewSourceImage(sourceKey: String): Image? {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -366,10 +412,13 @@ internal fun rememberImagePreviewSourceImage(sourceKey: String): Image? {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val hostWindowId = rememberImagePreviewHostWindowId()
     val sourceImagesByWindow by ImagePreviewOverlayController.sourceImages.collectAsStateWithLifecycle()
     var retainedImage by remember(hostWindowId, sourceKey) { mutableStateOf<Image?>(null) }
     val sourceImage = sourceImagesByWindow[hostWindowId]?.get(sourceKey)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -380,6 +429,8 @@ internal fun rememberImagePreviewSourceImage(sourceKey: String): Image? {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     if (sourceImage != null && retainedImage !== sourceImage) {
         SideEffect { retainedImage = sourceImage }
     }
@@ -388,6 +439,7 @@ internal fun rememberImagePreviewSourceImage(sourceKey: String): Image? {
 
 @Composable
 internal fun isImagePreviewOpen(): Boolean {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -414,6 +466,11 @@ internal fun isImagePreviewOpen(): Boolean {
     val requests by ImagePreviewOverlayController.requests.collectAsStateWithLifecycle()
     return requests[hostWindowId] != null
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val hostWindowId = rememberImagePreviewHostWindowId()
+    val requests by ImagePreviewOverlayController.requests.collectAsStateWithLifecycle()
+    return requests[hostWindowId] != null
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 internal fun prepareImagePreviewSourceTransition(
@@ -424,6 +481,7 @@ internal fun prepareImagePreviewSourceTransition(
 }
 
 private object ImagePreviewOverlayController {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -464,6 +522,17 @@ private object ImagePreviewOverlayController {
     val requests = _requests.asStateFlow()
     val activeSourceRects = _activeSourceRects.asStateFlow()
     val activeSourceKeys = _activeSourceKeys.asStateFlow()
+=======
+    private val _requests = MutableStateFlow<Map<Int, ImagePreviewOverlayRequest>>(emptyMap())
+    private val _activeSourceRects = mutableStateOf<Map<Int, androidx.compose.ui.geometry.Rect>>(emptyMap())
+    private val _preparedSourceRect = MutableStateFlow<androidx.compose.ui.geometry.Rect?>(null)
+    private var preparedSourceKey: String? = null
+    private val _activeSourceKeys = mutableStateOf<Map<Int, String>>(emptyMap())
+    private val _sourceImages = MutableStateFlow<Map<Int, Map<String, Image>>>(emptyMap())
+    val requests = _requests.asStateFlow()
+    val activeSourceRectsState: State<Map<Int, androidx.compose.ui.geometry.Rect>> = _activeSourceRects
+    val activeSourceKeysState: State<Map<Int, String>> = _activeSourceKeys
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val sourceImages = _sourceImages.asStateFlow()
 
     private fun hostWindowIdForToken(token: Long): Int? =
@@ -481,6 +550,7 @@ private object ImagePreviewOverlayController {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -488,6 +558,8 @@ private object ImagePreviewOverlayController {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
     }
 
@@ -503,6 +575,7 @@ private object ImagePreviewOverlayController {
     }
 
     fun show(request: ImagePreviewOverlayRequest) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -523,12 +596,19 @@ private object ImagePreviewOverlayController {
         _sourceImages.update { it - windowId }
         _activeSourceRects.update { it - windowId }
         _activeSourceKeys.update { it - windowId }
+=======
+        val windowId = request.hostWindowId
+        _sourceImages.update { it - windowId }
+        _activeSourceRects.value = _activeSourceRects.value - windowId
+        _activeSourceKeys.value = _activeSourceKeys.value - windowId
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val activeSourceRect = request.activeSourceRect ?: _preparedSourceRect.value
         val resolvedRequest = request.copy(
             activeSourceRect = activeSourceRect,
             sourceKey = request.sourceKey ?: preparedSourceKey,
         )
         _requests.update { it + (windowId to resolvedRequest) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -539,6 +619,8 @@ private object ImagePreviewOverlayController {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         // 来源身份和矩形在预览图片绘出后一起激活；窗口首次组合不等于图片已有首帧。
         _preparedSourceRect.value = null
         preparedSourceKey = null
@@ -547,6 +629,7 @@ private object ImagePreviewOverlayController {
     fun updateActiveSourceRect(
         token: Long,
         sourceRect: androidx.compose.ui.geometry.Rect?,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -574,12 +657,21 @@ private object ImagePreviewOverlayController {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         sourceKey: String? = null,
     ) {
         val windowId = hostWindowIdForToken(token) ?: return
         // 翻到无身份键的页时清空键，回退到几何判定。
+<<<<<<< HEAD
         _activeSourceKeys.update { current ->
             if (sourceKey == null) current - windowId else current + (windowId to sourceKey)
+=======
+        _activeSourceKeys.value = if (sourceKey == null) {
+            _activeSourceKeys.value - windowId
+        } else {
+            _activeSourceKeys.value + (windowId to sourceKey)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
         _requests.update { current ->
             val existing = current[windowId]
@@ -589,6 +681,7 @@ private object ImagePreviewOverlayController {
                 current + (windowId to existing.copy(activeSourceRect = sourceRect))
             }
         }
+<<<<<<< HEAD
         _activeSourceRects.update { current ->
             if (sourceRect == null) current - windowId else current + (windowId to sourceRect)
 <<<<<<< HEAD
@@ -601,10 +694,17 @@ private object ImagePreviewOverlayController {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        _activeSourceRects.value = if (sourceRect == null) {
+            _activeSourceRects.value - windowId
+        } else {
+            _activeSourceRects.value + (windowId to sourceRect)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
     }
 
     fun dismiss(token: Long? = null) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -625,6 +725,8 @@ private object ImagePreviewOverlayController {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         if (token == null) {
             _requests.value = emptyMap()
             _activeSourceRects.value = emptyMap()
@@ -638,6 +740,7 @@ private object ImagePreviewOverlayController {
         _requests.update { current ->
             if (current[windowId]?.token == token) current - windowId else current
         }
+<<<<<<< HEAD
         _activeSourceRects.update { it - windowId }
         _activeSourceKeys.update { it - windowId }
         _sourceImages.update { it - windowId }
@@ -653,6 +756,13 @@ private object ImagePreviewOverlayController {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        _activeSourceRects.value = _activeSourceRects.value - windowId
+        _activeSourceKeys.value = _activeSourceKeys.value - windowId
+        _sourceImages.update { it - windowId }
+        _preparedSourceRect.value = null
+        preparedSourceKey = null
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     /**
@@ -661,6 +771,7 @@ private object ImagePreviewOverlayController {
      * 合在同一次状态变更，两个窗口的重绘帧不对齐，落点会漏出一帧空档（闪一下）。
      */
     fun revealSourceBeforeRemoval(token: Long) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -690,6 +801,12 @@ private object ImagePreviewOverlayController {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        val windowId = hostWindowIdForToken(token) ?: return
+        if (_activeSourceRects.value[windowId] != null || _activeSourceKeys.value[windowId] != null) {
+            _activeSourceRects.value = _activeSourceRects.value - windowId
+            _activeSourceKeys.value = _activeSourceKeys.value - windowId
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
     }
 }
@@ -715,6 +832,7 @@ internal fun ImagePreviewDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val latestOnDismiss by rememberUpdatedState(onDismiss)
     val latestOnPageSelected by rememberUpdatedState(onPageSelected)
     val requestToken = remember(images, initialIndex, sourceRect, sourceRects, sourceKey, sourceCornerRadiusDp, livePhotoVideos, publicContent, sourcePageMotion) { System.nanoTime() }
@@ -725,10 +843,13 @@ internal fun ImagePreviewDialog(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val hostWindowId = rememberImagePreviewHostWindowId()
     val latestOnDismiss by rememberUpdatedState(onDismiss)
     val latestOnPageSelected by rememberUpdatedState(onPageSelected)
     val requestToken = remember(hostWindowId, images, initialIndex, sourceRect, sourceRects, sourceKey, sourceCornerRadiusDp, livePhotoVideos, publicContent, sourcePageMotion) { System.nanoTime() }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -739,6 +860,8 @@ internal fun ImagePreviewDialog(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     DisposableEffect(requestToken) {
         ImagePreviewOverlayController.show(
@@ -748,6 +871,7 @@ internal fun ImagePreviewDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 hostWindowId = hostWindowId,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -760,6 +884,9 @@ internal fun ImagePreviewDialog(
 =======
                 hostWindowId = hostWindowId,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                hostWindowId = hostWindowId,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 images = images,
                 publicContent = publicContent,
                 sourcePageMotion = sourcePageMotion,
@@ -800,6 +927,7 @@ internal fun ImagePreviewOverlayHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val activeRequest by ImagePreviewOverlayController.request.collectAsStateWithLifecycle()
 =======
 =======
@@ -808,11 +936,14 @@ internal fun ImagePreviewOverlayHost(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val hostWindowId = rememberImagePreviewHostWindowId()
     val requests by ImagePreviewOverlayController.requests.collectAsStateWithLifecycle()
     val activeRequest = requests[hostWindowId]?.takeIf {
         doesImagePreviewMatchWindow(it.hostWindowId, hostWindowId)
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -823,6 +954,8 @@ internal fun ImagePreviewOverlayHost(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     activeRequest?.let { request ->
         key(request.token) {
             var dismissRequestCount by remember(request.token) { mutableIntStateOf(0) }
@@ -1373,6 +1506,10 @@ private fun ImagePreviewOverlayContent(
                 startRect: androidx.compose.ui.geometry.Rect? = null,
                 backdropStartAlpha: Float? = null,
                 initialVelocityY: Float = 0f,
+<<<<<<< HEAD
+=======
+                initialVelocityX: Float = 0f,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             ) {
                 if (isDismissing) return
                 val startProgress = currentTransitionProgress().coerceIn(0f, 1f)
@@ -1429,12 +1566,20 @@ private fun ImagePreviewOverlayContent(
                     verticalDismissSnapAnim.snapTo(0f)
                     verticalDismissSnapAnimX.snapTo(0f)
                     val dismissMotion = imagePreviewDismissMotion()
+<<<<<<< HEAD
                     // Convert pixel velocity to progress velocity along the frozen return path.
+=======
+                    // Convert 2D pixel velocity to progress velocity along the frozen return path.
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     animateTrigger.animateTo(
                         targetValue = dismissMotion.settleTarget,
                         animationSpec = imagePreviewCloseSpring(),
                         initialVelocity = resolveImagePreviewDismissProgressVelocity(
                             velocityY = initialVelocityY,
+<<<<<<< HEAD
+=======
+                            velocityX = initialVelocityX,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             startRect = dismissImageDisplayRect,
                             targetRect = dismissSourceRect?.let { mapSourceRect(it, pageScale = 1f) },
                             containerHeightPx = fullHeightPx,
@@ -1452,17 +1597,33 @@ private fun ImagePreviewOverlayContent(
                 }
             }
 
+<<<<<<< HEAD
             val latestBeginDismiss by rememberUpdatedState<(androidx.compose.ui.geometry.Rect?, Float?, Float) -> Unit>(
                 { rect, alpha, velocity -> beginDismiss(rect, alpha, velocity) }
+=======
+            val latestBeginDismiss by rememberUpdatedState<(androidx.compose.ui.geometry.Rect?, Float?, Float, Float) -> Unit>(
+                { rect, alpha, velocityY, velocityX -> beginDismiss(rect, alpha, velocityY, velocityX) }
+            )
+            com.android.purebilibili.core.ui.HighPriorityMotionScope(
+                active = isVerticalDismissDragging || isDismissing,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             )
             fun triggerDismiss(
                 startRect: androidx.compose.ui.geometry.Rect? = null,
                 backdropStartAlpha: Float? = null,
                 initialVelocityY: Float = 0f,
+<<<<<<< HEAD
             ) {
                 if (isDismissing || isPreparingDismiss) return
                 if (activeZoomScale <= 1.01f) {
                     beginDismiss(startRect, backdropStartAlpha, initialVelocityY)
+=======
+                initialVelocityX: Float = 0f,
+            ) {
+                if (isDismissing || isPreparingDismiss) return
+                if (activeZoomScale <= 1.01f) {
+                    beginDismiss(startRect, backdropStartAlpha, initialVelocityY, initialVelocityX)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     return
                 }
                 // Only one reset can own this phase; repeated back/taps cannot restart it.
@@ -1473,7 +1634,11 @@ private fun ImagePreviewOverlayContent(
                         val resetCompleted = withTimeoutOrNull(450L) {
                             snapshotFlow { activeZoomScale }.first { it <= 1.01f }
                         }
+<<<<<<< HEAD
                         if (resetCompleted != null) latestBeginDismiss(null, backdropStartAlpha, 0f)
+=======
+                        if (resetCompleted != null) latestBeginDismiss(null, backdropStartAlpha, 0f, 0f)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     } finally {
                         isPreparingDismiss = false
                     }
@@ -1886,6 +2051,20 @@ private fun ImagePreviewOverlayContent(
                             rotationDegrees = targetRotationDegrees,
                             gesturesEnabled = !isDismissing && !isPreparingDismiss && !showOrdinaryImageActions && !showLivePhotoMenu,
                             displayRectTrackingEnabled = page == pagerState.currentPage && !isDismissing,
+<<<<<<< HEAD
+=======
+                            hasPreviousPage = page > 0,
+                            hasNextPage = page < images.lastIndex,
+                            onEdgePageTurn = { direction ->
+                                if (page == pagerState.currentPage && !isDismissing && !isPreparingDismiss) {
+                                    val targetPage = (page + direction).coerceIn(0, images.lastIndex)
+                                    if (targetPage != page) {
+                                        activeZoomScale = 1f
+                                        scope.launch { pagerState.animateScrollToPage(targetPage) }
+                                    }
+                                }
+                            },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             onZoomChange = {
                                 if (page == pagerState.currentPage) activeZoomScale = it
                             },
@@ -1913,9 +2092,17 @@ private fun ImagePreviewOverlayContent(
                                     verticalDismissOffsetXPx += dragDelta.x
                                 }
                             },
+<<<<<<< HEAD
                             onVerticalDismissDragEnd = { releaseVelocityY ->
                                 if (page == pagerState.currentPage && !isDismissing && isVerticalDismissDragging) {
                                     isVerticalDismissDragging = false
+=======
+                            onVerticalDismissDragEnd2D = { releaseVelocity ->
+                                if (page == pagerState.currentPage && !isDismissing && isVerticalDismissDragging) {
+                                    isVerticalDismissDragging = false
+                                    val releaseVelocityX = releaseVelocity.x
+                                    val releaseVelocityY = releaseVelocity.y
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     val dragFrame = resolveImagePreviewVerticalDragFrame(
                                         dragOffsetYPx = verticalDismissOffsetYPx,
                                         containerHeightPx = fullHeightPx
@@ -1931,13 +2118,22 @@ private fun ImagePreviewOverlayContent(
                                     when (
                                         resolveImagePreviewVerticalDismissDecision(
                                             dragOffsetYPx = verticalDismissOffsetYPx,
+<<<<<<< HEAD
                                             containerHeightPx = fullHeightPx
+=======
+                                            containerHeightPx = fullHeightPx,
+                                            velocityYPxPerSec = releaseVelocityY,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                         )
                                     ) {
                                         ImagePreviewVerticalDismissDecision.DISMISS -> triggerDismiss(
                                             startRect = draggedRect,
                                             backdropStartAlpha = dragFrame.backdropAlphaMultiplier,
                                             initialVelocityY = releaseVelocityY,
+<<<<<<< HEAD
+=======
+                                            initialVelocityX = releaseVelocityX,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                         )
                                         ImagePreviewVerticalDismissDecision.SNAP_BACK -> {
                                             scope.launch {
@@ -1955,7 +2151,12 @@ private fun ImagePreviewOverlayContent(
                                                     verticalDismissSnapAnimX.snapTo(verticalDismissOffsetXPx)
                                                     verticalDismissSnapAnimX.animateTo(
                                                         targetValue = 0f,
+<<<<<<< HEAD
                                                         animationSpec = interactiveSnapSpring()
+=======
+                                                        animationSpec = interactiveSnapSpring(),
+                                                        initialVelocity = clampImagePreviewDismissVelocity(releaseVelocityX),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                                     ) {
                                                         verticalDismissOffsetXPx = value
                                                     }
@@ -2846,7 +3047,11 @@ private fun ImagePreviewLivePhotoMenuOverlay(
         backdrop != null &&
         !reduceMotion &&
         !isLowBlurBudgetForced()
+<<<<<<< HEAD
     val menuShape = RoundedCornerShape(16.dp)
+=======
+    val menuShape = RoundedCornerShape(16.dp).withGlassCorners(glassEnabled)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val refreshIcon = rememberAppRefreshIcon()
 
     Box(modifier = Modifier.fillMaxSize().zIndex(115f)) {

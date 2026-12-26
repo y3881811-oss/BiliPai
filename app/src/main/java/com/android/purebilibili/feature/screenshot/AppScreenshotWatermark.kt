@@ -7,6 +7,7 @@ import android.graphics.Color
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
@@ -15,6 +16,8 @@ import android.graphics.RectF
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
@@ -22,11 +25,14 @@ import android.graphics.RectF
 import android.graphics.Shader
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import android.graphics.Typeface
 import android.net.Uri
 import android.text.TextPaint
@@ -41,6 +47,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import kotlin.math.roundToInt
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -62,6 +69,11 @@ private const val WATERMARK_BRAND_NAME = "BiliPai"
 private const val WATERMARK_TAG = "ScreenshotWatermark"
 private const val WATERMARK_BRAND_NAME = "BiliPai"
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+
+private const val WATERMARK_TAG = "ScreenshotWatermark"
+private const val WATERMARK_BRAND_NAME = "BiliPai"
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal const val GLOBAL_SCREENSHOT_PROMPT_COOLDOWN_MS = 1_800L
 private const val SHARED_WATERMARK_PREFIX = "watermark_screenshot_"
 private const val SHARED_WATERMARK_TTL_MS = 24 * 60 * 60 * 1000L
@@ -89,11 +101,14 @@ data class AppScreenshotWatermarkContext(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 data class IslandWatermarkCanvasPlacement(
     /** 需在原图上方补齐的安全顶边距高度（0 表示直接复用原图顶部干净状态栏区，不改变画幅）。 */
     val extraTopBandHeightPx: Int,
@@ -105,11 +120,14 @@ data class IslandWatermarkCanvasPlacement(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 fun buildWatermarkVideoMetadataLine(
     title: String?,
     bvid: String?,
@@ -127,6 +145,7 @@ fun buildWatermarkVideoMetadataLine(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 fun resolveWatermarkHeaderHeightPx(
     contentWidthPx: Int,
     hasVideoMetadata: Boolean = false,
@@ -141,6 +160,8 @@ fun resolveWatermarkHeaderHeightPx(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /**
  * 计算截图顶部灵动岛品牌胶囊的高度（与画幅宽度成比例并限制上下界）。
  */
@@ -175,15 +196,19 @@ fun resolveIslandWatermarkCanvasPlacement(
         )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 }
 
 /**
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -201,12 +226,17 @@ fun resolveIslandWatermarkCanvasPlacement(
  * 仅在截图导出/分享时为画面生成顶部灵动岛风格 BiliPai 发光胶囊水印；
  * 若当前位于视频/听视频页，则在底部安全区叠加紧凑的视频标题与 BV 号信息胶囊。
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+ * 仅在截图导出/分享时为画面生成顶部灵动岛风格 BiliPai 发光胶囊水印；
+ * 若当前位于视频/听视频页，则在底部安全区叠加紧凑的视频标题与 BV 号信息胶囊。
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
  */
 suspend fun composeAppScreenshotWithTopWatermark(
     context: Context,
     source: Bitmap,
     isDarkTheme: Boolean,
     watermarkContext: AppScreenshotWatermarkContext? = null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -219,12 +249,16 @@ suspend fun composeAppScreenshotWithTopWatermark(
 =======
     statusBarHeightPx: Int = 0,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    statusBarHeightPx: Int = 0,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ): Bitmap = withContext(Dispatchers.Default) {
     val width = source.width.coerceAtLeast(1)
     val sourceHeight = source.height.coerceAtLeast(1)
     val cleanTitle = watermarkContext?.title?.trim()?.takeIf { it.isNotEmpty() }
     val cleanBvid = watermarkContext?.bvid?.trim()?.takeIf { it.isNotEmpty() }
     val hasVideoMetadata = cleanTitle != null || cleanBvid != null
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -277,6 +311,8 @@ suspend fun composeAppScreenshotWithTopWatermark(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     val placement = resolveIslandWatermarkCanvasPlacement(
         contentWidthPx = width,
@@ -432,16 +468,20 @@ private fun drawTopIslandBrandCapsule(
         .coerceAtLeast(pillRect.left + horizontalPad)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     // 先将图标绘制到独立 (0, 0, iconSize, iconSize) 位图，规避 AdaptiveIconDrawable 非零 bounds 偏移导致不可见的问题
     val iconBitmap = renderAppIconBitmap(context = context, sizePx = iconSize)
     if (iconBitmap != null) {
         try {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -454,10 +494,13 @@ private fun drawTopIslandBrandCapsule(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val iconLeft = contentStartX
             val iconTop = centerY - iconSize / 2f
             val iconRect = RectF(iconLeft, iconTop, iconLeft + iconSize, iconTop + iconSize)
             val cornerRadius = iconSize * 0.26f
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -465,6 +508,8 @@ private fun drawTopIslandBrandCapsule(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val clipPath = Path().apply {
                 addRoundRect(iconRect, cornerRadius, cornerRadius, Path.Direction.CW)
             }
@@ -477,6 +522,7 @@ private fun drawTopIslandBrandCapsule(
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -566,6 +612,8 @@ private fun drawTopIslandBrandCapsule(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val titleX = contentStartX + iconSize + iconTextGap
     val titleMetrics = titlePaint.fontMetrics
     val titleBaseline = centerY - (titleMetrics.ascent + titleMetrics.descent) / 2f
@@ -669,11 +717,14 @@ private fun drawBottomVideoMetadataCapsule(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 internal fun renderAppIconBitmap(context: Context, sizePx: Int): Bitmap? {

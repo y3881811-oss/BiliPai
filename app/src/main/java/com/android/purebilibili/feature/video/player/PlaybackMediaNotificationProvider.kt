@@ -21,6 +21,7 @@ internal class PlaybackMediaNotificationProvider(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val onNotificationCreated: (MediaSession) -> Unit,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -33,6 +34,9 @@ internal class PlaybackMediaNotificationProvider(
 =======
     private val onNotificationCreated: (MediaSession) -> Unit,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    private val onNotificationCreated: (MediaSession) -> Unit,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private val decorateAppearance: (Notification) -> Notification,
 ) : MediaNotification.Provider {
     private val delegate = object : DefaultMediaNotificationProvider(
@@ -72,6 +76,7 @@ internal class PlaybackMediaNotificationProvider(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     ))
 =======
     )).also { onNotificationCreated(mediaSession) }
@@ -85,6 +90,9 @@ internal class PlaybackMediaNotificationProvider(
 =======
     )).also { onNotificationCreated(mediaSession) }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    )).also { onNotificationCreated(mediaSession) }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     private fun decorate(notification: MediaNotification): MediaNotification =
         MediaNotification(notification.notificationId, decorateAppearance(notification.notification))

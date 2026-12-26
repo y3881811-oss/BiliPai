@@ -15,11 +15,15 @@ internal object BuiltinPluginIds {
     const val SUBSCRIPTION_FEED = "subscription_feed"
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     const val SETTINGS_ASSISTANT = "settings_assistant"
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
     const val SETTINGS_ASSISTANT = "settings_assistant"
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    const val SETTINGS_ASSISTANT = "settings_assistant"
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     const val GAMEPAD_CONTROL = "gamepad_control"
 }

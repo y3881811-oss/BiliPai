@@ -3,6 +3,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 @file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 
@@ -20,15 +21,20 @@ package com.android.purebilibili.feature.video.ui.pager
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 @file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 
 package com.android.purebilibili.feature.video.ui.pager
 
 import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import com.android.purebilibili.core.ui.components.rememberContentImageDimFilter
 import com.android.purebilibili.core.ui.AppSurfaceTokens
@@ -98,6 +104,7 @@ fun PortraitDetailSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     tags: List<com.android.purebilibili.data.model.response.VideoTag> = emptyList(),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -113,6 +120,9 @@ fun PortraitDetailSheet(
 =======
     tags: List<com.android.purebilibili.data.model.response.VideoTag> = emptyList(),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    tags: List<com.android.purebilibili.data.model.response.VideoTag> = emptyList(),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     currentCid: Long = 0L,
     recommendationTitle: String = stringResource(R.string.w10v_rec_videos),
     recommendations: List<RelatedVideo> = emptyList(),
@@ -120,6 +130,7 @@ fun PortraitDetailSheet(
     /** Select multi-P by cid (same bvid) or season episode by bvid+cid. */
     onCollectionItemClick: (bvid: String, cid: Long) -> Unit = { _, _ -> },
     onAuthorClick: (Long) -> Unit = {},
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -136,6 +147,9 @@ fun PortraitDetailSheet(
 =======
     onOpenLiveRoom: ((String) -> Unit)? = null,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    onOpenLiveRoom: ((String) -> Unit)? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     danmakuEnabled: Boolean = true,
     onDanmakuToggle: () -> Unit = {},
     onActiveChange: (Boolean) -> Unit = {},
@@ -148,6 +162,7 @@ fun PortraitDetailSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -157,6 +172,8 @@ fun PortraitDetailSheet(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     var fetchedTags by remember(info?.bvid) {
         mutableStateOf<List<com.android.purebilibili.data.model.response.VideoTag>>(emptyList())
     }
@@ -169,6 +186,7 @@ fun PortraitDetailSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 com.android.purebilibili.core.network.NetworkModule.api.getVideoTags(bvid).data.orEmpty()
 =======
 =======
@@ -177,10 +195,13 @@ fun PortraitDetailSheet(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 com.android.purebilibili.core.network.NetworkModule.api
                     .getVideoTags(bvid, currentCid.takeIf { it > 0L })
                     .data
                     .orEmpty()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -191,6 +212,8 @@ fun PortraitDetailSheet(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
@@ -210,6 +233,7 @@ fun PortraitDetailSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -219,6 +243,8 @@ fun PortraitDetailSheet(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val configuration = LocalConfiguration.current
     val screenHeight = configuration.screenHeightDp.dp
     val sheetMotion = rememberAppBottomSheetMotion()
@@ -379,6 +405,7 @@ fun PortraitDetailSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                             }
                                         ) {
                                             AppText(
@@ -391,6 +418,8 @@ fun PortraitDetailSheet(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                             },
                                             tone = if (!isBlocked) {
                                                 com.android.purebilibili.core.ui.AppDialogActionTone.DESTRUCTIVE
@@ -403,6 +432,7 @@ fun PortraitDetailSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -410,6 +440,8 @@ fun PortraitDetailSheet(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                             )
                                         }
                                     },
@@ -492,6 +524,7 @@ fun PortraitDetailSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     AppText(
                                         text = info.owner.name,
                                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
@@ -505,6 +538,8 @@ fun PortraitDetailSheet(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         AppText(
                                             text = info.owner.name,
@@ -523,6 +558,7 @@ fun PortraitDetailSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -530,6 +566,8 @@ fun PortraitDetailSheet(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     Spacer(modifier = Modifier.height(2.dp))
                                     AppText(
                                         text = stringResource(R.string.w10v_portrait_stats_fmt, com.android.purebilibili.core.util.LocalizedFormatUtils.formatStat(lfmtContext, info.stat.view.toLong()), com.android.purebilibili.core.util.LocalizedFormatUtils.formatStat(lfmtContext, info.stat.danmaku.toLong())),
@@ -640,6 +678,7 @@ fun PortraitDetailSheet(
                                             )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                             com.android.purebilibili.core.ui.components.VideoStatusBadges(
 =======
                                             FeedVideoStatusBadges(
@@ -649,6 +688,10 @@ fun PortraitDetailSheet(
                                             FeedVideoStatusBadges(
                                                 bvid = video.bvid,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                            FeedVideoStatusBadges(
+                                                bvid = video.bvid,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                                 labels = video.statusLabels,
                                                 modifier = Modifier
                                                     .align(Alignment.TopEnd)
@@ -681,6 +724,7 @@ fun PortraitDetailSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             // 标签 (Flow Layout usually, simplified here for now)
                             // TODO: If tags available in ViewInfo, display them.
                             // Currently ViewInfo usually has minimal info, might need separate tags fetch or check ViewInfo structure.
@@ -693,6 +737,8 @@ fun PortraitDetailSheet(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             if (displayTags.isNotEmpty()) {
                                 Spacer(modifier = Modifier.height(12.dp))
                                 FlowRow(
@@ -719,6 +765,7 @@ fun PortraitDetailSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -728,6 +775,8 @@ fun PortraitDetailSheet(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         }
                     }
                 }

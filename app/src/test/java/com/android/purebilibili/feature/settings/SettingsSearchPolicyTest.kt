@@ -111,6 +111,7 @@ class SettingsSearchPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun queryByGlassKeyword_hitsAppearanceEntry() {
         val results = resolveSettingsSearchResults("玻璃")
 
@@ -122,10 +123,13 @@ class SettingsSearchPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun queryByGlassKeyword_hitsAnimationOrAppearanceEntry() {
         val results = resolveSettingsSearchResults("玻璃")
 
         assertTrue(results.any { it.target == SettingsSearchTarget.ANIMATION || it.target == SettingsSearchTarget.APPEARANCE })
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -136,6 +140,8 @@ class SettingsSearchPolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     @Test
@@ -198,6 +204,7 @@ class SettingsSearchPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     it.focusId == SettingsSearchFocusIds.APPEARANCE_THEME
 =======
                     it.focusId == "appearance_theme_color"
@@ -211,6 +218,9 @@ class SettingsSearchPolicyTest {
 =======
                     it.focusId == "appearance_theme_color"
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    it.focusId == "appearance_theme_color"
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
         )
     }
@@ -233,6 +243,7 @@ class SettingsSearchPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(SettingsSearchFocusIds.APPEARANCE_THEME, result?.focusId)
 =======
         assertEquals("appearance_screen", result?.focusId)
@@ -246,6 +257,9 @@ class SettingsSearchPolicyTest {
 =======
         assertEquals("appearance_screen", result?.focusId)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        assertEquals("appearance_screen", result?.focusId)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     @Test

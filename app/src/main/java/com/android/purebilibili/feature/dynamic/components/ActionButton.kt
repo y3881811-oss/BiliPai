@@ -8,6 +8,7 @@ import com.android.purebilibili.core.ui.components.AppText
 
 import com.android.purebilibili.core.ui.AppChromeSizeTokens
 import com.android.purebilibili.core.ui.AppSpacingTokens
+<<<<<<< HEAD
 
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.ContainerLevel
@@ -24,11 +25,17 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import com.android.purebilibili.core.ui.components.appActionClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+=======
+import com.android.purebilibili.core.ui.components.AppAnimatedCounterText
+import com.android.purebilibili.feature.dynamic.DynamicStatusPalette
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.IosShare
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+<<<<<<< HEAD
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,6 +46,16 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.font.FontWeight
+=======
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.rememberAppLikeFilledIcon
@@ -88,8 +105,11 @@ fun ActionButton(
         contentColor = buttonColor,
     )
 
+<<<<<<< HEAD
     val interactionSource = remember { MutableInteractionSource() }
 
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     //  优雅的图标 - 根据状态切换填充/描边
     val commentBubbleIcon = ImageVector.vectorResource(R.drawable.ic_dynamic_comment_bubble_24)
     val buttonIcon = when {
@@ -99,14 +119,24 @@ fun ActionButton(
         isComment -> commentBubbleIcon
         else -> commentBubbleIcon
     }
+<<<<<<< HEAD
     val countFadeAnimationSpec = AppMotionTokens.standardSpec<Float>()
     val countSlideAnimationSpec = AppMotionTokens.standardSpec<IntOffset>()
+=======
+    var lastCount by remember(label) { mutableIntStateOf(count) }
+    var lastCountDelta by remember(label) { mutableIntStateOf(0) }
+    if (count != lastCount) {
+        lastCountDelta = count - lastCount
+        lastCount = count
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     Box(modifier = modifier) {
         val lfmtBtnCtx = androidx.compose.ui.platform.LocalContext.current
         val actionText = remember(lfmtBtnCtx, count) {
             resolveDynamicActionButtonCountText(count) { com.android.purebilibili.core.util.LocalizedFormatUtils.formatStat(lfmtBtnCtx, it) }
         }
 
+<<<<<<< HEAD
         // Miuix 动态底栏使用原生 Button 承载图标和计数。
         if (LocalAppUiStyle.current == AppUiStyle.MIUIX) {
             MiuixButton(
@@ -232,6 +262,71 @@ fun ActionButton(
                         maxLines = 1,
                         softWrap = false,
                         overflow = TextOverflow.Ellipsis
+=======
+        when (LocalAppUiStyle.current) {
+            // Miuix 动态底栏使用原生 Button 承载图标和计数。
+            AppUiStyle.MIUIX -> {
+                MiuixButton(
+                    onClick = onClick,
+                    enabled = enabled,
+                    colors = miuixButtonColors,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = AppChromeSizeTokens.MinimumTouchTarget)
+                        .appElasticPress(enabled = enabled),
+                    // This remains a native Miuix button with glass enabled; keep its
+                    // content metrics independent from the material used by page docks.
+                    insideMargin = PaddingValues(horizontal = AppSpacingTokens.Small, vertical = AppSpacingTokens.Small)
+                ) {
+                    AppIcon(
+                        imageVector = buttonIcon,
+                        contentDescription = label,
+                        modifier = Modifier.size(20.dp),
+                        tint = buttonColor,
+                    )
+                    DynamicNativeActionText(
+                        actionText = actionText,
+                        color = buttonColor,
+                        countDelta = lastCountDelta.takeIf { it != 0 },
+                        identity = label,
+                        spacing = AppSpacingTokens.ExtraSmall,
+                    )
+                }
+            }
+            // Material 3 主题同样使用原生 Button，避免主题切换后退回自绘点击 Row。
+            AppUiStyle.MATERIAL3 -> {
+                Button(
+                    onClick = onClick,
+                    enabled = enabled,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = AppChromeSizeTokens.MinimumTouchTarget)
+                        .appElasticPress(enabled = enabled),
+                    contentPadding = PaddingValues(
+                        horizontal = AppSpacingTokens.Small,
+                        vertical = AppSpacingTokens.Small
+                    ),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color.Transparent,
+                        contentColor = buttonColor,
+                        disabledContainerColor = Color.Transparent,
+                        disabledContentColor = buttonColor,
+                    ),
+                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
+                ) {
+                    AppIcon(
+                        imageVector = buttonIcon,
+                        contentDescription = label,
+                        modifier = Modifier.size(20.dp),
+                        tint = buttonColor,
+                    )
+                    DynamicNativeActionText(
+                        actionText = actionText,
+                        color = buttonColor,
+                        countDelta = lastCountDelta.takeIf { it != 0 },
+                        identity = label,
+                        spacing = AppSpacingTokens.ExtraSmall,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     )
                 }
             }
@@ -242,6 +337,7 @@ fun ActionButton(
 @Composable
 private fun DynamicNativeActionText(
     actionText: String?,
+<<<<<<< HEAD
     countFadeAnimationSpec: androidx.compose.animation.core.FiniteAnimationSpec<Float>,
     countSlideAnimationSpec: androidx.compose.animation.core.FiniteAnimationSpec<IntOffset>,
     spacing: androidx.compose.ui.unit.Dp
@@ -273,4 +369,21 @@ private fun DynamicNativeActionText(
             overflow = TextOverflow.Ellipsis
         )
     }
+=======
+    color: Color,
+    countDelta: Int?,
+    identity: Any?,
+    spacing: androidx.compose.ui.unit.Dp,
+) {
+    if (actionText == null) return
+    Spacer(modifier = Modifier.width(spacing))
+    AppAnimatedCounterText(
+        text = actionText,
+        style = MaterialTheme.typography.labelMedium,
+        color = color,
+        countDelta = countDelta,
+        identity = identity,
+        tabularFigures = true,
+    )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

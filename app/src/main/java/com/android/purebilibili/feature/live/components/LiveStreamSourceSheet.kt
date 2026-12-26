@@ -116,6 +116,7 @@ internal fun LiveStreamSourceSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         AppText(if (isProbing) "测速中..." else "线路测速")
 =======
                         AppText(if (isProbing) stringResource(R.string.live_probing) else stringResource(R.string.live_probe))
@@ -129,10 +130,14 @@ internal fun LiveStreamSourceSheet(
 =======
                         AppText(if (isProbing) stringResource(R.string.live_probing) else stringResource(R.string.live_probe))
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        AppText(if (isProbing) stringResource(R.string.live_probing) else stringResource(R.string.live_probe))
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     }
                     if (!isProbing && fastestTarget != null && onApplyFastest != null) {
                         if (isAlreadyFastest) {
                             AppText(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -150,11 +155,15 @@ internal fun LiveStreamSourceSheet(
 =======
                                 text = stringResource(R.string.live_fastest, fastestTarget.latencyMs),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                text = stringResource(R.string.live_fastest, fastestTarget.latencyMs),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 color = AppContentColors.secondaryText(),
                                 style = MaterialTheme.typography.labelSmall,
                             )
                         } else {
                             AppTextButton(onClick = onApplyFastest) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -172,10 +181,14 @@ internal fun LiveStreamSourceSheet(
 =======
                                 AppText(stringResource(R.string.live_switch_fastest, fastestTarget.latencyMs))
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                AppText(stringResource(R.string.live_switch_fastest, fastestTarget.latencyMs))
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             }
                         }
                     } else if (!isProbing && probeResults.isNotEmpty() && fastestTarget == null) {
                         AppText(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -193,6 +206,9 @@ internal fun LiveStreamSourceSheet(
 =======
                             text = stringResource(R.string.live_no_route),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            text = stringResource(R.string.live_no_route),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             color = AppContentColors.secondaryText(),
                             style = MaterialTheme.typography.labelSmall,
                         )
@@ -240,6 +256,7 @@ internal fun LiveStreamSourceSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                         probe != null && !probe.reachable -> "连接失败"
                                                         cooling -> "冷却中"
 =======
@@ -258,6 +275,10 @@ internal fun LiveStreamSourceSheet(
                                                         probe != null && !probe.reachable -> stringResource(R.string.live_connect_failed)
                                                         cooling -> stringResource(R.string.live_cooling)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                                        probe != null && !probe.reachable -> stringResource(R.string.live_connect_failed)
+                                                        cooling -> stringResource(R.string.live_cooling)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                                         else -> null
                                                     }
                                                     LiveSourceRow(

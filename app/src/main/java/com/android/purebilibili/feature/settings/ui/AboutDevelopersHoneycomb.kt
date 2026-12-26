@@ -1,5 +1,9 @@
 package com.android.purebilibili.feature.settings
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import android.os.Build
 import android.os.SystemClock
 import androidx.compose.animation.AnimatedContent
@@ -687,19 +691,29 @@ internal fun AboutDeveloperAvatar(
                 .build()
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         val loadingAllowed =
             com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed.current &&
                 LocalChromeBackdropRecordingAllowed.current
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        val loadingAllowed =
+            com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed.current &&
+                LocalChromeBackdropRecordingAllowed.current
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         PageAwareAsyncImage(
             model = request,
             contentDescription = stringResource(R.string.w16b_dev_avatar_a11y_fmt, developer.name),
             contentScale = ContentScale.Crop,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             loadingAllowed = loadingAllowed,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            loadingAllowed = loadingAllowed,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             modifier = modifier,
         )
     } ?: developer.avatarResId?.let { avatarResId ->
@@ -1234,6 +1248,7 @@ private fun Modifier.honeycombHudPillSurface(
     backdrop: Backdrop? = null,
 ): Modifier {
     val dark = isAppInDarkTheme()
+<<<<<<< HEAD
     if (backdrop != null) {
         return appGlassDrawerSurface(
             backdrop = backdrop,
@@ -1244,6 +1259,19 @@ private fun Modifier.honeycombHudPillSurface(
         ).clip(CircleShape)
     }
     val glassActive = LocalAppThemeConfig.current.liquidGlassEnabled && !isLowBlurBudgetForced()
+=======
+    val glassActive = LocalAppThemeConfig.current.liquidGlassEnabled && !isLowBlurBudgetForced()
+    val contour = if (backdrop != null || glassActive) GlassCapsuleShape else CircleShape
+    if (backdrop != null) {
+        return appGlassDrawerSurface(
+            backdrop = backdrop,
+            shape = contour,
+            darkTheme = dark,
+            tuning = LocalLiquidGlassRenderConfig.current.tuning,
+            forceLowBlurBudget = false,
+        ).clip(contour)
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val fallbackSurface = AppSurfaceTokens.surfaceContainerHigh().copy(
         alpha = if (hazeReady) {
             if (dark) 0.56f else 0.72f
@@ -1260,17 +1288,28 @@ private fun Modifier.honeycombHudPillSurface(
         Modifier.unifiedBlur(
             hazeState = hazeState,
             enabled = true,
+<<<<<<< HEAD
             shape = CircleShape,
+=======
+            shape = contour,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             surfaceType = BlurSurfaceType.GENERIC,
         )
     } else {
         Modifier
     }
     return this
+<<<<<<< HEAD
         .clip(CircleShape)
         .then(blurModifier)
         .background(fallbackSurface)
         .border(width = 0.8.dp, color = borderColor, shape = CircleShape)
+=======
+        .clip(contour)
+        .then(blurModifier)
+        .background(fallbackSurface)
+        .border(width = 0.8.dp, color = borderColor, shape = contour)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 @Composable

@@ -8,6 +8,7 @@ internal const val DEFAULT_LIVE_SUPER_CHAT_DURATION_SEC = 60
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 internal fun resolveLiveSuperChatDurationSec(durationSec: Int): Int {
     return durationSec.takeIf { it > 0 } ?: DEFAULT_LIVE_SUPER_CHAT_DURATION_SEC
@@ -18,6 +19,8 @@ internal fun resolveLiveSuperChatDurationSec(durationSec: Int): Int {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal const val SHORT_LIVE_SUPER_CHAT_DURATION_SEC = 5
 private const val SHORT_LIVE_SUPER_CHAT_PRICE = 2
 
@@ -30,6 +33,7 @@ internal fun resolveLiveSuperChatDurationSec(durationSec: Int, price: String = "
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -37,6 +41,8 @@ internal fun resolveLiveSuperChatDurationSec(durationSec: Int, price: String = "
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 internal fun resolveLiveSuperChatEndTime(
@@ -44,6 +50,7 @@ internal fun resolveLiveSuperChatEndTime(
     startTime: Long,
     duration: Int,
     nowEpochSeconds: Long,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -61,6 +68,8 @@ internal fun resolveLiveSuperChatEndTime(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     price: String = "",
 ): Long {
     if (endTime > 0L) return endTime
@@ -75,6 +84,7 @@ private fun parseLiveSuperChatPrice(price: String): Int? =
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -82,6 +92,8 @@ private fun parseLiveSuperChatPrice(price: String): Int? =
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun remainingLiveSuperChatSeconds(
     endTime: Long,
     nowEpochSeconds: Long,
@@ -96,6 +108,19 @@ internal fun shouldExpireLiveSuperChat(
 internal fun resolveLiveSuperChatFlashEndTime(endTime: Long, receivedAt: Long): Long =
     minOf(endTime, receivedAt + 10L)
 
+<<<<<<< HEAD
+=======
+/**
+ * SC 聊天卡按消息身份去重：同一 superChatId 只保留首次入列记录。
+ * 覆盖 SUPER_CHAT_MESSAGE 与 JPN 重复推送、历史预取与实时事件竞态、重连重放。
+ */
+internal fun isDuplicateLiveSuperChat(
+    incoming: LiveDanmakuItem,
+    existing: Iterable<LiveDanmakuItem>,
+): Boolean = incoming.isSuperChat && incoming.superChatId > 0L &&
+    existing.any { it.isSuperChat && it.superChatId == incoming.superChatId }
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun formatLiveSuperChatCountdown(remainingSec: Int): String {
     if (remainingSec <= 0) return "0s"
     val minutes = remainingSec / 60

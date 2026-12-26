@@ -23,7 +23,11 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.asPaddingValues
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
+=======
+import androidx.compose.foundation.layout.navigationBars
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.layout
@@ -148,6 +152,7 @@ import com.android.purebilibili.feature.list.FavoriteCollectionRoute
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.list.toDetailKey
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -160,6 +165,9 @@ import com.android.purebilibili.feature.list.toDetailKey
 =======
 import com.android.purebilibili.feature.list.toDetailKey
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.feature.list.toDetailKey
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.feature.list.HistoryNavigationKind
 import com.android.purebilibili.feature.list.resolveHistoryCardContainerTarget
 import com.android.purebilibili.feature.list.ListScopedSearchChannelKind
@@ -188,6 +196,7 @@ import com.android.purebilibili.core.util.CardPositionManager
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.util.HomeCoverReturnPrefetchRegistry
 import com.android.purebilibili.core.util.prefetchHomeCoverImages
 import com.android.purebilibili.core.util.resolveHomeCoverReturnPrefetchCandidates
@@ -198,10 +207,13 @@ import com.android.purebilibili.core.util.resolveHomeCoverReturnPrefetchCandidat
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.util.HomeCoverReturnPrefetch
 import com.android.purebilibili.core.util.HomeCoverViewport
 import com.android.purebilibili.feature.home.components.cards.LocalHomeCoverViewport
 import com.android.purebilibili.core.util.prefetchHomeCoverImages
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -212,6 +224,8 @@ import com.android.purebilibili.core.util.prefetchHomeCoverImages
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.util.BilibiliNavigationTarget
 import com.android.purebilibili.core.util.BilibiliNavigationTargetParser
 import com.android.purebilibili.resolveShortcutRoute
@@ -336,6 +350,7 @@ import com.android.purebilibili.navigation3.BiliPaiNavKey
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.navigation3.resolveDynamicCollectionTarget
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -348,6 +363,9 @@ import com.android.purebilibili.navigation3.resolveDynamicCollectionTarget
 =======
 import com.android.purebilibili.navigation3.resolveDynamicCollectionTarget
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.navigation3.resolveDynamicCollectionTarget
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.navigation3.BiliPaiNavSourceMetadata
 import com.android.purebilibili.navigation3.BiliPaiReturnSessionState
 import com.android.purebilibili.navigation3.BiliPaiVideoSource
@@ -360,6 +378,10 @@ import com.android.purebilibili.navigation3.hasReturningDetailDestination
 import com.android.purebilibili.navigation3.resolveReturnSessionReconciliationAction
 import com.android.purebilibili.navigation3.legacyRouteToBiliPaiNavKey
 import com.android.purebilibili.navigation3.popBiliPaiNavKey
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.navigation3.popAudioModeToNowPlayingBackStack
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.navigation3.popBiliPaiNavKeyToRoot
 import com.android.purebilibili.navigation3.pushBiliPaiNavKey
 import com.android.purebilibili.navigation3.continueArticleReading
@@ -514,6 +536,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         // 动画和逐帧工作继续在各自的 rememberVisualWorkActive 门控中检查焦点。
         com.android.purebilibili.core.ui.LocalVisualWorkAllowed.current &&
             navigationWindowLifecycle.isAtLeast(Lifecycle.State.RESUMED)
@@ -524,6 +547,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         // 分屏多窗口中未获焦的一侧可能停在 STARTED 但仍可见，同样保留活跃态。
         // 动画和逐帧工作继续在各自的 rememberVisualWorkActive 门控中检查焦点。
         com.android.purebilibili.core.ui.adaptive.shouldTreatChildWindowAsVisible(
@@ -535,6 +560,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -542,6 +568,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     } else true
     val windowConfiguration = androidx.compose.ui.platform.LocalConfiguration.current
     val windowDensity = androidx.compose.ui.platform.LocalDensity.current
@@ -574,6 +602,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -583,6 +612,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val privacyLifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
     DisposableEffect(privacyLifecycleOwner) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
@@ -597,6 +628,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -606,6 +638,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     LaunchedEffect(privacyAuthenticationEnabled) {
         if (!privacyAuthenticationEnabled) {
             privacySessionUnlocked = false
@@ -627,6 +661,7 @@ fun AppNavigation(
         )
     val homeTopTabSettings = resolvedHomeTopTabSettings ?: return
     val homeSettings = resolvedHomeSettings ?: return
+<<<<<<< HEAD
     val effectiveHomeSettings = remember(homeSettings) {
         resolveEffectiveHomeSettings(
             homeSettings = homeSettings,
@@ -656,6 +691,43 @@ fun AppNavigation(
     val appearance = remember(homeSettings) {
         resolveAppNavigationAppearance(
             homeSettings = homeSettings,
+=======
+    val uiSkinState by rememberUiSkinState(context)
+    val skinAwareHomeSettings = remember(homeSettings, uiSkinState) {
+        com.android.purebilibili.core.plugin.skin.resolveUiSkinHomeSettings(
+            homeSettings = homeSettings,
+            uiSkinState = uiSkinState,
+        )
+    }
+    val effectiveHomeSettings = remember(skinAwareHomeSettings) {
+        resolveEffectiveHomeSettings(
+            homeSettings = skinAwareHomeSettings,
+        )
+    }
+    val liquidGlassRenderConfig = remember(
+        skinAwareHomeSettings.liquidGlassProgress,
+        skinAwareHomeSettings.liquidGlassAdvancedSettings,
+        skinAwareHomeSettings.liquidGlassReadabilityMode,
+        skinAwareHomeSettings.bottomBarLiquidGlassPreset,
+        skinAwareHomeSettings.navigationIconCrossScaleEnabled,
+    ) {
+        LiquidGlassRenderConfig(
+            tuning = resolveLiquidGlassTuning(
+                progress = skinAwareHomeSettings.liquidGlassProgress,
+                advancedSettings = skinAwareHomeSettings.liquidGlassAdvancedSettings,
+                readabilityMode = skinAwareHomeSettings.liquidGlassReadabilityMode,
+            ),
+            preset = skinAwareHomeSettings.bottomBarLiquidGlassPreset,
+            navigationIconCrossScaleEnabled = skinAwareHomeSettings.navigationIconCrossScaleEnabled,
+        )
+    }
+    val bottomBarUiSkinDecoration = rememberBottomBarUiSkinDecoration(uiSkinState)
+    val homeUiSkinDecoration = rememberHomeUiSkinDecoration(uiSkinState)
+    val dynamicPublishSkinDecoration = rememberDynamicPublishSkinDecoration(uiSkinState)
+    val appearance = remember(skinAwareHomeSettings) {
+        resolveAppNavigationAppearance(
+            homeSettings = skinAwareHomeSettings,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
     // 仅在系统窗口接手时播放卡片转场，其余入口沿用普通页面转场。
@@ -816,6 +888,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     CompositionLocalProvider(
 =======
     val homeCoverViewport = remember { HomeCoverViewport() }
@@ -837,6 +910,11 @@ fun AppNavigation(
     CompositionLocalProvider(
             LocalHomeCoverViewport provides homeCoverViewport,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val homeCoverViewport = remember { HomeCoverViewport() }
+    CompositionLocalProvider(
+            LocalHomeCoverViewport provides homeCoverViewport,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             LocalVideoSharedTransitionSpeedSettings provides videoSharedTransitionSpeedSettings,
             com.android.purebilibili.feature.web.LocalLinkPreviewEnabled provides linkPreviewEnabled,
             LocalVideoTransitionAdaptiveInfo provides videoTransitionAdaptiveInfo,
@@ -1020,6 +1098,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1027,10 +1106,13 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         fun snapMainBottomPagerPage(page: Int) {
             if (mainBottomPagerState.selectedPage != page) videoNavigationRequests.invalidate()
             mainBottomPagerState.snapToPage(page)
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1051,6 +1133,14 @@ fun AppNavigation(
                 bottomRoute = visibleBottomBarItems.getOrNull(mainBottomPagerState.settledPage)?.route.orEmpty(),
             )
         }
+=======
+        RegisterBottomPagerFairMemoryState(
+            activity = hostActivity,
+            backStack = navigation3BackStack,
+            visibleBottomBarItems = visibleBottomBarItems,
+            mainBottomPagerState = mainBottomPagerState,
+        )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val bottomPagerDraggingProvider = remember { { false } }
         val bottomPagerSaveableStateHolder = key(memoryRecovery.snapshot?.savedAtMs) {
             rememberSaveableStateHolder()
@@ -1061,8 +1151,11 @@ fun AppNavigation(
                 switchMainBottomPagerPage(lastPage)
             }
         }
+<<<<<<< HEAD
         val bottomPagerRenderBudget =
             resolveBottomPagerRenderBudget(isNavigating = mainBottomPagerState.isNavigating)
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val currentBottomNavItem = remember(
             mainBottomPagerState.selectedPage,
             visibleBottomBarItems
@@ -1086,6 +1179,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val exposeGlobalHomeWallpaperChrome = shouldExposeGlobalHomeWallpaperChrome(
             effectScope = effectiveHomeSettings.homeWallpaperEffectScope,
             hasWallpaperUri = globalHomeWallpaperUri.isNotBlank(),
@@ -1101,6 +1195,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val exposeGlobalHomeWallpaperChrome = if (
             currentNavigation3Key != null && currentNavigation3Key != BiliPaiNavKey.MainHost
         ) {
@@ -1121,6 +1217,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1128,6 +1225,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             effectiveHomeSettings.homeWallpaperEffectMode !=
             com.android.purebilibili.core.store.HomeWallpaperEffectMode.OFF &&
             globalHomeWallpaperUri.isNotBlank()
@@ -1137,10 +1236,15 @@ fun AppNavigation(
                 globalHomeWallpaperUri,
                 effectiveHomeSettings.homeWallpaperEffectMode,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 effectiveHomeSettings.homeWallpaperCustomBlurDp,
                 effectiveHomeSettings.homeWallpaperDimPercent,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                effectiveHomeSettings.homeWallpaperCustomBlurDp,
+                effectiveHomeSettings.homeWallpaperDimPercent,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 wallpaperTransform,
                 backgroundColor,
                 wallpaperViewport.value.width,
@@ -1153,6 +1257,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource(
                     recordingEnabled = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current &&
                         navigationWindowVisible,
@@ -1163,11 +1268,14 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 // 静态壁纸固定视口边界，开启离屏光栅化可将模糊与 4 层遮罩合成为单张纹理供后续帧复用。
                 com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource(
                     recordingEnabled = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current &&
                         navigationWindowVisible,
                     rasterizeContent = true,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1178,6 +1286,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 )
             }
         } else null
@@ -1190,10 +1300,15 @@ fun AppNavigation(
             globalHomeWallpaperUri,
             effectiveHomeSettings.homeWallpaperEffectMode,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             effectiveHomeSettings.homeWallpaperCustomBlurDp,
             effectiveHomeSettings.homeWallpaperDimPercent,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            effectiveHomeSettings.homeWallpaperCustomBlurDp,
+            effectiveHomeSettings.homeWallpaperDimPercent,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             renderRootWallpaper,
             isLightBackground,
             isDataSaverActiveForGlobalWallpaper
@@ -1204,10 +1319,15 @@ fun AppNavigation(
                 isDarkTheme = !isLightBackground,
                 isDataSaverActive = isDataSaverActiveForGlobalWallpaper,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 customBlurRadiusDp = effectiveHomeSettings.homeWallpaperCustomBlurDp,
                 customDimPercent = effectiveHomeSettings.homeWallpaperDimPercent,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                customBlurRadiusDp = effectiveHomeSettings.homeWallpaperCustomBlurDp,
+                customDimPercent = effectiveHomeSettings.homeWallpaperDimPercent,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             )
         }
         val aboutEntry = currentNavigation3Key as? BiliPaiNavKey.SettingsCategory
@@ -1260,6 +1380,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val videoCompanionEnabled = companionState.videoCompanionEnabled
 =======
         // 导航回调可能早于偏好加载完成就被保留，点击时与分栏关闭逻辑读取同一份状态。
@@ -1281,6 +1402,10 @@ fun AppNavigation(
         // 导航回调可能早于偏好加载完成就被保留，点击时与分栏关闭逻辑读取同一份状态。
         val videoCompanionEnabled by companionState.videoCompanionEnabledState
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        // 导航回调可能早于偏好加载完成就被保留，点击时与分栏关闭逻辑读取同一份状态。
+        val videoCompanionEnabled by companionState.videoCompanionEnabledState
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val companionContentWidth = companionState.companionContentWidth
         val companionPaneState = companionState.companionPaneState
         val companionSessionVisible = companionState.companionSessionVisible
@@ -1409,6 +1534,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 visibleCovers = if (useRecordedCardSource && source.route?.substringBefore('?') == ScreenRoutes.Home.route) {
                     homeCoverViewport.snapshot()
@@ -1429,6 +1555,11 @@ fun AppNavigation(
                     homeCoverViewport.snapshot()
                 } else emptyList(),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                visibleCovers = if (useRecordedCardSource && source.route?.substringBefore('?') == ScreenRoutes.Home.route) {
+                    homeCoverViewport.snapshot()
+                } else emptyList(),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             )
         }
         // Freeze the source before direction/offline lookups can suspend. A related click
@@ -1460,6 +1591,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             mutableMapOf<Long, com.android.purebilibili.core.lifecycle.PendingResource<androidx.media3.exoplayer.ExoPlayer>>()
 =======
             mutableMapOf<Long, com.android.purebilibili.feature.video.screen.PreparedVideoEntry>()
@@ -1473,6 +1605,9 @@ fun AppNavigation(
 =======
             mutableMapOf<Long, com.android.purebilibili.feature.video.screen.PreparedVideoEntry>()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            mutableMapOf<Long, com.android.purebilibili.feature.video.screen.PreparedVideoEntry>()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
         DisposableEffect(preparedVideoPlayers) {
             onDispose {
@@ -1556,6 +1691,7 @@ fun AppNavigation(
                 player = player,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 canCommit = { stillLeavingSource() && manager.player === player },
                 onCommit = { hasMotion ->
                     if (hasMotion) {
@@ -1563,14 +1699,19 @@ fun AppNavigation(
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 canCommit = stillLeavingSource,
                 onCommit = { hasMotion ->
                     if (hasMotion) {
                         if (manager.player === player && manager.shouldShowInAppMiniPlayer()) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             // Transfer ownership before the departing page disposes its surface.
                             manager.enterMiniMode()
                         } else {
@@ -1591,6 +1732,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             if (!cardTransitionEnabled || !miniPlayerMotionEnabled || isPlayerDestinationKey(targetKey) ||
 =======
             if (!sharedVideoCardTransitionEnabled || !miniPlayerMotionEnabled || isPlayerDestinationKey(targetKey) ||
@@ -1604,6 +1746,9 @@ fun AppNavigation(
 =======
             if (!sharedVideoCardTransitionEnabled || !miniPlayerMotionEnabled || isPlayerDestinationKey(targetKey) ||
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            if (!sharedVideoCardTransitionEnabled || !miniPlayerMotionEnabled || isPlayerDestinationKey(targetKey) ||
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 (windowConfiguration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE &&
                     !windowSizeClass.isTablet) ||
                 com.android.purebilibili.feature.audio.screen.hasAudioNowPlayingConflictingBottomBarDestination(
@@ -1639,6 +1784,7 @@ fun AppNavigation(
                 nowPlayingLanding = landing,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 canCommit = {
                     stillLeavingSource() && manager.player === player &&
                         manager.currentBvid == landing.bvid && manager.currentCid == landing.cid
@@ -1648,6 +1794,8 @@ fun AppNavigation(
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 canCommit = stillLeavingSource,
                 onCommit = { hasMotion ->
                     val playbackMatches = manager.player === player &&
@@ -1656,9 +1804,12 @@ fun AppNavigation(
                         manager.prepareAudioNowPlayingForNavigationExit(videoKey.bvid)
                     } else false
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     if (hasMotion && !prepared) motion.handoff?.let { motion.finish(it) }
                     onCommit(prepared)
                     landing.committed = hasMotion && prepared
@@ -1718,6 +1869,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         fun handoffCompanionPlaybackForIncomingVideo(
             incomingBvid: String,
             incomingCid: Long,
@@ -1728,6 +1880,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         var companionHostSessionId by remember { mutableLongStateOf(0L) }
         fun BiliPaiNavKey.VideoDetail.usesSpecialCompanionEntryMode(): Boolean =
             startAudio || autoPortrait || directPortraitEntry || fullscreen ||
@@ -1751,6 +1905,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1758,6 +1913,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         ) {
             val previousKey = companionVideoDetailKey
             val switchingVideo = previousKey == null ||
@@ -1766,6 +1923,7 @@ fun AppNavigation(
             if (!switchingVideo) return
             miniPlayerManager?.let { manager ->
                 manager.isNavigatingToVideo = true
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1780,11 +1938,14 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 if (!reusingCompanionHost) {
                     manager.haltForeignPlaybackForIncomingVideo(incomingBvid)
                 }
                 if (manager.isMiniMode) manager.exitMiniMode(animate = false)
                 if (!reusingCompanionHost && previousKey != null && previousKey.bvid != incomingBvid) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1795,6 +1956,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     manager.markLeavingByNavigation(expectedBvid = previousKey.bvid, forceStop = true)
                 }
             }
@@ -1826,6 +1989,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             handoffCompanionPlaybackForIncomingVideo(candidate.bvid, candidate.cid)
             companionImmersivePlayback = false
             companionSourceKey = originKey
@@ -1843,10 +2007,14 @@ fun AppNavigation(
 =======
             val resolvedIncomingKey = if (candidate.linkStartPositionMs != null) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            val resolvedIncomingKey = if (candidate.linkStartPositionMs != null) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val openId = maxOf(SystemClock.uptimeMillis(), lastVideoDetailOpenId + 1L)
                 lastVideoDetailOpenId = openId
                 candidate.copy(openId = openId)
             } else candidate
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1858,6 +2026,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val reuseHost = canReuseCompanionHostFor(companionVideoDetailKey, resolvedIncomingKey)
             if (!reuseHost) {
                 companionHostSessionId += 1L
@@ -1874,6 +2044,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1881,6 +2052,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             onVideoDetailEnter()
             return true
         }
@@ -2022,8 +2195,13 @@ fun AppNavigation(
         // 页面只捕获下面的 State 容器，导航事件触发时才读取最新实现。
         // 不把当前路由、返回会话和认证状态展开到每个页面的点击 lambda 捕获中；
         // 导航状态变化不会仅因事件回调换实例就使保留页面失去跳过重组的机会。
+<<<<<<< HEAD
         val latestPushNavigation3Key = rememberUpdatedState(::pushNavigation3KeyImpl)
         val latestPushNavigation3WithSource = rememberUpdatedState(::pushNavigation3KeyWithSourceImpl)
+=======
+        val latestPushNavigation3Key = rememberLatestNavigationCallback(::pushNavigation3KeyImpl)
+        val latestPushNavigation3WithSource = rememberLatestNavigationCallback(::pushNavigation3KeyWithSourceImpl)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         fun createSystemNowPlayingReturnHost(): SystemNowPlayingReturnHost? {
             if (hostActivity !is com.android.purebilibili.MainActivity) return null
             val motion = miniPlayerMotion ?: return null
@@ -2095,6 +2273,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2102,10 +2281,13 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             // 报告已有独立 Web 窗口，先在当前导航栈完成卡片展开，避免再嵌套一个导航窗口。
             if (sharedContainerFallbackEnabled && resolvedKey is BiliPaiNavKey.Web &&
                 com.android.purebilibili.feature.web.isAnnualReportUrl(resolvedKey.url)
             ) return commitInApp()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2116,6 +2298,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             // 隐私受保护入口不拉起独立系统窗口，但保留 sharedFallback 交由应用内鉴权后播放共享容器动画。
             if (resolvedPrivacyAuthenticationEnabled != false &&
                 isPrivacyProtectedNavigationTarget(resolvedKey.toPrivacyNavigationTarget())
@@ -2197,7 +2381,11 @@ fun AppNavigation(
             )
             return true
         }
+<<<<<<< HEAD
         val latestNavigateWithRecordedCardSource = rememberUpdatedState(::navigateWithRecordedCardSource)
+=======
+        val latestNavigateWithRecordedCardSource = rememberLatestNavigationCallback(::navigateWithRecordedCardSource)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         fun pushNavigation3Key(key: BiliPaiNavKey, beforeNavigation: (() -> Unit)? = null) {
             val push: (VideoCardSourceAnchor?) -> Unit = { sharedSource ->
                 latestPushNavigation3WithSource.value(key, beforeNavigation, sharedSource, key.isPlaybackWindowKey())
@@ -2229,6 +2417,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 if (shouldResetNavigation3BackStackForBottomPager(navigation3BackStack)) {
                     replaceNavigation3BackStack(listOf(BiliPaiNavKey.MainHost))
                 }
@@ -2240,6 +2429,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val resettingStack = shouldResetNavigation3BackStackForBottomPager(navigation3BackStack)
                 if (resettingStack) {
                     (navigation3BackStack.lastOrNull() as? BiliPaiNavKey.VideoDetail)?.let { leavingVideo ->
@@ -2253,6 +2444,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2260,6 +2452,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
             if (
                 shouldRequirePrivacyAuthentication(
@@ -2312,7 +2506,11 @@ fun AppNavigation(
             )
             if (beforeNavigation != null || preferBottomPager || !latestNavigateWithRecordedCardSource.value(key, openInApp)) openInApp(null)
         }
+<<<<<<< HEAD
         val latestPushNavigation3Target = rememberUpdatedState(::pushNavigation3TargetImpl)
+=======
+        val latestPushNavigation3Target = rememberLatestNavigationCallback(::pushNavigation3TargetImpl)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         fun pushNavigation3Target(key: BiliPaiNavKey, beforeNavigation: (() -> Unit)? = null) {
             latestPushNavigation3Target.value(key, beforeNavigation)
         }
@@ -2380,7 +2578,11 @@ fun AppNavigation(
                 },
             )
         }
+<<<<<<< HEAD
         val latestOpenHomeTopAction = rememberUpdatedState(::openHomeTopActionImpl)
+=======
+        val latestOpenHomeTopAction = rememberLatestNavigationCallback(::openHomeTopActionImpl)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         fun openFavoritePgc(channel: BangumiChannel) {
             pushNavigation3Key(
                 BiliPaiNavKey.FavoritePgc(cinema = channel == BangumiChannel.CINEMA),
@@ -2413,6 +2615,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             onNavigationCommitted: (() -> Unit)? = null,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -2428,6 +2631,9 @@ fun AppNavigation(
 =======
             onNavigationCommitted: (() -> Unit)? = null,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            onNavigationCommitted: (() -> Unit)? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         ) {
             if (!fromExternalLink && !canNavigate(false)) return
             isBottomBarVisible = false
@@ -2472,6 +2678,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     onNavigationCommitted?.invoke()
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -2487,6 +2694,9 @@ fun AppNavigation(
 =======
                     onNavigationCommitted?.invoke()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    onNavigationCommitted?.invoke()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     // 竖屏流使用独立播放器，即使同一视频也不能保留旧小窗。
                     miniPlayerManager?.let { manager ->
                         if (manager.isMiniMode) manager.dismiss()
@@ -2507,6 +2717,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             onNavigationCommitted: (() -> Unit)? = null,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -2522,6 +2733,9 @@ fun AppNavigation(
 =======
             onNavigationCommitted: (() -> Unit)? = null,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            onNavigationCommitted: (() -> Unit)? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         ) {
             val parsedKey = legacyRouteToBiliPaiNavKey(route).let { key ->
                 if (key is BiliPaiNavKey.VideoDetail &&
@@ -2561,6 +2775,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         onNavigationCommitted = onNavigationCommitted,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -2576,6 +2791,9 @@ fun AppNavigation(
 =======
                         onNavigationCommitted = onNavigationCommitted,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        onNavigationCommitted = onNavigationCommitted,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     )
                     return
                 }
@@ -2614,6 +2832,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             fun commitInAppVideoNavigation(targetKey: BiliPaiNavKey = key) {
 =======
             fun commitInAppVideoNavigation(targetKey: BiliPaiNavKey = key): Boolean {
@@ -2629,6 +2848,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             transitionSession.sourcePixelOwner?.let { owner ->
                 com.android.purebilibili.core.performance.PerformanceCapture.recordDataEvent(
                     "video_detail", "navigation_requested", owner.clickNs,
@@ -2648,6 +2869,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2655,10 +2877,13 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         preserveCurrentSession = !shouldReplaceVideoChain() &&
                             navigation3BackStack.any { it is BiliPaiNavKey.VideoDetail },
                     )
                     .markDetailEntered(SystemClock.uptimeMillis())
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2693,6 +2918,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val previousTop = navigation3BackStack.lastOrNull()
                 val fromDetail = previousTop is BiliPaiNavKey.VideoDetail && onNavigationCommitted != null
                 fun handOffPlayback() {
@@ -2721,6 +2948,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2728,6 +2956,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
             // 外链可能在窗口获得焦点前送达，先进入详情，由详情页初始化播放器。
             if (fromExternalLink) {
@@ -2740,6 +2970,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2749,10 +2980,13 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 if (!videoNavigationRequests.isCurrent(
                         navigationRequest, navigation3BackStack, navigation3ReturnSession.sourceGeneration,
                     )
                 ) return
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2780,6 +3014,11 @@ fun AppNavigation(
                 if (key !is BiliPaiNavKey.VideoDetail || key.sourceRoute.isNullOrBlank() ||
                     (transitionSession.cardBounds == null && transitionSession.sourceAnchor == null) ||
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                // 只有共享卡片入口需要让完整详情从形变首帧参与；普通导航先推入封面。
+                if (key !is BiliPaiNavKey.VideoDetail || key.sourceRoute.isNullOrBlank() ||
+                    (transitionSession.cardBounds == null && transitionSession.sourceAnchor == null) ||
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     !shouldEnableVideoDetailSharedTransition(
                         cardTransitionEnabled = sharedVideoCardTransitionEnabled,
                         sourceRoute = key.sourceRoute,
@@ -2804,6 +3043,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val pending = com.android.purebilibili.feature.video.state.prepareVideoDetailPlayer(context)
                 var published = false
                 var openId = 0L
@@ -2815,6 +3055,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 // 安卓共享容器已持有来源卡。由目标页用同尺寸封面承接，播放器与详情请求在入场期间并行准备。
                 if (sharedContainerFallbackEnabled && !shouldReplaceVideoChain() &&
                     transitionSession.sourceAnchor != null &&
@@ -2839,6 +3081,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2846,12 +3089,15 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     if (!videoNavigationRequests.isCurrent(
                             navigationRequest, navigation3BackStack, navigation3ReturnSession.sourceGeneration,
                         ) || !(hostActivity.window.decorView.hasWindowFocus() || hostWindowResumed)
                     ) return
                     openId = maxOf(SystemClock.uptimeMillis(), lastVideoDetailOpenId + 1L)
                     lastVideoDetailOpenId = openId
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2874,12 +3120,15 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     preparedVideoPlayers[openId] = entry
                     published = commitInAppVideoNavigation(key.copy(openId = openId))
                 } finally {
                     if (!published) {
                         preparedVideoPlayers.remove(openId)
                         if (entry == null) metadata?.cancel() else entry.dispose()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2890,6 +3139,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     }
                 }
             }
@@ -2922,6 +3173,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         onNavigationCommitted?.invoke()
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -2937,6 +3189,9 @@ fun AppNavigation(
 =======
                         onNavigationCommitted?.invoke()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        onNavigationCommitted?.invoke()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         officialVideoChildActive = true
                     } else if (
                         isCurrent() &&
@@ -2971,6 +3226,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             onNavigationCommitted: (() -> Unit)?,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -2986,6 +3242,9 @@ fun AppNavigation(
 =======
             onNavigationCommitted: (() -> Unit)?,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            onNavigationCommitted: (() -> Unit)?,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         ) {
             // 统一兜底：调用方没有显式给出竖屏结论时，用列表预取缓存补全。
             // 这样所有入口（首页/搜索/历史/UP/动态/赛事/收藏…）都不必逐个传参。
@@ -3031,6 +3290,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         onNavigationCommitted = onNavigationCommitted,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -3046,6 +3306,9 @@ fun AppNavigation(
 =======
                         onNavigationCommitted = onNavigationCommitted,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        onNavigationCommitted = onNavigationCommitted,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     )
                     return
                 }
@@ -3082,6 +3345,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         onNavigationCommitted = onNavigationCommitted,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -3097,6 +3361,9 @@ fun AppNavigation(
 =======
                         onNavigationCommitted = onNavigationCommitted,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        onNavigationCommitted = onNavigationCommitted,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     )
                 }
                 return
@@ -3111,6 +3378,7 @@ fun AppNavigation(
             if (offlineTask != null) {
                 val key = BiliPaiNavKey.OfflineVideoPlayer(taskId = offlineTask.id)
                 if (fromExternalLink) latestPushNavigation3Key.value(key, null)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3132,6 +3400,9 @@ fun AppNavigation(
 =======
                 else pushNavigation3Target(key, beforeNavigation = onNavigationCommitted)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                else pushNavigation3Target(key, beforeNavigation = onNavigationCommitted)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 return
             }
             if (!isNetworkAvailable) {
@@ -3163,6 +3434,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 onNavigationCommitted = onNavigationCommitted,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -3181,6 +3453,12 @@ fun AppNavigation(
             )
         }
         val latestNavigateToVideo = rememberUpdatedState(::navigateToVideoInNavigation3Impl)
+=======
+                onNavigationCommitted = onNavigationCommitted,
+            )
+        }
+        val latestNavigateToVideo = rememberLatestNavigationCallback(::navigateToVideoInNavigation3Impl)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         fun navigateToVideoInNavigation3(
             bvid: String,
             cid: Long = 0L,
@@ -3203,6 +3481,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             onNavigationCommitted: (() -> Unit)? = null,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -3218,11 +3497,15 @@ fun AppNavigation(
 =======
             onNavigationCommitted: (() -> Unit)? = null,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            onNavigationCommitted: (() -> Unit)? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         ) {
             latestNavigateToVideo.value(
                 bvid, cid, coverUrl, fullscreen, startAudio, autoPortrait,
                 resumePositionMs, initialVertical, directPortraitEntry, sourceRoute,
                 skipPortraitStoryResolution, useRecordedCardSource, pendingTransitionSession, title, fromExternalLink,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3240,6 +3523,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onNavigationCommitted,
             )
         }
@@ -3247,6 +3532,7 @@ fun AppNavigation(
             request: HomeVideoClickRequest,
             onNavigationCommitted: (() -> Unit)?,
         ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3260,6 +3546,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             when (val target = resolveHomeNavigationTarget(request)) {
                 is HomeNavigationTarget.Video -> {
                     val intent = resolveHomeVideoNavigationIntent(request)
@@ -3272,6 +3560,7 @@ fun AppNavigation(
                                 title = request.title,
                                 autoPortrait = true,
                                 initialVertical = intent.isVerticalVideo,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3298,12 +3587,17 @@ fun AppNavigation(
                                 sourceRoute = intent.sourceRoute ?: ScreenRoutes.Home.route,
                                 onNavigationCommitted = onNavigationCommitted,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                sourceRoute = intent.sourceRoute ?: ScreenRoutes.Home.route,
+                                onNavigationCommitted = onNavigationCommitted,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             )
                         }
                         navigateToVideo()
                     } else {
                         navigateToVideoRouteInNavigation3(
                             route = target.route,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3330,6 +3624,10 @@ fun AppNavigation(
                             sourceRoute = request.sourceRoute ?: ScreenRoutes.Home.route,
                             onNavigationCommitted = onNavigationCommitted,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            sourceRoute = request.sourceRoute ?: ScreenRoutes.Home.route,
+                            onNavigationCommitted = onNavigationCommitted,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         )
                     }
                 }
@@ -3342,6 +3640,7 @@ fun AppNavigation(
                 null -> Unit
             }
         }
+<<<<<<< HEAD
         val latestNavigateToHomeVideo = rememberUpdatedState(::navigateToHomeVideoInNavigation3Impl)
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3359,11 +3658,15 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        val latestNavigateToHomeVideo = rememberLatestNavigationCallback(::navigateToHomeVideoInNavigation3Impl)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         fun navigateToHomeVideoInNavigation3(
             request: HomeVideoClickRequest,
             onNavigationCommitted: (() -> Unit)? = null,
         ) {
             latestNavigateToHomeVideo.value(request, onNavigationCommitted)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3377,6 +3680,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
         // 普通导航沿用路由和返回会话，卡片的几何变化不再使来源页和退出页一起失效。
         // 玻璃、MD3、Miuix 共用此边界，各自的普通页面转场照常运行。
@@ -3418,6 +3723,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         // 返回封面预热：每次进入详情(栈顶 key 变化)重置一次，预测手势首帧 / 返回提交
         // 合并为一轮有界预热；后续返回会取消上一轮尚未完成的工作。
         val homeCoverPrefetchTriggered = remember(currentNavigation3Key) {
@@ -3451,6 +3757,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         // 返回首页后队列可继续；取消手势或开启新详情时释放旧队列。
         val homeCoverPrefetch = remember { HomeCoverReturnPrefetch() }
         LaunchedEffect(currentNavigation3Key, navigation3ReturnSession.sourceGeneration) {
@@ -3467,6 +3775,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -3474,6 +3783,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
         }
         // 预测返回样式/方向从设置读取。style 为 legacy 存储值(默认 "scale"),
@@ -3697,6 +4008,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             currentBottomNavItem = currentBottomNavItem,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -3706,6 +4018,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             currentNavigation3Key = currentNavigation3Key,
             isInPipMode = isInPipMode,
             hostWindowFocused = hostWindowFocused,
@@ -3850,7 +4164,11 @@ fun AppNavigation(
                 openBilibiliLinkInNavigation3(rawLink)
             }
         }
+<<<<<<< HEAD
         val latestOpenDynamicContentLink = rememberUpdatedState(::openDynamicContentLinkInNavigation3Impl)
+=======
+        val latestOpenDynamicContentLink = rememberLatestNavigationCallback(::openDynamicContentLinkInNavigation3Impl)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         fun openDynamicContentLinkInNavigation3(rawLink: String) {
             latestOpenDynamicContentLink.value(rawLink)
         }
@@ -3919,7 +4237,10 @@ fun AppNavigation(
             isPagerNavigating = mainBottomPagerState.isNavigating,
             isNavigationSettled = effectiveNavSettled,
         )
+<<<<<<< HEAD
         val bottomPagerBackgroundWorkAllowed = bottomPagerBackgroundWorkAllowedNow()
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         LaunchedEffect(currentRoute, currentBottomNavItem) {
             scrollOffsetState.floatValue = 0f
             homeFeedScrollInProgressState.value = false
@@ -3985,6 +4306,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val navigationGlassEnabled = homeSettings.bottomDockGlassEnabled || homeSettings.nowPlayingGlassEnabled
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -3994,6 +4316,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val navigationBackdropCaptureEnabled = navigation3BackStack.none {
             it is BiliPaiNavKey.Web &&
                 !com.android.purebilibili.feature.web.shouldOpenWebUrlExternally(it.url)
@@ -4002,6 +4326,7 @@ fun AppNavigation(
         val backdropAndMotion = rememberAppNavigationBottomBarBackdropState(
             bulletinController = bulletinController,
             navigationBackdropCaptureEnabled = navigationBackdropCaptureEnabled,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4027,6 +4352,11 @@ fun AppNavigation(
             nowPlayingGlassEnabled = effectiveHomeSettings.nowPlayingGlassEnabled,
             showAudioNowPlayingInDock = showAudioNowPlayingInDock,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            bottomDockGlassEnabled = bottomBarHomeSettings.bottomDockGlassEnabled,
+            nowPlayingGlassEnabled = effectiveHomeSettings.nowPlayingGlassEnabled,
+            showAudioNowPlayingInDock = showAudioNowPlayingInDock,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             isBottomBarBlurEnabled = isBottomBarBlurEnabled,
             videoCardTransitionClock = videoCardTransitionClock,
             bottomBarCanMount = bottomBarCanMount,
@@ -4043,6 +4373,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             sharedVideoCardTransitionEnabled = sharedVideoCardTransitionEnabled,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -4055,6 +4386,9 @@ fun AppNavigation(
 =======
             sharedVideoCardTransitionEnabled = sharedVideoCardTransitionEnabled,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            sharedVideoCardTransitionEnabled = sharedVideoCardTransitionEnabled,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             systemReduceMotion = systemReduceMotion,
             backgroundColor = backgroundColor,
             navigationWindowVisible = navigationWindowVisible,
@@ -4069,18 +4403,24 @@ fun AppNavigation(
         val componentMotionEnabled = backdropAndMotion.componentMotionEnabled
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val nowPlayingOverlayPadding = if (showAudioNowPlayingInDock || showAudioNowPlayingIndependent) {
             com.android.purebilibili.core.ui.NowPlayingBarOverlayAvoidancePadding
         } else {
             0.dp
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         AppNavigationChromeCompositionLocals(
             navigationWindowVisible = navigationWindowVisible,
             homeSettings = homeSettings,
@@ -4098,6 +4438,7 @@ fun AppNavigation(
             bottomBarVisible = finalBottomBarVisible && !driveBottomBarByProgress,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             bottomBarContentPadding = bottomBarContentPadding,
 =======
             bottomBarContentPadding = bottomBarContentPadding + nowPlayingOverlayPadding,
@@ -4105,6 +4446,9 @@ fun AppNavigation(
 =======
             bottomBarContentPadding = bottomBarContentPadding + nowPlayingOverlayPadding,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            bottomBarContentPadding = bottomBarContentPadding + nowPlayingOverlayPadding,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             verticalDockSpace = verticalDockSpace.takeIf { bottomBarReservesSpace },
             globalWallpaperEnabled = globalWallpaperEnabled,
             wallpaperIsStatic = wallpaperIsStatic,
@@ -4121,6 +4465,7 @@ fun AppNavigation(
             scrollOffsetState = scrollOffsetState,
             homeFeedScrollInProgressState = homeFeedScrollInProgressState,
         ) {
+<<<<<<< HEAD
             com.android.purebilibili.feature.settings.highlights.UpdateHighlightsHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4150,6 +4495,8 @@ fun AppNavigation(
                     miniPlayerManager?.isMiniMode != true &&
                     !hasPendingExternalNavigation,
             )
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             fun markNavigation3VideoReturnBeforeBackAction(targetKey: BiliPaiNavKey?) {
                 val fromRoute = navigation3BackStack.lastOrNull()?.toLegacyRoute()
                 val targetRoute = targetKey?.toLegacyRoute()
@@ -4372,6 +4719,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -4379,10 +4727,13 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         CompositionLocalProvider(
                             LocalGlobalWallpaperBackdropVisible provides
                                 (globalWallpaperEnabled && exposeGlobalHomeWallpaperChrome),
                         ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4393,6 +4744,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         FrostedSideBar(
                             currentItem = currentBottomNavItem,
                             onItemClick = handleNavItemClick,
@@ -4418,6 +4771,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             isRightSidebar = isRightSidebar,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -4433,6 +4787,9 @@ fun AppNavigation(
 =======
                             isRightSidebar = isRightSidebar,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            isRightSidebar = isRightSidebar,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             onSidebarExpandedChange = { expanded ->
                                 coroutineScope.launch {
                                     SettingsManager.setSidebarExpanded(context, expanded)
@@ -4456,6 +4813,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -4468,6 +4826,9 @@ fun AppNavigation(
 =======
                         }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     }
                 }
             }
@@ -4531,6 +4892,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         isStaticWallpaper = wallpaperIsStatic,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -4543,6 +4905,9 @@ fun AppNavigation(
 =======
                         isStaticWallpaper = wallpaperIsStatic,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        isStaticWallpaper = wallpaperIsStatic,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         modifier = Modifier
                             .onSizeChanged { wallpaperViewport.value = it }
                             .then(globalWallpaperSource?.modifier ?: Modifier),
@@ -4606,6 +4971,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         shouldRenderGlobalHomeWallpaperBackdrop(
                             effectScope = HomeWallpaperEffectScope.GLOBAL,
                             currentRoute = entryRoute,
@@ -4618,6 +4984,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         if (key == BiliPaiNavKey.MainHost) {
                             shouldRenderGlobalHomeWallpaperBackdrop(
                                 effectScope = effectiveHomeSettings.homeWallpaperEffectScope,
@@ -4633,6 +5001,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -4640,6 +5009,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     val backgroundSource = resolveVideoCardTransitionBackgroundSource(
                         sourceRoute = backgroundState.sourceRouteProvider(),
                     )
@@ -4689,6 +5060,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                                 blurProgressProvider = backgroundState.blurProgressProvider,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -4701,6 +5073,9 @@ fun AppNavigation(
 =======
                                                 blurProgressProvider = backgroundState.blurProgressProvider,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                                blurProgressProvider = backgroundState.blurProgressProvider,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                                 maskProgressProvider = backgroundState.maskProgressProvider,
                                                 phaseProvider = backgroundState.phaseProvider,
                                                 exposureProvider = backgroundState.exposureProvider,
@@ -4726,6 +5101,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                                 blurProgressProvider = backgroundState.blurProgressProvider,
                                                 maskProgressProvider = backgroundState.maskProgressProvider,
@@ -4742,6 +5118,10 @@ fun AppNavigation(
                                                 blurProgressProvider = backgroundState.blurProgressProvider,
                                                 maskProgressProvider = backgroundState.maskProgressProvider,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                                blurProgressProvider = backgroundState.blurProgressProvider,
+                                                maskProgressProvider = backgroundState.maskProgressProvider,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                                 phaseProvider = backgroundState.phaseProvider,
                                                 exposureProvider = backgroundState.exposureProvider,
                                                 isGestureRestoreInProgressProvider = backgroundState.isGestureRestoreInProgressProvider,
@@ -4835,6 +5215,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 if (mediaId > 0L && url.contains("medialist/detail/ml", ignoreCase = true)) {
                                     pushNavigation3Key(
                                         BiliPaiNavKey.SeasonSeriesDetail(
@@ -4859,6 +5240,9 @@ fun AppNavigation(
 =======
                                 resolveDynamicCollectionTarget(mediaId, ownerMid, title, url)?.let { pushNavigation3Key(it) }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                resolveDynamicCollectionTarget(mediaId, ownerMid, title, url)?.let { pushNavigation3Key(it) }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             },
                             onCourseClick = { url, title ->
                                 val courseNav = com.android.purebilibili.feature.bangumi.policy.parseCourseNavigation(url)
@@ -5115,6 +5499,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         onVideoClick = { request -> navigateToHomeVideoInNavigation3(request) },
 =======
                         onVideoClick = { request, onNavigationCommitted ->
@@ -5141,6 +5526,11 @@ fun AppNavigation(
                             navigateToHomeVideoInNavigation3(request, onNavigationCommitted)
                         },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        onVideoClick = { request, onNavigationCommitted ->
+                            navigateToHomeVideoInNavigation3(request, onNavigationCommitted)
+                        },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         companionPaneEnabled = videoCompanionEnabled,
                         onCompanionVideoClick = { request -> navigateToHomeVideoInNavigation3(request) },
                         onProfileClick = { pushNavigation3Target(BiliPaiNavKey.Profile) },
@@ -5260,6 +5650,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         onPlayFromHistory = { bvid, cid ->
                             pushNavigation3Key(
                                 BiliPaiNavKey.AudioMode(sourceBvid = bvid, sourceCid = cid)
@@ -5270,6 +5661,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         onPlayFromHistory = { bvid, cid, positionMs ->
                             pushNavigation3Key(
                                 BiliPaiNavKey.AudioMode(
@@ -5280,6 +5673,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -5287,6 +5681,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             )
                         },
                         onPlayCollection = { mediaId, seasonId, title ->
@@ -5524,6 +5920,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             if (mediaId > 0L && url.contains("medialist/detail/ml", ignoreCase = true)) {
                                 pushNavigation3Key(
                                     BiliPaiNavKey.SeasonSeriesDetail(
@@ -5548,6 +5945,9 @@ fun AppNavigation(
 =======
                             resolveDynamicCollectionTarget(mediaId, ownerMid, title, url)?.let { pushNavigation3Key(it) }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            resolveDynamicCollectionTarget(mediaId, ownerMid, title, url)?.let { pushNavigation3Key(it) }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         },
                         onCourseClick = { url, title ->
                             val courseNav = com.android.purebilibili.feature.bangumi.policy.parseCourseNavigation(url)
@@ -5758,6 +6158,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             if (mediaId > 0L && url.contains("medialist/detail/ml", ignoreCase = true)) {
                                 pushNavigation3Key(
                                     BiliPaiNavKey.SeasonSeriesDetail(
@@ -5782,6 +6183,9 @@ fun AppNavigation(
 =======
                             resolveDynamicCollectionTarget(mediaId, ownerMid, title, url)?.let { pushNavigation3Key(it) }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            resolveDynamicCollectionTarget(mediaId, ownerMid, title, url)?.let { pushNavigation3Key(it) }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         },
                         onCourseClick = { url, title ->
                             val courseNav = com.android.purebilibili.feature.bangumi.policy.parseCourseNavigation(url)
@@ -5839,6 +6243,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -5846,11 +6251,14 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         onAnnualReportClick = { report ->
                             val account = com.android.purebilibili.core.store.TokenManager.accountIdentity.value
                             if ((account.mid ?: 0L) > 0L) navigateToSystemCardWindowOrPush(report)
                             else pushNavigation3Key(BiliPaiNavKey.Login)
                         },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5861,6 +6269,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         onPersonalRecapClick = { pushNavigation3Key(BiliPaiNavKey.PersonalRecap) },
                         showHistoryService = shouldShowProfileHistoryService(
                             visibleBottomBarItems.map { it.name }
@@ -5911,7 +6321,13 @@ fun AppNavigation(
                         skinSquaredBackgroundImagePath = homeUiSkinDecoration?.profileSquaredBackgroundImagePath,
                         skinVideoBackgroundPath = homeUiSkinDecoration?.profileVideoBackgroundPath,
                         skinVideoPlayMode = homeUiSkinDecoration?.profileVideoPlayMode,
+<<<<<<< HEAD
                         deferImmersiveRenderBudget = bottomPagerRenderBudget.deferProfileImmersiveBackground,
+=======
+                        deferImmersiveRenderBudget = resolveBottomPagerRenderBudget(
+                            isNavigating = mainBottomPagerState.isNavigating,
+                        ).deferProfileImmersiveBackground,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         scrollToTopChannel = profileScrollChannel
                     )
                 }
@@ -5998,6 +6414,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     VideoDetailScreen(
                         bvid = videoKey.bvid,
                         preparedPlayer = preparedVideoPlayers[videoKey.openId],
@@ -6008,6 +6425,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     androidx.compose.runtime.SideEffect {
                         if (videoDetailPlaybackSessionActive) {
                             (hostActivity as? com.android.purebilibili.feature.video.VideoActivity)
@@ -6024,6 +6443,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -6031,6 +6451,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         coverUrl = videoKey.coverUrl,
                         title = videoKey.title,
                         cid = videoKey.cid,
@@ -6154,6 +6576,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         onVideoClick = { vid, options ->
 =======
                         onVideoClick = { vid, options, onCommitted ->
@@ -6167,6 +6590,9 @@ fun AppNavigation(
 =======
                         onVideoClick = { vid, options, onCommitted ->
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        onVideoClick = { vid, options, onCommitted ->
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             val targetCid = options?.getLong(
                                 com.android.purebilibili.feature.video.screen.VIDEO_NAV_TARGET_CID_KEY
                             ) ?: 0L
@@ -6191,6 +6617,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 sourceRoute = "video/${videoKey.bvid}"
 =======
                                 sourceRoute = "video/${videoKey.bvid}",
@@ -6208,6 +6635,10 @@ fun AppNavigation(
                                 sourceRoute = "video/${videoKey.bvid}",
                                 onNavigationCommitted = onCommitted,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                sourceRoute = "video/${videoKey.bvid}",
+                                onNavigationCommitted = onCommitted,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             )
                         },
                         onBgmClick = { bgm ->
@@ -6228,6 +6659,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 fun RenderVideoDetailCompanionEntryContent(key: BiliPaiNavKey) {
                     val videoKey = key as BiliPaiNavKey.VideoDetail
                     // 面板每次换视频都配一个独立 ViewModelStoreOwner，
@@ -6240,6 +6672,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 fun RenderVideoDetailCompanionEntryContent(
                     key: BiliPaiNavKey,
                     hostSessionId: Long,
@@ -6251,6 +6685,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -6258,6 +6693,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         object : androidx.lifecycle.ViewModelStoreOwner,
                             androidx.lifecycle.HasDefaultViewModelProviderFactory {
                             override val viewModelStore: androidx.lifecycle.ViewModelStore =
@@ -6293,6 +6730,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 if (companionVideoDetailKey == videoKey) companionImmersivePlayback = immersive
                             },
                             onPlaybackIdentityChanged = { bvid, cid ->
@@ -6304,6 +6742,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 if (companionHostSessionId == hostSessionId && companionVideoDetailKey != null) {
                                     companionImmersivePlayback = immersive
                                 }
@@ -6315,6 +6755,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -6322,6 +6763,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             },
                             startInFullscreen = videoKey.fullscreen,
                             startAudioFromRoute = videoKey.startAudio,
@@ -6369,6 +6812,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     handoffCompanionPlaybackForIncomingVideo(normalizedBvid, resolvedCid)
                                     companionImmersivePlayback = false
                                     companionPlaybackIdentity = normalizedBvid to resolvedCid
@@ -6385,11 +6829,15 @@ fun AppNavigation(
 =======
                                     val targetKey = BiliPaiNavKey.VideoDetail(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                    val targetKey = BiliPaiNavKey.VideoDetail(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                         bvid = normalizedBvid,
                                         cid = resolvedCid,
                                         coverUrl = targetCover,
                                         resumePositionMs = resumePositionMs.coerceAtLeast(0L),
                                     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -6405,6 +6853,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     val reuseHost = canReuseCompanionHostFor(companionVideoDetailKey, targetKey)
                                     if (!reuseHost) {
                                         companionHostSessionId += 1L
@@ -6424,6 +6874,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -6431,6 +6882,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 val targetCid = options?.getLong(
                                     com.android.purebilibili.feature.video.screen.VIDEO_NAV_TARGET_CID_KEY
                                 ) ?: 0L
@@ -6453,6 +6906,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 // 分栏由当前宿主同步接管，同一媒体无需触发离场。
                                 if (targetKey.bvid == videoKey.bvid && targetKey.cid == videoKey.cid) return@companionClick
@@ -6473,6 +6927,11 @@ fun AppNavigation(
                                 if (targetKey.bvid == videoKey.bvid && targetKey.cid == videoKey.cid) return@companionClick
                                 onCommitted()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                // 分栏由当前宿主同步接管，同一媒体无需触发离场。
+                                if (targetKey.bvid == videoKey.bvid && targetKey.cid == videoKey.cid) return@companionClick
+                                onCommitted()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 if (shouldOpenVideoCompanion(
                                         key = targetKey,
                                         origin = companionSourceKey,
@@ -6486,6 +6945,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     // 面板内点相关视频：替换面板内容，不进返回栈。
                                     handoffCompanionPlaybackForIncomingVideo(targetKey.bvid, targetKey.cid)
 =======
@@ -6495,6 +6955,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     // 面板内点相关视频：复用宿主原地换片，不进返回栈。
                                     val reuseHost = canReuseCompanionHostFor(companionVideoDetailKey, targetKey)
                                     if (!reuseHost) {
@@ -6508,6 +6970,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -6515,6 +6978,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     companionImmersivePlayback = false
                                     companionPlaybackIdentity = targetKey.bvid to targetKey.cid
                                     companionVideoDetailKey = targetKey
@@ -6567,6 +7032,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -6574,10 +7040,13 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             com.android.purebilibili.feature.video.screen.LocalCompanionVideoFillsWindow provides
                                 companionVideoFillsWindow.takeIf {
                                     companionCanSplit && companionPaneState.mode == CompanionPaneMode.Split
                                 },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -6588,6 +7057,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             LocalWindowSizeClass provides paneWindowSizeClass,
                             LocalAppWindowAdaptiveInfo provides appWindowAdaptiveInfo.copy(windowSizeClass = paneWindowSizeClass),
                             com.android.purebilibili.core.ui.LocalVisualWorkAllowed provides (
@@ -6595,6 +7066,7 @@ fun AppNavigation(
                             ),
                             com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed provides
                                 (com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed.current && companionVideoDetailVisible),
+<<<<<<< HEAD
                             com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed provides
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -6614,6 +7086,11 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            com.android.purebilibili.core.ui.blur.LocalProgressiveBackdropExposed provides
+                                (com.android.purebilibili.core.ui.blur.LocalProgressiveBackdropExposed.current && companionVideoDetailVisible),
+                            com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed provides
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 (com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current &&
                                     companionVideoDetailVisible && !companionPaneState.isDragging),
                             LocalBottomBarVisible provides false,
@@ -6628,6 +7105,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -6635,6 +7113,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             }
                         }
                     }
@@ -6852,6 +7332,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             pushNavigation3Key(
                                 BiliPaiNavKey.SeasonSeriesDetail(
                                     type = route.type,
@@ -6874,6 +7355,9 @@ fun AppNavigation(
 =======
                             pushNavigation3Key(route.toDetailKey())
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            pushNavigation3Key(route.toDetailKey())
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         },
                         onPlayAllAudioClick = { bvid, cid ->
                             pushNavigation3Key(
@@ -7002,11 +7486,41 @@ fun AppNavigation(
                         com.android.purebilibili.feature.video.screen.AudioModeScreen(
                             viewModel = viewModel,
                             onBack = { performSystemBackAction() },
+<<<<<<< HEAD
                             onVideoModeClick = { currentBvid, currentCid ->
                                 replaceNavigation3BackStack(
                                     popBiliPaiNavKey(navigation3BackStack)
                                 )
                                 navigateToVideoInNavigation3(currentBvid, currentCid, "")
+=======
+                            onMinimizeToBar = {
+                                miniPlayerManager?.exitMiniMode(animate = false)
+                                isBottomBarVisible = true
+                                replaceNavigation3BackStack(
+                                    popAudioModeToNowPlayingBackStack(navigation3BackStack)
+                                )
+                            },
+                            onVideoModeClick = { currentBvid, currentCid ->
+                                val shouldOpenDifferentVideo = shouldNavigateAudioModeBackToCurrentVideo(
+                                    previousVideoBvid = previousVideoKey?.bvid,
+                                    currentVideoBvid = currentBvid,
+                                )
+                                if (!shouldOpenDifferentVideo && previousVideoKey != null) {
+                                    performSystemBackAction()
+                                } else {
+                                    val keepFullscreen = context.resources.configuration.orientation ==
+                                        android.content.res.Configuration.ORIENTATION_LANDSCAPE
+                                    replaceNavigation3BackStack(
+                                        popBiliPaiNavKey(navigation3BackStack)
+                                    )
+                                    navigateToVideoInNavigation3(
+                                        bvid = currentBvid,
+                                        cid = currentCid,
+                                        coverUrl = "",
+                                        fullscreen = keepFullscreen,
+                                    )
+                                }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             },
                             onUserClick = { mid ->
                                 if (mid > 0L) pushNavigation3Target(BiliPaiNavKey.Space(mid))
@@ -7102,6 +7616,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 pushNavigation3Key(
                                     BiliPaiNavKey.SeasonSeriesDetail(
                                         type = route.type,
@@ -7124,6 +7639,9 @@ fun AppNavigation(
 =======
                                 pushNavigation3Key(route.toDetailKey())
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                pushNavigation3Key(route.toDetailKey())
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             }
                         )
                     }
@@ -7403,7 +7921,11 @@ fun AppNavigation(
                                     bottomBarVisibilityMode != SettingsManager.BottomBarVisibilityMode.ALWAYS_HIDDEN
                             }
                             val mainHostBottomBarContentPadding = rememberAppBottomBarContentPadding(
+<<<<<<< HEAD
                                 navigationBarsBottom = WindowInsets.navigationBarsIgnoringVisibility
+=======
+                                navigationBarsBottom = WindowInsets.navigationBars
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     .asPaddingValues()
                                     .calculateBottomPadding(),
                                 reserveBottomBar = mainHostBottomBarVisible,
@@ -7415,6 +7937,7 @@ fun AppNavigation(
                                 LocalBottomBarVisible provides mainHostBottomBarVisible,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 LocalBottomBarContentPadding provides mainHostBottomBarContentPadding,
 =======
                                 LocalBottomBarContentPadding provides (mainHostBottomBarContentPadding + nowPlayingOverlayPadding),
@@ -7422,6 +7945,9 @@ fun AppNavigation(
 =======
                                 LocalBottomBarContentPadding provides (mainHostBottomBarContentPadding + nowPlayingOverlayPadding),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                LocalBottomBarContentPadding provides (mainHostBottomBarContentPadding + nowPlayingOverlayPadding),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 LocalVerticalPhoneDockSpace provides mainHostVerticalDockSpace,
                             ) {
                                 // MainHost 已由 NavDisplay entry 外层的
@@ -7467,6 +7993,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                         currentRoute = pageKey.toLegacyRoute(),
 =======
                                                         key = pageKey,
@@ -7480,11 +8007,18 @@ fun AppNavigation(
 =======
                                                         key = pageKey,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                                        key = pageKey,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                                     )
                                                 ),
                                                 com.android.purebilibili.core.ui.LocalVisualWorkAllowed provides (
                                                     page == mainBottomPagerState.settledPage &&
+<<<<<<< HEAD
                                                         bottomPagerBackgroundWorkAllowed && feedPaneVisible
+=======
+                                                        bottomPagerBackgroundWorkAllowedNow() && feedPaneVisible
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                                 ),
                                                 LocalVideoCardSharedElementSourceRoute provides pageKey.toLegacyRoute(),
                                                 com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed provides (
@@ -7577,16 +8111,24 @@ fun AppNavigation(
                         BiliPaiNavEntryContentRole.SETTINGS_SEARCH,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         BiliPaiNavEntryContentRole.SETTINGS_ASSISTANT,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
                         BiliPaiNavEntryContentRole.SETTINGS_ASSISTANT,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        BiliPaiNavEntryContentRole.SETTINGS_ASSISTANT,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         BiliPaiNavEntryContentRole.OPEN_SOURCE_LICENSES,
                         BiliPaiNavEntryContentRole.APPEARANCE_SETTINGS,
                         BiliPaiNavEntryContentRole.HOME_SETTINGS,
                         BiliPaiNavEntryContentRole.ICON_SETTINGS,
+<<<<<<< HEAD
+=======
+                        BiliPaiNavEntryContentRole.THEME_SKINS,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         BiliPaiNavEntryContentRole.ANIMATION_SETTINGS,
                         BiliPaiNavEntryContentRole.PLAYBACK_SETTINGS,
                         BiliPaiNavEntryContentRole.PERMISSION_SETTINGS,
@@ -7712,6 +8254,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     wallpaperEffectScope = effectiveHomeSettings.homeWallpaperEffectScope,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -7724,6 +8267,9 @@ fun AppNavigation(
 =======
                     wallpaperEffectScope = effectiveHomeSettings.homeWallpaperEffectScope,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    wallpaperEffectScope = effectiveHomeSettings.homeWallpaperEffectScope,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     cardTransitionEnabled = cardTransitionEnabled && !systemReduceMotion,
                     sharedContainerFallbackEnabled = sharedContainerFallbackEnabled && !playbackOwnsNavigationMotion,
                     providedNavigationSharedSources = navigationSharedSources,
@@ -7748,6 +8294,7 @@ fun AppNavigation(
                     settingsContainerMorphEnabled =
                         appNavigationSettings.settingsContainerMorphEnabled,
                     preferWholeCardReturn = false,
+<<<<<<< HEAD
                     // 会话与伴随面板使用各自的返回入口，外层横滑会预览错误的页面。
                     allowFullScreenSwipeBack = !companionSessionVisible &&
                         !(currentNavigation3Key == BiliPaiNavKey.Inbox && inboxConversationVisible),
@@ -7765,6 +8312,14 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    // 会话、伴随面板与强手势/冲突页使用各自的返回入口，外层横滑会冲突或预览错误的页面。
+                    allowFullScreenSwipeBack = !companionSessionVisible &&
+                        !(currentNavigation3Key == BiliPaiNavKey.Inbox && inboxConversationVisible) &&
+                        com.android.purebilibili.navigation3.shouldAllowFullScreenSwipeBackForKey(currentNavigation3Key),
+                    onBack = { performSystemBackAction() },
+                    onInterceptVideoBack = { interceptVideoBackForPlaybackHandoff() },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     onPrepareVideoCardGesture = {
                         com.android.purebilibili.core.performance.PerformanceCapture.recordDataEvent(
                             "video_detail", "return_preview",
@@ -7775,6 +8330,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -7782,6 +8338,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     onStartMiniPlayerBackGesture = { progress ->
                         startVideoMiniPlayerBackGesture(progress) || prepareNowPlayingBackPreview()
                     },
@@ -7790,6 +8348,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -7797,10 +8356,13 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         com.android.purebilibili.core.performance.PerformanceCapture.recordDataEvent(
                             "video_detail", "return_cancelled",
                         )
                         homeCoverPrefetch.cancel()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -7811,6 +8373,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         nowPlayingBackPreview = false
                         val miniPlayerRestoring = miniPlayerMotion?.cancelBackGesture() == true
                         val cancelledRoute = navigation3BackStack.lastOrNull()
@@ -7827,6 +8391,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         // 普通返回(顶部按钮/系统手势提交)兜底预热。
                         maybePrefetchHomeCoversForVideoReturn()
 =======
@@ -7836,11 +8401,14 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         com.android.purebilibili.core.performance.PerformanceCapture.recordDataEvent(
                             "video_detail", "return_commit_requested",
                         )
                         // 普通返回(顶部按钮/系统手势提交)兜底预热。
                         maybePrefetchHomeCoversForVideoReturn(preview = false)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -7851,6 +8419,8 @@ fun AppNavigation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         val previousKey =
                             navigation3BackStack.getOrNull(navigation3BackStack.lastIndex - 1)
                         markNavigation3VideoReturnBeforeBackAction(targetKey = previousKey)
@@ -7887,6 +8457,7 @@ fun AppNavigation(
                                 }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             } else Modifier,
 =======
                             }.clipToBounds() else Modifier,
@@ -7894,6 +8465,9 @@ fun AppNavigation(
 =======
                             }.clipToBounds() else Modifier,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            }.clipToBounds() else Modifier,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         )
                         .companionFeedPaneMotion(
                             motionState = companionPaneMotionState,
@@ -7923,6 +8497,7 @@ fun AppNavigation(
                                     statusBarScrollToTopEnabled && key == currentNavigation3Key && feedPaneVisible &&
                                         !companionVideoDetailVisible && !isInPipMode && !hasPendingExternalNavigation
                                 ),
+<<<<<<< HEAD
                                 com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed provides
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -7945,6 +8520,13 @@ fun AppNavigation(
                                     (com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current &&
                                         feedPaneVisible && !companionPaneState.isDragging),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                com.android.purebilibili.core.ui.blur.LocalProgressiveBackdropExposed provides
+                                    (com.android.purebilibili.core.ui.blur.LocalProgressiveBackdropExposed.current && feedPaneVisible),
+                                com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed provides
+                                    (com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current &&
+                                        feedPaneVisible && !companionPaneState.isDragging),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 LocalWindowSizeClass provides (
                                     if (key == BiliPaiNavKey.MainHost) windowSizeClass else sourcePaneWindowSizeClass
                                 ),
@@ -7956,6 +8538,7 @@ fun AppNavigation(
                                 ),
                                 com.android.purebilibili.core.ui.LocalVisualWorkAllowed provides
                                     (key == currentNavigation3Key && feedPaneVisible),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -7980,6 +8563,11 @@ fun AppNavigation(
                                     (companionPlaybackIdentity?.first ?: companionVideoDetailKey?.bvid)
                                         .takeIf { companionSessionVisible && companionCanSplit },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                com.android.purebilibili.feature.video.screen.LocalCompanionActiveVideoBvid provides
+                                    (companionPlaybackIdentity?.first ?: companionVideoDetailKey?.bvid)
+                                        .takeIf { companionSessionVisible && companionCanSplit },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             ) {
                                 RenderNavigationContent(key)
                             }
@@ -8005,12 +8593,16 @@ fun AppNavigation(
                             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             .clipToBounds()
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
                             .clipToBounds()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            .clipToBounds()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             .companionVideoPaneMotion(
                                 motionState = companionPaneMotionState,
                                 layoutDirection = windowLayoutDirection,
@@ -8029,6 +8621,25 @@ fun AppNavigation(
                 }
                 } // global companion layout
                 }
+<<<<<<< HEAD
+=======
+                // 必须画在内容之上：挂在内容之前会被首页不透明内容整块盖住，只在侧栏下方的透明缝隙露出。
+                AppUpdateHighlightsBridge(
+                    mainBottomPagerState = mainBottomPagerState,
+                    allowAutomaticBase = !entryDialogsBlocked &&
+                        com.android.purebilibili.feature.settings.highlights.isHomeRouteForAutomaticHighlights(
+                            isMainHostTop = currentNavigation3Key == BiliPaiNavKey.MainHost,
+                            isHomeBottomTab = currentBottomNavItem == BottomNavItem.HOME,
+                            currentRoute = currentRoute,
+                            homeRoute = ScreenRoutes.Home.route,
+                        ) &&
+                        !foregroundSettling && !deferGlobalWallpaperPalette &&
+                        !isInPipMode && miniPlayerManager?.isPlaying != true &&
+                        miniPlayerManager?.isMiniMode != true &&
+                        !hasPendingExternalNavigation,
+                    onAnnualReport = { report -> navigateToSystemCardWindowOrPush(report) },
+                )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             } // End of Content Box
             if (isRightSidebar) {
                 renderSideBar()
@@ -8096,6 +8707,7 @@ fun AppNavigation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 LocalGlobalWallpaperBackdropVisible provides
                     (globalWallpaperEnabled && exposeGlobalHomeWallpaperChrome),
@@ -8112,6 +8724,10 @@ fun AppNavigation(
                 LocalGlobalWallpaperBackdropVisible provides
                     (globalWallpaperEnabled && exposeGlobalHomeWallpaperChrome),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                LocalGlobalWallpaperBackdropVisible provides
+                    (globalWallpaperEnabled && exposeGlobalHomeWallpaperChrome),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 LocalNavigationSharedContainerSources provides navigationSharedSources,
                 LocalSettingsContainerOwner provides nowPlayingContainerOwner,
                 com.android.purebilibili.feature.home.components.LocalSideDockSearchAnchor provides
@@ -8166,7 +8782,13 @@ fun AppNavigation(
                     bottomBarItemLabels = bottomBarItemLabels,
                     dynamicUnreadDisplay = dynamicUnreadDisplay,
                     bottomBarHomeSettings = bottomBarHomeSettings,
+<<<<<<< HEAD
                     isPagerTransitionRunning = bottomPagerRenderBudget.isTransitionRunning,
+=======
+                    isPagerTransitionRunning = resolveBottomPagerRenderBudget(
+                        isNavigating = mainBottomPagerState.isNavigating,
+                    ).isTransitionRunning,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     isFeedScrollInProgress = homeFeedScrollInProgressState.value,
                     collapseLinkedPlaybackDock = collapseLinkedPlaybackDock,
                     mainBottomPagerState = mainBottomPagerState,
@@ -8256,6 +8878,10 @@ fun AppNavigation(
                     !entryDialogsBlocked && currentNavigation3Key != BiliPaiNavKey.ProcessMemory,
                 onOpenProcessMemoryDetails = { pushNavigation3Key(BiliPaiNavKey.ProcessMemory) },
             )
+<<<<<<< HEAD
+=======
+            com.android.purebilibili.feature.video.ui.components.SleepTimerFinishedDialogHost(miniPlayerManager = miniPlayerManager)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         } // End of Main Box
         }
             } // Same-window glass menus
@@ -8532,13 +9158,18 @@ private fun rememberAppNavigationTransitionSettleGate(
     LaunchedEffect(
         isMainHostTop,
         navSettledNow,
+<<<<<<< HEAD
         mainBottomPagerState.isNavigating,
+=======
+        mainBottomPagerState,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         cardTransitionGestureActive,
     ) {
         if (!isMainHostTop || navSettledNow) {
             navigationSettleTimedOut = false
             return@LaunchedEffect
         }
+<<<<<<< HEAD
         if (!shouldArmNavigationSettleTimeout(
                 isMainHostTop = isMainHostTop,
                 isNavigationSettled = navSettledNow,
@@ -8554,6 +9185,25 @@ private fun rememberAppNavigationTransitionSettleGate(
             "MainHost navigation settle timed out (${CARD_TRANSITION_STUCK_TIMEOUT_MS}ms); releasing background work gate",
         )
         navigationSettleTimedOut = true
+=======
+        snapshotFlow { mainBottomPagerState.isNavigating }.collectLatest { isPagerNavigating ->
+            if (!shouldArmNavigationSettleTimeout(
+                    isMainHostTop = isMainHostTop,
+                    isNavigationSettled = navSettledNow,
+                    isPagerNavigating = isPagerNavigating,
+                    isCardGestureInProgress = cardTransitionGestureActive,
+                )
+            ) {
+                return@collectLatest
+            }
+            kotlinx.coroutines.delay(CARD_TRANSITION_STUCK_TIMEOUT_MS)
+            com.android.purebilibili.core.util.Logger.w(
+                "AppNavigation",
+                "MainHost navigation settle timed out (${CARD_TRANSITION_STUCK_TIMEOUT_MS}ms); releasing background work gate",
+            )
+            navigationSettleTimedOut = true
+        }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
     val hasReturningDetailOnStack = hasReturningDetailDestination(navigation3BackStack)
     val effectiveNavSettled = navSettledNow || navigationSettleTimedOut
@@ -8876,6 +9526,7 @@ private fun rememberDynamicUnreadDisplay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     currentBottomNavItem: BottomNavItem,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -8885,6 +9536,8 @@ private fun rememberDynamicUnreadDisplay(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     currentNavigation3Key: BiliPaiNavKey?,
     isInPipMode: Boolean,
     hostWindowFocused: Boolean,
@@ -8913,6 +9566,7 @@ private fun rememberDynamicUnreadDisplay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val onDynamicPage = currentBottomNavItem == BottomNavItem.DYNAMIC
     val dynamicUnreadWorkActive = currentNavigation3Key == BiliPaiNavKey.MainHost &&
         !isInPipMode && hostWindowFocused && dynamicBadgeIdentity.mid != null &&
@@ -8934,6 +9588,8 @@ private fun rememberDynamicUnreadDisplay(
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val dynamicUnreadWorkActive = currentNavigation3Key == BiliPaiNavKey.MainHost &&
         !isInPipMode && hostWindowFocused && dynamicBadgeIdentity.mid != null &&
         navigationWindowLifecycle.isAtLeast(Lifecycle.State.RESUMED)
@@ -8947,9 +9603,12 @@ private fun rememberDynamicUnreadDisplay(
     LaunchedEffect(dynamicBadgeIdentity, dynamicUnreadPollingEnabled, dynamicUnreadWorkActive) {
         if (!dynamicUnreadPollingEnabled) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             dynamicUnreadCount = 0
             return@LaunchedEffect
         }
@@ -9068,15 +9727,21 @@ private fun rememberAppNavigationWallpaperState(
     val homeWallpaperSelection by remember(context) { SettingsManager.getHomeWallpaperSelection(context) }
         .collectAsStateWithLifecycle(initialValue = HomeWallpaperSelection())
 <<<<<<< HEAD
+<<<<<<< HEAD
     val configuredHomeWallpaperUri = homeWallpaperSelection.uri
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val backgroundColor = MaterialTheme.colorScheme.background
     val isLightBackground = remember(backgroundColor) { backgroundColor.luminance() > 0.5f }
     val effectiveHomeWallpaperSelection = remember(homeWallpaperSelection, isLightBackground) {
         homeWallpaperSelection.resolveForTheme(isDarkTheme = !isLightBackground)
     }
     val configuredHomeWallpaperUri = effectiveHomeWallpaperSelection.uri
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val wallpaperPlaybackCoordinator = remember { WallpaperPlaybackCoordinator() }
     val splashWallpaperUri by remember(context) { SettingsManager.getSplashWallpaperUri(context) }
         .collectAsStateWithLifecycle(initialValue = "")
@@ -9087,6 +9752,7 @@ private fun rememberAppNavigationWallpaperState(
         )
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val backgroundColor = MaterialTheme.colorScheme.background
     val wallpaperIsStatic = com.android.purebilibili.core.ui.wallpaper.rememberIsStaticWallpaper(globalHomeWallpaperUri)
     val wallpaperTransform = if (isTablet) homeWallpaperSelection.tabletTransform
@@ -9096,6 +9762,11 @@ private fun rememberAppNavigationWallpaperState(
     val wallpaperTransform = if (isTablet) effectiveHomeWallpaperSelection.tabletTransform
         else effectiveHomeWallpaperSelection.mobileTransform
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val wallpaperIsStatic = com.android.purebilibili.core.ui.wallpaper.rememberIsStaticWallpaper(globalHomeWallpaperUri)
+    val wallpaperTransform = if (isTablet) effectiveHomeWallpaperSelection.tabletTransform
+        else effectiveHomeWallpaperSelection.mobileTransform
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val wallpaperEffectsEnabled = effectiveHomeSettings.homeWallpaperEffectMode !=
         com.android.purebilibili.core.store.HomeWallpaperEffectMode.OFF
     val includeBlurredWallpaperViewport =
@@ -9124,9 +9795,12 @@ private fun rememberAppNavigationWallpaperState(
         foregroundSettling = foregroundSettling,
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
     val isLightBackground = remember(backgroundColor) { backgroundColor.luminance() > 0.5f }
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val globalWallpaperDataSaverMode by remember(context) {
         SettingsManager.getDataSaverMode(context)
     }.collectAsStateWithLifecycle(initialValue = SettingsManager.DataSaverMode.OFF)
@@ -9140,10 +9814,14 @@ private fun rememberAppNavigationWallpaperState(
     }
     return AppNavigationWallpaperState(
 <<<<<<< HEAD
+<<<<<<< HEAD
         homeWallpaperSelection = homeWallpaperSelection,
 =======
         homeWallpaperSelection = effectiveHomeWallpaperSelection,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        homeWallpaperSelection = effectiveHomeWallpaperSelection,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         configuredHomeWallpaperUri = configuredHomeWallpaperUri,
         wallpaperPlaybackCoordinator = wallpaperPlaybackCoordinator,
         splashWallpaperUri = splashWallpaperUri,
@@ -9302,6 +9980,7 @@ private fun rememberAppNavigationAudioAndDockState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         navigationSharedSources.sources.entries.firstOrNull { (target, origin) ->
             origin.sourceIdentity == audioNowPlayingItem.bvid &&
 =======
@@ -9313,11 +9992,14 @@ private fun rememberAppNavigationAudioAndDockState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val barIdentity = com.android.purebilibili.navigation3.NowPlayingSharedIdentity(
             audioNowPlayingItem.bvid, audioNowPlayingItem.cid,
         )
         navigationSharedSources.sources.entries.firstOrNull { (target, origin) ->
             origin.sourceIdentity == barIdentity &&
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -9331,6 +10013,8 @@ private fun rememberAppNavigationAudioAndDockState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 (target is BiliPaiNavKey.VideoDetail || target is BiliPaiNavKey.AudioMode) &&
                 (target in navigation3BackStack || origin.sharedBounds != null)
         }?.value
@@ -9346,6 +10030,7 @@ private fun rememberAppNavigationAudioAndDockState(
                 it.isRunning || it.isRemoving || it.gesture != null
             } == true
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -9376,6 +10061,16 @@ private fun rememberAppNavigationAudioAndDockState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val sharedNowPlayingOwnerOnBottomBar = activeSharedNowPlayingOrigin?.owner == BiliPaiNavKey.MainHost
+    // 侧栏模式没有底栏：听视频/卡片转场不得临时挂载或揭示底栏。
+    val dockTransitionRevealAllowed = !useSideNavigation
+    val finalBottomBarVisible = feedPaneVisible &&
+        (
+            (showBottomBar && (driveBottomBarByProgress || videoCardSourceChromeVisible)) ||
+                (dockTransitionRevealAllowed && sharedNowPlayingTransitionVisible &&
+                    (sourceIsBottomBarDestination || sharedNowPlayingOwnerOnBottomBar))
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             ) &&
         resolveBottomBarVisibleForMode(
             mode = bottomBarVisibilityMode,
@@ -9400,8 +10095,12 @@ private fun rememberAppNavigationAudioAndDockState(
             bottomBarVisibilityMode != SettingsManager.BottomBarVisibilityMode.ALWAYS_HIDDEN &&
             (
                 bottomBarMountGate ||
+<<<<<<< HEAD
                     driveBottomBarByProgress ||
                     sharedNowPlayingTransitionVisible ||
+=======
+                    (dockTransitionRevealAllowed && (driveBottomBarByProgress || sharedNowPlayingTransitionVisible)) ||
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     bottomBarVisibilityState.currentState ||
                     bottomBarVisibilityState.targetState
             )
@@ -9411,7 +10110,11 @@ private fun rememberAppNavigationAudioAndDockState(
         !driveBottomBarByProgress &&
         (bottomBarVisibilityState.currentState || bottomBarVisibilityState.targetState)
     val bottomBarContentPadding = rememberAppBottomBarContentPadding(
+<<<<<<< HEAD
         navigationBarsBottom = WindowInsets.navigationBarsIgnoringVisibility
+=======
+        navigationBarsBottom = WindowInsets.navigationBars
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .asPaddingValues()
             .calculateBottomPadding(),
         reserveBottomBar = bottomBarReservesSpace && !useSideNavigation,
@@ -9459,6 +10162,7 @@ private class AppNavigationCompanionPaneState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val videoCompanionEnabled: Boolean,
 =======
     val videoCompanionEnabledState: State<Boolean>,
@@ -9475,6 +10179,9 @@ private class AppNavigationCompanionPaneState(
 =======
     val videoCompanionEnabledState: State<Boolean>,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val videoCompanionEnabledState: State<Boolean>,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val companionContentWidth: androidx.compose.ui.unit.Dp,
     val companionPaneState: CompanionPaneState,
     val companionSessionVisible: Boolean,
@@ -9517,6 +10224,7 @@ private fun rememberAppNavigationCompanionPaneState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val videoCompanionEnabled by remember(context) {
         SettingsManager.getVideoCompanionEnabled(context)
     }.collectAsStateWithLifecycle(initialValue = true)
@@ -9545,6 +10253,11 @@ private fun rememberAppNavigationCompanionPaneState(
         SettingsManager.getVideoCompanionEnabled(context)
     }.collectAsStateWithLifecycle(initialValue = false)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val videoCompanionEnabledState = remember(context) {
+        SettingsManager.getVideoCompanionEnabled(context)
+    }.collectAsStateWithLifecycle(initialValue = false)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val savedCompanionSplitFraction by remember(context) {
         SettingsManager.getVideoCompanionSplitFraction(context)
     }.collectAsStateWithLifecycle(initialValue = null)
@@ -9626,6 +10339,7 @@ private fun rememberAppNavigationCompanionPaneState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         videoCompanionEnabled = videoCompanionEnabled,
 =======
         videoCompanionEnabledState = videoCompanionEnabledState,
@@ -9642,6 +10356,9 @@ private fun rememberAppNavigationCompanionPaneState(
 =======
         videoCompanionEnabledState = videoCompanionEnabledState,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        videoCompanionEnabledState = videoCompanionEnabledState,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         companionContentWidth = companionContentWidth,
         companionPaneState = companionPaneState,
         companionSessionVisible = companionSessionVisible,
@@ -9677,6 +10394,7 @@ private fun rememberAppNavigationBottomBarBackdropState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     navigationGlassEnabled: Boolean,
 =======
     bottomDockGlassEnabled: Boolean,
@@ -9698,6 +10416,11 @@ private fun rememberAppNavigationBottomBarBackdropState(
     nowPlayingGlassEnabled: Boolean,
     showAudioNowPlayingInDock: Boolean,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    bottomDockGlassEnabled: Boolean,
+    nowPlayingGlassEnabled: Boolean,
+    showAudioNowPlayingInDock: Boolean,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     isBottomBarBlurEnabled: Boolean,
     videoCardTransitionClock: com.android.purebilibili.core.ui.transition.VideoCardTransitionClock,
     bottomBarCanMount: Boolean,
@@ -9714,6 +10437,7 @@ private fun rememberAppNavigationBottomBarBackdropState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     sharedVideoCardTransitionEnabled: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -9726,6 +10450,9 @@ private fun rememberAppNavigationBottomBarBackdropState(
 =======
     sharedVideoCardTransitionEnabled: Boolean,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    sharedVideoCardTransitionEnabled: Boolean,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     systemReduceMotion: Boolean,
     backgroundColor: Color,
     navigationWindowVisible: Boolean,
@@ -9740,6 +10467,7 @@ private fun rememberAppNavigationBottomBarBackdropState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val navigationGlassEnabled = bottomDockGlassEnabled || nowPlayingGlassEnabled
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -9752,6 +10480,9 @@ private fun rememberAppNavigationBottomBarBackdropState(
 =======
     val navigationGlassEnabled = bottomDockGlassEnabled || nowPlayingGlassEnabled
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val navigationGlassEnabled = bottomDockGlassEnabled || nowPlayingGlassEnabled
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val shouldCaptureBottomBarBackdrop = navigationBackdropCaptureEnabled &&
         (navigationGlassEnabled || isBottomBarBlurEnabled || bulletinGlassEnabled)
     val bottomBarHasCardReveal by remember(videoCardTransitionClock) {
@@ -9771,6 +10502,7 @@ private fun rememberAppNavigationBottomBarBackdropState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         hasBottomBarConsumer = hasBottomBarBackdropConsumer,
         hasAudioBarConsumer = !dockHostsAudioBar && showAudioNowPlayingIndependent,
 =======
@@ -9780,6 +10512,8 @@ private fun rememberAppNavigationBottomBarBackdropState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         hasBottomBarConsumer = hasBottomBarBackdropConsumer &&
             com.android.purebilibili.core.ui.transition.bottomDockNeedsBackdrop(
                 dockGlass = bottomDockGlassEnabled,
@@ -9794,6 +10528,7 @@ private fun rememberAppNavigationBottomBarBackdropState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -9801,6 +10536,8 @@ private fun rememberAppNavigationBottomBarBackdropState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         hasFloatingConsumer = floatingBackdropDemand.isRequired,
     )
     val rasterizeNavigationBackdrop =
@@ -9827,6 +10564,7 @@ private fun rememberAppNavigationBottomBarBackdropState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         cardTransitionEnabled = cardTransitionEnabled,
 =======
         cardTransitionEnabled = sharedVideoCardTransitionEnabled,
@@ -9840,6 +10578,9 @@ private fun rememberAppNavigationBottomBarBackdropState(
 =======
         cardTransitionEnabled = sharedVideoCardTransitionEnabled,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        cardTransitionEnabled = sharedVideoCardTransitionEnabled,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         navigationEnabled = predictiveBackAnimationStyle != BiliPaiPredictiveBackAnimationStyle.NONE,
         systemReduceMotion = systemReduceMotion,
     )
@@ -9890,12 +10631,18 @@ private fun AppNavigationChromeCompositionLocals(
     CompositionLocalProvider(
         com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed provides
             (com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed.current && navigationWindowVisible),
+<<<<<<< HEAD
+=======
+        com.android.purebilibili.core.ui.blur.LocalProgressiveBackdropExposed provides
+            (com.android.purebilibili.core.ui.blur.LocalProgressiveBackdropExposed.current && navigationWindowVisible),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed provides
             (com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current && navigationWindowVisible),
         com.android.purebilibili.feature.settings.LocalSettingsHomeConfiguration provides homeSettings,
         com.android.purebilibili.feature.settings.LocalSettingsNavigationConfiguration provides appNavigationSettings,
         com.android.purebilibili.feature.settings.LocalSettingsPlayerConfiguration provides playerInteractionSettings,
         com.android.purebilibili.core.ui.LocalComponentMotionEnabled provides componentMotionEnabled,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -9918,6 +10665,10 @@ private fun AppNavigationChromeCompositionLocals(
         com.android.purebilibili.core.ui.liquidglass.policy.LocalAppLiquidGlassSceneSettings provides
             homeSettings.liquidGlassScenes,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        com.android.purebilibili.core.ui.liquidglass.policy.LocalAppLiquidGlassSceneSettings provides
+            homeSettings.liquidGlassScenes,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         com.android.purebilibili.core.ui.animation.LocalLiquidIndicatorWobbleEnabled provides
             appNavigationSettings.liquidIndicatorWobbleEnabled,
         com.android.purebilibili.core.ui.components.LocalAppTopBarIconDecorator provides
@@ -10023,3 +10774,39 @@ private fun AppNavigationChromeCompositionLocals(
         content = content,
     )
 }
+<<<<<<< HEAD
+=======
+
+@Composable
+private fun RegisterBottomPagerFairMemoryState(
+    activity: androidx.activity.ComponentActivity?,
+    backStack: List<BiliPaiNavKey>,
+    visibleBottomBarItems: List<BottomNavItem>,
+    mainBottomPagerState: MainBottomPagerState,
+) {
+    if (activity == null) return
+    val settledRoute = visibleBottomBarItems.getOrNull(mainBottomPagerState.settledPage)?.route.orEmpty()
+    com.android.purebilibili.navigation3.RegisterFairMemoryNavigationState(
+        activity = activity,
+        backStack = backStack,
+        bottomRoute = settledRoute,
+    ) {
+        com.android.purebilibili.core.lifecycle.FairMemoryNavigationState(
+            backStack = backStack.toList(),
+            bottomRoute = visibleBottomBarItems.getOrNull(mainBottomPagerState.settledPage)?.route.orEmpty(),
+        )
+    }
+}
+
+@Composable
+private fun AppUpdateHighlightsBridge(
+    mainBottomPagerState: MainBottomPagerState,
+    allowAutomaticBase: Boolean,
+    onAnnualReport: (BiliPaiNavKey) -> Unit,
+) {
+    com.android.purebilibili.feature.settings.highlights.UpdateHighlightsHost(
+        onAnnualReport = onAnnualReport,
+        allowAutomatic = allowAutomaticBase && !mainBottomPagerState.isNavigating,
+    )
+}
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b

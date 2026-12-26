@@ -4,6 +4,7 @@ package com.android.purebilibili.feature.plugin
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 =======
@@ -13,6 +14,8 @@ import kotlinx.coroutines.delay
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
@@ -23,6 +26,7 @@ import kotlinx.coroutines.test.runCurrent
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -30,11 +34,14 @@ import kotlinx.coroutines.test.runCurrent
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -48,6 +55,8 @@ import kotlin.test.fail
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 class VideoTagFilterTest {
     private data class Video(val bvid: String, val title: String)
@@ -57,6 +66,7 @@ class VideoTagFilterTest {
         val first = Video("hidden", "普通日常")
         val second = Video("visible", "广告标题但标签无关")
         val third = Video("also-visible", "普通视频")
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -74,6 +84,8 @@ class VideoTagFilterTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val filter = VideoTagFilter(
             loadTags = { id ->
                 when (id) {
@@ -87,6 +99,7 @@ class VideoTagFilterTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -94,6 +107,8 @@ class VideoTagFilterTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val blocked = mutableListOf<Pair<Video, String>>()
         val result = filter.filter(listOf(first, second, third), listOf("  sponsored  "), Video::bvid) { video, word ->
             blocked += video to word
@@ -109,6 +124,7 @@ class VideoTagFilterTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val filter = VideoTagFilter(loadTags = { calls++; listOf("猫咪", "宠物") })
 =======
 =======
@@ -117,11 +133,14 @@ class VideoTagFilterTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val filter = VideoTagFilter(
             loadTags = { calls++; listOf("猫咪", "宠物") },
             requestScope = backgroundScope,
             requestIntervalMs = 0L,
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -132,6 +151,8 @@ class VideoTagFilterTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val items = listOf(Video("cat", "今天"))
         assertSame(items, filter.filter(items, listOf(" "), Video::bvid))
         assertEquals(0, calls)
@@ -142,6 +163,7 @@ class VideoTagFilterTest {
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -163,11 +185,16 @@ class VideoTagFilterTest {
     fun failedLookupKeepsVideoAndWaitsForPerVideoBackoff() = runTest {
         var clock = 0L
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    fun failedLookupKeepsVideoAndWaitsForPerVideoBackoff() = runTest {
+        var clock = 0L
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         var calls = 0
         val failures = mutableListOf<String>()
         val filter = VideoTagFilter(
             loadTags = { if (++calls == 1) error("offline") else listOf("剧透") },
             onFailure = { id, _ -> failures += id },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -182,6 +209,8 @@ class VideoTagFilterTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             nowMs = { clock },
             failureBaseCooldownMs = 100L,
             failureMaxCooldownMs = 100L,
@@ -197,6 +226,7 @@ class VideoTagFilterTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -204,6 +234,8 @@ class VideoTagFilterTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertEquals(emptyList(), filter.filter(items, listOf("剧透"), Video::bvid))
         assertEquals(listOf("movie"), failures)
         assertEquals(2, calls)
@@ -216,6 +248,7 @@ class VideoTagFilterTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val filter = VideoTagFilter(loadTags = { calls += it; emptyList() })
 =======
 =======
@@ -224,11 +257,14 @@ class VideoTagFilterTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val filter = VideoTagFilter(
             loadTags = { calls += it; emptyList() },
             requestScope = backgroundScope,
             requestIntervalMs = 0L,
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -239,12 +275,15 @@ class VideoTagFilterTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val items = listOf(Video("empty", "无标签"), Video("", "不是视频"))
         repeat(2) { assertEquals(items, filter.filter(items, listOf("游戏"), Video::bvid)) }
         assertEquals(listOf("empty"), calls)
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -256,6 +295,8 @@ class VideoTagFilterTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun cachedFilterRemovesCompletedMatchesWithoutStartingNewLookups() = runTest {
         var calls = 0
         val updates = mutableListOf<String>()
@@ -284,6 +325,7 @@ class VideoTagFilterTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -291,6 +333,8 @@ class VideoTagFilterTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun expiresTagsAndEvictsLeastRecentlyUsedVideo() = runTest {
         var clock = 0L
         val calls = mutableListOf<String>()
@@ -303,6 +347,7 @@ class VideoTagFilterTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             requestScope = backgroundScope,
             requestIntervalMs = 0L,
@@ -319,6 +364,10 @@ class VideoTagFilterTest {
             requestScope = backgroundScope,
             requestIntervalMs = 0L,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            requestScope = backgroundScope,
+            requestIntervalMs = 0L,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
         suspend fun visit(id: String) {
             filter.filter(listOf(Video(id, id)), listOf("不匹配"), Video::bvid)
@@ -331,6 +380,7 @@ class VideoTagFilterTest {
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -385,6 +435,8 @@ class VideoTagFilterTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun concurrentLookupsForTheSameVideoShareOneRequest() = runTest {
         val gate = CompletableDeferred<Unit>()
         var calls = 0
@@ -505,6 +557,7 @@ class VideoTagFilterTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -512,6 +565,8 @@ class VideoTagFilterTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
         val videos = listOf(Video("fast", "普通标题"), Video("slow", "另一条"))
         assertEquals(listOf(videos[1]), filter.filter(videos, listOf("剧透"), Video::bvid))
@@ -520,6 +575,7 @@ class VideoTagFilterTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -527,6 +583,8 @@ class VideoTagFilterTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         gate.complete(Unit)
         advanceUntilIdle()
         assertEquals(emptyList(), filter.filter(videos, listOf("剧透"), Video::bvid))
@@ -566,6 +624,7 @@ class VideoTagFilterTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -573,5 +632,7 @@ class VideoTagFilterTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 }

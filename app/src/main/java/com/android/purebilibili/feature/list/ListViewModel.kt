@@ -486,6 +486,19 @@ class HistoryViewModel(application: Application) : BaseListViewModel(application
         keysToDelete?.let(::deleteHistoryItems)
     }
 
+<<<<<<< HEAD
+=======
+    /** 页面被上层路由覆盖或即将跳转离开时，立即收口未播完的批量消散会话并提交删除。 */
+    fun finalizeActiveDeleteSessionImmediately() {
+        var keysToDelete: Set<String>? = null
+        _deleteSession.update { currentSession ->
+            keysToDelete = currentSession?.targetKeys
+            null
+        }
+        keysToDelete?.takeIf { it.isNotEmpty() }?.let(::deleteHistoryItems)
+    }
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private fun enrichHistoryProgress(
         historyItems: List<com.android.purebilibili.data.model.response.HistoryItem>
     ): List<com.android.purebilibili.data.model.response.HistoryItem> {
@@ -586,6 +599,10 @@ class HistoryViewModel(application: Application) : BaseListViewModel(application
 
     fun refreshHistory(userInitiated: Boolean = true) {
         if (historyClearInProgress) return
+<<<<<<< HEAD
+=======
+        finalizeActiveDeleteSessionImmediately()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         pendingRefreshOnReturn = false
         returnRefreshJob?.cancel()
         returnRefreshJob = null

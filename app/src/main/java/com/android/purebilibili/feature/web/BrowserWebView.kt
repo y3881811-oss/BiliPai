@@ -14,6 +14,7 @@ internal const val MOBILE_USER_AGENT =
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) " +
         "Version/4.0 Chrome/124.0.0.0 Mobile Safari/537.36"
 =======
@@ -32,6 +33,10 @@ internal const val MOBILE_USER_AGENT =
     "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) " +
         "Chrome/124.0.0.0 Mobile Safari/537.36"
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) " +
+        "Chrome/124.0.0.0 Mobile Safari/537.36"
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 /** WebView 从原生主题的 isLightTheme 读取 prefers-color-scheme，必须与应用选择保持一致。 */
 internal fun browserThemeContext(context: Context, darkTheme: Boolean): Context =

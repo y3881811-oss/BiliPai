@@ -5,6 +5,7 @@ package com.android.purebilibili.feature.video.playback.policy
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.player.buildPlaybackCacheKey
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -20,6 +21,9 @@ import com.android.purebilibili.core.player.buildPlaybackCacheKey
 =======
 import com.android.purebilibili.core.player.buildPlaybackCacheKey
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.player.buildPlaybackCacheKey
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -43,6 +47,7 @@ class EntryPlaybackHeadPrefetchTest {
         assertEquals(2, targets.size)
         assertEquals("cdn:video-key", targets[0].cacheKey)
         assertEquals(ENTRY_VIDEO_HEAD_PREFETCH_BYTES, targets[0].lengthBytes)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -74,6 +79,11 @@ class EntryPlaybackHeadPrefetchTest {
         assertEquals(buildPlaybackCacheKey(playbackMirror, null), targets[1].cacheKey)
         assertTrue(targets[1].cacheKey != buildPlaybackCacheKey(videoUrl, null))
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        val playbackMirror = "https://upos-sz-mirrorali.bilivideo.com/upgcxcode/01/02/audio.m4s?e=789"
+        assertEquals(buildPlaybackCacheKey(playbackMirror, null), targets[1].cacheKey)
+        assertTrue(targets[1].cacheKey != buildPlaybackCacheKey(videoUrl, null))
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertEquals(ENTRY_AUDIO_HEAD_PREFETCH_BYTES, targets[1].lengthBytes)
     }
 

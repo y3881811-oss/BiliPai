@@ -84,6 +84,7 @@ import com.android.purebilibili.feature.dynamic.isDynamicUpPanelShortcut
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.dynamic.resolveDynamicUpPanelMenu
 import com.android.purebilibili.feature.dynamic.rememberDynamicWallpaperColor
@@ -100,6 +101,10 @@ import com.android.purebilibili.feature.dynamic.rememberDynamicWallpaperColor
 import com.android.purebilibili.feature.dynamic.resolveDynamicUpPanelMenu
 import com.android.purebilibili.feature.dynamic.rememberDynamicWallpaperColor
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.feature.dynamic.resolveDynamicUpPanelMenu
+import com.android.purebilibili.feature.dynamic.rememberDynamicWallpaperColor
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.feature.dynamic.resolveDynamicSidebarWidth
 import com.android.purebilibili.core.ui.blur.rememberRecoverableHazeState
 import com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource
@@ -120,9 +125,12 @@ import com.android.purebilibili.feature.dynamic.prefetchDynamicSidebarNeighborAv
 import com.android.purebilibili.feature.dynamic.resolveDynamicSidebarFlingDampingFactor
 import com.android.purebilibili.feature.dynamic.resolveDynamicSidebarUserAvatarUrl
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.dynamic.shouldAnimateSidebarItemCascade
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 
@@ -233,8 +241,13 @@ fun DynamicSidebar(
     val sidebarBackdropSource = if (
         themeConfig.liquidGlassEnabled ||
         shouldUseBiliPaiProgressiveTopBlur(progressiveRequested, hasBackdrop = true)
+<<<<<<< HEAD
     ) rememberChromeBackdropSource() else null
     val sidebarBackdrop = sidebarBackdropSource?.takeIf { it.isReady }?.backdrop
+=======
+    ) rememberChromeBackdropSource(progressiveTopBlur = progressiveRequested) else null
+    val sidebarBackdrop = sidebarBackdropSource?.takeIf { it.canDrawTopChrome }?.backdrop
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val headerBlurActive = themeConfig.headerBlurEnabled && !glassWallpaperSidebar &&
         recoverableBlurEnabled(sidebarHazeState)
     val wallpaperSource = LocalGlobalWallpaperBackdropSource.current
@@ -270,6 +283,7 @@ fun DynamicSidebar(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     var initialEntranceActive by remember { mutableStateOf(true) }
     LaunchedEffect(Unit) {
         kotlinx.coroutines.delay(400)
@@ -282,6 +296,8 @@ fun DynamicSidebar(
     }
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val flingBehavior = rememberDynamicSidebarFlingBehavior()
 
     val context = LocalContext.current
@@ -316,6 +332,7 @@ fun DynamicSidebar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     // 侧边栏容器 - Glassmorphism 升级版
 =======
 =======
@@ -324,6 +341,8 @@ fun DynamicSidebar(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     // 将底色和静态壁纸一并交给录制层，避免容器和列表重复叠色。
     val sidebarBackground = if (glassWallpaperSidebar) {
         val tint = rememberDynamicWallpaperColor(sidebar = true) ?: sidebarContainerColor
@@ -335,6 +354,7 @@ fun DynamicSidebar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -342,10 +362,13 @@ fun DynamicSidebar(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     Box(
         modifier = modifier
             .width(animatedWidth.dp)
             .fillMaxHeight()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -384,6 +407,10 @@ fun DynamicSidebar(
             .clip(androidx.compose.ui.graphics.RectangleShape)
             .then(if (sidebarBackdropSource == null) sidebarBackground else Modifier)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            .clip(androidx.compose.ui.graphics.RectangleShape)
+            .then(if (sidebarBackdropSource == null) sidebarBackground else Modifier)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ) {
         // 内容层 - 使用 Box 重新组织布局以支持模糊
         Box(modifier = Modifier.fillMaxSize()) {
@@ -399,6 +426,7 @@ fun DynamicSidebar(
                 modifier = Modifier
                     .fillMaxSize()
                     .then(sidebarBackdropSource?.modifier ?: Modifier)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -426,6 +454,9 @@ fun DynamicSidebar(
 =======
                     .then(if (sidebarBackdropSource != null) sidebarBackground else Modifier)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    .then(if (sidebarBackdropSource != null) sidebarBackground else Modifier)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     .then(
                         if (glassWallpaperSidebar ||
                             !com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current
@@ -445,6 +476,7 @@ fun DynamicSidebar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             allowManageMenu = false,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -454,6 +486,8 @@ fun DynamicSidebar(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             onClick = { onUserClick(allUser.uid) },
                             onLiveClick = onLiveClick,
                             onTogglePin = { onTogglePin(allUser.uid) },
@@ -531,6 +565,7 @@ fun DynamicSidebar(
                     }
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
                 itemsIndexed(visibleUsers, key = { _, u -> "sidebar_${u.uid}" }, contentType = { _, _ -> "sidebar_user" }) { index, user ->
                     val shouldAnimate = shouldAnimateSidebarItemCascade(
                         index = index,
@@ -587,6 +622,8 @@ fun DynamicSidebar(
                             )
                         }
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 itemsIndexed(visibleUsers, key = { _, u -> "sidebar_${u.uid}" }, contentType = { _, _ -> "sidebar_user" }) { _, user ->
                     SidebarUserItem(
                         user = user,
@@ -599,7 +636,10 @@ fun DynamicSidebar(
                         onLiveClick = onLiveClick,
                         onTogglePin = { onTogglePin(user.uid) },
                         onToggleHidden = { onToggleHidden(user.uid) }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     )
                 }
             }
@@ -668,6 +708,7 @@ fun DynamicSidebar(
 }
 
 /**
+<<<<<<< HEAD
 <<<<<<< HEAD
  *  [新增] 瀑布入场动画包装器
  * 仅在首次入场且未滑动时对前几个项目使用递增延迟，形成瀑布展开效果
@@ -759,6 +800,8 @@ private fun CascadeSidebarItem(
 /**
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
  *  侧边栏项目（文字图标）
  */
 @Composable
@@ -857,6 +900,7 @@ fun SidebarUserItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     allowManageMenu: Boolean = true,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -866,6 +910,8 @@ fun SidebarUserItem(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onClick: () -> Unit,
     onLiveClick: (Long, String, String) -> Unit,
     onTogglePin: () -> Unit,
@@ -879,6 +925,7 @@ fun SidebarUserItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val menu = resolveDynamicUpPanelMenu(user.uid, selfUid)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -891,6 +938,9 @@ fun SidebarUserItem(
 =======
     val menu = resolveDynamicUpPanelMenu(user.uid, selfUid)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val menu = resolveDynamicUpPanelMenu(user.uid, selfUid)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val navigationColors = com.android.purebilibili.core.ui.AppInteractionColors.nativeNavigation()
     val accentColor = navigationColors?.selectedContent
         ?: AppContentColors.selectionAccent(LocalAppThemeConfig.current.liquidGlassEnabled)
@@ -910,6 +960,7 @@ fun SidebarUserItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     DynamicUserMenuAnchor(user, enabled = allowManageMenu, onOpen = { showMenu = true }) { avatarModifier, menuSource ->
 =======
     DynamicUserMenuAnchor(user, enabled = menu.canHide, onOpen = { showMenu = true }) { avatarModifier, menuSource ->
@@ -923,6 +974,9 @@ fun SidebarUserItem(
 =======
     DynamicUserMenuAnchor(user, enabled = menu.canHide, onOpen = { showMenu = true }) { avatarModifier, menuSource ->
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    DynamicUserMenuAnchor(user, enabled = menu.canHide, onOpen = { showMenu = true }) { avatarModifier, menuSource ->
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
@@ -941,6 +995,7 @@ fun SidebarUserItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     onLongClick = if (glassMenuAvailable) null else ({ if (allowManageMenu) showMenu = true })
 =======
                     onLongClick = if (glassMenuAvailable || !menu.canHide) null else ({ showMenu = true })
@@ -954,6 +1009,9 @@ fun SidebarUserItem(
 =======
                     onLongClick = if (glassMenuAvailable || !menu.canHide) null else ({ showMenu = true })
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    onLongClick = if (glassMenuAvailable || !menu.canHide) null else ({ showMenu = true })
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 )
                 .padding(vertical = AppSpacingTokens.Small) // 内部间距
                 .graphicsLayer { alpha = animatedAlpha }
@@ -972,6 +1030,7 @@ fun SidebarUserItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             color = if (isSelected) accentColor else AppContentColors.secondaryText(),
 =======
 =======
@@ -980,11 +1039,14 @@ fun SidebarUserItem(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             color = when {
                                 isSelected -> accentColor
                                 LocalGlobalWallpaperBackdropVisible.current -> AppContentColors.primaryText()
                                 else -> AppContentColors.secondaryText()
                             },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -995,6 +1057,8 @@ fun SidebarUserItem(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             textAlign = TextAlign.Center,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
@@ -1047,6 +1111,7 @@ fun SidebarUserItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         modifier = Modifier.align(Alignment.BottomStart)
 =======
                         modifier = Modifier.align(Alignment.TopEnd)
@@ -1060,6 +1125,9 @@ fun SidebarUserItem(
 =======
                         modifier = Modifier.align(Alignment.TopEnd)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        modifier = Modifier.align(Alignment.TopEnd)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     )
                 }
             }
@@ -1072,6 +1140,7 @@ fun SidebarUserItem(
             modifier = if (com.android.purebilibili.core.ui.components.appGlassMenuAvailable()) Modifier
                 else Modifier.background(MaterialTheme.colorScheme.surfaceContainer) // 自适应菜单背景
         ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1090,6 +1159,8 @@ fun SidebarUserItem(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             if (menu.canPin) {
                 AppDropdownMenuItem(
                     text = { AppText(stringResource(if (user.isPinned) R.string.w11_unpin else R.string.w11_pin), color = AppContentColors.primaryText()) },
@@ -1102,6 +1173,7 @@ fun SidebarUserItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1109,6 +1181,8 @@ fun SidebarUserItem(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             AppDropdownMenuItem(
                 text = { AppText(stringResource(if (user.isHidden) R.string.w11_unhide else R.string.w11_hide), color = AppContentColors.primaryText()) },
                 onClick = {

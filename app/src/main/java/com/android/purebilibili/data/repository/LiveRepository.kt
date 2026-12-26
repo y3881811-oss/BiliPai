@@ -14,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -25,6 +26,8 @@ import kotlinx.coroutines.coroutineScope
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -70,6 +73,7 @@ data class LivePrefetchDanmaku(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val rawMessage: JsonObject? = null,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -79,6 +83,8 @@ data class LivePrefetchDanmaku(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val emoticonUrl: String? = null,
     val replyToName: String = "",
     val replyToUid: Long = 0L,
@@ -233,6 +239,7 @@ internal fun parseLiveDanmakuHistoryItems(rawJson: String): Result<List<LivePref
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     rawMessage = obj,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -242,6 +249,8 @@ internal fun parseLiveDanmakuHistoryItems(rawJson: String): Result<List<LivePref
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     medal = messageMedal,
                     emoticon = parseLiveMessageEmote(obj.obj("emoticon")),
                     inlineEmotes = parseLiveMessageEmotes(obj.obj("emots")),
@@ -594,6 +603,7 @@ object LiveRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         canCache = { it != null },
 =======
         canCache = { it?.liveStatus == 1 },
@@ -607,6 +617,9 @@ object LiveRepository {
 =======
         canCache = { it?.liveStatus == 1 },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        canCache = { it?.liveStatus == 1 },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     )
     private val redPocketRequests = OnDemandRequestCache<Pair<Long, AccountSessionIdentity>, Result<LiveRedPocketInfo?>>(
         maxEntries = 1,
@@ -773,6 +786,10 @@ object LiveRepository {
     }
 
     private fun buildLiveAppFeedParams(page: Int, moduleSelect: Boolean): Map<String, String> {
+<<<<<<< HEAD
+=======
+        val deviceModel = android.os.Build.MODEL.takeIf { !it.isNullOrBlank() } ?: "android"
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val params = linkedMapOf(
             "appkey" to AppSignUtils.ANDROID_APP_KEY,
             "actionKey" to "appkey",
@@ -782,15 +799,32 @@ object LiveRepository {
             "s_locale" to "zh_CN",
             "channel" to "master",
             "device" to "android",
+<<<<<<< HEAD
             "device_name" to "android",
+=======
+            "device_name" to deviceModel,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             "device_type" to "0",
             "fnval" to "912",
             "disable_rcmd" to "0",
             "https_url_req" to "1",
+<<<<<<< HEAD
             "mobi_app" to "android",
             "network" to "wifi",
             "page" to page.toString(),
             "platform" to "android",
+=======
+            "is_refresh" to if (page == 1) "1" else "0",
+            "login_event" to "0",
+            "mobi_app" to "android",
+            "module_select" to if (moduleSelect) "1" else "0",
+            "network" to "wifi",
+            "ad_extra" to "",
+            "out_ad_name" to "",
+            "page" to page.toString(),
+            "platform" to "android",
+            "qn" to "0",
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             "scale" to "2",
             "ts" to AppSignUtils.getTimestamp().toString(),
         )
@@ -798,7 +832,10 @@ object LiveRepository {
             params["access_key"] = it
             params["relation_page"] = "1"
         }
+<<<<<<< HEAD
         if (moduleSelect) params["module_select"] = "1"
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         return AppSignUtils.signForAndroidApi(params)
     }
 
@@ -1110,6 +1147,7 @@ object LiveRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     /** 聚合关注直播间各页，不把接口首批数据当作完整关注列表；已知总页数时剩余页并发拉取。 */
     suspend fun getAllFollowedLive(): Result<LivePagedResult<LiveRoom>> {
         val rooms = linkedMapOf<Long, LiveRoom>()
@@ -1161,6 +1199,8 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     /** livingNum 只统计开播主播，接口总页数还包含未开播主播。 */
     suspend fun getAllFollowedLive(): Result<LivePagedResult<LiveRoom>> {
         val account = TokenManager.accountIdentity.value
@@ -1171,6 +1211,7 @@ object LiveRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1178,6 +1219,8 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     suspend fun getFollowedLivePage(
@@ -1435,6 +1478,7 @@ object LiveRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             parseLiveShieldInfo(api.getLiveInfoByUser(params, session).string())
 =======
             val rawShieldJson = api.getLiveInfoByUser(params, session).string()
@@ -1452,6 +1496,10 @@ object LiveRepository {
             val rawShieldJson = api.getLiveInfoByUser(params, session).string()
             parseLiveShieldInfo(rawShieldJson)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            val rawShieldJson = api.getLiveInfoByUser(params, session).string()
+            parseLiveShieldInfo(rawShieldJson)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             Result.failure(e)
@@ -1517,6 +1565,7 @@ object LiveRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     internal suspend fun updateLiveMedalWearing(medalId: Long?): Result<Unit> = withContext(Dispatchers.IO) {
         val csrf = TokenManager.csrfCache ?: return@withContext Result.failure(IllegalStateException(localizedString(R.string.w11_please_login, "请先登录")))
         val fields = mapOf("csrf" to csrf, "csrf_token" to csrf, "target_id" to "0", "room_id" to "0")
@@ -1530,6 +1579,8 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private fun requireLiveAccount(account: AccountSessionIdentity) {
         if (TokenManager.accountIdentity.value != account) throw CancellationException("Live account changed")
     }
@@ -1558,6 +1609,7 @@ object LiveRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1565,6 +1617,8 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             if (response.code == 0) Result.success(Unit)
             else Result.failure(IllegalStateException(response.message.ifBlank { localizedString(R.string.w17_live_medal_upd_fail, "更新粉丝勋章失败") }))
         } catch (cancelled: CancellationException) {
@@ -1592,6 +1646,7 @@ object LiveRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         withContext(Dispatchers.IO) {
             val csrf = TokenManager.csrfCache ?: return@withContext Result.failure(IllegalStateException(localizedString(R.string.w11_please_login, "请先登录")))
             try {
@@ -1615,11 +1670,17 @@ object LiveRepository {
             try {
                 requireLiveAccount(account)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        withLiveWrite { session, csrf, account ->
+            try {
+                requireLiveAccount(account)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val response = api.updateLiveMedalVisibility(
                     mapOf(
                         "key" to option.apiKey, "status" to if (enabled) "1" else "0",
                         "csrf" to csrf, "csrf_token" to csrf,
                     ),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1636,6 +1697,9 @@ object LiveRepository {
 =======
                     accountSession = session,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    accountSession = session,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 )
                 if (response.code == 0) Result.success(Unit)
                 else Result.failure(IllegalStateException(response.message.ifBlank { localizedString(R.string.w17_live_medal_disp_fail, "更新勋章展示设置失败") }))
@@ -1680,6 +1744,7 @@ object LiveRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     suspend fun addLiveShieldKeyword(keyword: String): Result<Boolean> = withContext(Dispatchers.IO) {
         try {
             val csrf = com.android.purebilibili.core.store.TokenManager.csrfCache ?: ""
@@ -1697,6 +1762,8 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     suspend fun addLiveShieldKeyword(keyword: String): Result<Boolean> = withLiveWrite { session, csrf, account ->
         try {
             val trimmed = keyword.trim()
@@ -1710,6 +1777,7 @@ object LiveRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1717,6 +1785,8 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             )
             if (resp.code == 0) Result.success(true) else Result.failure(Exception(resp.message.ifBlank { localizedString(R.string.w12_live_keyword_add_failed, "添加屏蔽词失败") }))
         } catch (e: Exception) {
@@ -1725,6 +1795,7 @@ object LiveRepository {
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1744,6 +1815,8 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     suspend fun deleteLiveShieldKeyword(keyword: String): Result<Boolean> = withLiveWrite { session, csrf, account ->
         try {
             requireLiveAccount(account)
@@ -1755,6 +1828,7 @@ object LiveRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1762,6 +1836,8 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             )
             if (resp.code == 0) Result.success(true) else Result.failure(Exception(resp.message.ifBlank { localizedString(R.string.w12_live_keyword_delete_failed, "删除屏蔽词失败") }))
         } catch (e: Exception) {
@@ -1778,6 +1854,7 @@ object LiveRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     ): Result<LiveShieldUser> = withContext(Dispatchers.IO) {
         try {
             val realRoomId = resolveRealRoomId(roomId)
@@ -1790,10 +1867,13 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ): Result<LiveShieldUser> = withLiveWrite { session, csrf, account ->
         try {
             val realRoomId = resolveRealRoomId(roomId)
             requireLiveAccount(account)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1804,11 +1884,14 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val resp = api.shieldLiveUser(
                 uid = uid,
                 roomId = realRoomId,
                 type = type,
                 csrf = csrf,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1830,6 +1913,10 @@ object LiveRepository {
                 csrfToken = csrf,
                 accountSession = session,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                csrfToken = csrf,
+                accountSession = session,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             )
             if (resp.code == 0) {
                 Result.success(LiveShieldUser(uid = uid))
@@ -1846,6 +1933,7 @@ object LiveRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     suspend fun reportLiveDanmaku(request: LiveDanmakuReportRequest): Result<Boolean> = withContext(Dispatchers.IO) {
         try {
             val csrf = com.android.purebilibili.core.store.TokenManager.csrfCache ?: ""
@@ -1858,10 +1946,13 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     suspend fun reportLiveDanmaku(request: LiveDanmakuReportRequest): Result<Boolean> = withLiveWrite { session, csrf, account ->
         try {
             val realRoomId = resolveRealRoomId(request.roomId)
             requireLiveAccount(account)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1872,6 +1963,8 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val resp = api.reportLiveDanmaku(
                 roomId = realRoomId,
                 targetUid = request.uid,
@@ -1883,6 +1976,7 @@ object LiveRepository {
                 idStr = request.dmid,
                 dmType = request.dmType,
                 csrf = csrf,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1904,6 +1998,10 @@ object LiveRepository {
                 csrfToken = csrf,
                 accountSession = session,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                csrfToken = csrf,
+                accountSession = session,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             )
             if (resp.code == 0) Result.success(true) else Result.failure(Exception(resp.message.ifBlank { localizedString(R.string.w11_report_failed, "举报失败") }))
         } catch (e: Exception) {
@@ -1912,6 +2010,7 @@ object LiveRepository {
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1928,10 +2027,13 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     suspend fun reportSuperChat(request: LiveSuperChatReportRequest): Result<Boolean> = withLiveWrite { session, csrf, account ->
         try {
             val realRoomId = resolveRealRoomId(request.roomId)
             requireLiveAccount(account)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1942,6 +2044,8 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val resp = api.reportLiveSuperChat(
                 id = request.messageId,
                 roomId = realRoomId,
@@ -1953,6 +2057,7 @@ object LiveRepository {
                 token = request.token,
                 idStr = request.messageId.toString(),
                 csrf = csrf,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1974,6 +2079,10 @@ object LiveRepository {
                 csrfToken = csrf,
                 accountSession = session,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                csrfToken = csrf,
+                accountSession = session,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             )
             if (resp.code == 0) Result.success(true) else Result.failure(Exception(resp.message.ifBlank { localizedString(R.string.w17_live_sc_rpt_fail, "举报醒目留言失败") }))
         } catch (e: Exception) {
@@ -2123,6 +2232,7 @@ object LiveRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     suspend fun sendDanmaku(request: LiveDanmakuSendRequest): Result<Boolean> = withContext(Dispatchers.IO) {
         try {
             val realRoomId = resolveRealRoomId(request.roomId)
@@ -2138,6 +2248,8 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     suspend fun sendDanmaku(request: LiveDanmakuSendRequest): Result<Boolean> = withLiveWrite { session, csrf, account ->
         try {
             val realRoomId = resolveRealRoomId(request.roomId)
@@ -2148,6 +2260,7 @@ object LiveRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2155,6 +2268,8 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val resp = api.sendLiveDanmaku(
                 signedParams = signedParams,
                 roomId = realRoomId,
@@ -2178,6 +2293,7 @@ object LiveRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 csrfToken = csrf
 =======
                 csrfToken = csrf,
@@ -2195,6 +2311,10 @@ object LiveRepository {
                 csrfToken = csrf,
                 accountSession = session,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                csrfToken = csrf,
+                accountSession = session,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             )
 
             if (resp.code == 0) {
@@ -2258,6 +2378,7 @@ object LiveRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     suspend fun reportRoomEntry(roomId: Long): Result<Boolean> = withContext(Dispatchers.IO) {
         try {
             val csrf = com.android.purebilibili.core.store.TokenManager.csrfCache ?: ""
@@ -2269,10 +2390,13 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     suspend fun reportRoomEntry(roomId: Long): Result<Boolean> = withLiveWrite { session, csrf, account ->
         try {
             requireLiveAccount(account)
             val resp = api.reportLiveRoomEntry(roomId = roomId, csrf = csrf, csrfToken = csrf, accountSession = session)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2283,6 +2407,8 @@ object LiveRepository {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             if (resp.code == 0) Result.success(true) else Result.failure(Exception(resp.message))
         } catch (e: Exception) {
             if (e is CancellationException) throw e
