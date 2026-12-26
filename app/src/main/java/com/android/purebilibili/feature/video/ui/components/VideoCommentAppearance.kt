@@ -63,6 +63,7 @@ internal data class VideoCommentAppearance(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val subReplyPreviewBackgroundColor: Color,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -78,6 +79,9 @@ internal data class VideoCommentAppearance(
 =======
     val subReplyPreviewBackgroundColor: Color,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val subReplyPreviewBackgroundColor: Color,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val toggleCheckedBackgroundColor: Color,
     val toggleCheckedContentColor: Color,
     val toggleUncheckedBackgroundColor: Color,
@@ -111,6 +115,7 @@ internal fun resolveVideoCommentAppearance(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         subReplyPreviewBackgroundColor = surfaceContainerHighColor.copy(alpha = 0.68f),
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -126,6 +131,9 @@ internal fun resolveVideoCommentAppearance(
 =======
         subReplyPreviewBackgroundColor = surfaceContainerHighColor.copy(alpha = 0.68f),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        subReplyPreviewBackgroundColor = surfaceContainerHighColor.copy(alpha = 0.68f),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         toggleCheckedBackgroundColor = primaryColor,
         toggleCheckedContentColor = onPrimaryColor,
         toggleUncheckedBackgroundColor = surfaceVariantColor.copy(alpha = 0.50f),

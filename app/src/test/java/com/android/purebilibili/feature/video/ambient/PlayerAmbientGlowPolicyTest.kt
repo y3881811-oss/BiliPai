@@ -70,7 +70,10 @@ class PlayerAmbientGlowPolicyTest {
         assertFalse(left.flipY)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     @Test fun transitionProgressStartsAtZeroForNewFrameAndNeverJumpsBackwards() {
         // First frame (no previous) renders immediately at full opacity without needing a future drawTime.
@@ -149,5 +152,8 @@ class PlayerAmbientGlowPolicyTest {
             absoluteTolerance = 1e-4f,
         )
     }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

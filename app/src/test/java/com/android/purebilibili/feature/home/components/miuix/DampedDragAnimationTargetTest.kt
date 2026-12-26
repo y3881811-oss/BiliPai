@@ -11,6 +11,7 @@ import androidx.compose.runtime.BroadcastFrameClock
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.snapshots.Snapshot
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -23,6 +24,9 @@ import androidx.compose.runtime.snapshots.Snapshot
 =======
 import androidx.compose.runtime.snapshots.Snapshot
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.runtime.snapshots.Snapshot
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.geometry.Offset
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -259,6 +263,7 @@ class DampedDragAnimationTargetTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -271,6 +276,9 @@ class DampedDragAnimationTargetTest {
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                Snapshot.sendApplyNotifications()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 testScheduler.runCurrent()
                 assertTrue(animation.scaleX >= 1f)
                 assertTrue(animation.scaleY >= 1f)
@@ -295,6 +303,7 @@ class DampedDragAnimationTargetTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -307,6 +316,9 @@ class DampedDragAnimationTargetTest {
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                Snapshot.sendApplyNotifications()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 testScheduler.runCurrent()
                 peak = maxOf(peak, animation.scaleX)
             }
@@ -340,6 +352,7 @@ class DampedDragAnimationTargetTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -352,6 +365,9 @@ class DampedDragAnimationTargetTest {
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                Snapshot.sendApplyNotifications()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 testScheduler.runCurrent()
             }
             assertEquals(1f, animation.value, 0.001f)
@@ -375,6 +391,7 @@ class DampedDragAnimationTargetTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -387,6 +404,9 @@ class DampedDragAnimationTargetTest {
 =======
                 Snapshot.sendApplyNotifications()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                Snapshot.sendApplyNotifications()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 testScheduler.runCurrent()
                 peak = maxOf(peak, animation.scaleX)
             }
@@ -509,6 +529,7 @@ class DampedDragAnimationTargetTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -516,6 +537,8 @@ class DampedDragAnimationTargetTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     @Test
     fun `horizontal dock drag ignores tap jitter and cancels on vertical-dominant movement`() {
@@ -612,6 +635,7 @@ class DampedDragAnimationTargetTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -619,4 +643,6 @@ class DampedDragAnimationTargetTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

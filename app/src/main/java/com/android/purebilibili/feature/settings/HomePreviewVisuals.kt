@@ -70,6 +70,7 @@ internal fun rememberPreviewVisuals(
     val saver by remember(context) { DataSaverState.get(context).active }
     val lowBudget = LocalAppLowBlurBudgetForced.current.value
 <<<<<<< HEAD
+<<<<<<< HEAD
     val appearance = resolveHomeWallpaperBackdropAppearance(
         hasWallpaper = wallpaper.uri.isNotBlank(),
         effectMode = settings.homeWallpaperEffectMode,
@@ -79,6 +80,8 @@ internal fun rememberPreviewVisuals(
     )
     val transform = if (window.isTablet) wallpaper.selection.tabletTransform else wallpaper.selection.mobileTransform
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val isDark = isAppInDarkTheme()
     val appearance = resolveHomeWallpaperBackdropAppearance(
         hasWallpaper = wallpaper.uri.isNotBlank(),
@@ -90,7 +93,10 @@ internal fun rememberPreviewVisuals(
         customDimPercent = settings.homeWallpaperDimPercent,
     )
     val transform = wallpaper.selection.activeTransform(isDarkTheme = isDark, isTablet = window.isTablet)
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val loadAllowed = wallpaper.static && appearance.visible && LocalPageImageLoadingAllowed.current &&
         (appearance.blurRadiusDp <= 0f || android.os.Build.VERSION.SDK_INT >= 31)
     val sample = loadAllowed && !saver && !lowBudget &&

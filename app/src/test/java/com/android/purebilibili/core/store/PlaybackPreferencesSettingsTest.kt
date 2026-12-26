@@ -15,7 +15,12 @@ class PlaybackPreferencesSettingsTest {
     fun absentPreferencesUsePersistedDefaults() {
         val settings = SettingsManager.mapPlaybackPreferencesSettings(mutablePreferencesOf())
         assertEquals(SettingsManager.MiniPlayerMode.OFF, settings.miniPlayerMode)
+<<<<<<< HEAD
         assertTrue(settings.backgroundPlaybackEnabled)
+=======
+        assertTrue(settings.stopPlaybackOnExit)
+        assertFalse(settings.backgroundPlaybackEnabled)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertTrue(settings.superIslandMediaShareEnabled)
         assertTrue(settings.audioNowPlayingBarEnabled)
         assertEquals(80, settings.wifiQuality)
@@ -23,11 +28,16 @@ class PlaybackPreferencesSettingsTest {
         assertEquals("hev1", settings.videoCodecPreference)
         assertEquals("avc1", settings.videoSecondCodecPreference)
         assertEquals(DEFAULT_AUDIO_QUALITY_FOLLOW_LAST, settings.defaultAudioQuality)
+<<<<<<< HEAD
         assertEquals(SettingsManager.DataSaverMode.MOBILE_ONLY, settings.dataSaverMode)
+=======
+        assertEquals(SettingsManager.DataSaverMode.OFF, settings.dataSaverMode)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertEquals(SettingsManager.MusicPlayerUiStyle.ALBUM, settings.musicPlayerUiStyle)
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -39,6 +49,8 @@ class PlaybackPreferencesSettingsTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun listenEntryResumeIsIndependentOfPlayerStartup() {
         val old = SettingsManager.mapPlaybackPreferencesSettings(mutablePreferencesOf(
             booleanPreferencesKey("startup_auto_play_enabled") to true
@@ -56,6 +68,7 @@ class PlaybackPreferencesSettingsTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -63,6 +76,8 @@ class PlaybackPreferencesSettingsTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun oneSnapshotPreservesIndependentMiniPlayerAndQualityChoices() {
         val settings = SettingsManager.mapPlaybackPreferencesSettings(mutablePreferencesOf(
             intPreferencesKey("mini_player_mode") to 3,
@@ -103,4 +118,47 @@ class PlaybackPreferencesSettingsTest {
         assertEquals(SettingsManager.MusicPlayerUiStyle.ALBUM, settings.musicPlayerUiStyle)
         assertEquals(SettingsManager.MusicLyricsUiStyle.ARC, settings.musicLyricsUiStyle)
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun legacyMiniPlayerModeWithoutExitFlagsPreservesPipAndBackgroundPlayback() {
+        val pipOnly = SettingsManager.mapPlaybackPreferencesSettings(mutablePreferencesOf(
+            intPreferencesKey("mini_player_mode") to SettingsManager.MiniPlayerMode.SYSTEM_PIP.value,
+        ))
+        assertEquals(SettingsManager.MiniPlayerMode.SYSTEM_PIP, pipOnly.miniPlayerMode)
+        assertFalse(pipOnly.stopPlaybackOnExit)
+        assertTrue(pipOnly.backgroundPlaybackEnabled)
+
+        val both = SettingsManager.mapPlaybackPreferencesSettings(mutablePreferencesOf(
+            intPreferencesKey("mini_player_mode") to SettingsManager.MiniPlayerMode.IN_APP_AND_SYSTEM_PIP.value,
+        ))
+        assertEquals(SettingsManager.MiniPlayerMode.IN_APP_AND_SYSTEM_PIP, both.miniPlayerMode)
+        assertFalse(both.stopPlaybackOnExit)
+        assertTrue(both.backgroundPlaybackEnabled)
+
+        val explicitStopStillWins = resolveStoredPlaybackExitPreferences(
+            rawMiniPlayerMode = SettingsManager.MiniPlayerMode.SYSTEM_PIP.value,
+            rawStopPlaybackOnExit = true,
+            rawBackgroundPlaybackEnabled = null,
+        )
+        assertTrue(explicitStopStillWins.stopPlaybackOnExit)
+
+        val explicitBgEnabledAlone = resolveStoredPlaybackExitPreferences(
+            rawMiniPlayerMode = null,
+            rawStopPlaybackOnExit = null,
+            rawBackgroundPlaybackEnabled = true,
+        )
+        assertFalse(explicitBgEnabledAlone.stopPlaybackOnExit)
+        assertTrue(explicitBgEnabledAlone.backgroundPlaybackEnabled)
+
+        val explicitStopDisabledAlone = resolveStoredPlaybackExitPreferences(
+            rawMiniPlayerMode = null,
+            rawStopPlaybackOnExit = false,
+            rawBackgroundPlaybackEnabled = null,
+        )
+        assertFalse(explicitStopDisabledAlone.stopPlaybackOnExit)
+        assertTrue(explicitStopDisabledAlone.backgroundPlaybackEnabled)
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

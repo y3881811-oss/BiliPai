@@ -27,6 +27,7 @@ internal fun SpaceShopCard(product: SpaceShopProduct, onWebClick: (String, Strin
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val sources = com.android.purebilibili.feature.live.LocalLiveCardContainerSources.current
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -36,6 +37,8 @@ internal fun SpaceShopCard(product: SpaceShopProduct, onWebClick: (String, Strin
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val container = com.android.purebilibili.feature.live.rememberLiveCardContainerTransition(
         roomId = 0L,
         title = product.title,
@@ -49,6 +52,7 @@ internal fun SpaceShopCard(product: SpaceShopProduct, onWebClick: (String, Strin
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             key?.let { sources?.sources?.get(it)?.previewImageUrl = product.cover }
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -58,6 +62,8 @@ internal fun SpaceShopCard(product: SpaceShopProduct, onWebClick: (String, Strin
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             target?.let { onWebClick(it, product.title) }
         },
     )

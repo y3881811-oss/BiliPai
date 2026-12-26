@@ -22,6 +22,7 @@ internal fun VideoDanmakuRenderSurface(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     preserveFrameOnPause: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -34,6 +35,9 @@ internal fun VideoDanmakuRenderSurface(
 =======
     preserveFrameOnPause: Boolean = false,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    preserveFrameOnPause: Boolean = false,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     brightnessFactor: Float = 1f,
     useIndependentSurface: Boolean = false,
     surfaceVisible: Boolean = true,
@@ -67,6 +71,7 @@ internal fun VideoDanmakuRenderSurface(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     manager.setRenderingPaused(this, renderingPaused)
 =======
 =======
@@ -75,11 +80,14 @@ internal fun VideoDanmakuRenderSurface(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     manager.setRenderingPaused(
                         this,
                         paused = renderingPaused,
                         preserveFrameOnPause = preserveFrameOnPause,
                     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -90,6 +98,8 @@ internal fun VideoDanmakuRenderSurface(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     manager.attachView(this)
                 }
             },
@@ -130,6 +140,7 @@ internal fun VideoDanmakuRenderSurface(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 manager.setRenderingPaused(view, renderingPaused)
 =======
 =======
@@ -138,11 +149,14 @@ internal fun VideoDanmakuRenderSurface(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 manager.setRenderingPaused(
                     view,
                     paused = renderingPaused,
                     preserveFrameOnPause = preserveFrameOnPause,
                 )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -153,6 +167,8 @@ internal fun VideoDanmakuRenderSurface(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             },
             onRelease = { view ->
                 if (lastBrightnessRef[0] != 1f) {

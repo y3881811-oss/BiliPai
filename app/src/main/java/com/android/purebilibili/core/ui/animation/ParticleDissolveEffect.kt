@@ -157,6 +157,15 @@ fun Modifier.jiggleOnDissolve(
 
 // ==================== Particle dissolve effect ====================
 
+<<<<<<< HEAD
+=======
+internal fun shouldRunCardDissolveEffect(
+    isDissolving: Boolean,
+    entryVisible: Boolean,
+    visualWorkActive: Boolean,
+): Boolean = isDissolving && entryVisible && visualWorkActive
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 @Composable
 fun DissolvableVideoCard(
     isDissolving: Boolean,
@@ -188,6 +197,16 @@ fun DissolvableVideoCard(
     val latestOnReflowStarted by rememberUpdatedState(onReflowStarted)
     val latestIsDissolving by rememberUpdatedState(isDissolving)
     val publishGlobalState = shouldPublishGlobalDissolveState(publishGlobalDissolveState)
+<<<<<<< HEAD
+=======
+    val navEntryVisible = top.yukonga.miuix.kmp.nav.core.LocalNavEntryContentVisible.current
+    val visualWorkActive = com.android.purebilibili.core.ui.rememberVisualWorkActive()
+    val canRunDissolveEffect = shouldRunCardDissolveEffect(
+        isDissolving = isDissolving,
+        entryVisible = navEntryVisible,
+        visualWorkActive = visualWorkActive,
+    )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     fun dispatchCompletionOnce() {
         if (!shouldDispatchDissolveCompletion(hasCompletedCurrentDissolve)) return
@@ -240,7 +259,11 @@ fun DissolvableVideoCard(
         }
     )
 
+<<<<<<< HEAD
     LaunchedEffect(isDissolving, cardId) {
+=======
+    LaunchedEffect(isDissolving, cardId, canRunDissolveEffect) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         if (!isDissolving) {
             effectView?.dispose()
             effectView = null
@@ -248,6 +271,18 @@ fun DissolvableVideoCard(
             keepContentHidden = false
             return@LaunchedEffect
         }
+<<<<<<< HEAD
+=======
+        if (!canRunDissolveEffect) {
+            // 页面已被上层路由覆盖（如进入视频详情页/横竖屏切换）或退后台时，
+            // 禁止向 Activity Window 挂载粒子层，直接完成收口，避免错位重播。
+            effectView?.dispose()
+            effectView = null
+            keepContentHidden = keepInvisibleAfterDissolve
+            dispatchCompletionOnce()
+            return@LaunchedEffect
+        }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         hasCompletedCurrentDissolve = false
         val window = findWindow(context)
         if (window == null || !isThanosEffectSupported(context)) {

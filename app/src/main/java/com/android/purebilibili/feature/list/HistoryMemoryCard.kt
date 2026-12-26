@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.layout.width
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -24,6 +25,9 @@ import androidx.compose.foundation.layout.width
 =======
 import androidx.compose.foundation.layout.width
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.foundation.layout.width
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
 import androidx.compose.material.icons.outlined.AutoAwesome
@@ -133,6 +137,7 @@ internal fun HistoryMemoryCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -145,10 +150,14 @@ internal fun HistoryMemoryCard(
 =======
                 val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                val coverAspectRatio = com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 PageAwareAsyncImage(
                     dimInDarkTheme = true,
                     model = pick.coverUrl,
                     contentDescription = pick.title,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -164,10 +173,13 @@ internal fun HistoryMemoryCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
                     modifier = Modifier
                         .width(86.dp)
                         .aspectRatio(coverAspectRatio)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -178,6 +190,8 @@ internal fun HistoryMemoryCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         .clip(AppShapes.container(ContainerLevel.Chip)),
                 )
             }

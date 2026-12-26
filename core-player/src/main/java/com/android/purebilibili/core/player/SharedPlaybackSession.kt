@@ -120,7 +120,11 @@ class SharedPlaybackSession(
             }
         }
             .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
+<<<<<<< HEAD
             .withVideoDecoderPreference(preferHardware = preferHardware),
+=======
+            .withVideoDecoderPreference { preferHardware },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     )
         .setLoadControl(
             androidx.media3.exoplayer.DefaultLoadControl.Builder()
@@ -131,7 +135,11 @@ class SharedPlaybackSession(
         )
         .withDynamicScheduling()
         .build()
+<<<<<<< HEAD
         .let { VideoDecoderDiagnostics.attach(it, preferHardware, appContext) }
+=======
+        .let { VideoDecoderDiagnostics.attach(it, { preferHardware }, appContext) }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         .apply {
         setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)
         setHandleAudioBecomingNoisy(true)
@@ -386,6 +394,7 @@ class SharedPlaybackSession(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         if (action == PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT) kotlinx.coroutines.delay(350L)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -398,6 +407,9 @@ class SharedPlaybackSession(
 =======
         if (action == PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT) kotlinx.coroutines.delay(350L)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        if (action == PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT) kotlinx.coroutines.delay(350L)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         currentCoroutineContext().ensureActive()
         // A part/quality change, explicit retry or close supersedes this failure, even if
         // the caller did not cancel the recovery coroutine during its backoff.

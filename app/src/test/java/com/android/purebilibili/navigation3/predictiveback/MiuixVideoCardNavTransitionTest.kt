@@ -18,6 +18,7 @@ import kotlin.test.assertEquals
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlin.test.assertFalse
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -30,6 +31,9 @@ import kotlin.test.assertFalse
 =======
 import kotlin.test.assertFalse
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import kotlin.test.assertFalse
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import kotlin.test.assertTrue
 import com.android.purebilibili.core.ui.transition.resolveVideoHeroMotionSpec
 import com.android.purebilibili.core.ui.transition.resolveVideoHeroLandingScale
@@ -51,6 +55,7 @@ class MiuixVideoCardNavTransitionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -60,6 +65,8 @@ class MiuixVideoCardNavTransitionTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     @Test
     fun wholeCardScalesPreserveSourceEndpointsAcrossNarrowAndWideCards() {
         for ((sourceX, sourceY) in listOf(.01f to .01f, .2f to .6f, .92f to .12f, .3f to 1.2f)) {
@@ -86,6 +93,7 @@ class MiuixVideoCardNavTransitionTest {
         assertEquals(Color.White, resolveMiuixVideoCardBackingColor(null, Color.White))
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -133,6 +141,8 @@ class MiuixVideoCardNavTransitionTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     @Test
     fun ordinaryReturnTracksDepthAndRoleChangesWithinOneFrame() {
         val scope = object : NavTransitionScope {
@@ -520,6 +530,7 @@ class MiuixVideoCardNavTransitionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun cardClipKeepsPhysicalCornerRadiusAcrossNonUniformScale() {
         val radii = resolveMiuixVideoCardClipRadii(
             sourceCornerPx = 12f,
@@ -725,6 +736,8 @@ class MiuixVideoCardNavTransitionTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun fillWidthTopPreservesAspectRatioAndTopAlignment() {
         val compensation = resolveMiuixVideoCardContentCompensation(
             outerScaleX = 0.5f,
@@ -751,6 +764,7 @@ class MiuixVideoCardNavTransitionTest {
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -786,6 +800,8 @@ class MiuixVideoCardNavTransitionTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun perCornerWindowRadiiInterpolateSplitAndRailEdgesIndependently() {
         val mid = com.android.purebilibili.core.ui.transition.resolveVideoCardMorphCornerRadii(
             sourceRadius = 16f,
@@ -801,6 +817,7 @@ class MiuixVideoCardNavTransitionTest {
         assertEquals(22f, mid.topRight, absoluteTolerance = 0.001f)
         assertEquals(22f, mid.bottomRight, absoluteTolerance = 0.001f)
         assertEquals(8f, mid.bottomLeft, absoluteTolerance = 0.001f)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -829,4 +846,7 @@ class MiuixVideoCardNavTransitionTest {
 =======
     }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

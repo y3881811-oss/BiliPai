@@ -59,6 +59,7 @@ import com.android.purebilibili.core.ui.AdaptiveLoadingIndicator
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -71,6 +72,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 private enum class BlockedListTab { LOCAL, BILIBILI }
 
@@ -261,6 +265,7 @@ fun BlockedListContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -274,6 +279,9 @@ fun BlockedListContent(
 =======
                 AppDialogAction(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppDialogAction(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     onClick = {
                         onImportBlockedList(importText)
                         showImportDialog = false
@@ -285,6 +293,7 @@ fun BlockedListContent(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -302,6 +311,9 @@ fun BlockedListContent(
 =======
                 AppDialogAction(onClick = { showImportDialog = false }) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppDialogAction(onClick = { showImportDialog = false }) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     AppText(stringResource(R.string.w8s_action_cancel))
                 }
             }
@@ -428,6 +440,7 @@ private fun BlockedListActions(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .background(AppSurfaceTokens.cardContainer())
 =======
             .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
@@ -441,6 +454,9 @@ private fun BlockedListActions(
 =======
             .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .padding(12.dp)
     ) {
         AppButton(
@@ -556,6 +572,7 @@ private fun BlockedUpItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .background(AppSurfaceTokens.cardContainer())
 =======
             .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
@@ -569,6 +586,9 @@ private fun BlockedUpItem(
 =======
             .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

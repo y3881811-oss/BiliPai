@@ -3,6 +3,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
  * BiliPai Extension 2.0 (.bpx v1) 零依赖静态合规体检工具
  *
  * 用法:
@@ -13,6 +14,8 @@
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
  * BiliPai Extension 2.0 (.bpx v1/v2) 零依赖静态合规体检工具
  *
  * 用法:
@@ -23,16 +26,20 @@ import { isVersionCode } from './bpx-capabilities.mjs'
 import { inspectBpxSource } from './bpx-validation.mjs'
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import zlib from 'node:zlib'
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -287,6 +294,8 @@ export function validateBpxContent(rawSource, fileLabel = '<stdin>') {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 export function validateBpxContent(rawSource, fileLabel = '<stdin>', targetAppVersionCode) {
   const report = inspectBpxSource(rawSource, fileLabel, targetAppVersionCode)
   if (!report.manifest) return report
@@ -294,15 +303,19 @@ export function validateBpxContent(rawSource, fileLabel = '<stdin>', targetAppVe
   const { format } = report
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
   const sha256 = crypto.createHash('sha256').update(trimmed, 'utf8').digest('hex')
   const deflated = zlib.deflateRawSync(Buffer.from(trimmed, 'utf8'))
   const payload = deflated.toString('base64url')
   const previewUri = `bilipai://ext/preview?v=1&f=${format}&c=deflate&payload=${payload}`
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -324,6 +337,8 @@ export function validateBpxContent(rawSource, fileLabel = '<stdin>', targetAppVe
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
   return {
     ...report,
     sha256,
@@ -332,11 +347,14 @@ export function validateBpxContent(rawSource, fileLabel = '<stdin>', targetAppVe
     previewUri: report.ok && deflated.byteLength <= 2048 ? previewUri : null,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
   }
 }
 
@@ -355,6 +373,7 @@ function collectTargets(targetPath) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 if (import.meta.url === `file://${process.argv[1]}`) {
 =======
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -365,10 +384,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 =======
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
   const args = process.argv.slice(2)
   const jsonOutput = args.includes('--json')
   const targetArg = args.find((a) => !a.startsWith('--'))
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -379,10 +402,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
   const target = args.find(a => a === '--target-app-code' || a.startsWith('--target-app-code='))
   const targetCode = target === undefined ? undefined : Number(target.split('=')[1])
   if (!targetArg || (targetCode !== undefined && !isVersionCode(targetCode))) {
     console.error('用法: node plugins/tools/validate-bpx.mjs <文件或目录> [--json] [--target-app-code=686]')
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -390,10 +416,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     process.exit(2)
   }
 
   const files = collectTargets(path.resolve(targetArg))
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -407,6 +436,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 =======
   const results = files.map((f) => validateBpxContent(fs.readFileSync(f, 'utf8'), path.relative(process.cwd(), f), targetCode))
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+  const results = files.map((f) => validateBpxContent(fs.readFileSync(f, 'utf8'), path.relative(process.cwd(), f), targetCode))
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
   const allOk = results.length > 0 && results.every((r) => r.ok)
 
   if (jsonOutput) {
@@ -414,6 +446,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   } else {
     for (const r of results) {
       const badge = r.ok ? '✅ PASS' : '❌ FAIL'
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -435,6 +468,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       for (const it of r.issues) {
         console.log(`   [${it.severity.toUpperCase()}:${it.code}] ${it.message}${it.hint ? ' → ' + it.hint : ''}`)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+      console.log(`${badge}  ${r.file}  (${r.manifest?.id || 'unknown'} · 最低版本码 ${r.minAppVersionCode ?? '-'} · 压缩后 ${r.compressedBytes ?? '-'} B)`)
+      for (const it of r.issues) {
+        console.log(`   [${it.severity.toUpperCase()}:${it.code}] ${it.message}${it.hint ? ' → ' + it.hint : ''}`)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
       }
     }
     console.log(`\n共体检 ${results.length} 个扩展包，结果：${allOk ? '全部通过' : '存在未通过项'}`)

@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.DisposableEffect
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -17,12 +18,16 @@ import androidx.compose.runtime.DisposableEffect
 =======
 import androidx.compose.runtime.DisposableEffect
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.runtime.DisposableEffect
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -35,10 +40,13 @@ import androidx.compose.ui.draw.drawWithContent
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Paint
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -49,6 +57,8 @@ import androidx.compose.ui.graphics.Paint
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.ImageBitmap
@@ -61,6 +71,7 @@ import com.android.purebilibili.core.ui.transition.normalizeSharedElementSourceR
 import com.android.purebilibili.core.ui.transition.resolveVideoCardWholeCardReturnHandoffAlpha
 import com.android.purebilibili.core.util.CardPositionManager
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -78,6 +89,9 @@ private const val MAX_WHOLE_CARD_HEIGHT_ERROR_PX = 1f
 =======
 private const val MAX_WHOLE_CARD_HEIGHT_ERROR_PX = 1f
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+private const val MAX_WHOLE_CARD_HEIGHT_ERROR_PX = 1f
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 /** 整卡像素按等比宽度绘制；窗口缩放或列数重排导致长宽比偏移时跳过旧快照，避免裁字或露底。 */
 internal fun isWholeCardReturnSnapshotGeometryCompatible(
@@ -87,6 +101,7 @@ internal fun isWholeCardReturnSnapshotGeometryCompatible(
 ): Boolean {
     if (bitmapWidth <= 1 || bitmapHeight <= 1) return false
     val bounds = sourceBounds?.takeIf { it.width > 1f && it.height > 1f } ?: return false
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -119,6 +134,11 @@ internal fun isWholeCardReturnSnapshotGeometryCompatible(
     val drawnHeight = bitmapHeight * (bounds.width / bitmapWidth)
     return kotlin.math.abs(drawnHeight - bounds.height) <= MAX_WHOLE_CARD_HEIGHT_ERROR_PX
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    // 与绘制时的等宽缩放一致，允许布局取整造成的一像素误差。
+    val drawnHeight = bitmapHeight * (bounds.width / bitmapWidth)
+    return kotlin.math.abs(drawnHeight - bounds.height) <= MAX_WHOLE_CARD_HEIGHT_ERROR_PX
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 internal fun resolveVideoDetailWholeCardReturnAlpha(
@@ -139,6 +159,7 @@ internal class VideoDetailWholeCardReturn(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 /**
  * 手机、大屏及所有材质共用同一份点击时整卡像素快照。只做等比缩放，不重新布局封面和文字。
  * 录制资源按详情 entry 的视频与来源身份保留，直到 entry 退出；嵌套父页不得消费子页图层。
@@ -149,6 +170,8 @@ internal class VideoDetailWholeCardReturn(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 // 嵌套详情各自保留整卡，清除最近一次点击的全局快照不会触及这些页面。
 private class ReturnCardPixels {
     var bitmap by mutableStateOf<ImageBitmap?>(null)
@@ -166,6 +189,7 @@ internal fun releaseBackgroundReturnCards() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -173,6 +197,8 @@ internal fun releaseBackgroundReturnCards() {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
  */
 @Composable
 internal fun rememberVideoDetailWholeCardReturn(
@@ -198,6 +224,7 @@ internal fun rememberVideoDetailWholeCardReturn(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     var retained by remember(bvid, sourceRoute) { mutableStateOf<ImageBitmap?>(null) }
 =======
 =======
@@ -206,6 +233,8 @@ internal fun rememberVideoDetailWholeCardReturn(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val retained = remember(bvid, sourceRoute) { ReturnCardPixels() }
     DisposableEffect(retained) {
         retainedReturnCards.add(retained)
@@ -217,6 +246,7 @@ internal fun rememberVideoDetailWholeCardReturn(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -224,6 +254,8 @@ internal fun rememberVideoDetailWholeCardReturn(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val captured = CardPositionManager.lastClickedWholeCardReturnSnapshot
     val bitmap = captured?.bitmap
     val candidate: ImageBitmap? = if (ownsTransition && !isNowPlayingBar &&
@@ -232,6 +264,7 @@ internal fun rememberVideoDetailWholeCardReturn(
         bitmap != null && bitmap.width > 1 && bitmap.height > 1 &&
         sourceBounds != null && sourceBounds.width > 1f && sourceBounds.height > 1f
     ) bitmap else null
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -254,6 +287,8 @@ internal fun rememberVideoDetailWholeCardReturn(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     SideEffect { if (retained.bitmap == null && candidate != null) retained.bitmap = candidate }
     val compatible = (retained.bitmap ?: candidate)?.let {
         isWholeCardReturnSnapshotGeometryCompatible(it.width, it.height, sourceBounds)
@@ -267,6 +302,7 @@ internal fun rememberVideoDetailWholeCardReturn(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -274,6 +310,8 @@ internal fun rememberVideoDetailWholeCardReturn(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         if (!active()) 0f else resolveVideoDetailWholeCardReturnAlpha(
             depth = depthProvider(),
             returning = true,
@@ -286,6 +324,7 @@ internal fun rememberVideoDetailWholeCardReturn(
 
 /** 整卡像素在同一透明度组中绘制，避免封面、角标和信息区各自裁切或各自叠化。 */
 internal fun Modifier.videoDetailWholeCardReturnLayer(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -325,6 +364,8 @@ internal fun Modifier.videoDetailWholeCardReturnLayer(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     // 绘制节点只保留槽位，后台不再提交帧时也能同步断开位图引用。
     pixels: () -> ImageBitmap?,
     alphaProvider: () -> Float,
@@ -366,6 +407,7 @@ internal fun Modifier.videoDetailWholeCardReturnLayer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -373,4 +415,6 @@ internal fun Modifier.videoDetailWholeCardReturnLayer(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

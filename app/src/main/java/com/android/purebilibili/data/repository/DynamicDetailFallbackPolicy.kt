@@ -258,6 +258,7 @@ internal fun mergeDynamicDetailInteractionMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     return detailItem.copy(
         basic = detailBasic ?: seedBasic ?: detailItem.basic,
         modules = detailItem.modules.copy(
@@ -269,6 +270,8 @@ internal fun mergeDynamicDetailInteractionMetadata(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val mergedBasicBase = detailBasic ?: seedBasic ?: detailItem.basic ?: seedItem.basic
     val mergedBasic = if (mergedBasicBase != null && !mergedBasicBase.is_only_fans && seedItem.basic?.is_only_fans == true) {
         mergedBasicBase.copy(is_only_fans = true)
@@ -295,6 +298,7 @@ internal fun mergeDynamicDetailInteractionMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -302,6 +306,8 @@ internal fun mergeDynamicDetailInteractionMetadata(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             module_stat = detailItem.modules.module_stat ?: seedItem.modules.module_stat,
         )
     )

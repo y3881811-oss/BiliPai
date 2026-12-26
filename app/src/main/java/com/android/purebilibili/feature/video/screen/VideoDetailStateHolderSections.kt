@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.BoxScope
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.BoxWithConstraints
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -24,6 +25,8 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -53,6 +56,7 @@ import androidx.compose.runtime.remember
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.rememberCoroutineScope
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -68,6 +72,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 =======
 import androidx.compose.runtime.rememberCoroutineScope
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.runtime.rememberCoroutineScope
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -78,6 +85,7 @@ import androidx.compose.ui.layout.LookaheadScope
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 =======
@@ -89,11 +97,14 @@ import androidx.compose.ui.text.style.TextAlign
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -107,10 +118,13 @@ import androidx.compose.ui.unit.IntSize
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.network.NetworkModule
 import com.android.purebilibili.core.store.AccountSessionStore
 import com.android.purebilibili.core.store.FullscreenMode
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -127,6 +141,9 @@ import com.android.purebilibili.core.store.SettingsManager
 =======
 import com.android.purebilibili.core.store.SettingsManager
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.store.SettingsManager
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.AppContentColors
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 import com.android.purebilibili.core.ui.LocalSystemReduceMotion
@@ -141,6 +158,7 @@ import com.android.purebilibili.core.util.AppDisplayContext
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.LocalWindowSizeClass
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -156,6 +174,9 @@ import com.android.purebilibili.core.util.LocalWindowSizeClass
 =======
 import com.android.purebilibili.core.util.LocalWindowSizeClass
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.util.LocalWindowSizeClass
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.util.PlayerRotationSensitivity
 import com.android.purebilibili.data.model.VideoLoadError
 import com.android.purebilibili.data.model.response.BgmInfo
@@ -168,6 +189,7 @@ import com.android.purebilibili.feature.video.player.PlaylistManager
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.player.twoPanePlayerKeyboardFallback
 import kotlinx.coroutines.launch
@@ -188,6 +210,10 @@ import kotlinx.coroutines.launch
 import com.android.purebilibili.feature.video.player.twoPanePlayerKeyboardFallback
 import kotlinx.coroutines.launch
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.feature.video.player.twoPanePlayerKeyboardFallback
+import kotlinx.coroutines.launch
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.feature.video.progress.PbpProgressData
 import com.android.purebilibili.feature.video.state.VideoPlayerState
 import com.android.purebilibili.feature.video.ui.components.VideoInlineSubReplyDetailContent
@@ -373,6 +399,7 @@ internal fun VideoDetailTabletLayoutHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     scroll: TabletDetailScroll,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -385,6 +412,9 @@ internal fun VideoDetailTabletLayoutHost(
 =======
     scroll: TabletDetailScroll,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    scroll: TabletDetailScroll,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     shouldAvoidHinge: Boolean,
     playerState: VideoPlayerState,
     uiState: VideoPlaybackUiState,
@@ -438,6 +468,7 @@ internal fun VideoDetailTabletLayoutHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     videoAiSummaryEntryEnabled: Boolean,
     videoNoteEnabled: Boolean,
 =======
@@ -452,6 +483,9 @@ internal fun VideoDetailTabletLayoutHost(
 =======
     headerSettings: SettingsManager.VideoDetailHeaderSettings?,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    headerSettings: SettingsManager.VideoDetailHeaderSettings?,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     videoNoteDefaultCollapsed: Boolean,
     externalQueueTitle: String,
     externalQueueContent: (@Composable () -> Unit)?,
@@ -474,6 +508,7 @@ internal fun VideoDetailTabletLayoutHost(
     }
     val allowLargeScreenCoverSharedBounds = !hasEnteredHingePartition && !shouldAvoidHinge
     val latestPlayerContent by rememberUpdatedState(playerContent)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -503,6 +538,9 @@ internal fun VideoDetailTabletLayoutHost(
 =======
 
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     // 避免 BoxWithConstraints（SubcomposeLayout）包裹 movableContentOf：进出全屏或
     // 半折↔全展交接时若跨越子组合边界，会触发 AndroidView.onRelease 重建播放器 Surface。
     val density = LocalDensity.current
@@ -536,6 +574,7 @@ internal fun VideoDetailTabletLayoutHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -543,6 +582,8 @@ internal fun VideoDetailTabletLayoutHost(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     // 上下布局的播放器高度直接跟随手指，避免姿态切换动画再次插值。
     val stackedViewport = !shouldAvoidHinge && remember(resolvedWidthDp, resolvedHeightDp, isVerticalVideo) {
         resolveLargeScreenVideoMetrics(
@@ -553,6 +594,7 @@ internal fun VideoDetailTabletLayoutHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -560,6 +602,8 @@ internal fun VideoDetailTabletLayoutHost(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val hostContext = LocalContext.current
     val fallbackScope = rememberCoroutineScope()
     Box(
@@ -590,6 +634,7 @@ internal fun VideoDetailTabletLayoutHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -599,6 +644,8 @@ internal fun VideoDetailTabletLayoutHost(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ) {
         LookaheadScope {
             val animatedPlayerSlot: (@Composable (Modifier) -> Unit)? = if (playerContent != null) {
@@ -628,6 +675,7 @@ internal fun VideoDetailTabletLayoutHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     sharedComments = scroll.comments,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -640,6 +688,9 @@ internal fun VideoDetailTabletLayoutHost(
 =======
                     sharedComments = scroll.comments,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    sharedComments = scroll.comments,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     playerState = playerState,
                     uiState = uiState,
                     detailContentState = detailContentState,
@@ -693,6 +744,7 @@ internal fun VideoDetailTabletLayoutHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     videoAiSummaryEntryEnabled = videoAiSummaryEntryEnabled,
                     videoNoteEnabled = videoNoteEnabled,
 =======
@@ -707,6 +759,9 @@ internal fun VideoDetailTabletLayoutHost(
 =======
                     headerSettings = headerSettings,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    headerSettings = headerSettings,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     videoNoteDefaultCollapsed = videoNoteDefaultCollapsed,
                     externalQueueTitle = externalQueueTitle,
                     externalQueueContent = externalQueueContent,
@@ -716,6 +771,7 @@ internal fun VideoDetailTabletLayoutHost(
                 )
             } else {
                 LargeScreenVideoLayout(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -747,6 +803,11 @@ internal fun VideoDetailTabletLayoutHost(
                     windowWidthDp = resolvedWidthDp,
                     windowHeightDp = resolvedHeightDp,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    scroll = scroll,
+                    windowWidthDp = resolvedWidthDp,
+                    windowHeightDp = resolvedHeightDp,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     modifier = Modifier.fillMaxSize(),
                     playerState = playerState,
                     uiState = uiState,
@@ -801,6 +862,7 @@ internal fun VideoDetailTabletLayoutHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     videoAiSummaryEntryEnabled = videoAiSummaryEntryEnabled,
                     videoNoteEnabled = videoNoteEnabled,
 =======
@@ -815,6 +877,9 @@ internal fun VideoDetailTabletLayoutHost(
 =======
                     headerSettings = headerSettings,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    headerSettings = headerSettings,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     videoNoteDefaultCollapsed = videoNoteDefaultCollapsed,
                     externalQueueTitle = externalQueueTitle,
                     externalQueueContent = externalQueueContent,

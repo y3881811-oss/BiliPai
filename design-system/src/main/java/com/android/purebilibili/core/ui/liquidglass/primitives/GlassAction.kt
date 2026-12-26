@@ -1,5 +1,9 @@
 package com.android.purebilibili.core.ui.liquidglass.primitives
 
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.graphics.drawOutline
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -9,11 +13,19 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.DisposableEffect
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+<<<<<<< HEAD
 import androidx.compose.ui.draw.drawWithContent
+=======
+import androidx.compose.ui.draw.drawWithCache
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -27,6 +39,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.ui.AppLiquidGlassScene
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.components.APP_ELASTIC_ACTIVE_Z_INDEX
+import com.android.purebilibili.core.ui.components.LocalAppElasticElevationScope
+import com.android.purebilibili.core.ui.components.appElasticDeferredZIndex
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.liquidglass.backdrop.BackdropGraphSource
 import com.android.purebilibili.core.ui.liquidglass.backdrop.GlassNestingRole
 import com.android.purebilibili.core.ui.liquidglass.physics.LiquidBodyState
@@ -59,15 +77,43 @@ fun GlassAction(
     content: @Composable BoxScope.() -> Unit,
 ) {
     val decision = currentLiquidGlassDecision(scene = scene)
+<<<<<<< HEAD
+=======
+    val contour = remember(shape) { shape.withGlassCorners() }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val density = LocalDensity.current
     val bodyState = rememberLiquidBodyState(
         motionEnabled = decision.motionEnabled && enabled,
         maxExpansionPx = with(density) { maxExpansion.toPx() },
     )
     val resolvedInteraction = interactionSource ?: remember { MutableInteractionSource() }
+<<<<<<< HEAD
 
     Box(
         modifier = modifier
+=======
+    val elevationScope = LocalAppElasticElevationScope.current
+    val isElevated = bodyState.isElevated
+    DisposableEffect(elevationScope, isElevated) {
+        if (isElevated) {
+            elevationScope?.enter()
+        }
+        onDispose {
+            if (isElevated) {
+                elevationScope?.exit()
+            }
+        }
+    }
+    DisposableEffect(bodyState) {
+        onDispose { bodyState.clearElevation() }
+    }
+
+    Box(
+        modifier = modifier
+            .appElasticDeferredZIndex {
+                if (bodyState.isElevated) APP_ELASTIC_ACTIVE_Z_INDEX else 0f
+            }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .defaultMinSize(minWidth = minTouchTarget, minHeight = minTouchTarget)
             .glassActionPointerObserver(enabled = enabled && decision.motionEnabled, bodyState = bodyState)
             .clickable(
@@ -82,11 +128,19 @@ fun GlassAction(
         GlassSurface(
             modifier = visibleSurfaceModifier
                 .graphicsLayer(block = bodyState.layerBlock)
+<<<<<<< HEAD
                 .glassTouchHighlight(bodyState = bodyState, enabled = decision.motionEnabled && enabled)
                 .alpha(if (enabled) 1f else 0.48f),
             backdrop = backdrop,
             backdropSource = backdropSource,
             shape = shape,
+=======
+                .glassTouchHighlight(shape = contour, bodyState = bodyState, enabled = decision.motionEnabled && enabled)
+                .alpha(if (enabled) 1f else 0.48f),
+            backdrop = backdrop,
+            backdropSource = backdropSource,
+            shape = contour,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             containerColor = containerColor,
             blurRadius = blurRadius,
             nestingRole = GlassNestingRole.ACTIVE_LENS,
@@ -121,11 +175,16 @@ private fun Modifier.glassActionPointerObserver(
 }
 
 private fun Modifier.glassTouchHighlight(
+<<<<<<< HEAD
+=======
+    shape: Shape,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     bodyState: LiquidBodyState,
     enabled: Boolean,
 ): Modifier = if (!enabled) {
     this
 } else {
+<<<<<<< HEAD
     drawWithContent {
         drawContent()
         val p = bodyState.pressProgress
@@ -147,6 +206,31 @@ private fun Modifier.glassTouchHighlight(
                 radius = radius,
                 center = center,
             )
+=======
+    drawWithCache {
+        val outline = shape.createOutline(size, layoutDirection, this)
+        onDrawWithContent {
+            drawContent()
+            val p = bodyState.pressProgress
+            if (p > 0.005f && size != Size.Zero) {
+                val center = bodyState.pointerPosition
+                val radius = maxOf(size.width, size.height) * 0.85f
+                drawOutline(
+                    outline = outline,
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            Color.White.copy(alpha = 0.22f * p.coerceIn(0f, 1f)),
+                            Color.Transparent,
+                        ),
+                        center = Offset(
+                            center.x.coerceIn(0f, size.width),
+                            center.y.coerceIn(0f, size.height),
+                        ),
+                        radius = radius.coerceAtLeast(1f),
+                    ),
+                )
+            }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
     }
 }

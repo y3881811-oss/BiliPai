@@ -6,10 +6,15 @@ import androidx.compose.foundation.focusable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+<<<<<<< HEAD
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+=======
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -28,6 +33,7 @@ import androidx.compose.ui.platform.LocalContext
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -40,6 +46,9 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 =======
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.media3.common.Player
 import com.android.purebilibili.core.ui.rememberVisualWorkActive
 import com.android.purebilibili.core.ui.adaptive.CustomKeyBinding
@@ -48,6 +57,7 @@ import com.android.purebilibili.core.ui.adaptive.CustomShortcutSlot
 import com.android.purebilibili.core.ui.adaptive.LocalKeyboardShortcutOverrides
 import com.android.purebilibili.core.ui.adaptive.normalizeShortcutModifiers
 import com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -73,6 +83,10 @@ import com.android.purebilibili.feature.video.usecase.seekPlayerFromUserAction
 import com.android.purebilibili.core.ui.adaptive.resolveInputDevicePolicy
 import com.android.purebilibili.feature.video.usecase.seekPlayerFromUserAction
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.adaptive.resolveInputDevicePolicy
+import com.android.purebilibili.feature.video.usecase.seekPlayerFromUserAction
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.feature.video.usecase.togglePlayerPlaybackFromUserAction
 
 sealed interface PlayerKeyAction {
@@ -214,6 +228,7 @@ internal fun rememberPlayerKeyboardFocusRequester(shouldRequestFocus: Boolean): 
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     LaunchedEffect(focusRequester, shouldRequestFocus) {
         if (shouldRequestFocus) focusRequester.requestFocus()
 =======
@@ -223,12 +238,15 @@ internal fun rememberPlayerKeyboardFocusRequester(shouldRequestFocus: Boolean): 
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val keyboardController = LocalSoftwareKeyboardController.current
     LaunchedEffect(focusRequester, shouldRequestFocus) {
         if (!shouldRequestFocus) return@LaunchedEffect
         androidx.compose.runtime.withFrameNanos { }
         focusRequester.requestFocus()
         keyboardController?.hide()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -239,6 +257,8 @@ internal fun rememberPlayerKeyboardFocusRequester(shouldRequestFocus: Boolean): 
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
     return focusRequester
 }
@@ -262,7 +282,10 @@ internal fun Modifier.basicPlayerKeyboardShortcuts(
         shouldRequestFocus = pageActive && keyboardConnected && player != null &&
             !isInPipMode && !isTextInputActive,
     )
+<<<<<<< HEAD
     var volumeBeforeMute by remember { mutableFloatStateOf(1f) }
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val currentPlayer by rememberUpdatedState(player)
     val currentInPip by rememberUpdatedState(isInPipMode)
     val currentTextInputActive by rememberUpdatedState(isTextInputActive)
@@ -315,12 +338,16 @@ internal fun Modifier.basicPlayerKeyboardShortcuts(
                     true
                 }
                 PlayerKeyAction.ToggleMute -> {
+<<<<<<< HEAD
                     if (targetPlayer.volume > 0f) {
                         volumeBeforeMute = targetPlayer.volume
                         targetPlayer.volume = 0f
                     } else {
                         targetPlayer.volume = volumeBeforeMute.coerceAtLeast(0.5f)
                     }
+=======
+                    com.android.purebilibili.core.player.PlayerVolumeController.toggleMuted(targetPlayer)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     true
                 }
                 PlayerKeyAction.ToggleFullscreen -> {
@@ -343,6 +370,7 @@ internal fun Modifier.basicPlayerKeyboardShortcuts(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -352,6 +380,8 @@ internal fun Modifier.basicPlayerKeyboardShortcuts(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 /**
  * 平板双栏/大屏布局中，当焦点落在右侧评论/推荐或简介列表时，允许不与列表焦点导航
@@ -395,7 +425,10 @@ internal fun Modifier.twoPanePlayerKeyboardFallback(
 ): Modifier {
     val inputDevicePolicy = resolveInputDevicePolicy(LocalAppWindowAdaptiveInfo.current)
     if (!inputDevicePolicy.enableKeyboardNavigation) return this
+<<<<<<< HEAD
     val context = LocalContext.current
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val currentPlayer by rememberUpdatedState(player)
     val currentInPip by rememberUpdatedState(isInPipMode)
     val currentTextInputActive by rememberUpdatedState(isTextInputActive)
@@ -432,12 +465,16 @@ internal fun Modifier.twoPanePlayerKeyboardFallback(
                 true
             }
             PlayerKeyAction.ToggleMute -> {
+<<<<<<< HEAD
                 val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
                 audioManager?.adjustStreamVolume(
                     AudioManager.STREAM_MUSIC,
                     AudioManager.ADJUST_TOGGLE_MUTE,
                     AudioManager.FLAG_SHOW_UI,
                 )
+=======
+                com.android.purebilibili.core.player.PlayerVolumeController.toggleMuted(targetPlayer)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 true
             }
             PlayerKeyAction.ToggleFullscreen -> {
@@ -459,6 +496,7 @@ internal fun Modifier.twoPanePlayerKeyboardFallback(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -468,3 +506,5 @@ internal fun Modifier.twoPanePlayerKeyboardFallback(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b

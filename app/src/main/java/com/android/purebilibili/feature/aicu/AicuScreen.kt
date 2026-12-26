@@ -64,6 +64,7 @@ import com.android.purebilibili.core.util.localizedString
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -76,6 +77,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 @Composable
 internal fun AicuRoute(
@@ -313,6 +317,7 @@ internal fun AicuScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = { showInformation = false }, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_close)) } },
 =======
             confirmButton = { AppDialogAction(onClick = { showInformation = false }, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_close)) } },
@@ -326,6 +331,9 @@ internal fun AicuScreen(
 =======
             confirmButton = { AppDialogAction(onClick = { showInformation = false }, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_close)) } },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            confirmButton = { AppDialogAction(onClick = { showInformation = false }, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_close)) } },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
     if (showTrending) {
@@ -370,6 +378,7 @@ internal fun AicuScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = { showTrending = false }, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_close)) } },
 =======
             confirmButton = { AppDialogAction(onClick = { showTrending = false }, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_close)) } },
@@ -383,6 +392,9 @@ internal fun AicuScreen(
 =======
             confirmButton = { AppDialogAction(onClick = { showTrending = false }, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_close)) } },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            confirmButton = { AppDialogAction(onClick = { showTrending = false }, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_close)) } },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
 }
@@ -518,6 +530,7 @@ private fun AicuDisclaimerDialog(seconds: Int, saving: Boolean, error: String?, 
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         confirmButton = { AppTextButton(onClick = onAccept, enabled = seconds == 0 && !saving, modifier = Modifier.heightIn(min = 48.dp)) {
             AppText(when { saving -> stringResource(R.string.w15_saving); seconds > 0 -> stringResource(R.string.w15_aicu_agree_countdown_fmt, seconds); else -> stringResource(R.string.w15_aicu_agree_btn) })
         } },
@@ -529,10 +542,13 @@ private fun AicuDisclaimerDialog(seconds: Int, saving: Boolean, error: String?, 
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         confirmButton = { AppDialogAction(onClick = onAccept, enabled = seconds == 0 && !saving, modifier = Modifier.heightIn(min = 48.dp)) {
             AppText(when { saving -> stringResource(R.string.w15_saving); seconds > 0 -> stringResource(R.string.w15_aicu_agree_countdown_fmt, seconds); else -> stringResource(R.string.w15_aicu_agree_btn) })
         } },
         dismissButton = { AppDialogAction(onClick = onCancel, modifier = Modifier.heightIn(min = 48.dp)) { AppText(stringResource(R.string.w15_cancel)) } },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -543,6 +559,8 @@ private fun AicuDisclaimerDialog(seconds: Int, saving: Boolean, error: String?, 
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     )
 }
 

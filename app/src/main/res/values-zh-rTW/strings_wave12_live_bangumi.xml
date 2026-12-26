@@ -309,6 +309,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w12_live_block_image_only_danmaku">封鎖表情彈幕</string>
     <string name="w12_live_block_image_only_danmaku_summary">開啟後隱藏整條只含表情、沒有真實文字的彈幕；文字加表情的彈幕不受影響。</string>
@@ -325,6 +326,10 @@
     <string name="w12_live_block_image_only_danmaku">封鎖表情彈幕</string>
     <string name="w12_live_block_image_only_danmaku_summary">開啟後隱藏整條只含表情、沒有真實文字的彈幕；文字加表情的彈幕不受影響。</string>
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    <string name="w12_live_block_image_only_danmaku">封鎖表情彈幕</string>
+    <string name="w12_live_block_image_only_danmaku_summary">開啟後隱藏整條只含表情、沒有真實文字的彈幕；文字加表情的彈幕不受影響。</string>
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     <string name="w12_live_global_block">全域封鎖</string>
     <string name="w12_live_block_enabled">封鎖已開啟</string>
     <string name="w12_live_block_disabled">封鎖未開啟</string>
@@ -676,6 +681,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w12_pgm_now_playing_label">正在播放：</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -688,6 +694,9 @@
 =======
     <string name="w12_pgm_now_playing_label">正在播放：</string>
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    <string name="w12_pgm_now_playing_label">正在播放：</string>
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     <string name="w12_pgm_can_preview">可試看</string>
     <string name="w12_pgm_purchased">已購買</string>
     <string name="w12_pgm_buy_to_watch">購買後觀看</string>
@@ -697,6 +706,7 @@
     <string name="w12_followers_fmt">%1$s 粉絲</string>
     <string name="w12_views_stat_fmt">%1$s 播放</string>
     <string name="w12_favorites_dot_stat_fmt"> · %1$s 收藏</string>
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -714,6 +724,9 @@
 =======
     <string name="w12_watchlater_action">稍後看</string>
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    <string name="w12_watchlater_action">稍後看</string>
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     <string name="w12_cached">已快取</string>
     <string name="w12_cache">快取</string>
     <string name="w12_share">分享</string>

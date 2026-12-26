@@ -53,6 +53,7 @@ private data class TipEntry(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val containerTarget: BiliPaiNavKey? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -65,6 +66,9 @@ private data class TipEntry(
 =======
     val containerTarget: BiliPaiNavKey? = null,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val containerTarget: BiliPaiNavKey? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val onAction: (() -> Unit)? = null,
 )
 
@@ -100,6 +104,7 @@ internal fun TipsSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 containerTarget = BiliPaiNavKey.PlaybackSettings,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -112,6 +117,9 @@ internal fun TipsSettingsScreen(
 =======
                 containerTarget = BiliPaiNavKey.PlaybackSettings,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                containerTarget = BiliPaiNavKey.PlaybackSettings,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onAction = {
                     SettingsSearchFocusController.submit(
                         SettingsSearchTarget.PLAYBACK,
@@ -155,6 +163,7 @@ internal fun TipsSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 containerTarget = BiliPaiNavKey.PlaybackSettings,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -167,6 +176,9 @@ internal fun TipsSettingsScreen(
 =======
                 containerTarget = BiliPaiNavKey.PlaybackSettings,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                containerTarget = BiliPaiNavKey.PlaybackSettings,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onAction = {
                     SettingsSearchFocusController.submit(
                         SettingsSearchTarget.PLAYBACK,
@@ -185,6 +197,7 @@ internal fun TipsSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 containerTarget = BiliPaiNavKey.PlaybackSettings,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -197,6 +210,9 @@ internal fun TipsSettingsScreen(
 =======
                 containerTarget = BiliPaiNavKey.PlaybackSettings,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                containerTarget = BiliPaiNavKey.PlaybackSettings,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onAction = {
                     SettingsSearchFocusController.submit(
                         SettingsSearchTarget.PLAYBACK,
@@ -215,6 +231,7 @@ internal fun TipsSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 containerTarget = BiliPaiNavKey.PlaybackSettings,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -227,6 +244,9 @@ internal fun TipsSettingsScreen(
 =======
                 containerTarget = BiliPaiNavKey.PlaybackSettings,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                containerTarget = BiliPaiNavKey.PlaybackSettings,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onAction = {
                     SettingsSearchFocusController.submit(
                         SettingsSearchTarget.PLAYBACK,
@@ -246,6 +266,7 @@ internal fun TipsSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 containerTarget = BiliPaiNavKey.PlaybackSettings,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -258,6 +279,9 @@ internal fun TipsSettingsScreen(
 =======
                 containerTarget = BiliPaiNavKey.PlaybackSettings,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                containerTarget = BiliPaiNavKey.PlaybackSettings,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onAction = {
                     SettingsSearchFocusController.submit(
                         SettingsSearchTarget.PLAYBACK,
@@ -293,6 +317,7 @@ internal fun TipsSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 containerTarget = BiliPaiNavKey.BuiltinPluginSettings(BuiltinPluginIds.SPONSOR_BLOCK),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -305,6 +330,9 @@ internal fun TipsSettingsScreen(
 =======
                 containerTarget = BiliPaiNavKey.BuiltinPluginSettings(BuiltinPluginIds.SPONSOR_BLOCK),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                containerTarget = BiliPaiNavKey.BuiltinPluginSettings(BuiltinPluginIds.SPONSOR_BLOCK),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onAction = {
                     onNavigate(BiliPaiNavKey.BuiltinPluginSettings(BuiltinPluginIds.SPONSOR_BLOCK))
                 },
@@ -331,6 +359,7 @@ internal fun TipsSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 containerTarget = BiliPaiNavKey.PermissionSettings,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -343,6 +372,9 @@ internal fun TipsSettingsScreen(
 =======
                 containerTarget = BiliPaiNavKey.PermissionSettings,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                containerTarget = BiliPaiNavKey.PermissionSettings,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onAction = { onNavigate(BiliPaiNavKey.PermissionSettings) },
             )
         )
@@ -422,6 +454,7 @@ private fun TipSection(items: List<TipEntry>) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .background(AppSurfaceTokens.cardContainer())
     ) {
         items.forEachIndexed { index, tip ->
@@ -440,6 +473,8 @@ private fun TipSection(items: List<TipEntry>) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
     ) {
         items.forEachIndexed { index, tip ->
@@ -462,6 +497,7 @@ private fun TipSection(items: List<TipEntry>) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -469,6 +505,8 @@ private fun TipSection(items: List<TipEntry>) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             if (index != items.lastIndex) {
                 TipDivider()
             }
@@ -488,6 +526,7 @@ private fun TipItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     contentModifier: Modifier = Modifier,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -500,6 +539,9 @@ private fun TipItem(
 =======
     contentModifier: Modifier = Modifier,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    contentModifier: Modifier = Modifier,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ) {
     val title = stringResource(titleResId)
     val content = stringResource(contentResId)
@@ -514,6 +556,7 @@ private fun TipItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             .then(contentModifier)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -526,6 +569,9 @@ private fun TipItem(
 =======
             .then(contentModifier)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            .then(contentModifier)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .padding(16.dp),
         verticalAlignment = Alignment.Top
     ) {

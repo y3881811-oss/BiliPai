@@ -9,6 +9,7 @@ import com.android.purebilibili.data.model.response.toVideoItem
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.plugin.filterVideoTagMatches
 =======
 import com.android.purebilibili.feature.plugin.filterVideoTagMatchesCachedAndPrefetch
@@ -20,6 +21,8 @@ import com.android.purebilibili.plugin.sdk.FeedKind
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.feature.plugin.filterVideoTagMatchesCachedAndPrefetch
 import com.android.purebilibili.feature.plugin.filterVideoTagMatchesFromCache
 import com.android.purebilibili.plugin.sdk.FeedKind
@@ -27,11 +30,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 /** 保留推荐接口的尺寸信息与条目身份，同时复用视频过滤规则及过滤后的顺序。 */
 internal fun filterRelatedVideoCandidates(
@@ -45,6 +51,7 @@ internal fun filterRelatedVideoCandidates(
 internal suspend fun filterRelatedVideoRecommendations(items: List<RelatedVideo>): List<RelatedVideo> {
     PluginManager.awaitPluginReady(BuiltinPluginIds.AD_FILTER)
     PluginManager.awaitPluginReady(BuiltinPluginIds.FEED_FILTER)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -62,6 +69,8 @@ internal suspend fun filterRelatedVideoRecommendations(items: List<RelatedVideo>
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     com.android.purebilibili.core.network.NetworkModule.appContext?.let { ctx ->
         com.android.purebilibili.core.store.ContentFilterRules.snapshot(ctx)
         com.android.purebilibili.core.plugin.json.JsonPluginManager.initialize(ctx)
@@ -74,11 +83,14 @@ internal suspend fun filterRelatedVideoRecommendations(items: List<RelatedVideo>
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     return filterVideoTagMatchesCachedAndPrefetch(
         filtered,
         bvid = { it.bvid },
@@ -97,6 +109,7 @@ internal suspend fun filterRelatedVideoRecommendationsFromCache(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -104,4 +117,6 @@ internal suspend fun filterRelatedVideoRecommendationsFromCache(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

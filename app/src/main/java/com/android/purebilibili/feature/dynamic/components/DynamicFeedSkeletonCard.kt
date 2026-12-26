@@ -132,6 +132,7 @@ internal fun DynamicFeedSkeletonCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .aspectRatio(16f / 10f)
 =======
                 .aspectRatio(com.android.purebilibili.core.ui.videoCardCoverAspectRatio())
@@ -145,6 +146,9 @@ internal fun DynamicFeedSkeletonCard(
 =======
                 .aspectRatio(com.android.purebilibili.core.ui.videoCardCoverAspectRatio())
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                .aspectRatio(com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio())
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 .clip(cardShape)
                 .dynamicSkeletonBlockBackground(resolvedBlockColor)
         )

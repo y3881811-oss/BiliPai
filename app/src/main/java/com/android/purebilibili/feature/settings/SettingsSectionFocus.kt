@@ -28,6 +28,7 @@ internal fun SettingsSectionFocusEffect(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             // 形变期间来源页和目标页会同时存在，来源页不能清除另一个分组的定位。
             if (settingsDetailFor(settingsFocusKey(current.settingId, current.focusId)) != null) return@LaunchedEffect
@@ -44,6 +45,10 @@ internal fun SettingsSectionFocusEffect(
             // 形变期间来源页和目标页会同时存在，来源页不能清除另一个分组的定位。
             if (settingsDetailFor(settingsFocusKey(current.settingId, current.focusId)) != null) return@LaunchedEffect
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            // 形变期间来源页和目标页会同时存在，来源页不能清除另一个分组的定位。
+            if (settingsDetailFor(settingsFocusKey(current.settingId, current.focusId)) != null) return@LaunchedEffect
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             SettingsSearchFocusController.clear(current.token)
             return@LaunchedEffect
         }

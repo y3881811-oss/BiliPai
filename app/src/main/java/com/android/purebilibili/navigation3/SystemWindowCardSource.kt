@@ -7,8 +7,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.Shape
+<<<<<<< HEAD
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.boundsInWindow
+=======
+import androidx.compose.ui.layout.onPlaced
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalDensity
@@ -66,12 +70,16 @@ internal fun resolveSystemWindowCardIdentity(target: BiliPaiNavKey?): String? = 
     BiliPaiNavKey.SettingsSearch -> "settings_search"
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     BiliPaiNavKey.SettingsAssistant -> "settings_assistant"
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
     BiliPaiNavKey.SettingsAssistant -> "settings_assistant"
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    BiliPaiNavKey.SettingsAssistant -> "settings_assistant"
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     BiliPaiNavKey.Inbox -> "inbox"
     BiliPaiNavKey.Profile -> "profile"
     BiliPaiNavKey.ProfileAccountEdit -> "profile_account_edit"
@@ -191,6 +199,7 @@ internal fun SystemWindowCardSource?.anchorModifier(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             returnHandledByOwner = returnHandledByOwner || grouped != null,
 =======
             returnHandledByOwner = returnHandledByOwner,
@@ -208,6 +217,10 @@ internal fun SystemWindowCardSource?.anchorModifier(
         .onGloballyPositioned {
             neighbor.updateViewport(it)
         }
+=======
+            returnHandledByOwner = returnHandledByOwner,
+        )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 /** 同组的原地操作只参与联动，点击时仍执行自己的操作。 */
@@ -224,9 +237,14 @@ internal fun rememberSystemWindowControlNeighborModifier(): Modifier {
     ObserveSystemWindowControlNeighbor(neighbor, pageActive = true, returnHandledByOwner = false, motionGroup = group)
     return neighbor.groupLandingModifier(group)
         .then(neighbor.modifier)
+<<<<<<< HEAD
         .onGloballyPositioned {
             neighbor.coordinates = it
             neighbor.updateViewport(it)
+=======
+        .onPlaced {
+            neighbor.coordinates = it
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
 }
 
@@ -237,11 +255,14 @@ private fun SystemWindowControlNeighbor.groupLandingModifier(group: NavigationCo
         isSourceVisible = { visibleBounds() != null },
     )
 
+<<<<<<< HEAD
 private fun SystemWindowControlNeighbor.updateViewport(coordinates: androidx.compose.ui.layout.LayoutCoordinates) {
     val visible = coordinates.boundsInWindow()
     inViewport = visible.width > 1f && visible.height > 1f
 }
 
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 // 空锚点与可见内容分离的入口，把联动层显式放到可见内容上。
 internal fun SystemWindowCardSource?.neighborMotionModifier(): Modifier = this?.neighbor?.modifier ?: Modifier
 

@@ -189,7 +189,11 @@ internal suspend fun readAssistantToggleValue(
     AssistantToggleActionId.BACKGROUND_PLAYBACK -> SettingsManager.getBackgroundPlaybackEnabled(context).first()
     AssistantToggleActionId.STOP_PLAYBACK_ON_EXIT -> SettingsManager.getStopPlaybackOnExit(context).first()
     AssistantToggleActionId.AUTO_PLAY -> SettingsManager.getAutoPlay(context).first()
+<<<<<<< HEAD
     AssistantToggleActionId.AUTO_HIGHEST_QUALITY -> SettingsManager.getAuto1080p(context).first()
+=======
+    AssistantToggleActionId.AUTO_HIGHEST_QUALITY -> SettingsManager.getAutoHighestQuality(context).first()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     AssistantToggleActionId.LOUDNESS_NORMALIZATION -> SettingsManager.getLoudnessNormalizationEnabled(context).first()
     AssistantToggleActionId.SLEEP_TIMER_FADE_OUT -> SettingsManager.getSleepTimerFadeOutEnabled(context).first()
     AssistantToggleActionId.REMEMBER_LAST_SPEED -> SettingsManager.getRememberLastPlaybackSpeed(context).first()
@@ -204,7 +208,11 @@ private suspend fun writeAssistantToggleValue(
         AssistantToggleActionId.BACKGROUND_PLAYBACK -> SettingsManager.setBackgroundPlaybackEnabled(context, value)
         AssistantToggleActionId.STOP_PLAYBACK_ON_EXIT -> SettingsManager.setStopPlaybackOnExit(context, value)
         AssistantToggleActionId.AUTO_PLAY -> SettingsManager.setAutoPlay(context, value)
+<<<<<<< HEAD
         AssistantToggleActionId.AUTO_HIGHEST_QUALITY -> SettingsManager.setAuto1080p(context, value)
+=======
+        AssistantToggleActionId.AUTO_HIGHEST_QUALITY -> SettingsManager.setAutoHighestQuality(context, value)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         AssistantToggleActionId.LOUDNESS_NORMALIZATION -> SettingsManager.setLoudnessNormalizationEnabled(context, value)
         AssistantToggleActionId.SLEEP_TIMER_FADE_OUT -> SettingsManager.setSleepTimerFadeOutEnabled(context, value)
         AssistantToggleActionId.REMEMBER_LAST_SPEED -> SettingsManager.setRememberLastPlaybackSpeed(context, value)

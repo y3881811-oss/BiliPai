@@ -50,9 +50,13 @@ private fun Modifier.subReplyThreadConnectors(
     row: SubReplyThreadRow,
     indent: Dp,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     maxIndent: Int,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    maxIndent: Int,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     expanded: Boolean,
     color: Color,
 ): Modifier = drawWithCache {
@@ -62,10 +66,14 @@ private fun Modifier.subReplyThreadConnectors(
     val avatarCenterY = ReplyItemTopPadding.toPx() + avatarRadius
     val strokeWidth = SubReplyConnectorWidth.toPx()
 <<<<<<< HEAD
+<<<<<<< HEAD
     val visibleDepth = row.depth.coerceAtMost(MAX_SUB_REPLY_THREAD_INDENT)
 =======
     val visibleDepth = row.depth.coerceAtMost(maxIndent)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val visibleDepth = row.depth.coerceAtMost(maxIndent)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val step = indent.toPx()
     fun fromStart(x: Float): Float = if (layoutDirection == LayoutDirection.Ltr) x else size.width - x
     fun railX(level: Int): Float = fromStart(avatarStart + avatarRadius + step * level)
@@ -74,19 +82,27 @@ private fun Modifier.subReplyThreadConnectors(
     val parentX = railX(parentRail)
     val elbowEnd = fromStart(avatarStart + step * visibleDepth - 2.dp.toPx())
 <<<<<<< HEAD
+<<<<<<< HEAD
     val fullHeightRails = if (row.hasNextSibling && row.depth <= MAX_SUB_REPLY_THREAD_INDENT) {
 =======
     val fullHeightRails = if (row.hasNextSibling && row.depth <= maxIndent) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val fullHeightRails = if (row.hasNextSibling && row.depth <= maxIndent) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         row.continuingRails or (1 shl parentRail)
     } else {
         row.continuingRails
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val elbow = if (row.showsParentElbow) Path().apply {
 =======
     val elbow = if (row.showsParentElbow(maxIndent)) Path().apply {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val elbow = if (row.showsParentElbow(maxIndent)) Path().apply {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val bendY = avatarCenterY - 9.dp.toPx()
         if ((fullHeightRails and (1 shl parentRail)) == 0) {
             moveTo(parentX, 0f)
@@ -97,17 +113,23 @@ private fun Modifier.subReplyThreadConnectors(
         cubicTo(parentX, avatarCenterY, elbowEnd, avatarCenterY, elbowEnd, avatarCenterY)
     } else null
 <<<<<<< HEAD
+<<<<<<< HEAD
     onDrawWithContent {
         drawContent()
         for (rail in 0 until MAX_SUB_REPLY_THREAD_INDENT) {
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val avatarGap = 2.dp.toPx()
     val connectsFromDeepParent = row.depth > maxIndent
     val connectsToDeepChild = expanded || row.hasNextDeepBranchReply(maxIndent)
     onDrawWithContent {
         drawContent()
         for (rail in 0 until maxIndent) {
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             if ((fullHeightRails and (1 shl rail)) != 0) {
                 val x = railX(rail)
                 drawLine(color, Offset(x, 0f), Offset(x, size.height), strokeWidth)
@@ -117,12 +139,15 @@ private fun Modifier.subReplyThreadConnectors(
             drawPath(elbow, color, style = Stroke(width = strokeWidth, cap = StrokeCap.Round))
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (expanded && row.depth < MAX_SUB_REPLY_THREAD_INDENT) {
             val x = railX(visibleDepth)
             drawLine(
                 color,
                 Offset(x, avatarCenterY + avatarRadius + 2.dp.toPx()),
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         if (connectsFromDeepParent) {
             val x = railX(visibleDepth)
             drawLine(
@@ -137,7 +162,10 @@ private fun Modifier.subReplyThreadConnectors(
             drawLine(
                 color,
                 Offset(x, avatarCenterY + avatarRadius + avatarGap),
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 Offset(x, size.height),
                 strokeWidth,
             )
@@ -154,9 +182,13 @@ internal fun SubReplyThreadRowContent(
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     maxIndent: Int = MAX_SUB_REPLY_THREAD_INDENT,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    maxIndent: Int = MAX_SUB_REPLY_THREAD_INDENT,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     content: @Composable (Dp) -> Unit,
 ) {
     if (row == null) {
@@ -165,24 +197,34 @@ internal fun SubReplyThreadRowContent(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     // Keep the avatar and text readable in narrow panes by capping the visible gutter at 48dp.
     val step = 24.dp
     val indent = step * row.depth.coerceAtMost(MAX_SUB_REPLY_THREAD_INDENT)
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     // Keep the avatar and text readable in narrow panes while allowing deeper nesting on wide screens.
     val step = 24.dp
     val effectiveMaxIndent = maxIndent.coerceAtLeast(1)
     val indent = step * row.depth.coerceAtMost(effectiveMaxIndent)
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val hasBranch = row.descendantCount > 0
     Column(
         modifier = modifier.subReplyThreadConnectors(
             row = row,
             indent = step,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             maxIndent = effectiveMaxIndent,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            maxIndent = effectiveMaxIndent,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             expanded = hasBranch && !collapsed,
             color = lineColor,
         ),

@@ -10,7 +10,11 @@ import kotlin.test.assertTrue
 class OnboardingSettingsGuidePolicyTest {
 
     @Test
+<<<<<<< HEAD
     fun recommendedProfileAppliesRequestedFirstInstallDefaults() {
+=======
+    fun recommendedProfileUsesBalancedDefaultsWithoutForcedDataSaver() {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val preset = resolveOnboardingSettingsGuidePreset(OnboardingSettingsProfile.RECOMMENDED)
 
         assertFalse(preset.bottomBarFloating)
@@ -25,6 +29,7 @@ class OnboardingSettingsGuidePolicyTest {
         assertEquals(5, preset.topTabVisibleIds.size)
         assertTrue(OnboardingSettingsProfile.RECOMMENDED.subtitle.contains("五个"))
         assertEquals(HomeTopLayoutOrder.SEARCH_THEN_TABS, preset.homeTopLayoutOrder)
+<<<<<<< HEAD
     }
 
     @Test
@@ -57,6 +62,24 @@ class OnboardingSettingsGuidePolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        assertEquals(SettingsManager.DataSaverMode.OFF, preset.dataSaverMode)
+        assertTrue(preset.cardTransitionEnabled)
+        assertTrue(preset.uiEntranceAnimationEnabled)
+    }
+
+    @Test
+    fun performanceProfileDisablesHeavyTransitionsAndDiffersFromRecommended() {
+        val recommended = resolveOnboardingSettingsGuidePreset(OnboardingSettingsProfile.RECOMMENDED)
+        val performance = resolveOnboardingSettingsGuidePreset(OnboardingSettingsProfile.PERFORMANCE)
+
+        assertFalse(performance.cardTransitionEnabled)
+        assertFalse(performance.uiEntranceAnimationEnabled)
+        assertEquals(SettingsManager.DataSaverMode.OFF, performance.dataSaverMode)
+        assertFalse(recommended.cardTransitionEnabled == performance.cardTransitionEnabled)
+        OnboardingSettingsProfile.entries.forEach { profile ->
+            val preset = resolveOnboardingSettingsGuidePreset(profile)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             assertFalse(preset.androidNativeLiquidGlassEnabled, profile.name)
             assertFalse(preset.bottomBarLiquidGlassEnabled, profile.name)
         }

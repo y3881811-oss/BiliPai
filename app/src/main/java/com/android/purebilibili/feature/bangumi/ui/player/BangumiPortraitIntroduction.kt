@@ -30,6 +30,7 @@ internal val BangumiCompactPosterWidth = 68.dp
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal val BangumiPortraitPosterWidth = 112.dp
 =======
 internal val BangumiPortraitPosterWidth = 115.dp
@@ -43,6 +44,9 @@ internal val BangumiPortraitPosterWidth = 115.dp
 =======
 internal val BangumiPortraitPosterWidth = 115.dp
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+internal val BangumiPortraitPosterWidth = 115.dp
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal const val BANGUMI_PLAYER_POSTER_RATIO = 0.75f
 
 /** 竖屏番剧简介；材质由应用组件决定，课程与大屏继续使用各自布局。 */
@@ -64,6 +68,7 @@ internal fun BangumiPortraitIntroduction(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         Column(Modifier.weight(1f).clickable(onClick = onShowDetails), verticalArrangement = Arrangement.spacedBy(5.dp)) {
 =======
         Column(Modifier.weight(1f).clickable(onClick = onShowDetails), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -77,6 +82,9 @@ internal fun BangumiPortraitIntroduction(
 =======
         Column(Modifier.weight(1f).clickable(onClick = onShowDetails), verticalArrangement = Arrangement.spacedBy(4.dp)) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        Column(Modifier.weight(1f).clickable(onClick = onShowDetails), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             heading()
             detail.stat?.let { stat ->
                 AppText(
@@ -90,6 +98,7 @@ internal fun BangumiPortraitIntroduction(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppText(it, style = MaterialTheme.typography.bodySmall, color = AppContentColors.secondaryText())
 =======
 =======
@@ -98,12 +107,15 @@ internal fun BangumiPortraitIntroduction(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 AppText(
                     it,
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Medium,
                     color = AppContentColors.secondaryText(),
                 )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -114,6 +126,8 @@ internal fun BangumiPortraitIntroduction(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
             AppText(
                 listOf(
@@ -132,6 +146,7 @@ internal fun BangumiPortraitIntroduction(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     maxLines = 4,
 =======
                     maxLines = 3,
@@ -145,6 +160,9 @@ internal fun BangumiPortraitIntroduction(
 =======
                     maxLines = 3,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    maxLines = 3,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -280,6 +298,7 @@ internal fun BangumiSupplementarySections(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         maxLines = 2, overflow = TextOverflow.Ellipsis,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -289,6 +308,8 @@ internal fun BangumiSupplementarySections(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     )
                 }
             }

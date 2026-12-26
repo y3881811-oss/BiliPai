@@ -145,6 +145,7 @@ internal fun BangumiPlayerOverlayHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         .collectAsStateWithLifecycle(initialValue = DanmakuSettings())
 =======
 =======
@@ -153,11 +154,14 @@ internal fun BangumiPlayerOverlayHost(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         .collectAsStateWithLifecycle(
             initialValue = com.android.purebilibili.core.store.danmaku.DanmakuSettingsStore
                 .getCachedDanmakuSettings(danmakuSettingsScope)
                 ?: DanmakuSettings()
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -168,6 +172,8 @@ internal fun BangumiPlayerOverlayHost(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val currentQualityLabel = resolveBangumiOverlayQualityLabel(
         currentQuality = currentQuality,
         acceptQuality = acceptQuality,

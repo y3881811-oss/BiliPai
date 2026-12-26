@@ -53,6 +53,7 @@ class FavoriteSearchCardStructureTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun `history list opts into playback stats without changing favorite search`() {
         val screen = loadSource(COMMON_LIST_SCREEN_PATH)
         val historyCall = screen.substringAfter("if (historyViewModel != null)")
@@ -81,6 +82,8 @@ class FavoriteSearchCardStructureTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun `ordinary favorite list stays on the compact favorite card`() {
         val source = loadSource(COMMON_LIST_SCREEN_PATH)
 
@@ -136,6 +139,7 @@ class FavoriteSearchCardStructureTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         const val HISTORY_PERSONAL_CARD_PATH =
             "app/src/main/java/com/android/purebilibili/feature/list/HistoryPersonalCard.kt"
 =======
@@ -146,6 +150,8 @@ class FavoriteSearchCardStructureTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         const val LIST_VIEW_MODEL_PATH =
             "app/src/main/java/com/android/purebilibili/feature/list/ListViewModel.kt"
         const val FAVORITE_MODELS_PATH =

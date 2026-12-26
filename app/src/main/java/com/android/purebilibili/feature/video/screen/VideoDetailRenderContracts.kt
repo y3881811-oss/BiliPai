@@ -5,6 +5,7 @@ package com.android.purebilibili.feature.video.screen
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.flow.SharedFlow
 import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
@@ -25,6 +26,10 @@ import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
 import kotlinx.coroutines.flow.SharedFlow
 import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import kotlinx.coroutines.flow.SharedFlow
+import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.feature.video.viewmodel.SponsorContributionEditorAction
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
@@ -43,6 +48,7 @@ internal data class VideoDetailPlaybackActions(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -58,6 +64,9 @@ internal data class VideoDetailPlaybackActions(
 =======
     val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val changeQuality: (Int) -> Unit,
     val reloadVideo: () -> Unit,
     val switchCdn: () -> Unit,

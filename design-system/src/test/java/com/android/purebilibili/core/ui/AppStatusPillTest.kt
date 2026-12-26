@@ -79,6 +79,7 @@ class AppStatusPillTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -86,11 +87,14 @@ class AppStatusPillTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         // 分屏下切回左侧主窗焦点时，应把左侧宿主提升为当前路由目标，避免胶囊弹到右侧窗口。
         AppStatusPillBus.promoteHost(rootHost)
         assertTrue(AppStatusPillBus.isTopHost(rootHost))
         assertFalse(AppStatusPillBus.isTopHost(modalHost))
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -101,6 +105,8 @@ class AppStatusPillTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         AppStatusPillBus.unregisterHost(modalHost)
         assertTrue(AppStatusPillBus.isTopHost(rootHost))
 
@@ -110,7 +116,10 @@ class AppStatusPillTest {
         assertEquals(initial, AppStatusPillBus.hasActiveHost)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     @Test
     fun handoffEvent_preservesRemainingDurationAndDropsNearlyFinishedPill() {
@@ -147,5 +156,8 @@ class AppStatusPillTest {
             resolveStatusPillHandoffEvent(activeEvent = null, shownAtElapsedMs = 10_000L, nowElapsedMs = 10_050L),
         )
     }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

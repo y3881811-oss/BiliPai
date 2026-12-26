@@ -101,7 +101,15 @@ private fun PersonalRecapUpsContent(
         },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
+<<<<<<< HEAD
             Column(Modifier.widthIn(max = 840.dp).fillMaxSize()) {
+=======
+            Column(
+                Modifier
+                    .widthIn(max = com.android.purebilibili.core.ui.AppContentWidthTokens.SingleColumnFeedMaxWidth)
+                    .fillMaxSize()
+            ) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 PersonalRecapWindowSelector(
                     window = state.window,
                     onWindowChange = onWindowChange,

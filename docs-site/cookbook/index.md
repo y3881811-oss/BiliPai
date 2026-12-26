@@ -1,6 +1,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 # 六大明星食谱（Cookbook）
 
 不知从何下手？这里精选了覆盖 BiliPai **全部六个宿主黄金插槽** 的标准样板。每一道食谱都不超过 65 行代码，点开即可在工坊在线修改参数并生成手机安装二维码：
@@ -19,6 +20,11 @@
 
 不知从何下手？这里精选了覆盖 BiliPai **全部八个插槽** 的标准样板。点开即可在工坊在线修改参数并生成手机安装二维码：
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+# 八个明星食谱（Cookbook）
+
+不知从何下手？这里精选了覆盖 BiliPai **全部八个插槽** 的标准样板。点开即可在工坊在线修改参数并生成手机安装二维码：
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 <CookbookGrid />
 
@@ -37,6 +43,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 | 复制选中的视频、评论或播放时间 | `action.menu` | 是 | [7. 随手摘录](/playground?recipe=menu-notes) |
 | 添加快捷键或改写评论草稿 | `comment.composer` | 静态键盘用 JSON，改写用 JS | [8. 评论排版](/playground?recipe=comment-formatter) |
@@ -49,3 +56,7 @@
 | 复制选中的视频、评论或播放时间 | `action.menu` | 是 | [7. 随手摘录](/playground?recipe=menu-notes) |
 | 添加快捷键或改写评论草稿 | `comment.composer` | 静态键盘用 JSON，改写用 JS | [8. 评论排版](/playground?recipe=comment-formatter) |
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+| 复制选中的视频、评论或播放时间 | `action.menu` | 是 | [7. 随手摘录](/playground?recipe=menu-notes) |
+| 添加快捷键或改写评论草稿 | `comment.composer` | 静态键盘用 JSON，改写用 JS | [8. 评论排版](/playground?recipe=comment-formatter) |
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b

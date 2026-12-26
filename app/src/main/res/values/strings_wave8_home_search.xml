@@ -84,6 +84,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="w8h_sleep_reminder_preview_hint">白天也可预览深夜提醒浮条效果，点击或横滑即可关闭</string>
 =======
     <string name="w8h_sleep_reminder_preview_hint">上滑或点击即可关闭预览，倒计时结束后自动隐藏</string>
@@ -97,6 +98,9 @@
 =======
     <string name="w8h_sleep_reminder_preview_hint">上滑或点击即可关闭预览，倒计时结束后自动隐藏</string>
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    <string name="w8h_sleep_reminder_preview_hint">上滑或点击即可关闭预览，倒计时结束后自动隐藏</string>
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     <string name="w8h_sleep_reminder_light_mode_sub">当前为浅色模式 · 建议切换深色护眼</string>
     <string name="w8h_sleep_reminder_switch_dark">切换深色</string>
     <string name="w8h_sleep_reminder_switched_dark_toast">已切换至深色模式</string>

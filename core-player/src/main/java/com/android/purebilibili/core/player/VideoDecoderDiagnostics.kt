@@ -49,7 +49,17 @@ data class VideoDecoderDiagnosticState(
     val fallbackReason: String = "正在准备视频解码",
     val droppedFrames: Int = 0,
     val dropRateWarning: String = "",
+<<<<<<< HEAD
 )
+=======
+    /** 当前解码器初始化时的硬解偏好；尚无解码器时为 null。 */
+    val decoderPreferHardware: Boolean? = null,
+) {
+    /** Media3 换媒体时会复用兼容的解码器，偏好已变时需先释放，才会按新偏好重新选择。 */
+    fun decoderPreferenceDiffersFrom(preferHardware: Boolean): Boolean =
+        decoderPreferHardware != null && decoderPreferHardware != preferHardware
+}
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 private const val DROPPED_FRAMES_WARNING_COUNT = 30
 private const val DROPPED_FRAMES_WINDOW_MS = 4_000L
@@ -126,6 +136,7 @@ object VideoDecoderDiagnostics {
         entries.getOrPut(player) { PlayerDiagnosticEntry() }.view
 
     @Synchronized
+<<<<<<< HEAD
     fun attach(player: ExoPlayer, preferHardware: Boolean, context: Context? = null): ExoPlayer {
         val appCtx = context?.applicationContext
         val entry = entries.getOrPut(player) { PlayerDiagnosticEntry() }
@@ -135,6 +146,17 @@ object VideoDecoderDiagnostics {
         entry.state.update {
             it.copy(
                 preference = preferenceLabel,
+=======
+    fun attach(player: ExoPlayer, preferHardware: () -> Boolean, context: Context? = null): ExoPlayer {
+        val appCtx = context?.applicationContext
+        val entry = entries.getOrPut(player) { PlayerDiagnosticEntry() }
+        fun preferenceLabel(hardware: Boolean) = appCtx?.getString(
+            if (hardware) R.string.core_player_pref_hardware else R.string.core_player_pref_software
+        ) ?: if (hardware) "硬件优先" else "软件优先"
+        entry.state.update {
+            it.copy(
+                preference = preferenceLabel(preferHardware()),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 fallbackReason = if (it.decoderName.isBlank() && appCtx != null) {
                     appCtx.getString(R.string.core_player_preparing)
                 } else {
@@ -170,17 +192,30 @@ object VideoDecoderDiagnostics {
             override fun onVideoDecoderInitialized(eventTime: AnalyticsListener.EventTime, decoderName: String,
                 initializedTimestampMs: Long, initializationDurationMs: Long) {
                 val kind = VideoDecoderCapabilities.kind(decoderName)
+<<<<<<< HEAD
                 val reason = decoderSelectionReason(preferHardware, kind, failures.toList(), appCtx)
+=======
+                val hardware = preferHardware()
+                val reason = decoderSelectionReason(hardware, kind, failures.toList(), appCtx)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 windowDroppedFrames = 0
                 windowElapsedMs = 0L
                 state.update { current ->
                     VideoDecoderDiagnosticState(
                         decoderName = decoderName,
                         kind = kind,
+<<<<<<< HEAD
                         preference = current.preference,
                         fallbackReason = reason,
                         droppedFrames = 0,
                         dropRateWarning = "",
+=======
+                        preference = preferenceLabel(hardware),
+                        fallbackReason = reason,
+                        droppedFrames = 0,
+                        dropRateWarning = "",
+                        decoderPreferHardware = hardware,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     )
                 }
                 failures.clear()
@@ -226,6 +261,10 @@ object VideoDecoderDiagnostics {
                         fallbackReason = releasedText,
                         droppedFrames = 0,
                         dropRateWarning = "",
+<<<<<<< HEAD
+=======
+                        decoderPreferHardware = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     )
                 }
             }

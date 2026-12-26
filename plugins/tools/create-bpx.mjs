@@ -3,6 +3,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
  * BiliPai Extension 2.0 (.bpx v1) 工程脚手架（带完整 TypeScript 类型补全）
 =======
  * BiliPai Extension 2.0 (.bpx v2) 工程脚手架（带完整 TypeScript 类型补全）
@@ -13,6 +14,9 @@
 =======
  * BiliPai Extension 2.0 (.bpx v2) 工程脚手架（带完整 TypeScript 类型补全）
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+ * BiliPai Extension 2.0 (.bpx v2) 工程脚手架（带完整 TypeScript 类型补全）
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
  *
  * 用法:
  *   node plugins/tools/create-bpx.mjs <扩展ID> [--slot=detail.companion] [输出目录]
@@ -20,6 +24,7 @@
  * 示例:
  *   node plugins/tools/create-bpx.mjs community.demo.quick_note --slot=detail.companion
  */
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -33,6 +38,8 @@ const SLOTS = ['feed.pipe', 'detail.companion', 'player.track', 'home.lens', 'co
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import { actionTargets, eventNames, slots as SLOTS } from './bpx-capabilities.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -41,11 +48,14 @@ import { fileURLToPath } from 'node:url'
 const ID_REGEX = /^[a-z0-9]+(\.[a-z0-9_]+){1,4}$/
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 const args = process.argv.slice(2)
 const slotArg = args.find((a) => a.startsWith('--slot='))
@@ -54,6 +64,7 @@ const positional = args.filter((a) => !a.startsWith('--'))
 const extId = positional[0]
 const slot = slotArg ? slotArg.split('=')[1] : 'detail.companion'
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -67,6 +78,9 @@ if (!extId || extId.length > 64 || !ID_REGEX.test(extId)) {
 =======
 if (!extId || extId.length > 64 || !ID_REGEX.test(extId)) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+if (!extId || extId.length > 64 || !ID_REGEX.test(extId)) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
   console.error('用法: node plugins/tools/create-bpx.mjs <反向域名ID> [--slot=detail.companion] [输出目录]')
   console.error('示例: node plugins/tools/create-bpx.mjs community.myname.note_helper --slot=detail.companion')
   process.exit(1)
@@ -79,11 +93,14 @@ if (!SLOTS.includes(slot)) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 const targetArg = args.find(a => a.startsWith('--target='))
 const target = targetArg?.slice('--target='.length) ?? 'video_detail'
 const eventsArg = args.find(a => a.startsWith('--events='))
@@ -100,11 +117,14 @@ if (events.length && (['theme.skin', 'feed.pipe', 'comment.composer'].includes(s
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 const shortName = extId.split('.').pop()
 const outDir = path.resolve(positional[1] || shortName)
 if (fs.existsSync(outDir)) {
@@ -113,6 +133,7 @@ if (fs.existsSync(outDir)) {
 }
 fs.mkdirSync(outDir, { recursive: true })
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -172,6 +193,8 @@ const mainContent =
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 const dtsPath = fileURLToPath(new URL('../types/bpx-env.d.ts', import.meta.url))
 const dts = fs.readFileSync(dtsPath, 'utf8')
 
@@ -250,11 +273,14 @@ const mainContent =
           bpxVersion: 2,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
           id: extId,
           name: shortName,
           version: '1.0.0',
@@ -271,6 +297,7 @@ const mainContent =
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
               liquidGlass: { surfaceTint: '#BDD8FF', refractionAccent: '#7DB0FF', tintOpacity: 0.2 }
 =======
               liquidGlass: { surfaceTint: '#BDD8FF', tintOpacity: 0.2 }
@@ -281,6 +308,9 @@ const mainContent =
 =======
               liquidGlass: { surfaceTint: '#BDD8FF', tintOpacity: 0.2 }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+              liquidGlass: { surfaceTint: '#BDD8FF', tintOpacity: 0.2 }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
           }
         },
@@ -290,6 +320,7 @@ const mainContent =
     : slot === 'feed.pipe'
       ? JSON.stringify(
           {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -303,6 +334,9 @@ const mainContent =
 =======
             bpxVersion: 2,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            bpxVersion: 2,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             id: extId,
             name: shortName,
             version: '1.0.0',
@@ -318,6 +352,7 @@ const mainContent =
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 text: '长视频',
                 tone: 'accent'
 =======
@@ -329,12 +364,16 @@ const mainContent =
 =======
                 text: '长视频'
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                text: '长视频'
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
               }
             ]
           },
           null,
           2
         ) + '\n'
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -348,6 +387,8 @@ globalThis.BPX = {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
       : `/// <reference path="./bpx-env.d.ts" />
 
 /** @type {BpxPackage} */
@@ -356,11 +397,14 @@ globalThis.BPX = {
     bpxVersion: 2,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     id: "${extId}",
     name: "${shortName}",
     version: "1.0.0",
@@ -373,6 +417,7 @@ globalThis.BPX = {
       bio: "BiliPai 社区共创者"
     },
     mounts: [
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -395,6 +440,8 @@ globalThis.BPX = {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
       { slot: "${slot}", ${slot === 'action.menu' ? 'target: "' + target + '", ' : ''}id: "main", title: "${shortName}", entry: "handleSlot" }
     ],
     permissions: {
@@ -407,16 +454,20 @@ globalThis.BPX = {
       ${handlerExample}
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
   }
 };
 `
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -430,6 +481,8 @@ console.log(`   本地体检命令: node plugins/tools/validate-bpx.mjs ${outDir
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 fs.writeFileSync(path.join(outDir, 'bpx-env.d.ts'), dts, 'utf8')
 fs.writeFileSync(path.join(outDir, mainFileName), mainContent, 'utf8')
 console.log(`✨ 已创建 BiliPai .bpx 扩展工程: ${outDir}`)
@@ -438,8 +491,11 @@ const validator = fileURLToPath(new URL("./validate-bpx.mjs", import.meta.url))
 console.log(`   本地体检命令: node "${validator}" "${outDir}"`)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b

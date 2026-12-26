@@ -1,5 +1,6 @@
 package com.android.purebilibili.core.ui.popup
 
+<<<<<<< HEAD
 import androidx.compose.foundation.border
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -12,10 +13,15 @@ import androidx.compose.foundation.border
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+import androidx.compose.foundation.border
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier
 import com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier
 import com.android.purebilibili.feature.home.components.LocalLiquidGlassRenderConfig
 import com.android.purebilibili.feature.home.components.rememberMaterialBackdropBlur
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -26,6 +32,8 @@ import com.android.purebilibili.feature.home.components.rememberMaterialBackdrop
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -108,14 +116,22 @@ internal fun Modifier.appGlassDrawerSurface(
         }
         block
     }
+<<<<<<< HEAD
     return this.drawBackdrop(
         backdrop = com.android.purebilibili.core.ui.blur.rememberContinuousBackdrop(backdrop),
         shape = { shape },
+=======
+    val contour = remember(shape) { shape.withGlassCorners() }
+    return this.drawBackdrop(
+        backdrop = com.android.purebilibili.core.ui.blur.rememberContinuousBackdrop(backdrop),
+        shape = { contour },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         effects = effects,
         onDrawSurface = { drawRect(surfaceColor) },
     ).border(
         0.7.dp,
         (if (darkTheme) Color.White else Color.Black).copy(alpha = if (darkTheme) 0.12f else 0.14f),
+<<<<<<< HEAD
         shape,
     )
 }
@@ -130,6 +146,11 @@ internal fun Modifier.appGlassDrawerSurface(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        contour,
+    )
+}
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 // 菜单与播放器提示共用磨砂采样，轮廓、折射和遮色仍由各自容器决定。
 internal fun BackdropEffectScope.applyPopupFrost(
@@ -184,6 +205,7 @@ internal fun Modifier.gestureGlassPopupSurface(
         }
         block
     }
+<<<<<<< HEAD
     return drawBackdrop(
         backdrop = com.android.purebilibili.core.ui.blur.rememberContinuousBackdrop(backdrop),
         shape = { shape },
@@ -201,3 +223,13 @@ internal fun Modifier.gestureGlassPopupSurface(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val contour = remember(shape) { shape.withGlassCorners() }
+    return drawBackdrop(
+        backdrop = com.android.purebilibili.core.ui.blur.rememberContinuousBackdrop(backdrop),
+        shape = { contour },
+        effects = effects,
+        onDrawSurface = { drawRect(surface) },
+    ).border(0.7.dp, (if (darkTheme) Color.White else Color.Black).copy(alpha = 0.16f), contour)
+}
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b

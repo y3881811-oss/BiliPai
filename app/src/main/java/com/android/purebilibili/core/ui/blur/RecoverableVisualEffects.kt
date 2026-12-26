@@ -52,6 +52,7 @@ fun rememberAppScaffoldHazeHandle(userEnabled: Boolean): AdaptiveScaffoldHazeHan
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val blurEnabled = recoverableBlurEnabledState(state)
     return remember(state) { AdaptiveScaffoldHazeHandle(state, blurEnabled) }
 =======
@@ -63,12 +64,15 @@ fun rememberAppScaffoldHazeHandle(userEnabled: Boolean): AdaptiveScaffoldHazeHan
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val gate = recoverableBlurEnabledState(state)
     val guard = com.android.purebilibili.core.ui.performance.LocalRuntimeVisualGuard.current
     val blurEnabled = remember(state, gate, guard) {
         androidx.compose.runtime.derivedStateOf { gate.value && !guard.value.forceLowBlurBudget }
     }
     return remember(state, blurEnabled) { AdaptiveScaffoldHazeHandle(state, blurEnabled) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -82,6 +86,8 @@ fun rememberAppScaffoldHazeHandle(userEnabled: Boolean): AdaptiveScaffoldHazeHan
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 /** 与玻璃采样共用页面曝光边界；返回手势中仍露出的页面继续保留采样。 */

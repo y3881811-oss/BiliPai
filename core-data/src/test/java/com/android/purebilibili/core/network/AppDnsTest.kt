@@ -2,6 +2,7 @@ package com.android.purebilibili.core.network
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import java.net.InetAddress
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -12,6 +13,10 @@ import okhttp3.Dns
 import okhttp3.Dns
 import okio.ByteString.Companion.encodeUtf8
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import okhttp3.Dns
+import okio.ByteString.Companion.encodeUtf8
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import java.io.IOException
 import java.net.InetAddress
 import java.net.UnknownHostException
@@ -20,9 +25,12 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 import kotlin.test.Test
@@ -35,18 +43,24 @@ class AppDnsTest {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     @kotlin.test.BeforeTest
     fun setUp() {
         CoreNetworkRuntime.config = CoreNetworkConfig(log = { _, _, _, _ -> })
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     @Test
     fun `network switch isolates in-flight lookup and drops stale cache write-back`() {
         var now = 1_000L
@@ -146,9 +160,12 @@ class AppDnsTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     @Test
     fun `switching app dns falls back on metadata dns failure and resets after network generation changes`() {
@@ -268,8 +285,11 @@ class AppDnsTest {
         assertEquals(1, resolved.size)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     @Test
     fun `optional metadata timeout completes with received ip ignores late failure and trips current generation`() {
@@ -630,5 +650,8 @@ class AppDnsTest {
             strictRecords,
         )
     }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

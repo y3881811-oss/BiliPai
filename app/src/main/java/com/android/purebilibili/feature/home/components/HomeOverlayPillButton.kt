@@ -1,6 +1,10 @@
 // 文件路径: feature/home/components/HomeOverlayPillButton.kt
 package com.android.purebilibili.feature.home.components
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import android.os.Build
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.PaddingValues
@@ -36,7 +40,11 @@ internal fun HomeOverlayPillButton(
     content: @Composable RowScope.() -> Unit,
 ) {
     val glass = backdrop != null && refreshOverlayGlassEnabled()
+<<<<<<< HEAD
     val shape = AppShapes.container(ContainerLevel.Pill)
+=======
+    val shape = AppShapes.container(ContainerLevel.Pill).withGlassCorners(glass)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val containerColor = AppSurfaceTokens.cardContainer()
     // 玻璃只采样调用方显式提供的内容源；实色路径保留 MD3 和 Miuix 原生按钮。
     CompositionLocalProvider(

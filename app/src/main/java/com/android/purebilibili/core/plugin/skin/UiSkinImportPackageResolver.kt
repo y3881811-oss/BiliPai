@@ -82,6 +82,33 @@ object UiSkinImportPackageResolver {
         }
     }
 
+<<<<<<< HEAD
+=======
+    /**
+     * Resolves a skin directly from clipboard JSON text (e.g. a theme.json or Bilibili suit JSON).
+     */
+    fun resolveFromJsonText(
+        rawJsonText: String,
+        remotePackageFetcher: ((String) -> ByteArray)? = null,
+    ): Result<UiSkinImportPackage> {
+        return runCatching {
+            val trimmed = rawJsonText.trim().removePrefix("\uFEFF")
+            if (trimmed.isEmpty() || (!trimmed.startsWith("{") && !trimmed.startsWith("["))) {
+                throw IllegalArgumentException(
+                    localizedString(R.string.w17_skin_clipboard_invalid_json, "剪贴板内容不是有效的皮肤 JSON")
+                )
+            }
+            UiSkinImportPackage(
+                source = UiSkinImportSource.BILIBILI_SKIN_ARCHIVE,
+                packageBytes = convertDirectThemeJson(
+                    inputBytes = trimmed.encodeToByteArray(),
+                    remotePackageFetcher = remotePackageFetcher,
+                ),
+            )
+        }
+    }
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     /** Creates a minimal package that retains only profile & space background assets. */
     fun restrictToPersonalBackground(packageBytes: ByteArray): Result<ByteArray> = runCatching {
         val preview = UiSkinPackageReader.preview(packageBytes).getOrThrow()
@@ -267,6 +294,10 @@ object UiSkinImportPackageResolver {
         remotePackageFetcher: ((String) -> ByteArray)?
     ): ByteArray {
         convertStandaloneSuitItemOrNull(inputBytes, remotePackageFetcher)?.let { return it }
+<<<<<<< HEAD
+=======
+        convertColorOnlyThemeJsonOrNull(inputBytes)?.let { return it }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val packageUrl = inputBytes.packageUrlOrNull()
         val packageEntries = if (packageUrl != null) {
             val packageZip = fetchRemotePackage(packageUrl, remotePackageFetcher)
@@ -280,20 +311,173 @@ object UiSkinImportPackageResolver {
         val remoteSuitAssets = fetchRemoteSuitSupplementalAssets(inputBytes, remotePackageFetcher)
         val theme = parseThemeJson(inputBytes)
         val assetBytesByPath = buildAssetBytes(packageEntries + remoteSuitAssets)
+<<<<<<< HEAD
         if (assetBytesByPath.isEmpty()) {
+=======
+        val manifest = buildManifest(
+            theme = theme,
+            assetPaths = assetBytesByPath.keys.toSet()
+        )
+        if (assetBytesByPath.isEmpty()) {
+            // 允许无图片资源的纯配色主题 JSON 直接打包为轻量 .bpskin
+            if (manifest.surfaces.isNotEmpty() && manifest.colors.hasAnyColorToken()) {
+                return buildBpskinPackage(
+                    manifest.copy(
+                        communityShareable = true,
+                        containsOfficialAssets = false,
+                        licenseNote = manifest.licenseNote ?: "纯配色主题皮肤",
+                    ),
+                    emptyMap(),
+                )
+            }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             if (packageUrl == null) {
                 throw IllegalArgumentException(localizedString(R.string.w17_skin_no_pkg_url, "皮肤 JSON 缺少 package_url，无法导入资源包"))
             }
             throw IllegalArgumentException(localizedString(R.string.w17_theme_no_assets, "装扮资源包缺少可转换资源"))
         }
+<<<<<<< HEAD
         val manifest = buildManifest(
             theme = theme,
             assetPaths = assetBytesByPath.keys.toSet()
         )
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         return buildBpskinPackage(manifest, assetBytesByPath)
     }
 
     /**
+<<<<<<< HEAD
+=======
+     * Parses a lightweight color-only theme JSON (e.g. clipboard-shared theme.json with
+     * accent/primary/day/night colors and no image assets) into a valid .bpskin package.
+     */
+    private fun convertColorOnlyThemeJsonOrNull(inputBytes: ByteArray): ByteArray? {
+        val root = runCatching { json.parseToJsonElement(inputBytes.decodeToString()) as? JsonObject }
+            .getOrNull() ?: return null
+        // If it declares a remote package_url or official suit_items, let the full converter handle it.
+        if (inputBytes.packageUrlOrNull() != null || root["suit_items"] is JsonObject) {
+            return null
+        }
+        val colorsObj = root["colors"] as? JsonObject
+        val lightObj = root["light"] as? JsonObject
+        val darkObj = root["dark"] as? JsonObject
+
+        fun pickColor(vararg candidates: String?): String? {
+            return candidates.firstNotNullOfOrNull { it.validColorOrNull() }
+        }
+
+        val accentLight = pickColor(
+            root.stringField("accent"),
+            root.stringField("primary"),
+            root.stringField("seedColor"),
+            root.stringField("accentColor"),
+            lightObj?.stringField("accent"),
+            lightObj?.stringField("primary"),
+            colorsObj?.stringField("bottomBarSelectedTint"),
+            colorsObj?.stringField("accent"),
+            colorsObj?.stringField("primary"),
+        )
+        val accentDark = pickColor(
+            root.stringField("darkAccent"),
+            root.stringField("accentDark"),
+            darkObj?.stringField("accent"),
+            darkObj?.stringField("primary"),
+            colorsObj?.stringField("bottomBarSelectedDarkTint"),
+            accentLight,
+        )
+        val topTint = pickColor(
+            root.stringField("topColor"),
+            root.stringField("topAtmosphereTint"),
+            lightObj?.stringField("topColor"),
+            colorsObj?.stringField("topAtmosphereTint"),
+            accentLight,
+        )
+        val bottomTint = pickColor(
+            root.stringField("bottomColor"),
+            root.stringField("bottomBarTrimTint"),
+            lightObj?.stringField("bottomColor"),
+            colorsObj?.stringField("bottomBarTrimTint"),
+            topTint,
+        )
+        val topFgLight = pickColor(
+            root.stringField("topForegroundTint"),
+            lightObj?.stringField("topForeground"),
+            colorsObj?.stringField("topForegroundTint"),
+        )
+        val topFgDark = pickColor(
+            root.stringField("topForegroundDarkTint"),
+            darkObj?.stringField("topForeground"),
+            colorsObj?.stringField("topForegroundDarkTint"),
+        )
+        val iconLight = pickColor(
+            root.stringField("bottomBarIconTint"),
+            lightObj?.stringField("icon"),
+            colorsObj?.stringField("bottomBarIconTint"),
+        )
+        val iconDark = pickColor(
+            root.stringField("bottomBarIconDarkTint"),
+            darkObj?.stringField("icon"),
+            colorsObj?.stringField("bottomBarIconDarkTint"),
+        )
+        val colorTokens = UiSkinColorTokens(
+            coverTint = accentLight ?: topTint,
+            bottomBarTrimTint = bottomTint,
+            bottomBarIconTint = iconLight,
+            bottomBarIconDarkTint = iconDark,
+            bottomBarSelectedTint = accentLight,
+            bottomBarSelectedDarkTint = accentDark,
+            topAtmosphereTint = topTint,
+            topForegroundTint = topFgLight,
+            topForegroundDarkTint = topFgDark,
+            colorMode = root.stringField("colorMode")
+                ?: root.stringField("color_mode")
+                ?: colorsObj?.stringField("colorMode"),
+        )
+        if (!colorTokens.hasAnyColorToken()) return null
+
+        val displayName = root.stringField("displayName")
+            ?: root.stringField("name")
+            ?: root.stringField("title")
+            ?: "自定义配色皮肤"
+        val rawId = root.stringField("skinId")
+            ?: root.stringField("id")
+            ?: displayName
+        val safeId = rawId.safeUiSkinFileSegment().ifBlank { "custom_color" }
+        val manifest = UiSkinManifest(
+            formatVersion = 1,
+            skinId = if (safeId.startsWith("local.")) safeId else "local.color_skin.$safeId",
+            displayName = displayName,
+            version = root.stringField("version") ?: "1.0.0",
+            apiVersion = 1,
+            author = root.stringField("author") ?: "本地配色主题",
+            surfaces = setOf(UiSkinSurface.HOME_TOP_CHROME, UiSkinSurface.HOME_BOTTOM_BAR),
+            assets = UiSkinAssets(),
+            colors = colorTokens,
+            motion = UiSkinMotionTokens(bottomBarIconMode = "color"),
+            licenseNote = root.stringField("licenseNote") ?: "纯配色主题皮肤",
+            communityShareable = true,
+            containsOfficialAssets = false,
+        )
+        return buildBpskinPackage(manifest, emptyMap())
+    }
+
+    private fun JsonObject.stringField(key: String): String? {
+        return this[key]?.jsonPrimitive?.contentOrNull?.trim()?.takeIf { it.isNotBlank() }
+    }
+
+    private fun UiSkinColorTokens.hasAnyColorToken(): Boolean {
+        return !coverTint.isNullOrBlank() ||
+            !bottomBarTrimTint.isNullOrBlank() ||
+            !bottomBarSelectedTint.isNullOrBlank() ||
+            !bottomBarSelectedDarkTint.isNullOrBlank() ||
+            !topAtmosphereTint.isNullOrBlank() ||
+            !topForegroundTint.isNullOrBlank() ||
+            !bottomBarIconTint.isNullOrBlank()
+    }
+
+    /**
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
      * Fetches auxiliary official suit assets declared in Rovniced/bilibili-skin JSON
      * (e.g. `space_bg.images`, `user_equip.preview`) or full Suit API `data.json`
      * (`suit_items.{space_bg, card, card_bg, emoji_package, loading, thumbup, play_icon}`).
@@ -940,12 +1124,15 @@ object UiSkinImportPackageResolver {
                 add(UiSkinSurface.HOME_TOP_CHROME)
             }
             if (
+<<<<<<< HEAD
                 assetPaths.any { it.contains("side_bg.") || it.contains("side_bg_bottom") } ||
                 theme.sideBackgroundColor != null
             ) {
                 add(UiSkinSurface.HOME_DRAWER)
             }
             if (
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 assetPaths.any {
                     it.contains("head_myself_") ||
                         it.startsWith("assets/space_bg/") ||
@@ -955,6 +1142,7 @@ object UiSkinImportPackageResolver {
                 add(UiSkinSurface.PROFILE)
             }
             if (
+<<<<<<< HEAD
                 assetPaths.any { it.contains("tail_icon_pub_btn_bg") } ||
                 theme.publishPlusColor != null ||
                 theme.publishShadeTopColor != null ||
@@ -972,6 +1160,8 @@ object UiSkinImportPackageResolver {
                 add(UiSkinSurface.COMMENT_CARD)
             }
             if (
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 assetPaths.any {
                     it.endsWith("loading.json") || it.endsWith("loading.webp") || it.endsWith("loading.png")
                 }

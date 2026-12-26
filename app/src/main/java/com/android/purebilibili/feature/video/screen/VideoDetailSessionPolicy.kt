@@ -191,6 +191,7 @@ internal fun shouldApplyPipParamsUpdate(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     minUpdateIntervalMs: Long = 400L
 ): Boolean {
     if (!pipModeEnabled) return false
@@ -204,12 +205,15 @@ internal fun shouldApplyPipParamsUpdate(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     minUpdateIntervalMs: Long = 400L,
     playbackStateChanged: Boolean = false,
     initialBoundsAcquired: Boolean = false,
 ): Boolean {
     if (!pipModeEnabled) return false
     if (modeChanged || playbackStateChanged || initialBoundsAcquired) return true
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -223,6 +227,8 @@ internal fun shouldApplyPipParamsUpdate(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     if (!boundsChanged) return false
     return elapsedSinceLastUpdateMs >= minUpdateIntervalMs
 }
@@ -327,7 +333,10 @@ internal fun shouldSyncMainPlayerToInternalBvid(
 
 /**
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
  * When the requested [currentBvidCid] (for example a stale cid from a `ugc_season` episode list)
  * does not match [loadedCid] and is absent from the video's real [availablePageCids], adopt the
  * server's authoritative [loadedCid] instead of triggering an infinite reload loop.
@@ -346,7 +355,10 @@ internal fun shouldAdoptLoadedCidInsteadOfReloading(
 }
 
 /**
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
  * Whether a mismatch between the presentation identity and the freshly loaded player identity is
  * the *expected* result of a player-initiated in-page advance (season/playlist auto-continue).
  * In that case the detail screen must neither reload the old video nor sync presentation:

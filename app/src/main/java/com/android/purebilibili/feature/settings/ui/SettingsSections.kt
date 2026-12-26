@@ -46,6 +46,7 @@ import com.android.purebilibili.R
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.animation.entrance
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -57,6 +58,8 @@ import com.android.purebilibili.core.ui.animation.entrance
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.adaptiveSquircleBackground
 import com.android.purebilibili.core.ui.AppSemanticAccentRole
@@ -111,6 +114,7 @@ import com.android.purebilibili.core.ui.components.AppPreferenceGroupPresentatio
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.LocalAppPreferenceGroupPresentation
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -123,6 +127,9 @@ import com.android.purebilibili.core.ui.components.LocalAppPreferenceGroupPresen
 =======
 import com.android.purebilibili.core.ui.components.LocalAppPreferenceGroupPresentation
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.components.LocalAppPreferenceGroupPresentation
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.util.localizedString
 
 
@@ -146,6 +153,7 @@ internal fun SettingsCardGroup(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         presentation = if (LocalAppUiStyle.current == AppUiStyle.MIUIX) {
             AppPreferenceGroupPresentation.CARD
         } else {
@@ -163,6 +171,9 @@ internal fun SettingsCardGroup(
 =======
         presentation = LocalAppPreferenceGroupPresentation.current,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        presentation = LocalAppPreferenceGroupPresentation.current,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ) {
         content()
     }
@@ -317,6 +328,7 @@ internal fun SettingsRootCategoryListSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val completion by remember(context) {
         com.android.purebilibili.core.store.SettingsManager.getPlaybackCompletionBehavior(context)
@@ -342,6 +354,11 @@ internal fun SettingsRootCategoryListSection(
         com.android.purebilibili.core.store.SettingsManager.getPlaybackCompletionBehavior(context)
     }.collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.PlaybackCompletionBehavior.STOP_AFTER_CURRENT)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val completion by remember(context) {
+        com.android.purebilibili.core.store.SettingsManager.getPlaybackCompletionBehavior(context)
+    }.collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val dynamicColorEnabled by remember(context) {
         com.android.purebilibili.core.store.SettingsManager.getDynamicColor(context)
     }.collectAsStateWithLifecycle(initialValue = true)
@@ -383,6 +400,7 @@ internal fun SettingsRootCategoryListSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         autoPlayEnabled = autoPlayEnabled,
 =======
                         autoPlayEnabled = autoPlayEnabled && completion ==
@@ -404,6 +422,10 @@ internal fun SettingsRootCategoryListSection(
                         autoPlayEnabled = autoPlayEnabled && completion ==
                             com.android.purebilibili.core.store.PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        autoPlayEnabled = autoPlayEnabled && completion ==
+                            com.android.purebilibili.core.store.PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         fallbackSubtitle = defaultSubtitle,
                     )
                     else -> defaultSubtitle
@@ -459,6 +481,7 @@ private fun SettingsCategoryContainerOrigin(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         flatGroup = LocalAppUiStyle.current != AppUiStyle.MIUIX,
 =======
         flatGroup = LocalAppPreferenceGroupPresentation.current == AppPreferenceGroupPresentation.FLAT,
@@ -472,6 +495,9 @@ private fun SettingsCategoryContainerOrigin(
 =======
         flatGroup = LocalAppPreferenceGroupPresentation.current == AppPreferenceGroupPresentation.FLAT,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        flatGroup = LocalAppPreferenceGroupPresentation.current == AppPreferenceGroupPresentation.FLAT,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         content = content,
     )
 }
@@ -574,6 +600,7 @@ internal fun SettingsDetailEntrySection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             SettingClickableItem(
                 icon = visual.icon,
                 iconPainter = visual.iconResId?.let { painterResource(id = it) },
@@ -586,12 +613,15 @@ internal fun SettingsDetailEntrySection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val target = entry.openFocus?.target?.let(::resolveSettingsContainerTarget)
                 ?: resolveSettingsContainerTarget(entry.target)
             SettingsNavigationContainerOrigin(
                 target = target,
                 first = index == 0,
                 last = index == entries.lastIndex,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -602,12 +632,15 @@ internal fun SettingsDetailEntrySection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onClick = {
                     entry.openFocus?.let { detailFocus ->
                         SettingsSearchFocusController.submit(detailFocus.target, detailFocus.focusId)
                     } ?: SettingsSearchFocusController.clear()
                     entry.onClick()
                 },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -621,6 +654,8 @@ internal fun SettingsDetailEntrySection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             ) { contentModifier, open ->
                 SettingClickableItem(
                     icon = visual.icon,
@@ -635,6 +670,7 @@ internal fun SettingsDetailEntrySection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -642,6 +678,8 @@ internal fun SettingsDetailEntrySection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             if (index != entries.lastIndex) {
                 SettingsAdaptiveDivider()
             }
@@ -1123,6 +1161,11 @@ private fun SettingsAboutCategoryContent(
                     onTelegramClick = actions.onTelegramClick,
                     onTelegramGroupClick = actions.onTelegramGroupClick,
                     onDisclaimerClick = actions.onDisclaimerClick,
+<<<<<<< HEAD
+=======
+                    onTwitterClick = actions.onTwitterClick,
+                    onDonateClick = actions.onDonateClick,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 )
             },
         )
@@ -1141,7 +1184,11 @@ private fun SettingsAboutCategoryContent(
             )
         }
     }
+<<<<<<< HEAD
     val pageContent: @Composable (() -> Unit) -> Unit = { onHeaderAppearanceClick ->
+=======
+    val pageContent: @Composable () -> Unit = {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         about()
         help()
         SettingsDetailGroup(title = stringResource(R.string.onboarding_section_agreement)) {
@@ -1149,6 +1196,7 @@ private fun SettingsAboutCategoryContent(
         }
         diagnostics()
         performance()
+<<<<<<< HEAD
         SettingsDetailGroup(title = stringResource(R.string.settings_group_page_appearance)) {
             SettingsCardGroup {
                 SettingClickableItem(
@@ -1177,6 +1225,11 @@ private fun SettingsAboutCategoryContent(
         Spacer(Modifier.height(24.dp))
     }
     pageContent(onHeaderAppearanceClick)
+=======
+        Spacer(Modifier.height(24.dp))
+    }
+    pageContent()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 @Composable
@@ -1191,6 +1244,7 @@ fun SupportToolsSection(
     val siblingTints = rememberSettingsSiblingIconTints(3, paletteOffset = 1)
 
     SettingsCardGroup {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1219,6 +1273,8 @@ fun SupportToolsSection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         SettingsNavigationContainerOrigin(
             target = com.android.purebilibili.navigation3.BiliPaiNavKey.TipsSettings,
             first = true,
@@ -1255,6 +1311,7 @@ fun SupportToolsSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1262,12 +1319,18 @@ fun SupportToolsSection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         SettingsAdaptiveDivider()
         SettingClickableItem(
             icon = openLinksVisual.icon,
             iconPainter = openLinksVisual.iconResId?.let { painterResource(id = it) },
             title = settingsDestinationCopy(SettingsSearchTarget.OPEN_LINKS).title,
+<<<<<<< HEAD
             value = settingsDestinationCopy(SettingsSearchTarget.OPEN_LINKS).summary,
+=======
+            subtitle = settingsDestinationCopy(SettingsSearchTarget.OPEN_LINKS).summary,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             onClick = onOpenLinksClick,
             iconTint = siblingTints[2]
         )
@@ -1435,6 +1498,7 @@ fun FeedApiSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         com.android.purebilibili.feature.settings.DynamicUpListVisibilityPreference()
         SettingsAdaptiveDivider()
 =======
@@ -1444,12 +1508,15 @@ fun FeedApiSection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         com.android.purebilibili.feature.settings.DynamicReturnAutoRefreshPreference()
         SettingsAdaptiveDivider()
         com.android.purebilibili.feature.settings.DynamicUpListVisibilityPreference()
         SettingsAdaptiveDivider()
         com.android.purebilibili.feature.settings.DynamicUpUpdateRedDotPreference()
         SettingsAdaptiveDivider()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1460,6 +1527,8 @@ fun FeedApiSection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         com.android.purebilibili.feature.settings.DynamicUpListSortModePreference()
         SettingsAdaptiveDivider()
         SettingsItemAnchor("home.dynamic_comment_preview_visible") {
@@ -1679,6 +1748,12 @@ internal fun SearchLandingPreferencesSection() {
     val searchSuggestionsEnabled by remember(context) {
         SettingsManager.getSearchSuggestionsEnabled(context)
     }.collectAsStateWithLifecycle(initialValue = true)
+<<<<<<< HEAD
+=======
+    val searchAutocompleteEnabled by remember(context) {
+        SettingsManager.getSearchAutocompleteEnabled(context)
+    }.collectAsStateWithLifecycle(initialValue = true)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val searchSuggestionCompactStyleEnabled by remember(context) {
         com.android.purebilibili.core.store.SearchSuggestionCompactStyleStore.isEnabled(context)
     }.collectAsStateWithLifecycle(initialValue = false)
@@ -1755,6 +1830,22 @@ internal fun SearchLandingPreferencesSection() {
                 iconTint = AppContentColors.secondaryText(),
             )
         }
+<<<<<<< HEAD
+=======
+        SettingsAdaptiveDivider()
+        SettingsItemAnchor("privacy.search_autocomplete_enabled") {
+            SettingSwitchItem(
+                icon = rememberSettingsSemanticIcon(SettingsIconRole.SEARCH_AUTOCOMPLETE),
+                title = settingItemTitle("privacy.search_autocomplete_enabled"),
+                subtitle = settingSearchDescription("privacy.search_autocomplete_enabled"),
+                checked = searchAutocompleteEnabled,
+                onCheckedChange = { enabled ->
+                    scope.launch { SettingsManager.setSearchAutocompleteEnabled(context, enabled) }
+                },
+                iconTint = AppContentColors.secondaryText(),
+            )
+        }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 }
 
@@ -1762,6 +1853,7 @@ internal fun SearchLandingPreferencesSection() {
 internal fun NetworkProxySection() {
     val context = LocalContext.current
     val siblingTints = rememberSettingsSiblingIconTints(2, paletteOffset = 2)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1785,6 +1877,9 @@ internal fun NetworkProxySection() {
 =======
     val proxySettings by NetworkProxyStore.settings.collectAsStateWithLifecycle()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val proxySettings by NetworkProxyStore.settings.collectAsStateWithLifecycle()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     var showProxyDialog by remember { mutableStateOf(false) }
 
     SettingsCardGroup {
@@ -1975,9 +2070,12 @@ fun PrivacySection(
     val linkPreviewEnabled by remember(context) {
         SettingsManager.getLinkPreviewEnabled(context)
     }.collectAsStateWithLifecycle(initialValue = true)
+<<<<<<< HEAD
     val searchAutocompleteEnabled by remember(context) {
         SettingsManager.getSearchAutocompleteEnabled(context)
     }.collectAsStateWithLifecycle(initialValue = true)
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val personalRecapEnabled by remember(context) {
         SettingsManager.getSubscriptionRecapEnabled(context)
     }.collectAsStateWithLifecycle(initialValue = false)
@@ -2042,6 +2140,7 @@ fun PrivacySection(
                     iconTint = siblingTints[0],
                 )
             }
+<<<<<<< HEAD
             SettingsAdaptiveDivider()
             SettingsItemAnchor("privacy.search_autocomplete_enabled") {
                 SettingSwitchItem(
@@ -2055,11 +2154,14 @@ fun PrivacySection(
                     iconTint = siblingTints[1],
                 )
             }
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
     }
 
     SettingsDetailGroup(title = stringResource(R.string.privacy_group_account_notifications)) {
         SettingsCardGroup {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2097,6 +2199,8 @@ fun PrivacySection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             SettingsNavigationContainerOrigin(
                 target = com.android.purebilibili.navigation3.BiliPaiNavKey.MessageNotificationSettings,
                 first = true,
@@ -2150,6 +2254,7 @@ fun PrivacySection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2157,11 +2262,14 @@ fun PrivacySection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
     }
 
     SettingsDetailGroup(title = stringResource(R.string.privacy_group_permissions_blocking)) {
         SettingsCardGroup {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2197,6 +2305,8 @@ fun PrivacySection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             SettingsNavigationContainerOrigin(
                 target = com.android.purebilibili.navigation3.BiliPaiNavKey.PermissionSettings,
                 first = true,
@@ -2223,7 +2333,11 @@ fun PrivacySection(
                     icon = blockedListVisual.icon,
                     iconPainter = blockedListVisual.iconResId?.let { painterResource(id = it) },
                     title = settingsDestinationCopy(SettingsSearchTarget.BLOCKED_LIST).title,
+<<<<<<< HEAD
                     value = settingsDestinationCopy(SettingsSearchTarget.BLOCKED_LIST).summary,
+=======
+                    subtitle = settingsDestinationCopy(SettingsSearchTarget.BLOCKED_LIST).summary,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     contentModifier = contentModifier,
                     onClick = open,
                     iconTint = siblingTints[3]
@@ -2239,12 +2353,17 @@ fun PrivacySection(
                 SettingClickableItem(
                     icon = rememberSettingsSemanticIcon(SettingsIconRole.COMMENT_CHECK_HISTORY),
                     title = stringResource(R.string.privacy_comment_check_history_title),
+<<<<<<< HEAD
                     value = stringResource(R.string.privacy_comment_check_history_summary),
+=======
+                    subtitle = stringResource(R.string.privacy_comment_check_history_summary),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     contentModifier = contentModifier,
                     onClick = open,
                     iconTint = AppContentColors.secondaryText()
                 )
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2255,6 +2374,8 @@ fun PrivacySection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
     }
 
@@ -2300,6 +2421,7 @@ fun DataStorageSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         SettingClickableItem(
             icon = settingsShareVisual.icon,
             iconPainter = settingsShareVisual.iconResId?.let { painterResource(id = it) },
@@ -2325,6 +2447,8 @@ fun DataStorageSection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         SettingsNavigationContainerOrigin(
             target = com.android.purebilibili.navigation3.BiliPaiNavKey.SettingsShare,
             first = true,
@@ -2362,6 +2486,7 @@ fun DataStorageSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2369,6 +2494,8 @@ fun DataStorageSection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         SettingsAdaptiveDivider()
         SettingClickableItem(
             icon = downloadPathVisual.icon,
@@ -2440,6 +2567,7 @@ private fun PluginCenterSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         SettingClickableItem(
             icon = pluginsVisual.icon,
             iconPainter = pluginsVisual.iconResId?.let { painterResource(id = it) },
@@ -2455,6 +2583,8 @@ private fun PluginCenterSection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         SettingsNavigationContainerOrigin(
             target = com.android.purebilibili.navigation3.BiliPaiNavKey.PluginsSettings(),
             first = true,
@@ -2474,6 +2604,7 @@ private fun PluginCenterSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2481,6 +2612,8 @@ private fun PluginCenterSection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 }
 
@@ -2525,8 +2658,12 @@ private fun DiagnosticsSection(
             icon = exportLogsVisual.icon,
             iconPainter = exportLogsVisual.iconResId?.let { painterResource(id = it) },
             title = settingsDestinationCopy(SettingsSearchTarget.EXPORT_LOGS).title,
+<<<<<<< HEAD
             subtitle = exportLogsDescription.takeIf { useMd3ExportLogsDescription },
             value = exportLogsDescription.takeUnless { useMd3ExportLogsDescription },
+=======
+            subtitle = exportLogsDescription,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             onClick = onExportLogsClick,
             iconTint = siblingTints[1],
         )
@@ -2721,6 +2858,7 @@ private fun NetworkProxyEditDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 onClick = {
                     if (canSave) {
                         onConfirm(draft)
@@ -2742,10 +2880,13 @@ private fun NetworkProxyEditDialog(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 enabled = canSave,
                 onClick = { onConfirm(draft) },
             ) {
                 AppText(stringResource(R.string.common_save))
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2756,6 +2897,8 @@ private fun NetworkProxyEditDialog(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
         },
         dismissButton = {
@@ -2923,6 +3066,7 @@ fun AboutSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         SettingClickableItem(
             icon = licensesVisual.icon,
             iconPainter = licensesVisual.iconResId?.let { painterResource(id = it) },
@@ -2937,6 +3081,8 @@ fun AboutSection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         SettingsNavigationContainerOrigin(
             target = com.android.purebilibili.navigation3.BiliPaiNavKey.OpenSourceLicenses,
             first = false,
@@ -2955,6 +3101,7 @@ fun AboutSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2962,6 +3109,8 @@ fun AboutSection(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         SettingsAdaptiveDivider()
         SettingClickableItem(
             icon = verificationIcon,
@@ -3307,6 +3456,7 @@ internal fun AboutDeveloperItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .padding(vertical = 4.dp),
 =======
             .padding(horizontal = AppSpacingTokens.ExtraSmall, vertical = 4.dp),
@@ -3320,6 +3470,9 @@ internal fun AboutDeveloperItem(
 =======
             .padding(horizontal = AppSpacingTokens.ExtraSmall, vertical = 4.dp),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            .padding(horizontal = AppSpacingTokens.ExtraSmall, vertical = 4.dp),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(

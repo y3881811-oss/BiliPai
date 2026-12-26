@@ -14,6 +14,7 @@ class SettingsContainerCapturePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun cardDepthScalingDoesNotInvalidateTheCapturedOriginButRealScrollingDoes() {
         val captured = Rect(16f, 200f, 384f, 280f)
         val host = IntSize(400, 900)
@@ -33,6 +34,8 @@ class SettingsContainerCapturePolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun aMeasuredRowSuppliesTheFullExpansionOriginInHostCoordinates() {
         assertEquals(
             Rect(16f, 200f, 384f, 280f),
@@ -72,6 +75,7 @@ class SettingsContainerCapturePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             // 同一裁切来源没有完整像素时，不能把局部截图当成整卡。
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -81,6 +85,8 @@ class SettingsContainerCapturePolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             assertNull(resolveSettingsContainerCaptureBounds(
                 full, cardSize, hostOrigin, hostSize,
                 visibleBoundsInRoot = visible,
@@ -110,6 +116,7 @@ class SettingsContainerCapturePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun partiallyVisibleCardReturnAcceptsDepthScalingButRejectsRealScrolling() {
         val captured = Rect(16f, 860f, 384f, 1020f)
         val host = IntSize(400, 900)
@@ -133,6 +140,8 @@ class SettingsContainerCapturePolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun nestedNavigationRowsResolveToTheirActualDestination() {
         assertEquals(BiliPaiNavKey.AnimationSettings, resolveSettingsContainerTarget(SettingsSearchTarget.ANIMATION))
         assertEquals(BiliPaiNavKey.BottomBarSettings, resolveSettingsContainerTarget(SettingsSearchTarget.NAVIGATION))

@@ -254,6 +254,7 @@ import com.android.purebilibili.R
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -266,6 +267,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 @Composable
 internal fun VideoDetailFollowGroupDialog(
@@ -351,6 +355,7 @@ internal fun VideoDetailFollowGroupDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppButton(
 =======
             AppDialogAction(
@@ -364,6 +369,9 @@ internal fun VideoDetailFollowGroupDialog(
 =======
             AppDialogAction(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            AppDialogAction(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onClick = { viewModel.saveFollowGroupSelection() },
                 enabled = !isFollowGroupsLoading && !isSavingFollowGroups
             ) {
@@ -383,6 +391,7 @@ internal fun VideoDetailFollowGroupDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(
 =======
             AppDialogAction(
@@ -396,6 +405,9 @@ internal fun VideoDetailFollowGroupDialog(
 =======
             AppDialogAction(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            AppDialogAction(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onClick = { viewModel.dismissFollowGroupDialog() },
                 enabled = !isSavingFollowGroups
             ) {
@@ -532,6 +544,7 @@ internal fun VideoDetailQualitySwitchFailureDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(
 =======
                     AppDialogAction(
@@ -545,6 +558,9 @@ internal fun VideoDetailQualitySwitchFailureDialog(
 =======
                     AppDialogAction(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    AppDialogAction(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         onClick = {
                             com.android.purebilibili.core.util.LogCollector.exportAndShare(context)
                             dismissQualitySwitchFailureDialogAfterUserChoice()
@@ -554,6 +570,7 @@ internal fun VideoDetailQualitySwitchFailureDialog(
                     }
                 },
                 dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -571,6 +588,9 @@ internal fun VideoDetailQualitySwitchFailureDialog(
 =======
                     AppDialogAction(onClick = { dismissQualitySwitchFailureDialogAfterUserChoice() }) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    AppDialogAction(onClick = { dismissQualitySwitchFailureDialogAfterUserChoice() }) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         AppText(stringResource(R.string.w10v_close))
                     }
                 }
@@ -1092,11 +1112,14 @@ internal fun DetachedVideoCommentThreadHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         bpxVideoContextProvider = {
             val info = (viewModel.uiState.value as? VideoPlaybackUiState.Success)?.info
             if (info != null) {
@@ -1115,11 +1138,14 @@ internal fun DetachedVideoCommentThreadHost(
         },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         screenHeightPx = screenHeightPx,
         topReservedPx = topReservedPx.value,
         onTimestampClick = onTimestampClick,

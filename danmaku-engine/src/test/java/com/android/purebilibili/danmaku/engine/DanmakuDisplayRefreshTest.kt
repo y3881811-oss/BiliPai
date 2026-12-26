@@ -59,6 +59,7 @@ class DanmakuDisplayRefreshTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun `auto and smooth use the panel peak so a 120Hz mode is not capped at 60Hz`() {
 =======
     fun `auto and smooth default to peak without load or density limits`() {
@@ -72,6 +73,9 @@ class DanmakuDisplayRefreshTest {
 =======
     fun `auto and smooth default to peak without load or density limits`() {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    fun `auto and smooth default to peak without load or density limits`() {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertEquals(120f, resolveDanmakuPlaybackRefreshRateHz(120f))
         assertEquals(120f, resolveDanmakuPlaybackRefreshRateHz(120f, DanmakuRefreshPreference.SMOOTH))
         assertEquals(60f, resolveDanmakuPlaybackRefreshRateHz(60f))
@@ -85,6 +89,7 @@ class DanmakuDisplayRefreshTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -92,6 +97,8 @@ class DanmakuDisplayRefreshTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun `only auto steps down for sparse comments and sustained load`() {
         fun target(preference: DanmakuRefreshPreference, load: Boolean, has90: Boolean) =
             resolveDanmakuPlaybackRefreshRateHz(120f, preference, load, sparseDanmaku = true, supports90Hz = has90)
@@ -107,6 +114,7 @@ class DanmakuDisplayRefreshTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -114,6 +122,8 @@ class DanmakuDisplayRefreshTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun `power saving stays at 60Hz and a 60Hz panel cannot invent 120Hz`() {
         assertEquals(60f, resolveDanmakuPlaybackRefreshRateHz(120f, DanmakuRefreshPreference.POWER_SAVING))
         assertEquals(60f, resolveDanmakuPlaybackRefreshRateHz(60f, DanmakuRefreshPreference.SMOOTH))

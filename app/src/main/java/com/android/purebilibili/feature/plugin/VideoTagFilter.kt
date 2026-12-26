@@ -5,6 +5,7 @@ import kotlinx.coroutines.CancellationException
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -19,6 +20,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -48,6 +51,7 @@ internal class VideoTagLookupException(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -55,6 +59,8 @@ internal class VideoTagLookupException(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /** Looks up actual archive tags only when the user has configured tag keywords. */
 internal class VideoTagFilter(
     private val loadTags: suspend (String) -> List<String>,
@@ -63,6 +69,7 @@ internal class VideoTagFilter(
     private val maxCacheEntries: Int = 512,
     private val cacheTtlMs: Long = 30 * 60 * 1000L,
     private val batchTimeoutMs: Long = 4_000L,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -79,6 +86,8 @@ internal class VideoTagFilter(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private val maxConcurrentRequests: Int = 2,
     private val requestIntervalMs: Long = 250L,
     private val failureBaseCooldownMs: Long = 30_000L,
@@ -117,6 +126,7 @@ internal class VideoTagFilter(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -124,6 +134,8 @@ internal class VideoTagFilter(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     suspend fun <T> filter(
         items: List<T>,
@@ -148,6 +160,7 @@ internal class VideoTagFilter(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             val tags = tagsFor(id)
 =======
                             val tags = tagsFor(id) ?: return@async
@@ -161,6 +174,9 @@ internal class VideoTagFilter(
 =======
                             val tags = tagsFor(id) ?: return@async
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            val tags = tagsFor(id) ?: return@async
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             matches[index] = normalizedKeywords.firstOrNull { keyword ->
                                 tags.any { tag -> tag.contains(keyword, ignoreCase = true) }
                             }
@@ -177,6 +193,7 @@ internal class VideoTagFilter(
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -212,6 +229,8 @@ internal class VideoTagFilter(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     suspend fun <T> filterCached(
         items: List<T>,
         keywords: List<String>,
@@ -381,6 +400,7 @@ internal class VideoTagFilter(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -388,10 +408,13 @@ internal class VideoTagFilter(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     val oldest = cache.entries.iterator()
                     oldest.next()
                     oldest.remove()
                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -407,6 +430,8 @@ internal class VideoTagFilter(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 failures.remove(bvid)
                 if (now >= circuitOpenUntilMs) {
                     consecutiveRateLimits = 0
@@ -483,6 +508,7 @@ internal class VideoTagFilter(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -490,4 +516,6 @@ internal class VideoTagFilter(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

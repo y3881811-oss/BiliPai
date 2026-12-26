@@ -186,12 +186,23 @@ private fun BangumiHubScreen(
     // Keep progressive sampling attached through skeleton → content transitions.
     // Recreating its graphics layers briefly exposes an empty/dark texture.
     val chromeSource = if (progressiveBlur || themeConfig.liquidGlassEnabled) {
+<<<<<<< HEAD
         rememberChromeBackdropSource(recordingBackground = MaterialTheme.colorScheme.background)
+=======
+        rememberChromeBackdropSource(
+            progressiveTopBlur = progressiveBlur,
+            recordingBackground = MaterialTheme.colorScheme.background,
+        )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     } else {
         null
     }
     val chromeBackdrop = chromeSource?.takeIf {
+<<<<<<< HEAD
         (progressiveBlur || shouldCaptureBangumiHubChrome(state)) && it.isReady
+=======
+        (progressiveBlur || shouldCaptureBangumiHubChrome(state)) && it.canDrawTopChrome
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }?.backdrop
     val renderMode = resolveTopChromeRenderMode(
         headerBlurRequested = headerBlurRequested,
@@ -205,6 +216,11 @@ private fun BangumiHubScreen(
     val chromeActive = hazeActive || progressiveActive || fadeActive
 
     AppScaffold(
+<<<<<<< HEAD
+=======
+        topBarBlurHandledExternally = true,
+        topBarIconBackdropSource = chromeSource,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0.dp),
         snackbarHost = {

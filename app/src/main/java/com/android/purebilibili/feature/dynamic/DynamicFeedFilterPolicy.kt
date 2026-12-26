@@ -5,6 +5,7 @@ import com.android.purebilibili.core.store.ContentFilterReason
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.home.DynamicFeedTypeFilterPreferences
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -17,6 +18,9 @@ import com.android.purebilibili.core.store.home.DynamicFeedTypeFilterPreferences
 =======
 import com.android.purebilibili.core.store.home.DynamicFeedTypeFilterPreferences
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.store.home.DynamicFeedTypeFilterPreferences
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.data.model.response.DynamicItem
 import com.android.purebilibili.data.repository.recordFilteredDynamic
 
@@ -32,6 +36,7 @@ data class DynamicFeedFilterState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val hideChargingExclusive: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -44,6 +49,9 @@ data class DynamicFeedFilterState(
 =======
     val hideChargingExclusive: Boolean = false,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val hideChargingExclusive: Boolean = false,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ) {
     val hasTypeFilter: Boolean
         get() = hideForward ||
@@ -51,6 +59,7 @@ data class DynamicFeedFilterState(
             hideGoods ||
             hideReserve ||
             hideArticle ||
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -72,11 +81,16 @@ data class DynamicFeedFilterState(
             hideLiveRcmd ||
             hideChargingExclusive
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            hideLiveRcmd ||
+            hideChargingExclusive
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     val isActive: Boolean
         get() = selectedFollowGroupTagId != null || hasTypeFilter
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -88,6 +102,8 @@ data class DynamicFeedFilterState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun DynamicFeedTypeFilterPreferences.toFilterState(
     selectedFollowGroupTagId: Long?,
 ): DynamicFeedFilterState = DynamicFeedFilterState(
@@ -115,6 +131,7 @@ internal fun DynamicFeedFilterState.toPreferences(): DynamicFeedTypeFilterPrefer
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -122,6 +139,8 @@ internal fun DynamicFeedFilterState.toPreferences(): DynamicFeedTypeFilterPrefer
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun filterDynamicFeedItems(
     items: List<DynamicItem>,
     filter: DynamicFeedFilterState,
@@ -152,6 +171,7 @@ internal fun resolveDynamicTypeFilterReason(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     if (filter.hideChargingExclusive && (isChargingExclusiveDynamic(item) || item.orig?.let(::isChargingExclusiveDynamic) == true)) {
         return ContentFilterReason.DYNAMIC_CHARGING_EXCLUSIVE
@@ -172,6 +192,11 @@ internal fun resolveDynamicTypeFilterReason(
         return ContentFilterReason.DYNAMIC_CHARGING_EXCLUSIVE
     }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    if (filter.hideChargingExclusive && (isChargingExclusiveDynamic(item) || item.orig?.let(::isChargingExclusiveDynamic) == true)) {
+        return ContentFilterReason.DYNAMIC_CHARGING_EXCLUSIVE
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     if (filter.hideGoods && (isGoodsDynamic(item) || item.orig?.let(::isGoodsDynamic) == true)) {
         return ContentFilterReason.GOODS_DYNAMIC
     }
@@ -219,6 +244,7 @@ internal fun extractDynamicFilterText(item: DynamicItem): String = buildString {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -226,6 +252,8 @@ internal fun extractDynamicFilterText(item: DynamicItem): String = buildString {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 private fun isChargingExclusiveDynamic(item: DynamicItem): Boolean {
     // 视频/合集卡上的结构化标记，聚合 is_charging_arc / is_upower_exclusive / ugc_pay / badge。
     val major = item.modules.module_dynamic?.major
@@ -238,6 +266,7 @@ private fun isChargingExclusiveDynamic(item: DynamicItem): Boolean {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -245,6 +274,8 @@ private fun isChargingExclusiveDynamic(item: DynamicItem): Boolean {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 private fun isGoodsDynamic(item: DynamicItem): Boolean {
     val additional = item.modules.module_dynamic?.additional ?: return false
     return additional.goods != null || additional.type == "ADDITIONAL_TYPE_GOODS"

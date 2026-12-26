@@ -2,6 +2,10 @@ package com.android.purebilibili.feature.audio.lyrics.halcyon
 
 import android.graphics.Bitmap
 import android.graphics.Color as AndroidColor
+<<<<<<< HEAD
+=======
+import android.os.Build
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -13,7 +17,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+<<<<<<< HEAD
 import androidx.compose.runtime.getValue
+=======
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
@@ -23,6 +33,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+<<<<<<< HEAD
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
@@ -31,6 +42,26 @@ import kotlin.math.sin
 
 private const val BEAUTIFUL_LYRICS_NEUTRAL_FALLBACK_SHARE = 0.90f
 private const val BEAUTIFUL_LYRICS_NEUTRAL_MAX_CHANNEL_SPREAD = 32
+=======
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import kotlin.math.ceil
+import kotlin.math.cos
+import kotlin.math.sin
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+private const val BEAUTIFUL_LYRICS_NEUTRAL_FALLBACK_SHARE = 0.90f
+private const val BEAUTIFUL_LYRICS_NEUTRAL_MAX_CHANNEL_SPREAD = 32
+private const val BEAUTIFUL_LYRICS_BLUR_DOWNSCALE = 6f
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 /** Halcyon `PlayerBlurBackground`: cover blur + palette gradient washes. */
 @Composable
@@ -238,25 +269,82 @@ internal fun BeautifulLyricsDynamicBackground(
     }
     val currentPulseState = rememberUpdatedState(pulse)
     val brightnessAlpha = (brightness.coerceIn(30, 120) / 100f).coerceIn(0.3f, 1.2f)
+<<<<<<< HEAD
     val sampledColors = remember(coverBitmap, palette) {
         beautifulLyricsSampleColors(coverBitmap, palette)
     }
     val lowBlurBudget = com.android.purebilibili.core.ui.performance.isLowBlurBudgetForced()
     val effectiveBlurDp = if (lowBlurBudget) 0.dp else blurPx.coerceIn(0, 80).dp
+=======
+    val fallbackColors = remember(palette) {
+        beautifulLyricsSampleColors(null, palette)
+    }
+    val sampledColors by produceState(
+        initialValue = fallbackColors,
+        key1 = coverBitmap,
+        key2 = palette,
+    ) {
+        value = if (coverBitmap == null || coverBitmap.isRecycled) {
+            fallbackColors
+        } else {
+            withContext(Dispatchers.Default) {
+                runCatching {
+                    if (coverBitmap.isRecycled) fallbackColors
+                    else beautifulLyricsSampleColors(coverBitmap, palette)
+                }.getOrDefault(fallbackColors)
+            }
+        }
+    }
+    val lowBlurBudget = com.android.purebilibili.core.ui.performance.isLowBlurBudgetForced()
+    val effectiveBlurDp = if (lowBlurBudget) 0.dp else blurPx.coerceIn(0, 80).dp
+    val useDownscaledBlur = effectiveBlurDp > 0.dp && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    val offscreenLayer = rememberGraphicsLayer()
+    DisposableEffect(offscreenLayer) {
+        onDispose {
+            if (!offscreenLayer.isReleased) {
+                offscreenLayer.renderEffect = null
+                offscreenLayer.record(Density(1f), LayoutDirection.Ltr, IntSize(1, 1)) {}
+            }
+        }
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     Spacer(
         modifier = modifier
             .background(palette.middle)
             .then(animationGate?.modifier ?: Modifier)
+<<<<<<< HEAD
             .then(if (effectiveBlurDp > 0.dp) Modifier.blur(effectiveBlurDp) else Modifier)
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .graphicsLayer {
                 scaleX = 1.08f
                 scaleY = 1.08f
             }
             .drawWithCache {
+<<<<<<< HEAD
                 val w = size.width
                 val h = size.height
                 val maxDim = maxOf(w, h).coerceAtLeast(1f)
+=======
+                val fullW = size.width
+                val fullH = size.height
+                val targetW = if (useDownscaledBlur) {
+                    ceil(fullW / BEAUTIFUL_LYRICS_BLUR_DOWNSCALE).coerceAtLeast(1f)
+                } else {
+                    fullW
+                }
+                val targetH = if (useDownscaledBlur) {
+                    ceil(fullH / BEAUTIFUL_LYRICS_BLUR_DOWNSCALE).coerceAtLeast(1f)
+                } else {
+                    fullH
+                }
+                val targetIntSize = IntSize(
+                    targetW.toInt().coerceAtLeast(1),
+                    targetH.toInt().coerceAtLeast(1),
+                )
+                val maxDim = maxOf(targetW, targetH).coerceAtLeast(1f)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val r0 = maxDim * 0.70f
                 val r1 = maxDim * 0.62f
                 val r2 = maxDim * 0.58f
@@ -268,7 +356,11 @@ internal fun BeautifulLyricsDynamicBackground(
                         sampledColors[2].copy(alpha = 1f),
                     ),
                     start = Offset(0f, 0f),
+<<<<<<< HEAD
                     end = Offset(w, h),
+=======
+                    end = Offset(targetW, targetH),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 )
                 val blob0 = Brush.radialGradient(
                     colors = listOf(sampledColors[3].copy(alpha = 1f), Color.Transparent),
@@ -306,11 +398,26 @@ internal fun BeautifulLyricsDynamicBackground(
                         1.0f to Color.Black.copy(alpha = 0.14f),
                     ),
                 )
+<<<<<<< HEAD
                 onDrawBehind {
                     val activeDrift = activeDriftState?.value ?: 0.42f
                     val t = activeDrift.coerceIn(0f, 1f) * Math.PI.toFloat() * 2f
                     val blob0Alpha = ((0.70f + currentPulseState.value * 0.18f) * brightnessAlpha)
                         .coerceIn(0f, 1f)
+=======
+                val downscaledBlurEffect = if (useDownscaledBlur) {
+                    com.android.purebilibili.core.ui.transition.BlurRenderEffectCache
+                        .resolveShared(effectiveBlurDp.toPx() / BEAUTIFUL_LYRICS_BLUR_DOWNSCALE)
+                } else {
+                    null
+                }
+                fun androidx.compose.ui.graphics.drawscope.DrawScope.drawFluidContent(
+                    w: Float,
+                    h: Float,
+                    t: Float,
+                    blob0Alpha: Float,
+                ) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     drawRect(brush = baseGradient)
                     translate(
                         left = (0.12f + 0.42f * sin(t)) * w,
@@ -343,6 +450,30 @@ internal fun BeautifulLyricsDynamicBackground(
                     }
                     drawRect(brush = vignetteGradient)
                 }
+<<<<<<< HEAD
+=======
+                onDrawBehind {
+                    val activeDrift = activeDriftState?.value ?: 0.42f
+                    val t = activeDrift.coerceIn(0f, 1f) * Math.PI.toFloat() * 2f
+                    val blob0Alpha = ((0.70f + currentPulseState.value * 0.18f) * brightnessAlpha)
+                        .coerceIn(0f, 1f)
+                    if (useDownscaledBlur && !offscreenLayer.isReleased && fullW > 0f && fullH > 0f) {
+                        offscreenLayer.renderEffect = downscaledBlurEffect
+                        offscreenLayer.record(this, layoutDirection, targetIntSize) {
+                            drawFluidContent(targetW, targetH, t, blob0Alpha)
+                        }
+                        scale(
+                            scaleX = fullW / targetIntSize.width,
+                            scaleY = fullH / targetIntSize.height,
+                            pivot = Offset.Zero,
+                        ) {
+                            drawLayer(offscreenLayer)
+                        }
+                    } else {
+                        drawFluidContent(fullW, fullH, t, blob0Alpha)
+                    }
+                }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             },
     )
 }
@@ -370,6 +501,7 @@ private fun rememberSharedFlowProgressState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 @Composable
 internal fun rememberSharedFlowProgress(
     durationMillis: Int,
@@ -389,6 +521,8 @@ internal fun rememberSharedFlowProgress(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun beautifulLyricsBlobCenters(progress: Float): List<Offset> {
     val t = progress.coerceIn(0f, 1f) * Math.PI.toFloat() * 2f
     return listOf(

@@ -15,7 +15,11 @@ private val lensEffectCaches = ThreadLocal.withInitial {
 
 internal fun BackdropEffectScope.liquidLensEffectCache(): BackdropRenderEffectCache {
     val levels = lensEffectCaches.get().getOrPut(this) { mutableMapOf() }
+<<<<<<< HEAD
     return levels.getOrPut(downscaleFactor) { BackdropRenderEffectCache(15) }
+=======
+    return levels.getOrPut(downscaleFactor) { BackdropRenderEffectCache(19) }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 /** 缓存单个参数化效果及其上游合成链，不缓存画面；由各效果所有者独立持有。 */

@@ -212,6 +212,7 @@ fun CategoryScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.CURRENT)
 =======
         .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
@@ -225,6 +226,9 @@ fun CategoryScreen(
 =======
         .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val showOnlineCount by SettingsManager.getShowCardOnlineCount(context).collectAsStateWithLifecycle(initialValue = false)
     val displayMode = homeSettings.displayMode
     val windowSizeClass = LocalWindowSizeClass.current
@@ -266,6 +270,18 @@ fun CategoryScreen(
         val totalSpacing = cardLayout.outerPaddingDp * 2f + cardLayout.itemSpacingDp * (gridColumns - 1).coerceAtLeast(0)
         ((contentWidth.value - totalSpacing) / gridColumns.coerceAtLeast(1)).coerceAtLeast(120f)
     }
+<<<<<<< HEAD
+=======
+    val categoryCoverDensity = androidx.compose.ui.platform.LocalDensity.current.density
+    val categoryCoverRequestSpec = remember(categoryCardWidthDp, categoryCoverDensity, cardLayout.coverAspectRatio) {
+        com.android.purebilibili.feature.home.resolveHomeCoverRequestSpec(
+            cardWidthDp = categoryCardWidthDp,
+            density = categoryCoverDensity,
+            useLowQualityCover = false,
+            coverAspectRatio = cardLayout.coverAspectRatio,
+        )
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     // 首次加载
     LaunchedEffect(tid) {
@@ -357,6 +373,10 @@ fun CategoryScreen(
                         categoryCardWidthDp,
                         isReturningFromVideoDetail,
                         isQuickReturningFromVideoDetail,
+<<<<<<< HEAD
+=======
+                        categoryCoverRequestSpec,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     ) {
                         com.android.purebilibili.feature.home.components.cards.VideoCardStyleConfig(
                             animationEnabled = homeSettings.cardAnimationEnabled,
@@ -366,6 +386,10 @@ fun CategoryScreen(
                             isQuickReturningFromVideoDetail = isQuickReturningFromVideoDetail,
                             compactStatsOnCover = homeSettings.compactVideoStatsOnCover || cardLayout.compactStatsOnCover,
                             homeDurationStyle = homeSettings.homeDurationStyle,
+<<<<<<< HEAD
+=======
+                            coverRequestSpec = categoryCoverRequestSpec,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             coverAspectRatio = cardLayout.coverAspectRatio,
                             compactMetadata = cardLayout.compactMetadata,
                             titleMinLines = cardLayout.titleMinLines,

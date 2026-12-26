@@ -200,6 +200,7 @@ object AppStatusPillBus {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -207,6 +208,8 @@ object AppStatusPillBus {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     internal fun promoteHost(hostId: Long) {
         synchronized(hostStackLock) {
             if (hostStack.remove(hostId)) {
@@ -218,6 +221,7 @@ object AppStatusPillBus {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -225,19 +229,27 @@ object AppStatusPillBus {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     internal fun isTopHost(hostId: Long): Boolean = synchronized(hostStackLock) {
         hostStack.lastOrNull() == hostId
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     /** 弹窗宿主在事件尚未展示完成时注销（如保存后关闭弹窗），将剩余时长无缝接力给下层活跃宿主。 */
     internal fun handoffToRemainingHost(event: AppStatusPillEvent): Boolean {
         if (!hasActiveHost) return false
         return _signals.tryEmit(AppStatusPillSignal.Show(event))
     }
 
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun show(
         message: String,
         kind: AppStatusPillKind = AppStatusPillKind.INFO,
@@ -276,9 +288,13 @@ object AppStatusPillBus {
         longDuration: Boolean = false,
         replaceKey: String? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         durationMs: Long = 0L,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        durationMs: Long = 0L,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ) {
         val resolvedContext = context ?: return
         showOrToast(
@@ -289,9 +305,13 @@ object AppStatusPillBus {
             longDuration = longDuration,
             replaceKey = replaceKey,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             durationMs = durationMs,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            durationMs = durationMs,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
 
@@ -303,14 +323,19 @@ object AppStatusPillBus {
         longDuration: Boolean = false,
         replaceKey: String? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         durationMs: Long = 0L,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        durationMs: Long = 0L,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ) {
         val text = message?.toString()?.trim().orEmpty()
         if (text.isEmpty()) return
         if (hasActiveHost) {
             val resolvedKind = kind ?: inferKind(text)
+<<<<<<< HEAD
 <<<<<<< HEAD
             val baseDuration = resolveDefaultStatusPillDurationMs(resolvedKind, hasAction = action != null)
             val durationMs = if (longDuration) maxOf(baseDuration, 3_000L) else baseDuration
@@ -319,15 +344,24 @@ object AppStatusPillBus {
                 ?: resolveDefaultStatusPillDurationMs(resolvedKind, hasAction = action != null)
             val effectiveDurationMs = if (longDuration) maxOf(baseDuration, 3_000L) else baseDuration
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            val baseDuration = durationMs.takeIf { it > 0L }
+                ?: resolveDefaultStatusPillDurationMs(resolvedKind, hasAction = action != null)
+            val effectiveDurationMs = if (longDuration) maxOf(baseDuration, 3_000L) else baseDuration
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             show(
                 message = text,
                 kind = resolvedKind,
                 action = action,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 durationMs = durationMs,
 =======
                 durationMs = effectiveDurationMs,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                durationMs = effectiveDurationMs,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 replaceKey = replaceKey,
             )
         } else if (context != null) {
@@ -384,9 +418,12 @@ internal fun shouldDismissActiveStatusPill(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 private class AppStatusPillHostState {
     var activeEvent by mutableStateOf<AppStatusPillEvent?>(null)
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal const val STATUS_PILL_HANDOFF_MIN_REMAINING_MS = 300L
 
 internal fun resolveStatusPillHandoffEvent(
@@ -405,7 +442,10 @@ internal fun resolveStatusPillHandoffEvent(
 private class AppStatusPillHostState {
     var activeEvent by mutableStateOf<AppStatusPillEvent?>(null)
     var activeEventShownAtElapsedMs: Long = 0L
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val visibility = Animatable(0f, visibilityThreshold = 0.002f)
     val dragOffsetY = Animatable(0f, visibilityThreshold = 0.5f)
 }
@@ -419,6 +459,7 @@ private fun rememberAppStatusPillHostState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val windowInfo = androidx.compose.ui.platform.LocalWindowInfo.current
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -431,12 +472,16 @@ private fun rememberAppStatusPillHostState(
 =======
     val windowInfo = androidx.compose.ui.platform.LocalWindowInfo.current
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val windowInfo = androidx.compose.ui.platform.LocalWindowInfo.current
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val effectiveEnabled = enabled && LocalAppThemeConfig.current.statusPillEnabled
     val latestUiStyle by rememberUpdatedState(LocalAppUiStyle.current)
     val latestReducedMotion by rememberUpdatedState(
         LocalSystemReduceMotion.current || !LocalComponentMotionEnabled.current,
     )
     val state = remember { AppStatusPillHostState() }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -448,6 +493,8 @@ private fun rememberAppStatusPillHostState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     var activeHostId by remember { mutableStateOf<Long?>(null) }
 
     LaunchedEffect(activeHostId, windowInfo.isWindowFocused) {
@@ -459,6 +506,7 @@ private fun rememberAppStatusPillHostState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -466,6 +514,8 @@ private fun rememberAppStatusPillHostState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     LaunchedEffect(lifecycleOwner, effectiveEnabled) {
         if (!effectiveEnabled) {
@@ -480,6 +530,7 @@ private fun rememberAppStatusPillHostState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -487,10 +538,13 @@ private fun rememberAppStatusPillHostState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             activeHostId = hostId
             if (windowInfo.isWindowFocused) {
                 AppStatusPillBus.promoteHost(hostId)
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -501,6 +555,8 @@ private fun rememberAppStatusPillHostState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             try {
                 AppStatusPillBus.signals.collectLatest { signal ->
                     when (signal) {
@@ -523,9 +579,13 @@ private fun rememberAppStatusPillHostState(
                             val alreadyVisible = state.activeEvent != null && state.visibility.value > 0.5f
                             state.activeEvent = event
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             state.activeEventShownAtElapsedMs = android.os.SystemClock.elapsedRealtime()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            state.activeEventShownAtElapsedMs = android.os.SystemClock.elapsedRealtime()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             state.dragOffsetY.snapTo(0f)
                             if (!alreadyVisible) {
                                 if (latestReducedMotion) {
@@ -562,6 +622,7 @@ private fun rememberAppStatusPillHostState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 if (activeHostId == hostId) activeHostId = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -574,6 +635,8 @@ private fun rememberAppStatusPillHostState(
                 AppStatusPillBus.unregisterHost(hostId)
                 state.activeEvent = null
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val pendingHandoff = resolveStatusPillHandoffEvent(
                     activeEvent = state.activeEvent,
                     shownAtElapsedMs = state.activeEventShownAtElapsedMs,
@@ -585,7 +648,10 @@ private fun rememberAppStatusPillHostState(
                 if (pendingHandoff != null) {
                     AppStatusPillBus.handoffToRemainingHost(pendingHandoff)
                 }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 withContext(NonCancellable) {
                     state.visibility.snapTo(0f)
                     state.dragOffsetY.snapTo(0f)

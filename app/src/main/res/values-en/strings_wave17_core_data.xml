@@ -267,6 +267,10 @@
     <string name="w17_skin_conv_note_1">Converted from a local Rovniced/bilibili-skin or official theme archive; contains original visual assets;</string>
     <string name="w17_skin_conv_note_2">For personal use or authorized sharing only — never redistribute paid official art, sprites, icons, or animations.</string>
     <string name="w17_skin_no_pkg_url">Theme JSON lacks package_url; cannot import asset pack</string>
+<<<<<<< HEAD
+=======
+    <string name="w17_skin_clipboard_invalid_json">Clipboard content is not valid skin JSON</string>
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     <string name="w17_theme_no_renderable">This theme has no renderable assets for this app version</string>
     <string name="w17_skin_dl_pkg_url_err">Failed to download package_url from theme JSON; check network</string>
     <string name="w17_local_theme_pack">Local Theme Asset Pack</string>
@@ -817,6 +821,11 @@
     <string name="w17_home_feed_fail">Failed to load recommendation feed</string>
     <string name="w17_home_fb_one_fmt">%1$s feed unavailable; using %2$s only</string>
     <string name="w17_home_fb_multi_fmt">%1$s feed unavailable; using %2$s</string>
+<<<<<<< HEAD
+=======
+    <string name="w17_home_missing_hd_token">Current account is missing an hd token; please sign in again</string>
+    <string name="w17_home_missing_mobile_hd_token">Current account is missing mobile and hd tokens; please sign in again</string>
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     <string name="w17_coin_vid_fail_fmt">Failed to load coined videos: %1$d</string>
     <string name="w17_like_vid_fail_fmt">Failed to load liked videos: %1$d</string>
     <string name="w17_live_area_fail">Failed to load category live rooms</string>

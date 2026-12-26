@@ -169,6 +169,7 @@ internal suspend fun prepareHomeFeedVideos(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     consumedBvids: Set<String> = emptySet(),
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -178,11 +179,15 @@ internal suspend fun prepareHomeFeedVideos(
 =======
     consumedBvids: Set<String> = emptySet(),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    consumedBvids: Set<String> = emptySet(),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ): PreparedHomeFeedVideos {
     val validVideos = videos.filter { it.bvid.isNotEmpty() && it.title.isNotEmpty() }
     val blockedFiltered = validVideos.filter { video -> video.owner.mid !in blockedMids }
     val feedbackFiltered = feedbackFilter(blockedFiltered)
     val builtinFiltered = PluginManager.filterFeedItemsBeforeContentProjection(feedbackFiltered, feedKind = feedKind)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -200,6 +205,9 @@ internal suspend fun prepareHomeFeedVideos(
 =======
     val ruleFiltered = com.android.purebilibili.feature.plugin.filterVideoTagMatchesCachedAndPrefetch(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val ruleFiltered = com.android.purebilibili.feature.plugin.filterVideoTagMatchesCachedAndPrefetch(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         com.android.purebilibili.core.plugin.json.JsonPluginManager.filterVideos(builtinFiltered),
         bvid = { it.bvid },
         asVideoItem = { it },
@@ -208,6 +216,7 @@ internal suspend fun prepareHomeFeedVideos(
         com.android.purebilibili.core.plugin.bpx.BpxSandboxRuntime.applyHomeLensIfEnabled(
             context = appContext,
             videos = ruleFiltered,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -220,6 +229,9 @@ internal suspend fun prepareHomeFeedVideos(
 =======
             consumedBvids = consumedBvids,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            consumedBvids = consumedBvids,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     } else {
         ruleFiltered

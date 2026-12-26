@@ -13,6 +13,7 @@ enum class PrivacyAuthenticationReason(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val title: String,
     val subtitle: String
 ) {
@@ -29,6 +30,8 @@ enum class PrivacyAuthenticationReason(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private val titleRes: Int,
     private val defaultTitle: String,
     private val subtitleRes: Int,
@@ -53,6 +56,7 @@ enum class PrivacyAuthenticationReason(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -62,6 +66,8 @@ enum class PrivacyAuthenticationReason(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 data class PrivacyAuthenticationRequest(

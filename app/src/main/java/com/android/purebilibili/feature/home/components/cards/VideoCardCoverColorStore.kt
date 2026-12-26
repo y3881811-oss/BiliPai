@@ -150,6 +150,7 @@ object VideoCardCoverColorStore {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .allowRgb565(false)
 =======
             .allowRgb565(true)
@@ -163,6 +164,9 @@ object VideoCardCoverColorStore {
 =======
             .allowRgb565(true)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            .allowRgb565(true)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .memoryCachePolicy(CachePolicy.DISABLED)
             .build()
         var sample: Bitmap? = null

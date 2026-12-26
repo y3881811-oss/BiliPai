@@ -300,4 +300,27 @@ class ContinuousPlayerTransitionPolicyTest {
             assertEquals(ContinuousPlayerOrientationRequest.Portrait, exit.orientationRequest)
         }
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun settledContinuousPhaseOnlyEntersFullscreenForLandscapeWindows() {
+        assertEquals(
+            ContinuousPlayerTransitionPhase.Fullscreen,
+            resolveSettledContinuousPlayerPhase(isFullscreenMode = true, isLandscape = true),
+        )
+        assertEquals(
+            ContinuousPlayerTransitionPhase.Inline,
+            resolveSettledContinuousPlayerPhase(isFullscreenMode = true, isLandscape = false),
+        )
+        assertEquals(
+            ContinuousPlayerTransitionPhase.Inline,
+            resolveSettledContinuousPlayerPhase(isFullscreenMode = false, isLandscape = false),
+        )
+        assertEquals(
+            ContinuousPlayerTransitionPhase.Inline,
+            resolveSettledContinuousPlayerPhase(isFullscreenMode = false, isLandscape = true),
+        )
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

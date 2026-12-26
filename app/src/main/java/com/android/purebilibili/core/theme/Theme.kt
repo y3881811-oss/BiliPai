@@ -889,6 +889,7 @@ fun PureBiliBiliTheme(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     syncSystemBars: Boolean = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -901,6 +902,9 @@ fun PureBiliBiliTheme(
 =======
     syncSystemBars: Boolean = true,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    syncSystemBars: Boolean = true,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
@@ -943,6 +947,7 @@ fun PureBiliBiliTheme(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val materialTypography = resolveMaterialTypography(uiStyle, liquidGlassEnabled)
         .scaled(fontSizePreset.multiplier)
         .withFontFamily(appFontFamily)
@@ -956,12 +961,15 @@ fun PureBiliBiliTheme(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val materialTypography = remember(uiStyle, liquidGlassEnabled, fontSizePreset, appFontFamily, appFontWeightPreset) {
         resolveMaterialTypography(uiStyle, liquidGlassEnabled)
             .scaled(fontSizePreset.multiplier)
             .withFontFamily(appFontFamily)
             .withFontWeight(appFontWeightPreset.fontWeight)
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -975,6 +983,8 @@ fun PureBiliBiliTheme(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val materialMotionScheme = remember(uiStyle) {
         resolveMaterialMotionScheme(uiStyle)
     }
@@ -1009,6 +1019,7 @@ fun PureBiliBiliTheme(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1018,11 +1029,14 @@ fun PureBiliBiliTheme(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val effectiveSeedPaletteStyle = if (md3ColorSource == Md3ColorSource.FOLLOW_WALLPAPER) {
         SeedPaletteStyle.Standard
     } else {
         seedPaletteStyle
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1036,6 +1050,8 @@ fun PureBiliBiliTheme(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val dynamicLightBaseScheme = if (
         md3ColorSource == Md3ColorSource.FOLLOW_WALLPAPER &&
         isDynamicColorActive && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -1043,6 +1059,7 @@ fun PureBiliBiliTheme(
         // key() only groups composition; it does not cache these resource-backed
         // palettes. A new ColorScheme on each theme frame changes the transition
         // endpoint by identity and can keep the entire app recomposing indefinitely.
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1062,11 +1079,14 @@ fun PureBiliBiliTheme(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         remember(context, systemWallpaperRefreshToken, effectiveSeedPaletteStyle, compatibilitySeed, colorStyle, colorSpec, colorContrast) {
             if (compatibilitySeed != null) createBiliPaiStyleColorScheme(
                 compatibilitySeed, false, false, colorStyle, colorSpec,
                 colorContrast = colorContrast, seedPaletteStyle = effectiveSeedPaletteStyle,
             ) else if (effectiveSeedPaletteStyle.enabled) readSeedWallpaperColorScheme(context, false)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1080,6 +1100,8 @@ fun PureBiliBiliTheme(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             else dynamicLightColorScheme(context)
         }
     } else {
@@ -1089,6 +1111,7 @@ fun PureBiliBiliTheme(
         md3ColorSource == Md3ColorSource.FOLLOW_WALLPAPER &&
         isDynamicColorActive && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1108,11 +1131,14 @@ fun PureBiliBiliTheme(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         remember(context, systemWallpaperRefreshToken, effectiveSeedPaletteStyle, compatibilitySeed, colorStyle, colorSpec, colorContrast) {
             if (compatibilitySeed != null) createBiliPaiStyleColorScheme(
                 compatibilitySeed, true, false, colorStyle, colorSpec,
                 colorContrast = colorContrast, seedPaletteStyle = effectiveSeedPaletteStyle,
             ) else if (effectiveSeedPaletteStyle.enabled) readSeedWallpaperColorScheme(context, true)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1126,6 +1152,8 @@ fun PureBiliBiliTheme(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             else dynamicDarkColorScheme(context)
         }
     } else {
@@ -1145,6 +1173,7 @@ fun PureBiliBiliTheme(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         seedPaletteStyle = seedPaletteStyle,
 =======
         seedPaletteStyle = effectiveSeedPaletteStyle,
@@ -1161,6 +1190,9 @@ fun PureBiliBiliTheme(
 =======
         seedPaletteStyle = effectiveSeedPaletteStyle,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        seedPaletteStyle = effectiveSeedPaletteStyle,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     )
     val darkMaterialScheme = rememberBiliPaiStyleColorScheme(
         seedColor = customPrimaryColor,
@@ -1176,6 +1208,7 @@ fun PureBiliBiliTheme(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         seedPaletteStyle = seedPaletteStyle,
 =======
         seedPaletteStyle = effectiveSeedPaletteStyle,
@@ -1192,6 +1225,9 @@ fun PureBiliBiliTheme(
 =======
         seedPaletteStyle = effectiveSeedPaletteStyle,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        seedPaletteStyle = effectiveSeedPaletteStyle,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     )
 
     val baseThemeRoleOverrides = remember(lightMaterialScheme, darkMaterialScheme, uiStyle, amoledDarkTheme, liquidGlassEnabled) {
@@ -1200,6 +1236,7 @@ fun PureBiliBiliTheme(
             lightMaterialScheme, darkMaterialScheme, uiStyle, amoledDarkTheme, liquidGlassEnabled,
         )
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1219,11 +1256,14 @@ fun PureBiliBiliTheme(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val effectiveThemeRoleOverrides = remember(md3ColorSource, themeRoleOverrides, uiStyle, baseThemeRoleOverrides, md3CustomColorHex, effectiveSeedPaletteStyle) {
         // Extended palettes own all generated roles. Saved advanced edits remain
         // available when returning to Standard; no seed/primary rewrite in this mode.
         val effective = resolveEffectiveThemeRoleOverrides(md3ColorSource, themeRoleOverrides)
             .let { if (effectiveSeedPaletteStyle.enabled) it.copy(enabled = false) else it }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1237,12 +1277,15 @@ fun PureBiliBiliTheme(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         if (effective.enabled) {
             enableThemeRoleOverrides(effective, baseThemeRoleOverrides, md3CustomColorHex)
         } else effective
     }
     val resolvedLightMaterialScheme = remember(
         lightMaterialScheme, effectiveThemeRoleOverrides, colorStyle, colorSpec, uiStyle,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1262,11 +1305,14 @@ fun PureBiliBiliTheme(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         liquidGlassEnabled, md3ColorSource, customPrimaryColor, colorContrast, effectiveSeedPaletteStyle,
     ) {
         resolveConfiguredMaterialScheme(
             lightMaterialScheme, effectiveThemeRoleOverrides, false, colorStyle, colorSpec,
             colorContrast, effectiveSeedPaletteStyle, md3ColorSource, customPrimaryColor, liquidGlassEnabled, uiStyle,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1280,10 +1326,13 @@ fun PureBiliBiliTheme(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
     val resolvedDarkMaterialScheme = remember(
         darkMaterialScheme, effectiveThemeRoleOverrides, colorStyle, colorSpec, uiStyle,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1306,6 +1355,8 @@ fun PureBiliBiliTheme(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         liquidGlassEnabled, md3ColorSource, customPrimaryColor, colorContrast, effectiveSeedPaletteStyle,
     ) {
         resolveConfiguredMaterialScheme(
@@ -1314,6 +1365,7 @@ fun PureBiliBiliTheme(
         )
     }
     val preserveGeneratedPalette = effectiveSeedPaletteStyle.enabled
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1327,6 +1379,8 @@ fun PureBiliBiliTheme(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val lightEndpointPalette = remember(
         resolvedLightMaterialScheme, uiStyle, md3ColorSource, amoledDarkTheme,
         wallpaperPaletteOverrides, customPrimaryColor, effectiveThemeRoleOverrides, liquidGlassEnabled, preserveGeneratedPalette,
@@ -1394,6 +1448,7 @@ fun PureBiliBiliTheme(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (!view.isInEditMode) {
 =======
     if (syncSystemBars && !view.isInEditMode) {
@@ -1407,6 +1462,9 @@ fun PureBiliBiliTheme(
 =======
     if (syncSystemBars && !view.isInEditMode) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    if (syncSystemBars && !view.isInEditMode) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         // Apply only when the brightness boundary changes. Reapplying on every color
         // frame would overwrite player/immersive pages that own their system-bar style.
         LaunchedEffect(view, themeDefaultLightBars) {

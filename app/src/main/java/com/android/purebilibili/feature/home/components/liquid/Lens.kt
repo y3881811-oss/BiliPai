@@ -7,6 +7,7 @@ import com.android.purebilibili.core.ui.effect.lens as sharedLens
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -19,6 +20,9 @@ import com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier
 =======
 import com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import top.yukonga.miuix.kmp.blur.BackdropEffectScope
 
 /** Keep app callers on the same shared Kyant lens as design-system value controls. */
@@ -33,6 +37,7 @@ fun BackdropEffectScope.lens(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ) = sharedLens(
     refractionHeight, refractionAmount, depthEffect, chromaticAberration, chromaticEdgeBand,
     chromaticBandHorizontal = chromaticBandHorizontal,
@@ -43,6 +48,8 @@ fun BackdropEffectScope.lens(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     qualityTier: GlassQualityTier? = null,
     preferFastDispersion: Boolean = false,
 ) = sharedLens(
@@ -53,6 +60,7 @@ fun BackdropEffectScope.lens(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -60,4 +68,6 @@ fun BackdropEffectScope.lens(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 )

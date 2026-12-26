@@ -10,6 +10,7 @@ internal class HomeFeedNavigationCallbacks(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val onVideoClick: (HomeVideoClickRequest) -> Unit,
 =======
     val onVideoClick: (HomeVideoClickRequest, onNavigationCommitted: (() -> Unit)?) -> Unit,
@@ -26,6 +27,9 @@ internal class HomeFeedNavigationCallbacks(
 =======
     val onVideoClick: (HomeVideoClickRequest, onNavigationCommitted: (() -> Unit)?) -> Unit,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val onVideoClick: (HomeVideoClickRequest, onNavigationCommitted: (() -> Unit)?) -> Unit,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val onUpClick: (Long) -> Unit,
     val onLiveClick: (Long, String, String) -> Unit,
 )
@@ -33,6 +37,7 @@ internal class HomeFeedNavigationCallbacks(
 /** 宿主导航状态更新只替换调用目标，不为整批首页卡片创建新的回调身份。 */
 @Composable
 internal fun rememberHomeFeedNavigationCallbacks(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -54,6 +59,9 @@ internal fun rememberHomeFeedNavigationCallbacks(
 =======
     onVideoClick: (HomeVideoClickRequest, onNavigationCommitted: (() -> Unit)?) -> Unit,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    onVideoClick: (HomeVideoClickRequest, onNavigationCommitted: (() -> Unit)?) -> Unit,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onUpClick: (Long) -> Unit,
     onLiveClick: (Long, String, String) -> Unit,
 ): HomeFeedNavigationCallbacks {
@@ -62,6 +70,7 @@ internal fun rememberHomeFeedNavigationCallbacks(
     val live = rememberUpdatedState(onLiveClick)
     return remember(video, up, live) {
         HomeFeedNavigationCallbacks(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -83,6 +92,9 @@ internal fun rememberHomeFeedNavigationCallbacks(
 =======
             onVideoClick = { request, onNavigationCommitted -> video.value(request, onNavigationCommitted) },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            onVideoClick = { request, onNavigationCommitted -> video.value(request, onNavigationCommitted) },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             onUpClick = { mid -> up.value(mid) },
             onLiveClick = { roomId, title, uname -> live.value(roomId, title, uname) },
         )

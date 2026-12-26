@@ -4,6 +4,7 @@ package com.android.purebilibili.feature.video.screen
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.animation.core.Animatable
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -16,6 +17,9 @@ import androidx.compose.animation.core.Animatable
 =======
 import androidx.compose.animation.core.Animatable
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.animation.core.Animatable
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.runtime.BroadcastFrameClock
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshots.Snapshot
@@ -61,6 +65,7 @@ class VideoDetailEntryWorkHandoffTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -68,6 +73,8 @@ class VideoDetailEntryWorkHandoffTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun firstFrameFadeDoesNotRunBehindAnUndrawnPlayer() = runTest {
         for (reduceMotion in listOf(false, true)) {
             val ready = mutableStateOf(false)
@@ -98,6 +105,7 @@ class VideoDetailEntryWorkHandoffTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -105,6 +113,8 @@ class VideoDetailEntryWorkHandoffTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun frameCallbacksCannotReleaseWorkBeforeThePreviousLayout() = runTest {
         val clock = BroadcastFrameClock()
         val bodyPlaced = mutableStateOf(false)
@@ -136,6 +146,7 @@ class VideoDetailEntryWorkHandoffTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         advanceFrames()
 =======
         assertTrue(events.isEmpty())
@@ -157,6 +168,11 @@ class VideoDetailEntryWorkHandoffTest {
         clock.sendFrame(++timestamp)
         runCurrent()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        assertTrue(events.isEmpty())
+        clock.sendFrame(++timestamp)
+        runCurrent()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertEquals(listOf("playback"), events)
 
         advanceFrames()
@@ -379,4 +395,41 @@ class VideoDetailEntryWorkHandoffTest {
             ),
         )
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun mountedCompanionHostSkipsOpeningPreviewAndRePrepareOnInPageVideoSwitch() {
+        // Fresh entry with no reused or prepared player shows the opening preview and prepares a player.
+        kotlin.test.assertTrue(
+            shouldShowVideoDetailOpeningPreview(
+                hasMountedStateHolder = false,
+                reuseAtEntry = false,
+                hasPreparedPlayer = false,
+            ),
+        )
+        kotlin.test.assertFalse(
+            shouldSkipVideoDetailEntryPlayerPrepare(
+                hasMountedStateHolder = false,
+                reuseAtEntry = false,
+            ),
+        )
+
+        // Once StateHolder is mounted (e.g., tablet split-screen companion pane), switching to a new bvid
+        // must keep StateHolder mounted without falling back to VideoDetailOpeningPreview or creating a new ExoPlayer.
+        kotlin.test.assertFalse(
+            shouldShowVideoDetailOpeningPreview(
+                hasMountedStateHolder = true,
+                reuseAtEntry = false,
+                hasPreparedPlayer = false,
+            ),
+        )
+        kotlin.test.assertTrue(
+            shouldSkipVideoDetailEntryPlayerPrepare(
+                hasMountedStateHolder = true,
+                reuseAtEntry = false,
+            ),
+        )
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

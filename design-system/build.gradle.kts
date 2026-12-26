@@ -73,12 +73,16 @@ dependencies {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     testImplementation(libs.junit)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
     testImplementation(libs.junit)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    testImplementation(libs.junit)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.2")
     testRuntimeOnly("org.junit.vintage:junit-vintage-engine:5.10.2")

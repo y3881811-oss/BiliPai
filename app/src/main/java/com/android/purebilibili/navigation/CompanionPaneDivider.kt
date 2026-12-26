@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.offset
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.layout.padding
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -32,6 +33,9 @@ import androidx.compose.foundation.layout.padding
 =======
 import androidx.compose.foundation.layout.padding
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.foundation.layout.padding
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemGestures
 import androidx.compose.foundation.layout.width
@@ -46,6 +50,7 @@ import androidx.compose.ui.geometry.Offset
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.geometry.Size
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -58,6 +63,9 @@ import androidx.compose.ui.geometry.Size
 =======
 import androidx.compose.ui.geometry.Size
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.ui.geometry.Size
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -71,6 +79,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import com.android.purebilibili.core.ui.components.AppText
@@ -87,6 +96,10 @@ import com.android.purebilibili.core.ui.components.AppText
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import com.android.purebilibili.core.ui.components.AppText
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import com.android.purebilibili.core.ui.components.AppText
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -150,6 +163,7 @@ internal fun CompanionPaneDivider(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     Box(modifier = modifier.fillMaxSize()) {
         Box(
             Modifier
@@ -165,6 +179,8 @@ internal fun CompanionPaneDivider(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val dragPreviewZone = state.dragPreviewZone()
     val scrimColor = MaterialTheme.colorScheme.scrim.copy(alpha = 0.24f)
     val accentLineColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.72f)
@@ -253,6 +269,7 @@ internal fun CompanionPaneDivider(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -260,6 +277,8 @@ internal fun CompanionPaneDivider(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         Box(
             modifier = Modifier
                 .align(Alignment.CenterStart)
@@ -310,6 +329,7 @@ internal fun CompanionPaneDivider(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     detectHorizontalDragGestures(
                         onDragStart = {
                             haptic(com.android.purebilibili.core.util.HapticType.LIGHT)
@@ -325,6 +345,8 @@ internal fun CompanionPaneDivider(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     val velocityTracker = VelocityTracker()
                     var cumulativeX = 0f
                     var lastDragZone: CompanionPaneDragZone? = null
@@ -344,6 +366,7 @@ internal fun CompanionPaneDivider(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -351,10 +374,13 @@ internal fun CompanionPaneDivider(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             if (state.mode != previousMode) {
                                 haptic(com.android.purebilibili.core.util.HapticType.MEDIUM)
                             }
                         },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -370,6 +396,8 @@ internal fun CompanionPaneDivider(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         onDragCancel = {
                             lastDragZone = null
                             state.cancelDrag()
@@ -387,6 +415,7 @@ internal fun CompanionPaneDivider(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -394,6 +423,8 @@ internal fun CompanionPaneDivider(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     }
                 }
                 .clickable(onClickLabel = restore) {

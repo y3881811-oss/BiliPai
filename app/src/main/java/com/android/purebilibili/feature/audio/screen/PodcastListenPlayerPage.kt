@@ -1,5 +1,9 @@
 package com.android.purebilibili.feature.audio.screen
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import android.view.LayoutInflater
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -1179,7 +1183,11 @@ private fun PodcastCreatorAndTitleSection(
                         else -> R.string.w9u_podcast_follow
                     }
                 )
+<<<<<<< HEAD
                 val followShape = AppShapes.container(ContainerLevel.Pill)
+=======
+                val followShape = AppShapes.container(ContainerLevel.Pill).withGlassCorners(glassEnabled)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val useGlass = glassEnabled && miuixBackdrop != null
                 val containerColor = if (isFollowed) {
                     MusicContentColor.copy(alpha = 0.12f)
@@ -1372,7 +1380,11 @@ private fun PodcastEngagementSpeedRow(
             )
         }
 
+<<<<<<< HEAD
         val speedShape = AppShapes.container(ContainerLevel.Pill)
+=======
+        val speedShape = AppShapes.container(ContainerLevel.Pill).withGlassCorners(glassEnabled)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val useGlass = glassEnabled && miuixBackdrop != null
         val speedSurfaceColor = MusicContentColor.copy(alpha = 0.14f)
         var speedMenuExpanded by remember { mutableStateOf(false) }

@@ -3,6 +3,7 @@ package com.android.purebilibili.feature.web
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.isBilibiliHost
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -12,6 +13,9 @@ import com.android.purebilibili.core.util.isBilibiliHost
 =======
 import com.android.purebilibili.core.util.isBilibiliHost
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.util.isBilibiliHost
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import java.net.URI
 
 internal const val ANNUAL_REPORT_INVITE = "annual_report_2026"
@@ -32,11 +36,14 @@ internal fun isAnnualReportUrl(url: String): Boolean {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun isAnnualReportChildUrl(url: String): Boolean {
     val uri = runCatching { URI(url) }.getOrNull() ?: return false
     return uri.scheme.equals("https", true) && isBilibiliHost(uri.host) &&
@@ -45,11 +52,14 @@ internal fun isAnnualReportChildUrl(url: String): Boolean {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun reportSessionMatches(
     expectedMid: Long, expectedGeneration: Long, currentMid: Long?, currentGeneration: Long,
 ): Boolean = expectedMid > 0 && expectedMid == currentMid && expectedGeneration == currentGeneration
@@ -66,6 +76,7 @@ internal fun annualReportDocument(): String = """
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <iframe title="Bilibili 2026" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms"
 =======
     <iframe title="Bilibili 2026" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
@@ -76,6 +87,9 @@ internal fun annualReportDocument(): String = """
 =======
     <iframe title="Bilibili 2026" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    <iframe title="Bilibili 2026" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         src="${ANNUAL_REPORT_URL.replace("&", "&amp;")}"></iframe>
     </body></html>
 """.trimIndent()

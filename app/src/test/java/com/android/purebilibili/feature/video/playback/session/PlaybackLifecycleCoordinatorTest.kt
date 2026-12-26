@@ -207,6 +207,44 @@ class PlaybackLifecycleCoordinatorTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun pauseDecision_refreshesForegroundBinding_whenBackgroundAudioContinuesWithoutLeaveHint() {
+        val videoBackground = resolvePlaybackPauseDecision(
+            isMiniMode = false,
+            isPip = false,
+            isInAudioMode = false,
+            isBackgroundAudio = true,
+            wasPlaybackActive = true,
+            hasRecentUserLeaveHint = false,
+        )
+        assertTrue(videoBackground.shouldContinuePlayback)
+        assertTrue(videoBackground.shouldRefreshForegroundBinding)
+
+        val idleBackground = resolvePlaybackPauseDecision(
+            isMiniMode = false,
+            isPip = false,
+            isInAudioMode = false,
+            isBackgroundAudio = true,
+            wasPlaybackActive = false,
+            hasRecentUserLeaveHint = false,
+        )
+        assertFalse(idleBackground.shouldRefreshForegroundBinding)
+
+        val pausedVideo = resolvePlaybackPauseDecision(
+            isMiniMode = false,
+            isPip = false,
+            isInAudioMode = false,
+            isBackgroundAudio = false,
+            wasPlaybackActive = true,
+            hasRecentUserLeaveHint = false,
+        )
+        assertTrue(pausedVideo.shouldPausePlayback)
+        assertFalse(pausedVideo.shouldRefreshForegroundBinding)
+    }
+
+    @Test
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun resumeDecision_doesNotResumeWhenNavigationLeaveWasMarked() {
         val decision = resolvePlaybackResumeDecision(
             wasPlaybackActive = true,

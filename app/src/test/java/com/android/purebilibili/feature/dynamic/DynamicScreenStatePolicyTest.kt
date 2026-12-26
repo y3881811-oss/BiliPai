@@ -408,6 +408,7 @@ class DynamicScreenStatePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             selfFace = "https://i0.hdslb.com/bfs/face/current.jpg"
 =======
             selfFace = "https://i0.hdslb.com/bfs/face/current.jpg",
@@ -429,6 +430,11 @@ class DynamicScreenStatePolicyTest {
             hiddenUserIds = emptySet(),
             showHidden = false,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            selfFace = "https://i0.hdslb.com/bfs/face/current.jpg",
+            hiddenUserIds = emptySet(),
+            showHidden = false,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
 
         assertEquals(listOf(DYNAMIC_UP_PANEL_ALL_UID, 22L, 11L), panel.map { it.uid })
@@ -446,6 +452,7 @@ class DynamicScreenStatePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -453,6 +460,8 @@ class DynamicScreenStatePolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun `self has a hide action but only ordinary authors can be pinned`() {
         val all = resolveDynamicUpPanelMenu(DYNAMIC_UP_PANEL_ALL_UID, selfUid = 22L)
         val self = resolveDynamicUpPanelMenu(22L, selfUid = 22L)
@@ -512,6 +521,7 @@ class DynamicScreenStatePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -519,6 +529,8 @@ class DynamicScreenStatePolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun `clicking the all shortcut clears the selected user`() {
         assertNull(
             resolveDynamicSelectedUserIdAfterClick(
@@ -1127,6 +1139,7 @@ class DynamicScreenStatePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             serverMids = setOf(101L, 102L),
 =======
             serverUpdates = mapOf(101L to true, 102L to true, 202L to false),
@@ -1140,6 +1153,9 @@ class DynamicScreenStatePolicyTest {
 =======
             serverUpdates = mapOf(101L to true, 102L to true, 202L to false),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            serverUpdates = mapOf(101L to true, 102L to true, 202L to false),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             dismissedMids = setOf(101L, 202L),
         )
         assertEquals(setOf(102L), visible1)
@@ -1147,6 +1163,7 @@ class DynamicScreenStatePolicyTest {
 
         // 当 202 后续再发新动态时，由于此前已回收，应重新显示红点。
         val (visible2, retained2) = reconcileDynamicUplistUpdateMids(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1164,11 +1181,15 @@ class DynamicScreenStatePolicyTest {
 =======
             serverUpdates = mapOf(101L to true, 202L to true),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            serverUpdates = mapOf(101L to true, 202L to true),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             dismissedMids = retained1,
         )
         assertEquals(setOf(202L), visible2)
         assertEquals(setOf(101L), retained2)
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1182,6 +1203,8 @@ class DynamicScreenStatePolicyTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     @Test
     fun `pinned posts and earlier pages cannot replace the newest post per author`() {
@@ -1363,6 +1386,48 @@ class DynamicScreenStatePolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun `clearing red dot keeps avatar order unless red dot sink is enabled`() {
+        val users = listOf(
+            buildSidebarUser(11L, name = "a", lastActiveTs = 10L),
+            buildSidebarUser(22L, name = "b", lastActiveTs = 20L),
+            buildSidebarUser(33L, name = "c", lastActiveTs = 30L),
+        )
+        val initialAnchors = setOf(11L, 22L)
+        val anchorsKeep = resolveSortAnchorUpdateMidsAfterClear(
+            currentAnchors = initialAnchors,
+            clearedMid = 11L,
+            sinkOnClear = false,
+        )
+        val orderKeep = sortDynamicFollowedUsers(
+            users = users,
+            pinnedUserIds = emptySet(),
+            hiddenUserIds = emptySet(),
+            showHidden = true,
+            sortUpdateMids = anchorsKeep,
+            sortMode = com.android.purebilibili.core.store.home.DynamicUpListSortMode.UPDATES_FIRST,
+        ).map { it.uid }
+        assertEquals(listOf(22L, 11L, 33L), orderKeep)
+
+        val anchorsSink = resolveSortAnchorUpdateMidsAfterClear(
+            currentAnchors = initialAnchors,
+            clearedMid = 11L,
+            sinkOnClear = true,
+        )
+        val orderSink = sortDynamicFollowedUsers(
+            users = users,
+            pinnedUserIds = emptySet(),
+            hiddenUserIds = emptySet(),
+            showHidden = true,
+            sortUpdateMids = anchorsSink,
+            sortMode = com.android.purebilibili.core.store.home.DynamicUpListSortMode.UPDATES_FIRST,
+        ).map { it.uid }
+        assertEquals(listOf(22L, 33L, 11L), orderSink)
+    }
+
+    @Test
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun `seen post cap keeps the newest authors only`() {
         val seen = (1L..(DYNAMIC_UPLIST_SEEN_POSTS_MAX + 10)).associateWith { mid ->
             DynamicPostMark(mid.toString(), mid * 10L)
@@ -1390,6 +1455,7 @@ private fun buildSidebarUser(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1397,6 +1463,8 @@ private fun buildSidebarUser(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 private fun buildDynamicItem(
     id: String,
     authorMid: Long = 0L,

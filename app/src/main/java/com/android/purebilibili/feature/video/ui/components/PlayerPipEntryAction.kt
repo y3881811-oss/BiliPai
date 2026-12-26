@@ -15,8 +15,15 @@ internal val LocalPlayerPipEntryAction = staticCompositionLocalOf {
 internal fun resolvePlayerPipEntryAction(
     mode: SettingsManager.MiniPlayerMode,
     systemPipSupported: Boolean,
+<<<<<<< HEAD
 ): PlayerPipEntryAction {
     return if (systemPipSupported && mode.supportsSystemPip) {
+=======
+    stopPlaybackOnExit: Boolean = false,
+    backgroundPlaybackEnabled: Boolean = true,
+): PlayerPipEntryAction {
+    return if (!stopPlaybackOnExit && backgroundPlaybackEnabled && systemPipSupported && mode.supportsSystemPip) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         PlayerPipEntryAction.SystemPip
     } else {
         PlayerPipEntryAction.InAppMini

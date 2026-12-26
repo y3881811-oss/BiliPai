@@ -202,10 +202,14 @@ internal fun AppTimedSlideSheet(
                     }
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppStatusPillHost()
 =======
                 AppStatusPillHost(enabled = !closing && visible)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppStatusPillHost(enabled = !closing && visible)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
         }
     }

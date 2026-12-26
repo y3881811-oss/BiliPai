@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.layer.GraphicsLayer
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.platform.LocalDensity
 =======
 import androidx.compose.ui.layout.onSizeChanged
@@ -44,6 +45,11 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntSize
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntSize
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.motion.AppMotionEasing
 import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
 import com.android.purebilibili.core.ui.LocalSystemReduceMotion
@@ -74,6 +80,7 @@ internal fun Modifier.videoCardLandingFeedback(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     layer: GraphicsLayer,
 =======
     layer: GraphicsLayer?,
@@ -87,6 +94,9 @@ internal fun Modifier.videoCardLandingFeedback(
 =======
     layer: GraphicsLayer?,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    layer: GraphicsLayer?,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     bvid: String,
     sourceRoute: String?,
     enabled: Boolean,
@@ -109,6 +119,7 @@ internal fun Modifier.videoCardLandingFeedback(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     // Animate physical edge travel, not a fixed percentage: wide cards must not visibly
     // shrink more than feed tiles. Read animated values only in the graphics layer.
     val edgeCompression = remember(layer, bvid, sourceRoute, density) { Animatable(0f, 0.015f) }
@@ -122,6 +133,8 @@ internal fun Modifier.videoCardLandingFeedback(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val latestLayer = rememberUpdatedState(layer)
     val measuredSize = remember(bvid, sourceRoute) { arrayOf(IntSize.Zero) }
     // Animate physical edge travel, not a fixed percentage: wide cards must not visibly
@@ -135,6 +148,7 @@ internal fun Modifier.videoCardLandingFeedback(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -142,11 +156,14 @@ internal fun Modifier.videoCardLandingFeedback(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     var handledEvent by remember { mutableStateOf<VideoCardLandingEvent?>(null) }
     // 动画放在收集器外启动：collectLatest 对每条新发射都会取消上一段处理，
     // Returning→Idle 的同事件发射会打断提前起跑的压缩弹簧。
     val feedbackScope = rememberCoroutineScope()
     var feedbackAnimationJob by remember { mutableStateOf<Job?>(null) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -164,6 +181,9 @@ internal fun Modifier.videoCardLandingFeedback(
 =======
     LaunchedEffect(bvid, sourceRoute, density, motionEnabled, landingFeedback) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    LaunchedEffect(bvid, sourceRoute, density, motionEnabled, landingFeedback) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         feedbackAnimationJob?.cancel()
         feedbackAnimationJob = null
         edgeCompression.snapTo(0f)
@@ -200,6 +220,7 @@ internal fun Modifier.videoCardLandingFeedback(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             // Returning 期间事件已在 morph 末段发布：压缩弹簧提前起跑，峰位正好压住
             // 落位尾巴；飞行壳未卸层时列表卡被盖住，图形层仍按 Idle 门控渲染 1x。
 =======
@@ -218,12 +239,17 @@ internal fun Modifier.videoCardLandingFeedback(
             // Returning 期间事件已在 morph 末段发布：列表卡先以压缩状态接手，
             // 飞行壳卸层时直接向外释放；图形层仍按 Idle 门控，避免影响冻结来源像素。
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            // Returning 期间事件已在 morph 末段发布：列表卡先以压缩状态接手，
+            // 飞行壳卸层时直接向外释放；图形层仍按 Idle 门控，避免影响冻结来源像素。
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             if (readyFrame.first != VideoCardTransitionExposure.Idle &&
                 readyFrame.first != VideoCardTransitionExposure.Returning
             ) {
                 return@collectLatest
             }
             var compressionDp = 0f
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -241,6 +267,8 @@ internal fun Modifier.videoCardLandingFeedback(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             var cardWidthPx = 0f
             var cardHeightPx = 0f
             // A recreated card may receive the event before its native layer's first draw.
@@ -257,6 +285,7 @@ internal fun Modifier.videoCardLandingFeedback(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -264,6 +293,8 @@ internal fun Modifier.videoCardLandingFeedback(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     density = density,
                     sourceLayout = event.sourceLayout,
                 )
@@ -274,6 +305,7 @@ internal fun Modifier.videoCardLandingFeedback(
                 handledEvent = event
                 val motion = resolveVideoCardLandingMotion(event.sourceLayout)
                 val releaseDp = resolveVideoCardLandingReleaseDp(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -294,6 +326,8 @@ internal fun Modifier.videoCardLandingFeedback(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     widthPx = cardWidthPx,
                     heightPx = cardHeightPx,
                     density = density,
@@ -311,6 +345,7 @@ internal fun Modifier.videoCardLandingFeedback(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -318,6 +353,8 @@ internal fun Modifier.videoCardLandingFeedback(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     edgeRelease.snapTo(0f)
                     coroutineScope {
                         launch {
@@ -328,6 +365,7 @@ internal fun Modifier.videoCardLandingFeedback(
                                     stiffness = motion.stiffness,
                                     visibilityThreshold = 0.015f,
                                 ),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -346,6 +384,9 @@ internal fun Modifier.videoCardLandingFeedback(
 =======
                                 initialVelocity = 0f,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                initialVelocity = 0f,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             )
                         }
                         launch {
@@ -363,6 +404,7 @@ internal fun Modifier.videoCardLandingFeedback(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     return graphicsLayer {
 =======
     return onSizeChanged { measuredSize[0] = it }.graphicsLayer {
@@ -376,6 +418,9 @@ internal fun Modifier.videoCardLandingFeedback(
 =======
     return onSizeChanged { measuredSize[0] = it }.graphicsLayer {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    return onSizeChanged { measuredSize[0] = it }.graphicsLayer {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         // Deferred read: no frame-rate recomposition, layout resizing, or anchor movement.
         val state = background.value
         val value = if (motionEnabled && state.motionTierProvider() == MotionTier.Normal &&
@@ -392,6 +437,7 @@ internal fun Modifier.videoCardLandingFeedback(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             maxCompressionScale = VIDEO_CARD_LANDING_HANDOFF_MAX_SCALE,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -404,6 +450,9 @@ internal fun Modifier.videoCardLandingFeedback(
 =======
             maxCompressionScale = VIDEO_CARD_LANDING_HANDOFF_MAX_SCALE,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            maxCompressionScale = VIDEO_CARD_LANDING_HANDOFF_MAX_SCALE,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         ) else 1f
         scaleX = value
         scaleY = value

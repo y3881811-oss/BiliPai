@@ -749,20 +749,44 @@ object CommentGrpcRepository {
         return ReplyRichTextOpus(opusId = opusId, oid = oid)
     }
 
+<<<<<<< HEAD
     private fun parsePicture(bytes: ByteArray): ReplyPicture {
+=======
+    internal fun parsePicture(bytes: ByteArray): ReplyPicture {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         var src = ""
         var width = 0
         var height = 0
         var size = 0f
+<<<<<<< HEAD
+=======
+        var topRightIcon = ""
+        var playGifThumbnail = false
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         ProtoWire.parseFields(bytes).forEach { field ->
             when (field.number) {
                 1 -> src = ProtoWire.stringValue(field)
                 2 -> width = ProtoWire.doubleValue(field).toInt()
                 3 -> height = ProtoWire.doubleValue(field).toInt()
                 4 -> size = ProtoWire.doubleValue(field).toFloat()
+<<<<<<< HEAD
             }
         }
         return ReplyPicture(imgSrc = src, imgWidth = width, imgHeight = height, imgSize = size)
+=======
+                5 -> topRightIcon = ProtoWire.stringValue(field)
+                6 -> playGifThumbnail = field.varint != 0L
+            }
+        }
+        return ReplyPicture(
+            imgSrc = src,
+            imgWidth = width,
+            imgHeight = height,
+            imgSize = size,
+            topRightIcon = topRightIcon,
+            playGifThumbnail = playGifThumbnail,
+        )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     private fun parseReplyControl(bytes: ByteArray): GrpcReplyControl {

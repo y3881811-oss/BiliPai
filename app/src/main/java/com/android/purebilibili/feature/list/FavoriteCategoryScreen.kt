@@ -1044,7 +1044,11 @@ private fun FavoriteGenericCategoryCard(
     } else null
     PersonalMediaCardFrame(
         modifier = modifier.then(container?.modifier ?: Modifier),
+<<<<<<< HEAD
         coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio(),
+=======
+        coverAspectRatio = com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio(),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         horizontalCoverMaxWidthDp = com.android.purebilibili.feature.home.components.cards.WIDE_LIST_COVER_MAX_WIDTH_DP,
         selected = selected,
         headlineContent = {
@@ -1078,6 +1082,7 @@ private fun FavoriteGenericCategoryCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 contentScale = ContentScale.Crop,
 =======
                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(
@@ -1099,6 +1104,11 @@ private fun FavoriteGenericCategoryCard(
                     com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
                 ),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(
+                    com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio()
+                ),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 modifier = Modifier.fillMaxSize(),
             )
         },

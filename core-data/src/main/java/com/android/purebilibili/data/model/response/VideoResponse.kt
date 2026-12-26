@@ -49,14 +49,37 @@ data class PlayUrlData(
     val aiAudio: AiAudioInfo? = null,
     // 校验响应可能只有此字段，不包含播放地址；不得按普通空流逐档重试。
     @SerialName("v_voucher")
+<<<<<<< HEAD
     val vVoucher: String? = null
+=======
+    val vVoucher: String? = null,
+    val event: PlayUrlEvent? = null
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ) {
     //  PiliPala 风格：提供便捷的访问方法
     val accept_quality: List<Int> get() = acceptQuality
     val accept_description: List<String> get() = acceptDescription
+<<<<<<< HEAD
 }
 
 @Serializable
+=======
+    val vibrationFileUrl: String?
+        get() = event?.shake?.file?.trim()?.takeIf { it.isNotEmpty() }
+}
+
+@Serializable
+data class PlayUrlEvent(
+    val shake: PlayUrlShake? = null
+)
+
+@Serializable
+data class PlayUrlShake(
+    val file: String? = null
+)
+
+@Serializable
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 data class AiAudioInfo(
     val title: String = "",
     val items: List<AiAudioItem> = emptyList()

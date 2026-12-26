@@ -124,6 +124,7 @@ fun ForwardedContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val openOrigDynamic = remember(origDynamicId, orig, onDynamicDetailClick) {
         {
             if (origDynamicId.isNotEmpty()) {
@@ -134,6 +135,8 @@ fun ForwardedContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val origLiveAction = remember(orig) {
         resolveDynamicCardPrimaryAction(orig) as? DynamicCardPrimaryAction.OpenLive
     }
@@ -145,6 +148,7 @@ fun ForwardedContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -152,6 +156,8 @@ fun ForwardedContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 com.android.purebilibili.data.repository.DynamicRepository.rememberDynamicDetailSeed(orig)
                 onDynamicDetailClick?.invoke(origDynamicId)
             }
@@ -161,6 +167,7 @@ fun ForwardedContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val origContainerClickable = (origLiveAction != null && onLiveClick != null) ||
         (onDynamicDetailClick != null && origDynamicId.isNotEmpty())
@@ -177,11 +184,16 @@ fun ForwardedContent(
     val origContainerClickable = (origLiveAction != null && onLiveClick != null) ||
         (onDynamicDetailClick != null && origDynamicId.isNotEmpty())
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val origContainerClickable = (origLiveAction != null && onLiveClick != null) ||
+        (onDynamicDetailClick != null && origDynamicId.isNotEmpty())
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -209,6 +221,11 @@ fun ForwardedContent(
             .appActionClickable(
                 enabled = origContainerClickable,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            // Tap the forward card (not @ / video / images) → open live room or original dynamic.
+            .appActionClickable(
+                enabled = origContainerClickable,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onClick = openOrigDynamic
             )
             .padding(horizontal = AppSpacingTokens.Large - AppSpacingTokens.Micro / 2, vertical = AppSpacingTokens.Small)
@@ -247,6 +264,7 @@ fun ForwardedContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         content?.topic?.takeIf { it.name.isNotBlank() }?.let { topic ->
             DynamicTopicLabel(
                 topicName = topic.name,
@@ -273,6 +291,8 @@ fun ForwardedContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val preferredDesc = resolvePreferredDynamicDesc(
             primary = visibleDynamicDesc,
             fallback = visibleOpusSummaryDesc
@@ -292,6 +312,7 @@ fun ForwardedContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -299,6 +320,8 @@ fun ForwardedContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 modifier = Modifier.padding(bottom = AppSpacingTokens.Micro),
             )
         }
@@ -355,6 +378,7 @@ fun ForwardedContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val preferredDesc = resolvePreferredDynamicDesc(
             primary = visibleDynamicDesc,
             fallback = visibleOpusSummaryDesc
@@ -367,6 +391,8 @@ fun ForwardedContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val forwardedEmoteMap = remember(content?.desc, content?.major?.opus?.summary, preferredDesc) {
             buildMap {
                 putAll(collectDynamicEmojiUrlMap(content?.desc?.rich_text_nodes.orEmpty()))
@@ -374,6 +400,7 @@ fun ForwardedContent(
                 putAll(collectDynamicEmojiUrlMap(preferredDesc?.rich_text_nodes.orEmpty()))
             }
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -391,6 +418,9 @@ fun ForwardedContent(
 =======
         bodyDescForForwarded?.let { desc ->
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        bodyDescForForwarded?.let { desc ->
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             if (shouldRenderDynamicRichText(desc)) {
                 var bodyTextOverflow by remember(origDynamicId, desc, isDetail) { mutableStateOf(false) }
                 RichTextContent(
@@ -435,6 +465,7 @@ fun ForwardedContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 publishTs = author?.pub_ts ?: 0L,
                 cornerBadgeText = resolveDynamicArchiveBadgeLabel(archive),
 =======
@@ -453,6 +484,10 @@ fun ForwardedContent(
                 sourceIdentity = playableBvid ?: archive.bvid,
                 publishTs = author?.pub_ts ?: 0L,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                sourceIdentity = playableBvid ?: archive.bvid,
+                publishTs = author?.pub_ts ?: 0L,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onClick = { playableBvid?.let(onVideoClick) }
             )
             Spacer(modifier = Modifier.height(AppSpacingTokens.Small))
@@ -521,6 +556,7 @@ fun ForwardedContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     sourceIdentity = playableBvid ?: seasonArchive.bvid,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -533,6 +569,9 @@ fun ForwardedContent(
 =======
                     sourceIdentity = playableBvid ?: seasonArchive.bvid,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    sourceIdentity = playableBvid ?: seasonArchive.bvid,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     publishTs = author?.pub_ts ?: 0L,
                     isCollection = true,
                     collectionTitle = season.title,
@@ -544,6 +583,7 @@ fun ForwardedContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -551,6 +591,8 @@ fun ForwardedContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
         content?.major?.live_rcmd?.let { liveRcmd ->
             LiveCard(
@@ -623,6 +665,7 @@ fun ForwardedContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -630,6 +673,8 @@ fun ForwardedContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     previewState?.let { state ->

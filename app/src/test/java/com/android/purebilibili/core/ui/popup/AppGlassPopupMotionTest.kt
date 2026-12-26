@@ -16,6 +16,7 @@ class AppGlassPopupMotionTest {
     private val anchor = Rect(300f, 240f, 360f, 300f)
 
     @Test
+<<<<<<< HEAD
     fun outlineReusesGeometryAcrossMaterialChangesAndInvalidatesWhenBoundsMove() {
         val cache = PopupSurfaceOutlineCache()
         val frame = AppGlassPopupFrame(card, 24f, 1f, 1f, 0f)
@@ -43,6 +44,24 @@ class AppGlassPopupMotionTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    fun popupReusesGeometryAcrossMaterialChangesAndInvalidatesWhenBoundsMove() {
+        val cache = PopupSurfaceOutlineCache()
+        val frame = AppGlassPopupFrame(card, 24f, 1f, 1f, 0f)
+        val profile = cache.geometry(frame, Offset.Zero)
+        val materialChanged = frame.copy(
+            contentAlpha = 0.5f, contentBlur = 4f, materialProgress = 0.6f,
+        )
+        assertSame(profile, cache.geometry(materialChanged, Offset.Zero))
+        val moved = materialChanged.copy(rect = card.translate(Offset(10f, 0f)))
+        val movedOutline = cache.geometry(moved, Offset.Zero)
+        assertNotSame(profile, movedOutline)
+        assertEquals(moved.rect.left, movedOutline.body.left)
+        assertEquals(moved.rect.right, movedOutline.body.right)
+    }
+
+    @Test
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun gpuSdfMetaballLensSpecMapsQualityTiersAndSoftShadowCleanly() {
         val frame = AppGlassPopupFrame(
             rect = card,
@@ -69,6 +88,11 @@ class AppGlassPopupMotionTest {
             shouldDrawLens = true,
             qualityTier = com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier.T3_FULL,
         )
+<<<<<<< HEAD
+=======
+        assertEquals(fullSpec.primaryBounds, fullSpec.popupContour?.body)
+        assertEquals(fullSpec.sourceBounds, fullSpec.popupContour?.source)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         assertEquals(18f, fullSpec.smoothBlendPx, 0.001f)
         assertEquals(12f, fullSpec.refractionHeightPx, 0.001f)
         assertEquals(16f, fullSpec.refractionAmountPx, 0.001f)
@@ -100,6 +124,7 @@ class AppGlassPopupMotionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -107,6 +132,8 @@ class AppGlassPopupMotionTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun anchoredOpeningStartsAsACapsuleAtTheControl() {
         val frame = AppGlassPopupMotion.opening(0f, card, anchor, 24f)
         assertEquals(anchor.center, frame.rect.center)
@@ -261,6 +288,7 @@ class AppGlassPopupMotionTest {
     fun unionConnectsNearbySurfacesWithoutFillingADistantGap() {
         val frame = AppGlassPopupFrame(Rect(0f, 0f, 60f, 60f), 30f, 1f, 1f, 0f,
             sourceRect = Rect(70f, 0f, 130f, 60f), surfaceBlend = 28f)
+<<<<<<< HEAD
         assertTrue(popupSurfaceDistance(65f, 30f, frame) < 0f)
         assertTrue(popupSurfaceDistance(65f, -30f, frame) > 0f)
         val separated = frame.copy(sourceRect = Rect(140f, 0f, 200f, 60f))
@@ -268,6 +296,28 @@ class AppGlassPopupMotionTest {
         val translated = frame.copy(rect = frame.rect.translate(Offset(-200f, -80f)),
             sourceRect = frame.sourceRect!!.translate(Offset(-200f, -80f)))
         assertEquals(popupSurfaceDistance(65f, 30f, frame), popupSurfaceDistance(-135f, -50f, translated))
+=======
+        assertTrue(frame.popupContour(Offset.Zero).distance(65f, 30f) < 0f)
+        assertTrue(frame.popupContour(Offset.Zero).distance(65f, -30f) > 0f)
+        val separated = frame.copy(sourceRect = Rect(140f, 0f, 200f, 60f))
+        assertTrue(separated.popupContour(Offset.Zero).distance(100f, 30f) > 0f)
+        val translated = frame.copy(rect = frame.rect.translate(Offset(-200f, -80f)),
+            sourceRect = frame.sourceRect!!.translate(Offset(-200f, -80f)))
+        assertEquals(frame.popupContour(Offset.Zero).distance(65f, 30f), translated.popupContour(Offset.Zero).distance(-135f, -50f))
+    }
+
+    @Test
+    fun zeroBlendKeepsBothBodiesAndDetachingTheSourceRestoresTheSameCardEdge() {
+        val frame = AppGlassPopupFrame(card, 24f, 1f, 1f, 0f, sourceRect = anchor)
+        val cache = PopupSurfaceOutlineCache()
+        val pair = cache.geometry(frame, Offset.Zero)
+        assertTrue(pair.distance(anchor.center.x, anchor.center.y) < 0f)
+        assertTrue(pair.distance(anchor.center.x, 310f) > 0f)
+        val single = cache.geometry(frame.copy(sourceRect = null), Offset.Zero)
+        assertTrue(single.distance(anchor.center.x, anchor.center.y) > 0f)
+        assertEquals(pair.distance(66f, 328f), single.distance(66f, 328f), 0.001f)
+        assertEquals(0f, single.distance(card.center.x, card.top), 0.001f)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     @Test

@@ -162,6 +162,7 @@ fun TopControlBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     showUpperBar: Boolean = true,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -177,6 +178,9 @@ fun TopControlBar(
 =======
     showUpperBar: Boolean = true,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    showUpperBar: Boolean = true,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ) {
     val policy = resolveTopControlBarLayoutPolicy(
         isPortrait = isPortrait,
@@ -192,7 +196,16 @@ fun TopControlBar(
     fun visibleCount(kind: com.android.purebilibili.core.store.FullscreenActionCount, value: Long?): Long? =
         value.takeIf { showCounts && kind in visibleCounts }
     fun showTopItem(item: com.android.purebilibili.core.store.FullscreenTopBarItem): Boolean =
+<<<<<<< HEAD
         !isFullscreen || isPortrait || item in visibleTopBarItems
+=======
+        shouldShowFullscreenTopBarItem(
+            isFullscreen = isFullscreen,
+            simplifiedPortrait = simplifiedPortrait,
+            item = item,
+            visibleTopBarItems = visibleTopBarItems,
+        )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val context = LocalContext.current
     val pipEntryAction = LocalPlayerPipEntryAction.current
     val pipButtonLabel = stringResource(
@@ -251,6 +264,7 @@ fun TopControlBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val tabletopLowerTop = com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp.current
         ?: tabletopUpperHeight
@@ -271,6 +285,10 @@ fun TopControlBar(
     val tabletopLowerTop = com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp.current
         ?: tabletopUpperHeight
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val tabletopLowerTop = com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp.current
+        ?: tabletopUpperHeight
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val relocateSecondaryToTabletopLower = isFullscreen && !simplifiedPortrait && tabletopUpperHeight != null
     val showCommentBtn = onCommentClick != null &&
         showTopItem(com.android.purebilibili.core.store.FullscreenTopBarItem.COMMENT)
@@ -605,6 +623,7 @@ fun TopControlBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 topBarContent(Modifier.align(Alignment.TopCenter))
                 if (hasSecondaryActionRow) {
                     // 悬停全屏将次级互动快捷栏下沉到下半屏顶部，避免压住上半屏视频画面。
@@ -617,6 +636,8 @@ fun TopControlBar(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 androidx.compose.animation.AnimatedVisibility(
                     visible = showUpperBar,
                     enter = androidx.compose.animation.fadeIn(OverlayChromeFadeSpec),
@@ -631,6 +652,7 @@ fun TopControlBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -640,10 +662,13 @@ fun TopControlBar(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     Box(
                         modifier = Modifier
                             .align(Alignment.TopCenter)
                             .fillMaxWidth()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -665,6 +690,9 @@ fun TopControlBar(
 =======
                             .padding(top = (tabletopLowerTop ?: tabletopUpperHeight) + 12.dp)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            .padding(top = (tabletopLowerTop ?: tabletopUpperHeight) + 12.dp)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             .windowInsetsPadding(playerControlHorizontalInsets(isFullscreen, isPortrait)),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -688,6 +716,7 @@ internal fun PortraitPlayerAuthorRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     authorMid: Long = 0L,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -700,6 +729,9 @@ internal fun PortraitPlayerAuthorRow(
 =======
     authorMid: Long = 0L,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    authorMid: Long = 0L,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     isFollowing: Boolean,
     followStatusKnown: Boolean,
     onFollowClick: () -> Unit,
@@ -709,6 +741,7 @@ internal fun PortraitPlayerAuthorRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onOpenLiveRoom: ((String) -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -721,6 +754,9 @@ internal fun PortraitPlayerAuthorRow(
 =======
     onOpenLiveRoom: ((String) -> Unit)? = null,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    onOpenLiveRoom: ((String) -> Unit)? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ) {
     val followAction = rememberFollowActionWithConfirmation(
         targetKey = authorKey,
@@ -775,6 +811,7 @@ internal fun PortraitPlayerAuthorRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -782,6 +819,8 @@ internal fun PortraitPlayerAuthorRow(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         if (authorMid > 0L) {
             com.android.purebilibili.feature.video.ui.section.VideoOwnerLiveBadge(
                 ownerMid = authorMid,
@@ -792,6 +831,7 @@ internal fun PortraitPlayerAuthorRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -799,6 +839,8 @@ internal fun PortraitPlayerAuthorRow(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         PlayerControlTextAction(
             text = when {
                 !followStatusKnown -> stringResource(R.string.w9v_follow_pending)

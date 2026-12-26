@@ -35,6 +35,7 @@ class NavigationControlMotionGroupUiTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun systemCompletionNotifiesSourceAndDistantGroupMemberOnceWithoutMovingAnotherGroup() {
 =======
     fun systemCompletionDoesNotTriggerGroupLandingReboundOnAdjacentOrUnrelatedPeers() {
@@ -48,6 +49,9 @@ class NavigationControlMotionGroupUiTest {
 =======
     fun systemCompletionDoesNotTriggerGroupLandingReboundOnAdjacentOrUnrelatedPeers() {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    fun systemCompletionDoesNotTriggerGroupLandingReboundOnAdjacentOrUnrelatedPeers() {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         lateinit var source: SystemWindowCardSource
         lateinit var peer: SystemWindowCardSource
         lateinit var unrelated: SystemWindowCardSource
@@ -94,6 +98,7 @@ class NavigationControlMotionGroupUiTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val sourceEvent = source.neighbor.groupLanding.event
             val peerEvent = peer.neighbor.groupLanding.event
             assertNotNull(sourceEvent)
@@ -109,10 +114,13 @@ class NavigationControlMotionGroupUiTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             // 相邻控件落位不再追加回弹冲量；返回完成后应平滑归位且不产生二次波纹。
             assertNull(source.neighbor.groupLanding.event)
             assertNull(peer.neighbor.groupLanding.event)
             assertNull(unrelated.neighbor.groupLanding.event)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -123,6 +131,8 @@ class NavigationControlMotionGroupUiTest {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             CardPositionManager.clear()
         }
     }
@@ -140,6 +150,7 @@ class NavigationControlMotionGroupUiTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             override val gestureActive = false
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -149,6 +160,9 @@ class NavigationControlMotionGroupUiTest {
 =======
             override val gestureActive = false
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            override val gestureActive = false
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             override val relativeDepth: Float get() = if (top.value) 0f else 1f
         }
         rule.setContent {

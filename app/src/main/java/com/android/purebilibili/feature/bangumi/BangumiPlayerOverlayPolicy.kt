@@ -147,6 +147,7 @@ internal fun shouldShowBangumiOverlayDislikeAction(): Boolean = false
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -154,6 +155,8 @@ internal fun shouldShowBangumiOverlayDislikeAction(): Boolean = false
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /**
  * 番剧手动起播待播态判定：
  * - 关闭自动播放且未手动点播时，从入页 Loading 到媒体就绪全程保持待播态，避免先露 00:00 控制栏再切封面；
@@ -207,6 +210,7 @@ internal fun shouldSaveBangumiLocalProgressOnHeartbeat(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -214,6 +218,8 @@ internal fun shouldSaveBangumiLocalProgressOnHeartbeat(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal data class BangumiPlaybackDebugSnapshot(
     val episodeId: Long = 0L,
     val cid: Long = 0L,

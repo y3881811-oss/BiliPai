@@ -14,6 +14,7 @@ import com.android.purebilibili.core.ui.rememberHomeStaggeredGridState
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 /**
  * 一次滚动采样：只有索引，不含任何像素偏移。
  *
@@ -38,6 +39,8 @@ internal data class HomeFeedScrollSample(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /** Each layout retains its own saved viewport; an index is never transferred between layouts. */
 internal class HomeFeedGridState(
     val regular: LazyGridState,
@@ -60,6 +63,7 @@ internal class HomeFeedGridState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -67,6 +71,8 @@ internal class HomeFeedGridState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private var videoIndex: ((String) -> Int?)? = null
 
     var activeColumns: Int = 0
@@ -95,6 +101,7 @@ internal class HomeFeedGridState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -102,6 +109,8 @@ internal class HomeFeedGridState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     /** The leading item's actual position, including when it is visible in the padding. */
     fun remainingScrollToTopPx(): Int? {
         val top = if (regularLayout) {
@@ -124,6 +133,7 @@ internal class HomeFeedGridState(
         waterfall.layoutInfo.visibleItemsInfo.any { predicate(it.key) }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -158,6 +168,8 @@ internal class HomeFeedGridState(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val viewportWidthPx: Int
         get() = if (regularLayout) regular.layoutInfo.viewportSize.width else waterfall.layoutInfo.viewportSize.width
 

@@ -16,6 +16,7 @@ import androidx.core.os.BundleCompat
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.plugin.bpx.BpxSandboxRuntime
 import com.android.purebilibili.core.plugin.js.BiliPaiJsRuntime
 =======
@@ -23,6 +24,8 @@ import com.android.purebilibili.core.plugin.js.BiliPaiJsRuntime
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.plugin.bpx.BpxQuickJsEngine
 import com.android.purebilibili.core.plugin.bpx.BpxQuickJsExecutionRequest
 import com.android.purebilibili.core.plugin.js.BiliPaiJsRuntime
@@ -30,11 +33,14 @@ import java.io.File
 import java.io.FileOutputStream
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -50,6 +56,7 @@ import kotlinx.coroutines.withTimeout
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import java.io.File
 import java.io.FileOutputStream
 =======
@@ -58,6 +65,8 @@ import java.io.FileOutputStream
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 internal object WebSandboxIpcProtocol {
     const val MSG_RUN_BPX = 1
@@ -66,11 +75,14 @@ internal object WebSandboxIpcProtocol {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     const val MSG_VERIFY = 4
     const val MSG_LOG = 104
     const val KEY_SLOT = "slot"
@@ -78,11 +90,14 @@ internal object WebSandboxIpcProtocol {
     const val KEY_STORAGE = "storage"
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     const val MSG_EMIT = 101
     const val MSG_RESULT = 102
     const val MSG_ERROR = 103
@@ -156,6 +171,7 @@ class WebSandboxService : Service() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private val runs = mutableMapOf<String, Job>()
     private var releaseWhenIdle = false
 =======
@@ -173,6 +189,11 @@ class WebSandboxService : Service() {
     private val watchdog = Handler(Looper.getMainLooper())
     private val runs = mutableMapOf<String, Job>()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    private val engine = BpxQuickJsEngine()
+    private val watchdog = Handler(Looper.getMainLooper())
+    private val runs = mutableMapOf<String, Job>()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private var acceptingRequests = true
 
     private val messenger = Messenger(object : Handler(Looper.getMainLooper()) {
@@ -181,6 +202,7 @@ class WebSandboxService : Service() {
             val runId = data.getString(WebSandboxIpcProtocol.KEY_RUN_ID).orEmpty()
             when (msg.what) {
                 WebSandboxIpcProtocol.MSG_CANCEL -> runs[runId]?.cancel()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -193,6 +215,9 @@ class WebSandboxService : Service() {
 =======
                 WebSandboxIpcProtocol.MSG_VERIFY,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                WebSandboxIpcProtocol.MSG_VERIFY,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 WebSandboxIpcProtocol.MSG_RUN_BPX,
                 WebSandboxIpcProtocol.MSG_RUN_JS_PLUGIN -> {
                     val replyTo = msg.replyTo
@@ -210,6 +235,7 @@ class WebSandboxService : Service() {
     override fun onBind(intent: Intent?): IBinder = messenger.binder
 
     override fun onUnbind(intent: Intent?): Boolean {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -253,6 +279,8 @@ class WebSandboxService : Service() {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         runs.values.toList().forEach { it.cancel() }
         return false
     }
@@ -275,11 +303,14 @@ class WebSandboxService : Service() {
         watchdog.postDelayed(hardStop, (deadline - SystemClock.elapsedRealtime()).coerceAtLeast(0L) + 2_000L)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val job = serviceScope.launch(start = CoroutineStart.LAZY) {
             try {
                 withContext(Dispatchers.IO) {
@@ -291,15 +322,19 @@ class WebSandboxService : Service() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 WebSandboxIpcProtocol.MSG_VERIFY -> {
                                     engine.verifySyntax(WebSandboxIpcProtocol.readText(data, WebSandboxIpcProtocol.KEY_SCRIPT)).getOrThrow()
                                     "ok"
                                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -307,6 +342,8 @@ class WebSandboxService : Service() {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 else -> runJs(data, remaining)
                             }
                         }
@@ -319,6 +356,7 @@ class WebSandboxService : Service() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     require(result.length <= 2 * 1024 * 1024) { "扩展返回内容过大" }
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -328,6 +366,9 @@ class WebSandboxService : Service() {
 =======
                     require(result.length <= 2 * 1024 * 1024) { "扩展返回内容过大" }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    require(result.length <= 2 * 1024 * 1024) { "扩展返回内容过大" }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     sendReply(replyTo, WebSandboxIpcProtocol.MSG_RESULT, runId, result)
                 }
             } catch (cancelled: CancellationException) {
@@ -338,6 +379,7 @@ class WebSandboxService : Service() {
                 sendError(replyTo, runId, error.message ?: error.javaClass.simpleName)
             } finally {
                 WebSandboxIpcProtocol.closeFiles(data, *WebSandboxIpcProtocol.requestTextKeys)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -355,12 +397,17 @@ class WebSandboxService : Service() {
                 watchdog.removeCallbacks(hardStop)
                 runs.remove(runId)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                watchdog.removeCallbacks(hardStop)
+                runs.remove(runId)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
         }
         runs[runId] = job
         job.start()
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -376,6 +423,8 @@ class WebSandboxService : Service() {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private suspend fun runBpx(runId: String, data: Bundle, reply: Messenger, timeout: Long): String =
         with(WebSandboxIpcProtocol) {
             var logs = 0
@@ -385,15 +434,19 @@ class WebSandboxService : Service() {
                 slot = data.getString(KEY_SLOT).orEmpty(),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 script = readText(data, KEY_SCRIPT),
                 entryFunction = data.getString(KEY_ENTRY_FUNCTION).orEmpty(),
                 arg1Json = readText(data, KEY_ARG1),
                 arg2Json = readText(data, KEY_ARG2),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -407,6 +460,8 @@ class WebSandboxService : Service() {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 allowedDomains = data.getStringArrayList(KEY_ALLOWED_DOMAINS).orEmpty().toSet(),
                 allowStorage = data.getBoolean(KEY_STORAGE),
                 storageDir = File(requireNotNull(data.getString(KEY_STORAGE_DIR))),
@@ -418,11 +473,14 @@ class WebSandboxService : Service() {
             ))
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
 
     private suspend fun runJs(data: Bundle, timeoutMs: Long): String = with(WebSandboxIpcProtocol) {
@@ -437,6 +495,7 @@ class WebSandboxService : Service() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             allowNetwork = data.getBoolean(KEY_NETWORK),
             allowStorage = data.getBoolean(KEY_STORAGE),
@@ -449,6 +508,10 @@ class WebSandboxService : Service() {
             allowNetwork = data.getBoolean(KEY_NETWORK),
             allowStorage = data.getBoolean(KEY_STORAGE),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            allowNetwork = data.getBoolean(KEY_NETWORK),
+            allowStorage = data.getBoolean(KEY_STORAGE),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
 

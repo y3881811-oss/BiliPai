@@ -2,6 +2,10 @@ package com.android.purebilibili.core.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.LaunchedEffect
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -13,6 +17,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 
+<<<<<<< HEAD
 /** Stops decorative loops on retained offscreen pages and behind unfocused windows. */
 class DecorativeAnimationGate {
     var inViewport by mutableStateOf(false)
@@ -48,6 +53,20 @@ class DecorativeAnimationGate {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+/** Stops decorative loops on retained offscreen pages, unfocused windows, and high-priority transitions. */
+class DecorativeAnimationGate {
+    var inViewport by mutableStateOf(false)
+    var resumed by mutableStateOf(false)
+    var pageActive by mutableStateOf(true)
+    var allowed by mutableStateOf(false)
+    var motionLocked by mutableStateOf(false)
+    val active: Boolean get() = inViewport && resumed && allowed && !motionLocked
+
+    /** 功能交互（如指示器拖动）在可见、活跃且页面未隐藏时可用，不受减弱动态效果、高优动画锁或分屏失焦阻断。 */
+    val interactiveVisible: Boolean get() = inViewport && resumed && pageActive
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val modifier = Modifier.onVisibilityChanged(minFractionVisible = 0f) { visible ->
         inViewport = visible
     }
@@ -66,6 +85,7 @@ fun rememberDecorativeAnimationGate(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val allowed = (!respectComponentMotion || LocalComponentMotionEnabled.current) &&
         (!respectSystemReduceMotion || !LocalSystemReduceMotion.current) &&
         LocalWindowInfo.current.isWindowFocused && rememberVisualWorkActive()
@@ -77,6 +97,8 @@ fun rememberDecorativeAnimationGate(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val pageActive = LocalVisualWorkAllowed.current
     val allowed = (!respectComponentMotion || LocalComponentMotionEnabled.current) &&
         (!respectSystemReduceMotion || !LocalSystemReduceMotion.current) &&
@@ -88,6 +110,7 @@ fun rememberDecorativeAnimationGate(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -95,6 +118,13 @@ fun rememberDecorativeAnimationGate(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    LaunchedEffect(gate) {
+        HighPriorityMotionLock.isActive.collect { locked ->
+            gate.motionLocked = locked
+        }
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     DisposableEffect(lifecycle, gate) {
         gate.resumed = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
         val observer = LifecycleEventObserver { _, _ ->

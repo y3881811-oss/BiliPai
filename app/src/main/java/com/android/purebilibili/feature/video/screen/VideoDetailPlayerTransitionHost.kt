@@ -189,6 +189,10 @@ internal fun PortraitInlineVideoPlayerHost(
     transitionEnabled: Boolean,
     transitionChromeAlphaProvider: () -> Float,
     danmakuHostActive: Boolean,
+<<<<<<< HEAD
+=======
+    keepScreenOnEnabled: Boolean = true,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onToggleFullscreen: () -> Unit,
     playbackActions: VideoDetailPlaybackActions,
     onDoubleTapLike: () -> Unit,
@@ -273,6 +277,10 @@ internal fun PortraitInlineVideoPlayerHost(
                 transitionEnabled = transitionEnabled,
                 transitionChromeAlphaProvider = transitionChromeAlphaProvider,
                 danmakuHostActive = danmakuHostActive,
+<<<<<<< HEAD
+=======
+                keepScreenOnEnabled = keepScreenOnEnabled,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 suppressTransientOverlaysForTransition = suppressTransientOverlaysForTransition,
                 endDrawerRequestKey = endDrawerRequestKey,
                 moreMenuRequested = moreMenuRequested,
@@ -354,6 +362,7 @@ internal fun PortraitInlineVideoPlayerHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     playbackEnds = playbackActions.playbackEnds,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -369,6 +378,9 @@ internal fun PortraitInlineVideoPlayerHost(
 =======
                     playbackEnds = playbackActions.playbackEnds,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    playbackEnds = playbackActions.playbackEnds,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     onSavePostcardToNote = playbackActions.openVideoNoteWithPostcard,
                 onToggleFullscreen = onToggleFullscreen,
                 onQualityChange = { qid -> playbackActions.changeQuality(qid) },

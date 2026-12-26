@@ -1,9 +1,12 @@
 package com.android.purebilibili.feature.home
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import android.app.ActivityManager
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
@@ -12,18 +15,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.collectAsState
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.runtime.collectAsState
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.NetworkQualityGuard
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.util.NetworkQualityGuard
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 /**
  * 封面预取需要知道的设备 / 网络约束。
@@ -37,6 +48,7 @@ internal data class HomeCoverPreloadDeviceProfile(
     /** 低端机：远场预取被砍掉。 */
     val isLowRamDevice: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
     /** 计费网络：远场预取被砍掉。 */
     val isMeteredNetwork: Boolean,
 )
@@ -45,11 +57,16 @@ internal data class HomeCoverPreloadDeviceProfile(
 private const val HOME_COVER_LOW_RAM_MAX_HEAP_BYTES = 192L * 1024 * 1024
 
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     /** 计费网络或已识别的慢速弱网（含慢速 Wi-Fi）：远场预取被砍掉。 */
     val isMeteredNetwork: Boolean,
 )
 
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /**
  * 记住一次设备画像，并在**默认网络变化时**刷新计费状态。
  *
@@ -65,9 +82,13 @@ internal fun rememberHomeCoverPreloadDeviceProfile(): HomeCoverPreloadDeviceProf
     // 兜底：取不到就当作不计费，远场预取最多浪费一点流量，而不是永远不铺。
     var isMeteredNetwork by remember(context) { mutableStateOf(resolveHomeCoverMeteredNetwork(context)) }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val isSlowNetwork by NetworkQualityGuard.slowNetworkFlow.collectAsState()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val isSlowNetwork by NetworkQualityGuard.slowNetworkFlow.collectAsState()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     DisposableEffect(context) {
         val manager = context.getSystemService(ConnectivityManager::class.java)
@@ -96,20 +117,27 @@ internal fun rememberHomeCoverPreloadDeviceProfile(): HomeCoverPreloadDeviceProf
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     return remember(isLowRamDevice, isMeteredNetwork) {
         HomeCoverPreloadDeviceProfile(
             isLowRamDevice = isLowRamDevice,
             isMeteredNetwork = isMeteredNetwork,
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     return remember(isLowRamDevice, isMeteredNetwork, isSlowNetwork) {
         HomeCoverPreloadDeviceProfile(
             isLowRamDevice = isLowRamDevice,
             isMeteredNetwork = isMeteredNetwork || isSlowNetwork,
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
     }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 internal fun resolveHomeCoverLowRamDevice(context: Context): Boolean {
     val activityManager = context.getSystemService(ActivityManager::class.java)
@@ -121,6 +149,10 @@ internal fun resolveHomeCoverLowRamDevice(context: Context): Boolean {
 internal fun resolveHomeCoverLowRamDevice(context: Context): Boolean =
     com.android.purebilibili.core.ui.adaptive.resolveLowEndDeviceBaseline(context)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+internal fun resolveHomeCoverLowRamDevice(context: Context): Boolean =
+    com.android.purebilibili.core.ui.adaptive.resolveLowEndDeviceBaseline(context)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 internal fun resolveHomeCoverMeteredNetwork(context: Context): Boolean {
     val manager = context.getSystemService(ConnectivityManager::class.java) ?: return false

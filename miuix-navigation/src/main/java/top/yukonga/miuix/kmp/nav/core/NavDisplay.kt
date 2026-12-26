@@ -51,6 +51,7 @@ import kotlinx.coroutines.launch
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import top.yukonga.miuix.kmp.nav.gesture.LocalNavFreeDragDriver
 import top.yukonga.miuix.kmp.nav.gesture.NavFreeDragDriver
@@ -67,6 +68,10 @@ import top.yukonga.miuix.kmp.nav.gesture.NavFreeDragDriver
 import top.yukonga.miuix.kmp.nav.gesture.LocalNavFreeDragDriver
 import top.yukonga.miuix.kmp.nav.gesture.NavFreeDragDriver
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import top.yukonga.miuix.kmp.nav.gesture.LocalNavFreeDragDriver
+import top.yukonga.miuix.kmp.nav.gesture.NavFreeDragDriver
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import top.yukonga.miuix.kmp.nav.gesture.PredictiveBackHandlerWithSessions
 import top.yukonga.miuix.kmp.nav.gesture.drivePredictiveBack
 import top.yukonga.miuix.kmp.nav.gesture.navSwipeDismissImpl
@@ -75,6 +80,7 @@ import top.yukonga.miuix.kmp.nav.runtime.NavChange
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.nav.runtime.NavPresentation
 =======
 import top.yukonga.miuix.kmp.nav.runtime.NavDriverSpec
@@ -96,6 +102,11 @@ import top.yukonga.miuix.kmp.nav.runtime.NavDriverSpec
 import top.yukonga.miuix.kmp.nav.runtime.NavPresentation
 import top.yukonga.miuix.kmp.nav.runtime.anchoredProgress
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import top.yukonga.miuix.kmp.nav.runtime.NavDriverSpec
+import top.yukonga.miuix.kmp.nav.runtime.NavPresentation
+import top.yukonga.miuix.kmp.nav.runtime.anchoredProgress
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import top.yukonga.miuix.kmp.nav.runtime.commitVelocityFloor
 import top.yukonga.miuix.kmp.nav.runtime.navBackCompletionDecision
 import top.yukonga.miuix.kmp.nav.runtime.navReconcile
@@ -107,6 +118,7 @@ import top.yukonga.miuix.kmp.nav.runtime.settleTo
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import top.yukonga.miuix.kmp.nav.runtime.snapToFinger
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -119,6 +131,9 @@ import top.yukonga.miuix.kmp.nav.runtime.snapToFinger
 =======
 import top.yukonga.miuix.kmp.nav.runtime.snapToFinger
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import top.yukonga.miuix.kmp.nav.runtime.snapToFinger
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import top.yukonga.miuix.kmp.nav.runtime.trackSettle
 import top.yukonga.miuix.kmp.nav.state.NavEntryViewModelStores
 import top.yukonga.miuix.kmp.nav.state.NavSaveableStateHolder
@@ -135,6 +150,7 @@ import top.yukonga.miuix.kmp.nav.transition.NavGesture
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import top.yukonga.miuix.kmp.nav.transition.NavSwipeEdge
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -147,6 +163,9 @@ import top.yukonga.miuix.kmp.nav.transition.NavSwipeEdge
 =======
 import top.yukonga.miuix.kmp.nav.transition.NavSwipeEdge
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import top.yukonga.miuix.kmp.nav.transition.NavSwipeEdge
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import top.yukonga.miuix.kmp.nav.transition.NavMotion
 import top.yukonga.miuix.kmp.nav.transition.NavRole
 import top.yukonga.miuix.kmp.nav.transition.NavTransitionScope
@@ -409,6 +428,7 @@ private class PredictiveBackSession(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     var previewScale: Float = 1f,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -421,12 +441,16 @@ private class PredictiveBackSession(
 =======
     var previewScale: Float = 1f,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    var previewScale: Float = 1f,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     var peakProgress: Float = 0f,
     var progress: Float = 0f,
     var gesture: NavGesture? = null,
     var progressVelocity: Float = 0f,
 )
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -438,6 +462,8 @@ private class PredictiveBackSession(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 private class FreeDragSession(
     val ownershipLease: Long,
     val stack: List<Any>,
@@ -449,6 +475,7 @@ private class FreeDragSession(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -456,6 +483,8 @@ private class FreeDragSession(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /**
  * Private rendering core shared by all [NavDisplay] overloads.
  *
@@ -628,6 +657,7 @@ private fun NavDisplayLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val freeDragSessionRef = remember { arrayOfNulls<FreeDragSession>(1) }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -640,6 +670,9 @@ private fun NavDisplayLayout(
 =======
     val freeDragSessionRef = remember { arrayOfNulls<FreeDragSession>(1) }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val freeDragSessionRef = remember { arrayOfNulls<FreeDragSession>(1) }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     // A back handler may consume the action (dialog, fullscreen or companion pane) without popping.
     // Give a normal stack mutation a frame to retarget, then release an otherwise stranded preview.
     fun settleBackIfStackUnchanged(stack: List<Any>) {
@@ -706,6 +739,7 @@ private fun NavDisplayLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val velocity = session.progressVelocity
 =======
         val velocity = session.progressVelocity * session.previewScale
@@ -719,6 +753,9 @@ private fun NavDisplayLayout(
 =======
         val velocity = session.progressVelocity * session.previewScale
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        val velocity = session.progressVelocity * session.previewScale
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         presentation.pendingSettleVelocity = if (session.completionPolicy != null) {
             -velocity.coerceAtLeast(0f)
         } else {
@@ -755,6 +792,7 @@ private fun NavDisplayLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             // Per-gesture trackers: the initial touch anchors vertical-follow transitions, the
             // last two timestamped events estimate the release velocity (depth-units/sec).
             var initialTouchY = Float.NaN
@@ -765,6 +803,8 @@ private fun NavDisplayLayout(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             // Per-gesture trackers: the initial touch anchors 2D-follow transitions, the
             // last two timestamped events estimate progress and 2D screen-space release velocity.
             var initialTouchX = Float.NaN
@@ -776,6 +816,7 @@ private fun NavDisplayLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -783,6 +824,8 @@ private fun NavDisplayLayout(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             var lastProgress = 0f
             var lastTimeMillis = 0L
             drivePredictiveBack(
@@ -790,6 +833,7 @@ private fun NavDisplayLayout(
                 // (touch-following shifts etc.); NavBackEvent and NavGesture share field semantics.
                 events = events.onEach { event ->
                     if (!ownsPreview()) return@onEach
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -809,6 +853,8 @@ private fun NavDisplayLayout(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     if (initialTouchX.isNaN() && event.touchX.isFinite()) initialTouchX = event.touchX
                     if (initialTouchY.isNaN()) initialTouchY = event.touchY
                     if (event.frameTimeMillis > lastTimeMillis && lastTimeMillis != 0L) {
@@ -832,6 +878,7 @@ private fun NavDisplayLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -839,6 +886,8 @@ private fun NavDisplayLayout(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         lastTimeMillis = event.frameTimeMillis
                     }
                     val gesture = NavGesture(
@@ -850,6 +899,7 @@ private fun NavDisplayLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -857,10 +907,13 @@ private fun NavDisplayLayout(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         touchX = event.touchX,
                         initialTouchX = initialTouchX,
                         velocityX = velocityX,
                         velocityY = velocityY,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -871,6 +924,9 @@ private fun NavDisplayLayout(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        eventTimeMillis = event.frameTimeMillis,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     )
                     session.gesture = gesture
                     presentation.gesture = gesture
@@ -882,6 +938,7 @@ private fun NavDisplayLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 motion = topMotion,
                 onPreviewScale = { session.previewScale = it },
@@ -898,6 +955,10 @@ private fun NavDisplayLayout(
                 motion = topMotion,
                 onPreviewScale = { session.previewScale = it },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                motion = topMotion,
+                onPreviewScale = { session.previewScale = it },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onProgressApplied = { progress ->
                     session.progress = progress
                     session.peakProgress = maxOf(session.peakProgress, progress)
@@ -994,6 +1055,7 @@ private fun NavDisplayLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1001,6 +1063,8 @@ private fun NavDisplayLayout(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val obsoleteFreeDrag = freeDragSessionRef[0]
         if (obsoleteFreeDrag != null &&
             obsoleteFreeDrag.ownershipLease == predictiveBackOwnership.generation &&
@@ -1185,6 +1249,7 @@ private fun NavDisplayLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1192,6 +1257,8 @@ private fun NavDisplayLayout(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     // Effective interactive dismiss direction of the CURRENT top entry: a per-route override wins,
@@ -1268,6 +1335,7 @@ private fun NavDisplayLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         visibleEntries.fastForEach { entry ->
 =======
         CompositionLocalProvider(LocalNavFreeDragDriver provides freeDragDriver) {
@@ -1285,6 +1353,10 @@ private fun NavDisplayLayout(
         CompositionLocalProvider(LocalNavFreeDragDriver provides freeDragDriver) {
             visibleEntries.fastForEach { entry ->
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        CompositionLocalProvider(LocalNavFreeDragDriver provides freeDragDriver) {
+            visibleEntries.fastForEach { entry ->
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             key(entry.contentKey) {
                 // Local non-null guard, NOT a non-local `return@key`: Compose Hot Reload turns the
                 // compiler's non-local-return marker into a method literally named "<anonymous>",
@@ -1360,6 +1432,7 @@ private fun NavDisplayLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1372,6 +1445,9 @@ private fun NavDisplayLayout(
 =======
         }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 }
 

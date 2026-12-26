@@ -8,6 +8,7 @@ internal fun settingsSearchResultTitleResource(settingId: String): Int? = when (
     "navigation.phone_dock_placement" -> R.string.navigation_dock_placement_title
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     PROCESS_MEMORY_SETTING_ID -> R.string.process_memory_title
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -27,6 +28,11 @@ internal fun settingsSearchResultTitleResource(settingId: String): Int? = when (
     PROCESS_MEMORY_SETTING_ID -> R.string.process_memory_title
     COMMENT_BLOCK_SETTING_ID -> R.string.comment_block_title
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    SETTINGS_ASSISTANT_SETTING_ID -> R.string.settings_ai_assistant_title
+    PROCESS_MEMORY_SETTING_ID -> R.string.process_memory_title
+    COMMENT_BLOCK_SETTING_ID -> R.string.comment_block_title
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     AI_REPLY_FILTER_SETTING_ID -> R.string.ai_reply_filter_title
     SUB_REPLY_STYLE_SETTING_ID -> R.string.sub_reply_style_title
     "animation.predictive_back_enabled" -> R.string.animation_predictive_back_title
@@ -42,6 +48,7 @@ internal fun settingsSearchResultTitleResource(settingId: String): Int? = when (
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     "animation.video_free_drag_return_enabled" -> R.string.animation_title_video_free_drag_return
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -54,6 +61,9 @@ internal fun settingsSearchResultTitleResource(settingId: String): Int? = when (
 =======
     "animation.video_free_drag_return_enabled" -> R.string.animation_title_video_free_drag_return
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    "animation.video_free_drag_return_enabled" -> R.string.animation_title_video_free_drag_return
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     "animation.header_blur_enabled" -> R.string.animation_title_header_blur
     "animation.progressive_top_blur_enabled" -> R.string.animation_title_progressive_blur
     "appearance.splash_icon_animation_enabled" -> R.string.appearance_splash_animation_title
@@ -90,6 +100,7 @@ internal fun settingsSearchResultSummaryResource(settingId: String): Int? = when
     "navigation.phone_dock_placement" -> R.string.navigation_dock_placement_summary
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     PROCESS_MEMORY_SETTING_ID -> R.string.process_memory_summary
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -109,6 +120,11 @@ internal fun settingsSearchResultSummaryResource(settingId: String): Int? = when
     PROCESS_MEMORY_SETTING_ID -> R.string.process_memory_summary
     COMMENT_BLOCK_SETTING_ID -> R.string.comment_block_summary
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    SETTINGS_ASSISTANT_SETTING_ID -> R.string.settings_ai_assistant_search_summary
+    PROCESS_MEMORY_SETTING_ID -> R.string.process_memory_summary
+    COMMENT_BLOCK_SETTING_ID -> R.string.comment_block_summary
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     AI_REPLY_FILTER_SETTING_ID -> R.string.ai_reply_filter_description
     SUB_REPLY_STYLE_SETTING_ID -> R.string.sub_reply_style_summary
     CARD_REMOVAL_DISSOLVE_SETTING_ID -> R.string.animation_card_removal_dissolve_summary

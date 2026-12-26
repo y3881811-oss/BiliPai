@@ -51,6 +51,7 @@ import com.android.purebilibili.core.util.homeCoverDecodePolicy
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.navigation3.predictiveback.MiuixVideoCardInverseScale
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -63,6 +64,9 @@ import com.android.purebilibili.navigation3.predictiveback.MiuixVideoCardInverse
 =======
 import com.android.purebilibili.navigation3.predictiveback.MiuixVideoCardInverseScale
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.navigation3.predictiveback.MiuixVideoCardInverseScale
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.navigation3.predictiveback.resolveMiuixVideoCardInverseScaleForDepth
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -162,6 +166,7 @@ internal fun rememberVideoDetailTabletPlayerContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isInitialEntryVideo: Boolean = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -174,6 +179,9 @@ internal fun rememberVideoDetailTabletPlayerContent(
 =======
     isInitialEntryVideo: Boolean = true,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    isInitialEntryVideo: Boolean = true,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     uiStateHandle: State<VideoPlaybackUiState>,
     autoPlayOnOpen: State<Boolean>,
     playerEntryMediaReady: () -> Boolean,
@@ -191,6 +199,7 @@ internal fun rememberVideoDetailTabletPlayerContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         entryOwnsMiuixCardTransition, isCommittedCardReturn, residentCoverSource,
 =======
         entryOwnsMiuixCardTransition, isCommittedCardReturn, residentCoverSource, isInitialEntryVideo,
@@ -204,6 +213,9 @@ internal fun rememberVideoDetailTabletPlayerContent(
 =======
         entryOwnsMiuixCardTransition, isCommittedCardReturn, residentCoverSource, isInitialEntryVideo,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        entryOwnsMiuixCardTransition, isCommittedCardReturn, residentCoverSource, isInitialEntryVideo,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         uiState is VideoPlaybackUiState.Loading, playbackFailed, autoPlayOnOpen, playerEntryMediaReady,
         entryFirstFrameReveal, tabletStatusBarBackdrop,
     ) {
@@ -226,6 +238,7 @@ internal fun rememberVideoDetailTabletPlayerContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     resolveVideoDetailEntryCoverAlpha(
                         autoPlay = autoPlayOnOpen.value,
                         playerMediaReady = playerEntryMediaReady(),
@@ -239,6 +252,8 @@ internal fun rememberVideoDetailTabletPlayerContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     if (isInitialEntryVideo) {
                         resolveVideoDetailEntryCoverAlpha(
                             autoPlay = autoPlayOnOpen.value,
@@ -250,6 +265,7 @@ internal fun rememberVideoDetailTabletPlayerContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -257,6 +273,8 @@ internal fun rememberVideoDetailTabletPlayerContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 },
                 detailContentLoading = uiState is VideoPlaybackUiState.Loading,
                 modifier = playerModifier.largeScreenFullscreenExitLayer(
@@ -265,6 +283,7 @@ internal fun rememberVideoDetailTabletPlayerContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     inlineBoundsProvider = { largeScreenGeometry.playerBoundsInRoot },
                     windowSizeProvider = { largeScreenGeometry.rootSize },
@@ -281,6 +300,10 @@ internal fun rememberVideoDetailTabletPlayerContent(
                     inlineBoundsProvider = { largeScreenGeometry.playerBoundsInRoot },
                     windowSizeProvider = { largeScreenGeometry.rootSize },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    inlineBoundsProvider = { largeScreenGeometry.playerBoundsInRoot },
+                    windowSizeProvider = { largeScreenGeometry.rootSize },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 ),
             ) { viewportWidth ->
                 CompositionLocalProvider(
@@ -352,6 +375,7 @@ internal fun LargeScreenVideoPlayerTransitionHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val isReturning = { isReturningProvider() }
 =======
     val isReturning = { isReturningProvider() && isCommittedReturn }
@@ -365,6 +389,9 @@ internal fun LargeScreenVideoPlayerTransitionHost(
 =======
     val isReturning = { isReturningProvider() && isCommittedReturn }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val isReturning = { isReturningProvider() && isCommittedReturn }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val sourceChromeAlpha: () -> Float = {
         if (landing == null) 0f else resolveVideoDetailFlyingSourceChromeAlpha(
             morphDepthProgress = transition.progressProvider(),
@@ -392,6 +419,7 @@ internal fun LargeScreenVideoPlayerTransitionHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val inverseScale = {
 =======
 =======
@@ -400,10 +428,13 @@ internal fun LargeScreenVideoPlayerTransitionHost(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val inverseScale = provider@{
         if (!isCommittedReturn && isReturningProvider()) {
             return@provider MiuixVideoCardInverseScale(1f, 1f)
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -414,6 +445,8 @@ internal fun LargeScreenVideoPlayerTransitionHost(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val sourceHeight = transition.sourceBoundsProvider()?.height ?: 1f
         val viewportHeight = transition.layoutHeightProvider().takeIf { it > 1f } ?: fallbackHeightPx
         resolveMiuixVideoCardInverseScaleForDepth(
@@ -460,6 +493,7 @@ internal fun LargeScreenVideoPlayerTransitionHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val isReturning = isReturningProvider() ||
                 phaseProvider() == VideoCardTransitionBackgroundPhase.RETURNING
 =======
@@ -469,10 +503,13 @@ internal fun LargeScreenVideoPlayerTransitionHost(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val isReturning = isCommittedReturn && (
                 isReturningProvider() ||
                     phaseProvider() == VideoCardTransitionBackgroundPhase.RETURNING
                 )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -483,6 +520,8 @@ internal fun LargeScreenVideoPlayerTransitionHost(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val revealProgress = if (followsRelatedSidebarDrag && isReturning) {
                 transition.progressProvider()
             } else {

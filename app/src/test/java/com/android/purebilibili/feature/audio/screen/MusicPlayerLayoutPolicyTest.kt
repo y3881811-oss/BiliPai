@@ -290,4 +290,17 @@ class MusicPlayerLayoutPolicyTest {
             )
         )
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun `queue list initial scroll lands near current playing item with leading context`() {
+        assertEquals(0, resolveMusicQueueInitialScrollIndex(queueSize = 0, currentIndex = 0))
+        assertEquals(0, resolveMusicQueueInitialScrollIndex(queueSize = 10, currentIndex = 0))
+        assertEquals(0, resolveMusicQueueInitialScrollIndex(queueSize = 10, currentIndex = 1))
+        assertEquals(24, resolveMusicQueueInitialScrollIndex(queueSize = 50, currentIndex = 25))
+        assertEquals(48, resolveMusicQueueInitialScrollIndex(queueSize = 50, currentIndex = 99))
+        assertEquals(0, resolveMusicQueueInitialScrollIndex(queueSize = 50, currentIndex = -5))
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

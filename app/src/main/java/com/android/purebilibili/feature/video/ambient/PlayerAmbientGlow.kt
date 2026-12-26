@@ -14,12 +14,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.withFrameNanos
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 import androidx.compose.runtime.withFrameNanos
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.runtime.withFrameNanos
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -41,6 +45,7 @@ import android.graphics.Paint
 import android.graphics.PorterDuff
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -52,11 +57,15 @@ private const val AMBIENT_TRANSITION_FRAME_STEP_MS = 33L
 =======
 import android.graphics.PorterDuffXfermode
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import android.graphics.PorterDuffXfermode
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import android.os.Build
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.collectLatest
 import android.os.SystemClock
+<<<<<<< HEAD
 <<<<<<< HEAD
 
 private const val AMBIENT_TRANSITION_FRAME_STEP_NS = 33_333_333L
@@ -66,6 +75,11 @@ import kotlin.math.roundToInt
 
 private const val AMBIENT_TRANSITION_FRAME_STEP_NS = 33_333_333L
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import kotlin.math.roundToInt
+
+private const val AMBIENT_TRANSITION_FRAME_STEP_NS = 33_333_333L
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 /** Reads changing images and fade progress only in draw; has no input semantics. */
 @Composable
@@ -104,6 +118,7 @@ internal fun PlayerAmbientGlow(presentation: AmbientPresentation, fullscreen: Bo
     LaunchedEffect(presentation, visualActive, motionAllowed) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         snapshotFlow { Triple(presentation.current?.atMs, presentation.visible && presentation.visibilityGate(), presentation.failureFadeAt) }
             .collectLatest { (frameTime, visible, failureTime) ->
                 val transitionMs = presentation.current?.transitionMs ?: 120L
@@ -120,6 +135,8 @@ internal fun PlayerAmbientGlow(presentation: AmbientPresentation, fullscreen: Bo
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         snapshotFlow { Triple(presentation.frames, presentation.visible && presentation.visibilityGate(), presentation.failureFadeAt) }
             .collectLatest { (pair, visible, failureTime) ->
                 val frame = pair.current
@@ -131,14 +148,20 @@ internal fun PlayerAmbientGlow(presentation: AmbientPresentation, fullscreen: Bo
                     // 仅在有限过渡期内按 VSync 对齐且节流到 ~30fps，兼顾不锯齿与减少 120Hz 重绘/LTPO 唤醒；
                     // 到达截止时间立刻退出循环，静止与不可见状态零帧任务。
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     // 始终写入真实单调墙钟时间（绝不写入未来时间戳 until），防止新帧提前到达时
                     // 首帧进度超前、下一 VSync 又回跳导致的闪烁抖动。
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    // 始终写入真实单调墙钟时间（绝不写入未来时间戳 until），防止新帧提前到达时
+                    // 首帧进度超前、下一 VSync 又回跳导致的闪烁抖动。
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     var lastDrawNanos = 0L
                     while (true) {
                         val frameNanos = withFrameNanos { it }
                         val now = SystemClock.elapsedRealtime()
+<<<<<<< HEAD
 <<<<<<< HEAD
                         if (now >= until) break
                         if (lastDrawNanos == 0L || frameNanos - lastDrawNanos >= AMBIENT_TRANSITION_FRAME_STEP_NS) {
@@ -151,6 +174,8 @@ internal fun PlayerAmbientGlow(presentation: AmbientPresentation, fullscreen: Bo
                 } else if (frameTime != null) {
                     drawTime = frameTime + transitionMs
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         if (now >= until) {
                             drawTime = maxOf(drawTime, now)
                             break
@@ -160,7 +185,10 @@ internal fun PlayerAmbientGlow(presentation: AmbientPresentation, fullscreen: Bo
                             drawTime = maxOf(drawTime, now)
                         }
                     }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 }
             }
     }
@@ -169,22 +197,29 @@ internal fun PlayerAmbientGlow(presentation: AmbientPresentation, fullscreen: Bo
     Canvas(modifier.onGloballyPositioned { originInWindow = it.positionInWindow() }) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val current = presentation.current
 =======
         val pair = presentation.frames
         val current = pair.current
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         // 订阅视频表面布局修订号，窗口/尺寸变化后当帧重绘对齐，避免光晕蒙版滞后跳动。
         presentation.videoBoundsRevision
         val pair = presentation.frames
         val current = pair.current
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         if (current == null) {
             painter.clearImages()
             return@Canvas
         }
         if (!visualActive || !presentation.visibilityGate() || visibilityAlpha.value <= 0f) return@Canvas
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         val previous = presentation.previous
@@ -194,6 +229,8 @@ internal fun PlayerAmbientGlow(presentation: AmbientPresentation, fullscreen: Bo
         val progress = ((drawTime - current.atMs) / current.transitionMs.toFloat()).coerceIn(0f, 1f)
         val failure = presentation.failureFadeAt?.let { 1f - ((drawTime - it) / 200f).coerceIn(0f, 1f) } ?: 1f
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val previous = pair.previous
         val progress = computeAmbientTransitionProgress(
             drawTimeMs = drawTime,
@@ -207,7 +244,10 @@ internal fun PlayerAmbientGlow(presentation: AmbientPresentation, fullscreen: Bo
             failureFadeAtMs = presentation.failureFadeAt,
             motionAllowed = motionAllowed,
         )
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val aspect = presentation.aspectRatio.coerceAtLeast(0.01f)
         val video = if (fullscreen) {
             val measuredVideo = presentation.videoBoundsInWindow()?.translate(-originInWindow)
@@ -254,11 +294,14 @@ private data class AmbientVisibilityTarget(val hasFrame: Boolean, val gateOpen: 
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private data class AmbientGlowInsets(val left: Float, val top: Float, val right: Float, val bottom: Float) {
 =======
 internal data class AmbientGlowInsets(val left: Float, val top: Float, val right: Float, val bottom: Float) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun computeAmbientTransitionProgress(
     drawTimeMs: Long,
     frameAtMs: Long,
@@ -281,12 +324,16 @@ internal fun computeAmbientFailureFactor(
 }
 
 internal data class AmbientGlowInsets(val left: Float, val top: Float, val right: Float, val bottom: Float) {
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     companion object {
         fun uniform(value: Float) = AmbientGlowInsets(value, value, value, value)
     }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 private data class AmbientEdgeRegion(val bounds: Rect, val mask: Shader, val source: Rect)
@@ -299,6 +346,8 @@ private class AmbientEdgePainter {
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal data class AmbientEdgeGeometry(
     val bounds: Rect,
     val source: Rect,
@@ -357,18 +406,26 @@ private data class AmbientEdgeRegion(
 )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 private const val BLEND_BUFFER_SLOTS = 3
 
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+private const val BLEND_BUFFER_SLOTS = 3
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /** Viewport-clipped edge layers blend frames before masking to keep brightness constant.
  * Fullscreen mirrors blurred outer edge strips outward with dithering and smooth falloff.
  */
 private class AmbientEdgePainter {
     private val imagePaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG or Paint.DITHER_FLAG)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private val blendSrcPaint = Paint(Paint.FILTER_BITMAP_FLAG).apply {
         xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC)
     }
@@ -381,7 +438,10 @@ private class AmbientEdgePainter {
     private var lastBlendCurrent: androidx.compose.ui.graphics.ImageBitmap? = null
     private var lastBlendAlphaInt = -1
     private var blendedRegionShaders: List<Shader> = emptyList()
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private val matrix = Matrix()
     private val sourceRect = RectF()
     private val destinationRect = RectF()
@@ -400,7 +460,10 @@ private class AmbientEdgePainter {
         currentRegionShaders = emptyList()
         previousRegionShaders = emptyList()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         lastBlendPrevious = null
         lastBlendCurrent = null
         lastBlendAlphaInt = -1
@@ -409,11 +472,15 @@ private class AmbientEdgePainter {
             blendBitmaps[i] = null
             blendCanvases[i] = null
         }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         imagePaint.shader = null
     }
 
     private fun buildRegionShaders(
+<<<<<<< HEAD
 <<<<<<< HEAD
         image: androidx.compose.ui.graphics.ImageBitmap?,
         regions: List<AmbientEdgeRegion>,
@@ -421,17 +488,23 @@ private class AmbientEdgePainter {
         if (image == null || regions.isEmpty()) return emptyList()
         val bitmap = image.asAndroidBitmap()
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         bitmap: android.graphics.Bitmap?,
         regions: List<AmbientEdgeRegion>,
     ): List<Shader> {
         if (bitmap == null || regions.isEmpty()) return emptyList()
         val width = bitmap.width
         val height = bitmap.height
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         return regions.map { region ->
             // 每块边缘持有独立 BitmapShader + 固定矩阵后再合成 ComposeShader，
             // 避免共享 Shader 变更矩阵时父级 ComposeShader 缓存未失效，同时完全免去逐帧 saveLayer。
             val bitmapShader = BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -445,6 +518,8 @@ private class AmbientEdgePainter {
                 region.source.right * image.width,
                 region.source.bottom * image.height,
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 bitmapShader.filterMode = BitmapShader.FILTER_MODE_LINEAR
             }
@@ -453,7 +528,10 @@ private class AmbientEdgePainter {
                 region.source.top * height,
                 region.source.right * width,
                 region.source.bottom * height,
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             )
             destinationRect.set(
                 region.bounds.left,
@@ -464,9 +542,12 @@ private class AmbientEdgePainter {
             matrix.setRectToRect(sourceRect, destinationRect, Matrix.ScaleToFit.FILL)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             if (region.flipX || region.flipY) {
                 matrix.postScale(
                     if (region.flipX) -1f else 1f,
@@ -476,16 +557,22 @@ private class AmbientEdgePainter {
                 )
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             bitmapShader.setLocalMatrix(matrix)
             ComposeShader(bitmapShader, region.mask, PorterDuff.Mode.DST_IN)
         }
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private fun obtainBlendedRegionShaders(
         previous: androidx.compose.ui.graphics.ImageBitmap,
         current: androidx.compose.ui.graphics.ImageBitmap,
@@ -535,7 +622,10 @@ private class AmbientEdgePainter {
         return shaders
     }
 
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun draw(
         canvas: android.graphics.Canvas,
         viewport: Rect,
@@ -558,6 +648,7 @@ private class AmbientEdgePainter {
         }
         if (masksChanged || currentImage !== current.glow) {
             currentImage = current.glow
+<<<<<<< HEAD
 <<<<<<< HEAD
             currentRegionShaders = buildRegionShaders(currentImage, masks)
         }
@@ -604,6 +695,8 @@ private class AmbientEdgePainter {
                 }
             }
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             currentRegionShaders = buildRegionShaders(currentImage?.asAndroidBitmap(), masks)
         }
         if (masksChanged || previousImage !== previous?.glow) {
@@ -635,7 +728,10 @@ private class AmbientEdgePainter {
             if (bounds.width <= 0f || bounds.height <= 0f) continue
             imagePaint.shader = shaders[i]
             canvas.drawRect(bounds.left, bounds.top, bounds.right, bounds.bottom, imagePaint)
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         }
         imagePaint.shader = null
     }
@@ -643,6 +739,7 @@ private class AmbientEdgePainter {
     private fun buildMasks(video: Rect, spread: AmbientGlowInsets, fullscreen: Boolean): List<AmbientEdgeRegion> {
         val white = android.graphics.Color.WHITE
         val clear = android.graphics.Color.TRANSPARENT
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         // Retain most of the light close to the video; decay towards the screen edge.
@@ -679,6 +776,8 @@ private class AmbientEdgePainter {
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         // 全屏使用柔和 ease-out 衰减，避免贴边色块一直保持高亮度到屏幕边缘；
         // 内联保持原有 4 色标衰减曲线。
         val colors = if (fullscreen) {
@@ -722,7 +821,10 @@ private class AmbientEdgePainter {
         return shader
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

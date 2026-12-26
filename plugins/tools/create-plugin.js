@@ -13,6 +13,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
  * 完整 API 文档见仓库 docs/PLUGIN_DEVELOPMENT.md 的「JS 插件」章节。
 =======
  * 传统内容源使用独立的 requiredApi，BPX 扩展请使用 create-bpx.mjs。
@@ -23,6 +24,9 @@
 =======
  * 传统内容源使用独立的 requiredApi，BPX 扩展请使用 create-bpx.mjs。
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+ * 传统内容源使用独立的 requiredApi，BPX 扩展请使用 create-bpx.mjs。
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
  */
 'use strict';
 
@@ -72,6 +76,7 @@ const pluginJs = `// ${pluginId} — BiliPai 原生 JS 插件
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 // 宿主会在 WebView 中执行本文件，可用的 API 见 docs/PLUGIN_DEVELOPMENT.md：
 =======
 // 宿主在 QuickJS 中执行传统 JS 内容源，使用以下同步接口。
@@ -82,6 +87,9 @@ const pluginJs = `// ${pluginId} — BiliPai 原生 JS 插件
 =======
 // 宿主在 QuickJS 中执行传统 JS 内容源，使用以下同步接口。
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+// 宿主在 QuickJS 中执行传统 JS 内容源，使用以下同步接口。
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 //   BiliPai.http.get(url, headers) / BiliPai.http.post(url, body, headers)
 //     -> { code, body, headers }；headers 不传时使用默认 UA，传入 User-Agent 可覆盖
 //   BiliPai.dom.parse(html) -> { title, body, select(selector), selectOne(selector) }
@@ -100,6 +108,7 @@ window.BiliPaiPlugin = {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
   requiredApi: 2, // 包含 DOM 解析与宿主分页
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -109,6 +118,9 @@ window.BiliPaiPlugin = {
 =======
   requiredApi: 2, // 包含 DOM 解析与宿主分页
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+  requiredApi: 2, // 包含 DOM 解析与宿主分页
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
   author: '',
   description: 'TODO: 一句话描述这个插件提供什么内容。',
   // 权限按需声明，安装时会展示给用户确认：
@@ -126,6 +138,7 @@ window.BiliPaiPlugin = {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         // { name: 'sourceUrl', title: '数据源 URL', type: 'text', defaultValue: '' },
 =======
         { name: 'sourceUrl', title: '数据源 URL', type: 'text', defaultValue: '' },
@@ -136,6 +149,9 @@ window.BiliPaiPlugin = {
 =======
         { name: 'sourceUrl', title: '数据源 URL', type: 'text', defaultValue: '' },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        { name: 'sourceUrl', title: '数据源 URL', type: 'text', defaultValue: '' },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         // 枚举参数（显示为选项 chips）：
         // { name: 'category', title: '分类', type: 'enum', defaultValue: 'all',
         //   options: [{ title: '全部', value: 'all' }] },
@@ -193,6 +209,7 @@ BiliPai 原生 JS 插件。由 \`plugins/tools/create-plugin.js\` 脚手架生�
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 - 宿主 API（http/dom/storage/log）与返回数据格式见仓库 \`docs/PLUGIN_DEVELOPMENT.md\`。
 =======
 - 宿主 API（http/dom/storage/log）与返回数据格式见生成的脚本与 BiliPaiJsPluginModels.kt。
@@ -203,6 +220,9 @@ BiliPai 原生 JS 插件。由 \`plugins/tools/create-plugin.js\` 脚手架生�
 =======
 - 宿主 API（http/dom/storage/log）与返回数据格式见生成的脚本与 BiliPaiJsPluginModels.kt。
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+- 宿主 API（http/dom/storage/log）与返回数据格式见生成的脚本与 BiliPaiJsPluginModels.kt。
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 `;
 
 fs.writeFileSync(path.join(outputDir, 'plugin.js'), pluginJs, 'utf8');

@@ -16,6 +16,10 @@ internal fun ContentFilterSnapshot.keepsVideo(item: VideoItem, kind: FeedKind): 
     mid = item.owner.mid,
     author = item.owner.name,
     followed = item.isFollowed,
+<<<<<<< HEAD
+=======
+    zoneNames = com.android.purebilibili.feature.plugin.zoneNamesForVideo(item),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     surface = when (kind) {
         FeedKind.HOME_RECOMMEND -> ContentVideoSurface.RECOMMEND
         FeedKind.HOME_POPULAR -> ContentVideoSurface.POPULAR
@@ -28,13 +32,27 @@ internal fun ContentFilterSnapshot.keepsVideo(item: VideoItem, kind: FeedKind): 
 internal fun ContentFilterSnapshot.keepsVideo(
     bvid: String, aid: Long, title: String, mid: Long, author: String,
     surface: ContentVideoSurface, followed: Boolean = false,
+<<<<<<< HEAD
 ): Boolean {
     val reason = videoFilterReason(title, mid, followed, surface) ?: return true
     val matchedRule = if (reason == ContentFilterReason.KEYWORD) firstMatchingSharedKeyword(title).orEmpty() else ""
+=======
+    zoneNames: Collection<String> = emptyList(),
+): Boolean {
+    val reason = videoFilterReason(title, mid, followed, surface, zoneNames) ?: return true
+    val matchedRule = when (reason) {
+        ContentFilterReason.KEYWORD -> firstMatchingSharedKeyword(title).orEmpty()
+        ContentFilterReason.CATEGORY -> firstMatchingZoneKeyword(zoneNames).orEmpty()
+        ContentFilterReason.TITLE_PATTERN -> firstMatchingTitlePattern(title).orEmpty()
+        ContentFilterReason.AD_TITLE -> firstMatchingAdKeyword(title).orEmpty()
+        else -> ""
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     recordFilteredVideo(bvid, aid, title, author, reason, authorMid = mid, matchedRule = matchedRule)
     return false
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -47,12 +65,15 @@ internal fun recordFilteredVideo(item: VideoItem, reason: ContentFilterReason, p
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun recordFilteredVideo(
     item: VideoItem,
     reason: ContentFilterReason,
     pluginName: String = "",
     matchedRule: String = "",
 ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -63,6 +84,8 @@ internal fun recordFilteredVideo(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     recordFilteredVideo(
         bvid = item.bvid,
         aid = item.aid.takeIf { it > 0L } ?: item.id,
@@ -75,6 +98,7 @@ internal fun recordFilteredVideo(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         matchedRule = matchedRule,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -87,6 +111,9 @@ internal fun recordFilteredVideo(
 =======
         matchedRule = matchedRule,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        matchedRule = matchedRule,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     )
 }
 

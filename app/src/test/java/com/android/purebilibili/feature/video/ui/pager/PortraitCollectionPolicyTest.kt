@@ -36,6 +36,7 @@ class PortraitCollectionPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun seasonEpisodes_areNotInjectedIntoPortraitRecommendations() {
         val info = ViewInfo(
             bvid = "BV_EP1",
@@ -54,6 +55,8 @@ class PortraitCollectionPolicyTest {
                             UgcEpisode(bvid = "BV_EP3", cid = 300L, title = "三")
                         )
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun seasonEpisodes_areInjectedBidirectionallyAroundCurrentEpisode() {
         val season = UgcSeason(
             id = 9L,
@@ -65,17 +68,23 @@ class PortraitCollectionPolicyTest {
                         UgcEpisode(bvid = "BV_EP1", cid = 100L, title = "一"),
                         UgcEpisode(bvid = "BV_EP2", cid = 200L, title = "二"),
                         UgcEpisode(bvid = "BV_EP3", cid = 300L, title = "三")
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     )
                 )
             )
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 
         val followUps = resolvePortraitCollectionFollowUps(info)
 
         assertTrue(followUps.isEmpty())
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val info = ViewInfo(
             bvid = "BV_EP2",
             aid = 12L,
@@ -271,7 +280,10 @@ class PortraitCollectionPolicyTest {
                 resolvePortraitPagePlaybackIdentity(it)?.let { id -> "${id.bvid}#${id.cid}" }
             }
         )
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     @Test

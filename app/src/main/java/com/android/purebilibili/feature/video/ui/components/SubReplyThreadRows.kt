@@ -1,10 +1,13 @@
 package com.android.purebilibili.feature.video.ui.components
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.data.model.response.ReplyItem
 
 internal const val MAX_SUB_REPLY_THREAD_INDENT = 2
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.data.model.response.ReplyItem
@@ -18,7 +21,10 @@ internal fun resolveMaxSubReplyThreadIndent(availableWidth: Dp): Int = when {
     availableWidth >= 520.dp -> 3
     else -> MAX_SUB_REPLY_THREAD_INDENT
 }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 internal data class SubReplyThreadLink(val replyId: Long, val parentId: Long)
 
@@ -46,8 +52,11 @@ internal data class SubReplyThreadRow(
 ) {
     val showsParentElbow: Boolean
 <<<<<<< HEAD
+<<<<<<< HEAD
         get() = !parentUnavailable && depth <= MAX_SUB_REPLY_THREAD_INDENT
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         get() = showsParentElbow()
 
     fun showsParentElbow(maxIndent: Int = MAX_SUB_REPLY_THREAD_INDENT): Boolean =
@@ -64,7 +73,10 @@ internal data class SubReplyThreadRow(
         val mask = ((1 shl safeCount) - 1) shl safeShift
         return (continuingRails and mask) != 0
     }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 private data class SubReplyThreadLevel(
@@ -123,10 +135,14 @@ internal fun buildSubReplyThreadRows(
         )
         val directReplies = children[replyId] ?: continue
 <<<<<<< HEAD
+<<<<<<< HEAD
         val continuingRails = if (hasNextSibling && depth <= MAX_SUB_REPLY_THREAD_INDENT) {
 =======
         val continuingRails = if (hasNextSibling && depth <= MAX_TRACKED_SUB_REPLY_RAIL_DEPTH) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        val continuingRails = if (hasNextSibling && depth <= MAX_TRACKED_SUB_REPLY_RAIL_DEPTH) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             level.continuingRails or (1 shl (depth - 1))
         } else {
             level.continuingRails

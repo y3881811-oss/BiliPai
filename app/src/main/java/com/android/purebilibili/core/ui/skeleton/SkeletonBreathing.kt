@@ -5,6 +5,7 @@ package com.android.purebilibili.core.ui.skeleton
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.graphics.LinearGradient
 import android.graphics.Matrix
@@ -30,6 +31,11 @@ import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Shader
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import android.graphics.LinearGradient
+import android.graphics.Matrix
+import android.graphics.Shader
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -38,6 +44,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -72,10 +79,17 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -101,6 +115,8 @@ fun rememberSkeletonBreathingEnabled(): Boolean {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.graphics.LinearGradientShader
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.Shape
@@ -119,6 +135,7 @@ fun rememberSkeletonBreathingEnabled(): Boolean =
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -128,6 +145,8 @@ fun rememberSkeletonBreathingEnabled(): Boolean =
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 /** NaN 表示静态占位；只有开关开启且页面可见、允许动态效果时才创建动画。 */
 @Composable
@@ -139,7 +158,12 @@ fun rememberSkeletonSweepState(
     val enabled = rememberSkeletonBreathingEnabled()
     val active = com.android.purebilibili.core.ui.rememberVisualWorkActive()
     val reduceMotion = com.android.purebilibili.core.ui.motion.rememberSystemReduceMotion()
+<<<<<<< HEAD
     if (!animated || !enabled || !active || reduceMotion) {
+=======
+    val highPriorityMotion = com.android.purebilibili.core.ui.HighPriorityMotionLock.isActive.collectAsState()
+    if (!animated || !enabled || !active || reduceMotion || highPriorityMotion.value) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         return rememberUpdatedState(Float.NaN)
     }
     return rememberInfiniteTransition(label = "skeletonSweep").animateFloat(
@@ -168,6 +192,7 @@ private class SkeletonFill(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -177,6 +202,8 @@ private class SkeletonFill(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val gradientColors: List<Color> = listOf(base, highlight, highlight, base)
     val gradientColorInts: IntArray = intArrayOf(
         base.toArgb(),
@@ -185,6 +212,7 @@ private class SkeletonFill(
         base.toArgb(),
     )
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -198,6 +226,8 @@ private class SkeletonFill(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     override fun invoke(): Color = base
 }
 
@@ -212,6 +242,7 @@ internal fun (() -> Color).skeletonBrush(size: Size): Brush {
     val position = fill.position()
     if (!position.isFinite() || size.width <= 0f) return SolidColor(fill.base)
     val offset = size.width * position
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -238,6 +269,8 @@ internal fun Modifier.skeletonBackground(color: () -> Color): Modifier =
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val from = Offset(offset, size.height * 0.35f)
     val to = Offset(offset + size.width, size.height * 0.95f)
     return object : ShaderBrush() {
@@ -294,6 +327,7 @@ internal fun Modifier.skeletonBackground(color: () -> Color, shape: Shape?): Mod
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -303,3 +337,5 @@ internal fun Modifier.skeletonBackground(color: () -> Color, shape: Shape?): Mod
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b

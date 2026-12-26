@@ -1,11 +1,16 @@
 package com.android.purebilibili.feature.space
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import android.content.Context
 import com.android.purebilibili.core.ui.transition.NavigationReturnLandingStyle
 import com.android.purebilibili.core.ui.LocalVisualWorkAllowed
 import com.android.purebilibili.navigation.tabIndicatorPosition
 import com.android.purebilibili.navigation.isTabSelectionInProgress
 import com.android.purebilibili.navigation3.BiliPaiNavKey
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -22,6 +27,9 @@ import com.android.purebilibili.navigation3.resolveDynamicCollectionTarget
 =======
 import com.android.purebilibili.navigation3.resolveDynamicCollectionTarget
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.navigation3.resolveDynamicCollectionTarget
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.navigation3.LocalNavigationControlMotionGroup
 import com.android.purebilibili.navigation3.NavigationControlMotionGroup
 import com.android.purebilibili.navigation3.rememberNavigationControlMotionGroup
@@ -46,6 +54,7 @@ import androidx.compose.material.icons.outlined.Toll
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material.icons.outlined.TrendingUp
 =======
 import androidx.compose.material.icons.automirrored.outlined.TrendingUp
@@ -62,10 +71,14 @@ import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 =======
 import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.material.icons.automirrored.outlined.TrendingUp
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.compose.material.icons.outlined.OpenInBrowser
 import androidx.compose.material.icons.outlined.AddToHomeScreen
 import androidx.compose.material.icons.outlined.ReportProblem
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -90,6 +103,10 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.runtime.rememberUpdatedState
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.runtime.rememberUpdatedState
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.feature.following.FanManagementState
 import com.android.purebilibili.feature.following.FanManagementViewModel
 import com.android.purebilibili.feature.following.RemoveFanConfirmDialog
@@ -97,6 +114,7 @@ import com.android.purebilibili.feature.following.RemoveFanConfirmDialog
 import com.android.purebilibili.core.ui.components.rememberFollowActionWithConfirmation
 import com.android.purebilibili.core.ui.components.VideoStatusBadges
 import com.android.purebilibili.core.ui.AppContentColors
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -113,6 +131,9 @@ import com.android.purebilibili.core.ui.rememberPlatformIcon
 =======
 import com.android.purebilibili.core.ui.rememberPlatformIcon
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.rememberPlatformIcon
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 import android.os.Build
 import com.android.purebilibili.core.ui.components.videoListItemModifier
@@ -162,6 +183,7 @@ import com.android.purebilibili.core.ui.components.AppLazyRow as LazyRow
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.lazy.items
 =======
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -183,10 +205,16 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
 import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
 import com.android.purebilibili.core.ui.components.AppLazyVerticalStaggeredGrid as LazyVerticalStaggeredGrid
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -210,6 +238,14 @@ import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.itemsIndexed
 import com.android.purebilibili.core.ui.rememberCompatibleStaggeredGridState
+=======
+import com.android.purebilibili.core.ui.components.asyncStaggeredItemMotion
+import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
+import androidx.compose.foundation.lazy.staggeredgrid.items
+import androidx.compose.foundation.lazy.staggeredgrid.itemsIndexed
+import com.android.purebilibili.core.ui.rememberCompatibleStaggeredGridState
+import com.android.purebilibili.navigation3.pageFreeDragNestedScroll
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
@@ -271,6 +307,7 @@ import androidx.compose.runtime.Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.navigation3.spaceBackButtonAnchor
 import com.android.purebilibili.navigation3.spaceIdentityAnchor
@@ -287,6 +324,11 @@ import com.android.purebilibili.navigation3.spaceIdentityAnchor
 import com.android.purebilibili.navigation3.spaceBackButtonAnchor
 import com.android.purebilibili.navigation3.spaceIdentityAnchor
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.navigation3.spaceBackButtonAnchor
+import com.android.purebilibili.navigation3.chatSpaceActionsReveal
+import com.android.purebilibili.navigation3.spaceIdentityAnchor
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -317,6 +359,7 @@ import androidx.compose.ui.graphics.Color
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -327,11 +370,14 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.Role
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -342,6 +388,8 @@ import androidx.compose.ui.semantics.Role
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import com.android.purebilibili.core.ui.transition.videoCardSourceBoundsInRoot
@@ -401,6 +449,7 @@ import com.android.purebilibili.core.ui.components.AppNativeTabRow
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.AppTabRowIndicatorPresentation
 import com.android.purebilibili.core.ui.components.AppSegmentOption
 import com.android.purebilibili.core.ui.components.MiuixNonGlassTabItemWidthMode
@@ -416,6 +465,9 @@ import com.android.purebilibili.core.ui.components.AppSegmentOption
 =======
 import com.android.purebilibili.core.ui.components.AppSegmentOption
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.components.AppSegmentOption
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.components.KeepScrollableTabSelectionVisible
 import com.android.purebilibili.core.ui.components.AppThemeAdaptiveTabRow
 import com.android.purebilibili.core.store.HomeSettings
@@ -465,6 +517,7 @@ import com.android.purebilibili.data.model.response.SpaceAudioItem
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.model.response.DynamicItem
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -474,6 +527,9 @@ import com.android.purebilibili.data.model.response.DynamicItem
 =======
 import com.android.purebilibili.data.model.response.DynamicItem
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.data.model.response.DynamicItem
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.data.model.response.SpaceDynamicItem
 import com.android.purebilibili.data.model.response.SpaceTopArcData
 import com.android.purebilibili.data.model.response.SpaceUserInfo
@@ -512,6 +568,7 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -524,6 +581,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 // UP 空间多张头图自动轮播间隔
 private const val SPACE_BANNER_AUTO_ROTATE_INTERVAL_MS = 4_000L
@@ -665,6 +725,7 @@ fun SpaceScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     var repostDynamicId by remember { mutableStateOf<String?>(null) }
 =======
     var repostSource by remember(mid, fanIdentity) { mutableStateOf<DynamicItem?>(null) }
@@ -675,6 +736,9 @@ fun SpaceScreen(
 =======
     var repostSource by remember(mid, fanIdentity) { mutableStateOf<DynamicItem?>(null) }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    var repostSource by remember(mid, fanIdentity) { mutableStateOf<DynamicItem?>(null) }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val spaceThemeConfig = LocalAppThemeConfig.current
     // 交互以用户开关为边界，不跟随模糊性能降级切换，避免滚动过程中改变吸顶规则。
     // 顶栏磨砂、渐进模糊与纯色渐变共用连续滚动布局；全部关闭时保留原有折叠路径。
@@ -709,6 +773,7 @@ fun SpaceScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -716,11 +781,14 @@ fun SpaceScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     com.android.purebilibili.core.ui.transition.StaggeredGridReturnScrollAnchorEffect(
         isActive = com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed.current,
         sessionGeneration = fanIdentity.generation xor (mid shl 16),
         gridStateProvider = { gridState },
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -731,6 +799,8 @@ fun SpaceScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val isSpaceScrolling by remember(gridState) {
         derivedStateOf { gridState.isScrollInProgress }
     }
@@ -832,12 +902,20 @@ fun SpaceScreen(
     ) && !isLowBlurBudgetForced()
     val spaceFadeActive = spaceThemeConfig.progressiveTopFadeEnabled && !spaceThemeConfig.headerBlurEnabled
     val spaceChromeSource = if (spaceProgressiveBlur || spaceThemeConfig.liquidGlassEnabled) {
+<<<<<<< HEAD
         com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource()
+=======
+        com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource(progressiveTopBlur = spaceProgressiveBlur)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     } else {
         null
     }
     val spaceChromeBackdrop = spaceChromeSource?.takeIf {
+<<<<<<< HEAD
         uiState is SpaceUiState.Success && it.isReady
+=======
+        uiState is SpaceUiState.Success && it.canDrawTopChrome
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }?.backdrop
     val spaceHeaderBlurActive = spaceThemeConfig.headerBlurEnabled &&
         hazeState?.let { recoverableBlurEnabled(it) } == true &&
@@ -911,6 +989,7 @@ fun SpaceScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 modifier = Modifier.spaceBackButtonAnchor(mid),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -923,6 +1002,9 @@ fun SpaceScreen(
 =======
                                 modifier = Modifier.spaceBackButtonAnchor(mid),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                modifier = Modifier.spaceBackButtonAnchor(mid),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 onClick = {
                                     if (isSearchMode) {
                                         viewModel.setSearchMode(false)
@@ -932,6 +1014,7 @@ fun SpaceScreen(
                                 }
                             ) {
                                 AppIcon(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -949,6 +1032,9 @@ fun SpaceScreen(
 =======
                                     imageVector = com.android.purebilibili.core.ui.rememberAppBackIcon(),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                    imageVector = com.android.purebilibili.core.ui.rememberAppBackIcon(),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     contentDescription = backLabel
                                 )
                             }
@@ -1006,6 +1092,7 @@ fun SpaceScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                         label = context.getString(R.string.pm_spc_sort_prefix, localizedSpaceSortCompactLabel(currentSuccessState?.sortOrder ?: VideoSortOrder.PUBDATE, context)),
 =======
                                                         label = context.getString(R.string.pm_spc_sort_prefix, localizedSpaceSortCompactLabel(currentSuccessState.sortOrder, context)),
@@ -1026,6 +1113,8 @@ fun SpaceScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                                         label = context.getString(R.string.pm_spc_sort_prefix, localizedSpaceSortCompactLabel(currentSuccessState.sortOrder, context)),
                                                         icon = resolveVideoSortOrderIcon(currentSuccessState.sortOrder),
                                                         children = VideoSortOrder.entries.map { order ->
@@ -1036,6 +1125,7 @@ fun SpaceScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1043,6 +1133,8 @@ fun SpaceScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                                                 onClick = { viewModel.selectSortOrder(order) },
                                                             )
                                                         },
@@ -1071,6 +1163,7 @@ fun SpaceScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                 label = context.getString(R.string.pm_spc_reservations_count, profile?.reservations?.size ?: 0), icon = Icons.Outlined.NotificationsNone,
 =======
                                                 label = context.getString(R.string.pm_spc_reservations_count, profile.reservations.size), icon = Icons.Outlined.NotificationsNone,
@@ -1087,6 +1180,9 @@ fun SpaceScreen(
 =======
                                                 label = context.getString(R.string.pm_spc_reservations_count, profile.reservations.size), icon = Icons.Outlined.NotificationsNone,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                                label = context.getString(R.string.pm_spc_reservations_count, profile.reservations.size), icon = Icons.Outlined.NotificationsNone,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                                 onClick = { showReservations = true },
                                             )))
                                         }
@@ -1147,6 +1243,7 @@ fun SpaceScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                 add(AppWindowAction(label = context.getString(R.string.pm_spc_exp_log), icon = Icons.Outlined.TrendingUp,
 =======
                                                 add(AppWindowAction(label = context.getString(R.string.pm_spc_exp_log), icon = Icons.AutoMirrored.Outlined.TrendingUp,
@@ -1163,6 +1260,9 @@ fun SpaceScreen(
 =======
                                                 add(AppWindowAction(label = context.getString(R.string.pm_spc_exp_log), icon = Icons.AutoMirrored.Outlined.TrendingUp,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                                add(AppWindowAction(label = context.getString(R.string.pm_spc_exp_log), icon = Icons.AutoMirrored.Outlined.TrendingUp,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                                     onClick = { onAccountPageClick(SpaceAccountPage.EXPERIENCE) }))
                                                 add(AppWindowAction(label = context.getString(R.string.pm_spc_space_settings), icon = Icons.Outlined.ManageAccounts,
                                                     onClick = { onAccountPageClick(SpaceAccountPage.PRIVACY) }))
@@ -1426,6 +1526,7 @@ fun SpaceScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 prepareImagePreviewSourceTransition(rect)
 =======
                                 prepareImagePreviewSourceTransition(rect, sourceKey = "space_banner_$mid")
@@ -1442,6 +1543,9 @@ fun SpaceScreen(
 =======
                                 prepareImagePreviewSourceTransition(rect, sourceKey = "space_banner_$mid")
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                prepareImagePreviewSourceTransition(rect, sourceKey = "space_banner_$mid")
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 topPhotoSourceRect = rect
                                 topPhotoBannerUrl = bannerUrl
                                 showTopPhotoPreview = true
@@ -1459,6 +1563,7 @@ fun SpaceScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             onSpaceDynamicRepostClick = { repostDynamicId = it },
 =======
                             onSpaceDynamicRepostClick = { repostSource = it },
@@ -1469,6 +1574,9 @@ fun SpaceScreen(
 =======
                             onSpaceDynamicRepostClick = { repostSource = it },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            onSpaceDynamicRepostClick = { repostSource = it },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             onSpaceDynamicLikeClick = { dynamicId, isLiked ->
                                 dynamicInteractionViewModel.likeDynamic(dynamicId, isLiked) { _, message ->
                                     showSpaceFeedback(message)
@@ -1562,6 +1670,7 @@ fun SpaceScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val topPhotoPreviewSourceKey = "space_banner_$mid"
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -1577,6 +1686,9 @@ fun SpaceScreen(
 =======
     val topPhotoPreviewSourceKey = "space_banner_$mid"
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val topPhotoPreviewSourceKey = "space_banner_$mid"
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     if (showTopPhotoPreview && topPhotoPreviewEnabled) {
         ImagePreviewDialog(
             images = topPhotoPreviewImages,
@@ -1587,6 +1699,7 @@ fun SpaceScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             sourceKey = topPhotoPreviewSourceKey,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -1602,6 +1715,9 @@ fun SpaceScreen(
 =======
             sourceKey = topPhotoPreviewSourceKey,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            sourceKey = topPhotoPreviewSourceKey,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             // hero 封面全出血无圆角
             sourceCornerRadiusDp = 0f,
             onDismiss = { showTopPhotoPreview = false }
@@ -1621,6 +1737,7 @@ fun SpaceScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     repostDynamicId?.let { dynamicId ->
         RepostDialog(
             contentKey = dynamicId,
@@ -1636,6 +1753,8 @@ fun SpaceScreen(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     repostSource?.let { source ->
         val dynamicId = source.id_str
         RepostDialog(
@@ -1651,11 +1770,14 @@ fun SpaceScreen(
                         repostSource = null
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     }
                     onComplete(success)
                 }
@@ -1701,6 +1823,7 @@ fun SpaceScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -1714,6 +1837,9 @@ fun SpaceScreen(
 =======
                 AppDialogAction(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppDialogAction(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     onClick = {
                         coroutineScope.launch {
                             if (isBlocked) {
@@ -1753,6 +1879,7 @@ fun SpaceScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { showBlockConfirmDialog = false }) {
 =======
                 AppDialogAction(onClick = { showBlockConfirmDialog = false }) {
@@ -1766,6 +1893,9 @@ fun SpaceScreen(
 =======
                 AppDialogAction(onClick = { showBlockConfirmDialog = false }) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppDialogAction(onClick = { showBlockConfirmDialog = false }) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     AppText(stringResource(R.string.common_cancel))
                 }
             }
@@ -1838,6 +1968,7 @@ fun SpaceScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppButton(
 =======
                 AppDialogAction(
@@ -1851,6 +1982,9 @@ fun SpaceScreen(
 =======
                 AppDialogAction(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppDialogAction(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     onClick = { viewModel.saveFollowGroupSelection() },
                     enabled = !isFollowGroupsLoading && !isSavingFollowGroups
                 ) {
@@ -1870,6 +2004,7 @@ fun SpaceScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -1883,6 +2018,9 @@ fun SpaceScreen(
 =======
                 AppDialogAction(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                AppDialogAction(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     onClick = { viewModel.dismissFollowGroupDialog() },
                     enabled = !isSavingFollowGroups
                 ) {
@@ -2118,6 +2256,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onSpaceDynamicRepostClick: (String) -> Unit,
 =======
     onSpaceDynamicRepostClick: (DynamicItem) -> Unit,
@@ -2128,6 +2267,9 @@ private fun SpaceContent(
 =======
     onSpaceDynamicRepostClick: (DynamicItem) -> Unit,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    onSpaceDynamicRepostClick: (DynamicItem) -> Unit,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onSpaceDynamicLikeClick: (String, Boolean) -> Unit,
     onSpaceDynamicReserveClick: (
         com.android.purebilibili.feature.dynamic.components.DynamicReserveAction,
@@ -2461,7 +2603,14 @@ private fun SpaceContent(
             state = pagerState,
             userScrollEnabled = false,
             key = { displayedMainTabs[it].tab },
+<<<<<<< HEAD
             modifier = Modifier.fillMaxSize().contentTabPagerGestures(
+=======
+            modifier = Modifier
+                .fillMaxSize()
+                .pageFreeDragNestedScroll()
+                .contentTabPagerGestures(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 pager = pagerState,
                 enabled = !isInitialLoading,
                 dragInteractionSource = if (sharedGlassTabs) pagerDragSource else null,
@@ -2743,6 +2892,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val bannerMaxPullPx = with(density) { SPACE_BANNER_MAX_PULL_OFFSET_DP.dp.toPx() }
 <<<<<<< HEAD
         val bannerPull = remember(gridState, pagerState, bannerMaxPullPx, density.density, bannerPullEnabled) {
@@ -2757,6 +2907,8 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val bannerPullContext = LocalContext.current
         val pullExpandFullImageEnabled by remember(bannerPullContext) {
             com.android.purebilibili.core.store.ContentDisplayPreferences
@@ -2776,6 +2928,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2783,6 +2936,8 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             SpaceBannerPullConnection(
                 scope = coroutineScope,
                 maxPullPx = bannerMaxPullPx,
@@ -2792,6 +2947,7 @@ private fun SpaceContent(
                         haptic.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
                     }
                 },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2806,12 +2962,15 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onExpandToFullPreview = if (pullExpandFullImageEnabled) {
                     { bannerPreviewTriggerRef[0]?.invoke() }
                 } else {
                     null
                 },
             ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2822,6 +2981,8 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 !gridState.canScrollBackward && !pagerState.isScrollInProgress
             }
         }
@@ -2838,6 +2999,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2845,12 +3007,15 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val cheeseListMotionPhase = rememberAsyncListMotionPhase(
             scopeKey = state.userInfo.mid,
             showSkeleton = selectedMainTab == SpaceMainTab.CHEESE &&
                 state.isLoadingCheese && state.cheeseItems.isEmpty(),
             contentAvailable = selectedMainTab == SpaceMainTab.CHEESE && state.cheeseItems.isNotEmpty(),
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2861,6 +3026,8 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         Box(Modifier.fillMaxSize()) {
         LazyVerticalStaggeredGrid(
             columns = StaggeredGridCells.Fixed(gridColumns),
@@ -2967,6 +3134,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     onRegisterBannerPreviewTrigger = { bannerPreviewTriggerRef[0] = it },
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -2982,6 +3150,9 @@ private fun SpaceContent(
 =======
                     onRegisterBannerPreviewTrigger = { bannerPreviewTriggerRef[0] = it },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    onRegisterBannerPreviewTrigger = { bannerPreviewTriggerRef[0] = it },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     contentPageMoving = pagerState.isScrollInProgress,
                 )
                 }
@@ -3161,6 +3332,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             modifier = boundedListModifier,
                             onClick = {
                                 onViewAllClick(
@@ -3178,10 +3350,13 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             ownerMid = state.userInfo.mid,
                             ownerName = state.userInfo.name,
                             modifier = boundedListModifier,
                             onViewAllClick = onViewAllClick,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3192,6 +3367,8 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         )
                     }
                 }
@@ -3549,6 +3726,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         if (mediaId > 0L && url.contains("medialist/detail/ml", ignoreCase = true)) {
                                             onViewAllClick("favorite", mediaId, ownerMid, title, "")
                                         } else if (url.isNotBlank()) {
@@ -3560,11 +3738,14 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                         when (val target = resolveDynamicCollectionTarget(mediaId, ownerMid, title, url)) {
                                             is BiliPaiNavKey.SeasonSeriesDetail ->
                                                 onViewAllClick(target.type, target.id, target.mid, target.title, target.ownerName)
                                             is BiliPaiNavKey.Web -> onWebClick(target.url, target.title)
                                             else -> Unit
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3575,6 +3756,8 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                         }
                                     },
                                     onCourseClick = { url, title ->
@@ -3594,6 +3777,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     onRepostClick = onSpaceDynamicRepostClick,
 =======
                                     onRepostClick = { onSpaceDynamicRepostClick(dynamic) },
@@ -3604,6 +3788,9 @@ private fun SpaceContent(
 =======
                                     onRepostClick = { onSpaceDynamicRepostClick(dynamic) },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                    onRepostClick = { onSpaceDynamicRepostClick(dynamic) },
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     onLikeClickWithState = { dynamicId, isLiked ->
                                         onSpaceDynamicLikeClick(dynamicId, isLiked)
                                     },
@@ -3912,6 +4099,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 onClick = {
                                     onViewAllClick(
                                         "season",
@@ -3928,10 +4116,13 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 target = BiliPaiNavKey.SeasonSeriesDetail(
                                     "season", selectedContributionTab.seasonId, state.userInfo.mid, selectedContributionTab.title, state.userInfo.name,
                                 ),
                                 onViewAllClick = onViewAllClick,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3942,6 +4133,8 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             )
                         }
                         if (archives.isEmpty()) {
@@ -4008,6 +4201,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 onClick = {
                                     onViewAllClick(
                                         "series",
@@ -4024,10 +4218,13 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 target = BiliPaiNavKey.SeasonSeriesDetail(
                                     "series", selectedContributionTab.seriesId, state.userInfo.mid, selectedContributionTab.title, state.userInfo.name,
                                 ),
                                 onViewAllClick = onViewAllClick,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4038,6 +4235,8 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             )
                         }
                         if (archives.isEmpty()) {
@@ -4108,6 +4307,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 onClick = { onViewAllClick("season", season.meta.season_id, state.userInfo.mid, season.meta.name, state.userInfo.name) })
                         }
                         items(state.series, key = { "contribution_series_${it.meta.series_id}" }, contentType = { "space_collection_summary" }, span = { StaggeredGridItemSpan.FullLine }) { series ->
@@ -4120,6 +4320,8 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 target = BiliPaiNavKey.SeasonSeriesDetail(
                                     "season", season.meta.season_id, state.userInfo.mid, season.meta.name, state.userInfo.name,
                                 ),
@@ -4136,6 +4338,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -4143,6 +4346,8 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         }
                     }
                     SpaceSubTab.COMIC -> {
@@ -4192,6 +4397,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             modifier = boundedListModifier,
                             onClick = {
                                 onViewAllClick(
@@ -4209,10 +4415,13 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             ownerMid = state.userInfo.mid,
                             ownerName = state.userInfo.name,
                             modifier = boundedListModifier,
                             onViewAllClick = onViewAllClick,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4223,6 +4432,8 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         )
                     }
                 }
@@ -4247,6 +4458,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             modifier = boundedListModifier,
                             onClick = {
                                 onViewAllClick(
@@ -4264,10 +4476,13 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             ownerMid = state.userInfo.mid,
                             ownerName = state.userInfo.name,
                             modifier = boundedListModifier,
                             onViewAllClick = onViewAllClick,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4278,6 +4493,8 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         )
                     }
                 }
@@ -4359,6 +4576,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             onClick = {
                                 onViewAllClick(
                                     "season",
@@ -4375,10 +4593,13 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             target = BiliPaiNavKey.SeasonSeriesDetail(
                                 "season", season.meta.season_id, state.userInfo.mid, season.meta.name, state.userInfo.name,
                             ),
                             onViewAllClick = onViewAllClick,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4389,6 +4610,8 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         )
                     }
                 }
@@ -4420,6 +4643,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             onClick = {
                                 onViewAllClick(
                                     "series",
@@ -4436,10 +4660,13 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             target = BiliPaiNavKey.SeasonSeriesDetail(
                                 "series", series.meta.series_id, state.userInfo.mid, series.meta.name, state.userInfo.name,
                             ),
                             onViewAllClick = onViewAllClick,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4450,6 +4677,8 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         )
                     }
                 }
@@ -4474,6 +4703,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             modifier = boundedListModifier,
                             onClick = {
                                 onViewAllClick(
@@ -4491,10 +4721,13 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             ownerMid = state.userInfo.mid,
                             ownerName = state.userInfo.name,
                             modifier = boundedListModifier,
                             onViewAllClick = onViewAllClick,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4505,6 +4738,8 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         )
                     }
                 }
@@ -4529,6 +4764,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             modifier = boundedListModifier,
                             onClick = {
                                 onViewAllClick(
@@ -4546,10 +4782,13 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             ownerMid = state.userInfo.mid,
                             ownerName = state.userInfo.name,
                             modifier = boundedListModifier,
                             onViewAllClick = onViewAllClick,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4560,6 +4799,8 @@ private fun SpaceContent(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         )
                     }
                 }
@@ -4614,6 +4855,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             modifier = boundedListModifier.animateItem()
 =======
                             modifier = boundedListModifier.then(
@@ -4635,6 +4877,11 @@ private fun SpaceContent(
                                 asyncStaggeredItemMotion(cheeseListMotionPhase)
                             )
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            modifier = boundedListModifier.then(
+                                asyncStaggeredItemMotion(cheeseListMotionPhase)
+                            )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         )
                     }
                 } else if (state.cheeseItems.isEmpty()) {
@@ -4664,6 +4911,7 @@ private fun SpaceContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             modifier = boundedListModifier.animateItem(),
 =======
                             modifier = boundedListModifier.then(
@@ -4685,6 +4933,11 @@ private fun SpaceContent(
                                 asyncStaggeredItemMotion(cheeseListMotionPhase)
                             ),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            modifier = boundedListModifier.then(
+                                asyncStaggeredItemMotion(cheeseListMotionPhase)
+                            ),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             onClick = {
                                 onCheeseClick(item.seasonId)
                             }
@@ -4837,6 +5090,7 @@ private fun SpaceHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onRegisterBannerPreviewTrigger: ((() -> Unit)?) -> Unit = {},
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -4852,6 +5106,9 @@ private fun SpaceHeader(
 =======
     onRegisterBannerPreviewTrigger: ((() -> Unit)?) -> Unit = {},
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    onRegisterBannerPreviewTrigger: ((() -> Unit)?) -> Unit = {},
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ) {
     val context = LocalContext.current
     val isDarkTheme = com.android.purebilibili.core.ui.isAppInDarkTheme()
@@ -5029,6 +5286,7 @@ private fun SpaceHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val topPhotoHidden = isImagePreviewSourceHidden(topPhotoRect.value)
 =======
 =======
@@ -5039,6 +5297,8 @@ private fun SpaceHeader(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val topPhotoHidden = isImagePreviewSourceHidden(
                 bounds = topPhotoRect.value,
                 sourceKey = "space_banner_${userInfo.mid}",
@@ -5061,6 +5321,7 @@ private fun SpaceHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -5070,6 +5331,8 @@ private fun SpaceHeader(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -5140,6 +5403,7 @@ private fun SpaceHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     val effect = resolveSpaceBannerScrollEffect(
                                         scrollOffsetPx = bannerScrollOffsetPxProvider(),
                                         scrollRangePx = bannerEffectScrollRangePx,
@@ -5151,11 +5415,14 @@ private fun SpaceHeader(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                     val pullDownPx = bannerPullDownPxProvider()
                                     val effect = resolveSpaceBannerScrollEffect(
                                         scrollOffsetPx = bannerScrollOffsetPxProvider(),
                                         scrollRangePx = bannerEffectScrollRangePx,
                                         pullDownPx = pullDownPx,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5166,6 +5433,8 @@ private fun SpaceHeader(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                         pullRangePx = bannerPullEffectRangePx,
                                         heroHeightPx = heroHeightPx,
                                         scaleEnabled = bannerMotionEnabled,
@@ -5236,6 +5505,7 @@ private fun SpaceHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         .spaceIdentityAnchor(userInfo.mid, avatar = true) { collapseFractionProvider() < 0.35f }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -5248,6 +5518,9 @@ private fun SpaceHeader(
 =======
                         .spaceIdentityAnchor(userInfo.mid, avatar = true) { collapseFractionProvider() < 0.35f }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        .spaceIdentityAnchor(userInfo.mid, avatar = true) { collapseFractionProvider() < 0.35f }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         .imagePreviewSourceBounds(avatarRect)
                         .alpha(if (avatarHidden) 0f else 1f)
                         .appActionClickable(
@@ -5256,6 +5529,7 @@ private fun SpaceHeader(
                             enabled = avatarPreviewEnabled && !avatarHidden,
                         ) { onAvatarClick(avatarRect.value) }
                 ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5276,6 +5550,8 @@ private fun SpaceHeader(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     val avatarRequest = remember(context, displayAvatar) {
                         ImageRequest.Builder(context)
                             .data(if (displayAvatar.startsWith("file://") || displayAvatar.startsWith("content://")) displayAvatar else FormatUtils.buildSizedImageUrl(displayAvatar, width = 320, height = 320))
@@ -5283,6 +5559,7 @@ private fun SpaceHeader(
                             .crossfade(false)
                             .build()
                     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5297,12 +5574,15 @@ private fun SpaceHeader(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     val chatAvatar = com.android.purebilibili.navigation3.currentChatSpacePeer()
                         ?.takeIf { it.mid == userInfo.mid }?.avatarPainter
                     PageAwareAsyncImage(
                         model = avatarRequest,
                         placeholder = chatAvatar,
                         error = chatAvatar,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5313,6 +5593,8 @@ private fun SpaceHeader(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
@@ -5376,6 +5658,7 @@ private fun SpaceHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         collapseFractionProvider = collapseFractionProvider,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -5388,6 +5671,9 @@ private fun SpaceHeader(
 =======
                         collapseFractionProvider = collapseFractionProvider,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        collapseFractionProvider = collapseFractionProvider,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         modifier = Modifier
                             .weight(1f)
                             .graphicsLayer { alpha = 1f - collapseFractionProvider() }
@@ -5401,7 +5687,12 @@ private fun SpaceHeader(
                     modifier = Modifier
                         .weight(if (useExpandedLayout) 0.8f else 1f, fill = !useExpandedLayout)
                         .widthIn(max = 480.dp)
+<<<<<<< HEAD
                         .padding(top = (avatarBannerOverlap + actionsTopMargin).coerceAtLeast(0.dp)),
+=======
+                        .padding(top = (avatarBannerOverlap + actionsTopMargin).coerceAtLeast(0.dp))
+                        .chatSpaceActionsReveal(userInfo.mid),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     NavigationControlMotionGroup {
@@ -5465,6 +5756,7 @@ private fun SpaceHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 collapseFractionProvider = collapseFractionProvider,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -5477,6 +5769,9 @@ private fun SpaceHeader(
 =======
                 collapseFractionProvider = collapseFractionProvider,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                collapseFractionProvider = collapseFractionProvider,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 modifier = Modifier
                     .fillMaxWidth()
                     .graphicsLayer { alpha = 1f - collapseFractionProvider() }
@@ -5522,6 +5817,7 @@ private fun SpaceHeaderIdentityInfo(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     modifier: Modifier = Modifier,
 ) {
 =======
@@ -5531,10 +5827,13 @@ private fun SpaceHeaderIdentityInfo(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     collapseFractionProvider: () -> Float = { 0f },
     modifier: Modifier = Modifier,
 ) {
     var realNameMid by rememberSaveable(userInfo.mid) { mutableStateOf<Long?>(null) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5545,6 +5844,8 @@ private fun SpaceHeaderIdentityInfo(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     // 信息区：名字 + 等级 + VIP 标识。
     // Row 的 weight 要传给 SelectionContainer 的顶层布局，不能只挂在其内部 Column。
     SelectionContainer(modifier = modifier) {
@@ -5562,6 +5863,7 @@ private fun SpaceHeaderIdentityInfo(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         .spaceIdentityAnchor(userInfo.mid, avatar = false) { collapseFractionProvider() < 0.35f }
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -5574,6 +5876,9 @@ private fun SpaceHeaderIdentityInfo(
 =======
                         .spaceIdentityAnchor(userInfo.mid, avatar = false) { collapseFractionProvider() < 0.35f }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        .spaceIdentityAnchor(userInfo.mid, avatar = false) { collapseFractionProvider() < 0.35f }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         .copyOnLongPress(userInfo.name, stringResource(R.string.pm_spc_up_name)),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                     color = resolveUpNameColor(
@@ -5650,6 +5955,7 @@ private fun SpaceHeaderIdentityInfo(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         val tagModifier = if (hasUri) {
                             Modifier
                                 .appActionClickable {
@@ -5661,6 +5967,8 @@ private fun SpaceHeaderIdentityInfo(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         val realNameTarget = resolveSpaceRealNameMid(tag, userInfo.mid)
                         val hasAction = realNameTarget != null || hasUri
                         val tagModifier = if (hasAction) {
@@ -5674,6 +5982,7 @@ private fun SpaceHeaderIdentityInfo(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -5681,6 +5990,8 @@ private fun SpaceHeaderIdentityInfo(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 }
                                 .copyOnLongPress(tag.title, tag.title)
                         } else {
@@ -5690,6 +6001,7 @@ private fun SpaceHeaderIdentityInfo(
                             text = tag.title,
                             modifier = tagModifier,
                             style = MaterialTheme.typography.bodySmall,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5707,6 +6019,9 @@ private fun SpaceHeaderIdentityInfo(
 =======
                             color = if (hasAction) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            color = if (hasAction) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                                 MaterialTheme.colorScheme.secondary
                             } else {
                                 AppContentColors.secondaryText().copy(alpha = 0.82f)
@@ -5733,6 +6048,7 @@ private fun SpaceHeaderIdentityInfo(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -5740,12 +6056,15 @@ private fun SpaceHeaderIdentityInfo(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     realNameMid?.let { mid ->
         SpaceRealNameDialog(
             mid = mid,
             onDismiss = { realNameMid = null },
         )
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5756,6 +6075,8 @@ private fun SpaceHeaderIdentityInfo(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 @Composable
@@ -5768,7 +6089,11 @@ private fun SpaceSearchEntryChip(
     // Keep the entry capsule on the same Pill geometry as the space/home dock.
     // Using the Field token here made the search entry visibly flatter than the
     // segmented dock immediately above it.
+<<<<<<< HEAD
     val shape = resolveSharedBottomBarCapsuleShape()
+=======
+    val shape = resolveSharedBottomBarCapsuleShape().withGlassCorners(com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     AppSurface(
         onClick = onClick,
         modifier = modifier
@@ -5901,6 +6226,7 @@ private fun SpaceSecondarySwitchRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val themeConfig = LocalAppThemeConfig.current
     // Contribution categories keep the same content-sized Miuix buttons with
     // either glass preference. Scope the override to this row only.
@@ -5939,6 +6265,8 @@ private fun SpaceSecondarySwitchRow(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val listState = rememberLazyListState()
     val selectedIndex = spec.selectedIndex
     LaunchedEffect(selectedIndex, items.size) {
@@ -6032,6 +6360,7 @@ private fun SpaceSecondarySwitchTab(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -6039,6 +6368,8 @@ private fun SpaceSecondarySwitchTab(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             )
         }
     }
@@ -6134,6 +6465,7 @@ private fun SpaceContributionVideoSummaryBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     imageVector = Icons.AutoMirrored.Outlined.Sort,
 =======
                     imageVector = rememberPlatformIcon(resolveVideoSortOrderIcon(currentOrder)),
@@ -6147,6 +6479,9 @@ private fun SpaceContributionVideoSummaryBar(
 =======
                     imageVector = rememberPlatformIcon(resolveVideoSortOrderIcon(currentOrder)),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    imageVector = rememberPlatformIcon(resolveVideoSortOrderIcon(currentOrder)),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     contentDescription = stringResource(R.string.pm_spc_sort_desc),
                     modifier = Modifier.size(16.dp),
                     tint = AppContentColors.secondaryText()
@@ -6170,6 +6505,7 @@ private fun SpaceContributionVideoSummaryBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -6177,6 +6513,8 @@ private fun SpaceContributionVideoSummaryBar(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         leadingIcon = {
                             AppIcon(
                                 imageVector = rememberPlatformIcon(resolveVideoSortOrderIcon(order)),
@@ -6188,6 +6526,7 @@ private fun SpaceContributionVideoSummaryBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -6195,6 +6534,8 @@ private fun SpaceContributionVideoSummaryBar(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         selected = order == currentOrder,
                         onClick = {
                             onSelectSortOrder(order)
@@ -6211,6 +6552,7 @@ private fun SpaceContributionVideoSummaryBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -6218,6 +6560,8 @@ private fun SpaceContributionVideoSummaryBar(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 private fun resolveVideoSortOrderIcon(order: VideoSortOrder): ImageVector = when (order) {
     VideoSortOrder.PUBDATE -> Icons.Outlined.Schedule
     VideoSortOrder.OLDEST_PUBDATE -> Icons.Outlined.History
@@ -6228,6 +6572,7 @@ private fun resolveVideoSortOrderIcon(order: VideoSortOrder): ImageVector = when
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -6235,6 +6580,8 @@ private fun resolveVideoSortOrderIcon(order: VideoSortOrder): ImageVector = when
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 @Composable
 private fun SpaceChargeGuardRow(
     chargeGroup: SpaceSupporterGroup?,
@@ -6317,6 +6664,7 @@ private fun SpaceSupporterAvatarStack(avatarUrls: List<String>) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 PageAwareAsyncImage(
                     model = ImageRequest.Builder(context)
                         .data(FormatUtils.buildSizedImageUrl(url, width = 72, height = 72))
@@ -6331,6 +6679,8 @@ private fun SpaceSupporterAvatarStack(avatarUrls: List<String>) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val smallAvatarRequest = remember(context, url) {
                     ImageRequest.Builder(context)
                         .data(FormatUtils.buildSizedImageUrl(url, width = 72, height = 72))
@@ -6339,6 +6689,7 @@ private fun SpaceSupporterAvatarStack(avatarUrls: List<String>) {
                 }
                 PageAwareAsyncImage(
                     model = smallAvatarRequest,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -6352,6 +6703,8 @@ private fun SpaceSupporterAvatarStack(avatarUrls: List<String>) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
@@ -6471,6 +6824,7 @@ private fun SpaceHomeVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     coverAspectRatio: Float = 16f / 9f,
 =======
     coverAspectRatio: Float = com.android.purebilibili.core.ui.videoCardCoverAspectRatio(),
@@ -6484,6 +6838,9 @@ private fun SpaceHomeVideoCard(
 =======
     coverAspectRatio: Float = com.android.purebilibili.core.ui.videoCardCoverAspectRatio(),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    coverAspectRatio: Float = com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio(),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onClick: () -> Unit,
     sharedTransitionKey: String? = null,
     sharedTransitionScope: SharedTransitionScope? = null,
@@ -6575,6 +6932,7 @@ private fun SpaceHomeVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .videoCardSourceAnchor(sharedTransitionKey.orEmpty(), coverShape, landingStyle = NavigationReturnLandingStyle.VIDEO_CARD)
 =======
 =======
@@ -6583,12 +6941,15 @@ private fun SpaceHomeVideoCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .videoCardSourceAnchor(
                 sharedTransitionKey.orEmpty(),
                 coverShape,
                 landingStyle = NavigationReturnLandingStyle.VIDEO_CARD,
                 sourceLayout = VideoCardSourceLayout.STACKED,
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -6599,6 +6960,8 @@ private fun SpaceHomeVideoCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .border(width = 3.dp, color = locateHighlightColor, shape = coverShape)
             .then(nativeCardSnapshot.modifier)
             .clip(coverShape)
@@ -6666,6 +7029,7 @@ private fun SpaceHomeVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 contentScale = ContentScale.Crop,
 =======
                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
@@ -6679,6 +7043,9 @@ private fun SpaceHomeVideoCard(
 =======
                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(coverAspectRatio)
@@ -6853,6 +7220,7 @@ private fun SpaceAggregateMediaCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .videoCardSourceAnchor(sharedTransitionKey.orEmpty(), coverShape, landingStyle = NavigationReturnLandingStyle.VIDEO_CARD)
 =======
 =======
@@ -6861,12 +7229,15 @@ private fun SpaceAggregateMediaCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .videoCardSourceAnchor(
                 sharedTransitionKey.orEmpty(),
                 coverShape,
                 landingStyle = NavigationReturnLandingStyle.VIDEO_CARD,
                 sourceLayout = VideoCardSourceLayout.STACKED,
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -6877,6 +7248,8 @@ private fun SpaceAggregateMediaCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .then(nativeCardSnapshot.modifier)
             .clip(coverShape)
             .onGloballyPositioned { coordinates ->
@@ -7264,6 +7637,7 @@ private fun SpaceArchiveListItemRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .videoCardSourceAnchor(sharedTransitionKey.orEmpty(), cardShellShape, landingStyle = NavigationReturnLandingStyle.VIDEO_CARD)
 =======
 =======
@@ -7272,12 +7646,15 @@ private fun SpaceArchiveListItemRow(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .videoCardSourceAnchor(
                 sharedTransitionKey.orEmpty(),
                 cardShellShape,
                 landingStyle = NavigationReturnLandingStyle.VIDEO_CARD,
                 sourceLayout = VideoCardSourceLayout.SIDE_BY_SIDE,
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -7288,6 +7665,8 @@ private fun SpaceArchiveListItemRow(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .then(nativeCardSnapshot.modifier)
             .clip(cardShellShape)
             .background(AppSurfaceTokens.cardContainer())
@@ -7358,6 +7737,7 @@ private fun SpaceArchiveListItemRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 contentScale = ContentScale.Crop,
 =======
                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(
@@ -7379,6 +7759,11 @@ private fun SpaceArchiveListItemRow(
                     com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
                 ),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(
+                    com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio()
+                ),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 modifier = Modifier.fillMaxSize()
             )
         },
@@ -7555,6 +7940,7 @@ private fun SpaceFavoriteFolderRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -7572,6 +7958,8 @@ private fun SpaceFavoriteFolderRow(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ownerMid: Long,
     ownerName: String,
     onViewAllClick: (String, Long, Long, String, String) -> Unit,
@@ -7593,6 +7981,7 @@ private fun SpaceFavoriteFolderRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -7600,6 +7989,8 @@ private fun SpaceFavoriteFolderRow(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ) {
         Row(
             modifier = Modifier
@@ -7778,6 +8169,7 @@ private fun SpaceCheeseCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     item.ctime?.toLongOrNull()?.let {
 =======
                     item.ctime.toLongOrNull()?.let {
@@ -7794,6 +8186,9 @@ private fun SpaceCheeseCard(
 =======
                     item.ctime.toLongOrNull()?.let {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    item.ctime.toLongOrNull()?.let {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         com.android.purebilibili.core.util.LocalizedFormatUtils.formatPublishTime(lfmtContext, it)
                     }
                 }
@@ -7881,6 +8276,7 @@ private fun SpaceCollectionSummaryCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     articleCollectionTarget: BiliPaiNavKey.ArticleCollection? = null,
@@ -7894,6 +8290,8 @@ private fun SpaceCollectionSummaryCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     target: BiliPaiNavKey.SeasonSeriesDetail,
     onViewAllClick: (String, Long, Long, String, String) -> Unit,
     modifier: Modifier = Modifier,
@@ -7905,6 +8303,7 @@ private fun SpaceCollectionSummaryCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -7912,10 +8311,13 @@ private fun SpaceCollectionSummaryCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     AppSurface(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -7931,10 +8333,13 @@ private fun SpaceCollectionSummaryCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             .then(control.modifier),
         shape = shape,
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.24f),
         onClick = control.onClick,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -7945,6 +8350,8 @@ private fun SpaceCollectionSummaryCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ) {
         Row(
             modifier = Modifier
@@ -8017,6 +8424,7 @@ private fun SpaceCollectionWithPreviewCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onClick: () -> Unit
 ) {
     AppSurface(
@@ -8033,6 +8441,8 @@ private fun SpaceCollectionWithPreviewCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     target: BiliPaiNavKey.SeasonSeriesDetail,
     onViewAllClick: (String, Long, Long, String, String) -> Unit,
 ) {
@@ -8051,6 +8461,7 @@ private fun SpaceCollectionWithPreviewCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -8058,6 +8469,8 @@ private fun SpaceCollectionWithPreviewCard(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ) {
         Column(
             modifier = Modifier
@@ -8403,6 +8816,7 @@ private fun SpaceHeaderBanner(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 PageAwareAsyncImage(
                     model = ImageRequest.Builder(context)
                         .data(skinBackgroundPaths[page])
@@ -8417,6 +8831,8 @@ private fun SpaceHeaderBanner(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val skinPath = skinBackgroundPaths[page]
                 val skinBannerRequest = remember(context, skinPath) {
                     ImageRequest.Builder(context)
@@ -8430,6 +8846,7 @@ private fun SpaceHeaderBanner(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -8439,6 +8856,8 @@ private fun SpaceHeaderBanner(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     alignment = Alignment.Center,
@@ -8490,6 +8909,7 @@ private fun SpaceHeaderBanner(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 PageAwareAsyncImage(
                     model = ImageRequest.Builder(context)
                         .data(item.header)
@@ -8505,6 +8925,8 @@ private fun SpaceHeaderBanner(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val multiBannerRequest = remember(context, item.header) {
                     ImageRequest.Builder(context)
                         .data(item.header)
@@ -8518,6 +8940,7 @@ private fun SpaceHeaderBanner(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -8527,6 +8950,8 @@ private fun SpaceHeaderBanner(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     alignment = alignment,
@@ -8565,6 +8990,7 @@ private fun SpaceHeaderBanner(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             PageAwareAsyncImage(
                 model = ImageRequest.Builder(context)
                     .data(item.header)
@@ -8580,6 +9006,8 @@ private fun SpaceHeaderBanner(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val singleBannerRequest = remember(context, item.header) {
                 ImageRequest.Builder(context)
                     .data(item.header)
@@ -8593,6 +9021,7 @@ private fun SpaceHeaderBanner(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -8602,6 +9031,8 @@ private fun SpaceHeaderBanner(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 alignment = alignment,
@@ -8620,6 +9051,7 @@ private fun SpaceHeaderBanner(
         }
     } else if (fallbackTopPhotoUrl.isNotBlank()) {
         LaunchedEffect(fallbackTopPhotoUrl) { onCurrentBannerUrlChange(fallbackTopPhotoUrl) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -8647,11 +9079,16 @@ private fun SpaceHeaderBanner(
         val fallbackBannerRequest = remember(context, fallbackTopPhotoUrl) {
             ImageRequest.Builder(context)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        val fallbackBannerRequest = remember(context, fallbackTopPhotoUrl) {
+            ImageRequest.Builder(context)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 .data(fallbackTopPhotoUrl)
                 .memoryCacheKey(
                     resolveImagePreviewPlaceholderCacheKey(fallbackTopPhotoUrl) ?: fallbackTopPhotoUrl
                 )
                 .crossfade(false)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -8667,10 +9104,13 @@ private fun SpaceHeaderBanner(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 .buildForProfileFusion()
         }
         PageAwareAsyncImage(
             model = fallbackBannerRequest,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -8684,6 +9124,8 @@ private fun SpaceHeaderBanner(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             contentDescription = null,
             contentScale = ContentScale.Crop,
             alignment = Alignment.Center,
@@ -8874,6 +9316,7 @@ private fun SpaceSectionEmptyState(
     title: String,
     subtitle: String
 ) {
+<<<<<<< HEAD
     val horizontal = if (isMiuixNonGlassEnabled()) AppSpacingTokens.ExtraLarge else 24.dp
     val vertical = if (isMiuixNonGlassEnabled()) {
         AppSpacingTokens.DoubleExtraLarge + AppSpacingTokens.Large
@@ -8900,6 +9343,15 @@ private fun SpaceSectionEmptyState(
             color = AppContentColors.secondaryText()
         )
     }
+=======
+    com.android.purebilibili.core.ui.components.AppEmptyState(
+        title = title,
+        message = subtitle.takeIf { it.isNotBlank() },
+        presentation = com.android.purebilibili.core.ui.components.AppContentStatePresentation.INLINE,
+        showIcon = false,
+        modifier = Modifier.fillMaxWidth(),
+    )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 @Composable
@@ -8907,6 +9359,7 @@ private fun SpaceErrorSection(
     message: String,
     onRetry: () -> Unit
 ) {
+<<<<<<< HEAD
     val horizontal = if (isMiuixNonGlassEnabled()) AppSpacingTokens.ExtraLarge else 24.dp
     val vertical = if (isMiuixNonGlassEnabled()) {
         AppSpacingTokens.DoubleExtraLarge + AppSpacingTokens.Large
@@ -8930,6 +9383,18 @@ private fun SpaceErrorSection(
             AppText(stringResource(R.string.common_retry))
         }
     }
+=======
+    com.android.purebilibili.core.ui.components.AppErrorState(
+        title = message,
+        presentation = com.android.purebilibili.core.ui.components.AppContentStatePresentation.INLINE,
+        primaryAction = com.android.purebilibili.core.ui.components.AppContentStateAction(
+            label = stringResource(R.string.common_retry),
+            onClick = onRetry,
+        ),
+        showIcon = false,
+        modifier = Modifier.fillMaxWidth(),
+    )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 @Composable
@@ -8937,6 +9402,7 @@ private fun SpaceErrorState(
     message: String,
     onRetry: () -> Unit
 ) {
+<<<<<<< HEAD
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
@@ -8953,6 +9419,17 @@ private fun SpaceErrorState(
             }
         }
     }
+=======
+    com.android.purebilibili.core.ui.components.AppErrorState(
+        title = message,
+        presentation = com.android.purebilibili.core.ui.components.AppContentStatePresentation.PAGE,
+        primaryAction = com.android.purebilibili.core.ui.components.AppContentStateAction(
+            label = stringResource(R.string.common_retry),
+            onClick = onRetry,
+        ),
+        modifier = Modifier.fillMaxSize(),
+    )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 private fun handleAggregateArchiveClick(

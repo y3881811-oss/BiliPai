@@ -1,5 +1,6 @@
 package com.android.purebilibili.feature.search
 
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.AppContentColors
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -25,6 +26,13 @@ import com.android.purebilibili.core.ui.AppChromeSizeTokens
 import com.android.purebilibili.core.ui.rememberPlatformIcon
 import com.android.purebilibili.core.ui.rememberAppHistoryIcon
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+import com.android.purebilibili.core.ui.AppContentColors
+import com.android.purebilibili.core.ui.AppChromeSizeTokens
+import com.android.purebilibili.core.ui.rememberPlatformIcon
+import com.android.purebilibili.core.ui.rememberAppHistoryIcon
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -54,6 +62,7 @@ import androidx.compose.foundation.layout.imePadding
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.layout.offset
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -66,6 +75,9 @@ import androidx.compose.foundation.layout.offset
 =======
 import androidx.compose.foundation.layout.offset
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.foundation.layout.offset
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -114,6 +126,7 @@ import androidx.compose.ui.res.stringResource
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.semantics.Role
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -126,6 +139,9 @@ import androidx.compose.ui.semantics.Role
 =======
 import androidx.compose.ui.semantics.Role
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import androidx.compose.ui.semantics.Role
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -388,10 +404,20 @@ fun SearchLandingContent(
             title = { AppText(stringResource(R.string.search_history_clear_title)) },
             text = { AppText(stringResource(R.string.search_history_clear_message)) },
             confirmButton = {
+<<<<<<< HEAD
                 AppDialogAction(onClick = {
                     showClearHistoryConfirmation = false
                     onClearHistory()
                 }) {
+=======
+                AppDialogAction(
+                    onClick = {
+                        showClearHistoryConfirmation = false
+                        onClearHistory()
+                    },
+                    tone = com.android.purebilibili.core.ui.AppDialogActionTone.DESTRUCTIVE,
+                ) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     AppText(stringResource(R.string.common_clear))
                 }
             },
@@ -663,12 +689,20 @@ fun SearchSuggestionDropdown(
 
     // 兜底：玻璃关闭、backdrop 未就绪或同窗宿主不可用时，保持原有内联外壳，
     // 玻璃关闭时仍是原来的实色 AppSurface，确保零回归。
+<<<<<<< HEAD
+=======
+    val suggestionShape = AppShapes.container(ContainerLevel.Card).withGlassCorners(glassActive)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     AppSurface(
         modifier = modifier.then(
             if (glassActive && resolvedBackdrop != null) {
                 Modifier.appGlassDrawerSurface(
                     backdrop = resolvedBackdrop,
+<<<<<<< HEAD
                     shape = AppShapes.container(ContainerLevel.Card),
+=======
+                    shape = suggestionShape,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     darkTheme = darkTheme,
                     tuning = resolvedTuning,
                     forceLowBlurBudget = false,
@@ -677,7 +711,11 @@ fun SearchSuggestionDropdown(
                 Modifier
             }
         ),
+<<<<<<< HEAD
         shape = AppShapes.container(ContainerLevel.Card),
+=======
+        shape = suggestionShape,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         tonalElevation = if (glassActive) 0.dp else 8.dp,
         shadowElevation = if (glassActive) 0.dp else 10.dp,
         color = if (glassActive) Color.Transparent else AppSurfaceTokens.surface(),
@@ -1243,6 +1281,7 @@ private fun SearchHistoryHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1250,12 +1289,15 @@ private fun SearchHistoryHeader(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val recording = shouldRecordSearchHistory(recordSearchHistory, globalPrivacyMode)
             val recordingColor = when {
                 globalPrivacyMode -> AppContentColors.secondaryText().copy(alpha = 0.5f)
                 recording -> AppContentColors.primaryText()
                 else -> AppContentColors.secondaryText().copy(alpha = 0.65f)
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1266,6 +1308,8 @@ private fun SearchHistoryHeader(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AppText(
                     text = stringResource(R.string.w8h_search_history_title),
@@ -1273,6 +1317,7 @@ private fun SearchHistoryHeader(
                         fontWeight = FontWeight.SemiBold
                     )
                 )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1288,6 +1333,8 @@ private fun SearchHistoryHeader(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 AppIconButton(
                     onClick = onToggleHistoryRecording,
                     enabled = !globalPrivacyMode,
@@ -1320,6 +1367,7 @@ private fun SearchHistoryHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1327,6 +1375,8 @@ private fun SearchHistoryHeader(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     )
                 }
             }
@@ -1335,6 +1385,7 @@ private fun SearchHistoryHeader(
                 verticalArrangement = Arrangement.spacedBy(AppSpacingTokens.ExtraSmall),
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1376,6 +1427,8 @@ private fun SearchHistoryHeader(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 if (hasHistory) {
                     Row(
                         modifier = Modifier
@@ -1402,6 +1455,7 @@ private fun SearchHistoryHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1409,6 +1463,8 @@ private fun SearchHistoryHeader(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     AppIconButton(onClick = onToggleExpanded) {
                         AppIcon(
                             imageVector = Icons.Rounded.KeyboardArrowUp,

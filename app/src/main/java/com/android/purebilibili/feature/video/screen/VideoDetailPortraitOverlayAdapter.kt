@@ -57,6 +57,11 @@ internal fun VideoDetailPortraitOverlayAdapter(
     sharedPlayer: ExoPlayer?,
     useTextureSurfaceForNavigation: Boolean,
     isPlayerSurfaceReady: Boolean = true,
+<<<<<<< HEAD
+=======
+    portraitFullscreenMotion: PortraitInWindowFullscreenMotionState? = null,
+    portraitFullscreenGeometry: PortraitInWindowFullscreenGeometry? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onExitFullscreen: () -> Unit,
     onHomeClick: () -> Unit,
     onVideoChange: (String) -> Unit,
@@ -143,7 +148,22 @@ internal fun VideoDetailPortraitOverlayAdapter(
             EnterTransition.None
         },
         exit = portraitExitTransition,
+<<<<<<< HEAD
         modifier = Modifier.fillMaxSize(),
+=======
+        modifier = Modifier
+            .fillMaxSize()
+            .then(
+                if (portraitFullscreenMotion != null && portraitFullscreenGeometry != null) {
+                    Modifier.portraitFullscreenEnterLayer(
+                        state = portraitFullscreenMotion,
+                        inlineBoundsProvider = { portraitFullscreenGeometry.playerBoundsInRoot },
+                    )
+                } else {
+                    Modifier
+                }
+            ),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ) {
         success?.let { playableState ->
             val info = playableState.info
@@ -177,6 +197,7 @@ internal fun VideoDetailPortraitOverlayAdapter(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 collectDanmakuReceipts = showPortraitFullscreen,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -189,6 +210,9 @@ internal fun VideoDetailPortraitOverlayAdapter(
 =======
                 collectDanmakuReceipts = showPortraitFullscreen,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                collectDanmakuReceipts = showPortraitFullscreen,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onBack = onExitFullscreen,
                 onHomeClick = onHomeClick,
                 onVideoChange = onVideoChange,

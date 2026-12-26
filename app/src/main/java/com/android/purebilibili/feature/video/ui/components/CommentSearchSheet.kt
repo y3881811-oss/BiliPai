@@ -1,5 +1,9 @@
 package com.android.purebilibili.feature.video.ui.components
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import com.android.purebilibili.app.StatusBarScrollableContent
 import com.android.purebilibili.core.ui.AppContentColors
@@ -527,6 +531,10 @@ private fun CommentSearchResultRow(
     val item = entry.reply
     val primaryColor = AppContentColors.accent()
 
+<<<<<<< HEAD
+=======
+    val cardShape = AppShapes.container(ContainerLevel.Card).withGlassCorners(liquidGlassEnabled)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     AppSurface(
         modifier = modifier
             .fillMaxWidth()
@@ -536,7 +544,11 @@ private fun CommentSearchResultRow(
                         backdrop = miuixBackdrop,
                         containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
                         pressProgress = 0f,
+<<<<<<< HEAD
                         shape = AppShapes.container(ContainerLevel.Card),
+=======
+                        shape = cardShape,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         enabled = miuixBackdrop != null,
                         blurEnabled = miuixBackdrop == null,
                     )
@@ -545,7 +557,11 @@ private fun CommentSearchResultRow(
                 }
             )
             .clickable(onClick = onClick),
+<<<<<<< HEAD
         shape = AppShapes.container(ContainerLevel.Card),
+=======
+        shape = cardShape,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         color = if (liquidGlassEnabled) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerLowest,
     ) {
         BoxWithConstraints(

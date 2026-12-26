@@ -513,11 +513,17 @@ internal fun WeakNetworkDegradeOverlayHost(
             activeBuffering = transition.trackingActiveBuffering
             val bucketLearningState = latestAdaptiveLearningState.stateFor(bucket)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             if (transition.warningMessage != null) {
                 com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
             }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            if (transition.warningMessage != null) {
+                com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
+            }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             if (transition.warningMessage != null &&
                 warningMessage.isBlank() &&
                 !isWeakNetworkPromptInCooldown(bucketLearningState, System.currentTimeMillis())
@@ -595,9 +601,13 @@ internal fun WeakNetworkDegradeOverlayHost(
         )
         if (frequentWarning != null) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val bucket = resolveActiveWeakNetworkBucket(context)
             activeNetworkBucket = bucket
             val bucketLearningState = latestAdaptiveLearningState.stateFor(bucket)
@@ -620,9 +630,13 @@ internal fun WeakNetworkDegradeOverlayHost(
         )
         if (longStallWarning != null) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             val bucket = resolveActiveWeakNetworkBucket(context)
             activeNetworkBucket = bucket
             val bucketLearningState = latestAdaptiveLearningState.stateFor(bucket)
@@ -641,9 +655,13 @@ internal fun WeakNetworkDegradeOverlayHost(
             warningMessage = ""
             tracker.reset()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackRecovered()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackRecovered()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             SettingsManager.recordWeakNetworkPromptOutcome(
                 context = context,
                 bucket = bannerNetworkBucket,

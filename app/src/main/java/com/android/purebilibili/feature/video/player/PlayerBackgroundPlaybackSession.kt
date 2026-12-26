@@ -95,6 +95,7 @@ internal fun rememberPlayerBackgroundPlaybackSession(owner: Any?, key: String): 
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 番剧在后台按播放偏好暂停，长期闲置时释放解码资源，画中画继续使用当前播放器。 */
 =======
 /** 番剧与离线视频在后台按播放偏好暂停，长期闲置时释放解码资源，画中画继续使用当前播放器。 */
@@ -111,6 +112,9 @@ internal fun rememberPlayerBackgroundPlaybackSession(owner: Any?, key: String): 
 =======
 /** 番剧与离线视频在后台按播放偏好暂停，长期闲置时释放解码资源，画中画继续使用当前播放器。 */
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+/** 番剧与离线视频在后台按播放偏好暂停，长期闲置时释放解码资源，画中画继续使用当前播放器。 */
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 @Composable
 internal fun PlayerBackgroundPlaybackLifecycleEffect(
     player: ExoPlayer,
@@ -187,6 +191,7 @@ internal fun PlayerBackgroundPlaybackLifecycleEffect(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     if (reason == Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST) resumeItem = null
 =======
                     resumeItem = null
@@ -203,6 +208,9 @@ internal fun PlayerBackgroundPlaybackLifecycleEffect(
 =======
                     resumeItem = null
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    resumeItem = null
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 }
                 updateBackgroundPlayback()
             }
@@ -226,6 +234,7 @@ internal fun PlayerBackgroundPlaybackLifecycleEffect(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         player.playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE &&
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -241,6 +250,9 @@ internal fun PlayerBackgroundPlaybackLifecycleEffect(
 =======
                         player.playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE &&
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        player.playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE &&
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         timerVersionAtPause == PlayerBackgroundPlaybackSessions.timerPauseVersion(player)
                     ) {
                         player.play()
@@ -252,6 +264,7 @@ internal fun PlayerBackgroundPlaybackLifecycleEffect(
         player.addListener(playerListener)
         lifecycleOwner.lifecycle.addObserver(observer)
         val settingsJob = scope.launch {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -273,6 +286,9 @@ internal fun PlayerBackgroundPlaybackLifecycleEffect(
 =======
             combine(SettingsManager.effectiveBackgroundPlayback(context), snapshotFlow { latestPip to latestKey }) { enabled, _ ->
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            combine(SettingsManager.effectiveBackgroundPlayback(context), snapshotFlow { latestPip to latestKey }) { enabled, _ ->
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 enabled
             }.collect { enabled ->
                 savedBackgroundPlaybackEnabled = enabled

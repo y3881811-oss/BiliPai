@@ -42,6 +42,7 @@ internal fun normalizeFloatingDockDragVelocity(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -49,6 +50,8 @@ internal fun normalizeFloatingDockDragVelocity(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal enum class DockDragStartDecision {
     WAIT,
     START,
@@ -77,6 +80,7 @@ internal fun resolveDockDragStartDecision(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -84,6 +88,8 @@ internal fun resolveDockDragStartDecision(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /**
  * Floating dock damped-drag kernel: spring-followed value, press/scale springs, velocity
  * deformation sampling, and [modifier] driven by [inspectDragGestures] + [canDrag].
@@ -110,6 +116,7 @@ class DampedDragAnimation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     // 液态玻璃横向指示器支持按住后纵向/斜向拉出橡皮筋弹性放大；竖向侧栏始终允许横滑取消以避让返回/翻页。
     private val cancelOnCrossAxis: Boolean = true,
@@ -126,6 +133,10 @@ class DampedDragAnimation(
     // 液态玻璃横向指示器支持按住后纵向/斜向拉出橡皮筋弹性放大；竖向侧栏始终允许横滑取消以避让返回/翻页。
     private val cancelOnCrossAxis: Boolean = true,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    // 液态玻璃横向指示器支持按住后纵向/斜向拉出橡皮筋弹性放大；竖向侧栏始终允许横滑取消以避让返回/翻页。
+    private val cancelOnCrossAxis: Boolean = true,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ) {
 
     private val valueAnimationSpec =
@@ -191,6 +202,7 @@ class DampedDragAnimation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         var activePointerId: androidx.compose.ui.input.pointer.PointerId? = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -203,6 +215,9 @@ class DampedDragAnimation(
 =======
         var activePointerId: androidx.compose.ui.input.pointer.PointerId? = null
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        var activePointerId: androidx.compose.ui.input.pointer.PointerId? = null
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         try {
             inspectDragGestures(
                 onDragStart = { down ->
@@ -214,6 +229,7 @@ class DampedDragAnimation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     activePointerId = down.id
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -226,6 +242,9 @@ class DampedDragAnimation(
 =======
                     activePointerId = down.id
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    activePointerId = down.id
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     dragStarted = false
                     gestureAccepted = canDrag(down.position)
                     if (gestureAccepted) {
@@ -242,6 +261,7 @@ class DampedDragAnimation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     activePointerId = null
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -254,6 +274,9 @@ class DampedDragAnimation(
 =======
                     activePointerId = null
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    activePointerId = null
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 },
                 onDragCancel = {
                     if (gestureAccepted && isDragging) {
@@ -261,6 +284,7 @@ class DampedDragAnimation(
                     }
                     gestureAccepted = false
                     dragStarted = false
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -292,6 +316,8 @@ class DampedDragAnimation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     activePointerId = null
                 },
             ) { change, dragAmount ->
@@ -330,6 +356,7 @@ class DampedDragAnimation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -337,6 +364,8 @@ class DampedDragAnimation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 }
                 // Once the indicator owns this pointer, keep following it even if the moving
                 // hit box translates out from under the finger. Dropping deltas here is what
@@ -559,6 +588,7 @@ class DampedDragAnimation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -566,6 +596,8 @@ class DampedDragAnimation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         if (!animateGestureFeedback) {
             requestedValue = targetValue
             launchValueTracking {
@@ -577,6 +609,7 @@ class DampedDragAnimation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -584,6 +617,8 @@ class DampedDragAnimation(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val initialVelocity = if (useMiuixIndicatorMotion) valueAnimation.velocity else 0f
         requestedValue = targetValue
         launchValueTracking {

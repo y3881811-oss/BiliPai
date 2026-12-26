@@ -1,5 +1,10 @@
 package com.android.purebilibili.core.ui.renderer.miuix
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.LocalAppThemeConfig
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
@@ -75,7 +80,13 @@ internal fun AppMiuixIconButton(
     val nativeModifier = modifier
         .appDesktopFocusableItemVisuals(
             enabled = enabled,
+<<<<<<< HEAD
             shape = RoundedCornerShape(cornerRadius),
+=======
+            shape = RoundedCornerShape(cornerRadius).withGlassCorners(
+                LocalAppIconButtonGlassSurfaceProvided.current && LocalAppThemeConfig.current.liquidGlassEnabled,
+            ),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         )
         .then(pointerMirror)
 

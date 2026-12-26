@@ -1,5 +1,9 @@
 package com.android.purebilibili.feature.video.ui.overlay
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -320,7 +324,11 @@ fun ThinWigglyProgressBar(
                     .height(barHeight)
                     .background(
                         Color.White.copy(alpha = 0.3f),
+<<<<<<< HEAD
                         RoundedCornerShape(layoutPolicy.trackCornerRadiusDp.dp)
+=======
+                        if (glassTrackHighlight != null) GlassCapsuleShape else RoundedCornerShape(layoutPolicy.trackCornerRadiusDp.dp)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     )
             )
 
@@ -330,7 +338,11 @@ fun ThinWigglyProgressBar(
                     .height(barHeight)
                     .background(
                         Color.White.copy(alpha = 0.55f),
+<<<<<<< HEAD
                         RoundedCornerShape(layoutPolicy.trackCornerRadiusDp.dp)
+=======
+                        if (glassTrackHighlight != null) GlassCapsuleShape else RoundedCornerShape(layoutPolicy.trackCornerRadiusDp.dp)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     )
             )
 
@@ -341,7 +353,11 @@ fun ThinWigglyProgressBar(
                     .height(barHeight)
                     .background(
                         Color.White.copy(alpha = 0.9f),
+<<<<<<< HEAD
                         RoundedCornerShape(layoutPolicy.trackCornerRadiusDp.dp)
+=======
+                        if (glassTrackHighlight != null) GlassCapsuleShape else RoundedCornerShape(layoutPolicy.trackCornerRadiusDp.dp)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     )
             )
         }

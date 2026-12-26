@@ -5,6 +5,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <item name="video_player_paused_surface_size" type="id" />
     <item name="video_player_surface_output_generation" type="id" />
@@ -21,4 +22,8 @@
     <item name="video_player_paused_surface_size" type="id" />
     <item name="video_player_surface_output_generation" type="id" />
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    <item name="video_player_paused_surface_size" type="id" />
+    <item name="video_player_surface_output_generation" type="id" />
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 </resources>

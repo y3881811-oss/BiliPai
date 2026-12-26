@@ -17,6 +17,10 @@ import androidx.compose.ui.graphics.GraphicsLayerScope
 import com.android.purebilibili.core.ui.animation.LiquidIndicatorMotion
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+<<<<<<< HEAD
+=======
+import kotlinx.coroutines.coroutineScope
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.sqrt
@@ -79,21 +83,41 @@ class LiquidBodyState(
     private val pointerAnim = Animatable(Offset.Zero, Offset.VectorConverter, Offset.VisibilityThreshold)
     var pressOrigin by mutableStateOf(Offset.Zero)
         private set
+<<<<<<< HEAD
     private var pressJob: Job? = null
     private var pointerJob: Job? = null
+=======
+    var isElevated by mutableStateOf(false)
+        private set
+    private var pressJob: Job? = null
+    private var pointerJob: Job? = null
+    private var releaseJob: Job? = null
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     val pressProgress: Float get() = pressAnim.value
     val pointerPosition: Offset get() = pointerAnim.value
 
     fun onPressStart(position: Offset) {
         pressOrigin = position
+<<<<<<< HEAD
         pressJob?.cancel()
         pointerJob?.cancel()
         if (!motionEnabled) {
+=======
+        releaseJob?.cancel()
+        pressJob?.cancel()
+        pointerJob?.cancel()
+        if (!motionEnabled) {
+            isElevated = false
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             pressJob = scope.launch { pressAnim.snapTo(0f) }
             pointerJob = scope.launch { pointerAnim.snapTo(position) }
             return
         }
+<<<<<<< HEAD
+=======
+        isElevated = true
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         pressJob = scope.launch { pressAnim.animateTo(1f, LiquidIndicatorMotion.pressSpec()) }
         pointerJob = scope.launch { pointerAnim.snapTo(position) }
     }
@@ -105,6 +129,7 @@ class LiquidBodyState(
     }
 
     fun onPressEnd() {
+<<<<<<< HEAD
         pressJob?.cancel()
         pointerJob?.cancel()
         if (!motionEnabled) {
@@ -124,6 +149,39 @@ class LiquidBodyState(
         }
     }
 
+=======
+        releaseJob?.cancel()
+        pressJob?.cancel()
+        pointerJob?.cancel()
+        if (!motionEnabled) {
+            isElevated = false
+            pressJob = scope.launch { pressAnim.snapTo(0f) }
+            return
+        }
+        releaseJob = scope.launch {
+            coroutineScope {
+                pressJob = launch { pressAnim.animateTo(0f, LiquidIndicatorMotion.pressSpec()) }
+                pointerJob = launch {
+                    pointerAnim.animateTo(
+                        targetValue = pressOrigin,
+                        animationSpec = spring(
+                            dampingRatio = 0.7f,
+                            stiffness = 400f,
+                            visibilityThreshold = Offset.VisibilityThreshold,
+                        ),
+                    )
+                }
+            }
+            isElevated = false
+        }
+    }
+
+    fun clearElevation() {
+        releaseJob?.cancel()
+        isElevated = false
+    }
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun resolveTransform(layoutSize: Size): LiquidBodyTransform {
         if (!motionEnabled) return LiquidBodyTransform(1f, 1f, 0f, 0f)
         val effectiveSize = visibleSizeOverride ?: layoutSize

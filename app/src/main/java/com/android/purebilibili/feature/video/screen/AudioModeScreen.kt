@@ -84,6 +84,7 @@ import com.android.purebilibili.R
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -96,6 +97,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 internal fun resolveAudioPlayModeLabel(mode: PlayMode, context: android.content.Context? = null): String = when (mode) {
     PlayMode.SEQUENTIAL -> context?.getString(com.android.purebilibili.R.string.w10v_play_mode_seq) ?: "顺序播放"
@@ -284,6 +288,10 @@ fun AudioModeScreen(
     supplementViewModel: com.android.purebilibili.feature.video.viewmodel.VideoSupplementViewModel =
         androidx.lifecycle.viewmodel.compose.viewModel(),
     onBack: () -> Unit,
+<<<<<<< HEAD
+=======
+    onMinimizeToBar: (() -> Unit)? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onVideoModeClick: (String, Long) -> Unit,
     onUserClick: (Long) -> Unit = {},
     onOpenBilibiliLink: ((String) -> Unit)? = null,
@@ -304,6 +312,10 @@ fun AudioModeScreen(
     val appOrientationPolicy = com.android.purebilibili.core.util.LocalAppOrientationPolicy.current
     val latestAppOrientationPolicy = rememberUpdatedState(appOrientationPolicy)
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+<<<<<<< HEAD
+=======
+    com.android.purebilibili.navigation3.SuppressPageFreeDragReturn(isInPipMode || isLandscape)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val orientationActionLabel = resolveAudioModeOrientationActionLabel(isLandscape)
     var previousDisplayRole by remember {
         mutableStateOf(displayContext.foldableDisplayRole)
@@ -473,6 +485,10 @@ fun AudioModeScreen(
             audioModePlayer.removeAnalyticsListener(playbackDiagnostics)
         }
     }
+<<<<<<< HEAD
+=======
+    AudioModeAudioEffectEffect(context = context, player = player)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     DisposableEffect(player, musicPlayerUiStyle, podcastVideoPreviewEnabled) {
         val audioModePlayer = player ?: return@DisposableEffect onDispose {}
         val style = musicPlayerUiStyle ?: return@DisposableEffect onDispose {}
@@ -530,6 +546,10 @@ fun AudioModeScreen(
         successState = displayState,
         player = player,
         onBack = onBack,
+<<<<<<< HEAD
+=======
+        onMinimizeToBar = onMinimizeToBar,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         onVideoModeClick = onVideoModeClick,
         isInPipMode = isInPipMode,
         showPipButton = shouldShowAudioModePipButton(Build.VERSION.SDK_INT),
@@ -730,6 +750,7 @@ internal fun AudioModeSleepTimerDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(
 =======
             AppDialogAction(
@@ -743,10 +764,14 @@ internal fun AudioModeSleepTimerDialog(
 =======
             AppDialogAction(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            AppDialogAction(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 onClick = { parsedCustomMinutes?.let(onConfirmCustom) },
                 enabled = parsedCustomMinutes != null
             ) { AppText(stringResource(R.string.w10v_apply)) }
         },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -764,6 +789,9 @@ internal fun AudioModeSleepTimerDialog(
 =======
         dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w10v_cancel)) } }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w10v_cancel)) } }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     )
 }
 
@@ -771,3 +799,59 @@ internal fun shouldEnablePodcastVideoTrack(
     uiStyle: SettingsManager.MusicPlayerUiStyle,
     podcastVideoPreviewEnabled: Boolean,
 ): Boolean = uiStyle == SettingsManager.MusicPlayerUiStyle.PODCAST && podcastVideoPreviewEnabled
+<<<<<<< HEAD
+=======
+
+@Composable
+private fun AudioModeAudioEffectEffect(
+    context: android.content.Context,
+    player: ExoPlayer?,
+) {
+    if (player == null) return
+    val audioOutputDevice by remember(context) {
+        com.android.purebilibili.core.player.audio.AudioOutputRouteMonitor.observe(context)
+    }.collectAsStateWithLifecycle(
+        initialValue = remember(context) {
+            com.android.purebilibili.core.player.audio.AudioOutputRouteMonitor.current()
+        }
+    )
+    val amplification by remember(context) {
+        com.android.purebilibili.core.store.player.PiliPlayerMenuStore.amplification(context)
+    }.collectAsStateWithLifecycle(initialValue = 1f)
+    val deviceProfileKey = remember(audioOutputDevice) { audioOutputDevice.profileStorageKey() }
+    val audioEffectPreset = androidx.compose.runtime.key(audioOutputDevice) {
+        remember(context, deviceProfileKey) {
+            com.android.purebilibili.core.store.player.PiliPlayerMenuStore
+                .audioEffectPresetForRoute(context, deviceProfileKey)
+        }.collectAsStateWithLifecycle(
+            initialValue = com.android.purebilibili.core.player.audio.PlayerAudioEffectPreset.OFF,
+        ).value
+    }
+    var activeAudioSessionId by remember(player) {
+        androidx.compose.runtime.mutableIntStateOf(player.audioSessionId)
+    }
+    val audioEffectController = remember(player) {
+        com.android.purebilibili.core.player.audio.PlayerAudioEffectController()
+    }
+    DisposableEffect(player, audioEffectController) {
+        val listener = object : Player.Listener {
+            override fun onAudioSessionIdChanged(audioSessionId: Int) {
+                activeAudioSessionId = audioSessionId
+            }
+        }
+        player.addListener(listener)
+        activeAudioSessionId = player.audioSessionId
+        onDispose {
+            player.removeListener(listener)
+            audioEffectController.release()
+        }
+    }
+    LaunchedEffect(audioEffectController, activeAudioSessionId, amplification, audioEffectPreset) {
+        audioEffectController.bindOrUpdate(
+            sessionId = activeAudioSessionId,
+            preset = audioEffectPreset,
+            amplification = amplification,
+        )
+    }
+}
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b

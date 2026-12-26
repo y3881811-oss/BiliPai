@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 =======
@@ -15,10 +16,13 @@ import androidx.compose.foundation.layout.FlowRow
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -29,6 +33,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -49,6 +55,7 @@ import com.android.purebilibili.core.ui.components.AppText
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 时长按实际宽度预留空间，窄卡片把统计移到时长上方。 */
 =======
 /** 先测量统计的真实宽度，再决定是否分行，避免窄卡片里两者重叠。 */
@@ -62,10 +69,14 @@ import com.android.purebilibili.core.ui.components.AppText
 =======
 /** 先测量统计的真实宽度，再决定是否分行，避免窄卡片里两者重叠。 */
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+/** 先测量统计的真实宽度，再决定是否分行，避免窄卡片里两者重叠。 */
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 @Composable
 internal fun VideoCardCoverMetadataLayout(
     durationAtEnd: Boolean,
     modifier: Modifier = Modifier,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -82,6 +93,9 @@ internal fun VideoCardCoverMetadataLayout(
 =======
     keepStatsAtBottom: Boolean = false,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    keepStatsAtBottom: Boolean = false,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     stats: @Composable () -> Unit,
     duration: @Composable () -> Unit,
 ) {
@@ -95,6 +109,7 @@ internal fun VideoCardCoverMetadataLayout(
         val spacing = 6.dp.roundToPx()
         val durationPlaceable = measurables[1].measure(constraints.copy(minWidth = 0, minHeight = 0))
         val hasDuration = durationPlaceable.width > 0
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -122,6 +137,10 @@ internal fun VideoCardCoverMetadataLayout(
         val statsMaxHeight = if (constraints.hasBoundedHeight) {
             (constraints.maxHeight - durationPlaceable.height).coerceAtLeast(0)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        val statsMaxHeight = if (constraints.hasBoundedHeight) {
+            (constraints.maxHeight - durationPlaceable.height).coerceAtLeast(0)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         } else {
             constraints.maxHeight
         }
@@ -129,6 +148,7 @@ internal fun VideoCardCoverMetadataLayout(
             constraints.copy(
                 minWidth = 0,
                 minHeight = 0,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -148,6 +168,8 @@ internal fun VideoCardCoverMetadataLayout(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 maxWidth = constraints.maxWidth,
                 maxHeight = statsMaxHeight,
             ),
@@ -168,6 +190,7 @@ internal fun VideoCardCoverMetadataLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -175,12 +198,15 @@ internal fun VideoCardCoverMetadataLayout(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             durationPlaceable.placeRelative(
                 x = when {
                     durationAtEnd -> constraints.maxWidth - durationPlaceable.width
                     stack || statsPlaceable.width == 0 -> 0
                     else -> statsPlaceable.width + spacing
                 },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -193,11 +219,14 @@ internal fun VideoCardCoverMetadataLayout(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 y = when {
                     !stack -> (height - durationPlaceable.height) / 2
                     keepStatsAtBottom -> 0
                     else -> statsPlaceable.height
                 },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -208,6 +237,8 @@ internal fun VideoCardCoverMetadataLayout(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             )
         }
     }
@@ -259,6 +290,7 @@ internal fun PersonalVideoCardCoverMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     duration: @Composable () -> Unit,
 ) {
     VideoCardCoverMetadataLayout(
@@ -273,6 +305,8 @@ internal fun PersonalVideoCardCoverMetadata(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     stackStatsAboveDuration: Boolean = false,
     keepStatsAtBottom: Boolean = false,
     duration: @Composable () -> Unit,
@@ -306,6 +340,7 @@ internal fun PersonalVideoCardCoverMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -313,6 +348,8 @@ internal fun PersonalVideoCardCoverMetadata(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 HorizontalVideoStatRow(
                     playText = playText,
                     danmakuText = danmakuText,

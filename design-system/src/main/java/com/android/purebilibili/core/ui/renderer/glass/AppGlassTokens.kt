@@ -8,7 +8,12 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.ui.ContainerLevel
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.MiuixContainerShape
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.isAppInDarkTheme
 
 /**
@@ -28,18 +33,31 @@ internal object AppGlassTokens {
     val DialogActionHeight: Dp = 44.dp
     val DialogActionSpacing: Dp = 10.dp
 
+<<<<<<< HEAD
     fun continuousShape(radius: Dp): Shape = MiuixContainerShape(radius)
+=======
+    fun continuousShape(radius: Dp): Shape = RoundedCornerShape(radius).withGlassCorners()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     fun containerShape(level: ContainerLevel): Shape = when (level) {
         ContainerLevel.Card -> continuousShape(CardCornerRadius)
         ContainerLevel.ProminentCard -> continuousShape(22.dp)
         ContainerLevel.Dialog -> continuousShape(DialogCornerRadius)
+<<<<<<< HEAD
         ContainerLevel.Sheet -> RoundedCornerShape(topStart = SheetCornerRadius, topEnd = SheetCornerRadius)
         ContainerLevel.Chip -> continuousShape(CompactCornerRadius)
         ContainerLevel.Field -> continuousShape(CompactCornerRadius)
         ContainerLevel.MediaCover -> continuousShape(14.dp)
         ContainerLevel.Tag -> RoundedCornerShape(50)
         ContainerLevel.Pill -> RoundedCornerShape(50)
+=======
+        ContainerLevel.Sheet -> RoundedCornerShape(topStart = SheetCornerRadius, topEnd = SheetCornerRadius).withGlassCorners()
+        ContainerLevel.Chip -> continuousShape(CompactCornerRadius)
+        ContainerLevel.Field -> continuousShape(CompactCornerRadius)
+        ContainerLevel.MediaCover -> continuousShape(14.dp)
+        ContainerLevel.Tag -> GlassCapsuleShape
+        ContainerLevel.Pill -> GlassCapsuleShape
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         ContainerLevel.Floating -> continuousShape(22.dp)
         ContainerLevel.Micro -> continuousShape(8.dp)
     }

@@ -55,6 +55,7 @@ onMounted(() => {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 async function refreshQr() {
   if (typeof window === 'undefined') return
   const res = validation.value
@@ -70,6 +71,8 @@ async function refreshQr() {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 const qrFailed = ref(false)
 let qrRevision = 0
 async function refreshQr() {
@@ -87,15 +90,19 @@ async function refreshQr() {
     if (revision !== qrRevision) return
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     qrUri.value = encoded.uri
     compressedBytes.value = encoded.compressedBytes
     withinQrBudget.value = encoded.withinQrBudget
     if (encoded.withinQrBudget) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -109,11 +116,15 @@ async function refreshQr() {
 =======
       const svg = await QRCode.toString(encoded.uri, {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+      const svg = await QRCode.toString(encoded.uri, {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         type: 'svg',
         margin: 1,
         errorCorrectionLevel: 'L',
         color: { dark: '#1e1e26', light: '#ffffff' }
       })
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -127,10 +138,13 @@ async function refreshQr() {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
       if (revision === qrRevision) qrSvg.value = svg
     }
   } catch {
     if (revision === qrRevision) qrFailed.value = true
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -138,6 +152,8 @@ async function refreshQr() {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
   }
 }
 
@@ -170,11 +186,14 @@ function downloadBpxFile() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
   const revision = ++qrRevision
   qrFailed.value = false
   withinQrBudget.value = true
@@ -183,11 +202,14 @@ function downloadBpxFile() {
   qrUri.value = ''
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
   const res = validation.value
   const id = res.manifest?.id || 'custom_extension'
   const ext = res.format === 'json' ? 'bpx.json' : 'bpx.js'
@@ -296,6 +318,7 @@ const submitIssueUrl = computed(() => {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             零 Git 填表投稿至官方源 →
 =======
             向主项目提交示例 →
@@ -306,6 +329,9 @@ const submitIssueUrl = computed(() => {
 =======
             向主项目提交示例 →
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            向主项目提交示例 →
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
           </a>
         </div>
       </section>
@@ -333,6 +359,7 @@ const submitIssueUrl = computed(() => {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
               <div class="issue-msg">[{{ it.code }}] {{ it.message }}</div>
               <div class="issue-hint">建议：{{ it.fixHint }}</div>
 =======
@@ -347,6 +374,10 @@ const submitIssueUrl = computed(() => {
               <div class="issue-msg">{{ it.severity === 'warning' ? '提示' : '错误' }} [{{ it.code }}] {{ it.message }}</div>
               <div v-if="it.fixHint" class="issue-hint">建议：{{ it.fixHint }}</div>
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+              <div class="issue-msg">{{ it.severity === 'warning' ? '提示' : '错误' }} [{{ it.code }}] {{ it.message }}</div>
+              <div v-if="it.fixHint" class="issue-hint">建议：{{ it.fixHint }}</div>
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             </li>
           </ul>
           <p v-else class="bpx-ok-note">
@@ -355,6 +386,7 @@ const submitIssueUrl = computed(() => {
         </div>
 
         <!-- Simulated Trust Sheet & Creator Card -->
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -368,6 +400,9 @@ const submitIssueUrl = computed(() => {
 =======
         <div v-if="validation.manifest && !errorCount" class="bpx-glass-card bpx-trust-sheet">
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        <div v-if="validation.manifest && !errorCount" class="bpx-glass-card bpx-trust-sheet">
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
           <div class="trust-header">
             <div>
               <div class="trust-title">{{ validation.manifest.name }}</div>
@@ -376,6 +411,7 @@ const submitIssueUrl = computed(() => {
             <span class="bpx-pill">Trust Sheet 预览</span>
           </div>
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -388,6 +424,9 @@ const submitIssueUrl = computed(() => {
 =======
           <p class="trust-desc">BPX v{{ validation.manifest.bpxVersion }} · 最低应用版本码 {{ validation.minAppVersionCode }}</p>
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+          <p class="trust-desc">BPX v{{ validation.manifest.bpxVersion }} · 最低应用版本码 {{ validation.minAppVersionCode }}</p>
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
           <p class="trust-desc">{{ validation.manifest.description }}</p>
 
           <!-- Creator Card -->
@@ -413,6 +452,7 @@ const submitIssueUrl = computed(() => {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
               <span v-for="m in validation.manifest.mounts" :key="m.id" class="mount-badge">
 =======
               <span v-for="m in validation.manifest.mounts" :key="m.slot + '/' + (m.id ?? 'main')" class="mount-badge">
@@ -423,6 +463,9 @@ const submitIssueUrl = computed(() => {
 =======
               <span v-for="m in validation.manifest.mounts" :key="m.slot + '/' + (m.id ?? 'main')" class="mount-badge">
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+              <span v-for="m in validation.manifest.mounts" :key="m.slot + '/' + (m.id ?? 'main')" class="mount-badge">
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 📍 {{ SLOT_META[m.slot as BpxSlotId]?.mountLocation || m.slot }}（{{ m.title }}）
               </span>
             </div>
@@ -440,12 +483,15 @@ const submitIssueUrl = computed(() => {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
               <span v-else class="perm-badge safe">🔒 纯本地运行（0 外部联网）</span>
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
               <span v-else class="perm-badge safe">未申请联网</span>
               <span v-for="scope in validation.manifest.permissions?.videoContext" :key="scope" class="perm-badge">{{ scope }}</span>
               <span v-if="validation.manifest.permissions?.draftRead" class="perm-badge">读取当前评论草稿</span>
@@ -455,11 +501,14 @@ const submitIssueUrl = computed(() => {
               <span v-for="event in validation.manifest.permissions?.events" :key="event" class="perm-badge">{{ event }}</span>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             </div>
           </div>
         </div>
@@ -474,6 +523,7 @@ const submitIssueUrl = computed(() => {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 已通过 <code>deflate-raw</code> 离线编码进 <code>bilipai://</code> 唤起链（压缩后仅
 =======
                 已在本地编码为 <code>bilipai://</code> 唤起链（压缩后仅
@@ -484,6 +534,9 @@ const submitIssueUrl = computed(() => {
 =======
                 已在本地编码为 <code>bilipai://</code> 唤起链（压缩后仅
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                已在本地编码为 <code>bilipai://</code> 唤起链（压缩后仅
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 <strong>{{ compressedBytes }} Bytes</strong> / 上限 2048 B），无需上传任何网盘或服务器。
               </p>
               <button type="button" class="bpx-action-btn ghost small" @click="copyDeepLink">
@@ -491,6 +544,7 @@ const submitIssueUrl = computed(() => {
               </button>
             </div>
           </div>
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -502,6 +556,8 @@ const submitIssueUrl = computed(() => {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
           <div v-else-if="qrFailed" class="qr-over-budget">无法生成二维码，请导出文件后在插件中心导入。</div>
           <div v-else-if="withinQrBudget" role="status">正在生成二维码…</div>
           <div v-else class="qr-over-budget">
@@ -509,11 +565,14 @@ const submitIssueUrl = computed(() => {
             <p>请导出 .bpx 文件后在插件中心导入。</p>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
           </div>
         </div>
       </section>

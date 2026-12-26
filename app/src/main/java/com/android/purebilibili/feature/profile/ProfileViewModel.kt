@@ -1090,6 +1090,7 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     // [新增] 搜索壁纸
     private val _searchWallpapers = MutableStateFlow<List<com.android.purebilibili.data.model.response.SplashItem>>(emptyList())
     val searchWallpapers = _searchWallpapers.asStateFlow()
@@ -1151,6 +1152,8 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     // [New] 壁纸保存状态
     private val _wallpaperSaveState = MutableStateFlow<WallpaperSaveState>(WallpaperSaveState.Idle)
     val wallpaperSaveState = _wallpaperSaveState.asStateFlow()
@@ -1381,9 +1384,13 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
         mobileTransform: WallpaperTransform = WallpaperTransform(),
         tabletTransform: WallpaperTransform = WallpaperTransform(),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         isDarkVariant: Boolean = false,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        isDarkVariant: Boolean = false,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         onComplete: () -> Unit = {}
     ) {
         if (_splashSaveState.value is WallpaperSaveState.Loading) return
@@ -1402,10 +1409,14 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
                 val directory = File(context.filesDir, "home_wallpaper")
                 check(directory.isDirectory || directory.mkdirs()) { localizedString(R.string.w14_wp_mkdir_err, "无法创建壁纸目录") }
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val file = File.createTempFile("home_bg_", ".jpg", directory)
 =======
                 val file = File.createTempFile(if (isDarkVariant) "home_dark_bg_" else "home_bg_", ".jpg", directory)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                val file = File.createTempFile(if (isDarkVariant) "home_dark_bg_" else "home_bg_", ".jpg", directory)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 pendingFile = file
                 file.outputStream().use { it.write(bytes) }
                 val options = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -1415,12 +1426,15 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 withContext(kotlinx.coroutines.NonCancellable) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     SettingsManager.setHomeWallpaperSelection(context, HomeWallpaperSelection(
                         uri = Uri.fromFile(file).toString(),
                         mobileTransform = mobileTransform,
                         tabletTransform = tabletTransform,
                     ))
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     val savedUri = Uri.fromFile(file).toString()
                     if (isDarkVariant) {
                         SettingsManager.setHomeWallpaperDarkSelection(
@@ -1436,7 +1450,10 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
                             tabletTransform = tabletTransform,
                         ))
                     }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     committed = true
                 }
                 withContext(Dispatchers.Main.immediate) {
@@ -1459,9 +1476,13 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
         mobileTransform: WallpaperTransform,
         tabletTransform: WallpaperTransform,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         isDarkVariant: Boolean = false,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        isDarkVariant: Boolean = false,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         onComplete: () -> Unit,
     ) {
         if (_splashSaveState.value is WallpaperSaveState.Loading) return
@@ -1481,6 +1502,7 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
                 }
                 withContext(kotlinx.coroutines.NonCancellable) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                     SettingsManager.setHomeWallpaperSelection(
                         context = context,
                         selection = HomeWallpaperSelection(
@@ -1491,6 +1513,8 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
                         enableOriginalIfOff = isBundled,
                     )
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     if (isDarkVariant) {
                         SettingsManager.setHomeWallpaperDarkSelection(
                             context = context,
@@ -1510,7 +1534,10 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
                             enableOriginalIfOff = isBundled,
                         )
                     }
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     committed = true
                 }
                 withContext(Dispatchers.Main.immediate) {

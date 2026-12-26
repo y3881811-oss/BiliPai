@@ -110,12 +110,18 @@ internal object CdnHostSpeedMemory {
     ) {
         if (context == null || speedBps <= 0L || transferredBytes < CDN_HOST_SPEED_MIN_BYTES_TO_REMEMBER) return
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         com.android.purebilibili.core.util.NetworkQualityGuard.reportMeasuredThroughput(
             speedBps = speedBps,
             transferredBytes = transferredBytes,
         )
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val normalizedHost = CdnUrlClassifier.normalizeTrustedMediaHost(host) ?: return
         val fingerprint = resolveCurrentNetworkFingerprint(context) ?: return
         ensureLoaded(context)

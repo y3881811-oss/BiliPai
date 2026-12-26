@@ -7,15 +7,43 @@ import com.android.purebilibili.core.util.localizedString
 enum class UiSkinSurface {
     HOME_BOTTOM_BAR,
     HOME_TOP_CHROME,
+<<<<<<< HEAD
     HOME_DRAWER,
     PROFILE,
     DYNAMIC_PUBLISH,
+=======
+    /** Legacy surface kept for backwards-compatible JSON deserialization; no longer applied. */
+    HOME_DRAWER,
+    PROFILE,
+    /** Legacy surface kept for backwards-compatible JSON deserialization; no longer applied. */
+    DYNAMIC_PUBLISH,
+    /** Legacy surface kept for backwards-compatible JSON deserialization; no longer applied. */
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     COMMENT_CARD,
     LOADING_INDICATOR,
     LIKE_EFFECT,
     PLAYER_PROGRESS
 }
 
+<<<<<<< HEAD
+=======
+/**
+ * Surfaces that BiliPai actively adapts for UI skins.
+ * Legacy surfaces (HOME_DRAWER, DYNAMIC_PUBLISH, COMMENT_CARD) are ignored at runtime
+ * so skins only adapt areas that render cleanly without layout/visual regressions.
+ */
+val SUPPORTED_UI_SKIN_SURFACES: Set<UiSkinSurface> = setOf(
+    UiSkinSurface.HOME_BOTTOM_BAR,
+    UiSkinSurface.HOME_TOP_CHROME,
+    UiSkinSurface.PROFILE,
+    UiSkinSurface.LOADING_INDICATOR,
+    UiSkinSurface.LIKE_EFFECT,
+    UiSkinSurface.PLAYER_PROGRESS,
+)
+
+fun UiSkinSurface.isSupportedSurface(): Boolean = this in SUPPORTED_UI_SKIN_SURFACES
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 enum class UiSkinAssetType {
     PNG,
     WEBP,

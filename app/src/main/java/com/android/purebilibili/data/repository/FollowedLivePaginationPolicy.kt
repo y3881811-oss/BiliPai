@@ -4,6 +4,7 @@ package com.android.purebilibili.data.repository
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 接口可能限制实际页大小；不能用请求的 page_size 判断短页结束。 */
 internal fun hasMoreFollowedLivePages(page: Int, returnedRoomCount: Int, totalPages: Int): Boolean =
     returnedRoomCount > 0 && (totalPages <= 0 || page < totalPages)
@@ -14,6 +15,8 @@ internal fun hasMoreFollowedLivePages(page: Int, returnedRoomCount: Int, totalPa
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.data.model.response.LiveRoom
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
@@ -63,6 +66,7 @@ internal suspend fun collectFollowedLiveRooms(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -70,3 +74,5 @@ internal suspend fun collectFollowedLiveRooms(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b

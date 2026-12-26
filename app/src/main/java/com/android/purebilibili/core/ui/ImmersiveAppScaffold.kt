@@ -40,8 +40,12 @@ internal fun ImmersiveAppScaffold(
     /** Let a screen opt into the progressive renderer when both top effects are temporarily on. */
     preferProgressiveTopBlur: Boolean = false,
     /**
+<<<<<<< HEAD
      * Optional source owned by a wallpaper host. The host must attach its modifier to the
      * wallpaper layer so the top chrome samples the same visual background as the screen.
+=======
+     * 同窗外部源须挂在包含背景和正文、不含顶栏的容器上，供顶栏和图标共同采样。
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
      */
     chromeBackdropSource: ChromeBackdropSource? = null,
     /** Optional Haze state whose source is owned by the surrounding wallpaper host. */
@@ -73,11 +77,19 @@ internal fun ImmersiveAppScaffold(
     // eligible, the already-warm backdrop can be published in the same composition instead of
     // making chrome briefly fall back while a new source records its first frame.
     val source = chromeBackdropSource ?: if (progressive) {
+<<<<<<< HEAD
         rememberChromeBackdropSource()
     } else {
         null
     }
     val backdrop = source?.takeIf { blurContentReady && it.isReady }?.backdrop
+=======
+        rememberChromeBackdropSource(progressiveTopBlur = true)
+    } else {
+        null
+    }
+    val backdrop = source?.takeIf { blurContentReady && it.canDrawTopChrome }?.backdrop
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val renderMode = resolveTopChromeRenderMode(
         headerBlurRequested = headerRequested,
         progressiveBlurRequested = progressiveRequested,
@@ -93,8 +105,13 @@ internal fun ImmersiveAppScaffold(
     AppScaffold(
         modifier = modifier,
         topBarBlurHandledExternally = true,
+<<<<<<< HEAD
         // 外部源可能仅含壁纸；只复用本框架录制的完整页面内容。
         topBarIconBackdropSource = source.takeIf { chromeBackdropSource == null },
+=======
+        contentBackdropEnabled = topBar != null,
+        topBarIconBackdropSource = source,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         topBar = {
             if (topBar != null) {
                 BiliPaiImmersiveTopBar(

@@ -1,6 +1,10 @@
 package com.android.purebilibili.core.ui.popup
 
 import androidx.compose.runtime.BroadcastFrameClock
+<<<<<<< HEAD
+=======
+import androidx.compose.runtime.mutableStateOf
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import com.android.purebilibili.core.store.home.GlassMotionStyle
@@ -45,6 +49,36 @@ class PopupMorphFrameTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun closingTextTracksScrollAndLabelResizeWithoutMovingTheMenu() {
+        for (style in GlassMotionStyle.entries) {
+            val bounds = mutableStateOf(anchor)
+            val state = PopupMorphState()
+            state.beginOpen(true, style, bounds)
+            state.anchor = anchor
+            state.card = card
+            state.advanceTo(state.openDuration)
+            val open = state.frame(24f, 1f)
+            state.beginClose(open, open)
+            state.advanceTo(state.closeDuration * 0.8f)
+            val before = requireNotNull(state.frame(24f, 1f).sourceRect)
+            bounds.value = anchor.translate(Offset(0f, 120f))
+            val after = requireNotNull(state.frame(24f, 1f).sourceRect)
+            assertTrue(after.top > before.top + 100f)
+            assertEquals(card, state.card)
+
+            bounds.value = Rect(180f, 360f, 360f, 420f)
+            state.advanceTo(state.closeDuration)
+            assertEquals(bounds.value, state.frame(24f, 1f).sourceRect)
+            state.beginOpen(true, style)
+            state.anchor = anchor
+            assertEquals(anchor, state.anchor)
+        }
+    }
+
+    @Test
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     fun predictiveBackAndSourceDetachmentUpdateWithoutAdvancingTheClock() {
         for (style in GlassMotionStyle.entries) {
             val state = state(style)

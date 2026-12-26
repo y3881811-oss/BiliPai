@@ -2,8 +2,15 @@
 
 package com.android.purebilibili.core.ui.renderer.material3
 
+<<<<<<< HEAD
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.shape.CircleShape
+=======
+import com.android.purebilibili.core.ui.LocalAppThemeConfig
+import androidx.compose.foundation.shape.CircleShape
+import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
+import androidx.compose.foundation.interaction.MutableInteractionSource
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -30,7 +37,13 @@ internal fun AppMaterial3IconButton(
 ) {
     val resolvedInteractionSource = interactionSource ?: remember { MutableInteractionSource() }
     val glassSurfaceProvided = LocalAppIconButtonGlassSurfaceProvided.current
+<<<<<<< HEAD
     val nativeShape = if (glassSurfaceProvided) CircleShape else when (variant) {
+=======
+    val nativeShape = if (glassSurfaceProvided) {
+        if (LocalAppThemeConfig.current.liquidGlassEnabled) GlassCapsuleShape else CircleShape
+    } else when (variant) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         AppIconButtonVariant.Standard -> IconButtonDefaults.standardShape
         AppIconButtonVariant.Filled -> IconButtonDefaults.filledShape
     }

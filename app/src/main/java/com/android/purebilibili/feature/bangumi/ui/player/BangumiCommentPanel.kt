@@ -106,6 +106,7 @@ internal fun BangumiCommentPanel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val progressiveHeaderEnabled = themeConfig.progressiveTopBlurEnabled && !themeConfig.headerBlurEnabled
     val solidHeaderEnabled = themeConfig.progressiveTopFadeEnabled && !themeConfig.headerBlurEnabled
 =======
@@ -115,10 +116,13 @@ internal fun BangumiCommentPanel(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val progressiveHeaderEnabled = liquidGlassEnabled &&
         themeConfig.progressiveTopBlurEnabled && !themeConfig.headerBlurEnabled
     val solidHeaderEnabled = liquidGlassEnabled &&
         themeConfig.progressiveTopFadeEnabled && !themeConfig.headerBlurEnabled
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -132,6 +136,13 @@ internal fun BangumiCommentPanel(
     val floatingHeader = liquidGlassEnabled || progressiveHeaderEnabled || solidHeaderEnabled
     val backdropSource = if (liquidGlassEnabled || progressiveHeaderEnabled || commentBarGlassEnabled) {
         com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource()
+=======
+    val floatingHeader = liquidGlassEnabled || progressiveHeaderEnabled || solidHeaderEnabled
+    val backdropSource = if (liquidGlassEnabled || progressiveHeaderEnabled || commentBarGlassEnabled) {
+        com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource(
+            progressiveTopBlur = progressiveHeaderEnabled,
+        )
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     } else null
     val backdrop = backdropSource?.backdrop
     val needsHaze = !liquidGlassEnabled && themeConfig.headerBlurEnabled
@@ -149,6 +160,7 @@ internal fun BangumiCommentPanel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     }.collectAsStateWithLifecycle(initialValue = false)
 =======
     }.collectAsStateWithLifecycle(initialValue = true)
@@ -162,6 +174,9 @@ internal fun BangumiCommentPanel(
 =======
     }.collectAsStateWithLifecycle(initialValue = true)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    }.collectAsStateWithLifecycle(initialValue = true)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val headerCollapsePx = remember(listState) { mutableFloatStateOf(0f) }
     val headerScroll = rememberVideoCommentHeaderScrollConnection(
         listState = listState,
@@ -285,19 +300,26 @@ internal fun BangumiCommentPanel(
             )
             if (progressiveHeaderEnabled || solidHeaderEnabled) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 val surface = MaterialTheme.colorScheme.surface
                 val blurActive = com.android.purebilibili.feature.home.components.shouldUseBiliPaiProgressiveTopBlur(
                     enabled = progressiveHeaderEnabled,
                     hasBackdrop = backdrop != null,
                 ) && !com.android.purebilibili.core.ui.performance.isLowBlurBudgetForced()
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 // 渐变从标签顶部开始，延伸到排序栏的可见底边，整段只采样评论列表。
                 // 原生标签在分页外，传入的顶部占位为 0，渐变从排序栏开始。
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .videoContentHeight { topContentInsetPx() + visibleHeaderHeight() }
+<<<<<<< HEAD
 <<<<<<< HEAD
                         .biliPaiProgressiveTopBlur(
                             backdrop = backdrop,
@@ -306,6 +328,8 @@ internal fun BangumiCommentPanel(
                         .topSolidProgressiveFade(
                             surfaceColor = MaterialTheme.colorScheme.surface,
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         .then(
                             if (!blurActive && !solidHeaderEnabled) Modifier.background(surface) else Modifier,
                         )
@@ -317,7 +341,10 @@ internal fun BangumiCommentPanel(
                         .topSolidProgressiveFade(
                             surfaceColor = surface,
                             fadeHeight = androidx.compose.ui.unit.Dp.Unspecified,
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             enabled = solidHeaderEnabled,
                         ),
                 )

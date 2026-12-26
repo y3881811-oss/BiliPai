@@ -15,12 +15,17 @@ import kotlin.math.roundToInt
 internal class BlurRenderEffectCache {
     private val effects = HashMap<Int, ComposeRenderEffect>(16)
 
+<<<<<<< HEAD
     fun resolve(blurRadiusPx: Float): ComposeRenderEffect? {
+=======
+    fun resolve(blurRadiusPx: Float, unbounded: Boolean = false): ComposeRenderEffect? {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
             !blurRadiusPx.isFinite() || blurRadiusPx <= 0.01f
         ) {
             return null
         }
+<<<<<<< HEAD
         val key = blurRadiusPx.roundToInt().coerceAtLeast(1)
         return effects.getOrPut(key) {
             val radius = key.toFloat()
@@ -28,6 +33,21 @@ internal class BlurRenderEffectCache {
                 radius,
                 radius,
                 Shader.TileMode.CLAMP,
+=======
+        val quantized = blurRadiusPx.roundToInt().coerceAtLeast(1)
+        val cacheKey = if (unbounded) -quantized else quantized
+        val tileMode = if (unbounded) Shader.TileMode.DECAL else Shader.TileMode.CLAMP
+        if (quantized > MAX_CACHED_BLUR_RADIUS_PX) {
+            val radius = quantized.toFloat()
+            return RenderEffect.createBlurEffect(radius, radius, tileMode).asComposeRenderEffect()
+        }
+        return effects.getOrPut(cacheKey) {
+            val radius = quantized.toFloat()
+            RenderEffect.createBlurEffect(
+                radius,
+                radius,
+                tileMode,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             ).asComposeRenderEffect()
         }
     }
@@ -35,4 +55,16 @@ internal class BlurRenderEffectCache {
     fun clear() {
         effects.clear()
     }
+<<<<<<< HEAD
+=======
+
+    companion object {
+        private const val MAX_CACHED_BLUR_RADIUS_PX = 200
+        private val shared = BlurRenderEffectCache()
+
+        /** UI 线程共享缓存，供歌词逐行景深、手势滚动数字与低分辨背景模糊复用。 */
+        fun resolveShared(blurRadiusPx: Float, unbounded: Boolean = false): ComposeRenderEffect? =
+            shared.resolve(blurRadiusPx = blurRadiusPx, unbounded = unbounded)
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

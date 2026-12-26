@@ -3,6 +3,7 @@ package com.android.purebilibili.core.plugin.bpx
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Handler
@@ -35,6 +36,8 @@ import kotlinx.serialization.encodeToString
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import android.content.Context
 import com.android.purebilibili.R
 import com.android.purebilibili.core.plugin.web.PluginSafety
@@ -54,16 +57,20 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.builtins.ListSerializer
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -154,6 +161,8 @@ object BpxSandboxRuntime {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 /** The host owns grants, cache and lifecycle. Only the private service evaluates scripts. */
 object BpxSandboxRuntime {
@@ -382,11 +391,14 @@ object BpxSandboxRuntime {
         else -> error("没有可执行的脚本插槽")
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     suspend fun runCompanionSheet(
@@ -395,6 +407,7 @@ object BpxSandboxRuntime {
         mount: BpxMount,
         videoContextJson: JsonObject,
         onEmit: (BpxSheetDocument) -> Unit,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -428,10 +441,13 @@ object BpxSandboxRuntime {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ): Result<BpxSheetDocument> =
         invoke(context, record, mount, videoContextJson) { raw ->
             runCatching { decodeSheet(record, raw) }.getOrNull()?.let(onEmit)
         }.mapCatching { decodeSheet(record, it) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -439,12 +455,15 @@ object BpxSandboxRuntime {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     suspend fun runCommunityCraft(
         context: Context,
         record: InstalledBpxRecord,
         mount: BpxMount,
         commentsSnapshotJson: JsonObject,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -474,10 +493,13 @@ object BpxSandboxRuntime {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     ): Result<BpxCommentCraftResult> =
         invoke(context, record, mount, commentsSnapshotJson).mapCatching {
             json.decodeFromString(BpxCommentCraftResult.serializer(), it)
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -485,10 +507,13 @@ object BpxSandboxRuntime {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     suspend fun applyHomeLensIfEnabled(
         context: Context,
         videos: List<com.android.purebilibili.data.model.response.VideoItem>,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -500,6 +525,8 @@ object BpxSandboxRuntime {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         consumedBvids: Set<String> = emptySet(),
     ): List<com.android.purebilibili.data.model.response.VideoItem> {
         if (videos.size <= 1 || PluginSafety.isPaused(context)) return videos
@@ -507,16 +534,20 @@ object BpxSandboxRuntime {
         val owner = session("home.lens")
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val lensExtensions = BpxInstaller.extensionsFlow.value.filter { rec ->
             rec.enabled && rec.format == "js" && rec.manifest.mounts.any { it.slot == "home.lens" }
         }
         if (lensExtensions.isEmpty()) return videos
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -529,6 +560,8 @@ object BpxSandboxRuntime {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val boundedConsumed = consumedBvids.asSequence()
             .map { it.trim() }
             .filter { it.isNotEmpty() }
@@ -550,11 +583,14 @@ object BpxSandboxRuntime {
             val reranked = runSingleHomeLens(context, rec, mount, current, boundedConsumed).getOrNull() ?: continue
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             if (reranked.isEmpty()) continue
             val byBvid = current.associateBy { it.bvid }
             val ordered = mutableListOf<com.android.purebilibili.data.model.response.VideoItem>()
@@ -563,6 +599,7 @@ object BpxSandboxRuntime {
                 val item = byBvid[scored.bvid] ?: continue
                 if (!placed.add(scored.bvid)) continue
                 val badge = scored.reasonBadge?.trim().orEmpty()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -580,6 +617,10 @@ object BpxSandboxRuntime {
                 val decorated = if (badge.isNotEmpty() && item.recommendationReason != badge) {
                     item.copy(recommendationReason = badge)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                val decorated = if (badge.isNotEmpty() && item.recommendationReason != badge) {
+                    item.copy(recommendationReason = badge)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 } else item
                 ordered.add(decorated)
             }
@@ -588,6 +629,7 @@ object BpxSandboxRuntime {
             }
             current = ordered
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -601,6 +643,9 @@ object BpxSandboxRuntime {
 =======
         return if (owner == session("home.lens") && lensExtensions.all { BpxInstaller.isCurrent(it) }) current else videos
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        return if (owner == session("home.lens") && lensExtensions.all { BpxInstaller.isCurrent(it) }) current else videos
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     private suspend fun runSingleHomeLens(
@@ -608,6 +653,7 @@ object BpxSandboxRuntime {
         record: InstalledBpxRecord,
         mount: BpxMount,
         videos: List<com.android.purebilibili.data.model.response.VideoItem>,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -627,6 +673,10 @@ object BpxSandboxRuntime {
         consumedBvids: List<String>,
     ): Result<List<BpxLensScoreItem>> {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        consumedBvids: List<String>,
+    ): Result<List<BpxLensScoreItem>> {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         val reqJson = buildJsonObject {
             put(
                 "candidates",
@@ -645,6 +695,7 @@ object BpxSandboxRuntime {
                     }
                 }
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -674,6 +725,8 @@ object BpxSandboxRuntime {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             put("consumedBvids", buildJsonArray { consumedBvids.forEach { add(JsonPrimitive(it)) } })
         }
         return invoke(context, record, mount, reqJson).mapCatching {
@@ -681,11 +734,14 @@ object BpxSandboxRuntime {
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     suspend fun runPlayerTracks(
@@ -698,12 +754,15 @@ object BpxSandboxRuntime {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     ): List<BpxExternalDanmakuItem> {
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         desc: String = "",
     ): List<BpxExternalDanmakuItem> = runPlayerTracksFull(
         context = context,
@@ -729,15 +788,19 @@ object BpxSandboxRuntime {
         val safety = PluginSafety.generation
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         BpxInstaller.ensureLoaded(context)
         val trackExtensions = BpxInstaller.extensionsFlow.value.filter { rec ->
             rec.enabled && rec.format == "js" && rec.manifest.mounts.any { it.slot == "player.track" }
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -751,12 +814,16 @@ object BpxSandboxRuntime {
 =======
         if (trackExtensions.isEmpty()) return@withContext BpxPlayerTrackResult()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        if (trackExtensions.isEmpty()) return@withContext BpxPlayerTrackResult()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
         val ctxJson = buildJsonObject {
             put("bvid", JsonPrimitive(bvid))
             put("aid", JsonPrimitive(aid))
             put("cid", JsonPrimitive(cid))
             put("title", JsonPrimitive(title))
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1171,6 +1238,8 @@ object BpxSandboxRuntime {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             put("desc", JsonPrimitive(desc))
             put("url", JsonPrimitive("https://www.bilibili.com/video/$bvid"))
             put("durationSec", JsonPrimitive(durationSec))
@@ -1435,9 +1504,12 @@ object BpxSandboxRuntime {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

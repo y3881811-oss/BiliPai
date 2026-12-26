@@ -267,6 +267,10 @@
     <string name="w17_skin_conv_note_1">由用户本地 Rovniced/bilibili-skin 主题或官方装扮存档转换，输出包包含原存档装扮素材；</string>
     <string name="w17_skin_conv_note_2">仅供本地私用或在已获得授权时分享，不要将官方付费主题原图、角色立绘、图标原件或动效资源作为社区包分发。</string>
     <string name="w17_skin_no_pkg_url">皮肤 JSON 缺少 package_url，无法导入资源包</string>
+<<<<<<< HEAD
+=======
+    <string name="w17_skin_clipboard_invalid_json">剪贴板内容不是有效的皮肤 JSON</string>
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     <string name="w17_theme_no_renderable">该装扮效果没有当前版本可渲染的资源</string>
     <string name="w17_skin_dl_pkg_url_err">皮肤 JSON 需要下载 package_url，请检查网络后重试</string>
     <string name="w17_local_theme_pack">本地装扮资源包</string>
@@ -817,6 +821,11 @@
     <string name="w17_home_feed_fail">获取推荐流失败</string>
     <string name="w17_home_fb_one_fmt">%1$s推荐不可用，当前仅使用%2$s推荐</string>
     <string name="w17_home_fb_multi_fmt">%1$s推荐不可用，当前已使用%2$s推荐</string>
+<<<<<<< HEAD
+=======
+    <string name="w17_home_missing_hd_token">当前账户缺少hd token，请重新登录</string>
+    <string name="w17_home_missing_mobile_hd_token">当前账户缺少手机token和hd token，请重新登录</string>
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     <string name="w17_coin_vid_fail_fmt">获取投币视频失败：%1$d</string>
     <string name="w17_like_vid_fail_fmt">获取点赞视频失败：%1$d</string>
     <string name="w17_live_area_fail">加载分区直播失败</string>

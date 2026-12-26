@@ -88,6 +88,7 @@ class NavMotion(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ) {
 =======
 =======
@@ -96,12 +97,15 @@ class NavMotion(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     /** Portion of visual depth available before release. Gesture decisions use raw travel. */
     val previewFraction: Float = 1f,
 ) {
     internal fun previewScale(anchor: Float): Float =
         if (previewFraction == 1f) 1f else (previewFraction - anchor.coerceAtLeast(0f)).coerceAtLeast(0f)
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -112,6 +116,8 @@ class NavMotion(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     companion object {
         /** Shared default instance: the established navigation feel, no overshoot anywhere. */
         val Default: NavMotion = NavMotion()

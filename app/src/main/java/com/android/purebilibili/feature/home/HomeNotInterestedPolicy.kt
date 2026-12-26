@@ -6,6 +6,43 @@ import com.android.purebilibili.data.model.response.RecommendationFeedbackReason
 import com.android.purebilibili.data.model.response.RecommendationFeedbackType
 import com.android.purebilibili.R
 
+<<<<<<< HEAD
+=======
+data class HomeFeedbackEvent(
+    val message: String,
+    val undoTokenId: Long? = null,
+)
+
+internal data class HomeNotInterestedUndoRecord(
+    val tokenId: Long,
+    val accountKey: String,
+    val category: HomeCategory,
+    val video: VideoItem,
+    val originalIndex: Int,
+    val action: HomeNotInterestedAction,
+    val addedBvid: Boolean,
+    val addedCreatorMid: Boolean,
+    val addedKeywords: Set<String>,
+)
+
+internal fun restoreVideoAfterNotInterestedUndo(
+    videos: List<VideoItem>,
+    video: VideoItem,
+    originalIndex: Int,
+): List<VideoItem> {
+    val normalizedBvid = video.bvid.trim()
+    if (normalizedBvid.isNotBlank() && videos.any { it.bvid.trim() == normalizedBvid }) {
+        return videos
+    }
+    val insertIndex = originalIndex.coerceIn(0, videos.size)
+    return buildList(videos.size + 1) {
+        addAll(videos.subList(0, insertIndex))
+        add(video)
+        addAll(videos.subList(insertIndex, videos.size))
+    }
+}
+
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal data class HomeNotInterestedAction(
     val bvid: String,
     val shouldBlockCreator: Boolean,

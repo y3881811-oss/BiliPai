@@ -14,7 +14,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+<<<<<<< HEAD
 import androidx.compose.ui.draw.drawBehind
+=======
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.geometry.Rect
+import com.android.purebilibili.core.ui.liquidglass.primitives.setGlassRoundRect
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -339,6 +346,7 @@ internal fun Modifier.nearbyCleanPulseRing(
     highlight: Color,
     glassEnabled: Boolean,
     cornerRadiusDp: Dp = 20.dp,
+<<<<<<< HEAD
 ): Modifier = drawBehind {
     val alpha = haloAlphaProvider().coerceIn(0f, 1f)
     if (alpha <= 0.01f) return@drawBehind
@@ -363,4 +371,43 @@ internal fun Modifier.nearbyCleanPulseRing(
         cornerRadius = CornerRadius(baseRadius + 0.75.dp.toPx(), baseRadius + 0.75.dp.toPx()),
         style = Stroke(width = 1.dp.toPx()),
     )
+=======
+): Modifier = drawWithCache {
+    val path = if (glassEnabled) Path() else null
+    onDrawBehind {
+        val alpha = haloAlphaProvider().coerceIn(0f, 1f)
+        if (alpha <= 0.01f) return@onDrawBehind
+        val progress = haloProgressProvider().coerceIn(0f, 1f)
+        val baseRadius = cornerRadiusDp.toPx()
+        val expandPx = 18.dp.toPx() * progress
+        val ringSize = Size(size.width + expandPx * 2f, size.height + expandPx * 2f)
+        val ringOffset = Offset(-expandPx, -expandPx)
+        val ringRadius = CornerRadius(baseRadius + expandPx * 0.45f, baseRadius + expandPx * 0.45f)
+
+        val ringColor = accent.copy(alpha = 0.14f * alpha * (1f - progress * 0.45f))
+        val edgeColor = highlight.copy(alpha = (if (glassEnabled) 0.46f else 0.24f) * alpha)
+        val inset = 0.75.dp.toPx()
+        if (path != null) {
+            path.setGlassRoundRect(Rect(ringOffset, ringSize), ringRadius.x)
+            drawPath(path, ringColor, style = Stroke(3.dp.toPx()))
+            path.setGlassRoundRect(Rect(Offset.Zero, size).inflate(inset), baseRadius + inset)
+            drawPath(path, edgeColor, style = Stroke(1.dp.toPx()))
+            return@onDrawBehind
+        }
+        drawRoundRect(
+            color = ringColor,
+            topLeft = ringOffset,
+            size = ringSize,
+            cornerRadius = ringRadius,
+            style = Stroke(width = 3.dp.toPx()),
+        )
+        drawRoundRect(
+            color = edgeColor,
+            topLeft = Offset(-0.75.dp.toPx(), -0.75.dp.toPx()),
+            size = Size(size.width + 1.5.dp.toPx(), size.height + 1.5.dp.toPx()),
+            cornerRadius = CornerRadius(baseRadius + 0.75.dp.toPx(), baseRadius + 0.75.dp.toPx()),
+            style = Stroke(width = 1.dp.toPx()),
+        )
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }

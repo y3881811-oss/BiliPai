@@ -24,6 +24,7 @@ plugins {
     // Compose 编译器插件
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     id("org.jetbrains.kotlin.plugin.compose") version "2.4.21" apply false
     // 序列化插件
     id("org.jetbrains.kotlin.plugin.serialization") version "2.4.21" apply false
@@ -37,6 +38,11 @@ plugins {
     // 序列化插件
     id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0" apply false
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0" apply false
+    // 序列化插件
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0" apply false
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     // 3. Firebase 相关插件
     id("com.google.gms.google-services") version "4.4.2" apply false

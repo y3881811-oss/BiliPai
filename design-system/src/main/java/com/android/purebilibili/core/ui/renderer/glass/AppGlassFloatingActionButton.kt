@@ -1,5 +1,9 @@
 package com.android.purebilibili.core.ui.renderer.glass
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -9,7 +13,11 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
+<<<<<<< HEAD
 import androidx.compose.foundation.shape.CircleShape
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -45,7 +53,11 @@ internal fun AppGlassFloatingActionButton(
 ) {
     val dark = isAppInDarkTheme()
     val defaultMaterialShape = if (small) FloatingActionButtonDefaults.smallShape else FloatingActionButtonDefaults.shape
+<<<<<<< HEAD
     val resolvedShape = if (shape == defaultMaterialShape) CircleShape else shape
+=======
+    val resolvedShape = if (shape == defaultMaterialShape) GlassCapsuleShape else shape.withGlassCorners()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val buttonSize = if (small) 44.dp else 56.dp
     val rimColor = Color.White.copy(alpha = if (dark) 0.28f else 0.52f)
     val resolvedInteraction = interactionSource ?: remember { MutableInteractionSource() }

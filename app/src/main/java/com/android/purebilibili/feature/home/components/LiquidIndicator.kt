@@ -1,6 +1,11 @@
 // 文件路径: feature/home/components/LiquidIndicator.kt
 package com.android.purebilibili.feature.home.components
 
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.graphics.drawOutline
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.AppContentColors
 
 import com.android.purebilibili.core.ui.AppSpacingTokens
@@ -19,10 +24,19 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+<<<<<<< HEAD
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+=======
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Shape
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -30,6 +44,10 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.unit.LayoutDirection
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 import com.android.purebilibili.feature.home.components.liquid.lens
@@ -39,6 +57,10 @@ import com.android.purebilibili.core.ui.motion.AppMotionTokens
 import com.android.purebilibili.core.ui.motion.BottomBarMotionSpec
 import com.android.purebilibili.core.ui.motion.resolveBottomBarMotionSpec
 import top.yukonga.miuix.kmp.blur.Backdrop
+<<<<<<< HEAD
+=======
+import top.yukonga.miuix.kmp.blur.BackdropEffectScope
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import top.yukonga.miuix.kmp.blur.blur
 import top.yukonga.miuix.kmp.blur.drawBackdrop
 
@@ -92,6 +114,7 @@ internal fun LiquidIndicator(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val glassQualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
     val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
@@ -108,6 +131,10 @@ internal fun LiquidIndicator(
     val glassQualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
     val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val glassQualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
+    val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val density = LocalDensity.current
     val resolvedTuning = remember(liquidGlassStyle, liquidGlassTuning) {
         liquidGlassTuning ?: resolveLiquidGlassTuning(liquidGlassStyle)
@@ -172,8 +199,72 @@ internal fun LiquidIndicator(
     )
 
     // 指示器形状
+<<<<<<< HEAD
     val shape = remember(indicatorHeight) { RoundedCornerShape(indicatorHeight / 2) }
     var containerWidthPx by remember { mutableFloatStateOf(0f) }
+=======
+    val shape = remember(indicatorHeight, isLiquidGlassEnabled) {
+        RoundedCornerShape(indicatorHeight / 2).withGlassCorners(isLiquidGlassEnabled)
+    }
+    var containerWidthPx by remember { mutableFloatStateOf(0f) }
+    val surfaceCache = remember { LiquidSphereSurfaceCache() }
+    val latestStyleTuning = rememberUpdatedState(styleTuning)
+    val latestResolvedTuning = rememberUpdatedState(resolvedTuning)
+    val latestLensProfile = rememberUpdatedState(lensProfile)
+    val latestColor = rememberUpdatedState(color)
+    val latestLensHeightScale = rememberUpdatedState(lensHeightScale)
+    val latestLensAmountScale = rememberUpdatedState(lensAmountScale)
+    val latestForceChromatic = rememberUpdatedState(forceChromaticAberration)
+    val shapeBlock = remember(shape) { { shape } }
+    val effectsBlock = remember(glassQualityTier, homeFeedScrolling) {
+        val block: BackdropEffectScope.() -> Unit = {
+            val tier = glassQualityTier.value
+            if (tier.allowsRealtimeBackdrop) {
+                val st = latestStyleTuning.value
+                val rt = latestResolvedTuning.value
+                val lp = latestLensProfile.value
+                val blurRadius = st.idleBlurRadius * (0.06f + rt.progress * 0.94f)
+                blur(blurRadius, blurRadius)
+                if (lp.shouldRefract && rt.refractionAmount > 0.5f) {
+                    lens(
+                        refractionHeight = lp.refractionHeight *
+                            latestLensHeightScale.value.coerceIn(0.1f, 1f) *
+                            blendFloat(1f, 0.35f, rt.progress) *
+                            rt.contentDistortionScale,
+                        refractionAmount = lp.refractionAmount *
+                            latestLensAmountScale.value.coerceIn(0.1f, 1f) *
+                            blendFloat(1f, 0.18f, rt.progress) *
+                            rt.contentDistortionScale,
+                        depthEffect = st.depthEffectEnabled,
+                        chromaticAberration = if (
+                            latestForceChromatic.value ||
+                            (st.allowChromaticAberration && lp.aberrationStrength > 0.01f)
+                        ) {
+                            resolveLiquidGlassIndicatorChromaticAberration(rt)
+                        } else {
+                            0f
+                        },
+                        qualityTier = tier,
+                        preferFastDispersion = homeFeedScrolling.value,
+                    )
+                }
+            }
+        }
+        block
+    }
+    val surfaceBlock = remember(shape, surfaceCache) {
+        val block: DrawScope.() -> Unit = {
+            drawLiquidSphereSurface(
+                shape = shape,
+                baseColor = latestColor.value,
+                lensProfile = latestLensProfile.value,
+                tuning = latestResolvedTuning.value,
+                cache = surfaceCache,
+            )
+        }
+        block
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     Box(
         modifier = modifier
@@ -206,6 +297,7 @@ internal fun LiquidIndicator(
                     if (isLiquidGlassEnabled && backdrop != null) {
                         this.drawBackdrop(
                             backdrop = backdrop,
+<<<<<<< HEAD
                             shape = { shape },
                             effects = {
                                 val blurRadius = styleTuning.idleBlurRadius *
@@ -267,6 +359,11 @@ internal fun LiquidIndicator(
                                     tuning = resolvedTuning
                                 )
                             }
+=======
+                            shape = shapeBlock,
+                            effects = effectsBlock,
+                            onDrawSurface = surfaceBlock,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         )
                     } else {
                         // Fallback
@@ -312,6 +409,7 @@ fun SimpleLiquidIndicator(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val glassQualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
     val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
@@ -328,6 +426,10 @@ fun SimpleLiquidIndicator(
     val glassQualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
     val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val glassQualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
+    val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     val density = LocalDensity.current
     val resolvedTuning = remember(liquidGlassStyle, liquidGlassTuning) {
         liquidGlassTuning ?: resolveLiquidGlassTuning(liquidGlassStyle)
@@ -371,7 +473,64 @@ fun SimpleLiquidIndicator(
     val resolvedIndicatorColor = indicatorColor.copy(
         alpha = (indicatorColor.alpha * indicatorAlphaScale).coerceIn(0f, 1f)
     )
+<<<<<<< HEAD
     val indicatorShape = remember(cornerRadius) { RoundedCornerShape(cornerRadius) }
+=======
+    val indicatorShape = remember(cornerRadius, isLiquidGlassEnabled) {
+        RoundedCornerShape(cornerRadius).withGlassCorners(isLiquidGlassEnabled)
+    }
+    val surfaceCache = remember { LiquidSphereSurfaceCache() }
+    val latestStyleTuning = rememberUpdatedState(styleTuning)
+    val latestResolvedTuning = rememberUpdatedState(resolvedTuning)
+    val latestLensProfile = rememberUpdatedState(lensProfile)
+    val latestIndicatorColor = rememberUpdatedState(resolvedIndicatorColor)
+    val shapeBlock = remember(indicatorShape) { { indicatorShape } }
+    val effectsBlock = remember(glassQualityTier, homeFeedScrolling) {
+        val block: BackdropEffectScope.() -> Unit = {
+            val tier = glassQualityTier.value
+            if (tier.allowsRealtimeBackdrop) {
+                val st = latestStyleTuning.value
+                val rt = latestResolvedTuning.value
+                val lp = latestLensProfile.value
+                val blurRadius = st.idleBlurRadius * (0.06f + rt.progress * 0.94f)
+                blur(blurRadius, blurRadius)
+                if (lp.shouldRefract && rt.refractionAmount > 0.5f) {
+                    lens(
+                        refractionHeight = lp.refractionHeight *
+                            blendFloat(1f, 0.35f, rt.progress) *
+                            rt.contentDistortionScale,
+                        refractionAmount = lp.refractionAmount *
+                            blendFloat(1f, 0.18f, rt.progress) *
+                            rt.contentDistortionScale,
+                        depthEffect = st.depthEffectEnabled,
+                        chromaticAberration = if (
+                            st.allowChromaticAberration && lp.aberrationStrength > 0.01f
+                        ) {
+                            resolveLiquidGlassIndicatorChromaticAberration(rt)
+                        } else {
+                            0f
+                        },
+                        qualityTier = tier,
+                        preferFastDispersion = homeFeedScrolling.value,
+                    )
+                }
+            }
+        }
+        block
+    }
+    val surfaceBlock = remember(indicatorShape, surfaceCache) {
+        val block: DrawScope.() -> Unit = {
+            drawLiquidSphereSurface(
+                shape = indicatorShape,
+                baseColor = latestIndicatorColor.value,
+                lensProfile = latestLensProfile.value,
+                tuning = latestResolvedTuning.value,
+                cache = surfaceCache,
+            )
+        }
+        block
+    }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
     // 居中放置指示器，避免使用 BoxWithConstraints 产生子组合 (SubcomposeLayout) 开销
     Box(
@@ -392,6 +551,7 @@ fun SimpleLiquidIndicator(
                     if (isLiquidGlassEnabled && backdrop != null) {
                         this.drawBackdrop(
                             backdrop = backdrop,
+<<<<<<< HEAD
                             shape = { indicatorShape },
                             effects = {
                                 val blurRadius = styleTuning.idleBlurRadius *
@@ -450,6 +610,11 @@ fun SimpleLiquidIndicator(
                                     tuning = resolvedTuning
                                 )
                             }
+=======
+                            shape = shapeBlock,
+                            effects = effectsBlock,
+                            onDrawSurface = surfaceBlock,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         )
                     } else {
                         this.background(resolvedIndicatorColor)
@@ -462,7 +627,11 @@ fun SimpleLiquidIndicator(
                             color = OpticalContrastPalette.Highlight.copy(
                                 alpha = if (isLiquidGlassEnabled) 0.62f else 0.25f
                             ),
+<<<<<<< HEAD
                             shape = RoundedCornerShape(cornerRadius),
+=======
+                            shape = indicatorShape,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         )
                     } else {
                         Modifier
@@ -637,10 +806,140 @@ internal fun resolveLiquidLensProfile(
     )
 }
 
+<<<<<<< HEAD
 private fun DrawScope.drawLiquidSphereSurface(
     baseColor: Color,
     lensProfile: LiquidLensProfile,
     tuning: LiquidGlassTuning
+=======
+/** 缓存稳态与匀速拖动期间的 Brush/Outline，避免 120Hz 每帧重复堆分配。 */
+private class LiquidSphereSurfaceCache {
+    private var size: Size = Size.Unspecified
+    private var layoutDirection: LayoutDirection? = null
+    private var shape: Shape? = null
+    private var baseColor: Color = Color.Unspecified
+    private var centerGlowAlpha: Float = Float.NaN
+    private var edgeShadeAlpha: Float = Float.NaN
+    private var topHighlightAlpha: Float = Float.NaN
+    private var bottomShadowAlpha: Float = Float.NaN
+    private var ringAlpha: Float = Float.NaN
+    private var fringeAlpha: Float = Float.NaN
+
+    var radialBrush: Brush? = null
+        private set
+    var horizontalEdgeBrush: Brush? = null
+        private set
+    var verticalHighlightBrush: Brush? = null
+        private set
+    var ringOutline: Outline? = null
+        private set
+    var ringBrush: Brush? = null
+        private set
+    var fringeBrush: Brush? = null
+        private set
+
+    fun update(
+        drawScope: DrawScope,
+        shape: Shape,
+        baseColor: Color,
+        centerGlowAlpha: Float,
+        edgeShadeAlpha: Float,
+        topHighlightAlpha: Float,
+        bottomShadowAlpha: Float,
+        ringAlpha: Float,
+        fringeAlpha: Float,
+    ) {
+        val currentSize = drawScope.size
+        val sizeChanged = size != currentSize
+        val dirChanged = layoutDirection != drawScope.layoutDirection
+        val shapeChanged = this.shape != shape
+        val colorChanged = this.baseColor != baseColor
+
+        if (sizeChanged || this.centerGlowAlpha != centerGlowAlpha || radialBrush == null) {
+            radialBrush = Brush.radialGradient(
+                colors = listOf(
+                    OpticalContrastPalette.Highlight.copy(alpha = centerGlowAlpha),
+                    OpticalContrastPalette.Highlight.copy(alpha = centerGlowAlpha * 0.35f),
+                    Color.Transparent
+                ),
+                center = Offset(x = currentSize.width / 2f, y = currentSize.height * 0.54f),
+                radius = (currentSize.minDimension * 0.9f).coerceAtLeast(1f)
+            )
+            this.centerGlowAlpha = centerGlowAlpha
+        }
+        if (this.edgeShadeAlpha != edgeShadeAlpha || horizontalEdgeBrush == null) {
+            horizontalEdgeBrush = Brush.horizontalGradient(
+                colors = listOf(
+                    OpticalContrastPalette.Shadow.copy(alpha = edgeShadeAlpha),
+                    Color.Transparent,
+                    Color.Transparent,
+                    OpticalContrastPalette.Shadow.copy(alpha = edgeShadeAlpha)
+                )
+            )
+            this.edgeShadeAlpha = edgeShadeAlpha
+        }
+        if (this.topHighlightAlpha != topHighlightAlpha ||
+            this.bottomShadowAlpha != bottomShadowAlpha ||
+            verticalHighlightBrush == null
+        ) {
+            verticalHighlightBrush = Brush.verticalGradient(
+                colors = listOf(
+                    OpticalContrastPalette.Highlight.copy(alpha = topHighlightAlpha),
+                    Color.Transparent,
+                    OpticalContrastPalette.Shadow.copy(alpha = bottomShadowAlpha)
+                )
+            )
+            this.topHighlightAlpha = topHighlightAlpha
+            this.bottomShadowAlpha = bottomShadowAlpha
+        }
+        if (ringAlpha > 0.01f) {
+            if (sizeChanged || dirChanged || shapeChanged || ringOutline == null) {
+                ringOutline = shape.createOutline(currentSize, drawScope.layoutDirection, drawScope)
+            }
+            if (sizeChanged || colorChanged || this.ringAlpha != ringAlpha || ringBrush == null) {
+                val ringHighlight = lerp(baseColor, OpticalContrastPalette.Highlight, 0.48f).copy(alpha = ringAlpha)
+                val ringMid = lerp(baseColor, OpticalContrastPalette.Highlight, 0.22f).copy(alpha = ringAlpha * 0.86f)
+                val ringShadow = lerp(baseColor, OpticalContrastPalette.Shadow, 0.24f).copy(alpha = ringAlpha * 0.70f)
+                ringBrush = Brush.sweepGradient(
+                    colors = listOf(
+                        ringHighlight,
+                        ringMid,
+                        ringShadow,
+                        ringMid,
+                        ringHighlight
+                    ),
+                    center = Offset(x = currentSize.width / 2f, y = currentSize.height / 2f)
+                )
+                this.ringAlpha = ringAlpha
+            }
+        }
+        if (fringeAlpha > 0f) {
+            if (colorChanged || this.fringeAlpha != fringeAlpha || fringeBrush == null) {
+                fringeBrush = Brush.horizontalGradient(
+                    colors = listOf(
+                        lerp(baseColor, OpticalContrastPalette.Highlight, 0.45f).copy(alpha = fringeAlpha),
+                        Color.Transparent,
+                        Color.Transparent,
+                        lerp(baseColor, OpticalContrastPalette.Shadow, 0.18f).copy(alpha = fringeAlpha)
+                    )
+                )
+                this.fringeAlpha = fringeAlpha
+            }
+        }
+        this.size = currentSize
+        this.layoutDirection = drawScope.layoutDirection
+        this.shape = shape
+        this.baseColor = baseColor
+    }
+}
+
+private fun DrawScope.drawLiquidSphereSurface(
+    shape: Shape,
+    baseColor: Color,
+    lensProfile: LiquidLensProfile,
+    tuning: LiquidGlassTuning,
+    cache: LiquidSphereSurfaceCache,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ) {
     val isMoving = lensProfile.shouldRefract
     val clearWeight = (1f - tuning.progress).coerceIn(0f, 1f)
@@ -660,6 +959,7 @@ private fun DrawScope.drawLiquidSphereSurface(
         stop = tuning.surfaceAlpha,
         fraction = frostWeight
     )
+<<<<<<< HEAD
 
     drawRect(baseColor.copy(alpha = baseAlpha))
 
@@ -725,10 +1025,21 @@ private fun DrawScope.drawLiquidSphereSurface(
     }
 
     if (
+=======
+    val topHighlightAlpha = blendFloat(
+        start = if (isMoving) 0.10f else 0.06f,
+        stop = tuning.whiteOverlayAlpha * 1.2f,
+        fraction = frostWeight
+    )
+    val bottomShadowAlpha = if (isMoving) 0.09f else 0.04f
+    val ringAlpha = clearWeight * if (isMoving) 0.22f else 0.16f
+    val fringeAlpha = if (
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         isMoving &&
         lensProfile.aberrationStrength > 0f &&
         tuning.indicatorChromaticAberrationAmount > 0f
     ) {
+<<<<<<< HEAD
         val fringe = (lensProfile.aberrationStrength * 3.2f * clearWeight).coerceIn(0f, 0.18f)
         drawRect(
             brush = Brush.horizontalGradient(
@@ -740,6 +1051,45 @@ private fun DrawScope.drawLiquidSphereSurface(
                 )
             )
         )
+=======
+        (lensProfile.aberrationStrength * 3.2f * clearWeight).coerceIn(0f, 0.18f)
+    } else {
+        0f
+    }
+
+    cache.update(
+        drawScope = this,
+        shape = shape,
+        baseColor = baseColor,
+        centerGlowAlpha = centerGlowAlpha,
+        edgeShadeAlpha = edgeShadeAlpha,
+        topHighlightAlpha = topHighlightAlpha,
+        bottomShadowAlpha = bottomShadowAlpha,
+        ringAlpha = ringAlpha,
+        fringeAlpha = fringeAlpha,
+    )
+
+    drawRect(baseColor.copy(alpha = baseAlpha))
+    cache.radialBrush?.let { drawRect(brush = it) }
+    cache.horizontalEdgeBrush?.let { drawRect(brush = it) }
+    cache.verticalHighlightBrush?.let { drawRect(brush = it) }
+
+    if (ringAlpha > 0.01f) {
+        val ringStroke = (size.minDimension * 0.05f).coerceAtLeast(1f)
+        val outline = cache.ringOutline
+        val brush = cache.ringBrush
+        if (outline != null && brush != null) {
+            drawOutline(
+                outline = outline,
+                brush = brush,
+                style = Stroke(width = ringStroke)
+            )
+        }
+    }
+
+    if (fringeAlpha > 0f) {
+        cache.fringeBrush?.let { drawRect(brush = it) }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 }
 

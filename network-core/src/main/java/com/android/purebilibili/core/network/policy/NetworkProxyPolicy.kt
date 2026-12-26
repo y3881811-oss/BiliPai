@@ -92,6 +92,7 @@ fun selectAppHttpProxies(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val custom = resolveAppHttpProxyOrNull(settings)
     if (custom == null) return resolveDirectProxies(systemProxies)
     val useProxy = when (settings.routeMode) {
@@ -113,6 +114,8 @@ fun selectAppHttpProxies(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     if (!shouldUseAppHttpProxy(settings, host)) return resolveDirectProxies(systemProxies)
     return configuredProxyRoutes(settings)
 }
@@ -120,6 +123,7 @@ fun selectAppHttpProxies(
 private fun configuredProxyRoutes(settings: AppHttpProxySettings): List<Proxy> {
     val custom = checkNotNull(resolveAppHttpProxyOrNull(settings))
     return if (settings.routeMode == ProxyRouteMode.SPLIT) listOf(custom, Proxy.NO_PROXY) else listOf(custom)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -133,6 +137,8 @@ private fun configuredProxyRoutes(settings: AppHttpProxySettings): List<Proxy> {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 /**
@@ -145,6 +151,7 @@ fun selectPlaybackHttpProxies(
     settings: AppHttpProxySettings,
     host: String?,
 ): List<Proxy> {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -183,6 +190,8 @@ fun shouldUsePlaybackProxy(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     return if (shouldUsePlaybackProxy(settings, host)) configuredProxyRoutes(settings) else listOf(Proxy.NO_PROXY)
 }
 
@@ -198,6 +207,7 @@ fun shouldUsePlaybackProxy(settings: AppHttpProxySettings, host: String?): Boole
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -207,6 +217,8 @@ fun shouldUsePlaybackProxy(settings: AppHttpProxySettings, host: String?): Boole
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 fun formatAppHttpProxyEndpoint(settings: AppHttpProxySettings): String {
     val host = settings.host.trim()

@@ -7,12 +7,23 @@ import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.app.rememberStatusBarLazyGridState
 
 import android.content.Context
+<<<<<<< HEAD
 import androidx.compose.foundation.background
+=======
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+<<<<<<< HEAD
+=======
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,13 +33,24 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
+=======
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
+<<<<<<< HEAD
 import androidx.compose.foundation.shape.RoundedCornerShape
+=======
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -41,6 +63,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.platform.LocalConfiguration
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -59,6 +85,10 @@ import com.android.purebilibili.core.plugin.skin.UiSkinPackagePreview
 import com.android.purebilibili.core.plugin.skin.UiSkinSelection
 import com.android.purebilibili.core.plugin.skin.UiSkinSettingsStore
 import com.android.purebilibili.core.plugin.skin.UiSkinSurface
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.plugin.skin.isSupportedSurface
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.plugin.skin.normalizeSkinPackageUrl
 import com.android.purebilibili.core.plugin.skin.rememberUiSkinState
 import com.android.purebilibili.core.store.SettingsManager
@@ -75,6 +105,10 @@ import com.android.purebilibili.feature.settings.SettingsFunctionIcon
 import com.android.purebilibili.feature.settings.SettingsPageScrollHost
 import com.android.purebilibili.feature.settings.UiSkinCompositionPreview
 import com.android.purebilibili.feature.settings.UiSkinCompositionPreviewData
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.settings.displayLabel
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.feature.settings.downloadUiSkinRemotePackage
 import com.android.purebilibili.feature.settings.parsePreviewColor
 import com.android.purebilibili.feature.settings.rememberSettingsVector
@@ -94,6 +128,7 @@ import kotlinx.serialization.json.buildJsonObject
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -106,6 +141,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 enum class SkinCatalogFilter(val label: String, @androidx.annotation.StringRes val labelRes: Int) {
     ALL("全部", R.string.w8s_skin_filter_all),
@@ -286,9 +324,15 @@ fun SkinCatalogScreen(
     }
 
     SettingsPageScaffold(
+<<<<<<< HEAD
         title = stringResource(R.string.w8s_skin_title_format, state.catalog.themes.size),
         onBack = onBack,
         backContentDescription = stringResource(R.string.w8s_skin_back_plugins),
+=======
+        title = "皮肤商店 (${state.catalog.themes.size})",
+        onBack = onBack,
+        backContentDescription = stringResource(R.string.common_back),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         bottomContentPadding = 0.dp,
         scrollHost = SettingsPageScrollHost.External,
     ) {
@@ -315,7 +359,11 @@ fun SkinCatalogScreen(
             return@SettingsPageScaffold
         }
 
+<<<<<<< HEAD
         val bottomNavPadding = WindowInsets.navigationBarsIgnoringVisibility.asPaddingValues().calculateBottomPadding()
+=======
+        val bottomNavPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         Column(modifier = Modifier.fillMaxSize()) {
             AppLiquidAwareSearchField(
                 query = state.searchQuery,
@@ -516,6 +564,7 @@ private fun SkinCatalogCard(
     isActive: Boolean,
     onClick: () -> Unit,
 ) {
+<<<<<<< HEAD
     AppSurface(
         onClick = onClick,
         shape = AppShapes.container(ContainerLevel.Card),
@@ -529,6 +578,37 @@ private fun SkinCatalogCard(
                     .fillMaxWidth()
                     .aspectRatio(4f / 3f)
                     .clip(AppShapes.container(ContainerLevel.Chip))
+=======
+    val hasDynamicEffect = entry.capabilities.animatedIcons ||
+        entry.capabilities.profileVideo ||
+        entry.capabilities.loadingAnimation ||
+        entry.capabilities.likeEffect ||
+        entry.capabilities.playerProgress
+    val capabilitySummary = remember(entry.capabilities) {
+        entry.capabilities.labels().take(3).joinToString(" · ")
+    }
+    val cardShape = AppShapes.container(ContainerLevel.Card)
+    AppSurface(
+        onClick = onClick,
+        shape = cardShape,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(
+            width = if (isActive) 1.5.dp else 0.5.dp,
+            color = if (isActive) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
+            },
+        ),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            // 完整通栏展示装扮封面，避免文字条遮挡主体画面
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(16f / 10f)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     .background(MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 PageAwareAsyncImage(
@@ -540,6 +620,7 @@ private fun SkinCatalogCard(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),
                 )
+<<<<<<< HEAD
                 if (isActive) {
                     AppSurface(
                         shape = AppShapes.container(ContainerLevel.Chip),
@@ -603,10 +684,59 @@ private fun SkinCatalogCard(
                             color = Color.White,
                             style = MaterialTheme.typography.labelSmall,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+=======
+                val badgeText = when {
+                    isActive -> stringResource(R.string.w8s_skin_in_use)
+                    installedPkg != null -> stringResource(R.string.w8s_skin_filter_installed)
+                    entry.officialExample -> stringResource(R.string.w8s_skin_official_sample)
+                    else -> null
+                }
+                if (badgeText != null) {
+                    val badgeBg = when {
+                        isActive -> MaterialTheme.colorScheme.primary
+                        installedPkg != null -> MaterialTheme.colorScheme.secondaryContainer
+                        else -> Color.Black.copy(alpha = 0.56f)
+                    }
+                    val badgeFg = when {
+                        isActive -> MaterialTheme.colorScheme.onPrimary
+                        installedPkg != null -> MaterialTheme.colorScheme.onSecondaryContainer
+                        else -> Color.White
+                    }
+                    AppSurface(
+                        shape = RoundedCornerShape(999.dp),
+                        color = badgeBg,
+                        modifier = Modifier
+                            .align(Alignment.TopStart)
+                            .padding(8.dp),
+                    ) {
+                        AppText(
+                            text = badgeText,
+                            color = badgeFg,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                        )
+                    }
+                }
+                if (hasDynamicEffect) {
+                    AppSurface(
+                        shape = RoundedCornerShape(999.dp),
+                        color = Color.Black.copy(alpha = 0.52f),
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(8.dp),
+                    ) {
+                        AppText(
+                            text = "动效",
+                            color = Color.White,
+                            style = MaterialTheme.typography.labelSmall,
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         )
                     }
                 }
             }
+<<<<<<< HEAD
             Spacer(modifier = Modifier.height(6.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -628,12 +758,63 @@ private fun SkinCatalogCard(
                     color = AppContentColors.secondaryText(),
                     modifier = Modifier.padding(start = 6.dp),
                 )
+=======
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 10.dp, vertical = 9.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    AppText(
+                        text = entry.displayName,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        color = AppContentColors.primaryText(),
+                        modifier = Modifier.weight(1f),
+                    )
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(3.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        entry.colorSecondPage?.let { ColorDot(it) }
+                        entry.tailColor?.let { ColorDot(it) }
+                    }
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    AppText(
+                        text = capabilitySummary.ifBlank { "基础外观" },
+                        style = MaterialTheme.typography.labelSmall,
+                        color = AppContentColors.secondaryText(),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    AppText(
+                        text = stringResource(if (entry.isDark) R.string.w8s_skin_dark else R.string.w8s_skin_light),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = AppContentColors.secondaryText().copy(alpha = 0.85f),
+                        modifier = Modifier.padding(start = 6.dp),
+                    )
+                }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             }
         }
     }
 }
 
 @Composable
+<<<<<<< HEAD
 private fun ColorChip(colorHex: String) {
     val color = parsePreviewColor(colorHex, Color.Transparent)
     Box(
@@ -641,6 +822,17 @@ private fun ColorChip(colorHex: String) {
             .size(12.dp)
             .clip(AppShapes.container(ContainerLevel.Tag))
             .background(color)
+=======
+private fun ColorDot(colorHex: String) {
+    val color = parsePreviewColor(colorHex, Color.Transparent)
+    if (color == Color.Transparent) return
+    Box(
+        modifier = Modifier
+            .size(9.dp)
+            .clip(CircleShape)
+            .background(color)
+            .border(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), CircleShape)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     )
 }
 
@@ -658,6 +850,7 @@ private fun SkinCatalogPreviewDialog(
     onActivateExisting: (() -> Unit)? = null,
     onInstall: () -> Unit,
 ) {
+<<<<<<< HEAD
     com.android.purebilibili.core.ui.AppAlertDialog(
         onDismissRequest = { if (!installing) onDismiss() },
         icon = {
@@ -754,6 +947,41 @@ private fun SkinCatalogPreviewDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             }
         }
+=======
+    val actionLabel = when {
+        isActive -> stringResource(R.string.w8s_skin_active_btn)
+        onActivateExisting != null -> stringResource(R.string.w8s_skin_activate_now)
+        installed -> stringResource(R.string.w8s_skin_done)
+        installing -> stringResource(R.string.w8s_skin_importing)
+        else -> stringResource(R.string.w8s_skin_download_apply)
+    }
+    val onPrimaryAction: () -> Unit = when {
+        isActive -> onDismiss
+        onActivateExisting != null -> onActivateExisting
+        installed -> onDismiss
+        else -> onInstall
+    }
+    com.android.purebilibili.feature.settings.SkinDetailPreviewOverlay(
+        meta = com.android.purebilibili.feature.settings.SkinDetailPreviewMeta(
+            title = entry.displayName,
+            author = if (entry.officialExample) "BiliPai 官方示例" else "社区整理皮肤",
+            version = previewData?.manifest?.version?.let { "v$it" } ?: "v1.0",
+            sizeLabel = if (previewData?.assetFiles.isNullOrEmpty()) "纯配色" else "完整包",
+            modeLabel = if (entry.isDark) "深色系" else "浅色系",
+            description = entry.licenseNote
+                ?: "启用后将临时接管全局强调色、贴底底栏，并关闭冲突区域的顶底栏模糊与液态玻璃；停用皮肤后自动恢复你的原有外观设置。",
+            badgeText = if (entry.officialExample) "官方示例" else null,
+        ),
+        previewData = previewData,
+        loading = loading,
+        error = installError ?: error,
+        actionLabel = actionLabel,
+        actionEnabled = isActive || onActivateExisting != null || installed || (!loading && !installing && previewData != null && error == null),
+        actionBusy = installing,
+        isActive = isActive,
+        onActionClick = onPrimaryAction,
+        onDismiss = onDismiss,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     )
 }
 

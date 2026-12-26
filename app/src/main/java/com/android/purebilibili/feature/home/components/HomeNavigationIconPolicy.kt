@@ -7,6 +7,7 @@ import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.LocalAppPhosphorDrawableResolver
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Community
 import top.yukonga.miuix.kmp.icon.extended.Contacts
@@ -28,6 +29,8 @@ import top.yukonga.miuix.kmp.icon.extended.TopDownloads
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Community
@@ -49,9 +52,12 @@ import top.yukonga.miuix.kmp.icon.symbol.Theme
 import top.yukonga.miuix.kmp.icon.symbol.TopDownloads
 import top.yukonga.miuix.kmp.symbol.SymbolWeights
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 private enum class HomeNavigationIconRole {
     HOME,
@@ -219,6 +225,7 @@ internal fun resolveMiuixBottomNavigationIcon(
     return when (item) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     BottomNavItem.HOME -> MiuixIcons.Regular.Home
     BottomNavItem.DYNAMIC -> MiuixIcons.Regular.Community
     BottomNavItem.STORY -> MiuixIcons.Regular.Play
@@ -235,6 +242,8 @@ internal fun resolveMiuixBottomNavigationIcon(
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     BottomNavItem.HOME -> MiuixIcons.Symbol.HomeScreen.toCachedImageVector(SymbolWeights.Regular)
     BottomNavItem.DYNAMIC -> MiuixIcons.Symbol.Community.toCachedImageVector(SymbolWeights.Regular)
     BottomNavItem.STORY -> MiuixIcons.Symbol.Play.toCachedImageVector(SymbolWeights.Regular)
@@ -249,9 +258,12 @@ internal fun resolveMiuixBottomNavigationIcon(
     BottomNavItem.SETTINGS -> MiuixIcons.Symbol.Settings.toCachedImageVector(SymbolWeights.Regular)
     BottomNavItem.PLUGINS -> MiuixIcons.Symbol.Folder.toCachedImageVector(SymbolWeights.Regular)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 }
 
@@ -266,6 +278,7 @@ private fun resolveMiuixHomeNavigationIcon(
     }
     return when (role) {
         HomeNavigationIconRole.HOME -> ImageVector.vectorResource(R.drawable.bp_nav_home_outline_24)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         HomeNavigationIconRole.DYNAMIC -> MiuixIcons.Light.Community
@@ -289,6 +302,8 @@ private fun resolveMiuixHomeNavigationIcon(
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         HomeNavigationIconRole.DYNAMIC -> MiuixIcons.Symbol.Community.toCachedImageVector(SymbolWeights.Light)
         HomeNavigationIconRole.STORY -> MiuixIcons.Symbol.Play.toCachedImageVector(SymbolWeights.Light)
         HomeNavigationIconRole.HISTORY -> ImageVector.vectorResource(R.drawable.bp_nav_history_outline_24)
@@ -310,9 +325,12 @@ private fun resolveMiuixHomeNavigationIcon(
         HomeNavigationIconRole.KNOWLEDGE -> MiuixIcons.Symbol.Notes.toCachedImageVector(SymbolWeights.Light)
         HomeNavigationIconRole.TECH -> MiuixIcons.Symbol.Theme.toCachedImageVector(SymbolWeights.Light)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         HomeNavigationIconRole.SUBSCRIPTIONS -> ImageVector.vectorResource(R.drawable.ms_rss_feed_24)
     }
 }

@@ -2,6 +2,10 @@
 
 package com.android.purebilibili.core.ui.components
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.AppChromeSizeTokens
 import com.android.purebilibili.core.ui.AppContentColors
 import com.android.purebilibili.core.ui.LocalAppEntryIconColorCursor
@@ -59,9 +63,12 @@ import com.android.purebilibili.core.theme.LocalAppUiStyle
 import com.android.purebilibili.core.theme.LocalDynamicColorActive
 import com.android.purebilibili.core.theme.resolveAndroidNativeChromeTokens
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.isMiuixNonGlassEnabled
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.ContainerLevel
@@ -69,9 +76,12 @@ import com.android.purebilibili.core.ui.resolveCompactCapsuleChromeSpec
 import com.android.purebilibili.core.ui.LocalAppIconStyle
 import com.android.purebilibili.core.ui.LocalAppListItemStyle
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
 import com.android.purebilibili.core.ui.AppIconStyle
 import com.android.purebilibili.core.ui.AppListItemStyle
@@ -93,6 +103,7 @@ import top.yukonga.miuix.kmp.basic.InputField
 import top.yukonga.miuix.kmp.basic.SearchBarDefaults
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.basic.ArrowRight as NativeArrowRight
 import top.yukonga.miuix.kmp.icon.basic.Search as NativeSearch
@@ -100,6 +111,8 @@ import top.yukonga.miuix.kmp.icon.basic.SearchCleanup as NativeSearchCleanup
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Next as NativeArrowRight
@@ -107,9 +120,12 @@ import top.yukonga.miuix.kmp.icon.symbol.Search as NativeSearch
 import top.yukonga.miuix.kmp.icon.symbol.SearchBoxClear as NativeSearchCleanup
 import top.yukonga.miuix.kmp.symbol.SymbolWeights
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 import top.yukonga.miuix.kmp.basic.TextField as MiuixTextField
 import top.yukonga.miuix.kmp.basic.TextFieldDefaults as MiuixTextFieldDefaults
 import top.yukonga.miuix.kmp.squircle.squircleBorder
@@ -269,7 +285,10 @@ private fun rememberAdaptiveListRowVisualSpec(): AdaptiveListRowVisualSpec {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 @Composable
 private fun AdaptivePreferenceRowTextBlock(
     title: String,
@@ -316,7 +335,10 @@ private fun AdaptivePreferenceRowTextBlock(
     }
 }
 
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun resolveAdaptiveListRowVisualSpec(
     uiStyle: AppUiStyle,
 ): AdaptiveListRowVisualSpec {
@@ -395,6 +417,7 @@ fun adaptivePreferenceGroupContainerColor(): Color = resolveAdaptiveGroupContain
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -402,6 +425,8 @@ fun adaptivePreferenceGroupContainerColor(): Color = resolveAdaptiveGroupContain
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 /** 与实际分组共用圆角（液态玻璃取 `AppGlassTokens.CardCornerRadius`，原生取风格分组圆角）。 */
 @Composable
 fun adaptivePreferenceGroupCornerRadius(): Dp =
@@ -414,6 +439,7 @@ fun adaptivePreferenceGroupCornerRadius(): Dp =
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -421,6 +447,8 @@ fun adaptivePreferenceGroupCornerRadius(): Dp =
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal fun resolveAdaptiveSearchBarContainerColor(
     uiStyle: AppUiStyle,
     colorScheme: ColorScheme,
@@ -718,8 +746,18 @@ fun AdaptivePreferenceGroupRenderer(
         val radius = visualSpec.groupCornerRadiusDp.dp
         val top = if (segment == AppPreferenceGroupSegment.FIRST) radius else 0.dp
         val bottom = if (segment == AppPreferenceGroupSegment.LAST) radius else 0.dp
+<<<<<<< HEAD
         val segmentSurface = when {
             top == 0.dp && bottom == 0.dp -> Modifier.background(resolvedContainerColor)
+=======
+        val glassSegment = com.android.purebilibili.core.ui.rememberAppThemeRenderer() ==
+            com.android.purebilibili.core.ui.AppThemeRenderer.LIQUID_GLASS
+        val segmentSurface = when {
+            top == 0.dp && bottom == 0.dp -> Modifier.background(resolvedContainerColor)
+            glassSegment -> Modifier
+                .clip(RoundedCornerShape(top, top, bottom, bottom).withGlassCorners())
+                .background(resolvedContainerColor)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             uiStyle == AppUiStyle.MIUIX -> Modifier.squircleSurface(
                 color = resolvedContainerColor,
                 topStart = top,
@@ -745,7 +783,11 @@ fun AdaptivePreferenceGroupRenderer(
 
     if (com.android.purebilibili.core.ui.rememberAppThemeRenderer() == com.android.purebilibili.core.ui.AppThemeRenderer.LIQUID_GLASS) {
         val glassCornerRadius = com.android.purebilibili.core.ui.renderer.glass.AppGlassTokens.CardCornerRadius
+<<<<<<< HEAD
         val glassShape = shape ?: com.android.purebilibili.core.ui.renderer.glass.AppGlassTokens.continuousShape(
+=======
+        val glassShape = shape?.withGlassCorners() ?: com.android.purebilibili.core.ui.renderer.glass.AppGlassTokens.continuousShape(
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             glassCornerRadius
         )
         val glassBorder = border ?: androidx.compose.foundation.BorderStroke(
@@ -892,7 +934,11 @@ internal fun AdaptiveSwitchPreferenceContent(
                     Box(
                         modifier = Modifier
                             .size(visualSpec.iconContainerSizeDp.dp)
+<<<<<<< HEAD
                             .clip(if (useColorfulPreferenceIcons()) RoundedCornerShape(10.dp) else MaterialTheme.shapes.small)
+=======
+                            .clip(if (useColorfulPreferenceIcons()) RoundedCornerShape(10.dp).withGlassCorners(com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled) else MaterialTheme.shapes.small)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             .then(if (useColorfulPreferenceIcons()) Modifier.appPreferenceIconBackground(effectiveIconTint, 10.dp) else Modifier.background(effectiveIconTint.copy(alpha = iconBackgroundAlpha))),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -919,12 +965,16 @@ internal fun AdaptiveSwitchPreferenceContent(
     }
     // The preference row is shared; only AppSwitch selects its native or glass material.
 <<<<<<< HEAD
+<<<<<<< HEAD
     val nativeTypography = if (isMiuixNonGlassEnabled()) MiuixTheme.textStyles else null
     val rowTitleStyle = nativeTypography?.main ?: MaterialTheme.typography.bodyLarge
     val rowSubtitleStyle = nativeTypography?.body2 ?: MaterialTheme.typography.bodySmall
 =======
     val rowStyles = rememberAppPreferenceRowTextStyles()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val rowStyles = rememberAppPreferenceRowTextStyles()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -955,6 +1005,7 @@ internal fun AdaptiveSwitchPreferenceContent(
                 )
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
             Spacer(modifier = Modifier.width(14.dp))
         }
         Column(modifier = Modifier.weight(1f)) {
@@ -973,6 +1024,8 @@ internal fun AdaptiveSwitchPreferenceContent(
             }
         }
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             Spacer(modifier = Modifier.width(rowStyles.iconGapDp.dp))
         }
         AdaptivePreferenceRowTextBlock(
@@ -984,7 +1037,10 @@ internal fun AdaptiveSwitchPreferenceContent(
             modifier = Modifier.weight(1f),
             titleTrailingContent = titleTrailingContent,
         )
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         Spacer(modifier = Modifier.width(rowSpec.trailingSpacingDp.dp))
         trailingSwitch()
     }
@@ -1024,9 +1080,13 @@ fun AdaptiveSliderPreferenceRenderer(
     )
     val iconCornerRadius = visualSpec.iconCornerRadiusDp.dp
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val rowStyles = rememberAppPreferenceRowTextStyles()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    val rowStyles = rememberAppPreferenceRowTextStyles()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -1057,6 +1117,7 @@ fun AdaptiveSliderPreferenceRenderer(
                     )
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
                 Spacer(modifier = Modifier.width(14.dp))
             }
             Column(modifier = Modifier.weight(1f)) {
@@ -1071,6 +1132,8 @@ fun AdaptiveSliderPreferenceRenderer(
                 }
             }
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 Spacer(modifier = Modifier.width(rowStyles.iconGapDp.dp))
             }
             AdaptivePreferenceRowTextBlock(
@@ -1081,7 +1144,10 @@ fun AdaptiveSliderPreferenceRenderer(
                 styles = rowStyles,
                 modifier = Modifier.weight(1f),
             )
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             if (valueLabel != null) {
                 Spacer(modifier = Modifier.width(rowSpec.trailingSpacingDp.dp))
                 Text(
@@ -1148,7 +1214,11 @@ private fun Md3NativeListItemContent(
                 Box(
                     modifier = Modifier
                         .size(iconContainerSize)
+<<<<<<< HEAD
                         .clip(if (useColorfulPreferenceIcons()) RoundedCornerShape(10.dp) else MaterialTheme.shapes.small)
+=======
+                        .clip(if (useColorfulPreferenceIcons()) RoundedCornerShape(10.dp).withGlassCorners(com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled) else MaterialTheme.shapes.small)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         .then(if (useColorfulPreferenceIcons()) Modifier.appPreferenceIconBackground(iconContainerColor, 10.dp) else Modifier.background(iconContainerColor.copy(alpha = iconBackgroundAlpha))),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -1196,6 +1266,7 @@ private fun Md3NativeListItemContent(
                         imageVector = phosphorChevron
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             ?: if (useMiuixChevron) MiuixIcons.Basic.NativeArrowRight else Icons.AutoMirrored.Filled.KeyboardArrowRight,
 =======
                             ?: if (useMiuixChevron) MiuixIcons.Symbol.NativeArrowRight.toCachedImageVector(SymbolWeights.Light) else Icons.AutoMirrored.Filled.KeyboardArrowRight,
@@ -1203,6 +1274,9 @@ private fun Md3NativeListItemContent(
 =======
                             ?: if (useMiuixChevron) MiuixIcons.Symbol.NativeArrowRight.toCachedImageVector(SymbolWeights.Light) else Icons.AutoMirrored.Filled.KeyboardArrowRight,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            ?: if (useMiuixChevron) MiuixIcons.Symbol.NativeArrowRight.toCachedImageVector(SymbolWeights.Light) else Icons.AutoMirrored.Filled.KeyboardArrowRight,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         contentDescription = null,
                         tint = valueColor,
                         modifier = if (useMiuixChevron) Modifier.size(width = 10.dp, height = 16.dp) else Modifier.size(20.dp),
@@ -1384,9 +1458,13 @@ internal fun AdaptivePreferenceContent(
     if (clickableRenderer == AppClickableItemRenderer.MD3_BASIC) {
         val feedbackClick = appActionWithFeedback { onClick?.invoke() }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         val rowStyles = rememberAppPreferenceRowTextStyles()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        val rowStyles = rememberAppPreferenceRowTextStyles()
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -1402,10 +1480,14 @@ internal fun AdaptivePreferenceContent(
             if (leadingContent != null) {
                 leadingContent()
 <<<<<<< HEAD
+<<<<<<< HEAD
                 Spacer(modifier = Modifier.width(12.dp))
 =======
                 Spacer(modifier = Modifier.width(rowStyles.iconGapDp.dp))
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                Spacer(modifier = Modifier.width(rowStyles.iconGapDp.dp))
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             } else if (icon != null || iconPainter != null) {
                 Box(
                     modifier = Modifier
@@ -1437,6 +1519,7 @@ internal fun AdaptivePreferenceContent(
                     }
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
                 Spacer(modifier = Modifier.width(14.dp))
             }
             Column(modifier = Modifier.weight(1f)) {
@@ -1455,6 +1538,8 @@ internal fun AdaptivePreferenceContent(
                 }
             }
 =======
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 Spacer(modifier = Modifier.width(rowStyles.iconGapDp.dp))
             }
             AdaptivePreferenceRowTextBlock(
@@ -1465,7 +1550,10 @@ internal fun AdaptivePreferenceContent(
                 styles = rowStyles,
                 modifier = Modifier.weight(1f),
             )
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             if (trailingContent != null || !value.isNullOrBlank() || (onClick != null && showChevron)) {
                 Spacer(modifier = Modifier.width(rowSpec.trailingSpacingDp.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1474,10 +1562,14 @@ internal fun AdaptivePreferenceContent(
                         Text(
                             text = value,
 <<<<<<< HEAD
+<<<<<<< HEAD
                             style = MaterialTheme.typography.bodyMedium,
 =======
                             style = rowStyles.value,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            style = rowStyles.value,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             color = valueColor,
                             textAlign = androidx.compose.ui.text.style.TextAlign.End,
                             maxLines = APP_PREFERENCE_VALUE_MAX_LINES,
@@ -1499,6 +1591,7 @@ internal fun AdaptivePreferenceContent(
                             imageVector = phosphorChevron
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 ?: if (useMiuixChevron) MiuixIcons.Basic.NativeArrowRight else Icons.AutoMirrored.Filled.ArrowForwardIos,
 =======
                                 ?: if (useMiuixChevron) MiuixIcons.Symbol.NativeArrowRight.toCachedImageVector(SymbolWeights.Light) else Icons.AutoMirrored.Filled.ArrowForwardIos,
@@ -1506,6 +1599,9 @@ internal fun AdaptivePreferenceContent(
 =======
                                 ?: if (useMiuixChevron) MiuixIcons.Symbol.NativeArrowRight.toCachedImageVector(SymbolWeights.Light) else Icons.AutoMirrored.Filled.ArrowForwardIos,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                                ?: if (useMiuixChevron) MiuixIcons.Symbol.NativeArrowRight.toCachedImageVector(SymbolWeights.Light) else Icons.AutoMirrored.Filled.ArrowForwardIos,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             contentDescription = null,
                             tint = chevronTint,
                             modifier = if (useMiuixChevron) Modifier.size(width = 10.dp, height = 16.dp) else Modifier.size(rowSpec.trailingIconSizeDp.dp)
@@ -1602,6 +1698,7 @@ internal fun AdaptivePreferenceContent(
                         imageVector = phosphorChevron
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             ?: if (useMiuixChevron) MiuixIcons.Basic.NativeArrowRight else Icons.AutoMirrored.Filled.ArrowForwardIos,
 =======
                             ?: if (useMiuixChevron) MiuixIcons.Symbol.NativeArrowRight.toCachedImageVector(SymbolWeights.Light) else Icons.AutoMirrored.Filled.ArrowForwardIos,
@@ -1609,6 +1706,9 @@ internal fun AdaptivePreferenceContent(
 =======
                             ?: if (useMiuixChevron) MiuixIcons.Symbol.NativeArrowRight.toCachedImageVector(SymbolWeights.Light) else Icons.AutoMirrored.Filled.ArrowForwardIos,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            ?: if (useMiuixChevron) MiuixIcons.Symbol.NativeArrowRight.toCachedImageVector(SymbolWeights.Light) else Icons.AutoMirrored.Filled.ArrowForwardIos,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         contentDescription = null,
                         tint = AppSurfaceTokens.onSurfaceVariantActions(),
                         modifier = if (useMiuixChevron) Modifier.size(width = 10.dp, height = 16.dp) else Modifier.size(rowSpec.trailingIconSizeDp.dp)
@@ -1618,6 +1718,7 @@ internal fun AdaptivePreferenceContent(
         )
         return
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 
     Row(
@@ -1758,6 +1859,8 @@ internal fun AdaptivePreferenceContent(
     }
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 @Composable
@@ -1881,6 +1984,7 @@ fun AdaptiveSearchFieldRenderer(
                 imageVector = phosphorSearch
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     ?: if (useMiuixIcons) MiuixIcons.Basic.NativeSearch else Icons.Default.Search,
 =======
                     ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeSearch.toCachedImageVector() else Icons.Default.Search,
@@ -1888,6 +1992,9 @@ fun AdaptiveSearchFieldRenderer(
 =======
                     ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeSearch.toCachedImageVector() else Icons.Default.Search,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                    ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeSearch.toCachedImageVector() else Icons.Default.Search,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 contentDescription = null,
                 modifier = Modifier.padding(start = leadingIconHorizontalOffset).size(if (useMiuixIcons || phosphorSearch != null) 20.dp else 22.dp),
             )
@@ -1901,6 +2008,7 @@ fun AdaptiveSearchFieldRenderer(
                         imageVector = phosphorClear
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             ?: if (useMiuixIcons) MiuixIcons.Basic.NativeSearchCleanup else Icons.Default.Clear,
 =======
                             ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeSearchCleanup.toCachedImageVector() else Icons.Default.Clear,
@@ -1908,6 +2016,9 @@ fun AdaptiveSearchFieldRenderer(
 =======
                             ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeSearchCleanup.toCachedImageVector() else Icons.Default.Clear,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                            ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeSearchCleanup.toCachedImageVector() else Icons.Default.Clear,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         contentDescription = androidx.compose.ui.res.stringResource(com.android.purebilibili.designsystem.R.string.ds_clear_search),
                         modifier = if (useMiuixIcons || phosphorClear != null) Modifier.size(18.dp) else Modifier,
                     )
@@ -1965,6 +2076,7 @@ fun AppSearchEntry(
             top.yukonga.miuix.kmp.basic.Icon(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 imageVector = MiuixIcons.Basic.NativeSearch,
 =======
                 imageVector = MiuixIcons.Symbol.NativeSearch.toCachedImageVector(),
@@ -1972,6 +2084,9 @@ fun AppSearchEntry(
 =======
                 imageVector = MiuixIcons.Symbol.NativeSearch.toCachedImageVector(),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                imageVector = MiuixIcons.Symbol.NativeSearch.toCachedImageVector(),
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 contentDescription = if (showPlaceholder) null else androidx.compose.ui.res.stringResource(com.android.purebilibili.designsystem.R.string.ds_search),
                 tint = hintColor,
             )

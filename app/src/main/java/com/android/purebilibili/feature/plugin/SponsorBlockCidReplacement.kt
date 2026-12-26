@@ -30,7 +30,11 @@ internal fun findSponsorBlockCidReplacements(
     otherParts: List<SponsorBlockOtherPart>,
 ): List<SponsorBlockCidReplacement> {
     val page = info.pages.singleOrNull() ?: return emptyList()
+<<<<<<< HEAD
     if (!sponsorBvidPattern.matches(info.bvid) || info.cid !in 1L..MAX_CID || info.isSteinGate != 0 ||
+=======
+    if (!sponsorBvidPattern.matches(info.bvid) || info.cid !in 1L..MAX_CID || info.isInteractiveVideo ||
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         page.page != 1 || page.cid != info.cid || page.duration !in 60L..7200L ||
         playerDurationMs <= 0 || abs(playerDurationMs / 1000.0 - page.duration) >= 1
     ) return emptyList()

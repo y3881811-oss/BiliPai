@@ -12,6 +12,7 @@ import androidx.annotation.MainThread
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private const val RELEASE_QUIET_WINDOW_MS = 64L
 private const val MAX_RELEASE_DELAY_MS = 500L
 
@@ -27,6 +28,8 @@ internal fun schedulePlaybackRelease(windowView: View?, release: () -> Unit) {
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 internal const val RELEASE_QUIET_WINDOW_MS = 120L
 internal const val MAX_RELEASE_DELAY_MS = 600L
 internal const val MAX_BUSY_RELEASE_DELAY_MS = 1500L
@@ -60,6 +63,7 @@ internal fun schedulePlaybackRelease(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -67,6 +71,8 @@ internal fun schedulePlaybackRelease(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
 private class PendingPlaybackRelease(
@@ -75,6 +81,7 @@ private class PendingPlaybackRelease(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val isInteractionBusy: () -> Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -87,11 +94,15 @@ private class PendingPlaybackRelease(
 =======
     private val isInteractionBusy: () -> Boolean,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    private val isInteractionBusy: () -> Boolean,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private val release: () -> Unit,
 ) : MessageQueue.IdleHandler, ViewTreeObserver.OnDrawListener {
     private val looper = Looper.getMainLooper()
     private val handler = Handler(looper)
     private val queue = looper.queue
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -110,6 +121,8 @@ private class PendingPlaybackRelease(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     private val startedAtMs = SystemClock.uptimeMillis()
     private var lastDrawAtMs = startedAtMs
     private var finished = false
@@ -129,6 +142,7 @@ private class PendingPlaybackRelease(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -136,6 +150,8 @@ private class PendingPlaybackRelease(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         handler.postDelayed(deadline, MAX_RELEASE_DELAY_MS)
     }
 
@@ -144,6 +160,7 @@ private class PendingPlaybackRelease(
     }
 
     override fun queueIdle(): Boolean {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -162,6 +179,8 @@ private class PendingPlaybackRelease(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         if (finished) return false
         val now = SystemClock.uptimeMillis()
         val delayMs = resolvePlaybackReleaseNextDelayMs(
@@ -205,6 +224,7 @@ private class PendingPlaybackRelease(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -212,6 +232,8 @@ private class PendingPlaybackRelease(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         handler.removeCallbacks(requestIdle)
         handler.removeCallbacks(deadline)
         queue.removeIdleHandler(this)

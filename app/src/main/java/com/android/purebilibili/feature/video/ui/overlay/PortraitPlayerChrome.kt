@@ -46,6 +46,7 @@ internal fun PortraitPlayerMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     authorMid: Long = 0L,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -58,6 +59,9 @@ internal fun PortraitPlayerMetadata(
 =======
     authorMid: Long = 0L,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    authorMid: Long = 0L,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     isFollowing: Boolean,
     followStatusKnown: Boolean,
     onFollowClick: () -> Unit,
@@ -71,6 +75,7 @@ internal fun PortraitPlayerMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onOpenLiveRoom: ((String) -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -83,6 +88,9 @@ internal fun PortraitPlayerMetadata(
 =======
     onOpenLiveRoom: ((String) -> Unit)? = null,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    onOpenLiveRoom: ((String) -> Unit)? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     onOpenDetails: (() -> Unit)? = null,
 ) {
     var expanded by remember(bvid, title) { mutableStateOf(false) }
@@ -97,6 +105,7 @@ internal fun PortraitPlayerMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 authorMid = authorMid,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -109,6 +118,9 @@ internal fun PortraitPlayerMetadata(
 =======
                 authorMid = authorMid,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                authorMid = authorMid,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 isFollowing = isFollowing,
                 followStatusKnown = followStatusKnown,
                 onFollowClick = onFollowClick,
@@ -118,6 +130,7 @@ internal fun PortraitPlayerMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 onOpenLiveRoom = onOpenLiveRoom,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -130,6 +143,9 @@ internal fun PortraitPlayerMetadata(
 =======
                 onOpenLiveRoom = onOpenLiveRoom,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                onOpenLiveRoom = onOpenLiveRoom,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             )
         }
         if (title.isNotBlank()) {
@@ -164,6 +180,7 @@ internal fun PortraitPlayerMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             // 只有玻璃开启时添加外壳；原生信息区直接显示选集入口。
 =======
             // 玻璃模式保留分组按压反馈。
@@ -177,6 +194,9 @@ internal fun PortraitPlayerMetadata(
 =======
             // 玻璃模式保留分组按压反馈。
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+            // 玻璃模式保留分组按压反馈。
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             PlayerControlGlassGroup(enabled = LocalPlayerControlGlassEnabled.current) {
                 Row(
                     modifier = Modifier
@@ -251,6 +271,11 @@ internal fun PortraitPlaybackControls(
     subtitleModifier: Modifier,
     onExitFullscreen: () -> Unit,
     modifier: Modifier = Modifier,
+<<<<<<< HEAD
+=======
+    isMuted: Boolean = false,
+    onMuteToggle: (() -> Unit)? = null,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 ) {
     val glass = LocalPlayerControlGlassEnabled.current
     val subtitleActive = subtitleControlState.trackAvailable && subtitleControlState.enabled
@@ -291,6 +316,31 @@ internal fun PortraitPlaybackControls(
                 modifier = Modifier.horizontalScroll(rememberScrollState()),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+<<<<<<< HEAD
+=======
+                if (onMuteToggle != null) {
+                    val muteStateDesc = stringResource(if (isMuted) R.string.w9v_mute_state_on else R.string.w9v_mute_state_off)
+                    val muteActionDesc = stringResource(if (isMuted) R.string.w9v_entry_unmute else R.string.w9v_entry_mute)
+                    AppIconButton(
+                        onClick = onMuteToggle,
+                        modifier = Modifier
+                            .width(40.dp)
+                            .height(48.dp)
+                            .testTag("player_mute_toggle")
+                            .semantics {
+                                stateDescription = muteStateDesc
+                            },
+                    ) {
+                        com.android.purebilibili.core.ui.components.AppMorphingMuteIcon(
+                            isMuted = isMuted,
+                            contentDescription = muteActionDesc,
+                            tint = if (isMuted) com.android.purebilibili.core.ui.AppContentColors.accent()
+                                else Color.White,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+                }
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 NativeDanmakuToggleButton(
                     enabled = danmakuEnabled,
                     onToggle = onDanmakuToggle,

@@ -47,6 +47,7 @@ class GlobalPhosphorIconPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         assertEquals(R.drawable.ph_skip_back_24, resolver("SkipPrevious", true))
         assertEquals(R.drawable.ph_skip_forward_24, resolver("SkipNext", true))
@@ -63,6 +64,10 @@ class GlobalPhosphorIconPolicyTest {
         assertEquals(R.drawable.ph_skip_back_24, resolver("SkipPrevious", true))
         assertEquals(R.drawable.ph_skip_forward_24, resolver("SkipNext", true))
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+        assertEquals(R.drawable.ph_skip_back_24, resolver("SkipPrevious", true))
+        assertEquals(R.drawable.ph_skip_forward_24, resolver("SkipNext", true))
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     }
 
     @Test

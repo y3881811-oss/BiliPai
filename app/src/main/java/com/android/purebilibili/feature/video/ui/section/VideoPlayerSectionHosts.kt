@@ -108,6 +108,7 @@ import kotlinx.coroutines.launch
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -120,6 +121,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 
 /**
  * 拆出手柄/键盘事件分发、Anime4K 独立渲染面、弹幕复合层与尾部浮层宿主，
@@ -229,6 +233,7 @@ internal fun VideoPlayerGamepadControllerEffect(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         runCatching {
                             Settings.System.getInt(
                                 context.contentResolver,
@@ -255,16 +260,25 @@ internal fun VideoPlayerGamepadControllerEffect(
                         com.android.purebilibili.core.util.SystemBrightnessController
                             .readSystemBrightnessFraction(context)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        com.android.purebilibili.core.util.SystemBrightnessController
+                            .readSystemBrightnessFraction(context)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                     }
                     params.screenBrightness = (base + action.deltaFraction).coerceIn(0.02f, 1.0f)
                     window.attributes = params
                 }
                 GamepadPlayerAction.ToggleMute -> {
+<<<<<<< HEAD
                     audioManager.adjustStreamVolume(
                         AudioManager.STREAM_MUSIC,
                         AudioManager.ADJUST_TOGGLE_MUTE,
                         AudioManager.FLAG_SHOW_UI,
                     )
+=======
+                    val muted = com.android.purebilibili.core.player.PlayerVolumeController.toggleMuted(player)
+                    latestShowFeedback(context.getString(if (muted) R.string.w9v_mute_state_on else R.string.w9v_mute_state_off))
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 }
                 GamepadPlayerAction.ToggleDanmaku -> {
                     val newState = !danmakuManager.isEnabled
@@ -292,7 +306,11 @@ internal fun VideoPlayerGamepadControllerEffect(
                     val currentCid = (latestGamepadUiState as? VideoPlaybackUiState.Success)?.info?.cid ?: 0L
                     val currentIndex = pages.indexOfFirst { it.cid == currentCid }
                     if (currentIndex > 0) {
+<<<<<<< HEAD
                         latestGamepadPageSelect(pages[currentIndex - 1].page)
+=======
+                        latestGamepadPageSelect(currentIndex - 1)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         latestShowFeedback(context.getString(R.string.w10v_prev_part))
                     } else {
                         latestShowFeedback(context.getString(R.string.w10v_first_part_already))
@@ -303,7 +321,11 @@ internal fun VideoPlayerGamepadControllerEffect(
                     val currentCid = (latestGamepadUiState as? VideoPlaybackUiState.Success)?.info?.cid ?: 0L
                     val currentIndex = pages.indexOfFirst { it.cid == currentCid }
                     if (currentIndex in 0 until pages.lastIndex) {
+<<<<<<< HEAD
                         latestGamepadPageSelect(pages[currentIndex + 1].page)
+=======
+                        latestGamepadPageSelect(currentIndex + 1)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                         latestShowFeedback(context.getString(R.string.w10v_next_part))
                     } else {
                         latestShowFeedback(context.getString(R.string.w10v_last_part_already))
@@ -417,11 +439,16 @@ internal fun handleVideoPlayerKeyEvent(
             true
         }
         PlayerKeyAction.ToggleMute -> {
+<<<<<<< HEAD
             audioManager.adjustStreamVolume(
                 AudioManager.STREAM_MUSIC,
                 AudioManager.ADJUST_TOGGLE_MUTE,
                 AudioManager.FLAG_SHOW_UI,
             )
+=======
+            val muted = com.android.purebilibili.core.player.PlayerVolumeController.toggleMuted(playerState.player)
+            showPlayerFeedback(context.getString(if (muted) R.string.w9v_mute_state_on else R.string.w9v_mute_state_off))
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
             true
         }
         PlayerKeyAction.ToggleTheaterMode -> {
@@ -485,7 +512,11 @@ internal fun handleVideoPlayerKeyEvent(
             val currentCid = (uiState as? VideoPlaybackUiState.Success)?.info?.cid ?: 0L
             val currentIndex = pages.indexOfFirst { it.cid == currentCid }
             if (currentIndex > 0) {
+<<<<<<< HEAD
                 onPageSelect(pages[currentIndex - 1].page)
+=======
+                onPageSelect(currentIndex - 1)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 showPlayerFeedback(context.getString(R.string.w10v_prev_part))
             } else {
                 showPlayerFeedback(context.getString(R.string.w10v_first_part_already))
@@ -497,7 +528,11 @@ internal fun handleVideoPlayerKeyEvent(
             val currentCid = (uiState as? VideoPlaybackUiState.Success)?.info?.cid ?: 0L
             val currentIndex = pages.indexOfFirst { it.cid == currentCid }
             if (currentIndex in 0 until pages.lastIndex) {
+<<<<<<< HEAD
                 onPageSelect(pages[currentIndex + 1].page)
+=======
+                onPageSelect(currentIndex + 1)
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 showPlayerFeedback(context.getString(R.string.w10v_next_part))
             } else {
                 showPlayerFeedback(context.getString(R.string.w10v_last_part_already))
@@ -647,6 +682,7 @@ internal fun VideoPlayerDanmakuLayerHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     pauseDanmakuForTransition: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -659,6 +695,9 @@ internal fun VideoPlayerDanmakuLayerHost(
 =======
     pauseDanmakuForTransition: Boolean,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+    pauseDanmakuForTransition: Boolean,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     hdrPresentation: State<VideoHdrPresentationState>,
     danmakuHotBarEnabled: Boolean,
     danmakuFontScale: Float,
@@ -706,6 +745,7 @@ internal fun VideoPlayerDanmakuLayerHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         capturePlayerPage = pageBackdropCapture?.activePage != null,
         isInPipMode = isInPipMode,
         fullscreenAmbientGlowEnabled = fullscreenAmbientGlowEnabled,
@@ -719,6 +759,8 @@ internal fun VideoPlayerDanmakuLayerHost(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         isInPipMode = isInPipMode,
         fullscreenAmbientGlowEnabled = fullscreenAmbientGlowEnabled,
     )
@@ -730,6 +772,7 @@ internal fun VideoPlayerDanmakuLayerHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -737,6 +780,8 @@ internal fun VideoPlayerDanmakuLayerHost(
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         player = playerState.player,
         isPlaying = observedIsPlaying && !renderingPaused,
         videoSurfaceView = videoSurfaceView,
@@ -815,6 +860,7 @@ internal fun VideoPlayerDanmakuLayerHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 preserveFrameOnPause = shouldShowDanmakuLayer,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -827,6 +873,9 @@ internal fun VideoPlayerDanmakuLayerHost(
 =======
                 preserveFrameOnPause = shouldShowDanmakuLayer,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                preserveFrameOnPause = shouldShowDanmakuLayer,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 brightnessFactor = danmakuBrightnessFactor,
                 useIndependentSurface = useIndependentSurface,
                 surfaceVisible = shouldShowDanmakuLayer,
@@ -977,6 +1026,7 @@ internal fun VideoPlayerDanmakuLayerHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 renderingPaused = renderingPaused,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -989,6 +1039,9 @@ internal fun VideoPlayerDanmakuLayerHost(
 =======
                 renderingPaused = renderingPaused,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                renderingPaused = renderingPaused,
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                 modifier = Modifier.fillMaxSize(),
             )
             // 关联视频命令弹幕：跳转前确认
@@ -1007,6 +1060,7 @@ internal fun VideoPlayerDanmakuLayerHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         AppTextButton(onClick = {
 =======
                         AppDialogAction(onClick = {
@@ -1020,6 +1074,9 @@ internal fun VideoPlayerDanmakuLayerHost(
 =======
                         AppDialogAction(onClick = {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        AppDialogAction(onClick = {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             val item = pendingCommandLinkItem
                             pendingCommandLinkItem = null
                             if (item != null) {
@@ -1031,6 +1088,7 @@ internal fun VideoPlayerDanmakuLayerHost(
                         }
                     },
                     dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1048,6 +1106,9 @@ internal fun VideoPlayerDanmakuLayerHost(
 =======
                         AppDialogAction(onClick = { pendingCommandLinkItem = null }) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
+=======
+                        AppDialogAction(onClick = { pendingCommandLinkItem = null }) {
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
                             AppText(stringResource(R.string.w10v_cancel))
                         }
                     },
@@ -1151,6 +1212,7 @@ internal fun BoxScope.VideoPlayerSuccessPostOverlayHost(
         onSavePostcardToNote = onSavePostcardToNote,
         showPlayerFeedback = showPlayerFeedback,
     )
+<<<<<<< HEAD
     SleepTimerGoodnightOverlay(
         event = sleepTimerFinishedEvent,
         onExtend15Minutes = { miniPlayerManagerForOverlay.extendAfterSleepTimer() },
@@ -1162,6 +1224,8 @@ internal fun BoxScope.VideoPlayerSuccessPostOverlayHost(
             .align(Alignment.BottomCenter)
             .padding(bottom = 14.dp),
     )
+=======
+>>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     if (showDanmakuPoolSheet) {
         VideoPlayerDanmakuPoolHost(
             bvid = uiState.info.bvid,
