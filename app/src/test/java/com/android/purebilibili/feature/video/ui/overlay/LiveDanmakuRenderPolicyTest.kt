@@ -1,6 +1,7 @@
 package com.android.purebilibili.feature.video.ui.overlay
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.lifecycle.Lifecycle
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -8,6 +9,8 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.app.Application
 import androidx.lifecycle.Lifecycle
 import com.android.purebilibili.core.store.DanmakuSettings
@@ -21,7 +24,10 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], manifest = Config.NONE, application = Application::class)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 class LiveDanmakuRenderPolicyTest {
     @Test
     fun visibleMultiWindowKeepsDanmakuActiveFromStartedUntilStopped() {
@@ -38,7 +44,10 @@ class LiveDanmakuRenderPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun liveDanmakuContinuesWhileResumedOrVisibleInMultiWindowAndStopsInBackground() {
         // Opening a popup/menu/sheet keeps lifecycle RESUMED even when window focus is lost.
         assertTrue(
@@ -106,7 +115,10 @@ class LiveDanmakuRenderPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun emptyBatchDoesNotAppendAndTextBatchRetainsMessageOrder() {
         val appended = mutableListOf<List<String>>()
         appendLiveDanmakuBatch(emptyList<String>()) { appended.add(it) }

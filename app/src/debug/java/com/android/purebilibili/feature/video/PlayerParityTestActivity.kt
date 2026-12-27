@@ -126,6 +126,7 @@ class PlayerParityTestActivity : ComponentActivity() {
                                     player = player, title = "Local player parity", isVisible = true,
                                     isFullscreen = fullscreen,
                                     isBuffering = isBuffering,
+<<<<<<< HEAD
                                     currentQualityLabel = "Local MP4", qualityLabels = listOf("Local MP4"),
                                     qualityIds = listOf(16), switchableQualityIds = listOf(16),
                                     currentQuality = 16, bvid = "local-fixture", cid = selectedPage + 1L,
@@ -146,6 +147,37 @@ class PlayerParityTestActivity : ComponentActivity() {
                                             trackKey = "en", languageCode = "en", label = "Local English subtitles",
                                             selected = subtitleSelected, likelyAi = false,
                                         )),
+=======
+                                    currentQualityLabel = "Local MP4",
+                                    qualityOptions = com.android.purebilibili.feature.video.ui.overlay.rememberPlayerQualityOptions(
+                                        listOf("Local MP4"), listOf(16), listOf(16),
+                                    ),
+                                    currentQuality = 16, bvid = "local-fixture", cid = selectedPage + 1L,
+                                    videoDuration = 3, videoTitle = "Local player parity",
+                                    currentAspectRatio = currentAspectRatio,
+                                    playlistState = com.android.purebilibili.feature.video.ui.overlay.rememberPlayerOverlayPlaylistState(
+                                        pages = if (richCapabilities) pages else emptyList(),
+                                        currentPageIndex = selectedPage,
+                                    ),
+                                    mediaMetaState = com.android.purebilibili.feature.video.ui.overlay.rememberPlayerOverlayMediaMetaState(
+                                        viewPoints = if (richCapabilities) listOf(
+                                            ViewPoint("Opening", 0, 1), ViewPoint("Local chapter", 1, 3),
+                                        ) else emptyList(),
+                                        aiAudioInfo = if (richCapabilities) AiAudioInfo(items = listOf(
+                                            AiAudioItem("en", "Local English stream", "asset:///player_parity_en.mp4"),
+                                        )) else null,
+                                        currentAudioLang = audioLanguage,
+                                    ),
+                                    subtitleState = com.android.purebilibili.feature.video.ui.overlay.rememberPlayerOverlaySubtitleState(
+                                        controlState = SubtitleControlUiState(
+                                            trackAvailable = richCapabilities, primaryAvailable = true,
+                                            enabled = subtitleSelected,
+                                            trackOptions = listOf(SubtitleTrackOption(
+                                                trackKey = "en", languageCode = "en", label = "Local English subtitles",
+                                                selected = subtitleSelected, likelyAi = false,
+                                            )),
+                                        ),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     ),
                                     anime4kAvailable = richCapabilities,
                                     anime4kEnabled = config.rememberedEnabled,

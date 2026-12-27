@@ -20,6 +20,7 @@ import com.android.purebilibili.feature.video.ui.components.shouldTriggerGesture
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.ui.gesture.glassDigitBlurFactor
 import com.android.purebilibili.feature.video.ui.gesture.glassIncomingDigitAlpha
@@ -45,12 +46,18 @@ import com.android.purebilibili.feature.video.ui.gesture.glassDigitBlurFactor
 import com.android.purebilibili.feature.video.ui.gesture.glassIncomingDigitAlpha
 import com.android.purebilibili.feature.video.ui.gesture.resolveGlassDigitRollDecision
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.feature.video.ui.gesture.glassDigitBlurFactor
+import com.android.purebilibili.feature.video.ui.gesture.glassIncomingDigitAlpha
+import com.android.purebilibili.feature.video.ui.gesture.resolveGlassDigitRollDecision
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class VideoGestureFeedbackPolicyTest {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -65,6 +72,8 @@ class VideoGestureFeedbackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun timeAndSpeedRespectSignedValuesAndRapidDirectionChanges() {
         val hour = resolveGlassDigitRollDecision(3599L, 3600L, 80L, false)
@@ -82,6 +91,7 @@ class VideoGestureFeedbackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -91,6 +101,8 @@ class VideoGestureFeedbackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun `resolveGestureIndicatorLabel returns brightness label`() {
@@ -289,6 +301,7 @@ class VideoGestureFeedbackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -298,6 +311,8 @@ class VideoGestureFeedbackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun disabledStoryEntryKeepsVerticalSwipeInSingleVideoPlayer() {
         assertEquals(
             false,
@@ -365,6 +380,7 @@ class VideoGestureFeedbackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -374,6 +390,8 @@ class VideoGestureFeedbackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun `resolveVerticalGestureMode uses portrait swipe setting for upward entry`() {
         assertEquals(
             VideoGestureMode.SwipeToFullscreen,
@@ -573,6 +591,7 @@ class VideoGestureFeedbackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -582,6 +601,8 @@ class VideoGestureFeedbackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun `resolveVerticalGestureMode honors reverseGesture for portrait swipe entry`() {
@@ -1091,6 +1112,7 @@ class VideoGestureFeedbackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1100,4 +1122,6 @@ class VideoGestureFeedbackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

@@ -196,6 +196,7 @@ fun validateBiliPaiJsPluginManifest(manifest: BiliPaiJsPluginManifest): String? 
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (!pluginIdRegex.matches(manifest.id)) {
 =======
     if (manifest.id == "." || manifest.id == ".." || !pluginIdRegex.matches(manifest.id)) {
@@ -209,6 +210,9 @@ fun validateBiliPaiJsPluginManifest(manifest: BiliPaiJsPluginManifest): String? 
 =======
     if (manifest.id == "." || manifest.id == ".." || !pluginIdRegex.matches(manifest.id)) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    if (manifest.id == "." || manifest.id == ".." || !pluginIdRegex.matches(manifest.id)) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         return localizedString(R.string.w17_js_bad_id, "JS 插件 ID 格式无效，仅支持字母数字/._-")
     }
     if (manifest.title.isBlank()) {

@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
@@ -20,11 +21,14 @@ import com.android.purebilibili.core.store.SettingsManager
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.core.store.VideoDetailSettingsCache
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -38,6 +42,8 @@ import com.android.purebilibili.core.store.VideoDetailSettingsCache
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal enum class DetailRelatedVisibility {
     WAITING_FOR_PREFERENCE,
@@ -64,6 +70,7 @@ internal fun rememberDetailRelatedVisibility(): DetailRelatedVisibility {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val showDetailRelatedVideos by remember(context) { SettingsManager.getShowDetailRelatedVideos(context) }
         .collectAsStateWithLifecycle(initialValue = null)
     return resolveDetailRelatedVisibility(showDetailRelatedVideos)
@@ -76,11 +83,14 @@ internal fun rememberDetailRelatedVisibility(): DetailRelatedVisibility {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val header = remember(context) { VideoDetailSettingsCache.get(context).header }
         .collectAsStateWithLifecycle()
     return remember(header) {
         derivedStateOf { resolveDetailRelatedVisibility(header.value?.showRelatedVideos) }
     }.value
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -94,4 +104,6 @@ internal fun rememberDetailRelatedVisibility(): DetailRelatedVisibility {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

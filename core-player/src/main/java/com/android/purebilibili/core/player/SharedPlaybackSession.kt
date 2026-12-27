@@ -121,10 +121,14 @@ class SharedPlaybackSession(
         }
             .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
 <<<<<<< HEAD
+<<<<<<< HEAD
             .withVideoDecoderPreference(preferHardware = preferHardware),
 =======
             .withVideoDecoderPreference { preferHardware },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            .withVideoDecoderPreference { preferHardware },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
         .setLoadControl(
             androidx.media3.exoplayer.DefaultLoadControl.Builder()
@@ -136,10 +140,14 @@ class SharedPlaybackSession(
         .withDynamicScheduling()
         .build()
 <<<<<<< HEAD
+<<<<<<< HEAD
         .let { VideoDecoderDiagnostics.attach(it, preferHardware, appContext) }
 =======
         .let { VideoDecoderDiagnostics.attach(it, { preferHardware }, appContext) }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        .let { VideoDecoderDiagnostics.attach(it, { preferHardware }, appContext) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         .apply {
         setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)
         setHandleAudioBecomingNoisy(true)
@@ -395,6 +403,7 @@ class SharedPlaybackSession(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         if (action == PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT) kotlinx.coroutines.delay(350L)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -410,6 +419,9 @@ class SharedPlaybackSession(
 =======
         if (action == PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT) kotlinx.coroutines.delay(350L)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        if (action == PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT) kotlinx.coroutines.delay(350L)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         currentCoroutineContext().ensureActive()
         // A part/quality change, explicit retry or close supersedes this failure, even if
         // the caller did not cancel the recovery coroutine during its backoff.

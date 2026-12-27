@@ -17,6 +17,7 @@ import com.android.purebilibili.core.ui.AppSurfaceTokens
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 /** 分栏独立交接，保留静态骨架直到正文完全覆盖；材质与分栏尺寸由调用方决定。 */
 =======
@@ -49,6 +50,11 @@ import com.android.purebilibili.feature.video.ui.components.VideoDetailSkeletonL
 
 /** 分栏独立交接，保留骨架直到正文完全覆盖；材质与分栏尺寸由调用方决定。 */
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.feature.video.ui.components.VideoDetailSkeletonLayer
+
+/** 分栏独立交接，保留骨架直到正文完全覆盖；材质与分栏尺寸由调用方决定。 */
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @Composable
 internal fun VideoDetailSkeletonHandoff(
     identity: String,
@@ -60,6 +66,7 @@ internal fun VideoDetailSkeletonHandoff(
     content: @Composable () -> Unit,
 ) = key(identity) {
     val mountContent = ready && entryContentReady
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -79,12 +86,15 @@ internal fun VideoDetailSkeletonHandoff(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 首次组合已有详情时沿用导航入场。迟到的详情等分栏可以绘制后才开始淡入。
     val seeded = remember { ready }
     val reveal = rememberVideoDetailLateContentReveal(
         animateOnMount = false,
         contentVisible = mountContent || (seeded && ready),
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -101,6 +111,8 @@ internal fun VideoDetailSkeletonHandoff(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val retainSkeleton by remember(ready, loading, entryContentReady) {
         // 详情先到、挂载许可未到时继续保留骨架，避免分栏短暂露出空白。
         derivedStateOf { loading || (ready && (!entryContentReady || reveal.value < 1f)) }
@@ -108,6 +120,7 @@ internal fun VideoDetailSkeletonHandoff(
     Box(modifier) {
         if (retainSkeleton) {
             // 正文带有自己的分栏底色，淡入时自然盖住骨架。
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -133,6 +146,9 @@ internal fun VideoDetailSkeletonHandoff(
 =======
             VideoDetailSkeletonLayer(loading = loading && !ready, content = skeleton)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            VideoDetailSkeletonLayer(loading = loading && !ready, content = skeleton)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         if (mountContent) {
             Box(

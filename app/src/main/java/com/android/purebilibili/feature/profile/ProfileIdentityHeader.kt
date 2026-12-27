@@ -6,9 +6,13 @@ import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.foundation.clickable
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.interaction.MutableInteractionSource
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.foundation.interaction.MutableInteractionSource
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.gestures.FlingBehavior
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.layout.Box
@@ -71,9 +75,13 @@ internal fun ProfileIdentityHeader(
     photoScrollConnection: NestedScrollConnection? = null,
     onCollapsePhoto: () -> Unit = {},
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onHeaderBackgroundClick: (() -> Unit)? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    onHeaderBackgroundClick: (() -> Unit)? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     val context = LocalContext.current
     val textHaptics = rememberAppHapticFeedback(AppHapticScene.TEXT)
@@ -92,8 +100,11 @@ internal fun ProfileIdentityHeader(
         intArrayOf(-1, -1)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     Box(modifier = modifier) {
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val headerTapModifier = if (onHeaderBackgroundClick != null) {
         Modifier.clickable(
             interactionSource = remember { MutableInteractionSource() },
@@ -108,7 +119,10 @@ internal fun ProfileIdentityHeader(
         Modifier
     }
     Box(modifier = modifier.then(headerTapModifier)) {
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         ProfileAvatarEffect(
             user = user,
             expandedFractionProvider = expandedFractionProvider,
@@ -140,6 +154,7 @@ internal fun ProfileIdentityHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 photoScrollConnection = photoScrollConnection,
                 avatarSourceRect = avatarSourceRect,
@@ -164,6 +179,10 @@ internal fun ProfileIdentityHeader(
                 photoScrollConnection = photoScrollConnection,
                 avatarSourceRect = avatarSourceRect,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                photoScrollConnection = photoScrollConnection,
+                avatarSourceRect = avatarSourceRect,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 modifier = Modifier.matchParentSize(),
             )
         }

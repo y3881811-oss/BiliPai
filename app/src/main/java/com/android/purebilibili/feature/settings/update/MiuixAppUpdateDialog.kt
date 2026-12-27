@@ -31,6 +31,7 @@ import top.yukonga.miuix.kmp.basic.TextButton
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.basic.Close
 =======
@@ -48,6 +49,11 @@ import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Close1
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.toCachedImageVector
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Close1
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.window.WindowDialog
 import com.android.purebilibili.R
@@ -122,6 +128,7 @@ private fun MiuixUpdateHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 imageVector = MiuixIcons.Basic.Close,
 =======
                 imageVector = MiuixIcons.Symbol.Close1.toCachedImageVector(),
@@ -132,6 +139,9 @@ private fun MiuixUpdateHeader(
 =======
                 imageVector = MiuixIcons.Symbol.Close1.toCachedImageVector(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                imageVector = MiuixIcons.Symbol.Close1.toCachedImageVector(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 contentDescription = localizedString(R.string.w15_off, "关闭"),
                 modifier = Modifier.size(24.dp),
                 tint = MiuixTheme.colorScheme.onSurfaceSecondary,

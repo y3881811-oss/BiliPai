@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
 =======
 =======
@@ -37,12 +38,15 @@ import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.AppThemeConfig
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
 import com.android.purebilibili.feature.video.ui.components.LocalDetailSweepAllowed
 import com.android.purebilibili.feature.video.ui.components.SkeletonBox
 import com.android.purebilibili.feature.video.ui.components.VideoDetailSkeletonLayer
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -59,6 +63,8 @@ import com.android.purebilibili.feature.video.ui.components.VideoDetailSkeletonL
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -182,6 +188,7 @@ class VideoDetailSkeletonHandoffUiTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         rule.runOnIdle { detailsReady.value = true }
 =======
         rule.mainClock.autoAdvance = false
@@ -213,6 +220,11 @@ class VideoDetailSkeletonHandoffUiTest {
         rule.runOnIdle { detailsReady.value = true }
         rule.mainClock.advanceTimeBy(400)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        rule.mainClock.autoAdvance = false
+        rule.runOnIdle { detailsReady.value = true }
+        rule.mainClock.advanceTimeBy(400)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         rule.onNodeWithTag("skeleton").assertIsDisplayed()
         rule.onNodeWithTag("content").assertDoesNotExist()
 
@@ -223,6 +235,7 @@ class VideoDetailSkeletonHandoffUiTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         rule.onNodeWithTag("content").assertIsDisplayed()
 =======
 =======
@@ -235,10 +248,13 @@ class VideoDetailSkeletonHandoffUiTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         rule.mainClock.advanceTimeBy(64)
         rule.onNodeWithTag("content").assertIsDisplayed()
         rule.onNodeWithTag("skeleton").assertIsDisplayed()
         rule.mainClock.advanceTimeBy(200)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -255,10 +271,13 @@ class VideoDetailSkeletonHandoffUiTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         rule.onNodeWithTag("skeleton").assertDoesNotExist()
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -276,6 +295,8 @@ class VideoDetailSkeletonHandoffUiTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun sweepOnlyChangesPixelsWhilePageIsActiveAndLoading() {
         val active = mutableStateOf(true)
         val loading = mutableStateOf(true)
@@ -327,6 +348,7 @@ class VideoDetailSkeletonHandoffUiTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -338,6 +360,8 @@ class VideoDetailSkeletonHandoffUiTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun paneBackingDoesNotShowThroughWhileLateContentFadesIn() {
         val ready = mutableStateOf(false)
         rule.setContent {

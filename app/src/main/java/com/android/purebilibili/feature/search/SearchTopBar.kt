@@ -22,6 +22,7 @@ import androidx.compose.ui.draw.clip
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.draw.clipToBounds
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -31,6 +32,9 @@ import androidx.compose.ui.draw.clipToBounds
 =======
 import androidx.compose.ui.draw.clipToBounds
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.draw.clipToBounds
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
@@ -46,6 +50,7 @@ import androidx.compose.ui.res.stringResource
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.semantics.clearAndSetSemantics
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -55,6 +60,9 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 =======
 import androidx.compose.ui.semantics.clearAndSetSemantics
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.semantics.clearAndSetSemantics
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -141,6 +149,7 @@ fun SearchTopBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val inputElasticState = com.android.purebilibili.core.ui.components.rememberAppElasticPressState(
         feedbackStrength = com.android.purebilibili.core.ui.components.APP_SEARCH_ELASTIC_FEEDBACK_STRENGTH,
@@ -154,6 +163,8 @@ fun SearchTopBar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Composable
     fun Modifier.searchTopChromeGlass(
         shape: androidx.compose.ui.graphics.Shape,
@@ -302,6 +313,7 @@ fun SearchTopBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     inputHeightDp = inputHeightDp,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -314,10 +326,14 @@ fun SearchTopBar(
 =======
                     inputHeightDp = inputHeightDp,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    inputHeightDp = inputHeightDp,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth()
                         .height(inputHeightDp.dp)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -349,6 +365,10 @@ fun SearchTopBar(
                         // 编辑区保持固定坐标，点按定位光标不触发整框回弹和按压叠光。
                         .searchTopChromeGlass(inputShape, inputHeightDp)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        // 编辑区保持固定坐标，点按定位光标不触发整框回弹和按压叠光。
+                        .searchTopChromeGlass(inputShape, inputHeightDp)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         .onFocusChanged { onFocusChanged(it.isFocused) }
                         // 联想框以输入框为锚点定位到其下方，与视频卡片更多弹窗共用宿主。
                         .onGloballyPositioned { coordinates ->
@@ -432,6 +452,7 @@ private fun SearchTopBarIconButton(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -439,11 +460,14 @@ private fun SearchTopBarIconButton(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveSearchInputClearEndPaddingDp(
     inputHeightDp: Int,
     clearButtonSizeDp: Float,
 ): Float = ((inputHeightDp - clearButtonSizeDp) / 2f).coerceAtLeast(2f)
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -453,6 +477,8 @@ internal fun resolveSearchInputClearEndPaddingDp(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveSearchInputTextEndGapDp(hasText: Boolean): Float =
     if (hasText) 4f else 0f
 
@@ -465,11 +491,14 @@ internal fun shouldShowSearchInputEllipsisOverlay(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @Composable
 private fun SearchTopBarInputField(
     state: androidx.compose.foundation.text.input.TextFieldState,
@@ -484,6 +513,7 @@ private fun SearchTopBarInputField(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     inputHeightDp: Int,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -496,6 +526,9 @@ private fun SearchTopBarInputField(
 =======
     inputHeightDp: Int,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    inputHeightDp: Int,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     modifier: Modifier = Modifier
 ) {
     val isFocused by interactionSource.collectIsFocusedAsState()
@@ -550,6 +583,7 @@ private fun SearchTopBarInputField(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 // 原生 Miuix 使用控件默认按钮尺寸，玻璃和 MD3 保留各自的编辑区几何。
 =======
                 val hasText = state.text.isNotEmpty()
@@ -558,6 +592,8 @@ private fun SearchTopBarInputField(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val hasText = state.text.isNotEmpty()
                 val showEllipsisOverlay = shouldShowSearchInputEllipsisOverlay(
                     hasText = hasText,
@@ -567,11 +603,14 @@ private fun SearchTopBarInputField(
                 )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val clearButtonSize = if (nativeMiuix) {
                     top.yukonga.miuix.kmp.basic.IconButtonDefaults.MinHeight
                 } else {
@@ -588,6 +627,7 @@ private fun SearchTopBarInputField(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 // 原生 Miuix 使用控件默认按钮尺寸，玻璃和 MD3 保留各自的编辑区几何；
                 // 有文字时按胶囊端圆心计算右侧留白，让清除按钮与右端圆弧同心对齐。
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -596,10 +636,13 @@ private fun SearchTopBarInputField(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val textEndGap = resolveSearchInputTextEndGapDp(hasText).dp
                 // 原生 Miuix 使用控件默认按钮尺寸，玻璃和 MD3 保留各自的编辑区几何；
                 // 有文字时按胶囊端圆心计算右侧留白，让清除按钮与右端圆弧同心对齐，
                 // 并在编辑区与清除按钮之间保留独立间距。
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -607,10 +650,13 @@ private fun SearchTopBarInputField(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxSize()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -630,6 +676,8 @@ private fun SearchTopBarInputField(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         .padding(start = 12.dp, end = endPadding)
                 ) {
                     Box(
@@ -642,11 +690,14 @@ private fun SearchTopBarInputField(
                         if (!hasText) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             AppText(
                                 text = placeholder,
                                 maxLines = 1,
@@ -656,6 +707,7 @@ private fun SearchTopBarInputField(
                             )
                         }
                         // Keep text contrast inside the transparent liquid capsule.
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -675,6 +727,8 @@ private fun SearchTopBarInputField(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         // Hide the hard-clipped raw text while unfocused and show an ellipsized
                         // visual mirror instead, keeping the underlying TextField live for taps and IME.
                         Box(
@@ -703,15 +757,19 @@ private fun SearchTopBarInputField(
                     if (hasText) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         // The field owns the only surface; never decorate its clear icon as a top-bar dock.
                         CompositionLocalProvider(LocalAppTopBarIconDecorationEnabled provides false) {
                             AppIconButton(
                                 onClick = onClear,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -732,6 +790,9 @@ private fun SearchTopBarInputField(
 =======
                                 modifier = Modifier.size(clearButtonSize),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                modifier = Modifier.size(clearButtonSize),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 colors = AppIconButtonDefaults.colors(
                                     containerColor = Color.Transparent,
                                     disabledContainerColor = Color.Transparent,

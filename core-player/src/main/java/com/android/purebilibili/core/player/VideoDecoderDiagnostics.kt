@@ -50,8 +50,11 @@ data class VideoDecoderDiagnosticState(
     val droppedFrames: Int = 0,
     val dropRateWarning: String = "",
 <<<<<<< HEAD
+<<<<<<< HEAD
 )
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     /** 当前解码器初始化时的硬解偏好；尚无解码器时为 null。 */
     val decoderPreferHardware: Boolean? = null,
 ) {
@@ -59,7 +62,10 @@ data class VideoDecoderDiagnosticState(
     fun decoderPreferenceDiffersFrom(preferHardware: Boolean): Boolean =
         decoderPreferHardware != null && decoderPreferHardware != preferHardware
 }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 private const val DROPPED_FRAMES_WARNING_COUNT = 30
 private const val DROPPED_FRAMES_WINDOW_MS = 4_000L
@@ -137,6 +143,7 @@ object VideoDecoderDiagnostics {
 
     @Synchronized
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun attach(player: ExoPlayer, preferHardware: Boolean, context: Context? = null): ExoPlayer {
         val appCtx = context?.applicationContext
         val entry = entries.getOrPut(player) { PlayerDiagnosticEntry() }
@@ -147,6 +154,8 @@ object VideoDecoderDiagnostics {
             it.copy(
                 preference = preferenceLabel,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun attach(player: ExoPlayer, preferHardware: () -> Boolean, context: Context? = null): ExoPlayer {
         val appCtx = context?.applicationContext
         val entry = entries.getOrPut(player) { PlayerDiagnosticEntry() }
@@ -156,7 +165,10 @@ object VideoDecoderDiagnostics {
         entry.state.update {
             it.copy(
                 preference = preferenceLabel(preferHardware()),
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 fallbackReason = if (it.decoderName.isBlank() && appCtx != null) {
                     appCtx.getString(R.string.core_player_preparing)
                 } else {
@@ -193,11 +205,16 @@ object VideoDecoderDiagnostics {
                 initializedTimestampMs: Long, initializationDurationMs: Long) {
                 val kind = VideoDecoderCapabilities.kind(decoderName)
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val reason = decoderSelectionReason(preferHardware, kind, failures.toList(), appCtx)
 =======
                 val hardware = preferHardware()
                 val reason = decoderSelectionReason(hardware, kind, failures.toList(), appCtx)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                val hardware = preferHardware()
+                val reason = decoderSelectionReason(hardware, kind, failures.toList(), appCtx)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 windowDroppedFrames = 0
                 windowElapsedMs = 0L
                 state.update { current ->
@@ -205,17 +222,23 @@ object VideoDecoderDiagnostics {
                         decoderName = decoderName,
                         kind = kind,
 <<<<<<< HEAD
+<<<<<<< HEAD
                         preference = current.preference,
                         fallbackReason = reason,
                         droppedFrames = 0,
                         dropRateWarning = "",
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         preference = preferenceLabel(hardware),
                         fallbackReason = reason,
                         droppedFrames = 0,
                         dropRateWarning = "",
                         decoderPreferHardware = hardware,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     )
                 }
                 failures.clear()
@@ -262,9 +285,13 @@ object VideoDecoderDiagnostics {
                         droppedFrames = 0,
                         dropRateWarning = "",
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         decoderPreferHardware = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        decoderPreferHardware = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     )
                 }
             }

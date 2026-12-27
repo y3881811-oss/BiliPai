@@ -9,6 +9,7 @@ import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.AppChromeSizeTokens
 import com.android.purebilibili.core.ui.AppSpacingTokens
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.ContainerLevel
@@ -30,11 +31,17 @@ import com.android.purebilibili.core.ui.components.AppAnimatedCounterText
 import com.android.purebilibili.feature.dynamic.DynamicStatusPalette
 
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.components.AppAnimatedCounterText
+import com.android.purebilibili.feature.dynamic.DynamicStatusPalette
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.IosShare
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+<<<<<<< HEAD
 <<<<<<< HEAD
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -47,6 +54,8 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.font.FontWeight
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -55,7 +64,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.rememberAppLikeFilledIcon
@@ -106,10 +118,13 @@ fun ActionButton(
     )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     val interactionSource = remember { MutableInteractionSource() }
 
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     //  优雅的图标 - 根据状态切换填充/描边
     val commentBubbleIcon = ImageVector.vectorResource(R.drawable.ic_dynamic_comment_bubble_24)
     val buttonIcon = when {
@@ -120,22 +135,29 @@ fun ActionButton(
         else -> commentBubbleIcon
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val countFadeAnimationSpec = AppMotionTokens.standardSpec<Float>()
     val countSlideAnimationSpec = AppMotionTokens.standardSpec<IntOffset>()
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var lastCount by remember(label) { mutableIntStateOf(count) }
     var lastCountDelta by remember(label) { mutableIntStateOf(0) }
     if (count != lastCount) {
         lastCountDelta = count - lastCount
         lastCount = count
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     Box(modifier = modifier) {
         val lfmtBtnCtx = androidx.compose.ui.platform.LocalContext.current
         val actionText = remember(lfmtBtnCtx, count) {
             resolveDynamicActionButtonCountText(count) { com.android.purebilibili.core.util.LocalizedFormatUtils.formatStat(lfmtBtnCtx, it) }
         }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
         // Miuix 动态底栏使用原生 Button 承载图标和计数。
         if (LocalAppUiStyle.current == AppUiStyle.MIUIX) {
@@ -263,6 +285,8 @@ fun ActionButton(
                         softWrap = false,
                         overflow = TextOverflow.Ellipsis
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         when (LocalAppUiStyle.current) {
             // Miuix 动态底栏使用原生 Button 承载图标和计数。
             AppUiStyle.MIUIX -> {
@@ -326,7 +350,10 @@ fun ActionButton(
                         countDelta = lastCountDelta.takeIf { it != 0 },
                         identity = label,
                         spacing = AppSpacingTokens.ExtraSmall,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     )
                 }
             }
@@ -337,6 +364,7 @@ fun ActionButton(
 @Composable
 private fun DynamicNativeActionText(
     actionText: String?,
+<<<<<<< HEAD
 <<<<<<< HEAD
     countFadeAnimationSpec: androidx.compose.animation.core.FiniteAnimationSpec<Float>,
     countSlideAnimationSpec: androidx.compose.animation.core.FiniteAnimationSpec<IntOffset>,
@@ -370,6 +398,8 @@ private fun DynamicNativeActionText(
         )
     }
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     color: Color,
     countDelta: Int?,
     identity: Any?,
@@ -385,5 +415,8 @@ private fun DynamicNativeActionText(
         identity = identity,
         tabularFigures = true,
     )
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

@@ -4,6 +4,7 @@ package com.android.purebilibili.core.plugin.bpx
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.plugin.json.Rule
 import kotlinx.serialization.Serializable
 import com.android.purebilibili.R
@@ -15,6 +16,8 @@ import com.android.purebilibili.core.util.localizedString
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.R
 import com.android.purebilibili.core.plugin.json.Rule
 import com.android.purebilibili.core.util.localizedString
@@ -33,6 +36,7 @@ import kotlinx.serialization.json.longOrNull
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -40,6 +44,8 @@ import kotlinx.serialization.json.longOrNull
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @Serializable
 data class BpxAuthor(
@@ -61,6 +67,7 @@ data class BpxMount(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val target: String? = null,
     val priority: Int = 0,
@@ -77,6 +84,10 @@ data class BpxMount(
     val target: String? = null,
     val priority: Int = 0,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val target: String? = null,
+    val priority: Int = 0,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 @Serializable
@@ -89,6 +100,7 @@ data class BpxPermissions(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -96,11 +108,14 @@ data class BpxPermissions(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val clipboardWrite: Boolean = false,
     val openExternalLink: Boolean = false,
     val draftRead: Boolean = false,
     val playerControl: Boolean = false,
     val events: List<String> = emptyList(),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -111,12 +126,15 @@ data class BpxPermissions(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 @Serializable
 data class BpxSettingOption(
     val label: String,
     val value: String,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -138,6 +156,8 @@ data class BpxSettingField(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val description: String? = null,
 )
 
@@ -169,6 +189,7 @@ data class BpxSettingField(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -176,6 +197,8 @@ data class BpxSettingField(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val options: List<BpxSettingOption> = emptyList(),
 )
 
@@ -214,6 +237,7 @@ data class BpxSkinSpec(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 data class BpxManifest(
     val bpxVersion: Int = 1,
 =======
@@ -223,6 +247,8 @@ data class BpxManifest(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 data class BpxComposerKey(
     val label: String,
     val insert: String = "",
@@ -285,6 +311,7 @@ data class BpxManifest(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -292,6 +319,8 @@ data class BpxManifest(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val id: String,
     val name: String,
     val version: String = "1.0.0",
@@ -308,6 +337,7 @@ data class BpxManifest(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 )
 
 @Serializable
@@ -318,6 +348,8 @@ data class BpxManifest(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val composer: BpxComposerSpec? = null,
     val minAppVersionCode: Int = 1,
 )
@@ -335,6 +367,7 @@ enum class BpxTrustStatus {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -342,6 +375,8 @@ enum class BpxTrustStatus {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 data class InstalledBpxRecord(
     val manifest: BpxManifest,
     val format: String,
@@ -355,6 +390,7 @@ data class InstalledBpxRecord(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 )
 =======
 =======
@@ -363,6 +399,8 @@ data class InstalledBpxRecord(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val lastError: String? = null,
     val lastErrorAtMs: Long? = null,
     val sealedSecrets: String? = null,
@@ -378,6 +416,7 @@ data class InstalledBpxRecord(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -385,12 +424,15 @@ data class InstalledBpxRecord(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 data class BpxPreviewPackage(
     val manifest: BpxManifest,
     val format: String,
     val rawSource: String,
     val sha256: String,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -411,6 +453,8 @@ data class BpxPreviewPackage(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val sourceOrigin: String = "local",
     val trustStatus: BpxTrustStatus = BpxTrustStatus.LOCAL_UNVERIFIED,
     val signerFingerprint: String? = null,
@@ -439,6 +483,7 @@ data class BpxPreviewPackage(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -446,6 +491,8 @@ data class BpxPreviewPackage(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             else -> mount.slot
         }
         if (mount.title.isNotBlank()) "$slotLabel（${mount.title}）" else slotLabel
@@ -477,6 +524,7 @@ data class BpxActionButton(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -484,6 +532,8 @@ data class BpxActionButton(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val seekSec: Double? = null,
     val callbackAction: String? = null,
     val callbackPayload: String? = null,
@@ -533,6 +583,7 @@ data class BpxImageCardItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -540,6 +591,8 @@ data class BpxImageCardItem(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 @Serializable
@@ -549,6 +602,7 @@ data class BpxSheetBlock(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val title: String? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -561,10 +615,14 @@ data class BpxSheetBlock(
 =======
     val title: String? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val title: String? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val content: String? = null,
     val items: List<BpxTimestampAnchor> = emptyList(),
     val rows: List<BpxKvRow> = emptyList(),
     val buttons: List<BpxActionButton> = emptyList(),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -576,6 +634,8 @@ data class BpxSheetBlock(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val headers: List<String> = emptyList(),
     val tableRows: List<List<String>> = emptyList(),
     val formFields: List<BpxFormField> = emptyList(),
@@ -586,6 +646,7 @@ data class BpxSheetBlock(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -593,6 +654,8 @@ data class BpxSheetBlock(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 @Serializable
@@ -602,6 +665,7 @@ data class BpxSheetDocument(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -609,6 +673,8 @@ data class BpxSheetDocument(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val title: String? = null,
     val pageId: String? = null,
     val navigation: String? = null, // "replace" | "push" | "pop"
@@ -655,6 +721,7 @@ data class BpxPlayerControlResult(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -662,6 +729,8 @@ data class BpxPlayerControlResult(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 @Serializable
@@ -671,6 +740,7 @@ data class BpxPinnedCommentCard(
     val timestamps: List<BpxTimestampAnchor> = emptyList(),
 )
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -685,6 +755,8 @@ data class BpxCommentCraftResult(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** Accepts both legacy JS numbers and exact decimal strings for Bilibili reply IDs (> 2^53 - 1). */
 internal object FlexibleRpidListSerializer : KSerializer<List<Long>> {
     private val delegate = ListSerializer(JsonPrimitive.serializer())
@@ -718,6 +790,7 @@ data class BpxCommentCraftResult(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -725,6 +798,8 @@ data class BpxCommentCraftResult(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val foldRpids: List<Long> = emptyList(),
 )
 
@@ -742,6 +817,7 @@ data class BpxExternalDanmakuItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val text: String = "",
     val color: String? = null,
     val mode: String = "scroll",
@@ -752,6 +828,8 @@ data class BpxExternalDanmakuItem(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val timeMs: Long? = null,
     val text: String = "",
     val color: String? = null,
@@ -781,6 +859,7 @@ data class BpxExternalSubtitleCue(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -788,6 +867,8 @@ data class BpxExternalSubtitleCue(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 @Serializable
@@ -797,6 +878,7 @@ data class BpxPlayerTrackResult(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -804,6 +886,8 @@ data class BpxPlayerTrackResult(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val markers: List<BpxPlayerMarkerItem> = emptyList(),
     val subtitles: List<BpxExternalSubtitleCue> = emptyList(),
 )
@@ -825,6 +909,7 @@ data class BpxDryRunReport(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -832,6 +917,8 @@ data class BpxDryRunReport(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 // ============ Decentralized Static Registry (registry.json) ============
@@ -857,6 +944,7 @@ data class BpxRegistryExtensionEntry(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val signature: String? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -869,6 +957,9 @@ data class BpxRegistryExtensionEntry(
 =======
     val signature: String? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val signature: String? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val authorName: String = "",
     val authorBiliMid: Long? = null,
     val changelog: String = "",
@@ -884,6 +975,7 @@ data class BpxRegistryManifest(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val publicKeyPem: String? = null,
     val revokedIds: List<String> = emptyList(),
@@ -900,5 +992,9 @@ data class BpxRegistryManifest(
     val publicKeyPem: String? = null,
     val revokedIds: List<String> = emptyList(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val publicKeyPem: String? = null,
+    val revokedIds: List<String> = emptyList(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val extensions: List<BpxRegistryExtensionEntry> = emptyList(),
 )

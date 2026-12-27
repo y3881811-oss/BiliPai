@@ -18,6 +18,7 @@ class AmbientFramePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -34,6 +35,8 @@ class AmbientFramePolicyTest {
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test fun glassBoostIsLimitedToVisibleConsumersAndRespectsPowerSaving() {
         val edge = ambientSampleEdge(glass = true, glow = false, saving = false)
         assertEquals(160 to 90, ambientSampleSize(1920, 1080, edge))
@@ -44,14 +47,18 @@ class AmbientFramePolicyTest {
             assertEquals(64L, ambientIntervalMs(glow, saving = false, static = false, glass = true))
             assertEquals(100L, ambientIntervalMs(glow, saving = false, static = false, glass = true, sampleCostMs = 50L))
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             assertEquals(250L, ambientIntervalMs(glow, saving = true, static = false, glass = true))
             assertEquals(250L, ambientIntervalMs(glow, saving = false, static = true, glass = true))
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     @Test fun interactiveGlassFollowsPlaybackRateWithinCaptureBudget() {
@@ -82,6 +89,8 @@ class AmbientFramePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test fun defaultsAndIntervalsKeepLegacySamplingAndLimitGlow() {
         assertFalse(AmbientSettings().enabled)
         assertEquals(0.30f, AmbientSettings().opacity)
@@ -98,6 +107,7 @@ class AmbientFramePolicyTest {
     }
 
     @Test fun largeChangesUseShortTransitionsWithoutHardSwitching() {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -119,11 +129,17 @@ class AmbientFramePolicyTest {
         assertEquals(140L, ambientTransitionMs(0.12f))
         assertEquals(96L, ambientTransitionMs(0.40f))
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertEquals(180L, ambientTransitionMs(0.005f))
+        assertEquals(140L, ambientTransitionMs(0.12f))
+        assertEquals(96L, ambientTransitionMs(0.40f))
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val analyzer = AmbientFrameAnalyzer()
         val dark = IntArray(96 * 54) { 0xff000000.toInt() }
         analyzer.analyze(dark, 96, 54, 0)
         assertEquals(120L, analyzer.transitionMs)
         analyzer.analyze(IntArray(dark.size) { 0xffffffff.toInt() }, 96, 54, 125)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -135,6 +151,8 @@ class AmbientFramePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(96L, analyzer.transitionMs)
         analyzer.analyze(IntArray(dark.size) { 0xffffffff.toInt() }, 96, 54, 250)
         assertEquals(180L, analyzer.transitionMs)
@@ -159,11 +177,14 @@ class AmbientFramePolicyTest {
         assertEquals(expected, analyzer.analyze(nearThresholdBars, width, height, 5000))
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test fun barsRequireThreeDetectionsAndDarkSceneCannotChangeCrop() {
@@ -201,6 +222,7 @@ class AmbientFramePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         // σ=6 spreads a sharp center boundary far enough that nearby pixels blend smoothly.
         val nearBoundaryRed = (blurred[w / 2 - 4] shr 16) and 255
@@ -216,5 +238,10 @@ class AmbientFramePolicyTest {
         val nearBoundaryRed = (blurred[w / 2 - 4] shr 16) and 255
         assertTrue(nearBoundaryRed in 20..200, "expected blended red channel near boundary, got $nearBoundaryRed")
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        // σ=6 spreads a sharp center boundary far enough that nearby pixels blend smoothly.
+        val nearBoundaryRed = (blurred[w / 2 - 4] shr 16) and 255
+        assertTrue(nearBoundaryRed in 20..200, "expected blended red channel near boundary, got $nearBoundaryRed")
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }

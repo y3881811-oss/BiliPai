@@ -26,9 +26,13 @@ import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.layout.BoxWithConstraints
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.foundation.layout.BoxWithConstraints
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -66,19 +70,26 @@ import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.AppSpacingTokens
 import com.android.purebilibili.core.ui.ContainerLevel
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppText
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.AppAdaptiveSplitLayout
 import com.android.purebilibili.core.ui.components.AppEmptyState
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.components.AppTextButton
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.rememberAppBookmarkIcon
 import com.android.purebilibili.core.ui.rememberAppChevronForwardIcon
 import com.android.purebilibili.core.ui.rememberAppFolderIcon
 import com.android.purebilibili.core.util.FormatUtils
+<<<<<<< HEAD
 <<<<<<< HEAD
 import com.android.purebilibili.core.util.responsiveContentWidth
 import com.android.purebilibili.data.model.response.FavFolder
@@ -102,6 +113,8 @@ import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.util.WindowHeightSizeClass
 import com.android.purebilibili.core.util.responsiveContentWidth
 import com.android.purebilibili.data.model.response.FavFolder
@@ -199,7 +212,10 @@ internal fun FavoriteFolderMasterDetailLayout(
     )
 }
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * PiliPlus 式收藏夹卡片列表：视频 Tab 下收藏夹以横卡形式罗列，
  * 每张卡展示封面（16:10）、标题、简介、内容数与公开/私密信息，
@@ -226,10 +242,15 @@ internal fun FavoriteFolderCardList(
     onToggleSelection: (FavFolder) -> Unit = {},
     onStartSelection: (FavFolder) -> Unit = {},
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     activeFolderMediaId: Long? = null,
     compactPane: Boolean = false,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    activeFolderMediaId: Long? = null,
+    compactPane: Boolean = false,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     // 只在列表真正可见时跟踪滚动前沿，避免未挂载时反复回调。
     val coverPrefetchFrontier by remember(listState) {
@@ -252,6 +273,7 @@ internal fun FavoriteFolderCardList(
     if (folders.isEmpty() && subscribedFoldersCount == 0) {
         val message = stringResource(if (searchQuery.isNotBlank()) R.string.w13_no_matching_folders else R.string.w13_no_folders_yet)
 <<<<<<< HEAD
+<<<<<<< HEAD
         Box(
             modifier = modifier
                 .fillMaxSize()
@@ -261,13 +283,18 @@ internal fun FavoriteFolderCardList(
             AppText(text = message, color = AppContentColors.secondaryText())
         }
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         AppEmptyState(
             title = message,
             modifier = modifier
                 .fillMaxSize()
                 .padding(top = padding.calculateTopPadding()),
         )
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         return
     }
 
@@ -275,13 +302,19 @@ internal fun FavoriteFolderCardList(
         state = listState,
         modifier = modifier
 <<<<<<< HEAD
+<<<<<<< HEAD
             .responsiveContentWidth(resolveCommonListSingleColumnMaxWidth())
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .then(
                 if (compactPane) Modifier
                 else Modifier.responsiveContentWidth(resolveCommonListSingleColumnMaxWidth())
             )
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .fillMaxSize(),
         contentPadding = PaddingValues(
             start = AppSpacingTokens.Medium,
@@ -293,15 +326,21 @@ internal fun FavoriteFolderCardList(
     ) {
         items(items = folders, key = { "favorite_folder_${it.id}_${it.fid}" }, contentType = { "favorite_folder" }) { folder ->
 <<<<<<< HEAD
+<<<<<<< HEAD
             FavoriteFolderCard(
                 folder = folder,
                 transitionEnabled = transitionEnabled,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val mediaId = resolveFavoriteFolderMediaId(folder)
             FavoriteFolderCard(
                 folder = folder,
                 transitionEnabled = transitionEnabled && !compactPane,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 onClick = {
                     if (selectionMode) {
                         if (selectionEnabled) onToggleSelection(folder)
@@ -309,12 +348,18 @@ internal fun FavoriteFolderCardList(
                 },
                 selectionMode = selectionMode,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 selected = resolveFavoriteFolderMediaId(folder) in selectedMediaIds,
 =======
                 selected = mediaId in selectedMediaIds,
                 activeInSplitPane = compactPane && activeFolderMediaId != null && mediaId == activeFolderMediaId,
                 compactPane = compactPane,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                selected = mediaId in selectedMediaIds,
+                activeInSplitPane = compactPane && activeFolderMediaId != null && mediaId == activeFolderMediaId,
+                compactPane = compactPane,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 onLongClick = { if (selectionEnabled) onStartSelection(folder) },
             )
         }
@@ -336,10 +381,15 @@ private fun FavoriteFolderCard(
     selectionMode: Boolean,
     selected: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     activeInSplitPane: Boolean,
     compactPane: Boolean,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    activeInSplitPane: Boolean,
+    compactPane: Boolean,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -370,6 +420,7 @@ private fun FavoriteFolderCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -379,18 +430,24 @@ private fun FavoriteFolderCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     val shape = AppShapes.container(ContainerLevel.Card)
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val shape = AppShapes.container(ContainerLevel.Card)
     val activeContainerColor = if (activeInSplitPane) {
         MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.72f)
     } else {
         androidx.compose.ui.graphics.Color.Transparent
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val control = rememberSystemWindowNavigationControl(
         target = if (transitionEnabled && !selectionMode) favoriteFolderDetailKey(folder) else null,
         shape = shape,
         onClick = onClick,
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -436,6 +493,8 @@ private fun FavoriteFolderCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
             .padding(vertical = AppSpacingTokens.ExtraSmall),
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     androidx.compose.foundation.layout.Row(
         modifier = modifier
             .fillMaxWidth()
@@ -452,7 +511,10 @@ private fun FavoriteFolderCard(
                 horizontal = if (compactPane) AppSpacingTokens.Small else AppSpacingTokens.None,
                 vertical = AppSpacingTokens.ExtraSmall,
             ),
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         horizontalArrangement = Arrangement.Start,
     ) {
         AnimatedVisibility(
@@ -489,6 +551,7 @@ private fun FavoriteFolderCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         Box(
             modifier = Modifier
                 .width(150.dp)
@@ -516,12 +579,17 @@ private fun FavoriteFolderCard(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val coverAspectRatio = com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio()
         Box(
             modifier = Modifier
                 .width(if (compactPane) 96.dp else 150.dp)
                 .aspectRatio(coverAspectRatio)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 .clip(AppShapes.mediaCover())
                 .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center,
@@ -531,6 +599,7 @@ private fun FavoriteFolderCard(
                     dimInDarkTheme = true,
                     model = FormatUtils.fixImageUrl(coverUrl),
                     contentDescription = folder.title,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -552,6 +621,9 @@ private fun FavoriteFolderCard(
 =======
                     contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     modifier = Modifier.fillMaxSize(),
                 )
             } else {

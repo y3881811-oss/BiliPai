@@ -97,12 +97,18 @@ internal fun AccountLedgerContent(
                 AppLazyColumn(
                     state = listState,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     modifier = Modifier.widthIn(max = 760.dp).fillMaxSize(),
 =======
                     modifier = Modifier
                         .widthIn(max = com.android.purebilibili.core.ui.AppContentWidthTokens.ReadableArticleMaxWidth)
                         .fillMaxSize(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    modifier = Modifier
+                        .widthIn(max = com.android.purebilibili.core.ui.AppContentWidthTokens.ReadableArticleMaxWidth)
+                        .fillMaxSize(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     contentPadding = PaddingValues(bottom = 24.dp),
                 ) {
                     item(key = "account") {

@@ -174,6 +174,7 @@ internal fun Modifier.predictiveBackBackgroundEffect(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     }.navigationBlurBlend {
 =======
     }.navigationBlurBlend(freezeOpaqueSource = true) {
@@ -181,11 +182,15 @@ internal fun Modifier.predictiveBackBackgroundEffect(
 =======
     }.navigationBlurBlend(freezeOpaqueSource = true) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    }.navigationBlurBlend(freezeOpaqueSource = true) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         resolveQuantizedNavigationBlurBlendFrame(
             progress = progressProvider(),
             density = density,
             motionTier = motionTierProvider(),
             isLightBackground = isLightBackgroundProvider(),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -194,6 +199,9 @@ internal fun Modifier.predictiveBackBackgroundEffect(
 =======
             fineRadiusSteps = true,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            fineRadiusSteps = true,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 }

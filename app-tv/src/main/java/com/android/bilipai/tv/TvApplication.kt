@@ -5,6 +5,7 @@ package com.android.bilipai.tv
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import android.app.Application
 import android.content.Context
 =======
@@ -16,6 +17,8 @@ import android.content.Context
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.app.ActivityManager
 import android.app.Application
 import android.content.Context
@@ -34,6 +37,7 @@ import coil3.size.Size
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -43,11 +47,14 @@ import coil3.size.Size
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.network.CoreNetworkConfig
 import com.android.purebilibili.core.network.NetworkModule
 import com.android.purebilibili.core.network.WbiKeyManager
 import com.android.purebilibili.core.store.TokenManager
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -69,6 +76,9 @@ class TvApplication : Application(), SingletonImageLoader.Factory {
 =======
 class TvApplication : Application(), SingletonImageLoader.Factory {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+class TvApplication : Application(), SingletonImageLoader.Factory {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(TvLocaleHelper.wrapContext(base))
     }
@@ -84,6 +94,7 @@ class TvApplication : Application(), SingletonImageLoader.Factory {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -93,6 +104,8 @@ class TvApplication : Application(), SingletonImageLoader.Factory {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     override fun newImageLoader(context: Context): ImageLoader {
         val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
@@ -124,6 +137,7 @@ class TvApplication : Application(), SingletonImageLoader.Factory {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -133,4 +147,6 @@ class TvApplication : Application(), SingletonImageLoader.Factory {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

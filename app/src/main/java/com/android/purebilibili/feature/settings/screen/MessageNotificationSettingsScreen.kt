@@ -12,6 +12,7 @@ import android.content.Context
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -40,6 +41,10 @@ import android.os.Build
 import android.content.pm.PackageManager
 import android.os.Build
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import android.content.pm.PackageManager
+import android.os.Build
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
@@ -96,6 +101,7 @@ import kotlinx.coroutines.launch
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -120,6 +126,10 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.AppStatusPillBus
 
 private enum class NotificationPermissionRequest {
@@ -152,6 +162,7 @@ fun MessageNotificationSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     var notificationStatusLoaded by remember(context) { mutableStateOf(false) }
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -170,6 +181,9 @@ fun MessageNotificationSettingsScreen(
 =======
     var notificationStatusLoaded by remember(context) { mutableStateOf(false) }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    var notificationStatusLoaded by remember(context) { mutableStateOf(false) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var permissionRequestAttempted by rememberSaveable {
         mutableStateOf(false)
     }
@@ -178,6 +192,7 @@ fun MessageNotificationSettingsScreen(
     }
     var statusMessage by remember { mutableStateOf<String?>(null) }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -205,6 +220,8 @@ fun MessageNotificationSettingsScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun refreshNotificationStatus(): Boolean {
         val (permissionGranted, canPost) = withContext(Dispatchers.IO) {
             val granted = resolveNotificationPermissionGranted(context)
@@ -224,6 +241,7 @@ fun MessageNotificationSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -235,11 +253,14 @@ fun MessageNotificationSettingsScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         return permissionGranted && canPost
     }
 
     fun openNotificationSettings() {
         statusMessage = if (notificationsCanPost) null else context.getString(R.string.notify_open_permission_message)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -295,6 +316,11 @@ fun MessageNotificationSettingsScreen(
     }
 
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        openSystemNotificationSettings(context)
+    }
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun persistAndSync(save: suspend () -> Unit) {
         try {
             statusMessage = null
@@ -321,6 +347,7 @@ fun MessageNotificationSettingsScreen(
     ) { granted ->
         permissionRequestAttempted = true
         val request = pendingPermissionRequest
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -368,6 +395,8 @@ fun MessageNotificationSettingsScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         scope.launch {
             val usable = refreshNotificationStatus()
             pendingPermissionRequest = null
@@ -401,6 +430,7 @@ fun MessageNotificationSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -412,10 +442,13 @@ fun MessageNotificationSettingsScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
     fun requestNotificationPermission(request: NotificationPermissionRequest) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -444,12 +477,16 @@ fun MessageNotificationSettingsScreen(
 =======
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         pendingPermissionRequest = request
         permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
     LaunchedEffect(context) {
         com.android.purebilibili.core.util.AnalyticsHelper.logScreenView("MessageNotificationSettingsScreen")
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -469,10 +506,13 @@ fun MessageNotificationSettingsScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     DisposableEffect(lifecycleOwner, context) {
         val observer = LifecycleEventObserver { _, event ->
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -493,11 +533,14 @@ fun MessageNotificationSettingsScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (event == Lifecycle.Event.ON_RESUME && pendingPermissionRequest == null) {
                 scope.launch {
                     refreshNotificationStatus()
                     persistAndSync {}
                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -514,6 +557,8 @@ fun MessageNotificationSettingsScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -527,6 +572,7 @@ fun MessageNotificationSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         !notificationStatusLoaded -> context.getString(R.string.w16a_processing_dots)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -545,6 +591,9 @@ fun MessageNotificationSettingsScreen(
 =======
         !notificationStatusLoaded -> context.getString(R.string.w16a_processing_dots)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        !notificationStatusLoaded -> context.getString(R.string.w16a_processing_dots)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         !notificationPermissionGranted && permissionRequestAttempted -> context.getString(R.string.notify_permission_off_open_settings)
         !notificationPermissionGranted -> context.getString(R.string.notify_permission_off)
         !notificationsCanPost -> context.getString(R.string.notify_system_off_open_settings)
@@ -557,6 +606,7 @@ fun MessageNotificationSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         !notificationStatusLoaded -> context.getString(R.string.notify_master_subtitle)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -575,6 +625,9 @@ fun MessageNotificationSettingsScreen(
 =======
         !notificationStatusLoaded -> context.getString(R.string.notify_master_subtitle)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        !notificationStatusLoaded -> context.getString(R.string.notify_master_subtitle)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         !notificationPermissionGranted -> context.getString(R.string.notify_master_subtitle_permission)
         !notificationsCanPost -> context.getString(R.string.notify_master_subtitle_channels)
         else -> context.getString(R.string.notify_master_subtitle)
@@ -626,6 +679,7 @@ fun MessageNotificationSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         enabled = notificationStatusLoaded && pendingPermissionRequest == null,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -644,6 +698,9 @@ fun MessageNotificationSettingsScreen(
 =======
                         enabled = notificationStatusLoaded && pendingPermissionRequest == null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        enabled = notificationStatusLoaded && pendingPermissionRequest == null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         onCheckedChange = { enabled ->
                             if (!enabled) {
                                 scope.launch {
@@ -679,6 +736,7 @@ fun MessageNotificationSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         icon = rememberSettingsSemanticIcon(SettingsIconRole.MESSAGE_NOTIFICATION),
 =======
                         icon = rememberSettingsSemanticIcon(SettingsIconRole.FOREGROUND_NOTIFICATION),
@@ -698,6 +756,9 @@ fun MessageNotificationSettingsScreen(
 =======
                         icon = rememberSettingsSemanticIcon(SettingsIconRole.FOREGROUND_NOTIFICATION),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        icon = rememberSettingsSemanticIcon(SettingsIconRole.FOREGROUND_NOTIFICATION),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         title = com.android.purebilibili.feature.settings.settingItemTitle("notification.foreground_toast_enabled"),
                         subtitle = context.getString(R.string.notify_foreground_toast_summary),
                         checked = settings.foregroundToastEnabled,
@@ -896,6 +957,7 @@ fun MessageNotificationSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         enabled = settings.enabled,
 =======
                         enabled = settings.enabled || settings.residentEnabled,
@@ -915,6 +977,9 @@ fun MessageNotificationSettingsScreen(
 =======
                         enabled = settings.enabled || settings.residentEnabled,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        enabled = settings.enabled || settings.residentEnabled,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         onCheckedChange = { enabled ->
                             if (!enabled) {
                                 scope.launch {
@@ -931,6 +996,7 @@ fun MessageNotificationSettingsScreen(
                                     context,
                                     context.getString(R.string.notify_permission_setup_status),
                                 )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -958,6 +1024,9 @@ fun MessageNotificationSettingsScreen(
 =======
                                 openNotificationSettings()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                openNotificationSettings()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             } else {
                                 scope.launch {
                                     persistAndSync {
@@ -975,6 +1044,7 @@ fun MessageNotificationSettingsScreen(
             AppPreferenceSectionTitle(context.getString(R.string.notify_section_remote_push))
             SettingsCardGroup {
                 SettingsItemAnchor("notification.custom_push") {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1001,6 +1071,8 @@ fun MessageNotificationSettingsScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     SettingsNavigationContainerOrigin(
                         target = com.android.purebilibili.navigation3.BiliPaiNavKey.CustomPushSettings,
                         first = true,
@@ -1025,6 +1097,7 @@ fun MessageNotificationSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1034,6 +1107,8 @@ fun MessageNotificationSettingsScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
             }
 

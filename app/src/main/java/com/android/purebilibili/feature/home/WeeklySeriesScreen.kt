@@ -56,6 +56,7 @@ import com.android.purebilibili.feature.home.components.cards.ElegantVideoCard
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -71,6 +72,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @Composable
 internal fun WeeklySeriesScreen(
@@ -126,6 +130,7 @@ private fun WeeklySeriesContent(
     // Keep one content source through loading/period changes. It never records the header itself.
     val chromeSource = if (progressiveRequested || themeConfig.liquidGlassEnabled) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         rememberChromeBackdropSource()
     } else null
     val chromeBackdrop = chromeSource?.takeIf { it.isReady }?.backdrop
@@ -134,6 +139,11 @@ private fun WeeklySeriesContent(
     } else null
     val chromeBackdrop = chromeSource?.takeIf { it.canDrawTopChrome }?.backdrop
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        rememberChromeBackdropSource(progressiveTopBlur = progressiveRequested)
+    } else null
+    val chromeBackdrop = chromeSource?.takeIf { it.canDrawTopChrome }?.backdrop
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val progressiveActive = progressiveRequested && chromeBackdrop != null
     val fadeActive = themeConfig.progressiveTopFadeEnabled && !themeConfig.headerBlurEnabled
     val chromeActive = hazeActive || progressiveActive || fadeActive
@@ -142,10 +152,15 @@ private fun WeeklySeriesContent(
 
     AppScaffold(
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         topBarBlurHandledExternally = true,
         topBarIconBackdropSource = chromeSource,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        topBarBlurHandledExternally = true,
+        topBarIconBackdropSource = chromeSource,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         modifier = modifier,
         containerColor = pageColor,
         topBar = {
@@ -223,7 +238,10 @@ private fun WeeklySeriesContent(
                 ((contentWidth.value - totalSpacing) / gridColumns.coerceAtLeast(1)).coerceAtLeast(120f)
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val weeklyCoverDensity = androidx.compose.ui.platform.LocalDensity.current.density
             val weeklyCoverRequestSpec = remember(weeklyCardWidthDp, weeklyCoverDensity, cardLayout.coverAspectRatio) {
                 resolveHomeCoverRequestSpec(
@@ -233,7 +251,10 @@ private fun WeeklySeriesContent(
                     coverAspectRatio = cardLayout.coverAspectRatio,
                 )
             }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val weeklyCardStyleConfig = remember(
                 cardLayout,
                 homeSettings.compactVideoStatsOnCover,
@@ -245,9 +266,13 @@ private fun WeeklySeriesContent(
                 weeklyCardWidthDp,
                 homeSettings.singleColumnCardStyle,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 weeklyCoverRequestSpec,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                weeklyCoverRequestSpec,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ) {
                 com.android.purebilibili.feature.home.components.cards.VideoCardStyleConfig(
                     animationEnabled = false,
@@ -258,6 +283,7 @@ private fun WeeklySeriesContent(
                     showUpAvatar = homeSettings.showHomeUpAvatars,
                     homeDurationStyle = homeSettings.homeDurationStyle,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     coverRequestSpec = weeklyCoverRequestSpec,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
@@ -267,6 +293,15 @@ private fun WeeklySeriesContent(
                     titleMaxLines = cardLayout.titleMaxLines,
                     compactCornerFooter = true,
                     bottomAlignedMetadata = alignRows,
+=======
+                    coverRequestSpec = weeklyCoverRequestSpec,
+                    coverAspectRatio = cardLayout.coverAspectRatio,
+                    compactMetadata = cardLayout.compactMetadata,
+                    titleMinLines = if (alignRows) cardLayout.titleMaxLines else cardLayout.titleMinLines,
+                    titleMaxLines = cardLayout.titleMaxLines,
+                    compactCornerFooter = true,
+                    bottomAlignedMetadata = false,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     singleColumn = useHorizontalSingleColumnCard(
                         gridColumns,
                         homeSettings.singleColumnCardStyle,
@@ -303,7 +338,10 @@ private fun WeeklySeriesContent(
                     val videoKeys = com.android.purebilibili.feature.list.resolveCommonListRenderKeys(state.videos.map { video ->
                         "${video.bvid.ifBlank { video.id.toString() }}:${video.cid}"
                     })
+<<<<<<< HEAD
                     val alignedRows = if (alignRows) resolveHomeFeedAlignedRows(state.videos.size, gridColumns) else emptyList()
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     if (state.label.isNotBlank() || state.subject.isNotBlank()) {
                         item(key = "weekly_description", contentType = "weekly_description", span = { GridItemSpan(maxLineSpan) }) {
                             AppText(
@@ -340,6 +378,7 @@ private fun WeeklySeriesContent(
                             onClick = { _, _ -> onVideoClick(video) },
                         )
                     }
+<<<<<<< HEAD
                     if (!alignRows) {
                         itemsIndexed(state.videos, key = { index, _ -> videoKeys[index] }, contentType = { _, _ -> "weekly_video" }) { index, _ -> renderCard(index, Modifier) }
                     } else {
@@ -356,6 +395,9 @@ private fun WeeklySeriesContent(
                             }
                         }
                     }
+=======
+                    itemsIndexed(state.videos, key = { index, _ -> videoKeys[index] }, contentType = { _, _ -> "weekly_video" }) { index, _ -> renderCard(index, Modifier) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
             }
         }
@@ -391,6 +433,7 @@ private fun WeeklySeriesContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppTextButton(onClick = { showPeriods = false }) { AppText(stringResource(R.string.w8h_close)) } }
 =======
             confirmButton = { AppDialogAction(onClick = { showPeriods = false }) { AppText(stringResource(R.string.w8h_close)) } }
@@ -407,6 +450,9 @@ private fun WeeklySeriesContent(
 =======
             confirmButton = { AppDialogAction(onClick = { showPeriods = false }) { AppText(stringResource(R.string.w8h_close)) } }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            confirmButton = { AppDialogAction(onClick = { showPeriods = false }) { AppText(stringResource(R.string.w8h_close)) } }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 }

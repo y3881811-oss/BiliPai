@@ -18,6 +18,7 @@ const slotAccents: Record<BpxSlotId, { fg: string; bg: string }> = {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
   'action.menu': { fg: '#6366f1', bg: 'rgba(99, 102, 241, 0.13)' },
   'comment.composer': { fg: '#10b981', bg: 'rgba(16, 185, 129, 0.13)' },
@@ -34,6 +35,10 @@ const slotAccents: Record<BpxSlotId, { fg: string; bg: string }> = {
   'action.menu': { fg: '#6366f1', bg: 'rgba(99, 102, 241, 0.13)' },
   'comment.composer': { fg: '#10b981', bg: 'rgba(16, 185, 129, 0.13)' },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+  'action.menu': { fg: '#6366f1', bg: 'rgba(99, 102, 241, 0.13)' },
+  'comment.composer': { fg: '#10b981', bg: 'rgba(16, 185, 129, 0.13)' },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
   'feed.pipe': { fg: '#e05288', bg: 'rgba(224, 82, 136, 0.13)' },
   'detail.companion': { fg: '#6366f1', bg: 'rgba(99, 102, 241, 0.13)' },
   'player.track': { fg: '#0ea5e9', bg: 'rgba(14, 165, 233, 0.13)' },

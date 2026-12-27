@@ -17,6 +17,7 @@ import com.android.purebilibili.R
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -32,6 +33,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * 举报原因选择对话框。
@@ -83,6 +87,7 @@ fun ReportReasonDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss) {
 =======
             AppDialogAction(onClick = onDismiss) {
@@ -99,6 +104,9 @@ fun ReportReasonDialog(
 =======
             AppDialogAction(onClick = onDismiss) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            AppDialogAction(onClick = onDismiss) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 AppText(stringResource(R.string.w10v_cancel))
             }
         }

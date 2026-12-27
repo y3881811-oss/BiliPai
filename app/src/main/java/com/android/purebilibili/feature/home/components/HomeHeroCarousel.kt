@@ -5,6 +5,7 @@ package com.android.purebilibili.feature.home.components
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -14,6 +15,9 @@ import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
 =======
 import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.transition.videoCardSourceAnchor
 import coil3.request.crossfade
 
@@ -447,6 +451,7 @@ private fun HomeHeroCarouselCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 clickNs = sourceInteraction.clickTimeNs(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -462,6 +467,9 @@ private fun HomeHeroCarouselCard(
 =======
                 clickNs = sourceInteraction.clickTimeNs(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                clickNs = sourceInteraction.clickTimeNs(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 bvid = video.bvid,
                 sourceRoute = sourceRoute,
                 bounds = bounds,
@@ -649,6 +657,7 @@ private fun HomeHeroCarouselCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 com.android.purebilibili.core.ui.components.VideoStatusBadges(
 =======
                 FeedVideoStatusBadges(
@@ -662,6 +671,10 @@ private fun HomeHeroCarouselCard(
                 FeedVideoStatusBadges(
                     bvid = video.bvid,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                FeedVideoStatusBadges(
+                    bvid = video.bvid,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     labels = video.statusLabels,
                     modifier = Modifier
                         .align(Alignment.TopEnd)

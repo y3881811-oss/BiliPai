@@ -9,6 +9,7 @@ import com.android.purebilibili.core.ui.components.AppIcon
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.AppSegmentOption
 import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.components.AppTextButton
@@ -21,10 +22,13 @@ import com.android.purebilibili.core.ui.components.AppTextButton
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.rememberPlatformIcon
 import com.android.purebilibili.core.ui.components.appActionClickable
 import com.android.purebilibili.core.ui.components.AppSegmentOption
 import com.android.purebilibili.core.ui.components.AppText
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -38,11 +42,14 @@ import com.android.purebilibili.core.ui.components.AppText
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.AppThemeAdaptiveTabRow
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material.icons.Icons
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -75,11 +82,17 @@ import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.rounded.Whatshot
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.rounded.Whatshot
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import com.android.purebilibili.core.ui.components.AppIconButton
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -100,6 +113,9 @@ import androidx.compose.ui.semantics.Role
 =======
 import androidx.compose.ui.semantics.Role
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.semantics.Role
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -268,6 +284,7 @@ fun CommentSortHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         imageVector = Icons.Outlined.Search,
 =======
                         imageVector = rememberPlatformIcon(Icons.Outlined.Search),
@@ -284,12 +301,16 @@ fun CommentSortHeader(
 =======
                         imageVector = rememberPlatformIcon(Icons.Outlined.Search),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        imageVector = rememberPlatformIcon(Icons.Outlined.Search),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         contentDescription = stringResource(R.string.w10v_search_comments),
                         modifier = Modifier.size(18.dp),
                         tint = AppContentColors.secondaryText(),
                     )
                 }
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -305,6 +326,8 @@ fun CommentSortHeader(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (!liquidGlassEnabled) {
                 Row(
                     modifier = Modifier
@@ -341,6 +364,7 @@ fun CommentSortHeader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -350,6 +374,8 @@ fun CommentSortHeader(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val sortOptions = remember(sortModes) {
                     sortModes.map { AppSegmentOption(it, it.label) }
                 }
@@ -358,6 +384,7 @@ fun CommentSortHeader(
                     contentAlignment = Alignment.CenterStart,
                 ) {
                     AppThemeAdaptiveTabRow(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -380,6 +407,9 @@ fun CommentSortHeader(
 =======
                         liquidGlassAdaptIndicatorToLabel = false,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        liquidGlassAdaptIndicatorToLabel = false,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         role = com.android.purebilibili.core.ui.components.AppTabRowRole.FILTER,
                         options = sortOptions,
                         selectedValue = sortMode,
@@ -389,6 +419,7 @@ fun CommentSortHeader(
                         indicatorHeight = spec.indicatorHeightDp.dp,
                         labelFontSize = com.android.purebilibili.core.ui.appTabLabelFontSize(),
                         compactMiuixWhenTwoOptions = true,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -411,10 +442,14 @@ fun CommentSortHeader(
 =======
                         forceEqualWidth = true,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        forceEqualWidth = true,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         dragSelectionEnabled = true,
                         tapPressRefractionEnabled = false,
                     )
                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -446,6 +481,8 @@ fun CommentSortHeader(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }

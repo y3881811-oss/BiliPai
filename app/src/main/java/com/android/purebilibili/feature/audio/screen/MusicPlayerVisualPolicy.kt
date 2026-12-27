@@ -69,8 +69,14 @@ internal fun resolveRepeatModeAfterToggle(mode: PlayMode): PlayMode =
 internal fun resolveMusicLyricsBlurEnabled(
     sdkInt: Int,
     effectsEnabled: Boolean,
+<<<<<<< HEAD
     reduceMotion: Boolean
 ): Boolean = sdkInt >= 31 && effectsEnabled && !reduceMotion
+=======
+    reduceMotion: Boolean,
+    lowBlurBudgetForced: Boolean = false,
+): Boolean = sdkInt >= 31 && effectsEnabled && !reduceMotion && !lowBlurBudgetForced
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal fun resolveMusicLyricFocusStyle(
     lineIndex: Int,

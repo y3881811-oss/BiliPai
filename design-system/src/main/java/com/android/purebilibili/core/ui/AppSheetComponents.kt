@@ -1,16 +1,25 @@
 package com.android.purebilibili.core.ui
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassContour
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.GlassContour
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+<<<<<<< HEAD
+=======
+import androidx.compose.animation.core.Animatable
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
@@ -21,8 +30,11 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.imePadding
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.imePadding
@@ -30,7 +42,10 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -57,6 +72,7 @@ import androidx.compose.material3.Surface
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material3.rememberModalBottomSheetState
 =======
 import androidx.compose.material3.rememberBottomSheetState
@@ -76,6 +92,9 @@ import androidx.compose.material3.rememberBottomSheetState
 =======
 import androidx.compose.material3.rememberBottomSheetState
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.material3.rememberBottomSheetState
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -110,6 +129,10 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.NavigationEventTransitionState
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.navigationevent.compose.NavigationBackHandler
+<<<<<<< HEAD
+=======
+import androidx.navigationevent.compose.NavigationEventState
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.navigationevent.compose.rememberNavigationEventState
 import androidx.navigationevent.findViewTreeNavigationEventDispatcherOwner
 import com.android.purebilibili.core.theme.AppUiStyle
@@ -120,6 +143,10 @@ import top.yukonga.miuix.kmp.window.WindowDialog
 import top.yukonga.miuix.kmp.layout.BottomSheetDefaults as MiuixBottomSheetDefaults
 import com.android.purebilibili.core.ui.motion.AppMotionTokens
 import kotlinx.coroutines.flow.collect
+<<<<<<< HEAD
+=======
+import kotlinx.coroutines.flow.collectLatest
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.launch
 
 data class AdaptiveBottomSheetVisualSpec(
@@ -137,9 +164,13 @@ enum class AppModalPresentation {
 private fun Shape.miuixWindowCornerRadius(density: Density, centered: Boolean): Dp? = when (this) {
     is MiuixContainerShape -> radius
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     is GlassContour -> source.miuixWindowCornerRadius(density, centered)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    is GlassContour -> source.miuixWindowCornerRadius(density, centered)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     is RoundedCornerShape -> {
         if (topStart != topEnd || (centered && (bottomStart != topStart || bottomEnd != topStart))) {
             null
@@ -313,6 +344,7 @@ private fun AppModalSheetWindowNavigationScope(content: @Composable () -> Unit) 
 
 @Composable
 private fun appModalSheetBackModifier(
+<<<<<<< HEAD
     transitionState: NavigationEventTransitionState,
     enabled: Boolean,
 ): Modifier {
@@ -326,6 +358,35 @@ private fun appModalSheetBackModifier(
         animationSpec = if (transition != null || reducedMotion) snap() else spring(dampingRatio = 0.85f, stiffness = 500f),
         label = "bottom_sheet_predictive_back",
     )
+=======
+    backState: NavigationEventState<*>,
+    enabled: Boolean,
+): Modifier {
+    val reducedMotion = LocalSystemReduceMotion.current || !LocalComponentMotionEnabled.current ||
+        !LocalPredictiveBackGestureEnabled.current
+    val latestEnabled = rememberUpdatedState(enabled)
+    val latestReduced = rememberUpdatedState(reducedMotion)
+    val backProgress = remember(backState) { Animatable(0f) }
+    LaunchedEffect(backState) {
+        snapshotFlow { backState.transitionState }.collectLatest { state ->
+            val transition = state as? NavigationEventTransitionState.InProgress
+            val active = latestEnabled.value && !latestReduced.value && transition != null &&
+                transition.direction == NavigationEventTransitionState.TRANSITIONING_BACK
+            if (active) {
+                backProgress.snapTo(transition.latestEvent.progress.coerceIn(0f, 1f))
+            } else if (backProgress.value != 0f) {
+                if (latestReduced.value) {
+                    backProgress.snapTo(0f)
+                } else {
+                    backProgress.animateTo(
+                        targetValue = 0f,
+                        animationSpec = spring(dampingRatio = 0.85f, stiffness = 500f),
+                    )
+                }
+            }
+        }
+    }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     return Modifier.graphicsLayer {
         // 预测性返回：锚定底部中心轻微收窄并下沉，跟手且不触发重组。
         val progress = backProgress.value
@@ -411,6 +472,7 @@ fun AppModalBottomSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
 =======
 =======
@@ -423,10 +485,13 @@ fun AppModalBottomSheet(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     sheetState: SheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     ),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -443,6 +508,8 @@ fun AppModalBottomSheet(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     shape: Shape? = null,
     containerColor: Color = MaterialTheme.colorScheme.surface,
     contentColor: Color = AppContentColors.primaryText(),
@@ -523,12 +590,18 @@ fun AppModalBottomSheet(
                 ),
             ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val hostSystemBars = syncModalDialogSystemBarsWithHost()
                 val sideSheetInsets = WindowInsets.displayCutout
                     .union(if (hostSystemBars.statusBarsHidden) WindowInsets(0, 0, 0, 0) else WindowInsets.statusBars)
                     .union(if (hostSystemBars.navigationBarsHidden) WindowInsets(0, 0, 0, 0) else WindowInsets.navigationBars)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 AppPopupWindowHost(enableWindowMaterial = LocalAppThemeConfig.current.liquidGlassEnabled) {
                     AppModalSheetNavigationHost(
                         dismissOnBackPress = dismissOnBackPress,
@@ -559,20 +632,28 @@ fun AppModalBottomSheet(
                             HingeSafeOverlayHost(
                                 regionProvider = hingeSafeRegions,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 modifier = Modifier.fillMaxSize().safeDrawingPadding().imePadding().padding(8.dp),
 =======
                                 modifier = Modifier.fillMaxSize().windowInsetsPadding(sideSheetInsets).imePadding().padding(8.dp),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                modifier = Modifier.fillMaxSize().windowInsetsPadding(sideSheetInsets).imePadding().padding(8.dp),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 alignment = Alignment.CenterEnd,
                                 onDismissRequest = onDismissRequest,
                             ) { panel() }
                         } else {
                             Box(
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 Modifier.fillMaxSize().safeDrawingPadding().imePadding().padding(8.dp),
 =======
                                 Modifier.fillMaxSize().windowInsetsPadding(sideSheetInsets).imePadding().padding(8.dp),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                Modifier.fillMaxSize().windowInsetsPadding(sideSheetInsets).imePadding().padding(8.dp),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 contentAlignment = Alignment.CenterEnd,
                             ) {
                                 Box(Modifier.matchParentSize().pointerInput(onDismissRequest) {
@@ -595,18 +676,24 @@ fun AppModalBottomSheet(
                 onDismissFinished = finishDismiss,
                 modifier = modifier,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 shape = shape ?: when {
                     nativeMiuix -> AppShapes.topRounded(MiuixBottomSheetDefaults.cornerRadius)
                     miuix -> RoundedCornerShape(28.dp)
                     else -> BottomSheetDefaults.ExpandedShape
                 },
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 shape = (shape ?: when {
                     nativeMiuix -> AppShapes.topRounded(MiuixBottomSheetDefaults.cornerRadius)
                     miuix -> RoundedCornerShape(28.dp)
                     else -> BottomSheetDefaults.ExpandedShape
                 }).withGlassCorners(glassWindowMaterial),
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 containerColor = windowColor,
                 contentColor = contentColor,
                 scrimColor = scrimColor,
@@ -641,9 +728,13 @@ fun AppModalBottomSheet(
             val centeredBackModifier = Modifier.appDialogBackMotion(state = centeredBack) { centeredBack.progress }
             val body: @Composable () -> Unit = {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 syncModalDialogSystemBarsWithHost()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                syncModalDialogSystemBarsWithHost()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val blurMotionModifier = if (centered) {
                     AppDialogPredictiveBackHandler(
                         state = centeredBack,
@@ -878,6 +969,7 @@ fun AppModalBottomSheet(
         // 关闭全局预览时接管原生返回进度，提交仍走原生 hide，不改变拖动收起行为。
         val windowHandlesBack = useWindowPredictiveBack || !LocalPredictiveBackGestureEnabled.current
         val windowBackModifier = if (windowHandlesBack) {
+<<<<<<< HEAD
             appModalSheetBackModifier(windowBackState.transitionState, dismissOnBackPress)
         } else Modifier
         val dismissScope = rememberCoroutineScope()
@@ -888,12 +980,20 @@ fun AppModalBottomSheet(
             BottomSheetDefaults.ExpandedShape
         }
 =======
+=======
+            appModalSheetBackModifier(windowBackState, dismissOnBackPress)
+        } else Modifier
+        val dismissScope = rememberCoroutineScope()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val materialSheetShape = (shape ?: if (miuix) {
             AppShapes.topRounded(MiuixBottomSheetDefaults.cornerRadius)
         } else {
             BottomSheetDefaults.ExpandedShape
         }).withGlassCorners(glassWindowMaterial)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         ModalBottomSheet(
             onDismissRequest = finishDismiss,
             modifier = modifier.then(windowBackModifier),
@@ -912,9 +1012,13 @@ fun AppModalBottomSheet(
             contentWindowInsets = { windowInsets },
         ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             syncModalDialogSystemBarsWithHost()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            syncModalDialogSystemBarsWithHost()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (windowHandlesBack) {
                 // 分享入口将事件绑定到弹窗窗口，避免继承页面 dispatcher 后丢失手势进度。
                 // 完成后仍走原生 hide；取消时只还原面板形变，不关闭分享或下层页面。
@@ -1049,14 +1153,20 @@ fun AppBottomSheetDragHandle() {
                 .width(36.dp)
                 .height(5.dp)
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .clip(RoundedCornerShape(50))
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 .clip(
                     RoundedCornerShape(50).withGlassCorners(
                         LocalAppPopupWindowMaterialEnabled.current && LocalAppThemeConfig.current.liquidGlassEnabled,
                     )
                 )
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 .background(MaterialTheme.colorScheme.outlineVariant)
         )
     }

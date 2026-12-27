@@ -10,10 +10,14 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.shape.CircleShape
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -43,6 +47,7 @@ internal fun AppGlassBadge(
             modifier = modifier
                 .size(8.dp)
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .clip(CircleShape)
                 .background(containerColor)
                 .border(0.6.dp, rimColor, CircleShape),
@@ -51,6 +56,11 @@ internal fun AppGlassBadge(
                 .background(containerColor)
                 .border(0.6.dp, rimColor, GlassCapsuleShape),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                .clip(GlassCapsuleShape)
+                .background(containerColor)
+                .border(0.6.dp, rimColor, GlassCapsuleShape),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
         return
     }
@@ -62,6 +72,7 @@ internal fun AppGlassBadge(
                 modifier = modifier
                     .defaultMinSize(minWidth = 18.dp, minHeight = 18.dp)
 <<<<<<< HEAD
+<<<<<<< HEAD
                     .clip(CircleShape)
                     .background(containerColor)
                     .border(0.6.dp, rimColor, CircleShape)
@@ -70,6 +81,11 @@ internal fun AppGlassBadge(
                     .background(containerColor)
                     .border(0.6.dp, rimColor, GlassCapsuleShape)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    .clip(GlassCapsuleShape)
+                    .background(containerColor)
+                    .border(0.6.dp, rimColor, GlassCapsuleShape)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     .padding(horizontal = 5.dp, vertical = 1.dp),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,

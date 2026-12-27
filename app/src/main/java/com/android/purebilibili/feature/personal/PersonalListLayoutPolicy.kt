@@ -62,6 +62,7 @@ internal fun resolvePersonalListItemWidthDp(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun resolvePersonalMediaCardMinHeightDp(fontScale: Float): Float =
     com.android.purebilibili.feature.home.components.cards.resolveHorizontalVideoCardMinimumHeightDp(fontScale)
 =======
@@ -73,6 +74,8 @@ internal fun resolvePersonalMediaCardMinHeightDp(fontScale: Float): Float =
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolvePersonalMediaCardMinHeightDp(
     fontScale: Float,
     coverAspectRatio: Float = PERSONAL_LIST_HORIZONTAL_COVER_ASPECT_RATIO,
@@ -81,6 +84,7 @@ internal fun resolvePersonalMediaCardMinHeightDp(
         fontScale = fontScale,
         coverAspectRatio = coverAspectRatio,
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -94,3 +98,5 @@ internal fun resolvePersonalMediaCardMinHeightDp(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

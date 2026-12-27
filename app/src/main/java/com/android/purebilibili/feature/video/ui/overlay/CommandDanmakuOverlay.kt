@@ -132,6 +132,7 @@ internal fun CommandDanmakuOverlay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     modifier: Modifier = Modifier,
 ) {
     if (!visible || items.isEmpty()) return
@@ -144,10 +145,13 @@ internal fun CommandDanmakuOverlay(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     renderingPaused: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     if (!visible || renderingPaused || items.isEmpty()) return
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -161,6 +165,8 @@ internal fun CommandDanmakuOverlay(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val placementHeightPx = (viewport.heightPx - bottomInsetPx.coerceAtLeast(0)).coerceAtLeast(0)
     if (placementHeightPx == 0) return
     val position = key(player, state) {

@@ -35,6 +35,7 @@ internal class VideoCardPixelOwner(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val clickNs: Long = System.nanoTime(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -50,6 +51,9 @@ internal class VideoCardPixelOwner(
 =======
     val clickNs: Long = System.nanoTime(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val clickNs: Long = System.nanoTime(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     // 每次点击独立等待详情首轮挂载；恢复来源元数据不能替新会话放行。
     var entryWorkReleased by mutableStateOf(false)
@@ -102,6 +106,7 @@ object CardPositionManager {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     ): Boolean = nowMillis - lastNavigationGrantedMillis <= debounceWindowMillis
 =======
 =======
@@ -112,10 +117,13 @@ object CardPositionManager {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ): Boolean {
         val elapsed = nowMillis - lastNavigationGrantedMillis
         return elapsed in 0L..debounceWindowMillis
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -129,6 +137,8 @@ object CardPositionManager {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     
     /**
@@ -336,6 +346,7 @@ object CardPositionManager {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         clickNs: Long = System.nanoTime(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -351,6 +362,9 @@ object CardPositionManager {
 =======
         clickNs: Long = System.nanoTime(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        clickNs: Long = System.nanoTime(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         recordCardPosition(
             bounds = bounds,
@@ -375,6 +389,7 @@ object CardPositionManager {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             VideoCardPixelOwner(it, sourceInstanceId)
 =======
             VideoCardPixelOwner(it, sourceInstanceId, clickNs)
@@ -391,6 +406,9 @@ object CardPositionManager {
 =======
             VideoCardPixelOwner(it, sourceInstanceId, clickNs)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            VideoCardPixelOwner(it, sourceInstanceId, clickNs)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         activeVideoSourceOwner = lastClickedVideoPixelOwner
         lastClickedVideoSourceCornerDp = sourceCornerDp?.coerceAtLeast(0)

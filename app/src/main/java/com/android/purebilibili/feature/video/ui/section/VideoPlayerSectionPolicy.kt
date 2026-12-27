@@ -22,12 +22,16 @@ import com.android.purebilibili.core.util.AppFoldableDisplayRole
 import com.android.purebilibili.core.util.shouldUsePhonePlayerOrientation
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.playback.next.episodesInPublishOrder
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 import com.android.purebilibili.feature.video.playback.next.episodesInPublishOrder
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.feature.video.playback.next.episodesInPublishOrder
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.video.playback.session.PlaybackSeekSessionState
 import com.android.purebilibili.feature.video.playback.session.shouldUsePlaybackSeekSessionPosition
 import kotlin.math.abs
@@ -45,6 +49,7 @@ internal fun resolvePlayerInteractionIdentity(
     return "${effectiveBvid}_${playbackCid?.coerceAtLeast(0L) ?: 0L}"
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 enum class VideoGestureMode { None, Brightness, Volume, Seek, SwipeToFullscreen }
@@ -68,6 +73,11 @@ enum class VideoGestureMode { None, Brightness, Volume, Seek, SwipeToFullscreen,
 
 private const val PLAYBACK_STALL_LOG_THRESHOLD_MS = 700L
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+enum class VideoGestureMode { None, Brightness, Volume, Seek, SwipeToFullscreen, SwipeSwitchEpisode }
+
+private const val PLAYBACK_STALL_LOG_THRESHOLD_MS = 700L
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal enum class OpeningCoverLoad {
     Loading, Decoded, Failed;
@@ -82,6 +92,7 @@ internal enum class OpeningCoverLoad {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -91,6 +102,8 @@ internal enum class OpeningCoverLoad {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private const val VIDEO_PLAYER_COVER_FADE_ENTER_DURATION_MILLIS = 200
 // 封面退出时长不再固定：由 surface 淡入时长派生，保证两者同一条时间轴（见
 // resolveVideoPlayerCoverMotionSpec）。历史上这里是 300ms，比 surface 的 140ms 慢，
@@ -216,6 +229,7 @@ internal fun shouldKeepVideoPlaybackAwake(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (!playWhenReady) return false
     if (playbackState == Player.STATE_ENDED || playbackState == Player.STATE_IDLE) return false
     return isPlaying || playbackState == Player.STATE_BUFFERING || playbackState == Player.STATE_READY
@@ -244,6 +258,11 @@ internal fun shouldKeepVideoPlaybackAwake(
     return playWhenReady && (playbackState == Player.STATE_BUFFERING ||
         (playbackState == Player.STATE_READY && isPlaying))
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    // READY 仍可能因音频焦点等原因被抑制，此时 playWhenReady 只表示恢复意图。
+    return playWhenReady && (playbackState == Player.STATE_BUFFERING ||
+        (playbackState == Player.STATE_READY && isPlaying))
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 
@@ -367,11 +386,14 @@ internal fun resolveLongPressSpeedStartDecision(
             currentPlaybackParameters
         },
 <<<<<<< HEAD
+<<<<<<< HEAD
         targetPlaybackParameters = resolveLongPressPlaybackParameters(
             requestedSpeed = requestedSpeed,
             currentAudioQuality = currentAudioQuality
         ),
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         targetPlaybackParameters = if (longPressSpeedLocked) {
             resolveLongPressPlaybackParameters(
                 requestedSpeed = currentPlaybackParameters.speed,
@@ -383,7 +405,10 @@ internal fun resolveLongPressSpeedStartDecision(
                 currentAudioQuality = currentAudioQuality
             )
         },
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         clearExistingLock = false
     )
 }
@@ -458,6 +483,7 @@ fun resolveSystemStreamVolumeFromGesture(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -467,6 +493,8 @@ fun resolveSystemStreamVolumeFromGesture(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * Incremental vertical drag level update clamped to 0..1 on every frame so brightness/volume
  * starts without a post-slop jump and reverses immediately at 0% / 100% with no dead zone.
@@ -521,6 +549,7 @@ internal fun shouldApplyGestureBrightnessUpdate(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -530,6 +559,8 @@ internal fun shouldApplyGestureBrightnessUpdate(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun shouldTriggerPinchExitFullscreen(
     isFullscreen: Boolean,
     isScreenLocked: Boolean,
@@ -608,9 +639,13 @@ internal fun shouldUnlockLockedLongPressSpeedFromRightDownDrag(
     longPressSpeedLocked: Boolean,
     isLongPressing: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     lockedAtGestureStart: Boolean,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    lockedAtGestureStart: Boolean,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     startX: Float,
     startY: Float,
     currentY: Float,
@@ -620,10 +655,14 @@ internal fun shouldUnlockLockedLongPressSpeedFromRightDownDrag(
     minHoldDurationMs: Long = LONG_PRESS_SPEED_UNLOCK_HOLD_MS
 ): Boolean {
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (!longPressSpeedLocked || !isLongPressing) return false
 =======
     if (!longPressSpeedLocked || !isLongPressing || !lockedAtGestureStart) return false
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    if (!longPressSpeedLocked || !isLongPressing || !lockedAtGestureStart) return false
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (containerWidthPx <= 0f || startX < containerWidthPx * 0.5f) return false
     if (holdDurationMs < minHoldDurationMs.coerceAtLeast(0L)) return false
     return currentY - startY >= minDownDragPx.coerceAtLeast(0f)
@@ -668,6 +707,7 @@ internal fun resolveVerticalGestureMode(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     slideVolumeBrightnessEnabled: Boolean = true
 =======
     slideVolumeBrightnessEnabled: Boolean = true,
@@ -691,6 +731,11 @@ internal fun resolveVerticalGestureMode(
     reverseGesture: Boolean = false,
     fullscreenCollectionSwipeSwitchAvailable: Boolean = false,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    slideVolumeBrightnessEnabled: Boolean = true,
+    reverseGesture: Boolean = false,
+    fullscreenCollectionSwipeSwitchAvailable: Boolean = false,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): VideoGestureMode {
     if (!slideVolumeBrightnessEnabled && startX < leftZoneEnd) {
         return VideoGestureMode.None
@@ -698,6 +743,7 @@ internal fun resolveVerticalGestureMode(
     if (!slideVolumeBrightnessEnabled && startX > rightZoneStart) {
         return VideoGestureMode.None
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -737,6 +783,8 @@ internal fun resolveVerticalGestureMode(
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val matchesPortraitFullscreenDirection = if (reverseGesture) !isSwipeUp else isSwipeUp
     return when {
         startX < leftZoneEnd -> VideoGestureMode.Brightness
@@ -748,13 +796,17 @@ internal fun resolveVerticalGestureMode(
                 VideoGestureMode.SwipeToFullscreen
             else -> VideoGestureMode.None
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -768,6 +820,8 @@ internal fun resolveVerticalGestureMode(
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal val FullscreenSwipeEpisodeDragThresholdDp = 56.dp
 
 internal data class FullscreenSwipeEpisodeTarget(
@@ -934,9 +988,12 @@ internal fun resolveFullscreenSwipeEpisodeTarget(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * Use the live player viewport height (floored to a sensible minimum baseline) so inline portrait,
  * split-screen, and fullscreen brightness/volume drags stay evenly responsive.
@@ -950,6 +1007,7 @@ internal fun resolveVerticalLevelGestureHeightPx(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -959,6 +1017,8 @@ internal fun resolveVerticalLevelGestureHeightPx(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** Inline ambient capture stops while portrait fullscreen owns playback. */
 internal fun shouldCaptureInlineStatusBarAmbientFrame(
     contentTopInsetPx: Float,
@@ -1013,6 +1073,7 @@ internal fun shouldRunDanmakuRenderWork(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1022,11 +1083,14 @@ internal fun shouldRunDanmakuRenderWork(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun shouldPauseDanmakuForTransition(
     suppressOverlayControlsForTransition: Boolean,
     effectiveSharedSurfaceVisible: Boolean,
 ): Boolean = suppressOverlayControlsForTransition && !effectiveSharedSurfaceVisible
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1040,6 +1104,8 @@ internal fun shouldPauseDanmakuForTransition(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun shouldPollVideoPlayerProgress(
     controlsVisible: Boolean,
     gestureVisible: Boolean,
@@ -1194,6 +1260,7 @@ internal const val LONG_PRESS_CONTINUOUS_SPEED_DEADZONE_DP = 18f
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal const val LONG_PRESS_CONTINUOUS_SPEED_STEP_DP = 14f
 =======
 internal const val LONG_PRESS_CONTINUOUS_SPEED_STEP_DP = 6f
@@ -1210,6 +1277,9 @@ internal const val LONG_PRESS_CONTINUOUS_SPEED_STEP_DP = 6f
 =======
 internal const val LONG_PRESS_CONTINUOUS_SPEED_STEP_DP = 6f
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+internal const val LONG_PRESS_CONTINUOUS_SPEED_STEP_DP = 6f
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal const val LONG_PRESS_CONTINUOUS_SPEED_APPLY_THROTTLE_MS = 55L
 internal const val LONG_PRESS_CONTINUOUS_SPEED_HAPTIC_THROTTLE_MS = 45L
 
@@ -1391,6 +1461,7 @@ internal fun shouldTriggerPortraitSwipeDownMinimize(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1400,6 +1471,8 @@ internal fun shouldTriggerPortraitSwipeDownMinimize(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolvePortraitSwipeDownMinimizeHintFraction(
     enabled: Boolean,
     isFullscreen: Boolean,
@@ -1418,6 +1491,7 @@ internal fun resolvePortraitSwipeDownMinimizeHintFraction(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1427,6 +1501,8 @@ internal fun resolvePortraitSwipeDownMinimizeHintFraction(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 上滑/下滑触发全屏的拖动阈值；跟随提示与松手判定共用同一距离。 */
 internal val SwipeToFullscreenDragThresholdDp = 50.dp
 internal fun shouldTriggerFullscreenBySwipe(
@@ -1450,6 +1526,7 @@ internal fun shouldTriggerFullscreenBySwipe(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1459,6 +1536,8 @@ internal fun shouldTriggerFullscreenBySwipe(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 竖屏视频在竖屏内嵌态通过上滑手势进入竖屏全屏；横屏视频或横屏态仍走常规全屏切换。 */
 internal fun shouldEnterPortraitFullscreenBySwipe(
     isFullscreen: Boolean,
@@ -1473,6 +1552,7 @@ internal fun shouldEnterPortraitFullscreenBySwipe(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1482,6 +1562,8 @@ internal fun shouldEnterPortraitFullscreenBySwipe(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * 拖动跟随提示进度 0..1，方向判定与 [shouldTriggerFullscreenBySwipe] 一致：
  * 非全屏看上滑（reverseGesture 时看下滑），全屏相反；反向拖动钳为 0，不显示提示。
@@ -1501,6 +1583,7 @@ internal fun resolveSwipeToFullscreenHintFraction(
     return (effectiveDistance / thresholdPx).coerceIn(0f, 1f)
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1582,6 +1665,8 @@ internal fun shouldToggleAutoFullscreenForPlaybackEvent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun shouldEnterFullscreenOnPlaybackEvent(
     playbackChanged: Boolean,
     playbackState: Int,
@@ -1591,6 +1676,7 @@ internal fun shouldEnterFullscreenOnPlaybackEvent(
     alreadyEntered: Boolean,
 ): Boolean = playbackChanged && enabled && !isFullscreen && !alreadyEntered &&
     playbackState == Player.STATE_READY && playWhenReady
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1607,6 +1693,8 @@ internal fun shouldEnterFullscreenOnPlaybackEvent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * 播放结束是否应退出全屏。
@@ -1628,6 +1716,7 @@ internal fun shouldAutoExitFullscreenOnPlaybackEnded(
     }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1663,6 +1752,8 @@ internal fun resolveWillContinuePlaybackAfterCurrentItem(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveGestureIndicatorLabel(mode: VideoGestureMode, context: android.content.Context? = null): String {
     return when (mode) {
         VideoGestureMode.Brightness -> context?.getString(com.android.purebilibili.R.string.w10v_brightness) ?: "亮度"
@@ -1845,6 +1936,7 @@ internal fun resolveNavigationLiveSurfaceTextureEnabled(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Boolean {
     return cardTransitionEnabled && liveSurfaceCardTransitionEnabled
 }
@@ -1858,6 +1950,8 @@ internal fun resolveNavigationLiveSurfaceTextureEnabled(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     sharedContainerActive: Boolean = false,
 ): Boolean {
     return liveSurfaceCardTransitionEnabled && (cardTransitionEnabled || sharedContainerActive)
@@ -1883,6 +1977,7 @@ internal fun shouldPrepareFreeDragTexture(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1892,6 +1987,8 @@ internal fun shouldPrepareFreeDragTexture(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * Live player sharedElement is only useful when TextureView can own the frame.
  * Under HDR we keep SurfaceView and fall back to cover (or freeze-frame) morph —
@@ -1992,15 +2089,21 @@ internal fun shouldForceCoverDuringReturnAnimation(
 /**
  * 即播路径的封面是透明 TextureView 下的底图，不能持续压在视频帧上；
 <<<<<<< HEAD
+<<<<<<< HEAD
  * CoverFirst 与返回则继续由封面承担最上层交互/共享 morph。
 =======
  * 等待新输出面出画或交接帧期间，封面仅需压在空的 PlayerView 上（0f），不得压过控制层；
  * CoverFirst 与返回则继续由封面承担最上层交互/共享 morph（100f）。
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+ * 等待新输出面出画或交接帧期间，封面仅需压在空的 PlayerView 上（0f），不得压过控制层；
+ * CoverFirst 与返回则继续由封面承担最上层交互/共享 morph（100f）。
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  */
 internal fun resolveVideoPlayerCoverLayerZIndex(
     forceCoverDuringReturnAnimation: Boolean,
     shouldKeepCoverForManualStart: Boolean,
+<<<<<<< HEAD
 <<<<<<< HEAD
 ): Float {
     // Once playback is requested, the video surface fades in above the same cover.
@@ -2010,12 +2113,17 @@ internal fun resolveVideoPlayerCoverLayerZIndex(
         -1f
     }
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     outputReadyForCoverReveal: Boolean = true,
 ): Float = when {
     forceCoverDuringReturnAnimation || shouldKeepCoverForManualStart -> 100f
     !outputReadyForCoverReveal -> 0f
     else -> -1f
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 /**
@@ -2239,6 +2347,7 @@ internal fun resolveVideoPlayerCoverMotionSpec(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): VideoPlayerCoverMotionSpec {
 =======
 =======
@@ -2251,6 +2360,8 @@ internal fun resolveVideoPlayerCoverMotionSpec(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     isFullscreenSwitch: Boolean = false,
 ): VideoPlayerCoverMotionSpec {
     if (isFullscreenSwitch && !forceCoverDuringReturnAnimation) {
@@ -2260,6 +2371,7 @@ internal fun resolveVideoPlayerCoverMotionSpec(
             exitFadeDurationMillis = maxOf(surfaceRevealDurationMillis.coerceAtLeast(0), 220),
         )
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2276,6 +2388,8 @@ internal fun resolveVideoPlayerCoverMotionSpec(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     return VideoPlayerCoverMotionSpec(
         shouldAnimateFade = surfaceCanCrossfade &&
             !forceCoverDuringReturnAnimation && !holdEntryCoverUnderlay,
@@ -2455,6 +2569,7 @@ internal fun shouldKickPlaybackAfterSurfaceRecovery(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     hasPlaybackResumeIntent: Boolean = true
 ): Boolean {
     return hasPlaybackResumeIntent &&
@@ -2469,10 +2584,13 @@ internal fun shouldKickPlaybackAfterSurfaceRecovery(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     hasPlaybackResumeIntent: Boolean = true,
     suppressionReason: Int = Player.PLAYBACK_SUPPRESSION_REASON_NONE,
 ): Boolean {
     return suppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE && hasPlaybackResumeIntent &&
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2489,6 +2607,8 @@ internal fun shouldKickPlaybackAfterSurfaceRecovery(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         playWhenReady &&
         !isPlaying &&
         (playbackState == Player.STATE_READY || playbackState == Player.STATE_BUFFERING)
@@ -2550,6 +2670,7 @@ internal fun shouldRebindInlineSurfaceAfterPortraitFullscreenExit(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2559,6 +2680,8 @@ internal fun shouldRebindInlineSurfaceAfterPortraitFullscreenExit(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal enum class PlayerViewportSource { Native, AwaitingPane, Placed }
 
 /** 详情先切换播放模式，外层伴随面板下一次布局才展开或收回，期间的非零尺寸仍属于旧宿主。 */
@@ -2569,6 +2692,7 @@ internal fun resolvePlayerViewportSource(
     usePlacedPortraitViewport: Boolean = false,
 ): PlayerViewportSource = when {
     companionFillsWindow != null && companionFillsWindow != isFullscreen -> PlayerViewportSource.AwaitingPane
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2591,10 +2715,15 @@ internal fun resolvePlayerViewportSource(
     // 竖向视频进出全屏都复用详情播放器，两个方向都要等新宿主放置后再重测。
     companionFillsWindow != null || usePlacedPortraitViewport || (isFullscreen && usePlacedLandscapeViewport) ->
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    // 竖向视频进出全屏都复用详情播放器，两个方向都要等新宿主放置后再重测。
+    companionFillsWindow != null || usePlacedPortraitViewport || (isFullscreen && usePlacedLandscapeViewport) ->
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         PlayerViewportSource.Placed
     else -> PlayerViewportSource.Native
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2608,6 +2737,8 @@ internal fun resolvePlayerViewportSource(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 大屏横屏全屏直接使用新宿主尺寸；手机旋转和分屏继续等待原生布局。 */
 internal fun shouldUsePlacedLandscapeFullscreenViewport(
     displayContext: AppDisplayContext,
@@ -2665,6 +2796,7 @@ internal fun shouldClearPlayerScreenLock(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2674,6 +2806,8 @@ internal fun shouldClearPlayerScreenLock(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal enum class PlayerSurfaceRebindMode {
     SKIP_AFTER_TIMEOUT_ERROR,
     ASSIGN_PLAYER_TO_VIEW,
@@ -2691,6 +2825,7 @@ internal fun resolvePlayerSurfaceRebindMode(
 
 /**
 <<<<<<< HEAD
+<<<<<<< HEAD
  * 同窗分栏或伴随分栏切换全屏且使用独立 [SurfaceView]（如杜比视界 / HDR）时，
  * 随全屏宿主状态重建 PlayerView，避免 Android 14–17 下复用 SurfaceView 的 BLAST 图层停留在旧分栏区域。
  * SDR 同窗全屏走 TextureView、手机旋转全屏不经此重建。
@@ -2699,12 +2834,18 @@ internal fun resolvePlayerSurfaceRebindMode(
  * 随全屏宿主状态重建 PlayerView，避免 Android 14–17 下复用 SurfaceView 的 BLAST 图层停留在旧区域或退出裁切。
  * TextureView 与手机横屏旋转全屏不经此重建。
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+ * 同窗分栏、伴随分栏或竖屏同窗全屏切换且使用独立 [SurfaceView]（如未启用纹理或杜比视界 / HDR）时，
+ * 随全屏宿主状态重建 PlayerView，避免 Android 14–17 下复用 SurfaceView 的 BLAST 图层停留在旧区域或退出裁切。
+ * TextureView 与手机横屏旋转全屏不经此重建。
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  */
 internal fun resolveSurfaceViewFullscreenRebuildKey(
     useTextureSurface: Boolean,
     isInWindowFullscreenHost: Boolean,
     companionFillsWindow: Boolean?,
     isFullscreen: Boolean,
+<<<<<<< HEAD
 <<<<<<< HEAD
 ): Boolean {
     if (useTextureSurface) return false
@@ -2723,6 +2864,8 @@ internal fun resolveSurfaceViewFullscreenRebuildKey(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     isPortraitWindow: Boolean = false,
 ): Boolean {
     if (useTextureSurface) return false
@@ -2730,13 +2873,17 @@ internal fun resolveSurfaceViewFullscreenRebuildKey(
     return (isInWindowFullscreenHost || isPortraitWindow) && isFullscreen
 }
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun rebindPlayerSurfaceIfNeeded(
     playerView: PlayerView,
     player: Player,
     sdkInt: Int = Build.VERSION.SDK_INT,
     expectedViewport: IntSize = IntSize.Zero,
 ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2783,6 +2930,8 @@ internal fun rebindPlayerSurfaceIfNeeded(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val playerError = player.playerError
     val hasTimeoutError = playerError != null && com.android.purebilibili.core.player.isPlayerTimeoutFailure(
         errorMessage = playerError.message,
@@ -2814,6 +2963,7 @@ internal fun rebindPlayerSurfaceIfNeeded(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2823,6 +2973,8 @@ internal fun rebindPlayerSurfaceIfNeeded(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
     com.android.purebilibili.feature.video.ui.components.schedulePlayerViewViewportRefresh(

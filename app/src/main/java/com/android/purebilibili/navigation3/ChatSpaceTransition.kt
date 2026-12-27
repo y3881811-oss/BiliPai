@@ -1,10 +1,15 @@
 package com.android.purebilibili.navigation3
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.graphics.drawOutline
 import com.android.purebilibili.core.ui.liquidglass.primitives.setGlassRoundRect
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.graphics.drawOutline
+import com.android.purebilibili.core.ui.liquidglass.primitives.setGlassRoundRect
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.painter.Painter
@@ -40,11 +45,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Brush
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -52,7 +60,10 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ClipOp
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
@@ -61,9 +72,13 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.graphics.drawscope.withTransform
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.graphics.drawscope.withTransform
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -75,9 +90,13 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.unit.IntSize
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.unit.IntSize
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -87,9 +106,13 @@ import com.android.purebilibili.core.ui.AppSurfaceTokens
 import com.android.purebilibili.core.ui.blur.ChromeBackdropSource
 import com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.effect.lens
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.effect.lens
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
@@ -97,9 +120,13 @@ import com.android.purebilibili.core.ui.LocalSystemReduceMotion
 import com.android.purebilibili.core.ui.isAppInDarkTheme
 import com.android.purebilibili.core.ui.rememberAppBackIcon
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.home.components.LiquidGlassTuning
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.feature.home.components.LiquidGlassTuning
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.home.components.LocalLiquidGlassRenderConfig
 import com.android.purebilibili.feature.home.components.resolveBiliPaiBottomBarContainerColor
 import com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier
@@ -112,13 +139,18 @@ import com.android.purebilibili.feature.settings.SettingsSharedContainerOrigin
 import com.android.purebilibili.feature.settings.SettingsSharedContainerSources
 import com.android.purebilibili.feature.space.resolveSpaceBannerMetrics
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import top.yukonga.miuix.kmp.blur.BackdropEffectScope
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import top.yukonga.miuix.kmp.blur.BackdropEffectScope
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import top.yukonga.miuix.kmp.blur.blur
 import top.yukonga.miuix.kmp.blur.drawBackdrop
 import top.yukonga.miuix.kmp.nav.core.LocalNavEntryTransition
 import top.yukonga.miuix.kmp.nav.core.LocalNavTransitionScope
+<<<<<<< HEAD
 <<<<<<< HEAD
 import top.yukonga.miuix.kmp.nav.transition.NavRole
 =======
@@ -126,6 +158,11 @@ import top.yukonga.miuix.kmp.nav.transition.NavGesture
 import top.yukonga.miuix.kmp.nav.transition.NavRole
 import top.yukonga.miuix.kmp.nav.transition.NavSettlePhase
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import top.yukonga.miuix.kmp.nav.transition.NavGesture
+import top.yukonga.miuix.kmp.nav.transition.NavRole
+import top.yukonga.miuix.kmp.nav.transition.NavSettlePhase
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import top.yukonga.miuix.kmp.nav.transition.NavTransition
 import top.yukonga.miuix.kmp.nav.transition.NavTransitionScope
 
@@ -305,7 +342,10 @@ internal fun rememberChatSpaceSource(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun BackdropEffectScope.applyChatSpaceOptics(
     open: Float,
     outline: ChatSpaceGlassOutline?,
@@ -351,7 +391,10 @@ private class ChatSpaceGlassFrame(
     val outline: ChatSpaceGlassOutline,
 )
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal class ChatSpaceTransition(
     val peer: ChatSpaceSource,
     val origin: SettingsSharedContainerOrigin,
@@ -360,12 +403,17 @@ internal class ChatSpaceTransition(
     private val returning: () -> Boolean,
 ) : NavTransition {
 <<<<<<< HEAD
+<<<<<<< HEAD
     private val entering = chatSpaceMotion(closing = false, cardTiming = cardTiming)
     private val leaving = chatSpaceMotion(closing = true, cardTiming = cardTiming)
 =======
     private val entering = chatSpaceMotion(closing = false, cardTiming = cardTiming, glass = peer.glass)
     private val leaving = chatSpaceMotion(closing = true, cardTiming = cardTiming, glass = peer.glass)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    private val entering = chatSpaceMotion(closing = false, cardTiming = cardTiming, glass = peer.glass)
+    private val leaving = chatSpaceMotion(closing = true, cardTiming = cardTiming, glass = peer.glass)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     override val motion get() = if (returning()) leaving else entering
     override val handlesOwnClipping = true
     override val preparesEnterFrame = true
@@ -385,13 +433,19 @@ internal class ChatSpaceTransition(
     var hasOpened: Boolean = false
         private set
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private var identityHandedOff = false
 
     // 展开被打断时，仍在飞行的头像沿原路径返回。交接后必须有可见的真实锚点，避免从空白页飞出。
     fun requiresMeasuredIdentity(scope: NavTransitionScope): Boolean =
         (!peer.glass || identityHandedOff) && (isReturning || scope.isRemoving || scope.gesture != null)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     /** 返回顶栏下沿像素，避免头像滚入顶栏遮挡区后返回仍凭空飞出。 */
     fun minVisibleIdentityTopPx(): Float =
@@ -417,6 +471,7 @@ internal class ChatSpaceTransition(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     // 唯一的动态裁切边界。底板、空间正文和飞行身份都在它内部，返回按钮在外部。
     fun container(scope: NavTransitionScope): Modifier = Modifier.drawWithCache {
         val path = Path()
@@ -425,6 +480,8 @@ internal class ChatSpaceTransition(
             val p = scope.chatSpaceOpen()
             if (p >= 1f && !scope.isRemoving) hasOpened = true
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val returnDrag = ChatSpaceReturnDrag()
 
     // 轮廓、正文裁切和镜片可能由不同绘制层请求，同一手势样本只推进一次拖动状态。
@@ -500,7 +557,10 @@ internal class ChatSpaceTransition(
             val p = scope.chatSpaceOpen()
             if (p >= 1f && !scope.isRemoving) hasOpened = true
             if (!identityHandedOff && chatSpaceFlightIdentityAlpha(p) <= 0f) identityHandedOff = true
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val shellOpacity = chatSpaceShellOpacity(p)
             if (shellOpacity <= 0f) return@onDrawWithContent
             val source = source()
@@ -509,11 +569,14 @@ internal class ChatSpaceTransition(
                 return@onDrawWithContent
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
             val bounds = chatSpaceShell(source, sources.hostSize, layoutDirection == LayoutDirection.Rtl, p)
             val radius = CornerRadius(chatSpaceCornerRadius(source, p))
             path.reset()
             path.addRoundRect(RoundRect(bounds, radius))
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val outline = glassFrame(scope, p)?.outline
             val bounds = outline?.bounds ?: chatSpaceShell(source, sources.hostSize, layoutDirection == LayoutDirection.Rtl, p)
             val radius = outline?.radius ?: chatSpaceCornerRadius(source, p)
@@ -523,7 +586,10 @@ internal class ChatSpaceTransition(
                 path.rewind()
                 path.addRoundRect(RoundRect(bounds, CornerRadius(radius)))
             }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             clipPath(path) {
                 if (shellOpacity < 1f) {
                     // 只在顶栏交接的几帧合成小胶囊。即使底层玻璃采样完全不透明，也随头像一起退场。
@@ -539,7 +605,10 @@ internal class ChatSpaceTransition(
                     this@onDrawWithContent.drawContent()
                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 if (outline != null) {
                     val sheen = chatSpacePhase(0f, 0.22f, p) *
                         (1f - chatSpacePhase(0.30f, CHAT_SPACE_GLASS_OPAQUE, p))
@@ -548,7 +617,10 @@ internal class ChatSpaceTransition(
                         drawPath(path, reflection, alpha = strength, style = rim)
                     }
                 }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
@@ -560,8 +632,11 @@ internal class ChatSpaceTransition(
         val glassSource = peer.backdrop
         val qualityTier = LocalGlassQualityTier.current
 <<<<<<< HEAD
+<<<<<<< HEAD
         val backdrop = if (peer.glass && glassSource?.isReady == true &&
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val tuning = LocalLiquidGlassRenderConfig.current.tuning
         val glassExposed by remember(this, scope, tuning, qualityTier) {
             derivedStateOf(structuralEqualityPolicy()) {
@@ -572,7 +647,10 @@ internal class ChatSpaceTransition(
             }
         }
         val backdrop = if (peer.glass && glassExposed && glassSource?.isReady == true &&
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             !LocalAppLowBlurBudgetForced.current.value && qualityTier.value.allowsRealtimeBackdrop
         ) {
             val account by TokenManager.accountIdentity.collectAsStateWithLifecycle()
@@ -588,6 +666,7 @@ internal class ChatSpaceTransition(
                 backdrop = backdrop,
                 shape = { RectangleShape },
                 effects = {
+<<<<<<< HEAD
 <<<<<<< HEAD
                     val tier = qualityTier.value
                     val p = scope.chatSpaceOpen()
@@ -605,6 +684,11 @@ internal class ChatSpaceTransition(
                     if (p > 0f && p < 1f) {
                         applyChatSpaceOptics(p, glassFrame(scope, p)?.outline, qualityTier.value, tuning)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    val p = scope.chatSpaceOpen()
+                    if (p > 0f && p < 1f) {
+                        applyChatSpaceOptics(p, glassFrame(scope, p)?.outline, qualityTier.value, tuning)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
                 },
             )
@@ -612,6 +696,7 @@ internal class ChatSpaceTransition(
         // 头部已滚走时没有飞行头像接管，让私信顶栏在收口前自然露出。
         // 在 graphicsLayer 内延迟读取 avatar，避免锚点微调触发整块背景与 drawBackdrop 重组。
         val revealSource = Modifier.graphicsLayer {
+<<<<<<< HEAD
 <<<<<<< HEAD
             alpha = if (avatar == null && (isReturning || scope.isRemoving || scope.gesture != null)) {
                 chatSpacePhase(0f, 0.35f, scope.chatSpaceOpen())
@@ -630,6 +715,8 @@ internal class ChatSpaceTransition(
         val p = scope.chatSpaceOpen()
         alpha = chatSpaceContentAlpha(p)
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             alpha = if (avatar == null && requiresMeasuredIdentity(scope)) {
                 chatSpacePhase(0f, 0.35f, scope.chatSpaceOpen())
             } else 1f
@@ -681,7 +768,10 @@ internal class ChatSpaceTransition(
     fun content(scope: NavTransitionScope): Modifier = Modifier.keepGlassRim(scope).graphicsLayer {
         val p = scope.chatSpaceOpen()
         alpha = chatSpaceContentAlpha(p, peer.glass)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val innerScale = cardTiming?.let { cardMotionInnerScale(it.config, p) } ?: 1f
         scaleX = innerScale
         scaleY = innerScale
@@ -738,7 +828,10 @@ internal fun unscalePointInHost(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 只移动统计和操作区，不改变头像、标题及返回按钮的测量坐标。 */
 @Composable
 internal fun Modifier.chatSpaceActionsReveal(mid: Long): Modifier {
@@ -754,7 +847,10 @@ internal fun Modifier.chatSpaceActionsReveal(mid: Long): Modifier {
     }
 }
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @Composable
 internal fun Modifier.spaceIdentityAnchor(
     mid: Long,
@@ -797,10 +893,14 @@ internal fun Modifier.spaceIdentityAnchor(
                 return@graphicsLayer
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
             val returning = motion.isReturning || scope.isRemoving || scope.gesture != null
 =======
             val returning = motion.requiresMeasuredIdentity(scope)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            val returning = motion.requiresMeasuredIdentity(scope)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val measured = if (avatar) motion.avatar else motion.title
             if (returning && !isChatSpaceIdentityTargetVisible(measured, motion.sources.hostSize, motion.minVisibleIdentityTopPx())) {
                 alpha = 1f
@@ -847,10 +947,14 @@ internal fun ChatSpaceIdentity(motion: ChatSpaceTransition, scope: NavTransition
                 false
             } else {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val returning = motion.isReturning || scope.isRemoving || scope.gesture != null
 =======
                 val returning = motion.requiresMeasuredIdentity(scope)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                val returning = motion.requiresMeasuredIdentity(scope)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 !returning || isChatSpaceIdentityTargetVisible(
                     motion.avatar,
                     motion.sources.hostSize,
@@ -1008,12 +1112,17 @@ internal fun ChatSpaceBackMorphOverlay(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val capsuleClipShape = remember(motion, scope, rtl, buttonFrame) {
         DynamicCapsuleClipShape {
 =======
     val capsuleClipShape = remember(motion, scope, rtl, buttonFrame, glass) {
         DynamicCapsuleClipShape({ glass }) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val capsuleClipShape = remember(motion, scope, rtl, buttonFrame, glass) {
+        DynamicCapsuleClipShape({ glass }) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val start = motion.chatBackRect() ?: return@DynamicCapsuleClipShape null
             val p = scope.chatSpaceOpen()
             if (p <= BACK_MORPH_HANDOFF_MIN || p >= BACK_MORPH_HANDOFF_MAX) return@DynamicCapsuleClipShape null
@@ -1039,6 +1148,7 @@ internal fun ChatSpaceBackMorphOverlay(
                 val geom = resolveNavBackButtonCapsuleGeometry(start, target, p, frame, rtl = rtl)
                 val rect = geom.capsuleRect
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val radius = minOf(rect.width, rect.height) * 0.5f
                 val corner = CornerRadius(radius, radius)
                 drawRoundRect(
@@ -1047,11 +1157,16 @@ internal fun ChatSpaceBackMorphOverlay(
                     size = rect.size,
                     cornerRadius = corner,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val outline = capsuleClipShape.outlineFor(rect)
                 drawOutline(
                     outline = outline,
                     color = pillSurface.copy(alpha = pillSurface.alpha * frame.pillAlpha),
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
                 if (frame.topSheenAlpha > 0.005f) {
                     val sheenBrush = Brush.verticalGradient(
@@ -1060,6 +1175,7 @@ internal fun ChatSpaceBackMorphOverlay(
                         startY = rect.top,
                         endY = rect.bottom,
                     )
+<<<<<<< HEAD
 <<<<<<< HEAD
                     drawRoundRect(
                         brush = sheenBrush,
@@ -1071,6 +1187,11 @@ internal fun ChatSpaceBackMorphOverlay(
                         outline = outline,
                         brush = sheenBrush,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    drawOutline(
+                        outline = outline,
+                        brush = sheenBrush,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     )
                 }
                 if (frame.edgeAlpha > 0.005f) {
@@ -1082,6 +1203,7 @@ internal fun ChatSpaceBackMorphOverlay(
                         endY = rect.bottom,
                     )
 <<<<<<< HEAD
+<<<<<<< HEAD
                     drawRoundRect(
                         brush = rimBrush,
                         topLeft = rect.topLeft,
@@ -1092,6 +1214,11 @@ internal fun ChatSpaceBackMorphOverlay(
                         outline = outline,
                         brush = rimBrush,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    drawOutline(
+                        outline = outline,
+                        brush = rimBrush,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         style = Stroke(0.75.dp.toPx()),
                     )
                 }
@@ -1220,10 +1347,14 @@ private fun Modifier.identityFlight(
     }
     val target = if (avatar) motion.avatar else motion.title
 <<<<<<< HEAD
+<<<<<<< HEAD
     val returning = motion.isReturning || scope.isRemoving || scope.gesture != null
 =======
     val returning = motion.requiresMeasuredIdentity(scope)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val returning = motion.requiresMeasuredIdentity(scope)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val minVisibleTopPx = motion.minVisibleIdentityTopPx()
     val end = resolveChatSpaceIdentityTarget(
         measuredTarget = target,
@@ -1237,12 +1368,18 @@ private fun Modifier.identityFlight(
         return@graphicsLayer
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val shell = chatSpaceShell(source, motion.sources.hostSize, rtl, p)
 =======
     val glass = motion.peer.glass
     val shell = chatSpaceShell(source, motion.sources.hostSize, rtl, p, glass)
     val landing = motion.hasOpened
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val glass = motion.peer.glass
+    val shell = chatSpaceShell(source, motion.sources.hostSize, rtl, p, glass)
+    val landing = motion.hasOpened
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val frame = chatSpaceIdentityFrame(
         start = start,
         end = end,
@@ -1250,10 +1387,15 @@ private fun Modifier.identityFlight(
         open = p,
         avatar = avatar,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         glass = glass,
         landing = landing,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        glass = glass,
+        landing = landing,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
     val scale = frame.height / size.height
     transformOrigin = TransformOrigin(0f, 0f)
@@ -1264,12 +1406,18 @@ private fun Modifier.identityFlight(
     }
     val left = if (avatarEnd != null) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         val avatarFrame = chatSpaceIdentityFrame(source, avatarEnd, shell, p, avatar = true)
 =======
         val avatarFrame = chatSpaceIdentityFrame(
             source, avatarEnd, shell, p, avatar = true, glass = glass, landing = landing,
         )
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val avatarFrame = chatSpaceIdentityFrame(
+            source, avatarEnd, shell, p, avatar = true, glass = glass, landing = landing,
+        )
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         chatSpaceTitleLeft(frame, size.width * scale, avatarFrame, rtl)
     } else if (rtl && !avatar) {
         frame.right - size.width * scale

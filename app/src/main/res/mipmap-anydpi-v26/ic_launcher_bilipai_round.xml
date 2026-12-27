@@ -5,6 +5,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <foreground android:drawable="@mipmap/ic_launcher_bilipai_foreground" />
 =======
     <foreground android:drawable="@drawable/ic_bilipai_mark_white_foreground" />
@@ -18,5 +19,8 @@
 =======
     <foreground android:drawable="@drawable/ic_bilipai_mark_white_foreground" />
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    <foreground android:drawable="@drawable/ic_bilipai_mark_white_foreground" />
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <monochrome android:drawable="@mipmap/ic_launcher_bilipai_monet_foreground" />
 </adaptive-icon>

@@ -213,6 +213,7 @@ fun CategoryScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.CURRENT)
 =======
         .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
@@ -229,6 +230,9 @@ fun CategoryScreen(
 =======
         .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val showOnlineCount by SettingsManager.getShowCardOnlineCount(context).collectAsStateWithLifecycle(initialValue = false)
     val displayMode = homeSettings.displayMode
     val windowSizeClass = LocalWindowSizeClass.current
@@ -271,7 +275,10 @@ fun CategoryScreen(
         ((contentWidth.value - totalSpacing) / gridColumns.coerceAtLeast(1)).coerceAtLeast(120f)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val categoryCoverDensity = androidx.compose.ui.platform.LocalDensity.current.density
     val categoryCoverRequestSpec = remember(categoryCardWidthDp, categoryCoverDensity, cardLayout.coverAspectRatio) {
         com.android.purebilibili.feature.home.resolveHomeCoverRequestSpec(
@@ -281,7 +288,10 @@ fun CategoryScreen(
             coverAspectRatio = cardLayout.coverAspectRatio,
         )
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     // 首次加载
     LaunchedEffect(tid) {
@@ -374,9 +384,13 @@ fun CategoryScreen(
                         isReturningFromVideoDetail,
                         isQuickReturningFromVideoDetail,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         categoryCoverRequestSpec,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        categoryCoverRequestSpec,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     ) {
                         com.android.purebilibili.feature.home.components.cards.VideoCardStyleConfig(
                             animationEnabled = homeSettings.cardAnimationEnabled,
@@ -387,6 +401,7 @@ fun CategoryScreen(
                             compactStatsOnCover = homeSettings.compactVideoStatsOnCover || cardLayout.compactStatsOnCover,
                             homeDurationStyle = homeSettings.homeDurationStyle,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             coverRequestSpec = categoryCoverRequestSpec,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
@@ -396,6 +411,15 @@ fun CategoryScreen(
                             titleMaxLines = cardLayout.titleMaxLines,
                             compactCornerFooter = true,
                             bottomAlignedMetadata = alignRows,
+=======
+                            coverRequestSpec = categoryCoverRequestSpec,
+                            coverAspectRatio = cardLayout.coverAspectRatio,
+                            compactMetadata = cardLayout.compactMetadata,
+                            titleMinLines = if (alignRows) cardLayout.titleMaxLines else cardLayout.titleMinLines,
+                            titleMaxLines = cardLayout.titleMaxLines,
+                            compactCornerFooter = true,
+                            bottomAlignedMetadata = false,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             showOnlineCount = showOnlineCount,
                             singleColumn = useHorizontalSingleColumnCard(
                                 gridColumns,
@@ -442,9 +466,12 @@ fun CategoryScreen(
                                 id = video.id, aid = video.aid, cid = video.cid,
                             )
                         }
+<<<<<<< HEAD
                         val alignedRows = if (alignRows) {
                             com.android.purebilibili.feature.home.resolveHomeFeedAlignedRows(videos.size, gridColumns)
                         } else emptyList()
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         val renderCard: @Composable (Int, Modifier) -> Unit = { index, cardModifier ->
                             val video = videos[index]
                             //  [修复] 根据首页设置选择卡片样式（与 HomeScreen 一致）
@@ -475,6 +502,7 @@ fun CategoryScreen(
                                 }
                             }
                         }
+<<<<<<< HEAD
                         if (!alignRows) {
                             itemsIndexed(videos, key = { index, _ -> videoKeys[index] }, contentType = { _, _ -> displayMode }) { index, _ -> renderCard(index, Modifier) }
                         } else {
@@ -491,6 +519,9 @@ fun CategoryScreen(
                                 }
                             }
                         }
+=======
+                        itemsIndexed(videos, key = { index, _ -> videoKeys[index] }, contentType = { _, _ -> displayMode }) { index, _ -> renderCard(index, Modifier) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
                         // 加载更多指示器
                         if (isLoading) {

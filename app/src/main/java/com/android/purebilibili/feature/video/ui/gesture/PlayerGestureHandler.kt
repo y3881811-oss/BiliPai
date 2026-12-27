@@ -12,6 +12,7 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -27,6 +28,9 @@ import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellati
 =======
 import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.awaitVerticalTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -36,6 +40,7 @@ import androidx.compose.foundation.gestures.drag
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.gestures.horizontalDrag
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -51,6 +56,9 @@ import androidx.compose.foundation.gestures.horizontalDrag
 =======
 import androidx.compose.foundation.gestures.horizontalDrag
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.foundation.gestures.horizontalDrag
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.gestures.verticalDrag
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.*
@@ -123,6 +131,7 @@ class PlayerGestureState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         try {
             Settings.System.getInt(context.contentResolver, Settings.System.SCREEN_BRIGHTNESS) / 255f
         } catch (e: Exception) { 0.5f }
@@ -150,6 +159,10 @@ class PlayerGestureState(
         com.android.purebilibili.core.util.SystemBrightnessController
             .readSystemBrightnessFraction(context)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        com.android.purebilibili.core.util.SystemBrightnessController
+            .readSystemBrightnessFraction(context)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
     
     /**
@@ -380,6 +393,7 @@ suspend fun PointerInputScope.detectPlayerTapGestures(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onLongPressDrag: ((position: Offset, delta: Offset) -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -395,6 +409,9 @@ suspend fun PointerInputScope.detectPlayerTapGestures(
 =======
     onLongPressDrag: ((position: Offset, delta: Offset) -> Unit)? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    onLongPressDrag: ((position: Offset, delta: Offset) -> Unit)? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onPressEnd: () -> Unit = {},
     detectDoubleTap: Boolean = true,
 ) {
@@ -430,6 +447,7 @@ suspend fun PointerInputScope.detectPlayerTapGestures(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             do {
                                 val event = awaitPointerEvent()
 =======
@@ -441,6 +459,8 @@ suspend fun PointerInputScope.detectPlayerTapGestures(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             var trackedPointerId = down.id
                             do {
                                 val event = awaitPointerEvent()
@@ -458,6 +478,7 @@ suspend fun PointerInputScope.detectPlayerTapGestures(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -467,6 +488,8 @@ suspend fun PointerInputScope.detectPlayerTapGestures(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 event.changes.forEach { it.consume() }
                             } while (event.changes.any { it.pressed })
                         } else {
@@ -570,6 +593,7 @@ internal suspend fun PointerInputScope.detectEdgeSafeDragGestures(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             onDragStart(down.position)
             onDrag(drag, overSlop)
             if (
@@ -590,6 +614,8 @@ internal suspend fun PointerInputScope.detectEdgeSafeDragGestures(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             var completed = false
             onDragStart(down.position)
             try {
@@ -664,6 +690,7 @@ internal suspend fun PointerInputScope.detectEdgeSafeHorizontalDragGestures(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -673,6 +700,8 @@ internal suspend fun PointerInputScope.detectEdgeSafeHorizontalDragGestures(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
@@ -707,6 +736,7 @@ internal suspend fun PointerInputScope.detectEdgeSafeVerticalDragGestures(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             onDragStart(down.position)
             onVerticalDrag(drag, overSlop)
             if (
@@ -727,6 +757,8 @@ internal suspend fun PointerInputScope.detectEdgeSafeVerticalDragGestures(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             var completed = false
             onDragStart(down.position)
             try {
@@ -751,6 +783,7 @@ internal suspend fun PointerInputScope.detectEdgeSafeVerticalDragGestures(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -760,6 +793,8 @@ internal suspend fun PointerInputScope.detectEdgeSafeVerticalDragGestures(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }

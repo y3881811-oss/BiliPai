@@ -48,6 +48,7 @@ globalThis.BPX = {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
           timeMs: Math.round(Number(parts[0]) * 1000),
 =======
           timeSec: Number(parts[0]) || 0,
@@ -61,6 +62,9 @@ globalThis.BPX = {
 =======
           timeSec: Number(parts[0]) || 0,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+          timeSec: Number(parts[0]) || 0,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
           text: String(item.m || ""),
           mode: modeNum === 5 ? "top" : modeNum === 4 ? "bottom" : "scroll",
           color: "#" + Number(parts[2] || 16777215).toString(16).padStart(6, "0")

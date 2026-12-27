@@ -1,9 +1,13 @@
 package com.android.purebilibili.feature.video.ui.components
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.MediaContrastPalette
 
 import androidx.compose.runtime.collectAsState
@@ -481,6 +485,7 @@ internal fun CompactSeekPreview(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         Row(verticalAlignment = Alignment.CenterVertically) {
 =======
         Row(modifier = Modifier.seekTimeGlass(), verticalAlignment = Alignment.CenterVertically) {
@@ -497,11 +502,15 @@ internal fun CompactSeekPreview(
 =======
         Row(modifier = Modifier.seekTimeGlass(), verticalAlignment = Alignment.CenterVertically) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        Row(modifier = Modifier.seekTimeGlass(), verticalAlignment = Alignment.CenterVertically) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val shadow = Shadow(
                 color = Color.Black.copy(alpha = 0.65f),
                 offset = Offset(0f, 1.2f),
                 blurRadius = 4f
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -528,6 +537,10 @@ internal fun CompactSeekPreview(
             PlayerFeedbackNumber(
                 value = targetPositionMs / 1000L,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            PlayerFeedbackNumber(
+                value = targetPositionMs / 1000L,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 text = FormatUtils.formatDuration((targetPositionMs / 1000L).toInt()),
                 color = Color.White,
                 fontWeight = FontWeight.SemiBold,
@@ -669,6 +682,7 @@ private fun BoxScope.SeekPreviewTimeLabel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             ),
 =======
             )
@@ -690,6 +704,10 @@ private fun BoxScope.SeekPreviewTimeLabel(
             )
             .seekTimeGlass(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            )
+            .seekTimeGlass(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         verticalAlignment = Alignment.CenterVertically
     ) {
         val shadow = Shadow(
@@ -697,6 +715,7 @@ private fun BoxScope.SeekPreviewTimeLabel(
             offset = Offset(0f, 1.2f),
             blurRadius = 4f
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -723,6 +742,10 @@ private fun BoxScope.SeekPreviewTimeLabel(
         PlayerFeedbackNumber(
             value = targetPositionMs / 1000L,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        PlayerFeedbackNumber(
+            value = targetPositionMs / 1000L,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             text = FormatUtils.formatDuration((targetPositionMs / 1000L).toInt()),
             color = Color.White,
             fontSize = timeFontSp.sp,
@@ -733,6 +756,7 @@ private fun BoxScope.SeekPreviewTimeLabel(
         val deltaSeconds = (targetPositionMs - currentPositionMs) / 1000L
         if (deltaSeconds != 0L) {
             Spacer(modifier = Modifier.width(6.dp))
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -759,6 +783,10 @@ private fun BoxScope.SeekPreviewTimeLabel(
             PlayerFeedbackNumber(
                 value = deltaSeconds,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            PlayerFeedbackNumber(
+                value = deltaSeconds,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 text = if (deltaSeconds > 0L) "+${deltaSeconds}s" else "${deltaSeconds}s",
                 color = com.android.purebilibili.core.ui.MediaContrastPalette.Foreground,
                 fontSize = deltaFontSp.sp,
@@ -811,6 +839,7 @@ internal fun SeekPreviewBubbleSimple(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     AppSurface(
         color = Color.Black.copy(alpha = 0.9f),
         shape = RoundedCornerShape(style.cornerRadiusDp.dp),
@@ -837,12 +866,17 @@ internal fun SeekPreviewBubbleSimple(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val glass = playerFeedbackGlassEnabled()
     val shape = RoundedCornerShape(style.cornerRadiusDp.dp).withGlassCorners(glass)
     AppSurface(
         color = if (glass) Color.Transparent else Color.Black.copy(alpha = 0.9f),
         shape = shape,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         shadowElevation = style.shadowElevationDp.dp,
         modifier = modifier
             .then(
@@ -853,6 +887,7 @@ internal fun SeekPreviewBubbleSimple(
                 }
             )
             .width(bubbleWidthDp.dp)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -873,6 +908,9 @@ internal fun SeekPreviewBubbleSimple(
 =======
             .then(if (glass) Modifier.playerFeedbackSurface(shape, Color.Transparent) else Modifier)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            .then(if (glass) Modifier.playerFeedbackSurface(shape, Color.Transparent) else Modifier)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         Column(
             modifier = Modifier.padding(
@@ -891,6 +929,7 @@ internal fun SeekPreviewBubbleSimple(
                 )
                 Spacer(modifier = Modifier.height(2.dp))
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -917,6 +956,10 @@ internal fun SeekPreviewBubbleSimple(
             PlayerFeedbackNumber(
                 value = targetPositionMs / 1000L,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            PlayerFeedbackNumber(
+                value = targetPositionMs / 1000L,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 text = FormatUtils.formatDuration((targetPositionMs / 1000L).toInt()),
                 color = Color.White,
                 fontSize = style.timeFontSp.sp,
@@ -926,6 +969,7 @@ internal fun SeekPreviewBubbleSimple(
             val deltaSeconds = (targetPositionMs - currentPositionMs) / 1000L
             if (deltaSeconds != 0L) {
                 Spacer(modifier = Modifier.height(2.dp))
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -952,6 +996,10 @@ internal fun SeekPreviewBubbleSimple(
                 PlayerFeedbackNumber(
                     value = deltaSeconds,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                PlayerFeedbackNumber(
+                    value = deltaSeconds,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     text = if (deltaSeconds > 0L) "+${deltaSeconds}s" else "${deltaSeconds}s",
                     color = com.android.purebilibili.core.ui.MediaContrastPalette.Foreground,
                     fontSize = style.deltaFontSp.sp,
@@ -961,6 +1009,7 @@ internal fun SeekPreviewBubbleSimple(
         }
     }
 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1118,3 +1167,5 @@ internal fun SeekPreviewFilmstrip(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

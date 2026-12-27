@@ -107,6 +107,7 @@ internal const val PROFILE_TABLET_DYNAMIC_MEDIA_MAX_WIDTH_DP = 320
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal data class ProfileDockClearanceDp(
     val leftDp: Float,
     val rightDp: Float,
@@ -139,6 +140,8 @@ internal fun resolveProfileDockClearanceDp(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveProfileTabletBannerHeightDp(
     topBarInsetDp: Float,
     revealHeightDp: Int,
@@ -157,6 +160,7 @@ internal fun resolveProfileTabletBannerParallaxShiftPx(
 
 internal fun resolveProfileTabletScrollOffsetPx(
     railScrollPx: Int,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -184,6 +188,8 @@ internal fun resolveProfileTabletScrollOffsetPx(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     feedScrollPx: Float,
 ): Float {
     return maxOf(
@@ -204,6 +210,7 @@ internal fun resolveProfileTabletFeedScrollOffsetPx(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -213,6 +220,8 @@ internal fun resolveProfileTabletFeedScrollOffsetPx(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 internal fun resolveProfileTabletTopChromeProgress(

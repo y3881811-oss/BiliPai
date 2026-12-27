@@ -23,6 +23,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <item type="mipmap" name="ic_launcher_foreground">@mipmap/ic_launcher_shared_9225a95317069a6c</item>
     <item type="mipmap" name="ic_launcher_retro">@mipmap/ic_launcher_shared_9c2a5147efa89455</item>
     <item type="mipmap" name="ic_launcher_retro_round">@mipmap/ic_launcher_shared_9c2a5147efa89455</item>
@@ -35,6 +36,8 @@
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <item type="mipmap" name="ic_launcher_blue_snow_maid_front_foreground">@mipmap/ic_launcher_shared_558545616ddcaff6</item>
     <item type="mipmap" name="ic_launcher_blue_snow_maid_front_monochrome">@mipmap/ic_launcher_shared_22ce6532f267d5d4</item>
     <item type="mipmap" name="ic_launcher_blue_snow_maid_monochrome">@mipmap/ic_launcher_shared_22ce6532f267d5d4</item>

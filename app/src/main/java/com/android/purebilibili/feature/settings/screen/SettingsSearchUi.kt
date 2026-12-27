@@ -1,9 +1,13 @@
 package com.android.purebilibili.feature.settings
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.os.Build
 
 import com.android.purebilibili.core.ui.AppContentColors
@@ -51,6 +55,7 @@ import com.android.purebilibili.navigation3.BiliPaiNavKey
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.navigation3.rememberSystemWindowNavigationControl
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -62,6 +67,8 @@ import com.android.purebilibili.navigation3.rememberSystemWindowNavigationContro
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.adaptiveSquircleBackground
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppPreference
@@ -128,6 +135,7 @@ internal fun SettingsHomeSearchEntry(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val search = rememberSystemWindowNavigationControl(BiliPaiNavKey.SettingsSearch, CircleShape, onClick)
     Box(modifier = modifier.padding(horizontal = visualSpec.screenHorizontalPadding).then(search.modifier)) {
         // Material boundary: keep the disabled MD3/Miuix entry and its defaults intact.
@@ -184,11 +192,16 @@ internal fun SettingsHomeSearchEntry(
         target = BiliPaiNavKey.SettingsSearch,
         shape = CircleShape,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val entryShape = if (LocalAppThemeConfig.current.liquidGlassEnabled) GlassCapsuleShape else CircleShape
     SettingsNavigationContainerOrigin(
         target = BiliPaiNavKey.SettingsSearch,
         shape = entryShape,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         onClick = onClick,
     ) { sourceModifier, open ->
         Box(modifier = modifier.padding(horizontal = visualSpec.screenHorizontalPadding).then(sourceModifier)) {
@@ -202,10 +215,14 @@ internal fun SettingsHomeSearchEntry(
             }
             BottomBarMatchedReusableLiquidDock(
 <<<<<<< HEAD
+<<<<<<< HEAD
                 shape = CircleShape,
 =======
                 shape = entryShape,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                shape = entryShape,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 backdrop = settingsSearchBackdrop(contentBackdrop),
                 reuseEnabled = true,
                 elasticFeedbackEnabled = true,
@@ -221,10 +238,14 @@ internal fun SettingsHomeSearchEntry(
                         .fillMaxWidth()
                         .heightIn(min = AppChromeSizeTokens.LiquidSearchFieldHeightDp.dp)
 <<<<<<< HEAD
+<<<<<<< HEAD
                         .clip(CircleShape)
 =======
                         .clip(entryShape)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        .clip(entryShape)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         .clickable(onClick = open)
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -248,6 +269,7 @@ internal fun SettingsHomeSearchEntry(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -257,6 +279,8 @@ internal fun SettingsHomeSearchEntry(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
@@ -343,6 +367,7 @@ internal fun resolveSettingsSearchResultTextLayout(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun SettingsSearchResultRow(
     result: SettingsSearchResult,
     settingsState: SettingsUiState,
@@ -380,6 +405,8 @@ internal fun SettingsSearchResultRow(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun rememberSettingsSearchCurrentValue(
     result: SettingsSearchResult,
     settingsState: SettingsUiState,
@@ -391,11 +418,14 @@ internal fun rememberSettingsSearchCurrentValue(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val seedValue = when (result.settingId) {
         SETTINGS_ICON_GLYPHS_SETTING_ID -> stringResource(currentSettingsIconGlyphs().labelResId)
         "appearance.app_font_size_preset" -> stringResource(
@@ -434,6 +464,7 @@ internal fun rememberSettingsSearchCurrentValue(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             ?: legacySettingsCurrentValue(result.settingId, settingsState)
                 .takeIf { it.isNotBlank() }
@@ -446,6 +477,10 @@ internal fun rememberSettingsSearchCurrentValue(
             ?: legacySettingsCurrentValue(result.settingId, settingsState)
                 .takeIf { it.isNotBlank() }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            ?: legacySettingsCurrentValue(result.settingId, settingsState)
+                .takeIf { it.isNotBlank() }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ?: playbackSettingStateValue(result.settingId, settingsState)
     }
     val rawCurrentValue = if (valueFlow != null) {
@@ -454,6 +489,7 @@ internal fun rememberSettingsSearchCurrentValue(
     } else {
         seedValue
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -467,6 +503,9 @@ internal fun rememberSettingsSearchCurrentValue(
 =======
     return when (rawCurrentValue) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    return when (rawCurrentValue) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         "开启" -> stringResource(R.string.pb_sub_opt_on)
         "关闭" -> stringResource(R.string.pb_sub_opt_off)
         "跟随上次" -> stringResource(R.string.pb_follow_last)
@@ -476,11 +515,14 @@ internal fun rememberSettingsSearchCurrentValue(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 @Composable
@@ -503,11 +545,14 @@ internal fun SettingsSearchResultRow(
     val currentValue = rememberSettingsSearchCurrentValue(result, settingsState)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val localizedPath = remember(result.path, context) {
         localizeSettingsSearchPath(result.path, context)
     }
@@ -524,6 +569,7 @@ internal fun SettingsSearchResultRow(
         com.android.purebilibili.core.ui.components.LocalAppTextSearchQuery provides query,
     ) {
         AppPreferenceGroup(modifier = modifier) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -547,6 +593,8 @@ internal fun SettingsSearchResultRow(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val target = remember(result) {
                 if (result.target == SettingsSearchTarget.NEARBY_HANDOFF) null
                 else resolveSettingsSearchNavigation(result)
@@ -567,6 +615,7 @@ internal fun SettingsSearchResultRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -576,6 +625,8 @@ internal fun SettingsSearchResultRow(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 }

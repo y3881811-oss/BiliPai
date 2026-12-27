@@ -9,6 +9,7 @@ import com.android.purebilibili.core.util.localizedString
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 data class UserBasicInfo(val mid: Long, val name: String, val face: String)
 
 internal object InboxUserInfoResolver {
@@ -30,6 +31,8 @@ internal object InboxUserInfoResolver {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 data class UserBasicInfo(
     val mid: Long,
     val name: String,
@@ -63,6 +66,7 @@ internal object InboxUserInfoResolver {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -72,6 +76,8 @@ internal object InboxUserInfoResolver {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ),
         )
     }
@@ -131,6 +137,7 @@ internal object InboxUserInfoResolver {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
         if (mergedName.isEmpty() && mergedFace.isEmpty()) {
 =======
@@ -158,12 +165,18 @@ internal object InboxUserInfoResolver {
 
         if (mergedName.isEmpty() && mergedFace.isEmpty() && mergedHasSpaceProfile == null) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val mergedHasSpaceProfile = fetched.hasSpaceProfile ?: existing?.hasSpaceProfile
+
+        if (mergedName.isEmpty() && mergedFace.isEmpty() && mergedHasSpaceProfile == null) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             return existing
         }
 
         return UserBasicInfo(
             mid = mergedMid,
             name = mergedName,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -190,6 +203,10 @@ internal object InboxUserInfoResolver {
             face = mergedFace,
             hasSpaceProfile = mergedHasSpaceProfile,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            face = mergedFace,
+            hasSpaceProfile = mergedHasSpaceProfile,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 

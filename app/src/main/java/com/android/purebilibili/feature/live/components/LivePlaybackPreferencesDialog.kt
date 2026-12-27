@@ -1,6 +1,7 @@
 package com.android.purebilibili.feature.live.components
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.util.toUserFriendlyMessage
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -16,6 +17,8 @@ import com.android.purebilibili.core.ui.AppContentColors
 import com.android.purebilibili.core.ui.components.*
 import com.android.purebilibili.core.util.NetworkUtils
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -60,11 +63,15 @@ import com.android.purebilibili.core.ui.components.AppTextButton
 import com.android.purebilibili.core.ui.components.appVerticalScroll as verticalScroll
 import com.android.purebilibili.core.util.NetworkUtils
 import com.android.purebilibili.core.util.toUserFriendlyMessage
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.live.livePreferredQualityOptions
 import com.android.purebilibili.feature.live.normalizeLiveCdnHost
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+<<<<<<< HEAD
 <<<<<<< HEAD
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
@@ -101,6 +108,8 @@ internal fun LivePlaybackPreferencesDialog(onDismiss: () -> Unit, onQualityChang
     var hostError by remember { mutableStateOf<String?>(null) }
     var saving by remember { mutableStateOf(false) }
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 private enum class LivePlaybackPrefsPage {
     MAIN,
@@ -136,7 +145,10 @@ internal fun LivePlaybackPreferencesDialog(
     var hostError by remember { mutableStateOf<String?>(null) }
     var saving by remember { mutableStateOf(false) }
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun save(action: suspend () -> Unit) {
         if (saving) return
         saving = true
@@ -146,6 +158,7 @@ internal fun LivePlaybackPreferencesDialog(
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
+<<<<<<< HEAD
 <<<<<<< HEAD
                 AppStatusPillBus.showOrToast(context, error.toUserFriendlyMessage(context.getString(R.string.w12_save_failed_retry)))
             } finally { saving = false }
@@ -292,6 +305,8 @@ private fun LiveQualityPreferenceRow(title: String, quality: Int, enabled: Boole
             livePreferredQualityOptions.forEach { (code, name) ->
                 AppDropdownMenuItem(selected = code == quality, text = { AppText(if (code == quality) stringResource(R.string.w12_live_quality_current_fmt, name) else name) }, onClick = { expanded = false; onSelect(code) })
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 AppStatusPillBus.showOrToast(
                     context,
                     error.toUserFriendlyMessage(context.getString(R.string.w12_save_failed_retry)),
@@ -585,16 +600,25 @@ private fun LiveCdnHostEditorContent(
             }
             AppButton(enabled = enabled, onClick = onSave) {
                 AppText(stringResource(R.string.w12_save))
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @Composable
 private fun rememberLiveQualityLabel(quality: Int): String =
     livePreferredQualityOptions.firstOrNull { it.first == quality }?.second
         ?: stringResource(R.string.w12_live_quality_code_fmt, quality)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

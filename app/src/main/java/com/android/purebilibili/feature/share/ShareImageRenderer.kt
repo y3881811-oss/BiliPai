@@ -18,6 +18,7 @@ import kotlinx.coroutines.ensureActive
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.flow.first
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -27,6 +28,9 @@ import kotlinx.coroutines.flow.first
 =======
 import kotlinx.coroutines.flow.first
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import kotlinx.coroutines.flow.first
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.UUID
@@ -36,6 +40,7 @@ import com.android.purebilibili.R
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.theme.loadStoredAppTypeface
@@ -48,6 +53,10 @@ import com.android.purebilibili.core.theme.loadStoredAppTypeface
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.theme.loadStoredAppTypeface
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.store.SettingsManager
+import com.android.purebilibili.core.theme.loadStoredAppTypeface
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.util.localizedString
 
 /** 分页导出限制单张位图内存，不截断正文；预览、保存和分享始终使用同一批文件。 */
@@ -68,6 +77,7 @@ internal suspend fun renderShareImages(context: Context, document: ShareImageDoc
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val customFontFileName = runCatching { SettingsManager.getAppFontFileName(context).first() }.getOrDefault("")
     val regularTypeface = loadStoredAppTypeface(context, customFontFileName, bold = false) ?: Typeface.DEFAULT
@@ -83,6 +93,11 @@ internal suspend fun renderShareImages(context: Context, document: ShareImageDoc
     val regularTypeface = loadStoredAppTypeface(context, customFontFileName, bold = false) ?: Typeface.DEFAULT
     val boldTypeface = loadStoredAppTypeface(context, customFontFileName, bold = true) ?: Typeface.DEFAULT_BOLD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val customFontFileName = runCatching { SettingsManager.getAppFontFileName(context).first() }.getOrDefault("")
+    val regularTypeface = loadStoredAppTypeface(context, customFontFileName, bold = false) ?: Typeface.DEFAULT
+    val boldTypeface = loadStoredAppTypeface(context, customFontFileName, bold = true) ?: Typeface.DEFAULT_BOLD
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var bitmap = Bitmap.createBitmap(width, pageHeight, Bitmap.Config.ARGB_8888)
     var canvas = Canvas(bitmap).apply { drawColor(backgroundColor) }
     var y = margin
@@ -126,6 +141,7 @@ internal suspend fun renderShareImages(context: Context, document: ShareImageDoc
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             typeface = if (block.heading) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
 =======
             typeface = if (block.heading) boldTypeface else regularTypeface
@@ -136,6 +152,9 @@ internal suspend fun renderShareImages(context: Context, document: ShareImageDoc
 =======
             typeface = if (block.heading) boldTypeface else regularTypeface
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            typeface = if (block.heading) boldTypeface else regularTypeface
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         val layout = StaticLayout.Builder.obtain(text, 0, text.length, textPaint, innerWidth)
             .setIncludePad(true).setLineSpacing(12f, 1f).build()
@@ -182,6 +201,7 @@ internal suspend fun renderShareImages(context: Context, document: ShareImageDoc
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     val name = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = authorColor; textSize = 38f; typeface = Typeface.DEFAULT_BOLD }
                     canvas.drawText(TextUtils.ellipsize(block.name, name, (innerWidth - 110).toFloat(), TextUtils.TruncateAt.END).toString(), margin + 108f, y + 38f, name)
                     name.textSize = 27f; name.color = secondaryColor
@@ -200,6 +220,11 @@ internal suspend fun renderShareImages(context: Context, document: ShareImageDoc
                     canvas.drawText(TextUtils.ellipsize(block.name, name, (innerWidth - 110).toFloat(), TextUtils.TruncateAt.END).toString(), margin + 108f, y + 38f, name)
                     name.textSize = 27f; name.color = secondaryColor; name.typeface = regularTypeface
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    val name = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = authorColor; textSize = 38f; typeface = boldTypeface }
+                    canvas.drawText(TextUtils.ellipsize(block.name, name, (innerWidth - 110).toFloat(), TextUtils.TruncateAt.END).toString(), margin + 108f, y + 38f, name)
+                    name.textSize = 27f; name.color = secondaryColor; name.typeface = regularTypeface
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     canvas.drawText(TextUtils.ellipsize(block.metadata, name, (innerWidth - 110).toFloat(), TextUtils.TruncateAt.END).toString(), margin + 108f, y + 80f, name)
                     y += 120
                 }
@@ -216,6 +241,7 @@ internal suspend fun renderShareImages(context: Context, document: ShareImageDoc
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = footerColor; textSize = 32f }
 =======
             val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = footerColor; textSize = 32f; typeface = regularTypeface }
@@ -226,6 +252,9 @@ internal suspend fun renderShareImages(context: Context, document: ShareImageDoc
 =======
             val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = footerColor; textSize = 32f; typeface = regularTypeface }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = footerColor; textSize = 32f; typeface = regularTypeface }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             canvas.drawText(localizedString(R.string.w15_shr_scan_qr_fmt, "识别二维码，查看${document.title}", document.title), margin.toFloat(), y + 60f, textPaint)
             textPaint.textSize = 27f
             canvas.drawText("BiliPai · ${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.getDefault()).format(java.util.Date())}", margin.toFloat(), y + 110f, textPaint)

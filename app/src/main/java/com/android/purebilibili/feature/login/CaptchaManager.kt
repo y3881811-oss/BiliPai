@@ -205,9 +205,17 @@ class CaptchaManager(private val activity: Activity) {
             .also { call ->
                 call.enqueue(object : Callback {
                     override fun onFailure(call: Call, e: IOException) {
+<<<<<<< HEAD
                         if (call.isCanceled()) return
                         activity.runOnUiThread {
                             if (webView != null) onFailed(localizedString(R.string.w14_cap_config_failed_fmt, "验证配置加载失败: ${e.message}", e.message.orEmpty()))
+=======
+                        if (call.isCanceled() || activity.isDestroyed) return
+                        activity.runOnUiThread {
+                            if (!activity.isDestroyed && webView != null) {
+                                onFailed(localizedString(R.string.w14_cap_config_failed_fmt, "验证配置加载失败: ${e.message}", e.message.orEmpty()))
+                            }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         }
                     }
 
@@ -222,8 +230,14 @@ class CaptchaManager(private val activity: Activity) {
                                 )
                             }
                         }
+<<<<<<< HEAD
                         activity.runOnUiThread {
                             if (webView == null || call.isCanceled()) return@runOnUiThread
+=======
+                        if (activity.isDestroyed) return
+                        activity.runOnUiThread {
+                            if (activity.isDestroyed || webView == null || call.isCanceled()) return@runOnUiThread
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             result.onSuccess(onSuccess).onFailure { error ->
                                 onFailed(
                                     if (error is GeetestConfigRejectedException) error.message.orEmpty()
@@ -398,8 +412,19 @@ class CaptchaManager(private val activity: Activity) {
     }
 
     private fun releaseWebView(rendererGone: Boolean = false) {
+<<<<<<< HEAD
         val view = webView ?: return
         webView = null
+=======
+        if (rendererGone) {
+            WebViewProcessTimerBudget.discard(timerOwner)
+        } else {
+            WebViewProcessTimerBudget.deactivate(timerOwner)
+        }
+        val view = webView ?: return
+        webView = null
+        runCatching { view.removeJavascriptInterface("Android") }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         (view.parent as? ViewGroup)?.removeView(view)
         if (!rendererGone) view.stopLoading()
         view.destroy()

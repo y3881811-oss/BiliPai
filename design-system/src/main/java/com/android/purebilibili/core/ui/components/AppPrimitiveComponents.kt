@@ -30,6 +30,7 @@ import top.yukonga.miuix.kmp.basic.DropdownDefaults
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.basic.Check as NativeMenuCheck
 =======
@@ -47,6 +48,11 @@ import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Ok as NativeMenuCheck
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.toCachedImageVector
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Ok as NativeMenuCheck
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.ScrollState
 import com.android.purebilibili.core.ui.components.appHorizontalScroll as horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -1170,6 +1176,7 @@ internal fun AppNativeDropdownMenuItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             imageVector = MiuixIcons.Basic.NativeMenuCheck,
 =======
                             imageVector = MiuixIcons.Symbol.NativeMenuCheck.toCachedImageVector(),
@@ -1180,6 +1187,9 @@ internal fun AppNativeDropdownMenuItem(
 =======
                             imageVector = MiuixIcons.Symbol.NativeMenuCheck.toCachedImageVector(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                            imageVector = MiuixIcons.Symbol.NativeMenuCheck.toCachedImageVector(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             contentDescription = null,
                             tint = if (selected == true) contentColor else Color.Transparent,
                             modifier = Modifier.size(DropdownDefaults.CheckIconSize),

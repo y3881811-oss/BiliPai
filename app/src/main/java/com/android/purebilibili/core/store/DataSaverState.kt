@@ -9,6 +9,7 @@ import android.os.Handler
 import android.os.Looper
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
+<<<<<<< HEAD
 
 /** 进程级省流量与默认网络快照：系统查询只用于初始化，后续由设置与网络回调更新。 */
 internal class DataSaverState private constructor(context: Context) {
@@ -21,6 +22,21 @@ internal class DataSaverState private constructor(context: Context) {
     val currentNetwork: Network?
         get() = defaultNetwork
     @Volatile private var capabilities = connectivity.getNetworkCapabilities(defaultNetwork)
+=======
+import com.android.purebilibili.core.coroutines.AppScope
+import kotlinx.coroutines.launch
+
+/** 进程级省流量与默认网络快照：系统查询只用于初始化，后续由设置与网络回调更新。 */
+internal class DataSaverState private constructor(context: Context) {
+    private lateinit var preferences: SharedPreferences
+    private val handler = Handler(Looper.getMainLooper())
+    @Volatile private var mode = SettingsManager.DataSaverMode.ALWAYS
+    @Volatile
+    private var defaultNetwork: Network? = null
+    val currentNetwork: Network?
+        get() = defaultNetwork
+    @Volatile private var capabilities: NetworkCapabilities? = null
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val cellular: Boolean
         get() = capabilities?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true
 
@@ -58,17 +74,23 @@ internal class DataSaverState private constructor(context: Context) {
                 this@DataSaverState.capabilities = capabilities
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 com.android.purebilibili.core.util.NetworkQualityGuard.updateNetworkCapabilities(
                     networkKey = network,
                     linkDownstreamBandwidthKbps = capabilities.linkDownstreamBandwidthKbps,
                 )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 publish()
             }
         }
@@ -79,17 +101,22 @@ internal class DataSaverState private constructor(context: Context) {
                 capabilities = null
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 com.android.purebilibili.core.util.NetworkQualityGuard.onNetworkLost()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
                 com.android.purebilibili.core.util.NetworkQualityGuard.onNetworkLost()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                com.android.purebilibili.core.util.NetworkQualityGuard.onNetworkLost()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 publish()
             }
         }
     }
 
+<<<<<<< HEAD
     init {
         // 与应用同寿命；所有回调统一在主线程，不为每张图片注册监听器。
 <<<<<<< HEAD
@@ -97,15 +124,32 @@ internal class DataSaverState private constructor(context: Context) {
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    // Until the first snapshot is ready, avoid large cover requests and Wi-Fi prefetches.
+    // Constructing the singleton from an early UI consumer never waits for Binder or disk.
+    internal val initialization = AppScope.ioScope.launch {
+        val connectivity = requireNotNull(context.getSystemService(ConnectivityManager::class.java))
+        defaultNetwork = connectivity.activeNetwork
+        capabilities = connectivity.getNetworkCapabilities(defaultNetwork)
+        preferences = context.getSharedPreferences("data_saver", Context.MODE_PRIVATE)
+        // Finish disk loading on IO before registering the preference listener.
+        preferences.contains("mode")
+        preferences.registerOnSharedPreferenceChangeListener(preferenceListener)
+        // Close the gap between reading the preference and installing its listener.
+        refreshMode()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         com.android.purebilibili.core.util.NetworkQualityGuard.updateNetworkCapabilities(
             networkKey = defaultNetwork,
             linkDownstreamBandwidthKbps = capabilities?.linkDownstreamBandwidthKbps,
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
         preferences.registerOnSharedPreferenceChangeListener(preferenceListener)
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         connectivity.registerDefaultNetworkCallback(networkCallback, handler)
     }
 
@@ -119,9 +163,16 @@ internal class DataSaverState private constructor(context: Context) {
         activeState.value = resolveActive()
     }
 
+<<<<<<< HEAD
     private fun refreshMode() {
         mode = SettingsManager.DataSaverMode.fromValue(
             preferences.getInt("mode", SettingsManager.DataSaverMode.MOBILE_ONLY.value)
+=======
+    @Synchronized
+    private fun refreshMode() {
+        mode = SettingsManager.DataSaverMode.fromValue(
+            preferences.getInt("mode", SettingsManager.DataSaverMode.OFF.value)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
         publish()
     }

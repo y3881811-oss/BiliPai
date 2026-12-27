@@ -40,6 +40,7 @@ class LiveBiliPaiVisualPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(30, ios.playerButtonTouchTargetDp)
         assertEquals(30, md3.playerButtonTouchTargetDp)
         assertEquals(30, miuix.playerButtonTouchTargetDp)
@@ -68,6 +69,11 @@ class LiveBiliPaiVisualPolicyTest {
         assertEquals(48, md3.playerButtonTouchTargetDp)
         assertEquals(48, miuix.playerButtonTouchTargetDp)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertEquals(48, ios.playerButtonTouchTargetDp)
+        assertEquals(48, md3.playerButtonTouchTargetDp)
+        assertEquals(48, miuix.playerButtonTouchTargetDp)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(30, ios.playerButtonVisualSizeDp)
         assertEquals(30, md3.playerButtonVisualSizeDp)
         assertEquals(30, miuix.playerButtonVisualSizeDp)

@@ -44,6 +44,7 @@ internal fun ChatSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -53,11 +54,14 @@ internal fun ChatSettingsScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val canOpenPeerSpace = canOpenChatPeerSpace(
         sessionType = 1,
         talkerId = talkerId,
         hasSpaceProfile = state.userInfo?.hasSpaceProfile,
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -71,10 +75,13 @@ internal fun ChatSettingsScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     MessageAppScaffold(topBar = { AppTopBar(title = stringResource(R.string.w14_msg_chat_settings), navigationIcon = { AppIconButton(onClick = onBack) { AppIcon(rememberAppBackIcon(), stringResource(R.string.w14_back)) } }) }) { padding ->
         val scrollState = rememberScrollState()
         StatusBarScrollableContent(scrollState, enabled = !confirmBlock && !confirmIntercept)
         Column(Modifier.fillMaxSize().responsiveContentWidth().padding(padding).verticalScroll(scrollState)) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -90,12 +97,15 @@ internal fun ChatSettingsScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             MessageSettingRow(
                 title = state.userInfo?.name ?: userName,
                 subtitle = if (canOpenPeerSpace) "UID: $talkerId" else "",
                 enabled = canOpenPeerSpace,
                 onClick = { if (canOpenPeerSpace) onOpenLink("bilibili://space/$talkerId") },
             ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -109,6 +119,8 @@ internal fun ChatSettingsScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 PageAwareAsyncImage(
                     model = state.userInfo?.face,
                     contentDescription = stringResource(R.string.w14_avatar_cd),

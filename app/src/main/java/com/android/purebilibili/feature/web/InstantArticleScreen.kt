@@ -103,10 +103,14 @@ internal fun InstantArticleContent(
         content?.blocks?.filterIsInstance<FeedBlock.Image>()?.map { it.url }?.distinct().orEmpty()
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val imageRects = remember(content) { mutableStateMapOf<Int, Rect>() }
 =======
     val imageCoords = remember(content) { mutableMapOf<Int, androidx.compose.ui.layout.LayoutCoordinates>() }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val imageCoords = remember(content) { mutableMapOf<Int, androidx.compose.ui.layout.LayoutCoordinates>() }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var imageRequest by remember(content) { mutableStateOf<InstantArticleImageRequest?>(null) }
     val listState = rememberLazyListState()
     StatusBarScrollableContent(listState, enabled = content != null && imageRequest == null)
@@ -179,10 +183,14 @@ internal fun InstantArticleContent(
                         textScale = 1f,
                         imageUrls = imageUrls,
 <<<<<<< HEAD
+<<<<<<< HEAD
                         imageSourceRects = imageRects,
 =======
                         imageSourceCoords = imageCoords,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        imageSourceCoords = imageCoords,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         modifier = Modifier.widthIn(max = 720.dp).fillMaxWidth(),
                         onOpenUrl = onOpenLink,
                         onOpenImages = { images, index, rect, rects ->

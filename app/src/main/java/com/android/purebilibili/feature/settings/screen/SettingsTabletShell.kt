@@ -61,9 +61,12 @@ import com.android.purebilibili.feature.settings.rememberSettingsVector
 import com.android.purebilibili.feature.home.components.BiliPaiImmersiveTopBar
 import com.android.purebilibili.feature.home.components.shouldUseBiliPaiProgressiveTopBlur
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource
 import com.android.purebilibili.core.util.AppFoldPosture
 import com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo
@@ -185,17 +188,23 @@ fun SettingsTabletShell(
                         Color.Unspecified
                     } else AppSurfaceTokens.groupedListContainer(),
 <<<<<<< HEAD
+<<<<<<< HEAD
                     recordingEnabled = LocalChromeBackdropRecordingAllowed.current && !lowBlurBudget,
                 )
             } else null
             val tabletChromeBackdrop = tabletChromeSource?.takeIf { it.isReady }?.backdrop
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     progressiveTopBlur = progressive,
                     recordingEnabled = com.android.purebilibili.core.ui.blur.chromeBackdropAllowed(progressive) && !lowBlurBudget,
                 )
             } else null
             val tabletChromeBackdrop = tabletChromeSource?.takeIf { it.canDrawTopChrome }?.backdrop
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val tabletHazeState = if (
                 config.headerBlurEnabled && !progressive &&
                     shouldAllowRenderEffectBackedHazeEffect(Build.VERSION.SDK_INT)
@@ -242,6 +251,7 @@ fun SettingsTabletShell(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 actions = { com.android.purebilibili.feature.settings.SettingsAssistantAction() },
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -251,6 +261,9 @@ fun SettingsTabletShell(
 =======
                                 actions = { com.android.purebilibili.feature.settings.SettingsAssistantAction() },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                actions = { com.android.purebilibili.feature.settings.SettingsAssistantAction() },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 navigationIcon = {
                                     AppIconButton(onClick = onBack) {
                                         AppIcon(

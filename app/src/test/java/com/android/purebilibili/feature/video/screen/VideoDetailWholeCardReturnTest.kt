@@ -57,6 +57,7 @@ class VideoDetailWholeCardReturnTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         assertTrue(isWholeCardReturnSnapshotGeometryCompatible(400, 320, Rect(0f, 0f, 400f, 321f)))
         assertFalse(isWholeCardReturnSnapshotGeometryCompatible(400, 320, Rect(0f, 0f, 400f, 322f)))
@@ -82,6 +83,11 @@ class VideoDetailWholeCardReturnTest {
         assertFalse(isWholeCardReturnSnapshotGeometryCompatible(400, 320, Rect(0f, 0f, 400f, 322f)))
         assertFalse(isWholeCardReturnSnapshotGeometryCompatible(400, 320, Rect(0f, 0f, 400f, 318f)))
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertTrue(isWholeCardReturnSnapshotGeometryCompatible(400, 320, Rect(0f, 0f, 400f, 321f)))
+        assertFalse(isWholeCardReturnSnapshotGeometryCompatible(400, 320, Rect(0f, 0f, 400f, 322f)))
+        assertFalse(isWholeCardReturnSnapshotGeometryCompatible(400, 320, Rect(0f, 0f, 400f, 318f)))
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertFalse(isWholeCardReturnSnapshotGeometryCompatible(400, 320, null))
     }
 }

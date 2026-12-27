@@ -112,6 +112,11 @@ import com.android.purebilibili.feature.video.viewmodel.VIDEO_COMMENT_TYPE
 import com.android.purebilibili.feature.video.viewmodel.VideoCommentViewModel
 import com.android.purebilibili.feature.video.viewmodel.commentComposerDraftKey
 import com.android.purebilibili.feature.video.viewmodel.resolveVideoCommentSkeletonSlotCount
+<<<<<<< HEAD
+=======
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.launch
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -362,7 +367,11 @@ fun VideoCommentSheetHost(
     aid: Long,
     commentType: Int = VIDEO_COMMENT_TYPE,
     upMid: Long = 0,
+<<<<<<< HEAD
     expectedReplyCount: Int = 0,
+=======
+    expectedReplyCount: Int? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     emoteMap: Map<String, String> = emptyMap(),
     onRootCommentClick: (() -> Unit)? = null,
     onReplyClick: ((ReplyItem) -> Unit)? = null,
@@ -386,6 +395,7 @@ fun VideoCommentSheetHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -398,6 +408,9 @@ fun VideoCommentSheetHost(
 =======
     bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
@@ -457,12 +470,16 @@ fun VideoCommentSheetHost(
     )
     val motionSpec = rememberAppBottomSheetMotion()
     val commentBackState = rememberNavigationEventState(NavigationEventInfo.None)
+<<<<<<< HEAD
     val backTransition = commentBackState.transitionState as? NavigationEventTransitionState.InProgress
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val predictiveMotionEnabled = com.android.purebilibili.core.ui.LocalPredictiveBackGestureEnabled.current &&
         com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current &&
         !com.android.purebilibili.core.ui.motion.rememberSystemReduceMotion()
     var mainBackClosing by remember { mutableStateOf(false) }
     val latestOnDismiss by rememberUpdatedState(onDismiss)
+<<<<<<< HEAD
     val rawMainBackProgress = resolveVideoCommentPredictiveBackProgress(
         inProgress = predictiveMotionEnabled && backTransition != null &&
             hostContent == VideoCommentSheetHostContent.MAIN_LIST,
@@ -479,6 +496,38 @@ fun VideoCommentSheetHost(
             if (mainBackClosing && hostVisible && progress >= 1f) latestOnDismiss()
         },
     )
+=======
+    val latestMotionSpec = rememberUpdatedState(motionSpec)
+    val latestPredictiveMotionEnabled = rememberUpdatedState(predictiveMotionEnabled)
+    val latestHostContent = rememberUpdatedState(hostContent)
+    val latestHostVisible = rememberUpdatedState(hostVisible)
+    // 主评论与楼中楼共用返回分发；提交后先走完剩余位移，取消则从当前进度回弹，进度不在组合期读取。
+    val mainBackProgress = remember(commentBackState) {
+        androidx.compose.animation.core.Animatable(0f)
+    }
+    LaunchedEffect(commentBackState, mainBackClosing) {
+        if (mainBackClosing) {
+            mainBackProgress.animateTo(1f, latestMotionSpec.value.dragSettleSpec)
+            if (latestHostVisible.value && mainBackProgress.value >= 1f) {
+                latestOnDismiss()
+            }
+            return@LaunchedEffect
+        }
+        snapshotFlow { commentBackState.transitionState }.collectLatest { state ->
+            val transition = state as? NavigationEventTransitionState.InProgress
+            val target = resolveVideoCommentPredictiveBackProgress(
+                inProgress = latestPredictiveMotionEnabled.value && transition != null &&
+                    latestHostContent.value == VideoCommentSheetHostContent.MAIN_LIST,
+                progress = transition?.latestEvent?.progress ?: 0f,
+            )
+            if (transition != null) {
+                mainBackProgress.snapTo(target)
+            } else if (mainBackProgress.value != target) {
+                mainBackProgress.animateTo(target, latestMotionSpec.value.dragSettleSpec)
+            }
+        }
+    }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     LaunchedEffect(hostVisible, sheetVisibility.isIdle, sheetVisibility.currentState) {
         if (!hostVisible && sheetVisibility.isIdle && !sheetVisibility.currentState) {
             mainBackClosing = false
@@ -516,6 +565,7 @@ fun VideoCommentSheetHost(
         hostVisibilityProgress = hostVisibilityProgress,
         isDragDismissExitPending = isDragDismissExitPending
     )
+<<<<<<< HEAD
     val mainSheetVisibilityProgress = resolveVideoCommentSheetPresentationProgress(
         hostVisibilityProgress = hostVisibilityProgress,
         dragVisibilityProgress = sheetDragVisibilityProgress,
@@ -525,6 +575,23 @@ fun VideoCommentSheetHost(
 
     SideEffect {
         onMainSheetVisibilityProgressChange(mainSheetVisibilityProgress)
+=======
+    val latestHostVisibilityProgress = rememberUpdatedState(hostVisibilityProgress)
+    val latestSheetDragVisibilityProgress = rememberUpdatedState(sheetDragVisibilityProgress)
+    val latestPreferDragProgress = rememberUpdatedState(isDraggingSheet || isDismissDragSettling)
+    val latestOnMainSheetVisibilityProgressChange = rememberUpdatedState(onMainSheetVisibilityProgressChange)
+    LaunchedEffect(mainBackProgress) {
+        snapshotFlow {
+            resolveVideoCommentSheetPresentationProgress(
+                hostVisibilityProgress = latestHostVisibilityProgress.value,
+                dragVisibilityProgress = latestSheetDragVisibilityProgress.value,
+                preferDragProgress = latestPreferDragProgress.value,
+                predictiveBackProgress = mainBackProgress.value,
+            )
+        }.distinctUntilChanged().collect { progress ->
+            latestOnMainSheetVisibilityProgressChange.value(progress)
+        }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     LaunchedEffect(isDismissDragSettling, sheetDragOffsetPx, mainSheetMeasuredHeightPx, hostContent) {
@@ -543,11 +610,50 @@ fun VideoCommentSheetHost(
             }
         }
     }
+<<<<<<< HEAD
     val overlayVisual = remember(mainSheetVisible, mainSheetVisibilityProgress, maxScrimAlphaOverride) {
         resolveVideoCommentSheetHostOverlayVisual(
             mainSheetVisible = mainSheetVisible,
             presentationProgress = mainSheetVisibilityProgress,
             maxScrimAlphaOverride = maxScrimAlphaOverride
+=======
+    val latestMainSheetVisible = rememberUpdatedState(mainSheetVisible)
+    val latestMaxScrimAlphaOverride = rememberUpdatedState(maxScrimAlphaOverride)
+    val readOverlayVisual: () -> com.android.purebilibili.core.ui.InteractiveOverlayProgressVisual =
+        remember(mainBackProgress) {
+            {
+                val presentationProgress = resolveVideoCommentSheetPresentationProgress(
+                    hostVisibilityProgress = latestHostVisibilityProgress.value,
+                    dragVisibilityProgress = latestSheetDragVisibilityProgress.value,
+                    preferDragProgress = latestPreferDragProgress.value,
+                    predictiveBackProgress = mainBackProgress.value,
+                )
+                resolveVideoCommentSheetHostOverlayVisual(
+                    mainSheetVisible = latestMainSheetVisible.value,
+                    presentationProgress = presentationProgress,
+                    maxScrimAlphaOverride = latestMaxScrimAlphaOverride.value,
+                )
+            }
+        }
+    val baseOverlayVisual = remember(
+        mainSheetVisible,
+        hostVisibilityProgress,
+        sheetDragVisibilityProgress,
+        isDraggingSheet,
+        isDismissDragSettling,
+        maxScrimAlphaOverride,
+    ) {
+        val basePresentationProgress = resolveVideoCommentSheetPresentationProgress(
+            hostVisibilityProgress = hostVisibilityProgress,
+            dragVisibilityProgress = sheetDragVisibilityProgress,
+            preferDragProgress = isDraggingSheet || isDismissDragSettling,
+            predictiveBackProgress = 0f,
+        )
+        resolveVideoCommentSheetHostOverlayVisual(
+            mainSheetVisible = mainSheetVisible,
+            presentationProgress = basePresentationProgress,
+            maxScrimAlphaOverride = maxScrimAlphaOverride,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 
@@ -592,6 +698,7 @@ fun VideoCommentSheetHost(
     }
 
     var threadBackCompleted by remember { mutableStateOf(false) }
+<<<<<<< HEAD
     val rawThreadBackProgress = resolveVideoCommentPredictiveBackProgress(
         inProgress = commentBackState.transitionState is NavigationEventTransitionState.InProgress &&
             hostContent == VideoCommentSheetHostContent.THREAD_DETAIL,
@@ -610,6 +717,26 @@ fun VideoCommentSheetHost(
         },
         label = "comment_thread_predictive_back",
     )
+=======
+    val threadBackProgress = remember(commentBackState) {
+        androidx.compose.animation.core.Animatable(0f)
+    }
+    LaunchedEffect(commentBackState) {
+        snapshotFlow { commentBackState.transitionState }.collectLatest { state ->
+            val transition = state as? NavigationEventTransitionState.InProgress
+            val target = resolveVideoCommentPredictiveBackProgress(
+                inProgress = transition != null &&
+                    latestHostContent.value == VideoCommentSheetHostContent.THREAD_DETAIL,
+                progress = transition?.latestEvent?.progress ?: 0f,
+            )
+            if (transition != null) {
+                threadBackProgress.snapTo(target)
+            } else if (threadBackProgress.value != target) {
+                threadBackProgress.animateTo(target, tween(180))
+            }
+        }
+    }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     LaunchedEffect(subReplyState.visible) {
         if (subReplyState.visible) threadBackCompleted = false
     }
@@ -627,6 +754,7 @@ fun VideoCommentSheetHost(
                 VideoCommentPredictiveBackTarget.CLOSE_CONVERSATION ->
                     commentViewModel.closeSubReplyConversation()
                 VideoCommentPredictiveBackTarget.CLOSE_THREAD -> {
+<<<<<<< HEAD
                     threadBackCompleted = rawThreadBackProgress > 0f
                     commentViewModel.closeSubReply()
                 }
@@ -634,6 +762,16 @@ fun VideoCommentSheetHost(
                     if (rawMainBackProgress > 0f) {
                         mainBackClosing = true
                         if (rawMainBackProgress >= 1f) onDismiss()
+=======
+                    threadBackCompleted = threadBackProgress.value > 0f
+                    commentViewModel.closeSubReply()
+                }
+                VideoCommentPredictiveBackTarget.DISMISS_SHEET -> {
+                    val currentMainBack = mainBackProgress.value
+                    if (currentMainBack > 0f) {
+                        mainBackClosing = true
+                        if (currentMainBack >= 1f) onDismiss()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     } else onDismiss()
                 }
             }
@@ -644,6 +782,7 @@ fun VideoCommentSheetHost(
         rootReplyId = subReplyState.threadRootId.takeIf { it > 0L },
         onDismiss = commentViewModel::closeSubReply,
     )
+<<<<<<< HEAD
     val threadCoveredBlurProgress = if (
         hostContent == VideoCommentSheetHostContent.THREAD_DETAIL
     ) {
@@ -653,6 +792,21 @@ fun VideoCommentSheetHost(
     }
     SideEffect {
         onCoveredBlurProgressChange?.invoke(threadCoveredBlurProgress)
+=======
+    val latestOnCoveredBlurProgressChange = rememberUpdatedState(onCoveredBlurProgressChange)
+    LaunchedEffect(threadBackProgress, threadDrag) {
+        snapshotFlow {
+            if (latestHostContent.value == VideoCommentSheetHostContent.THREAD_DETAIL) {
+                resolveCommentThreadCoveredBlurProgress(
+                    maxOf(threadBackProgress.value, threadDrag.revealProgress)
+                )
+            } else {
+                0f
+            }
+        }.distinctUntilChanged().collect { progress ->
+            latestOnCoveredBlurProgressChange.value?.invoke(progress)
+        }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     DisposableEffect(Unit) {
         onDispose {
@@ -790,7 +944,14 @@ fun VideoCommentSheetHost(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
+<<<<<<< HEAD
                         .background(Color.Black.copy(alpha = overlayVisual.scrimAlpha)),
+=======
+                        .graphicsLayer {
+                            alpha = readOverlayVisual().scrimAlpha
+                        }
+                        .background(Color.Black),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
             }
             val hostHeightPx = with(density) { maxHeight.toPx().roundToInt() }
@@ -848,7 +1009,11 @@ fun VideoCommentSheetHost(
                     },
                     color = if (mainSheetVisible) {
                         appearance.panelColor.copy(
+<<<<<<< HEAD
                             alpha = appearance.panelColor.alpha * overlayVisual.surfaceAlphaMultiplier
+=======
+                            alpha = appearance.panelColor.alpha * baseOverlayVisual.surfaceAlphaMultiplier
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         )
                     } else {
                         Color.Transparent
@@ -863,7 +1028,19 @@ fun VideoCommentSheetHost(
                             Box(
                                 modifier = Modifier
                                     .fillMaxSize()
+<<<<<<< HEAD
                                     .commentThreadNavigationBlur { threadCoveredBlurProgress },
+=======
+                                    .commentThreadNavigationBlur {
+                                        if (latestHostContent.value == VideoCommentSheetHostContent.THREAD_DETAIL) {
+                                            resolveCommentThreadCoveredBlurProgress(
+                                                maxOf(threadBackProgress.value, threadDrag.revealProgress)
+                                            )
+                                        } else {
+                                            0f
+                                        }
+                                    },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             ) {
                                 VideoCommentMainList(
                                     viewModel = commentViewModel,
@@ -957,7 +1134,11 @@ fun VideoCommentSheetHost(
                                         .then(threadDrag.containerModifier)
                                         .graphicsLayer {
                                             translationY = threadDrag.offsetPx.value + resolveCommentThreadPredictiveBackOffsetY(
+<<<<<<< HEAD
                                                 progress = threadBackProgress,
+=======
+                                                progress = threadBackProgress.value,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                                 heightPx = size.height,
                                             )
                                         }
@@ -1072,6 +1253,7 @@ fun VideoCommentSheetHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             bpxVideoContextProvider = bpxVideoContextProvider,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1084,6 +1266,9 @@ fun VideoCommentSheetHost(
 =======
             bpxVideoContextProvider = bpxVideoContextProvider,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            bpxVideoContextProvider = bpxVideoContextProvider,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 }
@@ -1124,6 +1309,7 @@ internal fun VideoCommentMainList(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource()
 =======
         com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource(
@@ -1150,6 +1336,11 @@ internal fun VideoCommentMainList(
             drawScreenContentDirectly = true,
         )
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource(
+            drawScreenContentDirectly = true,
+        )
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     } else null
     val commentChromeBackdrop = commentChromeBackdropSource?.backdrop
     // 首屏骨架按视口高度铺够槽位：少铺会让列表在数据到达时被撑长、整体跳一下。

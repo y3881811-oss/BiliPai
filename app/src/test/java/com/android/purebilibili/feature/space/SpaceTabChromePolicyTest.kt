@@ -28,6 +28,7 @@ class SpaceTabChromePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertFalse(spec.scrollable)
 =======
         assertTrue(spec.scrollable)
@@ -44,6 +45,9 @@ class SpaceTabChromePolicyTest {
 =======
         assertTrue(spec.scrollable)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertTrue(spec.scrollable)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(40, spec.heightDp)
         assertTrue(spec.indicatorHeightDp < spec.heightDp)
         assertFalse(spec.liquidGlassEffectsEnabled)
@@ -184,6 +188,7 @@ class SpaceTabChromePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun `secondary switch caps longest title to three visible slots`() {
 =======
     fun `secondary switch uses compact content sized tabs`() {
@@ -200,6 +205,9 @@ class SpaceTabChromePolicyTest {
 =======
     fun `secondary switch uses compact content sized tabs`() {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    fun `secondary switch uses compact content sized tabs`() {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val items = listOf(
             SpaceSecondarySwitchItem("video", "视频", SpaceMainTab.CONTRIBUTION),
             SpaceSecondarySwitchItem(
@@ -214,6 +222,7 @@ class SpaceTabChromePolicyTest {
         assertEquals(1, spec.selectedIndex)
         assertEquals(48, spec.heightDp)
         assertEquals(30, spec.indicatorHeightDp)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -252,6 +261,8 @@ class SpaceTabChromePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(16, spec.horizontalPaddingDp)
         assertEquals(null, spec.itemWidthDp)
         assertFalse(spec.liquidGlassEffectsEnabled)
@@ -265,6 +276,7 @@ class SpaceTabChromePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -274,11 +286,14 @@ class SpaceTabChromePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val items = listOf(
             SpaceSecondarySwitchItem("video", "视频", SpaceMainTab.CONTRIBUTION),
             SpaceSecondarySwitchItem("article", "图文", SpaceMainTab.CONTRIBUTION),
         )
         val m3Spec = resolveSpaceSecondarySwitchChromeSpec(items, "video", uiStyle = AppUiStyle.MATERIAL3)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -312,6 +327,11 @@ class SpaceTabChromePolicyTest {
         val miuixSpec = resolveSpaceSecondarySwitchChromeSpec(items, "video", uiStyle = AppUiStyle.MIUIX)
         assertEquals(16, miuixSpec.horizontalPaddingDp)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertEquals(16, m3Spec.horizontalPaddingDp)
+        val miuixSpec = resolveSpaceSecondarySwitchChromeSpec(items, "video", uiStyle = AppUiStyle.MIUIX)
+        assertEquals(16, miuixSpec.horizontalPaddingDp)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test

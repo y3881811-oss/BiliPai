@@ -43,9 +43,13 @@ import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import coil3.compose.asPainter
 import kotlin.math.abs
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlin.math.exp
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import kotlin.math.exp
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlin.math.sin
 import com.android.purebilibili.core.ui.LocalSystemReduceMotion
 import com.android.purebilibili.core.ui.motion.resolveElasticPullStep
@@ -119,11 +123,14 @@ internal fun resolveZoomableRubberBandPan(
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /**
  * 可缩放的图片组件
  * - 支持双指缩放
  * - 支持双击放大
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 单手双击按住上下拖的无级缩放倍率：向下拖放大、向上拖缩小，带边缘渐近橡皮筋。 */
 internal fun resolveZoomableDoubleTapDragScale(
     baseScale: Float,
@@ -176,7 +183,10 @@ internal fun resolveZoomableEdgePagerHandoffDirection(
  * - 支持双指缩放
  * - 支持双击放大 / 单手双击按住上下拖无级缩放
  * - 支持放大边缘推过阈值平滑交接外层 Pager 翻页
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  * - 支持长图滑动
  * - 自动处理边界限制
  */
@@ -193,14 +203,20 @@ fun ZoomableImage(
     onVerticalDismissDrag: (Offset) -> Unit = {},
     onVerticalDismissDragEnd: (Float) -> Unit = {},
 <<<<<<< HEAD
+<<<<<<< HEAD
     onVerticalDismissDragCancel: () -> Unit = {},
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onVerticalDismissDragEnd2D: ((Offset) -> Unit)? = null,
     onVerticalDismissDragCancel: () -> Unit = {},
     hasPreviousPage: Boolean = false,
     hasNextPage: Boolean = false,
     onEdgePageTurn: ((Int) -> Unit)? = null,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onExtremeAspectRatioDetected: () -> Unit = {},
     onLongPress: () -> Unit = {},
     onClick: () -> Unit = {},
@@ -222,14 +238,20 @@ fun ZoomableImage(
     val latestOnDrag by rememberUpdatedState(onVerticalDismissDrag)
     val latestOnDragEnd by rememberUpdatedState(onVerticalDismissDragEnd)
 <<<<<<< HEAD
+<<<<<<< HEAD
     val latestOnDragCancel by rememberUpdatedState(onVerticalDismissDragCancel)
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val latestOnDragEnd2D by rememberUpdatedState(onVerticalDismissDragEnd2D)
     val latestOnDragCancel by rememberUpdatedState(onVerticalDismissDragCancel)
     val latestHasPreviousPage by rememberUpdatedState(hasPreviousPage)
     val latestHasNextPage by rememberUpdatedState(hasNextPage)
     val latestOnEdgePageTurn by rememberUpdatedState(onEdgePageTurn)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val latestOnLongPress by rememberUpdatedState(onLongPress)
     val latestOnClick by rememberUpdatedState(onClick)
     var scale by remember { mutableFloatStateOf(1f) }
@@ -410,12 +432,18 @@ fun ZoomableImage(
             .pointerInput(gesturesEnabled) {
                 if (!gesturesEnabled) return@pointerInput
 <<<<<<< HEAD
+<<<<<<< HEAD
                 // 手势监听：缩放 + 拖拽
 =======
                 // 手势监听：缩放 + 拖拽 + 单手双击按住拖缩放
                 var lastSingleTapUpTimeMs = 0L
                 var lastSingleTapUpPos = Offset.Zero
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                // 手势监听：缩放 + 拖拽 + 单手双击按住拖缩放
+                var lastSingleTapUpTimeMs = 0L
+                var lastSingleTapUpPos = Offset.Zero
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 awaitEachGesture {
                     var zoom = 1f
                     var pan = Offset.Zero
@@ -425,6 +453,7 @@ fun ZoomableImage(
                     var gestureMode = ZoomableImageGestureMode.UNDECIDED
                     var verticalDismissStarted = false
 <<<<<<< HEAD
+<<<<<<< HEAD
                     var gestureCanceled = false
                     // 竖滑松手速度（px/s）：EMA 平滑瞬时速度，供回位动画延续手势动量。
                     var lastVerticalDragTimeMs = 0L
@@ -433,6 +462,8 @@ fun ZoomableImage(
                     val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
                     stopMotion()
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     var doubleTapDragZooming = false
                     var doubleTapDragBaseScale = scale
                     var doubleTapDragAnchor = Offset.Zero
@@ -450,12 +481,16 @@ fun ZoomableImage(
                     val isSecondTapCandidate = lastSingleTapUpTimeMs > 0L &&
                         (down.uptimeMillis - lastSingleTapUpTimeMs) in 1L..viewConfiguration.doubleTapTimeoutMillis &&
                         (down.position - lastSingleTapUpPos).getDistance() <= doubleTapSlop
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     val panVelocityTracker = VelocityTracker()
                     fun rootPosition(position: Offset): Offset = inputCoordinates[0]
                         ?.takeIf { it.isAttached }?.localToRoot(position) ?: position
                     panVelocityTracker.addPosition(down.uptimeMillis, rootPosition(down.position))
                     val rootPositions = mutableMapOf(down.id to rootPosition(down.position))
+<<<<<<< HEAD
 <<<<<<< HEAD
                     
 =======
@@ -463,6 +498,11 @@ fun ZoomableImage(
                     var lastReleasePos = down.position
 
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    var lastReleaseTimeMs = down.uptimeMillis
+                    var lastReleasePos = down.position
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     try {
                         do {
                             // Decide the image gesture before Pager/tap handlers process movement.
@@ -471,6 +511,7 @@ fun ZoomableImage(
                             if (!isMultiTouch && event.changes.size == 1) {
                                 val change = event.changes.first()
                                 panVelocityTracker.addPosition(change.uptimeMillis, rootPosition(change.position))
+<<<<<<< HEAD
 <<<<<<< HEAD
                             }
                             if (event.changes.none { it.pressed }) {
@@ -481,6 +522,8 @@ fun ZoomableImage(
                             // consumed flag cannot revoke it; actual cancellation uses finally.
                             val canceled = !verticalDismissStarted && event.changes.any { it.isConsumed }
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 lastReleaseTimeMs = change.uptimeMillis
                                 lastReleasePos = change.position
                             }
@@ -494,7 +537,10 @@ fun ZoomableImage(
                             // recognizer's consumed flag cannot revoke it; actual cancellation uses finally.
                             val canceled = !verticalDismissStarted && !doubleTapDragZooming &&
                                 event.changes.any { it.isConsumed }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             if (canceled) {
                                 gestureCanceled = true
                                 break
@@ -527,6 +573,7 @@ fun ZoomableImage(
                                 if (zoomMotion > touchSlop || panMotion > touchSlop) {
                                     pastTouchSlop = true
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     gestureMode = resolveZoomableImageGestureMode(
                                         isMultiTouch = isMultiTouch,
                                         scale = scale,
@@ -538,6 +585,8 @@ fun ZoomableImage(
                                         verticalDismissStarted = true
                                         latestOnDragStart()
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     if (isSecondTapCandidate && !isMultiTouch && abs(pan.y) >= abs(pan.x)) {
                                         doubleTapDragZooming = true
                                         doubleTapDragBaseScale = scale
@@ -557,7 +606,10 @@ fun ZoomableImage(
                                             verticalDismissStarted = true
                                             latestOnDragStart()
                                         }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     }
                                 }
                             }
@@ -568,17 +620,24 @@ fun ZoomableImage(
                                     latestOnDragCancel()
                                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 doubleTapDragZooming = false
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                doubleTapDragZooming = false
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 gestureMode = ZoomableImageGestureMode.IMAGE_INTERACTION
                             }
 
                             if (pastTouchSlop) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 when (gestureMode) {
                                     ZoomableImageGestureMode.VERTICAL_DISMISS -> {
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 when {
                                     doubleTapDragZooming -> {
                                         doubleTapDragTotalY += rootPanChange.y
@@ -615,15 +674,21 @@ fun ZoomableImage(
                                         event.changes.forEach { it.consume() }
                                     }
                                     gestureMode == ZoomableImageGestureMode.VERTICAL_DISMISS -> {
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         if (rootPanChange != Offset.Zero) {
                                             latestOnDrag(rootPanChange)
                                         }
                                         val moveTimeMs = event.changes.firstOrNull()?.uptimeMillis ?: 0L
                                         if (lastVerticalDragTimeMs != 0L && moveTimeMs > lastVerticalDragTimeMs) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                                             val instantVelocityY = rootPanChange.y / (moveTimeMs - lastVerticalDragTimeMs) * 1000f
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                             val dtSec = (moveTimeMs - lastVerticalDragTimeMs) / 1000f
                                             val instantVelocityX = rootPanChange.x / dtSec
                                             val instantVelocityY = rootPanChange.y / dtSec
@@ -632,7 +697,10 @@ fun ZoomableImage(
                                             } else {
                                                 verticalDragVelocityX * 0.6f + instantVelocityX * 0.4f
                                             }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                             verticalDragVelocityY = if (verticalDragVelocityY == 0f) {
                                                 instantVelocityY
                                             } else {
@@ -647,10 +715,14 @@ fun ZoomableImage(
                                         }
                                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     ZoomableImageGestureMode.IMAGE_INTERACTION -> {
 =======
                                     gestureMode == ZoomableImageGestureMode.IMAGE_INTERACTION -> {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                    gestureMode == ZoomableImageGestureMode.IMAGE_INTERACTION -> {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         val centroid = event.calculateCentroid(useCurrent = false)
                                         if (zoomChange != 1f || panChange != Offset.Zero) {
                                             val oldScale = scale
@@ -686,7 +758,10 @@ fun ZoomableImage(
                                                 offsetX = resolveZoomableRubberBandPan(offsetX, deltaX, bounds.x, maxOverPanPx)
                                                 offsetY = resolveZoomableRubberBandPan(offsetY, deltaY, bounds.y, maxOverPanPx)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                                 if (!isMultiTouch && scale > 1.01f && !edgePageTurnTriggered) {
                                                     val edgeTurn = resolveZoomableEdgePagerHandoffDirection(
                                                         offsetX = offsetX,
@@ -708,7 +783,10 @@ fun ZoomableImage(
                                                         }
                                                     }
                                                 }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                             } else {
                                                 val clamped = clampZoomableImageOffset(
                                                     Offset(offsetX + deltaX, offsetY + deltaY),
@@ -730,17 +808,23 @@ fun ZoomableImage(
                                         }
                                     }
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     ZoomableImageGestureMode.HORIZONTAL_PAGER,
                                     ZoomableImageGestureMode.UNDECIDED -> Unit
                                 }
                             }
                             val ownsMovement = gestureMode == ZoomableImageGestureMode.VERTICAL_DISMISS ||
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     else -> Unit
                                 }
                             }
                             val ownsMovement = verticalDismissStarted || doubleTapDragZooming ||
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 (gestureMode == ZoomableImageGestureMode.IMAGE_INTERACTION &&
                                     (isMultiTouch || scale > 1.01f))
                             val finalEvent = awaitPointerEvent(PointerEventPass.Final)
@@ -753,8 +837,11 @@ fun ZoomableImage(
                         } while (!gestureCanceled && event.changes.any { it.pressed })
 
 <<<<<<< HEAD
+<<<<<<< HEAD
                         if (!gestureCanceled &&
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         if (!pastTouchSlop && !isMultiTouch && !gestureCanceled) {
                             lastSingleTapUpTimeMs = if (isSecondTapCandidate) 0L else lastReleaseTimeMs
                             lastSingleTapUpPos = lastReleasePos
@@ -763,7 +850,10 @@ fun ZoomableImage(
                         }
 
                         if (!gestureCanceled && !edgePageTurnTriggered &&
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             gestureMode == ZoomableImageGestureMode.IMAGE_INTERACTION
                         ) {
                             val maxScale = resolveZoomableImageScaleLimits(
@@ -783,10 +873,14 @@ fun ZoomableImage(
                             if (needsRebound) {
                                 animateTransformSpring(clampedScale, clampedOffset)
 <<<<<<< HEAD
+<<<<<<< HEAD
                             } else if (!isMultiTouch) {
 =======
                             } else if (!isMultiTouch && !doubleTapDragZooming) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                            } else if (!isMultiTouch && !doubleTapDragZooming) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 val velocity = panVelocityTracker.calculateVelocity()
                                 flingImage(Offset(velocity.x, velocity.y))
                             }
@@ -797,15 +891,21 @@ fun ZoomableImage(
                                 latestOnDragCancel()
                             } else {
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 latestOnDragEnd(verticalDragVelocityY)
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 val end2D = latestOnDragEnd2D
                                 if (end2D != null) {
                                     end2D(Offset(verticalDragVelocityX, verticalDragVelocityY))
                                 } else {
                                     latestOnDragEnd(verticalDragVelocityY)
                                 }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             }
                         }
                     } finally {

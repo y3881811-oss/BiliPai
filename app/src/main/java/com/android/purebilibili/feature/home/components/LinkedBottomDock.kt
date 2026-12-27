@@ -1,10 +1,16 @@
 package com.android.purebilibili.feature.home.components
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.setGlassRoundRect
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.android.purebilibili.core.ui.liquidglass.primitives.setGlassRoundRect
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.AppContentColors
@@ -22,6 +28,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.layout.asPaddingValues
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -33,6 +40,10 @@ import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.navigationBars
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -57,15 +68,22 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.clearAndSetSemantics
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.zIndex
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.zIndex
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+<<<<<<< HEAD
 import androidx.compose.runtime.collectAsState
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.appElasticPress
 import com.android.purebilibili.core.ui.components.rememberAppElasticPressState
@@ -197,7 +215,11 @@ internal fun LinkedBottomDock(
         // 联想 ViewModel 必须在这里持有并随输入更新，否则永远不会发 main/suggest。
         val suggestionViewModel = rememberBottomBarSuggestionViewModel()
         val suggestionConfig = LocalBottomBarSuggestionConfig.current
+<<<<<<< HEAD
         val suggestions by suggestionViewModel.suggestions.collectAsState()
+=======
+        val suggestions by suggestionViewModel.suggestions.collectAsStateWithLifecycle()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         var suggestionDismissed by remember { mutableStateOf(false) }
         var capsuleBounds by remember { mutableStateOf<Rect?>(null) }
         val lowBlurBudgetForced = isLowBlurBudgetForced()
@@ -300,6 +322,7 @@ internal fun LinkedBottomDock(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -315,6 +338,9 @@ internal fun LinkedBottomDock(
 =======
                         visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     )
                 }
             },
@@ -334,6 +360,7 @@ internal fun LinkedBottomDock(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -349,6 +376,9 @@ internal fun LinkedBottomDock(
 =======
                         visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     )
                 }
             },
@@ -368,6 +398,7 @@ internal fun LinkedBottomDock(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -383,6 +414,9 @@ internal fun LinkedBottomDock(
 =======
                         visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        visibilityThreshold = SCROLL_COMPACT_VISIBILITY_THRESHOLD,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     )
                 }
             },
@@ -419,16 +453,21 @@ internal fun LinkedBottomDock(
 
         val nativeMiuixNavigation = com.android.purebilibili.core.ui.isMiuixNonGlassEnabled() && !hasUiSkinDecoration
 <<<<<<< HEAD
+<<<<<<< HEAD
         val shape = resolveSharedBottomBarCapsuleShape()
 =======
         val shape = resolveSharedBottomBarCapsuleShape().withGlassCorners(glassEnabled)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val shape = resolveSharedBottomBarCapsuleShape().withGlassCorners(glassEnabled)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val contentColor = AppContentColors.primaryText()
         // Only glass accents use the exact picked color; native and neutral actions retain their roles.
         val accentColor = AppContentColors.selectionAccent(glassEnabled)
         val navigationColor = com.android.purebilibili.core.ui.AppInteractionColors.nativeNavigation(
             com.android.purebilibili.core.ui.AppNavigationColorRole.BAR,
         )?.selectedContent ?: accentColor
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -439,10 +478,14 @@ internal fun LinkedBottomDock(
 =======
         val navBarBottomPadding = WindowInsets.navigationBars
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val navBarBottomPadding = WindowInsets.navigationBars
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .asPaddingValues()
             .calculateBottomPadding()
         // 未开启系统底部导航条时保证最小 20dp 底部抬高间距，避免悬浮底栏贴边过低。
         val effectiveDockBottomPadding = maxOf(navBarBottomPadding + 8.dp, 20.dp)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -450,6 +493,8 @@ internal fun LinkedBottomDock(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         BoxWithConstraints(
             // 仅底栏自己的输入态避让键盘。顶部搜索或其他页面收键盘时，
             // 首页底栏保持原落点，不能跟随尚未归零的 IME inset 上下跳动。
@@ -459,6 +504,7 @@ internal fun LinkedBottomDock(
                     if (shouldLinkedDockAvoidIme(phase, isTopLevelDestination)) WindowInsets.ime
                     else WindowInsets(0, 0, 0, 0),
                 )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -473,6 +519,9 @@ internal fun LinkedBottomDock(
 =======
                 .padding(start = 12.dp, top = 8.dp, end = 12.dp, bottom = effectiveDockBottomPadding),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                .padding(start = 12.dp, top = 8.dp, end = 12.dp, bottom = effectiveDockBottomPadding),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             contentAlignment = Alignment.TopCenter,
         ) {
             val density = LocalDensity.current
@@ -553,6 +602,7 @@ internal fun LinkedBottomDock(
                         val height = resolveScrollCompactExtent(barHeight, targetSize, amount).toFloat()
                         val top = (barHeight - height) / 2f
 <<<<<<< HEAD
+<<<<<<< HEAD
                         return androidx.compose.ui.graphics.Outline.Rounded(
                             androidx.compose.ui.geometry.RoundRect(
                                 androidx.compose.ui.geometry.Rect(0f, top, width, top + height),
@@ -564,6 +614,11 @@ internal fun LinkedBottomDock(
                             setGlassRoundRect(androidx.compose.ui.geometry.Rect(0f, top, width, top + height), height / 2f)
                         })
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        return androidx.compose.ui.graphics.Outline.Generic(androidx.compose.ui.graphics.Path().apply {
+                            setGlassRoundRect(androidx.compose.ui.geometry.Rect(0f, top, width, top + height), height / 2f)
+                        })
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
                 }
             }
@@ -585,11 +640,17 @@ internal fun LinkedBottomDock(
                     Box(
                         modifier = Modifier
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             // 展开态底栏置于听视频小横条上方，确保拖拽上移与液态玻璃透镜放大时不被横条遮挡，
                             // 同时不改变 miuixBackdrop 捕获层与绘制树结构。
                             .zIndex(if (phase == LinkedDockPhase.Expanded) 2f else 0f)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                            // 展开态底栏置于听视频小横条上方，确保拖拽上移与液态玻璃透镜放大时不被横条遮挡，
+                            // 同时不改变 miuixBackdrop 捕获层与绘制树结构。
+                            .zIndex(if (phase == LinkedDockPhase.Expanded) 2f else 0f)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             .offset {
                                 if (glassMorphMotion) {
                                     val compactX = (button - compactControlSize()) / 2

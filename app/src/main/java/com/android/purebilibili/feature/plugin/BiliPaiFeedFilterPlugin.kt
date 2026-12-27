@@ -68,6 +68,7 @@ class BiliPaiFeedFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     override val version = "1.0.0"
     override val author = "qyo123oyq"
 =======
@@ -90,6 +91,10 @@ class BiliPaiFeedFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
     override val version = "1.1.0"
     override val author = "qyo123oyq, elegantland"
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    override val version = "1.1.0"
+    override val author = "qyo123oyq, elegantland"
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     override val icon: ImageVector = ContentFilterEntryIcon
 
     private var config = BiliPaiFeedFilterConfig()
@@ -98,7 +103,10 @@ class BiliPaiFeedFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
     private var rcmdRegExp: Regex? = null       // 标题关键词
     private var zoneRegExp: Regex? = null       // 分区关键词(tname)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private var tagKeywords: List<String> = emptyList()
 
     private val videoTagFilter = VideoTagFilter(
@@ -175,7 +183,10 @@ class BiliPaiFeedFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
             recordFilteredVideo(asVideoItem(item), ContentFilterReason.TAG, matchedRule = keyword)
         }
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     override suspend fun onEnable() {
         loadConfig(PluginManager.getContext())
@@ -193,12 +204,17 @@ class BiliPaiFeedFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
 
     override fun shouldShowItem(item: VideoItem, feedKind: FeedKind): Boolean {
 <<<<<<< HEAD
+<<<<<<< HEAD
         val reason = feedItemFilterReason(config, item, feedKind, rcmdRegExp, zoneRegExp) ?: return true
         recordFilteredVideo(item, reason)
 =======
         val match = feedItemFilterMatch(config, item, feedKind, rcmdRegExp, zoneRegExp) ?: return true
         recordFilteredVideo(item, match.first, matchedRule = match.second)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val match = feedItemFilterMatch(config, item, feedKind, rcmdRegExp, zoneRegExp) ?: return true
+        recordFilteredVideo(item, match.first, matchedRule = match.second)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         return false
     }
 
@@ -222,17 +238,24 @@ class BiliPaiFeedFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
 
     private fun rebuildRegexes() {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val zonePattern = parseBanWordToRegex(config.banWordForZone).orEmpty()
         val zoneKeywords = config.banWordForZone.lineSequence()
             .map(String::trim)
             .filter(String::isNotEmpty)
             .toList()
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         com.android.purebilibili.core.store.ContentFilterRules.setVideoPolicy(
             com.android.purebilibili.core.store.ContentVideoKeywordPolicy(
                 whitelist = config.whitelistMids.keys.toSet(), exemptFollowed = config.exemptFilterForFollowed,
                 applyToPopular = config.applyToHotVideos, applyToRank = config.applyToRankVideos,
+<<<<<<< HEAD
 <<<<<<< HEAD
                 applyToSearch = config.applyToSearch,
             )
@@ -240,6 +263,8 @@ class BiliPaiFeedFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
         rcmdRegExp = parseBanWordToRegex(config.banWordForRecommend)?.let { Regex(it, RegexOption.IGNORE_CASE) }
         zoneRegExp = parseBanWordToRegex(config.banWordForZone)?.let { Regex(it, RegexOption.IGNORE_CASE) }
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 applyToSearch = config.applyToSearch, zonePattern = zonePattern,
                 zoneKeywords = zoneKeywords,
             )
@@ -259,7 +284,10 @@ class BiliPaiFeedFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
     internal fun applyExternalConfig(next: BiliPaiFeedFilterConfig) {
         config = next
         rebuildRegexes()
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     private fun persistConfig(context: android.content.Context, next: BiliPaiFeedFilterConfig) {
@@ -368,14 +396,20 @@ class BiliPaiFeedFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
                     onValue = { persist(cfg.copy(banWordForZone = it)) }
                 )
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 KeywordField(
                     title = stringResource(R.string.w15_ff_tag_kw_title),
                     subtitle = stringResource(R.string.w15_ff_tag_kw_sub),
                     value = cfg.banWordForTag,
                     onValue = { persist(cfg.copy(banWordForTag = it)) }
                 )
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
 
             FilterSection(stringResource(R.string.w15_ff_sec_users)) {
@@ -559,7 +593,10 @@ class BiliPaiFeedFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
             return line.toLongOrNull()
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
         internal suspend fun readZoneBlockKeywords(context: android.content.Context): Set<String> {
             val cfg = loadPersistedConfig(context)
@@ -642,7 +679,10 @@ class BiliPaiFeedFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
                 ?.plugin as? BiliPaiFeedFilterPlugin
             plugin?.applyExternalConfig(updated)
         }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }
 
@@ -655,9 +695,13 @@ data class BiliPaiFeedFilterConfig(
     val banWordForRecommend: String = "",              // 标题关键词(换行分隔)
     val banWordForZone: String = "",                   // 分区关键词(tname, 换行分隔)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val banWordForTag: String = "",                    // 视频标签关键词(tag_name, 换行分隔)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val banWordForTag: String = "",                    // 视频标签关键词(tag_name, 换行分隔)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val recommendBlockedMids: Map<Long, String> = emptyMap(), // 本地推荐屏蔽用户
     val whitelistMids: Map<Long, String> = emptyMap(), // 白名单用户
     val exemptFilterForFollowed: Boolean = true,       // 已关注豁免
@@ -684,7 +728,10 @@ internal fun shouldShowFeedItem(
 ): Boolean = feedItemFilterReason(config, item, feedKind, rcmdRegExp, zoneRegExp) == null
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal object VideoZoneCatalog {
     private val parentNamesByTid = mapOf(
         1 to "动画", 13 to "番剧", 167 to "国创", 3 to "音乐", 129 to "舞蹈", 4 to "游戏",
@@ -810,7 +857,10 @@ internal fun zoneNamesForVideo(item: VideoItem): List<String> = buildList {
     }
 }
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun feedItemFilterReason(
     config: BiliPaiFeedFilterConfig,
     item: VideoItem,
@@ -818,8 +868,11 @@ private fun feedItemFilterReason(
     rcmdRegExp: Regex?,
     zoneRegExp: Regex?,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): ContentFilterReason? {
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): ContentFilterReason? = feedItemFilterMatch(config, item, feedKind, rcmdRegExp, zoneRegExp)?.first
 
 private fun firstMatchingBanWordLine(raw: String, candidates: Collection<String>): String? {
@@ -842,7 +895,10 @@ private fun feedItemFilterMatch(
     rcmdRegExp: Regex?,
     zoneRegExp: Regex?,
 ): Pair<ContentFilterReason, String>? {
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 按来源开关: BiliPai 的「过滤器也应用于热门/排行/搜索」
     val allowedByKind = when (feedKind) {
         FeedKind.HOME_POPULAR -> config.applyToHotVideos
@@ -865,16 +921,21 @@ private fun feedItemFilterMatch(
     val hasVideoStatistics = item.contentType !in setOf("bangumi", "picture")
     if (hasVideoStatistics && item.duration > 0 && item.duration < config.minDurationForRcmd) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         return ContentFilterReason.DURATION
 =======
         return ContentFilterReason.DURATION to "${item.duration}s < ${config.minDurationForRcmd}s"
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        return ContentFilterReason.DURATION to "${item.duration}s < ${config.minDurationForRcmd}s"
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     // 播放量 / 点赞率(整数乘法, 避免浮点)
     val view = item.stat.view.toLong()
     val like = item.stat.like.toLong()
     if (hasVideoStatistics && view >= 0) {
+<<<<<<< HEAD
 <<<<<<< HEAD
         if (view < config.minPlayForRcmd) return ContentFilterReason.PLAY_COUNT
         if (like > -1 && like * 100L < config.minLikeRatioForRecommend * view) return ContentFilterReason.LIKE_RATIO
@@ -892,6 +953,8 @@ private fun feedItemFilterMatch(
     if (item.tname.isNotEmpty() && zoneRegExp != null && zoneRegExp.containsMatchIn(item.tname)) {
         return ContentFilterReason.CATEGORY
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (view < config.minPlayForRcmd) {
             return ContentFilterReason.PLAY_COUNT to "$view < ${config.minPlayForRcmd}"
         }
@@ -918,7 +981,10 @@ private fun feedItemFilterMatch(
         val rule = firstMatchingBanWordLine(config.banWordForZone, zoneNames)
             ?: zoneNames.firstNotNullOfOrNull { zoneRegExp.find(it)?.value }.orEmpty()
         return ContentFilterReason.CATEGORY to rule
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     return null

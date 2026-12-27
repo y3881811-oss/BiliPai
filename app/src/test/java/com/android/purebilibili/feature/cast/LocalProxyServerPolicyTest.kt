@@ -51,4 +51,14 @@ class LocalProxyServerPolicyTest {
 
         assertEquals("*", headers["Access-Control-Allow-Origin"])
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun `proxy rejects requests without matching session token or authorized url`() {
+        assertFalse(LocalProxyServer.isAuthorizedProxyRequest(null, "https://example.com/video.m4s"))
+        assertFalse(LocalProxyServer.isAuthorizedProxyRequest("wrong-token", "https://example.com/video.m4s"))
+        assertFalse(LocalProxyServer.isAuthorizedProxyRequest("", ""))
+    }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

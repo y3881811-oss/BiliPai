@@ -3,6 +3,7 @@ package com.android.purebilibili.core.ui.blur
 import androidx.compose.runtime.Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.DisposableEffect
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
@@ -10,13 +11,18 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
@@ -25,12 +31,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.graphics.layer.GraphicsLayer
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.layer.CompositingStrategy
 import androidx.compose.ui.graphics.Color
@@ -40,12 +50,15 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.CompletableDeferred
 import top.yukonga.miuix.kmp.blur.Backdrop
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
@@ -53,13 +66,17 @@ import kotlinx.coroutines.CompletableDeferred
 import top.yukonga.miuix.kmp.blur.Backdrop
 import top.yukonga.miuix.kmp.blur.LayerBackdrop
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import top.yukonga.miuix.kmp.blur.layerBackdrop
 import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
 
 private val EmptyBackdropLayerSize = IntSize(1, 1)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 
@@ -77,6 +94,8 @@ private val EmptyBackdropLayerSize = IntSize(1, 1)
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private val EmptyBackdropDensity = Density(1f)
 
 internal fun interface ChromeBackdropReleasable {
@@ -100,9 +119,13 @@ internal class ChromeBackdropReleaseHandle(
         }
         val layer = backdrop.graphicsLayer
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         if (!layer.isReleased) layer.compositingStrategy = CompositingStrategy.Auto
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        if (!layer.isReleased) layer.compositingStrategy = CompositingStrategy.Auto
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (!layer.isReleased && (layer.size.width > 1 || layer.size.height > 1)) {
             layer.record(density, layoutDirection, EmptyBackdropLayerSize) {}
         }
@@ -129,6 +152,7 @@ object ChromeBackdropRegistry {
     internal val activeCount: Int get() = handles.size
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun releaseAll() {
         handles.toList().forEach { it.release(EmptyBackdropDensity, LayoutDirection.Ltr) }
     }
@@ -136,6 +160,8 @@ object ChromeBackdropRegistry {
 
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal var generation by androidx.compose.runtime.mutableIntStateOf(0)
         private set
 
@@ -146,7 +172,10 @@ object ChromeBackdropRegistry {
     }
 }
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * 跨模块实时低模糊预算守卫通道：由 `:app` 根部跟随 `LocalRuntimeVisualGuard` 注入，
  * 供 `:design-system` 共享模糊/玻璃组件在高掉帧或温控降级时统一降档。
@@ -156,6 +185,7 @@ val LocalAppLowBlurBudgetForced = androidx.compose.runtime.staticCompositionLoca
     mutableStateOf(false)
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -172,6 +202,8 @@ val LocalAppLowBlurBudgetForced = androidx.compose.runtime.staticCompositionLoca
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** A source and its recording modifier; attach [modifier] to exactly one content container. */
 @Stable
 class ChromeBackdropSource internal constructor(
@@ -180,6 +212,7 @@ class ChromeBackdropSource internal constructor(
     private val pausedModifier: Modifier,
     private val recordingEnabled: State<Boolean>,
     private val recorded: State<State<Boolean>>,
+<<<<<<< HEAD
 <<<<<<< HEAD
 ) {
     val modifier: Modifier get() = if (recordingEnabled.value) recordingModifier else pausedModifier
@@ -196,6 +229,8 @@ class ChromeBackdropSource internal constructor(
  * By default the replay layer has no extra offscreen raster pass.
  * Miuix still owns coordinates and backdrop lifecycle.
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val progressiveTopBlur: Boolean,
 ) {
     val modifier: Modifier get() = if (recordingEnabled.value) recordingModifier else pausedModifier
@@ -211,30 +246,42 @@ class ChromeBackdropSource internal constructor(
  * layerBackdrop 默认只录制一次，屏幕与消费者重放同一个 GraphicsLayer。
  * 只有隐藏捕获需要另外保留正文层，供不绘制到屏幕的采样底层引用。
  * 仅采样的底色使用 underlay，避免在透明像素上重复叠画正文。
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  * Set [drawContentToScreen] to false for hidden captures: record without an alpha-zero layer
  * that can cause the renderer to skip drawing the source content.
  * [isolateContentDrawing] explicitly isolates live child commands for navigation/home sources;
  * other callers retain their existing drawing structure by default.
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
  * [progressiveTopBlur] 可见的渐进顶栏与正文共用绘制指令，转场不切换采样源。
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+ * [progressiveTopBlur] 可见的渐进顶栏与正文共用绘制指令，转场不切换采样源。
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  * [recordingEnabled] 暂停时移除录制节点而保留源身份；普通内容照常显示，隐藏采样仍不显示。
  * [rasterizeContent] 仅供已有视口边界的导航宿主在玻璃转场时显式启用：
  * 屏幕与背景消费者复用合成纹理，子层失效仍更新画面，不冻结视频或动画。
  * 离屏纹理按源尺寸裁切，不能用于需要越界绘制的图标或隐藏光学采样。
 <<<<<<< HEAD
+<<<<<<< HEAD
  * [drawScreenContentDirectly] 让包含 AndroidView 的源直接绘制屏幕，背景采样单独录制。
 =======
  * [drawScreenContentDirectly] 正文不绘制录制底色，仅在采样时将其置于正文下方。
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+ * [drawScreenContentDirectly] 正文不绘制录制底色，仅在采样时将其置于正文下方。
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  */
 @Composable
 fun rememberChromeBackdropSource(
     drawContentToScreen: Boolean = true,
     recordingBackground: Color = Color.Unspecified,
     isolateContentDrawing: Boolean = false,
+<<<<<<< HEAD
 <<<<<<< HEAD
     recordingEnabled: Boolean = LocalChromeBackdropRecordingAllowed.current,
     rasterizeContent: Boolean = false,
@@ -259,6 +306,8 @@ fun rememberChromeBackdropSource(
     // to consumers or rebuilding its modifier chain. Child-layer invalidations still
     // record fresh content; this is not a frozen backdrop cache.
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     recordingEnabled: Boolean? = null,
     rasterizeContent: Boolean = false,
     backdropBackground: Color = Color.Unspecified,
@@ -271,15 +320,21 @@ fun rememberChromeBackdropSource(
         android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU &&
         !LocalAppLowBlurBudgetForced.current.value
     val contentLayer = if (drawContentToScreen) null else rememberGraphicsLayer()
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val recordingBackgroundState = rememberUpdatedState(recordingBackground)
     val recordingEnabledState = rememberUpdatedState(effectiveRecordingEnabled)
     val density = LocalDensity.current
     val layoutDirection = LocalLayoutDirection.current
 <<<<<<< HEAD
+<<<<<<< HEAD
     val firstRecording = remember(contentLayer, effectiveRecordingEnabled) { CompletableDeferred<Unit>() }
     // A retained source must wait for a new frame each time its recording resumes.
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val samplingOnlyBackground = if (drawScreenContentDirectly && drawContentToScreen) {
         recordingBackground
     } else Color.Unspecified
@@ -305,7 +360,10 @@ fun rememberChromeBackdropSource(
     val generation = if (effectiveRecordingEnabled) ChromeBackdropRegistry.generation else 0
     val firstRecording = remember(backdrop, contentLayer, effectiveRecordingEnabled, generation) { CompletableDeferred<Unit>() }
     val pendingRecording = rememberUpdatedState(firstRecording)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val recorded = remember(firstRecording) { mutableStateOf(false) }
     val currentRecording = rememberUpdatedState<State<Boolean>>(recorded)
     LaunchedEffect(firstRecording) {
@@ -314,6 +372,7 @@ fun rememberChromeBackdropSource(
             recorded.value = true
         }
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
     val backdropBackgroundState = rememberUpdatedState(backdropBackground)
 <<<<<<< HEAD
@@ -354,6 +413,8 @@ fun rememberChromeBackdropSource(
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val releaseHandle = remember(contentLayer, backdrop) {
         ChromeBackdropReleaseHandle(contentLayer = contentLayer, backdrop = backdrop)
     }
@@ -370,11 +431,14 @@ fun rememberChromeBackdropSource(
             // backdrop identity while releasing its full-viewport render targets.
             releaseHandle.release(density = density, layoutDirection = layoutDirection)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
         }
     }
     return remember(backdrop, contentLayer, drawContentToScreen, isolateContentDrawing) {
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
     return remember(backdrop, contentLayer, isolateContentDrawing, cacheCommands, drawScreenContentDirectly) {
@@ -397,11 +461,15 @@ fun rememberChromeBackdropSource(
                 if (!pending.isCompleted) pending.complete(Unit)
             }
             .then(if (isolateContentDrawing) Modifier.graphicsLayer() else Modifier)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         ChromeBackdropSource(
             backdrop = ContinuousBackdrop(backdrop),
             recordingEnabled = recordingEnabledState,
             recorded = currentRecording,
+<<<<<<< HEAD
 <<<<<<< HEAD
             pausedModifier = if (drawContentToScreen) Modifier else Modifier.drawWithContent { },
             recordingModifier = Modifier.layerBackdrop(backdrop).then(
@@ -439,6 +507,11 @@ fun rememberChromeBackdropSource(
             pausedModifier = if (drawContentToScreen) Modifier else Modifier.drawWithContent { },
             recordingModifier = capture,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            progressiveTopBlur = cacheCommands,
+            pausedModifier = if (drawContentToScreen) Modifier else Modifier.drawWithContent { },
+            recordingModifier = capture,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 }

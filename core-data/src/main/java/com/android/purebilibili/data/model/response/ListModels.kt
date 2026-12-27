@@ -1,8 +1,28 @@
 package com.android.purebilibili.data.model.response
 
+<<<<<<< HEAD
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
+=======
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
+import kotlinx.serialization.descriptors.SerialDescriptor
+import kotlinx.serialization.descriptors.buildClassSerialDescriptor
+import kotlinx.serialization.descriptors.element
+import kotlinx.serialization.encoding.CompositeDecoder
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
+import kotlinx.serialization.encoding.decodeStructure
+import kotlinx.serialization.encoding.encodeStructure
+import kotlinx.serialization.json.JsonDecoder
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.intOrNull
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * 核心列表模型 - 视频、推荐、热门、分区相关
@@ -203,6 +223,7 @@ data class VideoItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val pic43: String = "",
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -218,6 +239,9 @@ data class VideoItem(
 =======
     val pic43: String = "",
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val pic43: String = "",
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val owner: Owner = Owner(),
     val stat: Stat = Stat(),
     val tid: Int = 0,
@@ -316,6 +340,7 @@ data class RecommendationFeedbackMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -325,12 +350,15 @@ data class RecommendationFeedbackMetadata(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val trackId: String = "",
     val spmid: String = "tm.recommend.0.0",
     val creatorMid: Long = 0L,
     val rid: Long = 0L,
     val tagId: Long = 0L,
     val reportData: String = "",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -344,6 +372,8 @@ data class RecommendationFeedbackMetadata(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 @Serializable
@@ -395,7 +425,11 @@ data class Owner(
     val face: String = ""
 )
 
+<<<<<<< HEAD
 @Serializable
+=======
+@Serializable(with = StatSerializer::class)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 data class Stat(
     val view: Int = 0,
     val danmaku: Int = 0,
@@ -403,8 +437,103 @@ data class Stat(
     val like: Int = 0,
     val coin: Int = 0,
     val favorite: Int = 0,
+<<<<<<< HEAD
     val share: Int = 0
 )
+=======
+    val share: Int = 0,
+    val replyKnown: Boolean = false
+) {
+    /** Distinguishes an explicit server zero ("reply": 0) from an omitted or default field. */
+    val knownReplyCount: Int?
+        get() = if (replyKnown || reply > 0) reply.coerceAtLeast(0) else null
+}
+
+object StatSerializer : KSerializer<Stat> {
+    override val descriptor: SerialDescriptor = buildClassSerialDescriptor(
+        "com.android.purebilibili.data.model.response.Stat"
+    ) {
+        element<Int>("view", isOptional = true)
+        element<Int>("danmaku", isOptional = true)
+        element<Int>("reply", isOptional = true)
+        element<Int>("like", isOptional = true)
+        element<Int>("coin", isOptional = true)
+        element<Int>("favorite", isOptional = true)
+        element<Int>("share", isOptional = true)
+    }
+
+    override fun deserialize(decoder: Decoder): Stat {
+        if (decoder is JsonDecoder) {
+            val element = decoder.decodeJsonElement()
+            val obj = element as? JsonObject ?: return Stat()
+            fun intField(name: String): Int? {
+                val raw = obj[name]
+                if (raw == null || raw is JsonNull) return null
+                val primitive = raw as? JsonPrimitive ?: return null
+                return primitive.intOrNull ?: primitive.content.toIntOrNull()
+            }
+            val replyValue = intField("reply")
+            return Stat(
+                view = intField("view") ?: 0,
+                danmaku = intField("danmaku") ?: 0,
+                reply = replyValue ?: 0,
+                like = intField("like") ?: 0,
+                coin = intField("coin") ?: 0,
+                favorite = intField("favorite") ?: 0,
+                share = intField("share") ?: 0,
+                replyKnown = replyValue != null,
+            )
+        }
+        var view = 0
+        var danmaku = 0
+        var reply = 0
+        var like = 0
+        var coin = 0
+        var favorite = 0
+        var share = 0
+        var replyKnown = false
+        decoder.decodeStructure(descriptor) {
+            while (true) {
+                when (val index = decodeElementIndex(descriptor)) {
+                    0 -> view = decodeIntElement(descriptor, 0)
+                    1 -> danmaku = decodeIntElement(descriptor, 1)
+                    2 -> {
+                        reply = decodeIntElement(descriptor, 2)
+                        replyKnown = true
+                    }
+                    3 -> like = decodeIntElement(descriptor, 3)
+                    4 -> coin = decodeIntElement(descriptor, 4)
+                    5 -> favorite = decodeIntElement(descriptor, 5)
+                    6 -> share = decodeIntElement(descriptor, 6)
+                    CompositeDecoder.DECODE_DONE -> break
+                }
+            }
+        }
+        return Stat(
+            view = view,
+            danmaku = danmaku,
+            reply = reply,
+            like = like,
+            coin = coin,
+            favorite = favorite,
+            share = share,
+            replyKnown = replyKnown,
+        )
+    }
+
+    override fun serialize(encoder: Encoder, value: Stat) {
+        encoder.encodeStructure(descriptor) {
+            encodeIntElement(descriptor, 0, value.view)
+            encodeIntElement(descriptor, 1, value.danmaku)
+            encodeIntElement(descriptor, 2, value.reply)
+            encodeIntElement(descriptor, 3, value.like)
+            encodeIntElement(descriptor, 4, value.coin)
+            encodeIntElement(descriptor, 5, value.favorite)
+            encodeIntElement(descriptor, 6, value.share)
+        }
+    }
+}
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 // --- 2. 通用列表响应包装类 ---
 @Serializable
@@ -447,6 +576,7 @@ data class RecommendItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @SerialName("pic_4_3") val pic43: String? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -462,6 +592,9 @@ data class RecommendItem(
 =======
     @SerialName("pic_4_3") val pic43: String? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    @SerialName("pic_4_3") val pic43: String? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val title: String? = null,
     val duration: Int? = null,
     val pubdate: Long? = null,
@@ -545,6 +678,7 @@ data class RecommendItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             pic43 = pic43.orEmpty(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -560,6 +694,9 @@ data class RecommendItem(
 =======
             pic43 = pic43.orEmpty(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            pic43 = pic43.orEmpty(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             owner = Owner(mid = owner?.mid ?: 0, name = owner?.name ?: "", face = owner?.face ?: ""),
             stat = Stat(
                 view = requestStatConvert(stat?.view),
@@ -630,6 +767,7 @@ data class PopularItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @SerialName("cover43") val cover43: String = "",
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -645,6 +783,9 @@ data class PopularItem(
 =======
     @SerialName("cover43") val cover43: String = "",
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    @SerialName("cover43") val cover43: String = "",
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val title: String = "",
     val duration: Int = 0,
     val pubdate: Long = 0,
@@ -681,6 +822,7 @@ data class PopularItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             pic43 = cover43,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -696,6 +838,9 @@ data class PopularItem(
 =======
             pic43 = cover43,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            pic43 = cover43,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             owner = owner,
             stat = Stat(
                 view = stat.view,
@@ -837,6 +982,7 @@ data class DynamicRegionItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @SerialName("cover43") val cover43: String = "",
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -852,6 +998,9 @@ data class DynamicRegionItem(
 =======
     @SerialName("cover43") val cover43: String = "",
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    @SerialName("cover43") val cover43: String = "",
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val title: String = "",
     val duration: Int = 0,
     val pubdate: Long = 0,
@@ -887,6 +1036,7 @@ data class DynamicRegionItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             pic43 = cover43,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -902,6 +1052,9 @@ data class DynamicRegionItem(
 =======
             pic43 = cover43,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            pic43 = cover43,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             owner = owner,
             stat = Stat(
                 view = stat.view,
@@ -968,8 +1121,11 @@ data class MobileFeedResponse(
 @Serializable
 data class MobileFeedData(
 <<<<<<< HEAD
+<<<<<<< HEAD
     val items: List<MobileFeedItem>? = null
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val items: List<MobileFeedItem>? = null,
     val config: MobileFeedConfig? = null,
 )
@@ -980,7 +1136,10 @@ data class MobileFeedConfig(
     val column: Int = 0,
     @SerialName("small_cover_wh_ratio")
     val smallCoverWhRatio: Double = 0.0,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 @Serializable
@@ -1012,6 +1171,7 @@ data class MobileFeedItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @SerialName("dislike_report_data") val dislikeReportData: String = "",
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1027,6 +1187,9 @@ data class MobileFeedItem(
 =======
     @SerialName("dislike_report_data") val dislikeReportData: String = "",
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    @SerialName("dislike_report_data") val dislikeReportData: String = "",
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @SerialName("ad_info") val adInfo: kotlinx.serialization.json.JsonElement? = null,
     /** 广告卡标记，官方 App 用 "cm" 表示商业推广。 */
     @SerialName("card_type") val cardType: String = "",
@@ -1149,6 +1312,7 @@ data class MobileFeedItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1158,11 +1322,14 @@ data class MobileFeedItem(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     trackId = trackId,
                     creatorMid = args?.upId ?: 0L,
                     rid = (args?.rid ?: 0).toLong(),
                     tagId = (args?.tid ?: 0).toLong(),
                     reportData = dislikeReportData,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1176,6 +1343,8 @@ data class MobileFeedItem(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     reasons = threePointV2.flatMap { group ->
                         val type = when (group.type) {
                             "feedback" -> RecommendationFeedbackType.FEEDBACK
@@ -1289,7 +1458,10 @@ data class MobileFeedPlayerArgs(
     val duration: Long = 0
 )
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 // --- 8. App 详情接口（/x/v2/view）：带 cover43 4:3 封面素材 ---
 @Serializable
@@ -1306,4 +1478,7 @@ data class AppVideoDetailData(
     val pic: String = "",
     val cover43: String = "",
 )
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

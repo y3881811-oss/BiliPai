@@ -30,6 +30,7 @@ class VideoPreviewPeekPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun releaseOutcome_triggersHoveredItemOnSlideAndKeepsOpenWhenNoItemHoveredOrPlainTap() {
         assertEquals(
             VideoPreviewReleaseOutcome.TRIGGER_HOVERED,
@@ -38,6 +39,11 @@ class VideoPreviewPeekPolicyTest {
         assertEquals(
             VideoPreviewReleaseOutcome.KEEP_OPEN,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    fun releaseOutcome_alwaysKeepsPreviewOpenToAvoidAccidentalTrigger() {
+        assertEquals(
+            VideoPreviewReleaseOutcome.KEEP_OPEN,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             resolveVideoPreviewReleaseOutcome(hoveredItemId = "watch_later", isSlideSelectGesture = true),
         )
         assertEquals(
@@ -51,6 +57,7 @@ class VideoPreviewPeekPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
     fun peekSession_distinguishesLongPressHoldSlideFromSubsequentPlainTap() {
         val session = VideoPreviewPeekSession()
@@ -74,6 +81,8 @@ class VideoPreviewPeekPolicyTest {
         session.onPointerReleased()
         assertEquals(1, session.releaseRequestSeq)
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun peekSession_longPressReleaseDoesNotAutoTriggerMenuItems() {
         val session = VideoPreviewPeekSession()
 
@@ -82,7 +91,10 @@ class VideoPreviewPeekPolicyTest {
         assertNull(session.activePointerRootOffset)
         session.onPointerReleased()
         assertEquals(0, session.releaseRequestSeq)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertFalse(session.lastReleaseWasSlideSelect)
     }
 }

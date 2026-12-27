@@ -25,6 +25,7 @@ import kotlinx.coroutines.yield
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 import com.android.purebilibili.core.ui.AppDialogActionTone
@@ -45,6 +46,10 @@ import com.android.purebilibili.core.ui.AppDialogActionTone
 import com.android.purebilibili.core.ui.AppDialogAction
 import com.android.purebilibili.core.ui.AppDialogActionTone
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+import com.android.purebilibili.core.ui.AppDialogActionTone
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /** 提示事件及计时在独立组合范围内处理，不让提示变化重组首页分页与导航。 */
 @Composable
@@ -71,6 +76,7 @@ internal fun HomeRefreshFeedbackHost(
     val refreshNewItemsHandledKey by viewModel.refreshNewItemsHandledKey.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel, snackbarHostState, bulletinController) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         viewModel.feedbackEvents.collect { message ->
             if (bulletinController != null) {
                 bulletinController.show(message = message)
@@ -80,6 +86,8 @@ internal fun HomeRefreshFeedbackHost(
                     duration = SnackbarDuration.Short
                 )
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         viewModel.feedbackEvents.collect { event ->
             val undoTokenId = event.undoTokenId
             val undoLabel = if (undoTokenId != null) context.getString(R.string.w13_undo) else null
@@ -98,7 +106,10 @@ internal fun HomeRefreshFeedbackHost(
                 if (result == SnackbarResult.ActionPerformed && undoTokenId != null) {
                     viewModel.undoNotInterested(undoTokenId)
                 }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
@@ -118,10 +129,14 @@ internal fun HomeRefreshFeedbackHost(
                 } else {
                     snackbarHostState.showSnackbar(
 <<<<<<< HEAD
+<<<<<<< HEAD
                         message = " $message",
 =======
                         message = message,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        message = message,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         duration = SnackbarDuration.Short
                     )
                 }
@@ -220,6 +235,7 @@ internal fun HomeRefreshFeedbackHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -236,12 +252,16 @@ internal fun HomeRefreshFeedbackHost(
 =======
                 AppDialogAction(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onClick = {
                         coroutineScope.launch {
                             SettingsManager.setEasterEggEnabled(context, false)
                         }
                         showEasterEggDialog = false
                     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -260,10 +280,13 @@ internal fun HomeRefreshFeedbackHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 , tone = AppDialogActionTone.DESTRUCTIVE) { AppText(stringResource(R.string.w8h_close_easter_egg)) }
             },
             dismissButton = {
                 AppDialogAction(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -277,6 +300,8 @@ internal fun HomeRefreshFeedbackHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onClick = { showEasterEggDialog = false }
                 ) { AppText(stringResource(R.string.w8h_keep_easter_egg)) }
             },

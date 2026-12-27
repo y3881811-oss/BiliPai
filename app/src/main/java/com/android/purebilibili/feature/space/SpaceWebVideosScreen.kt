@@ -10,6 +10,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material.icons.outlined.Sort
 =======
 =======
@@ -20,10 +21,13 @@ import androidx.compose.material.icons.outlined.Sort
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.PlayCircleOutline
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.StarBorder
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -37,6 +41,8 @@ import androidx.compose.material.icons.outlined.StarBorder
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -46,6 +52,7 @@ import androidx.compose.ui.Modifier
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.graphics.vector.ImageVector
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -61,6 +68,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 =======
 import androidx.compose.ui.graphics.vector.ImageVector
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.graphics.vector.ImageVector
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -79,6 +89,7 @@ import androidx.compose.ui.res.stringResource
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -88,6 +99,8 @@ import androidx.compose.ui.res.stringResource
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun resolveSpaceWebSortIcon(order: String): ImageVector = when (order) {
     "pubdate", "desc" -> Icons.Outlined.Schedule
     "asc" -> Icons.Outlined.History
@@ -96,6 +109,7 @@ private fun resolveSpaceWebSortIcon(order: String): ImageVector = when (order) {
     else -> Icons.Outlined.Schedule
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -109,6 +123,8 @@ private fun resolveSpaceWebSortIcon(order: String): ImageVector = when (order) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @Composable
 internal fun SpaceWebVideosScreen(
     mid: Long,
@@ -160,6 +176,7 @@ internal fun SpaceWebVideosScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         AppWindowAction(label = label, selected = state.order == order, onClick = { viewModel.sort(order) })
                     })) { AppIcon(Icons.Outlined.Sort, stringResource(R.string.w14_sort)) }
 =======
@@ -171,6 +188,8 @@ internal fun SpaceWebVideosScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         AppWindowAction(
                             label = label,
                             icon = resolveSpaceWebSortIcon(order),
@@ -187,6 +206,7 @@ internal fun SpaceWebVideosScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -196,6 +216,8 @@ internal fun SpaceWebVideosScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 },
             )
         },
@@ -292,6 +314,7 @@ internal fun SpaceWebVideosScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { viewModel.jump(checkNotNull(page)); showJump = false }, enabled = valid) { AppText(stringResource(R.string.w14_jump)) }
 =======
                 AppDialogAction(onClick = { viewModel.jump(checkNotNull(page)); showJump = false }, enabled = valid) { AppText(stringResource(R.string.w14_jump)) }
@@ -308,6 +331,9 @@ internal fun SpaceWebVideosScreen(
 =======
                 AppDialogAction(onClick = { viewModel.jump(checkNotNull(page)); showJump = false }, enabled = valid) { AppText(stringResource(R.string.w14_jump)) }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(onClick = { viewModel.jump(checkNotNull(page)); showJump = false }, enabled = valid) { AppText(stringResource(R.string.w14_jump)) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             },
             dismissButton = { AppDialogAction(onClick = { showJump = false }) { AppText(stringResource(R.string.w14_cancel)) } },
         )

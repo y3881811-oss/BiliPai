@@ -56,6 +56,7 @@ internal fun rememberCommentDockBackdrop(
     recordingAllowed: Boolean = LocalChromeBackdropRecordingAllowed.current,
     backdropBackground: Color = Color.Unspecified,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ) = rememberChromeBackdropSource(
     recordingEnabled = rememberVisualWorkActive() && recordingAllowed &&
         resolveAndroidNativeBottomBarGlassEnabled(liquidGlassEnabled = true, blurEnabled = true) &&
@@ -78,6 +79,8 @@ internal fun rememberCommentDockBackdrop(
     drawScreenContentDirectly = true,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     progressiveTopBlur: Boolean = false,
 ) = rememberChromeBackdropSource(
     // 图片 Dialog 会夺走焦点，仍露出的顶栏继续使用原有采样层；底栏动效仍遵守焦点门控。
@@ -87,7 +90,10 @@ internal fun rememberCommentDockBackdrop(
         (otherConsumerVisible || (contentReady && (visibilityState.targetState || !visibilityState.isIdle))),
     backdropBackground = backdropBackground,
     drawScreenContentDirectly = true,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 @Composable

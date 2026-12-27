@@ -14,6 +14,7 @@ class ProgressiveTopChromePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun opaqueBackgroundProtectsChromeWithoutAnActiveBlur() {
         assertTrue(shouldUseOpaqueTopChromeBackground(false, false))
         assertFalse(shouldUseOpaqueTopChromeBackground(true, false))
@@ -33,6 +34,8 @@ class ProgressiveTopChromePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun wallpaperRemainsWhenProgressiveBackdropDropsAndRecovers() {
         val states = listOf(true, false, true).map { ready ->
             resolveTopChromeFallback(
@@ -58,6 +61,7 @@ class ProgressiveTopChromePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -67,6 +71,8 @@ class ProgressiveTopChromePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
@@ -111,6 +117,7 @@ class ProgressiveTopChromePolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -196,6 +203,8 @@ class ProgressiveTopChromePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun includedTabRowDoesNotLeaveProgressiveBlurExtensionBelowDock() {
         assertFalse(
             shouldExtendProgressiveTopBlurBelowTabs(
@@ -220,6 +229,7 @@ class ProgressiveTopChromePolicyTest {
         assertTrue(source.contains("(active || headerBlurActive)"))
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -254,6 +264,8 @@ class ProgressiveTopChromePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private fun loadSource(relativePath: String): String {
         return listOf(
             File("app/src/main/java/com/android/purebilibili/$relativePath"),

@@ -124,6 +124,7 @@ internal fun resolveLiveVisualSpec(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         playerButtonTouchTargetDp = 30,
 =======
         playerButtonTouchTargetDp = 48,
@@ -140,6 +141,9 @@ internal fun resolveLiveVisualSpec(
 =======
         playerButtonTouchTargetDp = 48,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        playerButtonTouchTargetDp = 48,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         playerButtonVisualSizeDp = playerButtonVisualSizeDp,
         playerQualityDialogWidthDp = 280,
         emptyStateContainerSizeDp = 64,

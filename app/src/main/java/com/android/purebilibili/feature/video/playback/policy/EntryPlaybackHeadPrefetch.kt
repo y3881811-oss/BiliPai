@@ -72,6 +72,7 @@ internal suspend fun prefetchEntryPlaybackHead(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     entryHead: Boolean,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -90,6 +91,9 @@ internal suspend fun prefetchEntryPlaybackHead(
 =======
     entryHead: Boolean,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    entryHead: Boolean,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     if (targets.isEmpty()) return
     val headers = mapOf(
@@ -118,6 +122,7 @@ internal suspend fun prefetchEntryPlaybackHead(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         entryHead = entryHead,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -136,6 +141,9 @@ internal suspend fun prefetchEntryPlaybackHead(
 =======
                         entryHead = entryHead,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        entryHead = entryHead,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     )
                 } catch (cancelled: CancellationException) {
                     throw cancelled

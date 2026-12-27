@@ -163,6 +163,7 @@ data class SearchEsportsBlock(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -172,6 +173,8 @@ data class SearchEsportsBlock(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 综合搜索 activity 块（仅保留 live.bilibili.com 直播活动，与 PiliPlus 对齐）。 */
 @Serializable
 data class SearchActivityItem(
@@ -199,6 +202,7 @@ data class SearchActivityItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -208,6 +212,8 @@ data class SearchActivityItem(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 //  [新增] 分类搜索响应 (search/type API)
 @Serializable
 data class SearchTypeResponse(
@@ -236,6 +242,7 @@ data class SearchVideoItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -245,10 +252,13 @@ data class SearchVideoItem(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Serializable(with = FlexibleLongSerializer::class)
     val aid: Long = 0,
     @Serializable(with = FlexibleLongSerializer::class)
     val roomid: Long = 0,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -262,6 +272,8 @@ data class SearchVideoItem(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val bvid: String = "",
     val arcurl: String = "",
     val title: String = "",
@@ -272,6 +284,7 @@ data class SearchVideoItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     @Serializable(with = FlexibleIntSerializer::class)
     val play: Int = 0,
     @Serializable(with = FlexibleIntSerializer::class)
@@ -284,6 +297,8 @@ data class SearchVideoItem(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val upic: String = "",
     @Serializable(with = FlexibleIntSerializer::class)
     val play: Int = 0,
@@ -294,6 +309,7 @@ data class SearchVideoItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -303,6 +319,8 @@ data class SearchVideoItem(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val video_review: Int = 0,
     @Serializable(with = FlexibleStringSerializer::class)
     val duration: String = "",
@@ -312,6 +330,7 @@ data class SearchVideoItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     //  新增：发布时间戳（秒）
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -323,6 +342,8 @@ data class SearchVideoItem(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Serializable(with = FlexibleLongSerializer::class)
     val pubdate: Long = 0,
     //  [修复] 添加 mid 字段，用于屏蔽过滤
@@ -364,6 +385,7 @@ data class SearchVideoItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         return VideoItem(
             id = id,
 =======
@@ -375,6 +397,8 @@ data class SearchVideoItem(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val resolvedId = when {
             type == "live_room" && roomid > 0L -> roomid
             id > 0L -> id
@@ -396,6 +420,7 @@ data class SearchVideoItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -405,10 +430,13 @@ data class SearchVideoItem(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             bvid = bvid,
             title = cleanSearchText(title),
             searchHighlightedTitle = title,
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -442,6 +470,11 @@ data class SearchVideoItem(
             owner = Owner(mid = mid, name = author, face = normalizeSearchImageUrl(upic)),
             stat = Stat(view = play, danmaku = resolvedDanmaku),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            pic = normalizeSearchImageUrl(pic),
+            owner = Owner(mid = mid, name = author, face = normalizeSearchImageUrl(upic)),
+            stat = Stat(view = play, danmaku = resolvedDanmaku),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             duration = parseSearchDurationSeconds(duration),
             //  传递发布时间
             pubdate = pubdate,
@@ -449,6 +482,7 @@ data class SearchVideoItem(
             navigationUrl = arcurl,
             isUnionVideo = isUnionVideo,
             isSteins = isSteins,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -470,6 +504,9 @@ data class SearchVideoItem(
 =======
             isLessonVideo = isLessonVideo || type == "ketang",
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            isLessonVideo = isLessonVideo || type == "ketang",
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             isChargingArc = isChargingArc,
             isUpowerExclusive = isUpowerExclusive,
             isUpowerExclusiveWithQa = isUpowerExclusiveWithQa,
@@ -477,6 +514,7 @@ data class SearchVideoItem(
             rights = rights,
             chargingPay = chargingPay,
             pgcLabel = pgcLabel,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -498,6 +536,9 @@ data class SearchVideoItem(
 =======
             badges = resolvedBadges,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            badges = resolvedBadges,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             tid = typeId
         )
     }

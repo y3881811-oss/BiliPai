@@ -11,10 +11,14 @@ class OnboardingSettingsGuidePolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun recommendedProfileAppliesRequestedFirstInstallDefaults() {
 =======
     fun recommendedProfileUsesBalancedDefaultsWithoutForcedDataSaver() {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    fun recommendedProfileUsesBalancedDefaultsWithoutForcedDataSaver() {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val preset = resolveOnboardingSettingsGuidePreset(OnboardingSettingsProfile.RECOMMENDED)
 
         assertFalse(preset.bottomBarFloating)
@@ -29,6 +33,7 @@ class OnboardingSettingsGuidePolicyTest {
         assertEquals(5, preset.topTabVisibleIds.size)
         assertTrue(OnboardingSettingsProfile.RECOMMENDED.subtitle.contains("五个"))
         assertEquals(HomeTopLayoutOrder.SEARCH_THEN_TABS, preset.homeTopLayoutOrder)
+<<<<<<< HEAD
 <<<<<<< HEAD
     }
 
@@ -63,6 +68,8 @@ class OnboardingSettingsGuidePolicyTest {
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(SettingsManager.DataSaverMode.OFF, preset.dataSaverMode)
         assertTrue(preset.cardTransitionEnabled)
         assertTrue(preset.uiEntranceAnimationEnabled)
@@ -79,7 +86,10 @@ class OnboardingSettingsGuidePolicyTest {
         assertFalse(recommended.cardTransitionEnabled == performance.cardTransitionEnabled)
         OnboardingSettingsProfile.entries.forEach { profile ->
             val preset = resolveOnboardingSettingsGuidePreset(profile)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             assertFalse(preset.androidNativeLiquidGlassEnabled, profile.name)
             assertFalse(preset.bottomBarLiquidGlassEnabled, profile.name)
         }

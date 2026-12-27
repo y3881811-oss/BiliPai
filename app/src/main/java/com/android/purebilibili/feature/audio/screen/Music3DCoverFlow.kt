@@ -1,9 +1,13 @@
 package com.android.purebilibili.feature.audio.screen
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.AppContentColors
 
 import androidx.compose.animation.core.Animatable
@@ -608,15 +612,21 @@ internal fun Music3DCoverFlow(
             // 玻璃开启时各唱片架共用背景采样；关闭时保留原生控制条。
             val useControlGlass = glassEnabled && miuixBackdrop != null
 <<<<<<< HEAD
+<<<<<<< HEAD
 
             AppSurface(
                 shape = CircleShape,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val controlsShape = CircleShape.withGlassCorners(glassEnabled)
 
             AppSurface(
                 shape = controlsShape,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 color = if (useControlGlass) Color.Transparent else pillContainerColor,
                 border = BorderStroke(
                     width = 0.8.dp,
@@ -640,10 +650,14 @@ internal fun Music3DCoverFlow(
                         containerColor = pillContainerColor,
                         pressProgress = 0f,
 <<<<<<< HEAD
+<<<<<<< HEAD
                         shape = CircleShape,
 =======
                         shape = controlsShape,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        shape = controlsShape,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         enabled = true,
                         liquidGlassTuning = liquidGlassTuning,
                         darkTheme = isDarkEnvironment,

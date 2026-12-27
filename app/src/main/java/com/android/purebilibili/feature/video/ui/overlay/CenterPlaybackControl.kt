@@ -16,12 +16,16 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.runtime.Composable
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.DisposableEffect
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 import androidx.compose.runtime.DisposableEffect
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.runtime.DisposableEffect
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
@@ -32,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -52,11 +57,15 @@ import com.android.purebilibili.core.ui.AppContentColors
 =======
 import com.android.purebilibili.core.ui.AppContentColors
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppContentColors
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppIconButton
 import com.android.purebilibili.core.ui.components.AppSurface
 import com.android.purebilibili.core.ui.motion.continuityTween
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -67,6 +76,10 @@ import com.android.purebilibili.feature.video.ui.section.playerBackdropRecording
 import com.android.purebilibili.feature.video.ui.section.LocalPlayerFeedbackCapture
 import com.android.purebilibili.feature.video.ui.section.playerBackdropRecordingAllowed
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.feature.video.ui.section.LocalPlayerFeedbackCapture
+import com.android.purebilibili.feature.video.ui.section.playerBackdropRecordingAllowed
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 
@@ -93,6 +106,7 @@ internal fun CenterPlaybackControl(
 ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val glass = LocalAppThemeConfig.current.liquidGlassEnabled
 =======
     val glassEnabled = LocalAppThemeConfig.current.playerGlassEnabled
@@ -100,6 +114,9 @@ internal fun CenterPlaybackControl(
 =======
     val glassEnabled = LocalAppThemeConfig.current.playerGlassEnabled
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val glassEnabled = LocalAppThemeConfig.current.playerGlassEnabled
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // Inline chrome also covers the status-bar backdrop; that band is not part of the video viewport.
     Box(
         modifier = modifier.fillMaxSize().padding(top = viewportTopInset),
@@ -113,9 +130,12 @@ internal fun CenterPlaybackControl(
         ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val capture = LocalPlayerFeedbackCapture.current
             val backdropAllowed = glassEnabled && playerBackdropRecordingAllowed()
             if (backdropAllowed && capture != null) {
@@ -130,15 +150,19 @@ internal fun CenterPlaybackControl(
             val glassSurfaceActive = glassEnabled && resolvedBackdrop != null
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             PlayerControlTouchBounds(height = diameter) {
                 PlayerControlGlassDock(
                     enabled = true,
                     shape = CircleShape,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     feedbackBackdrop = resolvedBackdrop,
                     minimumReadabilityScrimAlpha = 0.22f,
@@ -147,10 +171,15 @@ internal fun CenterPlaybackControl(
                     feedbackBackdrop = resolvedBackdrop,
                     minimumReadabilityScrimAlpha = 0.22f,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    feedbackBackdrop = resolvedBackdrop,
+                    minimumReadabilityScrimAlpha = 0.22f,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     modifier = Modifier.size(diameter),
                 ) {
                     AppSurface(
                         shape = CircleShape,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                         color = if (glass) Color.Transparent else Color.Black.copy(alpha = 0.38f),
@@ -163,6 +192,10 @@ internal fun CenterPlaybackControl(
                         color = if (glassSurfaceActive) Color.Transparent else Color.Black.copy(alpha = 0.38f),
                         border = if (glassSurfaceActive) null else BorderStroke(1.dp, Color.White.copy(alpha = 0.18f)),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        color = if (glassSurfaceActive) Color.Transparent else Color.Black.copy(alpha = 0.38f),
+                        border = if (glassSurfaceActive) null else BorderStroke(1.dp, Color.White.copy(alpha = 0.18f)),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         modifier = Modifier.fillMaxSize(),
                     ) {
                         AppIconButton(
@@ -187,6 +220,7 @@ internal fun CenterPlaybackControl(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             tint = Color.White,
 =======
                             tint = AppContentColors.accent(),
@@ -203,6 +237,9 @@ internal fun CenterPlaybackControl(
 =======
                             tint = AppContentColors.accent(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                            tint = AppContentColors.accent(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             size = 20.dp,
                             modifier = Modifier.align(Alignment.TopEnd).offset(x = 6.dp, y = (-6).dp),
                         )

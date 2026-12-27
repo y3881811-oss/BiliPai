@@ -16,6 +16,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 - 将接口切换为 Gemini、OpenAI 或局域网本地 Ollama；
 - 在底部 `actions` 增加一枚「剪藏到 Obsidian」按钮，生成 `obsidian://new?name=...&content=...` 唤起链。
 =======
@@ -34,3 +35,7 @@
 - 换用其他公网 HTTPS 接口，并更新域名白名单和请求格式。
 - 声明 `clipboardWrite`，用 `actions` 按钮的 `copyText` 复制 Markdown 摘要。
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+- 换用其他公网 HTTPS 接口，并更新域名白名单和请求格式。
+- 声明 `clipboardWrite`，用 `actions` 按钮的 `copyText` 复制 Markdown 摘要。
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

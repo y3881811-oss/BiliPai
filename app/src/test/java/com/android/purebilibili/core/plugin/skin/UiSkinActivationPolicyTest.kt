@@ -106,6 +106,7 @@ class UiSkinActivationPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun skinStateDoesNotMutateLiquidGlassSettings() {
         val installed = installedSkin(
             skinId = "local.bilibili_skin.winter_cloud",
@@ -115,6 +116,8 @@ class UiSkinActivationPolicyTest {
         val homeSettings = HomeSettings(
             isBottomBarLiquidGlassEnabled = true
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun activeBottomAndTopSkinTemporarilyRestrictsConflictingHomeSettings() {
         val installed = installedSkin(
             skinId = "local.bilibili_skin.winter_cloud",
@@ -137,7 +140,10 @@ class UiSkinActivationPolicyTest {
             isTopBarLiquidGlassEnabled = true,
             isHomeSearchLiquidGlassEnabled = true,
             androidNativeLiquidGlassEnabled = true,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
         val state = resolveUiSkinState(
             selection = UiSkinSelection(
@@ -148,7 +154,10 @@ class UiSkinActivationPolicyTest {
         )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // Legacy retired surfaces are filtered out at activation time
         assertFalse(state.isSurfaceEnabled(UiSkinSurface.HOME_DRAWER))
         assertFalse(state.isSurfaceEnabled(UiSkinSurface.DYNAMIC_PUBLISH))
@@ -156,16 +165,22 @@ class UiSkinActivationPolicyTest {
         assertTrue(state.isSurfaceEnabled(UiSkinSurface.HOME_BOTTOM_BAR))
         assertTrue(state.isSurfaceEnabled(UiSkinSurface.HOME_TOP_CHROME))
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val resolved = resolveUiSkinHomeSettings(
             homeSettings = homeSettings,
             uiSkinState = state
         )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(homeSettings, resolved)
         assertTrue(resolved.isBottomBarLiquidGlassEnabled)
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertFalse(resolved.isBottomBarFloating)
         assertFalse(resolved.isBottomBarBlurEnabled)
         assertFalse(resolved.isBottomBarLiquidGlassEnabled)
@@ -282,20 +297,68 @@ class UiSkinActivationPolicyTest {
         val unequipped = """{"code": 0, "message": "0", "data": {}}"""
         assertTrue(BilibiliAccountSkinSync.extractEquippedSkinJsonBytes(unequipped).isFailure)
 
+<<<<<<< HEAD
         val apiError = """{"code": -101, "message": "账号未登录"}"""
         assertTrue(BilibiliAccountSkinSync.extractEquippedSkinJsonBytes(apiError).isFailure)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val appResourceSkinJson = """
+            {
+              "code": 0,
+              "message": "0",
+              "data": {
+                "user_equip": {
+                  "id": 9988,
+                  "name": "纯白大会员皮肤",
+                  "data": {
+                    "color": "#FB7299",
+                    "tail_color": "#FB7299"
+                  }
+                }
+              }
+            }
+        """.trimIndent()
+        val appExtracted = BilibiliAccountSkinSync.extractEquippedSkinJsonBytes(appResourceSkinJson).getOrThrow()
+        val appResolved = UiSkinImportPackageResolver.resolve(appExtracted).getOrThrow()
+        val appPreview = UiSkinPackageReader.preview(appResolved.packageBytes).getOrThrow()
+        assertEquals("纯白大会员皮肤", appPreview.manifest.displayName)
+
+        val emptyUserEquip = """{"code": 0, "message": "0", "data": {"user_equip": {"id": 0}}}"""
+        assertTrue(BilibiliAccountSkinSync.extractEquippedSkinJsonBytes(emptyUserEquip).isFailure)
+
+        val signedParams = BilibiliAccountSkinSync.buildAppSkinRequestParams(
+            accessToken = "token123",
+            accessTokenPlatform = "android",
+            timestampSec = 1700000000L,
+        )
+        assertEquals("token123", signedParams["access_key"])
+        assertTrue(!signedParams["sign"].isNullOrBlank())
+
+        val webFormParams = BilibiliAccountSkinSync.buildWebEquipSkinFormParams("  jct_token_42  ")
+        assertEquals("skin", webFormParams["part"])
+        assertEquals("jct_token_42", webFormParams["csrf"])
+        assertTrue(runCatching { BilibiliAccountSkinSync.buildWebEquipSkinFormParams("   ") }.isFailure)
+        assertTrue(runCatching { BilibiliAccountSkinSync.buildWebEquipSkinFormParams(null) }.isFailure)
+
+        val apiError = """{"code": -101, "message": "账号未登录"}"""
+        assertTrue(BilibiliAccountSkinSync.extractEquippedSkinJsonBytes(apiError).isFailure)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     private fun installedSkin(
         skinId: String,
         packageSha256: String,
 <<<<<<< HEAD
+<<<<<<< HEAD
         version: String
 =======
         version: String,
         surfaces: Set<UiSkinSurface> = setOf(UiSkinSurface.HOME_BOTTOM_BAR),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        version: String,
+        surfaces: Set<UiSkinSurface> = setOf(UiSkinSurface.HOME_BOTTOM_BAR),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ): InstalledUiSkinPackage {
         return InstalledUiSkinPackage(
             manifest = UiSkinManifest(
@@ -305,10 +368,14 @@ class UiSkinActivationPolicyTest {
                 version = version,
                 apiVersion = 1,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 surfaces = setOf(UiSkinSurface.HOME_BOTTOM_BAR)
 =======
                 surfaces = surfaces
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                surfaces = surfaces
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ),
             packageSha256 = packageSha256,
             packagePath = "/tmp/$packageSha256.bpskin",

@@ -8,17 +8,23 @@ enum class UiSkinSurface {
     HOME_BOTTOM_BAR,
     HOME_TOP_CHROME,
 <<<<<<< HEAD
+<<<<<<< HEAD
     HOME_DRAWER,
     PROFILE,
     DYNAMIC_PUBLISH,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     /** Legacy surface kept for backwards-compatible JSON deserialization; no longer applied. */
     HOME_DRAWER,
     PROFILE,
     /** Legacy surface kept for backwards-compatible JSON deserialization; no longer applied. */
     DYNAMIC_PUBLISH,
     /** Legacy surface kept for backwards-compatible JSON deserialization; no longer applied. */
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     COMMENT_CARD,
     LOADING_INDICATOR,
     LIKE_EFFECT,
@@ -26,7 +32,10 @@ enum class UiSkinSurface {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * Surfaces that BiliPai actively adapts for UI skins.
  * Legacy surfaces (HOME_DRAWER, DYNAMIC_PUBLISH, COMMENT_CARD) are ignored at runtime
@@ -43,7 +52,10 @@ val SUPPORTED_UI_SKIN_SURFACES: Set<UiSkinSurface> = setOf(
 
 fun UiSkinSurface.isSupportedSurface(): Boolean = this in SUPPORTED_UI_SKIN_SURFACES
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 enum class UiSkinAssetType {
     PNG,
     WEBP,

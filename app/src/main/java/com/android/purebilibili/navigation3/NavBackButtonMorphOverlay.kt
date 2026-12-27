@@ -1,11 +1,17 @@
 package com.android.purebilibili.navigation3
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.Path
 import com.android.purebilibili.core.ui.liquidglass.primitives.setGlassRoundRect
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.Path
+import com.android.purebilibili.core.ui.liquidglass.primitives.setGlassRoundRect
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.os.Build
 import android.view.View
 import androidx.compose.foundation.layout.Box
@@ -628,19 +634,26 @@ private fun resolveBackOverlayGeometry(
 
 internal class DynamicCapsuleClipShape(
 <<<<<<< HEAD
+<<<<<<< HEAD
     private val rectProvider: () -> Rect?,
 ) : Shape {
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val continuous: () -> Boolean,
     private val rectProvider: () -> Rect?,
 ) : Shape {
     private var lastContinuous = false
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private var lastRect: Rect? = null
     private var cachedOutline: Outline? = null
 
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
         val rect = rectProvider() ?: return Outline.Rectangle(Rect(Offset.Zero, size))
+<<<<<<< HEAD
 <<<<<<< HEAD
         val cached = cachedOutline
         if (cached != null && lastRect == rect) return cached
@@ -650,6 +663,8 @@ internal class DynamicCapsuleClipShape(
             cachedOutline = it
         }
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         return outlineFor(rect)
     }
 
@@ -665,7 +680,10 @@ internal class DynamicCapsuleClipShape(
         lastRect = rect
         cachedOutline = outline
         return outline
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }
 
@@ -777,10 +795,14 @@ internal fun NavBackButtonMorphOverlay(
     }
     val capsuleClipShape = remember(liveFrame) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         DynamicCapsuleClipShape { liveFrame.value?.second?.capsuleRect }
 =======
         DynamicCapsuleClipShape({ glassEnabled && session.liquidGlassEnabled() }) { liveFrame.value?.second?.capsuleRect }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        DynamicCapsuleClipShape({ glassEnabled && session.liquidGlassEnabled() }) { liveFrame.value?.second?.capsuleRect }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     val capsuleBrushCache = remember(session) { NavBackCapsuleBrushCache() }
 
@@ -794,6 +816,7 @@ internal fun NavBackButtonMorphOverlay(
                 if (frame.pillAlpha <= 0.005f) return@drawBehind
                 val rect = geom.capsuleRect
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val radius = minOf(rect.width, rect.height) * 0.5f
                 val corner = CornerRadius(radius, radius)
                 drawRoundRect(
@@ -802,16 +825,22 @@ internal fun NavBackButtonMorphOverlay(
                     size = rect.size,
                     cornerRadius = corner,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val outline = capsuleClipShape.outlineFor(rect)
                 drawOutline(
                     outline = outline,
                     color = pillSurface.copy(alpha = pillSurface.alpha * frame.pillAlpha),
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
                 if (frame.topSheenAlpha > 0.005f || frame.edgeAlpha > 0.005f) {
                     val (sheenBrush, rimBrush) = capsuleBrushCache.ensureBrushes(rect.top, rect.bottom)
                     if (frame.topSheenAlpha > 0.005f) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                         drawRoundRect(
                             brush = sheenBrush,
                             topLeft = rect.topLeft,
@@ -822,10 +851,16 @@ internal fun NavBackButtonMorphOverlay(
                             outline = outline,
                             brush = sheenBrush,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        drawOutline(
+                            outline = outline,
+                            brush = sheenBrush,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             alpha = frame.topSheenAlpha,
                         )
                     }
                     if (frame.edgeAlpha > 0.005f) {
+<<<<<<< HEAD
 <<<<<<< HEAD
                         drawRoundRect(
                             brush = rimBrush,
@@ -837,6 +872,11 @@ internal fun NavBackButtonMorphOverlay(
                             outline = outline,
                             brush = rimBrush,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        drawOutline(
+                            outline = outline,
+                            brush = rimBrush,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             alpha = frame.edgeAlpha,
                             style = capsuleBrushCache.ensureStroke(0.75.dp.toPx()),
                         )

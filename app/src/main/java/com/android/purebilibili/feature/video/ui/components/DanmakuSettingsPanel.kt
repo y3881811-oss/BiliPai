@@ -2,9 +2,13 @@
 package com.android.purebilibili.feature.video.ui.components
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
@@ -89,6 +93,7 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -104,6 +109,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 
 enum class DanmakuSettingsPanelAnchor {
@@ -720,18 +728,24 @@ fun DanmakuSettingsPanel(
                                 label = stringResource(R.string.vp_dm_speed_label),
                                 value = speed,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 valueRange = 0.5f..2f,
                                 displayValue = { v ->
                                     when {
                                         v >= 1.5f -> settingsContext.getString(R.string.vp_dm_speed_slow)
                                         v <= 0.7f -> settingsContext.getString(R.string.vp_dm_speed_fast)
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 valueRange = 0.5f..3f,
                                 displayValue = { v ->
                                     when {
                                         v <= 0.7f -> settingsContext.getString(R.string.vp_dm_speed_slow)
                                         v >= 1.5f -> settingsContext.getString(R.string.vp_dm_speed_fast)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         else -> settingsContext.getString(R.string.vp_dm_speed_medium)
                                     }
                                 },
@@ -1354,6 +1368,7 @@ private fun DanmakuBlockManagerDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = {
 =======
                 AppDialogAction(onClick = {
@@ -1370,10 +1385,14 @@ private fun DanmakuBlockManagerDialog(
 =======
                 AppDialogAction(onClick = {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(onClick = {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     updateCurrentRules { rules -> rules.filterIndexed { ruleIndex, _ -> ruleIndex != index } }
                     pendingDeleteIndex = null
                 }) { AppText(stringResource(R.string.common_confirm)) }
             },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1395,6 +1414,9 @@ private fun DanmakuBlockManagerDialog(
 =======
             dismissButton = { AppDialogAction(onClick = { pendingDeleteIndex = null }) { AppText(stringResource(R.string.common_cancel)) } },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            dismissButton = { AppDialogAction(onClick = { pendingDeleteIndex = null }) { AppText(stringResource(R.string.common_cancel)) } },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
     pendingEditIndex?.let { index ->
@@ -1403,6 +1425,7 @@ private fun DanmakuBlockManagerDialog(
             title = { AppText(stringResource(if (selectedTabIndex == 0) R.string.vp_dm_edit_keyword_title else R.string.vp_dm_edit_regex_title)) },
             text = { AppOutlinedTextField(value = editRuleValue, onValueChange = { editRuleValue = it }, singleLine = true) },
             confirmButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1424,6 +1447,9 @@ private fun DanmakuBlockManagerDialog(
 =======
                 AppDialogAction(onClick = {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(onClick = {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     val candidate = editRuleValue.trim()
                     val normalized = if (selectedTabIndex == 1) normalizeDanmakuRegexManagerInput(candidate) ?: candidate else candidate
                     if (candidate.isBlank() || normalized == currentRules.getOrNull(index)) {
@@ -1434,6 +1460,7 @@ private fun DanmakuBlockManagerDialog(
                     }
                 }) { AppText(stringResource(R.string.common_confirm)) }
             },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1455,6 +1482,9 @@ private fun DanmakuBlockManagerDialog(
 =======
             dismissButton = { AppDialogAction(onClick = { pendingEditIndex = null }) { AppText(stringResource(R.string.common_cancel)) } },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            dismissButton = { AppDialogAction(onClick = { pendingEditIndex = null }) { AppText(stringResource(R.string.common_cancel)) } },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 
@@ -1495,6 +1525,7 @@ private fun DanmakuBlockManagerDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppButton(
 =======
                 AppDialogAction(
@@ -1511,6 +1542,9 @@ private fun DanmakuBlockManagerDialog(
 =======
                 AppDialogAction(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onClick = {
                         keywordRules = (keywordRules + sections.keywordRules).distinct()
                         regexRules = (regexRules + sections.regexRules).distinct()
@@ -1523,6 +1557,7 @@ private fun DanmakuBlockManagerDialog(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1544,6 +1579,9 @@ private fun DanmakuBlockManagerDialog(
 =======
                 AppDialogAction(onClick = { pendingImportResult = null }) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(onClick = { pendingImportResult = null }) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppText(stringResource(R.string.common_cancel))
                 }
             }
@@ -1905,10 +1943,14 @@ private fun DanmakuAreaSelector(
 ) {
     val glass = LocalAppThemeConfig.current.liquidGlassEnabled
 <<<<<<< HEAD
+<<<<<<< HEAD
     val optionShape = AppShapes.container(if (glass) ContainerLevel.Chip else ContainerLevel.Card)
 =======
     val optionShape = AppShapes.container(if (glass) ContainerLevel.Chip else ContainerLevel.Card).withGlassCorners(glass)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val optionShape = AppShapes.container(if (glass) ContainerLevel.Chip else ContainerLevel.Card).withGlassCorners(glass)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val accent = if (glass) liquidControlThemeColor() else AppContentColors.accent()
     val onAccent = if (glass) resolveAccessibleContainerColors(
         containerColor = accent,

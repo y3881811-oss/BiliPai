@@ -44,6 +44,7 @@ import com.android.purebilibili.core.store.MultiProcessPreferences
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.SettingsManager
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -56,10 +57,14 @@ import com.android.purebilibili.core.store.SettingsManager
 =======
 import com.android.purebilibili.core.store.SettingsManager
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.store.SettingsManager
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.store.TokenManager
 import com.android.purebilibili.core.util.MediaUtils
 import com.android.purebilibili.core.util.Logger
 import com.android.purebilibili.data.model.response.Dash
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -85,6 +90,10 @@ import com.android.purebilibili.data.repository.SharedContentRepository
 import com.android.purebilibili.data.model.response.ViewInfo
 import com.android.purebilibili.data.repository.SharedContentRepository
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.data.model.response.ViewInfo
+import com.android.purebilibili.data.repository.SharedContentRepository
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.video.playback.audio.AUDIO_QUALITY_AUTO
 import com.android.purebilibili.feature.video.playback.audio.isPremiumAudioPlaybackFailure
 import com.android.purebilibili.feature.video.playback.audio.resolveAudioStreamSelection
@@ -106,6 +115,7 @@ import kotlinx.coroutines.Job
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
@@ -122,6 +132,10 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
@@ -188,6 +202,7 @@ class BackgroundAudioService : MediaLibraryService() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         SharedContentRepository.limitDetailsForAudioProcess()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -203,11 +218,15 @@ class BackgroundAudioService : MediaLibraryService() {
 =======
         SharedContentRepository.limitDetailsForAudioProcess()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        SharedContentRepository.limitDetailsForAudioProcess()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         fairMemoryTrimReceiver = com.android.purebilibili.core.lifecycle.registerFairMemoryReceiver(
             context = this,
             scope = scope,
             trim = {
                 // 仅清本进程可重建的详情缓存，保持当前曲目、队列和音频缓冲连续。
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -229,6 +248,9 @@ class BackgroundAudioService : MediaLibraryService() {
 =======
                 SharedContentRepository.clearDetailCache()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                SharedContentRepository.clearDetailCache()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             },
             checkpoint = {
                 withContext(Dispatchers.Main.immediate) {
@@ -382,6 +404,7 @@ class BackgroundAudioService : MediaLibraryService() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -389,6 +412,8 @@ class BackgroundAudioService : MediaLibraryService() {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         scope.launch {
             combine(
                 SettingsManager.getAppIcon(this@BackgroundAudioService),
@@ -403,6 +428,7 @@ class BackgroundAudioService : MediaLibraryService() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -410,6 +436,8 @@ class BackgroundAudioService : MediaLibraryService() {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         scope.launch(kotlinx.coroutines.Dispatchers.IO) {
             TokenManager.observeServiceSession(this@BackgroundAudioService) {
                 val current = snapshot
@@ -936,6 +964,7 @@ class BackgroundAudioService : MediaLibraryService() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     // 完整详情仅在展开分 P 时需要，MediaItem 的标签只保留音轨选择数据。
     private data class LoadedAudioCatalog(val catalog: AudioCatalog, val info: ViewInfo)
@@ -961,11 +990,17 @@ class BackgroundAudioService : MediaLibraryService() {
     private data class LoadedAudioCatalog(val catalog: AudioCatalog, val info: ViewInfo)
 
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    // 完整详情仅在展开分 P 时需要，MediaItem 的标签只保留音轨选择数据。
+    private data class LoadedAudioCatalog(val catalog: AudioCatalog, val info: ViewInfo)
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private data class AudioCatalog(
         val cid: Long,
         val dash: Dash,
         val dolbySupported: Boolean,
         val dolbySoftware: Boolean,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -982,6 +1017,8 @@ class BackgroundAudioService : MediaLibraryService() {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         fun select(quality: Int, speed: Float): SelectedAudio? {
             val candidate = resolveAudioStreamSelection(
@@ -1013,6 +1050,7 @@ class BackgroundAudioService : MediaLibraryService() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private suspend fun loadAudioCatalog(entry: PlaylistItem, request: BackgroundAudioSnapshot): AudioCatalog {
 =======
     private suspend fun loadAudioCatalog(entry: PlaylistItem, request: BackgroundAudioSnapshot): LoadedAudioCatalog {
@@ -1029,6 +1067,9 @@ class BackgroundAudioService : MediaLibraryService() {
 =======
     private suspend fun loadAudioCatalog(entry: PlaylistItem, request: BackgroundAudioSnapshot): LoadedAudioCatalog {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    private suspend fun loadAudioCatalog(entry: PlaylistItem, request: BackgroundAudioSnapshot): LoadedAudioCatalog {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         TokenManager.refreshServiceSession(this)
         check(request.accountMid == TokenManager.midCache)
         val loaded = SharedPlaybackRepository.load(SharedPlaybackRequest(
@@ -1048,6 +1089,7 @@ class BackgroundAudioService : MediaLibraryService() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 info = loaded.info,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1059,10 +1101,13 @@ class BackgroundAudioService : MediaLibraryService() {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }
         TokenManager.refreshServiceSession(this)
         check(request.accountMid == TokenManager.midCache)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1084,6 +1129,9 @@ class BackgroundAudioService : MediaLibraryService() {
 =======
         return LoadedAudioCatalog(catalog, loaded.info)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        return LoadedAudioCatalog(catalog, loaded.info)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     private suspend fun resolve(
@@ -1098,6 +1146,7 @@ class BackgroundAudioService : MediaLibraryService() {
         } else {
             AudioOutputDeviceInfo.UNKNOWN
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1119,6 +1168,9 @@ class BackgroundAudioService : MediaLibraryService() {
 =======
         val (catalog, info) = loadAudioCatalog(entry, request)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val (catalog, info) = loadAudioCatalog(entry, request)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val route = AudioOutputRouteMonitor.currentForSession(player.audioSessionId)
             .takeUnless { it == AudioOutputDeviceInfo.UNKNOWN } ?: initialRoute
         val manualSource = failedSource?.takeIf { it.manualOutputDeviceId != null }
@@ -1130,6 +1182,7 @@ class BackgroundAudioService : MediaLibraryService() {
             activeSnapshot === request &&
             index >= activeSnapshot.index &&
             activeSnapshot.queue.getOrNull(index) == entry &&
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1151,10 +1204,14 @@ class BackgroundAudioService : MediaLibraryService() {
 =======
             info.pages.size > 1
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            info.pages.size > 1
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         ) {
             val (expandedQueue, expandedIndex) = expandCurrentVideoPagesForBackgroundTransfer(
                 queue = activeSnapshot.queue,
                 index = index,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1176,6 +1233,9 @@ class BackgroundAudioService : MediaLibraryService() {
 =======
                 info = info,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                info = info,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 currentBvid = entry.bvid,
                 currentCid = catalog.cid,
             )
@@ -1226,6 +1286,7 @@ class BackgroundAudioService : MediaLibraryService() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val catalog = currentSource.catalog ?: loadAudioCatalog(entry, request)
 =======
         val catalog = currentSource.catalog ?: loadAudioCatalog(entry, request).catalog
@@ -1242,6 +1303,9 @@ class BackgroundAudioService : MediaLibraryService() {
 =======
         val catalog = currentSource.catalog ?: loadAudioCatalog(entry, request).catalog
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val catalog = currentSource.catalog ?: loadAudioCatalog(entry, request).catalog
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (nativeReleased || !committed || ticket != generation || !player.playWhenReady ||
             player.playbackState != Player.STATE_READY ||
             player.currentMediaItem !== item || catalog.cid != entry.cid || request.accountMid != TokenManager.midCache ||
@@ -1530,6 +1594,7 @@ class BackgroundAudioService : MediaLibraryService() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             item.bvid, item.cid, state.positionMs / 1000L, playedMs / 1000L, historyStartedAt
 =======
             item.bvid, item.cid, state.positionMs / 1000L, playedMs / 1000L, historyStartedAt,
@@ -1551,6 +1616,10 @@ class BackgroundAudioService : MediaLibraryService() {
             item.bvid, item.cid, state.positionMs / 1000L, playedMs / 1000L, historyStartedAt,
             isAudioPlay = true,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            item.bvid, item.cid, state.positionMs / 1000L, playedMs / 1000L, historyStartedAt,
+            isAudioPlay = true,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 
@@ -1741,6 +1810,7 @@ class BackgroundAudioService : MediaLibraryService() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         SharedContentRepository.clearDetailCache()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1756,6 +1826,9 @@ class BackgroundAudioService : MediaLibraryService() {
 =======
         SharedContentRepository.clearDetailCache()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        SharedContentRepository.clearDetailCache()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         super.onDestroy()
     }
 

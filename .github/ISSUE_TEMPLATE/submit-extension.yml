@@ -32,6 +32,7 @@ body:
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         - player.track（播放器时间轴跳过段 / 外挂弹幕与字幕）
         - home.lens（首页顶栏推荐透镜 / 跨源聚合频道）
         - community.craft（评论区指路课代表置顶 / 弹幕词条）
@@ -42,11 +43,14 @@ body:
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         - player.track（播放器章节标记 / 外挂弹幕与字幕）
         - home.lens（首页推荐重排与推荐理由）
         - community.craft（评论区摘要 / 刷屏折叠）
         - action.menu（快捷菜单）
         - comment.composer（评论输入键盘 / 表情 / 草稿处理）
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -57,6 +61,8 @@ body:
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         - theme.skin（三材质光学自适应主题装扮）
     validations:
       required: true

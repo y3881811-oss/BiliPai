@@ -169,6 +169,10 @@ internal fun <T> AppMiuixTabRow(
             drawTrack = drawNonGlassTrack,
             centerContent = centerContent,
             equalizeScrollableItemWidths = equalizeScrollableItemWidths,
+<<<<<<< HEAD
+=======
+            contentSizedItems = contentSizedNonGlassItems,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             contentSizedMaxItemWidth = contentSizedNonGlassMaxItemWidth,
             stretchToFill = stretchToFill,
             onSelectionChange = onSelectionChange,
@@ -197,6 +201,7 @@ internal fun <T> AppMiuixTabRow(
         )
         return
     }
+<<<<<<< HEAD
     if (LocalAppUiStyle.current == AppUiStyle.MIUIX) {
         if (options.size <= 2 && !scrollable) {
             AppMiuixSegmentedControl(
@@ -232,6 +237,8 @@ internal fun <T> AppMiuixTabRow(
         )
         return
     }
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val selectedIndex = resolveAppSegmentedSelectionIndex(options, selectedValue)
     val scrollState = rememberLazyListState()
     val tabColors = resolveAppMiuixSegmentedColors(colors)
@@ -295,7 +302,11 @@ private fun <T> AppMiuixNonGlassTabs(
     val labels = options.map { it.label }
     val nativeNavigation = com.android.purebilibili.core.ui.AppInteractionColors.nativeNavigation()
     val nativeStyle = isMiuixNonGlassEnabled()
+<<<<<<< HEAD
     val measurementLabels = options.map { if (nativeStyle) it.measurementLabel ?: it.label else it.label }
+=======
+    val measurementLabels = options.map { it.measurementLabel ?: it.label }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val selectedIndex = resolveAppSegmentedSelectionIndex(options, selectedValue)
     val density = LocalDensity.current
     val measurer = rememberTextMeasurer()
@@ -304,7 +315,11 @@ private fun <T> AppMiuixNonGlassTabs(
         fontSize = if (labelFontSize.isSpecified) labelFontSize else MiuixTheme.textStyles.body1.fontSize,
         fontWeight = FontWeight.Bold,
     )
+<<<<<<< HEAD
     val labelSizes = remember(labels, measurementLabels, style, measurer, density) {
+=======
+    val labelSizes = remember(options, style, measurer, density) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val normalStyle = style.copy(fontWeight = FontWeight.Normal)
         fun measureLabel(text: String): IntSize {
             val label = AnnotatedString(text)
@@ -315,7 +330,11 @@ private fun <T> AppMiuixNonGlassTabs(
         labels.mapIndexed { index, label ->
             val measurementLabel = measurementLabels[index]
             val seed = measureLabel(measurementLabel)
+<<<<<<< HEAD
             if ((nativeStyle && options[index].fixedMeasurementLabelWidth) || measurementLabel == label) {
+=======
+            if (options[index].fixedMeasurementLabelWidth || measurementLabel == label) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 return@mapIndexed seed
             }
             // 当前文字和不同的测量种子都按两种字重预留空间。
@@ -343,7 +362,11 @@ private fun <T> AppMiuixNonGlassTabs(
             measuredItemWidths = resolveMiuixNonGlassContentTabItemWidths(
                 labelSizes.map { with(density) { it.width.toDp() } },
                 maxOf(minTabWidth, AppChromeSizeTokens.MinimumTouchTarget),
+<<<<<<< HEAD
                 if (nativeStyle) Dp.Infinity else contentSizedMaxItemWidth,
+=======
+                if (nativeStyle && !contentSizedItems) Dp.Infinity else contentSizedMaxItemWidth,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 horizontalContentPadding = horizontalContentPadding,
             ),
             equalizeItemWidths = equalizeScrollableItemWidths,
@@ -762,7 +785,11 @@ private fun <T> AppMiuixSizedTabs(
                             style = labelStyle,
                             maxLines = 1,
                             softWrap = false,
+<<<<<<< HEAD
                             overflow = if (nativeStyle) TextOverflow.Clip else TextOverflow.Ellipsis,
+=======
+                            overflow = TextOverflow.Ellipsis,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         )
                     }
                 }

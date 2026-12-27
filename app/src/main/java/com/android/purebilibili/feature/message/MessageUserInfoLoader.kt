@@ -54,6 +54,7 @@ internal object MessageUserInfoLoader {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     suspend fun fetch(mid: Long): UserBasicInfo? = withContext(Dispatchers.IO) {
         if (mid <= 0L) return@withContext null
         val identity = TokenManager.accountIdentity.value
@@ -78,6 +79,8 @@ internal object MessageUserInfoLoader {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private fun isProfileSatisfied(info: UserBasicInfo?, verifySpaceProfile: Boolean): Boolean {
         if (!InboxUserInfoResolver.hasCompleteUserInfo(info)) return false
         return !verifySpaceProfile || info?.hasSpaceProfile != null
@@ -104,6 +107,7 @@ internal object MessageUserInfoLoader {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -113,6 +117,8 @@ internal object MessageUserInfoLoader {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
                 user?.let { remember(it, identity) }
             }
@@ -128,6 +134,7 @@ internal object MessageUserInfoLoader {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             if (response.code != 0 || card == null) return null
 =======
 =======
@@ -138,6 +145,8 @@ internal object MessageUserInfoLoader {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (response.code != 0 || card == null) {
                 return if (isMissingUserResponseCode(response.code) || (response.code == 0 && card == null)) {
                     UserBasicInfo(mid = mid, name = "", face = "", hasSpaceProfile = false)
@@ -149,6 +158,7 @@ internal object MessageUserInfoLoader {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -158,6 +168,8 @@ internal object MessageUserInfoLoader {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             InboxUserInfoResolver.mergeFetchedUserInfo(
                 existing = null,
                 fetched = UserBasicInfo(
@@ -169,6 +181,7 @@ internal object MessageUserInfoLoader {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     hasSpaceProfile = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -184,6 +197,9 @@ internal object MessageUserInfoLoader {
 =======
                     hasSpaceProfile = true,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    hasSpaceProfile = true,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 ),
             )
         } catch (error: CancellationException) {
@@ -207,6 +223,7 @@ internal object MessageUserInfoLoader {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             if (response.code != 0 || user == null) return null
 =======
 =======
@@ -217,6 +234,8 @@ internal object MessageUserInfoLoader {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (response.code != 0 || user == null) {
                 return if (isMissingUserResponseCode(response.code) || (response.code == 0 && user == null)) {
                     UserBasicInfo(mid = mid, name = "", face = "", hasSpaceProfile = false)
@@ -228,6 +247,7 @@ internal object MessageUserInfoLoader {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -237,6 +257,8 @@ internal object MessageUserInfoLoader {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             InboxUserInfoResolver.mergeFetchedUserInfo(
                 existing = null,
                 fetched = UserBasicInfo(
@@ -248,6 +270,7 @@ internal object MessageUserInfoLoader {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     hasSpaceProfile = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -263,6 +286,9 @@ internal object MessageUserInfoLoader {
 =======
                     hasSpaceProfile = true,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    hasSpaceProfile = true,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 ),
             )
         } catch (error: CancellationException) {

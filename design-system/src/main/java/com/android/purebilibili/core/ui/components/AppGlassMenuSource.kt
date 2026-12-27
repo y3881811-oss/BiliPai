@@ -15,24 +15,36 @@ import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.unit.toSize
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /** 记录实际触发控件，保留布局与指针命中，只在菜单形变期间接管其绘制。 */
 @Stable
 class AppGlassMenuSource internal constructor(
     internal val enabled: Boolean,
+<<<<<<< HEAD
     internal val layer: GraphicsLayer?,
 ) {
 <<<<<<< HEAD
     internal var bounds by mutableStateOf<Rect?>(null)
 =======
+=======
+    private val activeLayer: androidx.compose.runtime.State<GraphicsLayer?>,
+) {
+    internal val layer: GraphicsLayer? get() = activeLayer.value
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 仅持有坐标引用，滚动期间不遍历坐标树也不回写快照状态；
     // 仅在首次挂载或卸载时翻转 attached，保证菜单早于首帧布局展开时仍可被唤醒。
     private var coordinates: LayoutCoordinates? = null
@@ -57,13 +69,19 @@ class AppGlassMenuSource internal constructor(
             } else null
         }
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val anchorBounds: Rect? get() = bounds
     internal var visible by mutableStateOf(true)
     internal var press: AppSingleChoicePopupPress? = null
     val isAvailable: Boolean get() = enabled && bounds?.isEmpty == false && layer?.isReleased == false
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     internal fun updateCoordinates(coords: LayoutCoordinates) {
         coordinates = coords
@@ -77,6 +95,7 @@ class AppGlassMenuSource internal constructor(
         attached = false
         visible = true
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
 }
 
@@ -95,6 +114,21 @@ fun rememberAppGlassMenuSource(): AppGlassMenuSource {
 =======
             source.clear()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+}
+
+@Composable
+fun rememberAppGlassMenuSource(recording: Boolean = true): AppGlassMenuSource {
+    val enabled = appGlassMenuAvailable()
+    // Keep the anchor and held pointer stable when a lazy row starts capturing on demand.
+    val layer = androidx.compose.runtime.rememberUpdatedState(
+        if (enabled && recording) rememberGraphicsLayer() else null
+    )
+    val source = remember(enabled) { AppGlassMenuSource(enabled, layer) }
+    DisposableEffect(source) {
+        onDispose {
+            source.clear()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val l = source.layer
             if (l != null && !l.isReleased && (l.size.width > 1 || l.size.height > 1)) {
                 l.record(
@@ -109,7 +143,10 @@ fun rememberAppGlassMenuSource(): AppGlassMenuSource {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun Modifier.appGlassMenuSourceCapture(source: AppGlassMenuSource): Modifier =
     onPlaced { source.updateCoordinates(it) }
         .drawWithContent {
@@ -122,7 +159,10 @@ private fun Modifier.appGlassMenuSourceCapture(source: AppGlassMenuSource): Modi
             }
         }
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 fun Modifier.appGlassMenuSource(
     source: AppGlassMenuSource,
     onOpen: (() -> Unit)? = null,
@@ -134,6 +174,7 @@ fun Modifier.appGlassMenuSource(
 ): Modifier {
     if (!source.enabled) {
         return if (trackAnchorWhenDisabled) {
+<<<<<<< HEAD
 <<<<<<< HEAD
             onGloballyPositioned { source.bounds = it.boundsInWindow() }
         } else this
@@ -158,6 +199,8 @@ fun Modifier.appGlassMenuSource(
                 }
             }
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             onPlaced { source.updateCoordinates(it) }
         } else this
     }
@@ -174,7 +217,10 @@ fun Modifier.appGlassMenuSource(
         )
         if (!captureSurface) return@composed pressModifier
         Modifier.then(pressModifier).appGlassMenuSourceCapture(source)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }
 

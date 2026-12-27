@@ -28,6 +28,7 @@ import io.mockk.verify
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -37,11 +38,14 @@ import io.mockk.verify
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -55,6 +59,8 @@ import kotlinx.coroutines.test.setMain
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -68,6 +74,7 @@ import kotlin.test.assertTrue
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 @OptIn(ExperimentalCoroutinesApi::class)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -83,6 +90,9 @@ import kotlin.test.assertTrue
 =======
 @OptIn(ExperimentalCoroutinesApi::class)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+@OptIn(ExperimentalCoroutinesApi::class)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 class MiniPlayerManagerLeakCleanupTest {
 
     @BeforeTest
@@ -92,6 +102,7 @@ class MiniPlayerManagerLeakCleanupTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         Dispatchers.setMain(UnconfinedTestDispatcher())
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -107,6 +118,9 @@ class MiniPlayerManagerLeakCleanupTest {
 =======
         Dispatchers.setMain(UnconfinedTestDispatcher())
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         mockkObject(PlaybackWidgetProvider.Companion)
         every { PlaybackWidgetProvider.requestUpdate(any()) } returns Unit
     }
@@ -119,6 +133,7 @@ class MiniPlayerManagerLeakCleanupTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -128,6 +143,8 @@ class MiniPlayerManagerLeakCleanupTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         Dispatchers.resetMain()
     }
 
@@ -188,6 +205,7 @@ class MiniPlayerManagerLeakCleanupTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -197,6 +215,8 @@ class MiniPlayerManagerLeakCleanupTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
@@ -418,6 +438,7 @@ class MiniPlayerManagerLeakCleanupTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -427,6 +448,8 @@ class MiniPlayerManagerLeakCleanupTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun `navigation exit offloads widget update and notification stop IPC off caller thread`() {
         mockkStatic(ContextCompat::class)
@@ -479,6 +502,7 @@ class MiniPlayerManagerLeakCleanupTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -488,6 +512,8 @@ class MiniPlayerManagerLeakCleanupTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private fun newMiniPlayerManager(context: Context): MiniPlayerManager {
         val constructor = MiniPlayerManager::class.java.getDeclaredConstructor(Context::class.java)
         constructor.isAccessible = true

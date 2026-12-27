@@ -159,7 +159,10 @@ internal fun resolveMiniPlayerResizeBounds(
 internal enum class MiniPlayerEdgeStashSide { LEFT, RIGHT }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal const val MINI_PLAYER_FLING_PROJECTION_SECONDS = 0.22f
 internal const val MINI_PLAYER_MAX_RELEASE_VELOCITY_PX_PER_SEC = 4200f
 internal const val MINI_PLAYER_FLING_STASH_VELOCITY_DP_PER_SEC = 1350f
@@ -174,7 +177,10 @@ internal data class MiniPlayerReleaseDecision(
     val stashSide: MiniPlayerEdgeStashSide?,
 )
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** Ordinary edge docking never arms hiding. Pull outward; a smaller release threshold avoids flicker. */
 internal fun resolveMiniPlayerEdgeStashSide(
     rawOffsetX: Float,
@@ -194,7 +200,10 @@ internal fun resolveMiniPlayerEdgeStashSide(
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * 2D 惯性落点投影 + 快甩藏边决策。
@@ -319,4 +328,7 @@ private fun sanitizeMiniPlayerSpringVelocity(
     // 铰链避让等约束把目标折向反方向时，清零反向初速度避免先反向弹跳再折回。
     return if (delta * velocity < 0f) 0f else velocity
 }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

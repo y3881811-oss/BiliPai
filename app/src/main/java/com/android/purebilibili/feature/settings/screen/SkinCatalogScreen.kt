@@ -8,22 +8,33 @@ import com.android.purebilibili.app.rememberStatusBarLazyGridState
 
 import android.content.Context
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.background
 =======
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -34,16 +45,22 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.navigationBarsIgnoringVisibility
 =======
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
+<<<<<<< HEAD
 <<<<<<< HEAD
 import androidx.compose.foundation.shape.RoundedCornerShape
 =======
@@ -51,6 +68,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -64,9 +86,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.platform.LocalConfiguration
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.platform.LocalConfiguration
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -86,9 +112,13 @@ import com.android.purebilibili.core.plugin.skin.UiSkinSelection
 import com.android.purebilibili.core.plugin.skin.UiSkinSettingsStore
 import com.android.purebilibili.core.plugin.skin.UiSkinSurface
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.plugin.skin.isSupportedSurface
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.plugin.skin.isSupportedSurface
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.plugin.skin.normalizeSkinPackageUrl
 import com.android.purebilibili.core.plugin.skin.rememberUiSkinState
 import com.android.purebilibili.core.store.SettingsManager
@@ -106,9 +136,13 @@ import com.android.purebilibili.feature.settings.SettingsPageScrollHost
 import com.android.purebilibili.feature.settings.UiSkinCompositionPreview
 import com.android.purebilibili.feature.settings.UiSkinCompositionPreviewData
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.settings.displayLabel
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.feature.settings.displayLabel
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.settings.downloadUiSkinRemotePackage
 import com.android.purebilibili.feature.settings.parsePreviewColor
 import com.android.purebilibili.feature.settings.rememberSettingsVector
@@ -129,6 +163,7 @@ import kotlinx.serialization.json.buildJsonObject
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -144,6 +179,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 enum class SkinCatalogFilter(val label: String, @androidx.annotation.StringRes val labelRes: Int) {
     ALL("全部", R.string.w8s_skin_filter_all),
@@ -325,6 +363,7 @@ fun SkinCatalogScreen(
 
     SettingsPageScaffold(
 <<<<<<< HEAD
+<<<<<<< HEAD
         title = stringResource(R.string.w8s_skin_title_format, state.catalog.themes.size),
         onBack = onBack,
         backContentDescription = stringResource(R.string.w8s_skin_back_plugins),
@@ -333,6 +372,11 @@ fun SkinCatalogScreen(
         onBack = onBack,
         backContentDescription = stringResource(R.string.common_back),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        title = "皮肤商店 (${state.catalog.themes.size})",
+        onBack = onBack,
+        backContentDescription = stringResource(R.string.common_back),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         bottomContentPadding = 0.dp,
         scrollHost = SettingsPageScrollHost.External,
     ) {
@@ -360,10 +404,14 @@ fun SkinCatalogScreen(
         }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         val bottomNavPadding = WindowInsets.navigationBarsIgnoringVisibility.asPaddingValues().calculateBottomPadding()
 =======
         val bottomNavPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val bottomNavPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         Column(modifier = Modifier.fillMaxSize()) {
             AppLiquidAwareSearchField(
                 query = state.searchQuery,
@@ -565,6 +613,7 @@ private fun SkinCatalogCard(
     onClick: () -> Unit,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     AppSurface(
         onClick = onClick,
         shape = AppShapes.container(ContainerLevel.Card),
@@ -579,6 +628,8 @@ private fun SkinCatalogCard(
                     .aspectRatio(4f / 3f)
                     .clip(AppShapes.container(ContainerLevel.Chip))
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val hasDynamicEffect = entry.capabilities.animatedIcons ||
         entry.capabilities.profileVideo ||
         entry.capabilities.loadingAnimation ||
@@ -608,7 +659,10 @@ private fun SkinCatalogCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(16f / 10f)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     .background(MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 PageAwareAsyncImage(
@@ -620,6 +674,7 @@ private fun SkinCatalogCard(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),
                 )
+<<<<<<< HEAD
 <<<<<<< HEAD
                 if (isActive) {
                     AppSurface(
@@ -685,6 +740,8 @@ private fun SkinCatalogCard(
                             style = MaterialTheme.typography.labelSmall,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val badgeText = when {
                     isActive -> stringResource(R.string.w8s_skin_in_use)
                     installedPkg != null -> stringResource(R.string.w8s_skin_filter_installed)
@@ -731,11 +788,15 @@ private fun SkinCatalogCard(
                             color = Color.White,
                             style = MaterialTheme.typography.labelSmall,
                             modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         )
                     }
                 }
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
             Spacer(modifier = Modifier.height(6.dp))
             Row(
@@ -759,6 +820,8 @@ private fun SkinCatalogCard(
                     modifier = Modifier.padding(start = 6.dp),
                 )
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -807,13 +870,17 @@ private fun SkinCatalogCard(
                         modifier = Modifier.padding(start = 6.dp),
                     )
                 }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
 }
 
 @Composable
+<<<<<<< HEAD
 <<<<<<< HEAD
 private fun ColorChip(colorHex: String) {
     val color = parsePreviewColor(colorHex, Color.Transparent)
@@ -823,6 +890,8 @@ private fun ColorChip(colorHex: String) {
             .clip(AppShapes.container(ContainerLevel.Tag))
             .background(color)
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun ColorDot(colorHex: String) {
     val color = parsePreviewColor(colorHex, Color.Transparent)
     if (color == Color.Transparent) return
@@ -832,7 +901,10 @@ private fun ColorDot(colorHex: String) {
             .clip(CircleShape)
             .background(color)
             .border(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), CircleShape)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 }
 
@@ -850,6 +922,7 @@ private fun SkinCatalogPreviewDialog(
     onActivateExisting: (() -> Unit)? = null,
     onInstall: () -> Unit,
 ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
     com.android.purebilibili.core.ui.AppAlertDialog(
         onDismissRequest = { if (!installing) onDismiss() },
@@ -948,6 +1021,8 @@ private fun SkinCatalogPreviewDialog(
             }
         }
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val actionLabel = when {
         isActive -> stringResource(R.string.w8s_skin_active_btn)
         onActivateExisting != null -> stringResource(R.string.w8s_skin_activate_now)
@@ -981,7 +1056,10 @@ private fun SkinCatalogPreviewDialog(
         isActive = isActive,
         onActionClick = onPrimaryAction,
         onDismiss = onDismiss,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 }
 

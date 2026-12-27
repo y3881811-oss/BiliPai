@@ -61,6 +61,7 @@ import com.android.purebilibili.core.util.localizedString
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -76,6 +77,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 private const val TAG = "Anime4KPlugin"
 
@@ -277,6 +281,7 @@ class Anime4KPlugin : BuiltinPlugin, VideoEnhancementPluginApi {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppTextButton(
 =======
                     AppDialogAction(
@@ -293,6 +298,9 @@ class Anime4KPlugin : BuiltinPlugin, VideoEnhancementPluginApi {
 =======
                     AppDialogAction(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    AppDialogAction(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         onClick = {
                             setRememberAcrossVideos(
                                 enabled = true,
@@ -305,6 +313,7 @@ class Anime4KPlugin : BuiltinPlugin, VideoEnhancementPluginApi {
                     }
                 },
                 dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -326,6 +335,9 @@ class Anime4KPlugin : BuiltinPlugin, VideoEnhancementPluginApi {
 =======
                     AppDialogAction(onClick = { showRememberWarning = false }) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    AppDialogAction(onClick = { showRememberWarning = false }) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         AppText(stringResource(R.string.w15_cancel))
                     }
                 }

@@ -500,6 +500,7 @@ class VideoPlaybackUseCaseQualitySwitchTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         assertEquals(setOf(30280, AUDIO_QUALITY_HI_RES), result?.cachedDashAudios?.map { it.id }?.toSet())
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -515,6 +516,9 @@ class VideoPlaybackUseCaseQualitySwitchTest {
 =======
         assertEquals(setOf(30280, AUDIO_QUALITY_HI_RES), result?.cachedDashAudios?.map { it.id }?.toSet())
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertEquals(setOf(30280, AUDIO_QUALITY_HI_RES), result?.cachedDashAudios?.map { it.id }?.toSet())
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
@@ -564,6 +568,7 @@ class VideoPlaybackUseCaseQualitySwitchTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         assertEquals(listOf(standardAudio), result?.cachedDashAudios)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -579,6 +584,9 @@ class VideoPlaybackUseCaseQualitySwitchTest {
 =======
         assertEquals(listOf(standardAudio), result?.cachedDashAudios)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertEquals(listOf(standardAudio), result?.cachedDashAudios)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(listOf(30280), result?.adaptiveDashSource?.audioTracks?.map { it.id })
         assertEquals(30280, result?.selectedAudioQuality)
         assertEquals(AudioFallbackReason.REQUESTED_UNAVAILABLE, result?.audioFallbackReason)

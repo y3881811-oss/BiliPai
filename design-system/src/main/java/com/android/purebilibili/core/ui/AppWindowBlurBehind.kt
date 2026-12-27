@@ -16,19 +16,29 @@ import android.view.ViewGroup
 import android.view.ViewOutlineProvider
 import android.view.ViewTreeObserver
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.view.Window
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import android.view.Window
+import android.view.WindowInsets
+import android.view.WindowInsetsController
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.view.WindowManager
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.remember
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.runtime.remember
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -294,7 +304,10 @@ private fun hasVisibleSurfaceView(view: View): Boolean {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal data class ModalHostSystemBarState(
     val statusBarsHidden: Boolean = false,
     val navigationBarsHidden: Boolean = false,
@@ -393,7 +406,10 @@ private fun findDialogWindow(view: View): android.view.Window? {
     return (view as? DialogWindowProvider)?.window
 }
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun findModalActivity(context: Context): Activity? {
     var current = context
     while (current is ContextWrapper) {

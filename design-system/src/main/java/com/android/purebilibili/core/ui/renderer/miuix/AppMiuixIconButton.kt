@@ -1,10 +1,15 @@
 package com.android.purebilibili.core.ui.renderer.miuix
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.LocalAppThemeConfig
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
@@ -81,12 +86,18 @@ internal fun AppMiuixIconButton(
         .appDesktopFocusableItemVisuals(
             enabled = enabled,
 <<<<<<< HEAD
+<<<<<<< HEAD
             shape = RoundedCornerShape(cornerRadius),
 =======
             shape = RoundedCornerShape(cornerRadius).withGlassCorners(
                 LocalAppIconButtonGlassSurfaceProvided.current && LocalAppThemeConfig.current.liquidGlassEnabled,
             ),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            shape = RoundedCornerShape(cornerRadius).withGlassCorners(
+                LocalAppIconButtonGlassSurfaceProvided.current && LocalAppThemeConfig.current.liquidGlassEnabled,
+            ),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
         .then(pointerMirror)
 

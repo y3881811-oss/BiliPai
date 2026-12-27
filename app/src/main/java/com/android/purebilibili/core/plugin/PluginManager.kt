@@ -47,6 +47,7 @@ object PluginManager {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             PluginLifecycle.journal.publish(PluginFamily.BUILTIN, plugin.id, PluginChange.toggle(enabled))
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -59,6 +60,9 @@ object PluginManager {
 =======
             PluginLifecycle.journal.publish(PluginFamily.BUILTIN, plugin.id, PluginChange.toggle(enabled))
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            PluginLifecycle.journal.publish(PluginFamily.BUILTIN, plugin.id, PluginChange.toggle(enabled))
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (enabled) {
                 PluginEffectHintBus.tryEmit(
                     resolvePluginEnabledEffectHint(plugin.id, plugin.name),
@@ -92,6 +96,7 @@ object PluginManager {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         PluginLifecycle.start(appContext)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -104,6 +109,9 @@ object PluginManager {
 =======
         PluginLifecycle.start(appContext)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        PluginLifecycle.start(appContext)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         scope.launch {
             PluginStore.effectMatchHintsEnabledFlow(appContext).collect { enabled ->
                 PluginEffectHintBus.setEffectMatchHintsEnabled(enabled)

@@ -190,10 +190,14 @@ internal suspend fun readAssistantToggleValue(
     AssistantToggleActionId.STOP_PLAYBACK_ON_EXIT -> SettingsManager.getStopPlaybackOnExit(context).first()
     AssistantToggleActionId.AUTO_PLAY -> SettingsManager.getAutoPlay(context).first()
 <<<<<<< HEAD
+<<<<<<< HEAD
     AssistantToggleActionId.AUTO_HIGHEST_QUALITY -> SettingsManager.getAuto1080p(context).first()
 =======
     AssistantToggleActionId.AUTO_HIGHEST_QUALITY -> SettingsManager.getAutoHighestQuality(context).first()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    AssistantToggleActionId.AUTO_HIGHEST_QUALITY -> SettingsManager.getAutoHighestQuality(context).first()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     AssistantToggleActionId.LOUDNESS_NORMALIZATION -> SettingsManager.getLoudnessNormalizationEnabled(context).first()
     AssistantToggleActionId.SLEEP_TIMER_FADE_OUT -> SettingsManager.getSleepTimerFadeOutEnabled(context).first()
     AssistantToggleActionId.REMEMBER_LAST_SPEED -> SettingsManager.getRememberLastPlaybackSpeed(context).first()
@@ -209,10 +213,14 @@ private suspend fun writeAssistantToggleValue(
         AssistantToggleActionId.STOP_PLAYBACK_ON_EXIT -> SettingsManager.setStopPlaybackOnExit(context, value)
         AssistantToggleActionId.AUTO_PLAY -> SettingsManager.setAutoPlay(context, value)
 <<<<<<< HEAD
+<<<<<<< HEAD
         AssistantToggleActionId.AUTO_HIGHEST_QUALITY -> SettingsManager.setAuto1080p(context, value)
 =======
         AssistantToggleActionId.AUTO_HIGHEST_QUALITY -> SettingsManager.setAutoHighestQuality(context, value)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        AssistantToggleActionId.AUTO_HIGHEST_QUALITY -> SettingsManager.setAutoHighestQuality(context, value)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         AssistantToggleActionId.LOUDNESS_NORMALIZATION -> SettingsManager.setLoudnessNormalizationEnabled(context, value)
         AssistantToggleActionId.SLEEP_TIMER_FADE_OUT -> SettingsManager.setSleepTimerFadeOutEnabled(context, value)
         AssistantToggleActionId.REMEMBER_LAST_SPEED -> SettingsManager.setRememberLastPlaybackSpeed(context, value)

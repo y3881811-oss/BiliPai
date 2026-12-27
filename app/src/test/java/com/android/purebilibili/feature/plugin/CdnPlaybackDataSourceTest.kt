@@ -467,6 +467,7 @@ class CdnPlaybackDataSourceTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val client = mockk<OkHttpClient>()
         every { client.newCall(any()) } answers {
 =======
@@ -480,10 +481,13 @@ class CdnPlaybackDataSourceTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val probes = AtomicInteger()
         val client = mockk<OkHttpClient>()
         every { client.newCall(any()) } answers {
             probes.incrementAndGet()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -500,6 +504,8 @@ class CdnPlaybackDataSourceTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val request = firstArg<Request>()
             FakeCall(request, { response(request, 200, "", ByteArray(0)) })
         }
@@ -525,6 +531,7 @@ class CdnPlaybackDataSourceTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             assertContentEquals(bytes.copyOfRange(200, bytes.size), readAll(source))
 =======
 =======
@@ -537,10 +544,13 @@ class CdnPlaybackDataSourceTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val initialProbes = probes.get()
             assertTrue(initialProbes > 0)
             assertContentEquals(bytes.copyOfRange(200, bytes.size), readAll(source))
             assertEquals(initialProbes, probes.get())
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -557,6 +567,8 @@ class CdnPlaybackDataSourceTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             assertEquals(1, upstream.opens)
             assertEquals(200L, upstream.openPosition)
             assertEquals(8, CdnTransferRuntime.permits.availablePermits())

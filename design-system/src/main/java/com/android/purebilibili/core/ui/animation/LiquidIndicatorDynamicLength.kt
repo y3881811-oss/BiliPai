@@ -8,6 +8,7 @@ import androidx.compose.runtime.compositionLocalOf
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 val LocalLiquidIndicatorDynamicLengthEnabled = compositionLocalOf { true }
 =======
 val LocalLiquidIndicatorDynamicLengthEnabled = compositionLocalOf { false }
@@ -24,3 +25,6 @@ val LocalLiquidIndicatorDynamicLengthEnabled = compositionLocalOf { false }
 =======
 val LocalLiquidIndicatorDynamicLengthEnabled = compositionLocalOf { false }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+val LocalLiquidIndicatorDynamicLengthEnabled = compositionLocalOf { false }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

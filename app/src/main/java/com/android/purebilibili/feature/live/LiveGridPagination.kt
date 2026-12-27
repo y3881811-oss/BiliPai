@@ -26,6 +26,7 @@ internal fun LiveGridPagination(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             layout.visibleItemsInfo.any {
                 it.key == LIVE_GRID_LOAD_MORE_KEY &&
                     it.offset.y < layout.viewportEndOffset &&
@@ -51,6 +52,10 @@ internal fun LiveGridPagination(
             val last = layout.visibleItemsInfo.lastOrNull { it.offset.y < layout.viewportEndOffset }
             last != null && last.index >= layout.totalItemsCount - 4
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            val last = layout.visibleItemsInfo.lastOrNull { it.offset.y < layout.viewportEndOffset }
+            last != null && last.index >= layout.totalItemsCount - 4
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }.collect { visible ->
             if (visible) loadMore()
         }

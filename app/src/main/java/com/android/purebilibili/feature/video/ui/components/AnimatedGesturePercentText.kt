@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.text.TextStyle
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -37,6 +38,9 @@ import androidx.compose.ui.text.TextStyle
 =======
 import androidx.compose.ui.text.TextStyle
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.text.TextStyle
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import com.android.purebilibili.core.ui.components.AppText
@@ -107,6 +111,7 @@ fun AnimatedGesturePercentText(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     enableHaptic: Boolean = true
 =======
     enableHaptic: Boolean = true,
@@ -128,6 +133,10 @@ fun AnimatedGesturePercentText(
     enableHaptic: Boolean = true,
     showPercentSign: Boolean = true,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    enableHaptic: Boolean = true,
+    showPercentSign: Boolean = true,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     val normalizedPercent = percent.coerceIn(0, 100)
     val motionEnabled = com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current &&
@@ -191,6 +200,7 @@ fun AnimatedGesturePercentText(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             text = "$targetPercent%",
             color = color,
             fontSize = fontSize,
@@ -204,6 +214,8 @@ fun AnimatedGesturePercentText(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             text = if (showPercentSign) "$targetPercent%" else "$targetPercent",
             color = color,
             fontSize = fontSize,
@@ -211,6 +223,7 @@ fun AnimatedGesturePercentText(
             style = TextStyle(fontFeatureSettings = "tnum"),
             maxLines = 1,
             tapToCopyEnabled = false,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -224,6 +237,8 @@ fun AnimatedGesturePercentText(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             modifier = modifier
         )
     }

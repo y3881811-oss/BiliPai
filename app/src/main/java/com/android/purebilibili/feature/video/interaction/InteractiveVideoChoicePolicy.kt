@@ -69,7 +69,10 @@ internal fun resolveInteractiveQuestionTriggerMs(edgeStartPositionMs: Long, trig
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * B 站互动视频 `start_time_r < 0`（常见为 -1）表示该分支问题在视频播完（STATE_ENDED）时弹出，
  * 不能 clamp 成 0ms 在起播瞬间弹出。
@@ -82,7 +85,10 @@ internal fun resolveInteractiveQuestionTriggerMsOrNull(
     return resolveInteractiveQuestionTriggerMs(edgeStartPositionMs, startTimeR.toLong())
 }
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveInteractiveChoiceCid(
     choiceCid: Long,
     platformAction: String,

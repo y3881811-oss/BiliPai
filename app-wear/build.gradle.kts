@@ -8,7 +8,11 @@ android {
     androidResources {
         generateLocaleConfig = true
     }
+<<<<<<< HEAD
     compileSdk { version = release(37) { minorApiLevel = 0 } }
+=======
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     defaultConfig {
         applicationId = "com.android.purebilibili"
@@ -59,6 +63,15 @@ android {
     }
 }
 
+<<<<<<< HEAD
+=======
+composeCompiler {
+    stabilityConfigurationFiles.add(
+        rootProject.layout.projectDirectory.file("compose_stability.conf")
+    )
+}
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation("androidx.activity:activity-compose:1.13.0")

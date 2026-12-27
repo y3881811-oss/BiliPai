@@ -47,6 +47,7 @@ internal fun PortraitPlayerMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     authorMid: Long = 0L,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -62,6 +63,9 @@ internal fun PortraitPlayerMetadata(
 =======
     authorMid: Long = 0L,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    authorMid: Long = 0L,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     isFollowing: Boolean,
     followStatusKnown: Boolean,
     onFollowClick: () -> Unit,
@@ -76,6 +80,7 @@ internal fun PortraitPlayerMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onOpenLiveRoom: ((String) -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -91,6 +96,9 @@ internal fun PortraitPlayerMetadata(
 =======
     onOpenLiveRoom: ((String) -> Unit)? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    onOpenLiveRoom: ((String) -> Unit)? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onOpenDetails: (() -> Unit)? = null,
 ) {
     var expanded by remember(bvid, title) { mutableStateOf(false) }
@@ -106,6 +114,7 @@ internal fun PortraitPlayerMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 authorMid = authorMid,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -121,6 +130,9 @@ internal fun PortraitPlayerMetadata(
 =======
                 authorMid = authorMid,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                authorMid = authorMid,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 isFollowing = isFollowing,
                 followStatusKnown = followStatusKnown,
                 onFollowClick = onFollowClick,
@@ -131,6 +143,7 @@ internal fun PortraitPlayerMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 onOpenLiveRoom = onOpenLiveRoom,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -146,6 +159,9 @@ internal fun PortraitPlayerMetadata(
 =======
                 onOpenLiveRoom = onOpenLiveRoom,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                onOpenLiveRoom = onOpenLiveRoom,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }
         if (title.isNotBlank()) {
@@ -181,6 +197,7 @@ internal fun PortraitPlayerMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             // 只有玻璃开启时添加外壳；原生信息区直接显示选集入口。
 =======
             // 玻璃模式保留分组按压反馈。
@@ -197,6 +214,9 @@ internal fun PortraitPlayerMetadata(
 =======
             // 玻璃模式保留分组按压反馈。
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            // 玻璃模式保留分组按压反馈。
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             PlayerControlGlassGroup(enabled = LocalPlayerControlGlassEnabled.current) {
                 Row(
                     modifier = Modifier
@@ -272,10 +292,15 @@ internal fun PortraitPlaybackControls(
     onExitFullscreen: () -> Unit,
     modifier: Modifier = Modifier,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isMuted: Boolean = false,
     onMuteToggle: (() -> Unit)? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    isMuted: Boolean = false,
+    onMuteToggle: (() -> Unit)? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     val glass = LocalPlayerControlGlassEnabled.current
     val subtitleActive = subtitleControlState.trackAvailable && subtitleControlState.enabled
@@ -317,7 +342,10 @@ internal fun PortraitPlaybackControls(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 if (onMuteToggle != null) {
                     val muteStateDesc = stringResource(if (isMuted) R.string.w9v_mute_state_on else R.string.w9v_mute_state_off)
                     val muteActionDesc = stringResource(if (isMuted) R.string.w9v_entry_unmute else R.string.w9v_entry_mute)
@@ -340,7 +368,10 @@ internal fun PortraitPlaybackControls(
                         )
                     }
                 }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 NativeDanmakuToggleButton(
                     enabled = danmakuEnabled,
                     onToggle = onDanmakuToggle,

@@ -1,9 +1,13 @@
 package com.android.purebilibili.core.ui.renderer.glass
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
@@ -19,10 +23,14 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.shape.CircleShape
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -65,10 +73,14 @@ internal fun AppGlassButton(
     content: @Composable RowScope.() -> Unit,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     val resolvedShape = if (shape == ButtonDefaults.shape) CircleShape else shape
 =======
     val resolvedShape = if (shape == ButtonDefaults.shape) GlassCapsuleShape else shape.withGlassCorners()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val resolvedShape = if (shape == ButtonDefaults.shape) GlassCapsuleShape else shape.withGlassCorners()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val activeContainer = if (enabled) containerColor else disabledContainerColor
     val activeContent = if (enabled) {
         resolveButtonContentColor(activeContainer, contentColor, MaterialTheme.colorScheme)
@@ -151,10 +163,14 @@ internal fun AppGlassTextButton(
     content: @Composable RowScope.() -> Unit,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     val resolvedShape = if (shape == ButtonDefaults.textShape) CircleShape else shape
 =======
     val resolvedShape = if (shape == ButtonDefaults.textShape) GlassCapsuleShape else shape.withGlassCorners()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val resolvedShape = if (shape == ButtonDefaults.textShape) GlassCapsuleShape else shape.withGlassCorners()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val activeContainer = if (enabled) containerColor else disabledContainerColor
     val activeContent = if (enabled) {
         resolveButtonContentColor(activeContainer, contentColor, MaterialTheme.colorScheme)
@@ -233,10 +249,14 @@ internal fun AppGlassOutlinedButton(
 ) {
     val dark = isAppInDarkTheme()
 <<<<<<< HEAD
+<<<<<<< HEAD
     val resolvedShape = if (shape == ButtonDefaults.outlinedShape) CircleShape else shape
 =======
     val resolvedShape = if (shape == ButtonDefaults.outlinedShape) GlassCapsuleShape else shape.withGlassCorners()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val resolvedShape = if (shape == ButtonDefaults.outlinedShape) GlassCapsuleShape else shape.withGlassCorners()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val baseFill = if (containerColor == Color.Transparent) {
         AppGlassTokens.neutralPillFill(dark)
     } else containerColor

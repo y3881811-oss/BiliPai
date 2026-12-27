@@ -953,9 +953,12 @@ private fun BangumiFollowContent(
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             val followKeys = state.content.items.map(::resolveMyFollowItemBusinessKey)
+<<<<<<< HEAD
                             val alignedFollowRows = if (alignRows) {
                                 com.android.purebilibili.feature.home.resolveHomeFeedAlignedRows(state.content.items.size, columns)
                             } else emptyList()
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             val renderFollow: @Composable (Int, Modifier) -> Unit = { index, cardModifier ->
                                 val item = state.content.items[index]
                                 FollowInfoCard(
@@ -983,6 +986,7 @@ private fun BangumiFollowContent(
                                     }
                                 }
                             }
+<<<<<<< HEAD
                             if (!alignRows) {
                                 itemsIndexed(state.content.items, key = { index, _ -> followKeys[index] }, contentType = { _, _ -> "follow_info_card" }) { index, _ ->
                                     renderFollow(index, Modifier)
@@ -1000,6 +1004,10 @@ private fun BangumiFollowContent(
                                         )
                                     }
                                 }
+=======
+                            itemsIndexed(state.content.items, key = { index, _ -> followKeys[index] }, contentType = { _, _ -> "follow_info_card" }) { index, _ ->
+                                renderFollow(index, Modifier)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             }
                             if (state.content.isLoadingMore) item(key = "follow_more", contentType = "loading", span = { GridItemSpan(maxLineSpan) }) { InlineLoading() }
                             if (state.content.error != null && state.content.items.isNotEmpty()) item(
@@ -1214,6 +1222,7 @@ private fun PosterGridCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             maxLines = 1,
 =======
             minLines = 2,
@@ -1235,6 +1244,10 @@ private fun PosterGridCard(
             minLines = 2,
             maxLines = 2,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            minLines = 2,
+            maxLines = 2,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             overflow = TextOverflow.Ellipsis,
         )
         AppText(
@@ -1284,6 +1297,7 @@ private fun SearchPosterCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             maxLines = 1,
 =======
             minLines = 2,
@@ -1305,6 +1319,10 @@ private fun SearchPosterCard(
             minLines = 2,
             maxLines = 2,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            minLines = 2,
+            maxLines = 2,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             overflow = TextOverflow.Ellipsis,
         )
         AppText(
@@ -1350,6 +1368,7 @@ private fun PosterImage(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (bottomBadge.isNotBlank()) {
             BangumiBadge(
                 text = bottomBadge,
@@ -1364,6 +1383,8 @@ private fun PosterImage(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val displayedBottomBadge = remember(bottomBadge) {
             keepBangumiScheduleTextTogether(bottomBadge)
         }
@@ -1371,6 +1392,7 @@ private fun PosterImage(
             BangumiBadge(
                 text = displayedBottomBadge,
                 modifier = Modifier.align(Alignment.BottomStart).padding(6.dp),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1384,11 +1406,14 @@ private fun PosterImage(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }
     }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1403,6 +1428,8 @@ private fun PosterImage(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private val BANGUMI_WEEKLY_SCHEDULE_PATTERN = Regex("每周[一二三四五六日天]")
 private val BANGUMI_SCHEDULE_TIME_PATTERN = Regex("\\d{1,2}:\\d{2}")
 
@@ -1421,6 +1448,7 @@ private fun keepBangumiScheduleTextTogether(text: String): String {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1430,6 +1458,8 @@ private fun keepBangumiScheduleTextTogether(text: String): String {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @Composable
 private fun FollowPosterCard(
     item: FollowBangumiItem,
@@ -1468,6 +1498,7 @@ private fun FollowPosterCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             maxLines = 1,
 =======
             minLines = 2,
@@ -1489,6 +1520,10 @@ private fun FollowPosterCard(
             minLines = 2,
             maxLines = 2,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            minLines = 2,
+            maxLines = 2,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             overflow = TextOverflow.Ellipsis,
         )
         item.progress.ifBlank { item.newEp?.indexShow.orEmpty() }.takeIf { it.isNotBlank() }?.let { subtitle ->
@@ -1543,6 +1578,7 @@ private fun TimelineEpisodeCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             maxLines = 1,
 =======
             minLines = 2,
@@ -1564,6 +1600,10 @@ private fun TimelineEpisodeCard(
             minLines = 2,
             maxLines = 2,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            minLines = 2,
+            maxLines = 2,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             overflow = TextOverflow.Ellipsis,
         )
         resolveTimelineEpisodeUpdateLabel(episode).takeIf(String::isNotBlank)?.let { updateLabel ->

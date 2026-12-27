@@ -58,10 +58,15 @@ internal fun VideoDetailPortraitOverlayAdapter(
     useTextureSurfaceForNavigation: Boolean,
     isPlayerSurfaceReady: Boolean = true,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     portraitFullscreenMotion: PortraitInWindowFullscreenMotionState? = null,
     portraitFullscreenGeometry: PortraitInWindowFullscreenGeometry? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    portraitFullscreenMotion: PortraitInWindowFullscreenMotionState? = null,
+    portraitFullscreenGeometry: PortraitInWindowFullscreenGeometry? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onExitFullscreen: () -> Unit,
     onHomeClick: () -> Unit,
     onVideoChange: (String) -> Unit,
@@ -149,8 +154,11 @@ internal fun VideoDetailPortraitOverlayAdapter(
         },
         exit = portraitExitTransition,
 <<<<<<< HEAD
+<<<<<<< HEAD
         modifier = Modifier.fillMaxSize(),
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         modifier = Modifier
             .fillMaxSize()
             .then(
@@ -163,7 +171,10 @@ internal fun VideoDetailPortraitOverlayAdapter(
                     Modifier
                 }
             ),
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         success?.let { playableState ->
             val info = playableState.info
@@ -198,6 +209,7 @@ internal fun VideoDetailPortraitOverlayAdapter(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 collectDanmakuReceipts = showPortraitFullscreen,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -213,6 +225,9 @@ internal fun VideoDetailPortraitOverlayAdapter(
 =======
                 collectDanmakuReceipts = showPortraitFullscreen,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                collectDanmakuReceipts = showPortraitFullscreen,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 onBack = onExitFullscreen,
                 onHomeClick = onHomeClick,
                 onVideoChange = onVideoChange,

@@ -6,6 +6,7 @@ import com.android.purebilibili.feature.video.usecase.PlaybackDataLoadStage
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.usecase.PlaybackSelectionResult
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -21,6 +22,9 @@ import com.android.purebilibili.feature.video.usecase.PlaybackSelectionResult
 =======
 import com.android.purebilibili.feature.video.usecase.PlaybackSelectionResult
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.feature.video.usecase.PlaybackSelectionResult
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.video.usecase.VideoLoadResult
 import com.android.purebilibili.feature.video.usecase.VideoPlaybackUseCase
 import com.android.purebilibili.data.model.response.ViewInfo
@@ -42,6 +46,7 @@ internal data class PlaybackLoadConfig(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val onPlaybackDataReady: suspend (Long, com.android.purebilibili.data.model.response.PlayUrlData) -> Unit = { _, _ -> },
 =======
     val onPlaybackSelectionReady: suspend (Long, PlaybackSelectionResult) -> Unit = { _, _ -> },
@@ -58,6 +63,9 @@ internal data class PlaybackLoadConfig(
 =======
     val onPlaybackSelectionReady: suspend (Long, PlaybackSelectionResult) -> Unit = { _, _ -> },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val onPlaybackSelectionReady: suspend (Long, PlaybackSelectionResult) -> Unit = { _, _ -> },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val onDataLoadStage: (PlaybackDataLoadStage) -> Unit = {},
 )
 
@@ -101,6 +109,7 @@ internal class PlaybackLoader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     onPlaybackDataReady = config.onPlaybackDataReady,
 =======
                     onPlaybackSelectionReady = config.onPlaybackSelectionReady,
@@ -117,6 +126,9 @@ internal class PlaybackLoader(
 =======
                     onPlaybackSelectionReady = config.onPlaybackSelectionReady,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    onPlaybackSelectionReady = config.onPlaybackSelectionReady,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     playbackSpeedOverride = config.playbackSpeed,
                     onDataLoadStage = config.onDataLoadStage
                 )

@@ -53,16 +53,21 @@ fun resolveVideoPreviewHoveredItemId(
 /**
  * 长按预览松手判定策略：
 <<<<<<< HEAD
+<<<<<<< HEAD
  * - 仅在连续按住滑动流（长按未抬手滑入菜单，或拖动超过阈值滑选菜单）且停留在菜单项上松手时触发；
  * - 普通短按交由条目自身 `clickable` 处理，避免双击重复触发；
  * - 未命中任何菜单项松手时保持预览开启，允许用户继续点按预览或查看播放。
 =======
  * 长按弹出菜单后松手始终保持预览与菜单打开，由用户二次点按条目触发，避免手指抬起时误触刚好落在指下的选项。
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+ * 长按弹出菜单后松手始终保持预览与菜单打开，由用户二次点按条目触发，避免手指抬起时误触刚好落在指下的选项。
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  */
 fun resolveVideoPreviewReleaseOutcome(
     hoveredItemId: String?,
     isSlideSelectGesture: Boolean = true,
+<<<<<<< HEAD
 <<<<<<< HEAD
 ): VideoPreviewReleaseOutcome = if (isSlideSelectGesture && hoveredItemId != null) {
     VideoPreviewReleaseOutcome.TRIGGER_HOVERED
@@ -72,6 +77,9 @@ fun resolveVideoPreviewReleaseOutcome(
 =======
 ): VideoPreviewReleaseOutcome = VideoPreviewReleaseOutcome.KEEP_OPEN
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+): VideoPreviewReleaseOutcome = VideoPreviewReleaseOutcome.KEEP_OPEN
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * 计算预览卡片从被按压卡片原始坐标「吸起」至目标预览位的几何变换（供 graphicsLayer 阶段零重组读取）。
@@ -129,10 +137,14 @@ class VideoPreviewPeekSession {
 
     val isSlideSelectActive: Boolean
 <<<<<<< HEAD
+<<<<<<< HEAD
         get() = pointerStreamActive && (startedFromLongPressHold || hasDraggedBeyondSlop)
 =======
         get() = false
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        get() = false
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     fun captureSource(bounds: Rect?) {
         sourceBoundsInRoot = bounds

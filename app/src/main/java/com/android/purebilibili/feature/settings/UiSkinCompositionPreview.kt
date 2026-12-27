@@ -3,9 +3,13 @@ package com.android.purebilibili.feature.settings
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import androidx.compose.foundation.background
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.border
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.foundation.border
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,18 +17,26 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.layout.aspectRatio
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.foundation.layout.aspectRatio
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.layout.width
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.foundation.layout.width
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -72,6 +84,7 @@ import com.android.purebilibili.core.util.localizedString
 import androidx.compose.ui.res.stringResource
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 private enum class SkinPreviewScene(private val defaultLabel: String, val labelRes: Int) {
     FLOATING_GLASS("悬浮玻璃", R.string.w16b_skin_scene_glass),
     PROGRESSIVE_BLUR("渐进顶栏", R.string.w16b_skin_scene_prog),
@@ -83,6 +96,11 @@ private enum class SkinPreviewTab(val label: String) {
     HOME("首页实景"),
     PROFILE("个人页"),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+private enum class SkinPreviewTab(val label: String) {
+    HOME("首页实景"),
+    PROFILE("个人页"),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 data class UiSkinCompositionPreviewData(
@@ -163,6 +181,7 @@ fun UiSkinCompositionPreview(
     data: UiSkinCompositionPreviewData,
     modifier: Modifier = Modifier,
 <<<<<<< HEAD
+<<<<<<< HEAD
     showLiquidGlass: Boolean = true,
 ) {
     var selectedScene by remember(showLiquidGlass) {
@@ -170,6 +189,8 @@ fun UiSkinCompositionPreview(
     }
     val layers = remember(data) { resolveUiSkinCompositionLayers(data) }
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     showLiquidGlass: Boolean = false,
 ) {
     val layers = remember(data) { resolveUiSkinCompositionLayers(data) }
@@ -178,7 +199,10 @@ fun UiSkinCompositionPreview(
     var selectedTab by remember(data.manifest.skinId, hasProfilePreview) {
         mutableStateOf(SkinPreviewTab.HOME)
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val decoration = remember(data) {
         resolveBottomBarUiSkinDecoration(
             UiSkinState(
@@ -205,6 +229,7 @@ fun UiSkinCompositionPreview(
         else -> !data.darkMode
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 
     val isDockedPlain = selectedScene == SkinPreviewScene.DOCKED_PLAIN
     val isGlassScene = selectedScene == SkinPreviewScene.FLOATING_GLASS
@@ -214,11 +239,17 @@ fun UiSkinCompositionPreview(
     val canvasBg = if (data.darkMode) Color(0xFF10131A) else Color(0xFFF4F6FA)
     val frameShape = RoundedCornerShape(18.dp)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val illustratedDocked = decoration.usesIllustratedNavigation(isTablet = false)
+    val canvasBg = if (data.darkMode) Color(0xFF10131A) else Color(0xFFF4F6FA)
+    val frameShape = RoundedCornerShape(18.dp)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
         // 顶部多场景切换胶囊
         Row(
@@ -251,6 +282,8 @@ fun UiSkinCompositionPreview(
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                     )
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (hasProfilePreview) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -282,7 +315,10 @@ fun UiSkinCompositionPreview(
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
                         )
                     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
             }
         }
@@ -290,6 +326,7 @@ fun UiSkinCompositionPreview(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+<<<<<<< HEAD
 <<<<<<< HEAD
                 .clip(AppShapes.container(ContainerLevel.Card))
                 .background(if (data.darkMode) Color(0xFF0E1422) else Color(0xFFF3F5F9)),
@@ -312,6 +349,8 @@ fun UiSkinCompositionPreview(
                 contentAlignment = Alignment.BottomCenter,
             ) {
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 .clip(frameShape)
                 .background(canvasBg)
                 .border(0.75.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f), frameShape),
@@ -340,7 +379,10 @@ fun UiSkinCompositionPreview(
                         .fillMaxWidth()
                         .padding(horizontal = 10.dp, vertical = 10.dp),
                 )
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 if (illustratedDocked && decoration != null) {
                     IllustratedSkinBottomBar(
                         decoration = decoration,
@@ -360,16 +402,22 @@ fun UiSkinCompositionPreview(
                         layers = layers,
                         decoration = decoration,
 <<<<<<< HEAD
+<<<<<<< HEAD
                         dockShape = if (isDockedPlain) RoundedCornerShape(0.dp) else RoundedCornerShape(30.dp),
                         dockHeight = previewDockHeight(),
                         iconSize = previewDockIconSize(),
                         liquidGlass = isGlassScene,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         dockShape = RoundedCornerShape(0.dp),
                         dockHeight = previewDockHeight(),
                         iconSize = previewDockIconSize(),
                         liquidGlass = false,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         darkMode = data.darkMode,
                     )
                 }
@@ -379,6 +427,7 @@ fun UiSkinCompositionPreview(
 }
 
 @Composable
+<<<<<<< HEAD
 <<<<<<< HEAD
 private fun PreviewExtendedSurfaces(
     layers: UiSkinCompositionLayers,
@@ -431,6 +480,8 @@ private fun PreviewExtendedSurfaces(
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize(),
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun PreviewHomeFeedSkeleton(
     darkMode: Boolean,
     accentColor: Color,
@@ -479,11 +530,15 @@ private fun PreviewHomeFeedSkeleton(
                             .height(6.dp)
                             .clip(RoundedCornerShape(4.dp))
                             .background(lineSecondary),
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     )
                 }
             }
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
         Spacer(modifier = Modifier.weight(1f))
         layers.publishIconImagePath?.let { path ->
@@ -494,6 +549,8 @@ private fun PreviewHomeFeedSkeleton(
                 modifier = Modifier.size(34.dp),
             )
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }
 
@@ -626,7 +683,10 @@ private fun PreviewProfileMockup(
                         .background(lineSecondary),
                 )
             }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 }

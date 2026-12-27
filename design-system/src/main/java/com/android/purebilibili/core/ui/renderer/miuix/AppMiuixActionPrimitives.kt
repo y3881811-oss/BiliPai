@@ -56,6 +56,7 @@ import top.yukonga.miuix.kmp.basic.TextButton as MiuixTextButton
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.basic.Close
 =======
@@ -73,6 +74,11 @@ import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Close1
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.toCachedImageVector
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Close1
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import top.yukonga.miuix.kmp.squircle.squircleBackground
 import top.yukonga.miuix.kmp.squircle.squircleBorder
 import top.yukonga.miuix.kmp.theme.LocalContentColor as MiuixLocalContentColor
@@ -305,6 +311,7 @@ internal fun AppMiuixMessageSnackbar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     imageVector = MiuixIcons.Basic.Close,
 =======
                     imageVector = MiuixIcons.Symbol.Close1.toCachedImageVector(),
@@ -315,6 +322,9 @@ internal fun AppMiuixMessageSnackbar(
 =======
                     imageVector = MiuixIcons.Symbol.Close1.toCachedImageVector(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    imageVector = MiuixIcons.Symbol.Close1.toCachedImageVector(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     contentDescription = androidx.compose.ui.res.stringResource(com.android.purebilibili.designsystem.R.string.ds_action_close),
                     tint = dismissActionContentColor,
                     modifier = Modifier

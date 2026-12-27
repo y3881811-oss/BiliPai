@@ -13,6 +13,7 @@ import androidx.compose.foundation.background
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.layout.Arrangement
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -28,6 +29,9 @@ import androidx.compose.foundation.layout.Arrangement
 =======
 import androidx.compose.foundation.layout.Arrangement
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.foundation.layout.Arrangement
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -230,6 +234,7 @@ private fun RestReminderDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppButton(
                 onClick = onRest,
                 colors = ButtonDefaults.buttonColors(containerColor = accent),
@@ -251,6 +256,9 @@ private fun RestReminderDialog(
 =======
             com.android.purebilibili.core.ui.AppDialogAction(onClick = onRest) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            com.android.purebilibili.core.ui.AppDialogAction(onClick = onRest) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 AppText(stringResource(R.string.w15_eye_rested), fontWeight = FontWeight.Medium)
             }
         },
@@ -258,6 +266,7 @@ private fun RestReminderDialog(
             if (layoutPolicy.useCompactSecondaryActions) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -275,10 +284,13 @@ private fun RestReminderDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     com.android.purebilibili.core.ui.AppDialogAction(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -292,11 +304,14 @@ private fun RestReminderDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         onClick = onSnooze,
                         modifier = Modifier.weight(1f)
                     ) {
                         AppText(stringResource(R.string.w15_eye_snooze_fmt, snoozeMinutes))
                     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -325,6 +340,8 @@ private fun RestReminderDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     com.android.purebilibili.core.ui.AppDialogAction(
                         onClick = onDismiss,
                         modifier = Modifier.weight(1f)
@@ -342,6 +359,7 @@ private fun RestReminderDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -351,11 +369,14 @@ private fun RestReminderDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         onClick = onSnooze,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         AppText(stringResource(R.string.w15_eye_snooze_fmt, snoozeMinutes))
                     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -378,11 +399,14 @@ private fun RestReminderDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     com.android.purebilibili.core.ui.AppDialogAction(
                         onClick = onDismiss,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         AppText(stringResource(R.string.w15_eye_keep_watching))
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -396,6 +420,8 @@ private fun RestReminderDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
                 }
             }

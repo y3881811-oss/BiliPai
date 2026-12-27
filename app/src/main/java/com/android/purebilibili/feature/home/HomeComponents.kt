@@ -57,6 +57,7 @@ fun WelcomeDialog(githubUrl: String, onConfirm: () -> Unit) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppButton(onClick = onConfirm, colors = ButtonDefaults.buttonColors(containerColor = resolveFilledButtonContainerColor(MaterialTheme.colorScheme),
 contentColor = resolveFilledButtonContentColor(MaterialTheme.colorScheme))) {
 =======
@@ -74,6 +75,9 @@ contentColor = resolveFilledButtonContentColor(MaterialTheme.colorScheme))) {
 =======
             com.android.purebilibili.core.ui.AppDialogAction(onClick = onConfirm) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            com.android.purebilibili.core.ui.AppDialogAction(onClick = onConfirm) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 AppText(stringResource(R.string.w8h_enter_app))
             }
         },

@@ -664,6 +664,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w14_user_following_fmt">%1$s的关注</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -679,6 +680,9 @@
 =======
     <string name="w14_user_following_fmt">%1$s的关注</string>
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    <string name="w14_user_following_fmt">%1$s的关注</string>
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="w14_fans_list">粉丝列表</string>
     <string name="w14_follow_manage_cd">关注管理</string>
     <string name="w14_load_all">加载全部</string>
@@ -809,6 +813,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -818,6 +823,8 @@
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="w14_space_real_name_loading">正在查询实名信息</string>
     <string name="w14_space_real_name_loading_body">请稍候</string>
     <string name="w14_space_real_name_title">实名信息</string>
@@ -831,6 +838,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -840,4 +848,6 @@
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 </resources>

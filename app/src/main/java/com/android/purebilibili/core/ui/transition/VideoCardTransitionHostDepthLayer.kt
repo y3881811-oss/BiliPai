@@ -48,6 +48,7 @@ internal fun VideoCardTransitionHostDepthLayer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     blurProgressProvider: () -> Float = progressProvider,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -63,6 +64,9 @@ internal fun VideoCardTransitionHostDepthLayer(
 =======
     blurProgressProvider: () -> Float = progressProvider,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    blurProgressProvider: () -> Float = progressProvider,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     /** 全局壁纸开启时跳过不透明缩放间隙填充，空隙露出主题 backing 色与壁纸观感连贯。 */
     wallpaperBackdropVisible: Boolean = false,
     modifier: Modifier = Modifier,
@@ -115,6 +119,7 @@ internal fun VideoCardTransitionHostDepthLayer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val frozenLayerAlpha = resolveVideoCardTransitionFrozenLayerAlpha(
 =======
                 val frozenLayerAlpha = snapshotState.frozenAlpha(
@@ -131,6 +136,9 @@ internal fun VideoCardTransitionHostDepthLayer(
 =======
                 val frozenLayerAlpha = snapshotState.frozenAlpha(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                val frozenLayerAlpha = snapshotState.frozenAlpha(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     exposure = exposure,
                     depthProgress = progress,
                 )
@@ -165,6 +173,7 @@ internal fun VideoCardTransitionHostDepthLayer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 )
                 // 两档静态模糊（清晰 ↔ 轻散焦 ↔ 满模糊）：固定半径只光栅化一次，
                 // 避免中段将 12dp 浓雾直接叠在清晰文字上产生重影光晕。
@@ -182,6 +191,8 @@ internal fun VideoCardTransitionHostDepthLayer(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     blurProgress = resolveHostOwnedDepthProgress(exposure, blurProgressProvider()),
                 )
                 // 随进度改变模糊半径（量化步长由 frame.blurRadiusPx 决定），
@@ -195,6 +206,7 @@ internal fun VideoCardTransitionHostDepthLayer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -204,6 +216,8 @@ internal fun VideoCardTransitionHostDepthLayer(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 } else {
                     0f
                 }
@@ -212,6 +226,7 @@ internal fun VideoCardTransitionHostDepthLayer(
                     sourceBounds = sourceBounds,
                     canvasSize = size,
                 )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -240,6 +255,8 @@ internal fun VideoCardTransitionHostDepthLayer(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 if (shouldDrawVideoCardTransitionScaleGapFill(
                         frame.contentScale,
                         wallpaperBackdropVisible,
@@ -252,6 +269,7 @@ internal fun VideoCardTransitionHostDepthLayer(
                         )
                     )
                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -289,6 +307,9 @@ internal fun VideoCardTransitionHostDepthLayer(
 =======
                 if (effectiveBlurRadiusPx > 0.01f) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                if (effectiveBlurRadiusPx > 0.01f) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     applyVideoCardTransitionSnapshotFrame(
                         contentLayer = contentLayer,
                         snapshotState = snapshotState,
@@ -296,6 +317,7 @@ internal fun VideoCardTransitionHostDepthLayer(
                         canvasSize = size,
                         sourceBounds = sourceBounds,
                         layerAlpha = frozenLayerAlpha,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -315,6 +337,8 @@ internal fun VideoCardTransitionHostDepthLayer(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         rasterScale = snapshotHandle.prepareEffectLayer(this, effectiveBlurRadiusPx),
                         blurRadiusPxOverride = effectiveBlurRadiusPx,
                         contentAlphaOverride = frozenLayerAlpha,
@@ -331,6 +355,7 @@ internal fun VideoCardTransitionHostDepthLayer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -340,6 +365,8 @@ internal fun VideoCardTransitionHostDepthLayer(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
                 VideoCardTransitionDiagnostics.onSourceLayerDrawn()
                 if (frame.scrimAlpha > 0.001f) {

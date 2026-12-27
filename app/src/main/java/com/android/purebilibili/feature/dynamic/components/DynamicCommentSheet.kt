@@ -12,6 +12,7 @@ import com.android.purebilibili.core.ui.components.AppText
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.AsyncListMotionPhase
 import com.android.purebilibili.core.ui.components.asyncListItemMotion
@@ -37,6 +38,11 @@ import com.android.purebilibili.core.ui.components.AsyncListMotionPhase
 import com.android.purebilibili.core.ui.components.asyncListItemMotion
 import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.components.AsyncListMotionPhase
+import com.android.purebilibili.core.ui.components.asyncListItemMotion
+import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.AppHorizontalDivider
 
 import com.android.purebilibili.core.ui.AppSpacingTokens
@@ -55,6 +61,7 @@ import androidx.compose.animation.core.Spring
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.animation.core.spring
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -66,6 +73,8 @@ import androidx.compose.animation.core.spring
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.animation.core.tween
 import com.android.purebilibili.feature.video.ui.components.resolveCommentThreadCoveredBlurProgress
 import com.android.purebilibili.feature.video.ui.components.resolveCommentThreadPredictiveBackOffsetY
@@ -126,6 +135,10 @@ import androidx.navigationevent.NavigationEventTransitionState
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+<<<<<<< HEAD
+=======
+import kotlinx.coroutines.flow.collectLatest
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import com.android.purebilibili.core.ui.AdaptiveLoadingIndicator
@@ -362,6 +375,7 @@ fun DynamicCommentSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -375,6 +389,8 @@ fun DynamicCommentSheet(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val listState = rememberLazyListState()
     val avatarPushEnabled = rememberCommentAvatarPushEnabled()
     // 骨架槽位数按可视高度估算：铺满首屏，数据到达时列表不会被撑长或缩短。
@@ -447,6 +463,7 @@ fun DynamicCommentSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         sheetState = sheetState,
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -460,6 +477,8 @@ fun DynamicCommentSheet(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         dismissOnBackPress = false,
         dragHandle = null,
         // 内容自己绘制底部安全区，避免弹层默认底色在评论页下方露出一条异色带。
@@ -478,6 +497,7 @@ fun DynamicCommentSheet(
             val commentBackState = rememberNavigationEventState(NavigationEventInfo.None)
             val threadSheetMotion = com.android.purebilibili.core.ui.rememberAppBottomSheetMotion()
             var threadBackCompleted by remember { mutableStateOf(false) }
+<<<<<<< HEAD
             val rawThreadBackProgress = resolveVideoCommentPredictiveBackProgress(
                 inProgress = com.android.purebilibili.core.ui.LocalPredictiveBackGestureEnabled.current &&
                     commentBackState.transitionState is NavigationEventTransitionState.InProgress &&
@@ -496,6 +516,31 @@ fun DynamicCommentSheet(
                 },
                 label = "comment_thread_predictive_back",
             )
+=======
+            val latestPredictiveBackEnabled = rememberUpdatedState(
+                com.android.purebilibili.core.ui.LocalPredictiveBackGestureEnabled.current
+            )
+            val latestHostContent = rememberUpdatedState(hostContent)
+            val threadBackProgress = remember(commentBackState) {
+                androidx.compose.animation.core.Animatable(0f)
+            }
+            LaunchedEffect(commentBackState) {
+                snapshotFlow { commentBackState.transitionState }.collectLatest { state ->
+                    val transition = state as? NavigationEventTransitionState.InProgress
+                    val target = resolveVideoCommentPredictiveBackProgress(
+                        inProgress = latestPredictiveBackEnabled.value &&
+                            transition != null &&
+                            latestHostContent.value == DynamicCommentSheetHostContent.THREAD_DETAIL,
+                        progress = transition?.latestEvent?.progress ?: 0f,
+                    )
+                    if (transition != null) {
+                        threadBackProgress.snapTo(target)
+                    } else if (threadBackProgress.value != target) {
+                        threadBackProgress.animateTo(target, tween(180))
+                    }
+                }
+            }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             LaunchedEffect(subReplyState.visible) {
                 if (subReplyState.visible) threadBackCompleted = false
             }
@@ -511,7 +556,11 @@ fun DynamicCommentSheet(
                     ) {
                         VideoCommentPredictiveBackTarget.CLOSE_CONVERSATION -> onCloseSubReply()
                         VideoCommentPredictiveBackTarget.CLOSE_THREAD -> {
+<<<<<<< HEAD
                             threadBackCompleted = rawThreadBackProgress > 0f
+=======
+                            threadBackCompleted = threadBackProgress.value > 0f
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             onCloseSubReply()
                         }
                         VideoCommentPredictiveBackTarget.DISMISS_SHEET -> onDismiss()
@@ -543,7 +592,11 @@ fun DynamicCommentSheet(
                         .fillMaxSize()
                         .commentThreadNavigationBlur {
                             if (hostContent == DynamicCommentSheetHostContent.THREAD_DETAIL) {
+<<<<<<< HEAD
                                 resolveCommentThreadCoveredBlurProgress(maxOf(threadBackProgress, threadDrag.revealProgress))
+=======
+                                resolveCommentThreadCoveredBlurProgress(maxOf(threadBackProgress.value, threadDrag.revealProgress))
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             } else 0f
                         },
                 ) {
@@ -614,6 +667,7 @@ fun DynamicCommentSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -623,11 +677,14 @@ fun DynamicCommentSheet(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         val listMotionPhase = rememberAsyncListMotionPhase(
                             scopeKey = Unit,
                             showSkeleton = isLoading && comments.isEmpty(),
                             contentAvailable = comments.isNotEmpty(),
                         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -641,6 +698,8 @@ fun DynamicCommentSheet(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         LazyColumn(
                             state = listState,
                             modifier = Modifier.fillMaxSize(),
@@ -659,6 +718,7 @@ fun DynamicCommentSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                     motionPhase = listMotionPhase,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -674,6 +734,9 @@ fun DynamicCommentSheet(
 =======
                                     motionPhase = listMotionPhase,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                    motionPhase = listMotionPhase,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 )
 
                                 comments.isEmpty() -> item(
@@ -742,6 +805,7 @@ fun DynamicCommentSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                             modifier = dynamicCommentItemModifier(),
 =======
                                             modifier = dynamicCommentItemModifier(listMotionPhase),
@@ -758,6 +822,9 @@ fun DynamicCommentSheet(
 =======
                                             modifier = dynamicCommentItemModifier(listMotionPhase),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                            modifier = dynamicCommentItemModifier(listMotionPhase),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                             avatarListState = listState.takeIf { avatarPushEnabled },
                                             item = reply,
                                             animateSupplementedSubReplies = true,
@@ -817,7 +884,11 @@ fun DynamicCommentSheet(
                                 .then(threadDrag.containerModifier)
                                 .graphicsLayer {
                                     translationY = threadDrag.offsetPx.value + resolveCommentThreadPredictiveBackOffsetY(
+<<<<<<< HEAD
                                         progress = threadBackProgress,
+=======
+                                        progress = threadBackProgress.value,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         heightPx = size.height,
                                     )
                                 }
@@ -1017,6 +1088,7 @@ internal const val DYNAMIC_COMMENT_ITEM_CONTENT_TYPE = "dynamic_comment_item"
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private const val DYNAMIC_COMMENT_FADE_IN_MILLIS = 220
 private const val DYNAMIC_COMMENT_FADE_OUT_MILLIS = 160
 private const val DYNAMIC_COMMENT_PLACEMENT_DAMPING = 0.9f
@@ -1048,6 +1120,8 @@ internal fun LazyItemScope.dynamicCommentItemModifier(): Modifier =
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * 评论沿用共享异步列表阶段：首屏直接显示，后续新增/排序才做位移。
  */
@@ -1055,6 +1129,7 @@ internal fun LazyItemScope.dynamicCommentItemModifier(): Modifier =
 internal fun LazyItemScope.dynamicCommentItemModifier(
     phase: AsyncListMotionPhase = AsyncListMotionPhase.SubsequentContent,
 ): Modifier = asyncListItemMotion(phase)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1068,6 +1143,8 @@ internal fun LazyItemScope.dynamicCommentItemModifier(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * 骨架「稳定槽位」：拆成多个独立 lazy item，而不是以前那种「1 个 item 里塞 N 行」。
@@ -1082,6 +1159,7 @@ internal fun LazyListScope.dynamicCommentSkeletonItems(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     motionPhase: AsyncListMotionPhase = AsyncListMotionPhase.Skeleton,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1097,6 +1175,9 @@ internal fun LazyListScope.dynamicCommentSkeletonItems(
 =======
     motionPhase: AsyncListMotionPhase = AsyncListMotionPhase.Skeleton,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    motionPhase: AsyncListMotionPhase = AsyncListMotionPhase.Skeleton,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     val slots = List(slotCount.coerceAtLeast(1)) { it }
     items(
@@ -1105,6 +1186,7 @@ internal fun LazyListScope.dynamicCommentSkeletonItems(
         contentType = { "dynamic_comment_skeleton" },
     ) { slotIndex ->
         CommentListItemSkeleton(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1127,6 +1209,9 @@ internal fun LazyListScope.dynamicCommentSkeletonItems(
 =======
             modifier = asyncListItemMotion(motionPhase),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            modifier = asyncListItemMotion(motionPhase),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             slotIndex = slotIndex,
         )
     }
@@ -1157,6 +1242,7 @@ fun LazyListScope.dynamicInlineCommentItems(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     commentsSupported: Boolean = true,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1172,6 +1258,9 @@ fun LazyListScope.dynamicInlineCommentItems(
 =======
     commentsSupported: Boolean = true,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    commentsSupported: Boolean = true,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     when {
         isLoading && comments.isEmpty() -> dynamicCommentSkeletonItems(
@@ -1192,6 +1281,7 @@ fun LazyListScope.dynamicInlineCommentItems(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     resolveDynamicCommentEmptyLabel(),
 =======
 =======
@@ -1202,11 +1292,14 @@ fun LazyListScope.dynamicInlineCommentItems(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     if (commentsSupported) {
                         resolveDynamicCommentEmptyLabel()
                     } else {
                         stringResource(R.string.w11_dynamic_comments_unsupported)
                     },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1220,6 +1313,8 @@ fun LazyListScope.dynamicInlineCommentItems(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     color = AppContentColors.secondaryText()
                 )
             }

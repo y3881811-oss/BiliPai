@@ -2,10 +2,15 @@
 package com.android.purebilibili.feature.home.components
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
@@ -139,6 +144,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.Role
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.math.sign
@@ -878,13 +888,21 @@ fun FluidHomeTopBar(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 //  左侧：头像
+<<<<<<< HEAD
                 val profileDesc = stringResource(R.string.bottom_nav_profile_desc)
+=======
+                val profileDesc = stringResource(if (user.isLogin) R.string.bottom_nav_profile_desc else R.string.home_not_logged_in_tap)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 Box(
                     modifier = Modifier
                         .size(AppChromeSizeTokens.MinimumTouchTarget)
                         .clip(CircleShape)
                         .premiumClickable { onAvatarClick() }
+<<<<<<< HEAD
                         .semantics { contentDescription = profileDesc },
+=======
+                        .semantics(mergeDescendants = true) { role = Role.Button; contentDescription = profileDesc },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     contentAlignment = Alignment.Center
                 ) {
                     Box(
@@ -900,7 +918,11 @@ fun FluidHomeTopBar(
                                 ImageRequest.Builder(avatarContext)
                                     .data(FormatUtils.fixImageUrl(displayFace))
                                     .size(128, 128)
+<<<<<<< HEAD
                                     .crossfade(true)
+=======
+                                    .crossfade(false)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     .build()
                             }
                             PageAwareAsyncImage(
@@ -915,9 +937,13 @@ fun FluidHomeTopBar(
                             ) {
                                 AppIcon(
                                     imageVector = Icons.Filled.Person,
+<<<<<<< HEAD
                                     contentDescription = stringResource(
                                         if (user.isLogin) R.string.home_user_avatar else R.string.home_not_logged_in_tap
                                     ),
+=======
+                                    contentDescription = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     tint = AppContentColors.accent(),
                                     modifier = Modifier.fillMaxSize(0.6f),
                                 )
@@ -933,9 +959,12 @@ fun FluidHomeTopBar(
                 Box(
                     modifier = Modifier
                         .weight(1f)
+<<<<<<< HEAD
                         .height(AppSpacingTokens.DoubleExtraLarge + AppSpacingTokens.ExtraSmall)
                         .clip(AppShapes.container(ContainerLevel.Pill))
                         .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         .handwritingDetector { onSearchClick() }
                         .appActionClickable(
                             interactionSource = searchClickInteractionSource,
@@ -943,6 +972,14 @@ fun FluidHomeTopBar(
                         ) {
                             onSearchClick()
                         }
+<<<<<<< HEAD
+=======
+                        .semantics(mergeDescendants = true) { role = Role.Button }
+                        .heightIn(min = AppChromeSizeTokens.MinimumTouchTarget)
+                        .padding(vertical = 6.dp)
+                        .clip(AppShapes.container(ContainerLevel.Pill))
+                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         .padding(horizontal = AppSpacingTokens.Medium),
                     contentAlignment = Alignment.CenterStart
                 ) {
@@ -1068,10 +1105,14 @@ internal fun Modifier.homeTopBottomBarMatchedSurface(
     } else {
         this.bottomBarMatchedLiquidDockSurface(
 <<<<<<< HEAD
+<<<<<<< HEAD
             shape = shape,
 =======
             shape = shape.withGlassCorners(isGlassEnabled),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            shape = shape.withGlassCorners(isGlassEnabled),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             backdrop = miuixBackdrop,
             containerColor = containerColor,
             blurEnabled = isBlurEnabled,
@@ -1145,6 +1186,7 @@ private fun LightweightHomeTopTabs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val adaptiveReadabilityEnabled = isLiquidGlassEnabled &&
         resolvedLiquidGlassTuning.readabilityMode == LiquidGlassReadabilityMode.ADAPTIVE
     val adaptiveReadabilityState = rememberLiquidGlassAdaptiveReadabilityState(
@@ -1166,6 +1208,8 @@ private fun LightweightHomeTopTabs(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val haptic = com.android.purebilibili.core.util.rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.NAVIGATION)
     val scrollChannel = com.android.purebilibili.feature.home.LocalHomeScrollChannel.current
     val currentOnCategoryReselected by rememberUpdatedState(onCategoryReselected)
@@ -1461,6 +1505,7 @@ private fun LightweightHomeTopTabs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1470,6 +1515,8 @@ private fun LightweightHomeTopTabs(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val adaptiveReadabilityEnabled = isLiquidGlassEnabled &&
             resolvedLiquidGlassTuning.readabilityMode == LiquidGlassReadabilityMode.ADAPTIVE
         val adaptiveReadabilityState = rememberLiquidGlassAdaptiveReadabilityState(
@@ -1485,6 +1532,7 @@ private fun LightweightHomeTopTabs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1494,6 +1542,8 @@ private fun LightweightHomeTopTabs(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // Match the bottom bar's actual app-surface luminance. The system theme can differ
         // from the active app theme and previously produced a dark gray capture on light pages.
         val isDarkTheme = resolveBottomBarDarkTheme(AppSurfaceTokens.background())
@@ -1864,6 +1914,7 @@ private fun LightweightHomeTopTabs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         // Match the bottom bar's two-source topology. The local source first records the
         // already-frosted dock material and tinted labels, so the indicator never falls
         // back to a raw-page-only frame during idle/gesture transitions.
@@ -1879,12 +1930,15 @@ private fun LightweightHomeTopTabs(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val captureTopTabShellBackdrop = topTabIndicatorVisualPolicy.shouldRefract
         // Match the bottom bar's two-source topology. Only compose the raw-page + capture
         // layers together while the capsule is actively refracting; idle rests reuse capture.
         val effectiveTopTabMiuixContentBackdrop = when {
             !topTabIndicatorBackdropPolicy.useIndicatorBackdrop || topTabMiuixContentBackdrop == null -> null
             captureTopTabShellBackdrop && topTabIndicatorBackdropPolicy.useCombinedBackdrop && miuixBackdrop != null ->
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1898,6 +1952,8 @@ private fun LightweightHomeTopTabs(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 rememberMiuixCombinedBackdrop(miuixBackdrop, topTabMiuixContentBackdrop)
             else -> topTabMiuixContentBackdrop
         }
@@ -2107,9 +2163,13 @@ private fun LightweightHomeTopTabs(
                         com.android.purebilibili.feature.home.components.miuix.InteractiveHighlight(
                             animationScope = captureHighlightScope,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             continuousCorners = true,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                            continuousCorners = true,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             position = { _, point ->
                                 androidx.compose.ui.geometry.Offset(
                                     point.x - topTabHorizontalPaddingPx + topTabListScrollOffsetPxProvider(),
@@ -2142,6 +2202,7 @@ private fun LightweightHomeTopTabs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         captureShellBackdrop = captureTopTabShellBackdrop,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2158,6 +2219,10 @@ private fun LightweightHomeTopTabs(
                         captureShellBackdrop = captureTopTabShellBackdrop,
                         glassIndicator = shouldUseLiquidGlassIndicator,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        captureShellBackdrop = captureTopTabShellBackdrop,
+                        glassIndicator = shouldUseLiquidGlassIndicator,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         miuixBackdrop = miuixBackdrop,
                         topTabHorizontalPaddingPx = topTabHorizontalPaddingPx,
                         topTabListScrollOffsetPxProvider = topTabListScrollOffsetPxProvider,
@@ -2502,6 +2567,7 @@ private fun androidx.compose.foundation.layout.BoxScope.LightweightTopTabGlassCa
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     captureShellBackdrop: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2518,6 +2584,10 @@ private fun androidx.compose.foundation.layout.BoxScope.LightweightTopTabGlassCa
     captureShellBackdrop: Boolean,
     glassIndicator: Boolean,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    captureShellBackdrop: Boolean,
+    glassIndicator: Boolean,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     miuixBackdrop: MiuixBackdrop?,
     topTabHorizontalPaddingPx: Float,
     topTabListScrollOffsetPxProvider: () -> Float,
@@ -2553,6 +2623,7 @@ private fun androidx.compose.foundation.layout.BoxScope.LightweightTopTabGlassCa
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 if (miuixBackdrop != null) {
 =======
                 if (miuixBackdrop != null && captureShellBackdrop) {
@@ -2569,6 +2640,9 @@ private fun androidx.compose.foundation.layout.BoxScope.LightweightTopTabGlassCa
 =======
                 if (miuixBackdrop != null && captureShellBackdrop) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                if (miuixBackdrop != null && captureShellBackdrop) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     graphicsLayer {
                         // Only mirror LazyRow content origin (padding - scroll).
                         translationX =
@@ -2579,16 +2653,21 @@ private fun androidx.compose.foundation.layout.BoxScope.LightweightTopTabGlassCa
                             backdrop = miuixBackdrop,
                             containerColor = topTabIndicatorCaptureSurfaceColor,
 <<<<<<< HEAD
+<<<<<<< HEAD
                             shape = resolveTopTabIndicatorShape(
 =======
                             shape = if (glassIndicator) GlassCapsuleShape else resolveTopTabIndicatorShape(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                            shape = if (glassIndicator) GlassCapsuleShape else resolveTopTabIndicatorShape(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 showIcon = showIcon,
                                 showText = showText,
                                 isMiuixNonGlass = isMiuixOfficialTabs,
                             ),
                             liquidGlassTuning = resolvedLiquidGlassTuning,
                         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2603,6 +2682,8 @@ private fun androidx.compose.foundation.layout.BoxScope.LightweightTopTabGlassCa
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 } else if (miuixBackdrop != null) {
                     // 静止态指示器未处于折射运动时跳过隐藏层二次全壳模糊/折射，由外层可见玻璃壳承托。
                     graphicsLayer {
@@ -2610,6 +2691,7 @@ private fun androidx.compose.foundation.layout.BoxScope.LightweightTopTabGlassCa
                             topTabHorizontalPaddingPx -
                                 topTabListScrollOffsetPxProvider()
                     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2623,6 +2705,8 @@ private fun androidx.compose.foundation.layout.BoxScope.LightweightTopTabGlassCa
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 } else {
                     // No page backdrop: still record local tint layer for indicator.
                     graphicsLayer {
@@ -3090,10 +3174,14 @@ private fun BoxScope.LightweightTopTabIndicatorOverlay(
             },
             isDark = isDarkTheme,
 <<<<<<< HEAD
+<<<<<<< HEAD
             shape = resolveTopTabIndicatorShape(
 =======
             shape = if (shouldUseLiquidGlassIndicator) GlassCapsuleShape else resolveTopTabIndicatorShape(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            shape = if (shouldUseLiquidGlassIndicator) GlassCapsuleShape else resolveTopTabIndicatorShape(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 showIcon = showIcon,
                 showText = showText,
                 isMiuixNonGlass = isMiuixOfficialTabs,
@@ -3320,10 +3408,14 @@ private fun LightweightTopTabItem(
     val itemShape = when {
         skinPlainStyle -> androidx.compose.ui.graphics.RectangleShape
 <<<<<<< HEAD
+<<<<<<< HEAD
         presentation == AppTopTabPresentation.MOVING_CAPSULE -> resolveSharedBottomBarCapsuleShape()
 =======
         presentation == AppTopTabPresentation.MOVING_CAPSULE -> if (colorMode == TopTabLiquidColorMode.GLASS_VISIBLE) GlassCapsuleShape else resolveSharedBottomBarCapsuleShape()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        presentation == AppTopTabPresentation.MOVING_CAPSULE -> if (colorMode == TopTabLiquidColorMode.GLASS_VISIBLE) GlassCapsuleShape else resolveSharedBottomBarCapsuleShape()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         presentation == AppTopTabPresentation.MATERIAL_UNDERLINE -> androidx.compose.ui.graphics.RectangleShape
         else -> androidx.compose.ui.graphics.RectangleShape
     }

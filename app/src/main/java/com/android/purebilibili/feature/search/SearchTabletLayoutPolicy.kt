@@ -4,18 +4,24 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.store.HomeFeedCardWidthPreset
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.util.WindowWidthSizeClass
 import com.android.purebilibili.feature.home.resolveHomeFeedGridColumns
 
 fun resolveSearchMaxContentWidth(): Dp = 1280.dp
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.AppContentWidthTokens
 import com.android.purebilibili.core.util.WindowHeightSizeClass
 import com.android.purebilibili.core.util.WindowWidthSizeClass
 import com.android.purebilibili.feature.home.resolveHomeFeedGridColumns
 
 fun resolveSearchMaxContentWidth(): Dp = AppContentWidthTokens.WideContentMaxWidth
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 fun resolveSearchSingleColumnResultMaxWidth(): Dp =
     com.android.purebilibili.core.util.resolveSingleColumnFeedMaxWidth()
@@ -74,16 +80,22 @@ data class SearchLayoutPolicy(
 
 fun shouldUseSearchSplitLayout(
 <<<<<<< HEAD
+<<<<<<< HEAD
     widthDp: Int
 ): Boolean = widthDp >= 840
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     widthDp: Int,
     heightSizeClass: WindowHeightSizeClass = WindowHeightSizeClass.Medium,
     isTabletop: Boolean = false,
 ): Boolean = widthDp >= 840 &&
     heightSizeClass != WindowHeightSizeClass.Compact &&
     !isTabletop
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 fun resolveSearchLayoutPolicy(
     widthDp: Int

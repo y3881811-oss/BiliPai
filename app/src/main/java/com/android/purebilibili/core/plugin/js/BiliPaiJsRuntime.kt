@@ -4,6 +4,7 @@ package com.android.purebilibili.core.plugin.js
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import android.annotation.SuppressLint
 import android.content.Context
 import android.util.Log
@@ -73,6 +74,8 @@ import com.android.purebilibili.core.util.localizedString
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.content.Context
 import com.android.purebilibili.R
 import com.android.purebilibili.core.plugin.bpx.BpxHtmlSession
@@ -127,6 +130,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -134,10 +138,13 @@ import okhttp3.RequestBody.Companion.toRequestBody
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 class BiliPaiJsRuntime(
     context: Context,
     private val storageRoot: File = File(context.filesDir, "bilipai_js_plugin_storage"),
     private val timeoutMillis: Long = 15_000L,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -152,10 +159,13 @@ class BiliPaiJsRuntime(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val moduleCache: BiliPaiJsModuleResultCache = BiliPaiJsModuleResultCache.createDefault(context),
 ) {
     private val appContext = context.applicationContext
     private val store = BiliPaiJsPluginInstallStore.createDefault(context)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -166,12 +176,15 @@ class BiliPaiJsRuntime(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val json = Json {
         ignoreUnknownKeys = true
         encodeDefaults = true
     }
 
     suspend fun previewManifest(script: String): Result<BiliPaiJsPluginManifest> = runCatching {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -187,12 +200,15 @@ class BiliPaiJsRuntime(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val payload = runScriptInQuickJs(
             pluginId = "preview",
             script = script,
             expression = buildBiliPaiJsPreviewExpression(),
             allowNetwork = false,
             allowStorage = false,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -203,12 +219,15 @@ class BiliPaiJsRuntime(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
         val manifest = json.decodeFromString(BiliPaiJsPluginManifest.serializer(), payload)
         validateBiliPaiJsPluginManifest(manifest)?.let { error ->
             throw IllegalArgumentException(error)
         }
         manifest
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -229,6 +248,8 @@ class BiliPaiJsRuntime(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }.onFailure { if (it is CancellationException) throw it }
 
     private suspend fun <T> loadForAccount(
@@ -252,6 +273,7 @@ class BiliPaiJsRuntime(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -259,10 +281,13 @@ class BiliPaiJsRuntime(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     suspend fun loadModuleItems(
         installed: InstalledBiliPaiJsPlugin,
         module: BiliPaiJsModule,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -276,6 +301,8 @@ class BiliPaiJsRuntime(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         paramsJson: String = "{}",
         dryRun: Boolean = false,
     ): Result<List<BiliPaiJsMediaItem>> = loadForAccount(installed) { cacheScope, owner, valid ->
@@ -291,6 +318,7 @@ class BiliPaiJsRuntime(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -298,10 +326,13 @@ class BiliPaiJsRuntime(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val normalizedParams = paramsJson.ifBlank { "{}" }
         val moduleId = module.id.ifBlank { module.functionName }
         moduleCache.read(
             pluginId = installed.manifest.id,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -359,6 +390,8 @@ class BiliPaiJsRuntime(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             moduleId = cacheScope + moduleId,
             paramsJson = normalizedParams,
             cacheDurationSeconds = module.cacheDuration,
@@ -413,6 +446,7 @@ class BiliPaiJsRuntime(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -420,6 +454,8 @@ class BiliPaiJsRuntime(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val functionName = installed.manifest.detailFunctionName
         if (functionName.isBlank()) {
             throw IllegalArgumentException(localizedString(R.string.w17_js_no_detail_fn, "插件未声明详情函数（detailFunctionName）"))
@@ -427,6 +463,7 @@ class BiliPaiJsRuntime(
         val cacheKey = """{"link":${Json.encodeToString(link)}}"""
         moduleCache.read(
             pluginId = installed.manifest.id,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -485,6 +522,8 @@ class BiliPaiJsRuntime(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             moduleId = cacheScope + DETAIL_CACHE_MODULE_ID,
             paramsJson = cacheKey,
             cacheDurationSeconds = installed.manifest.detailCacheDuration,
@@ -524,6 +563,7 @@ class BiliPaiJsRuntime(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -531,6 +571,8 @@ class BiliPaiJsRuntime(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val functionName = installed.manifest.danmakuFunctionName
         if (functionName.isBlank()) {
             throw IllegalArgumentException(localizedString(R.string.w17_js_no_dm_fn, "插件未声明弹幕函数（danmakuFunctionName）"))
@@ -541,6 +583,7 @@ class BiliPaiJsRuntime(
         val cacheKey = """{"title":${Json.encodeToString(title)}}"""
         moduleCache.read(
             pluginId = installed.manifest.id,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -910,6 +953,8 @@ private fun String.safeStorageName(): String {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             moduleId = cacheScope + DANMAKU_CACHE_MODULE_ID,
             paramsJson = cacheKey,
             cacheDurationSeconds = installed.manifest.danmakuCacheDuration,
@@ -1146,6 +1191,7 @@ private fun String.safeStorageName(): String =
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -1153,6 +1199,8 @@ private fun String.safeStorageName(): String =
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal fun buildBiliPaiJsPreviewExpression(): String {
     return """
@@ -1170,6 +1218,7 @@ internal fun buildBiliPaiJsModuleExpression(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     paramsJson: String
 =======
     paramsJson: String,
@@ -1183,6 +1232,9 @@ internal fun buildBiliPaiJsModuleExpression(
 =======
     paramsJson: String,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    paramsJson: String,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): String {
     return """
         const plugin = window.BiliPaiPlugin || globalThis.BiliPaiPlugin || {};
@@ -1195,6 +1247,7 @@ internal fun buildBiliPaiJsModuleExpression(
     """.trimIndent()
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1240,6 +1293,8 @@ internal fun buildBiliPaiJsExecutionScript(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun buildBiliPaiJsQuickJsHarness(
     pluginScript: String,
     expression: String,
@@ -1277,6 +1332,7 @@ internal fun buildBiliPaiJsQuickJsHarness(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -1284,10 +1340,13 @@ internal fun buildBiliPaiJsQuickJsHarness(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
               }
             },
             dom: {
               parse: function(html) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1330,6 +1389,8 @@ internal fun buildBiliPaiJsQuickJsHarness(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 const meta = JSON.parse(__LegacyHost.domParse(String(html == null ? '' : html)));
                 const docId = meta.docId;
                 const docWrapper = {
@@ -1366,6 +1427,7 @@ internal fun buildBiliPaiJsQuickJsHarness(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -1373,6 +1435,8 @@ internal fun buildBiliPaiJsQuickJsHarness(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         })();
     """.trimIndent()
 }

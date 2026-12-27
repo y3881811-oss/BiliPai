@@ -2,6 +2,7 @@ package com.android.purebilibili.core.ui.popup
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.drawGlassFrontRim
 
@@ -10,6 +11,10 @@ import com.android.purebilibili.core.ui.liquidglass.primitives.drawGlassFrontRim
 import com.android.purebilibili.core.ui.liquidglass.primitives.drawGlassFrontRim
 
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.drawGlassFrontRim
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -17,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.GraphicsLayerScope
+<<<<<<< HEAD
 <<<<<<< HEAD
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -26,6 +32,11 @@ import com.android.purebilibili.core.ui.liquidglass.optical.GlassFusionContour
 import com.android.purebilibili.core.ui.liquidglass.optical.drawFusionRim
 import androidx.compose.ui.graphics.drawscope.DrawScope
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.optical.GlassFusionContour
+import com.android.purebilibili.core.ui.liquidglass.optical.drawFusionRim
+import androidx.compose.ui.graphics.drawscope.DrawScope
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.ui.blur.ChromeBackdropSource
@@ -55,6 +66,7 @@ internal fun resolveMetaballPopupLensSpec(
     shouldDrawLens: Boolean,
     qualityTier: GlassQualityTier,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): UnifiedGlassLensSpec {
     val main = frame.rect.translate(-origin)
     val source = frame.sourceRect?.translate(-origin)
@@ -62,12 +74,17 @@ internal fun resolveMetaballPopupLensSpec(
     contour: GlassFusionContour = frame.popupContour(origin),
 ): UnifiedGlassLensSpec {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    contour: GlassFusionContour = frame.popupContour(origin),
+): UnifiedGlassLensSpec {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val safeOwnership = ownership.coerceIn(0f, 1f)
     val lensAmount = if (shouldDrawLens && qualityTier.allowsRefraction) {
         refractionAmountPx * (0.25f + 0.75f * (frame.lensProgress ?: frame.materialProgress))
     } else 0f
     val lensHeight = if (lensAmount > 0.01f) refractionHeightPx else 0f
     return UnifiedGlassLensSpec(
+<<<<<<< HEAD
 <<<<<<< HEAD
         primaryBounds = main,
         primaryRadiusPx = frame.radius,
@@ -78,6 +95,8 @@ internal fun resolveMetaballPopupLensSpec(
         sourceRadiusPx = source?.minDimension?.times(0.5f) ?: 0f,
         smoothBlendPx = if (source != null) frame.surfaceBlend else 0f,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         primaryBounds = contour.body,
         primaryRadiusPx = contour.radius,
         refractionHeightPx = lensHeight,
@@ -86,7 +105,10 @@ internal fun resolveMetaballPopupLensSpec(
         sourceBounds = contour.source,
         sourceRadiusPx = contour.sourceRadius,
         smoothBlendPx = if (contour.source != null) contour.blend else 0f,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         shadowBlurPx = shadowBlurPx,
         shadowOffsetYPx = shadowOffsetYPx,
         shadowAlpha = (if (isDark) 0.28f else 0.14f) * safeOwnership * frame.surfaceAlpha.coerceIn(0f, 1f),
@@ -94,19 +116,27 @@ internal fun resolveMetaballPopupLensSpec(
         maskToShape = false,
         qualityTier = qualityTier,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         popupContour = contour,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        popupContour = contour,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 }
 
 /**
  * 独立拆出的同窗弹窗液态玻璃表面：
 <<<<<<< HEAD
+<<<<<<< HEAD
  * - 全分辨率 1x `PopupSurfaceShape` 承担精确矢量裁切、0.7dp 精细描边与硬件投影，稳态直接为 O(1) 圆角轮廓；
 =======
  * - 全分辨率 1x `PopupSurfaceShape` 承担精确矢量裁切、0.7dp 精细描边与硬件投影，稳态直接使用连续圆角路径；
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+ * - 全分辨率 1x `PopupSurfaceShape` 承担精确矢量裁切、0.7dp 精细描边与硬件投影，稳态直接使用连续圆角路径；
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  * - 模糊与 `unifiedGlassLens` 仅负责光学折射与色散，并通过 [LocalGlassQualityTier] 在绘制阶段 0 重组四档降级。
  */
 @Composable
@@ -140,9 +170,13 @@ internal fun MetaballGlassPopupSurface(
     val effects = remember(
         materialBlur,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         outlineCache,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        outlineCache,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         blurRadiusPx,
         refractionHeightPx,
         refractionAmountPx,
@@ -174,9 +208,13 @@ internal fun MetaballGlassPopupSurface(
                     shouldDrawLens = shouldDrawLens,
                     qualityTier = tier,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     contour = outlineCache.geometry(frame, origin),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    contour = outlineCache.geometry(frame, origin),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
                 // 折射边距先于模糊确定，避免模糊与折射采样边界不一致。
                 if (spec.refractionHeightPx > 0f && spec.refractionAmountPx > 0f) {
@@ -226,15 +264,20 @@ internal fun MetaballGlassPopupSurface(
         sourceSnapshotAvailable,
         outlineCache,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         qualityTierState,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        qualityTierState,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         val block: DrawScope.() -> Unit = {
             val frame = morph.frame(cornerRadiusPx, densityScale)
             val origin = glassPopupSurfaceBounds(morph.envelopeCard(), morph.anchor, densityScale).topLeft
             val outline = outlineCache.outline(frame, origin, densityScale)
             val ownership = popupMaterialOwnership(frame, sourceSnapshotAvailable())
+<<<<<<< HEAD
 <<<<<<< HEAD
             drawOutline(
                 outline = outline,
@@ -243,6 +286,8 @@ internal fun MetaballGlassPopupSurface(
                 ),
                 style = Stroke(0.7.dp.toPx()),
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             drawFusionRim(
                 contour = outlineCache.geometry(frame, origin),
                 outline = outline,
@@ -250,7 +295,10 @@ internal fun MetaballGlassPopupSurface(
                 opacity = ownership,
                 widthPx = 0.7.dp.toPx(),
                 quality = qualityTierState.value,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }
         block
@@ -307,6 +355,7 @@ internal fun MetaballGlassPopupSurface(
                     effects = effects,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     onDrawFront = onDrawRim,
                     layerBlock = materialLayer,
                     onDrawSurface = onDrawSurface,
@@ -314,14 +363,19 @@ internal fun MetaballGlassPopupSurface(
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     layerBlock = materialLayer,
                     onDrawSurface = onDrawSurface,
                 )
                 .drawGlassFrontRim(onDrawRim),
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 }

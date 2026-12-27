@@ -113,12 +113,15 @@ internal fun ForegroundMessageSyncHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         .catch { error -> Logger.e("MessageBroadcast", "消息订阅失败，前台定期同步继续运行", error) }
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         .catch { error ->
                             val isGrpcCancelled = error is com.android.purebilibili.core.network.grpc.BiliGrpcException &&
                                 error.grpcStatus == "1"
@@ -133,11 +136,14 @@ internal fun ForegroundMessageSyncHost(
                         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         .collect { refreshSignals.trySend(Unit) }
                 }
                 var previous: MessageCenterUnread? = null

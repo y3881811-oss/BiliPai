@@ -11,13 +11,17 @@ import android.view.Surface
 import android.view.View
 import androidx.compose.foundation.layout.Box
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.BoxWithConstraints
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+<<<<<<< HEAD
 <<<<<<< HEAD
 import androidx.compose.ui.platform.LocalContext
 =======
@@ -25,6 +29,11 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntSize
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.IntSize
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -49,9 +58,13 @@ import com.android.purebilibili.plugin.sdk.Anime4KPreset
 import com.android.purebilibili.plugin.sdk.VideoEnhancementAlgorithm
 import com.android.purebilibili.plugin.sdk.VideoEnhancementPluginApi
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.ui.section.LocalPortraitTransitionHandoff
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.feature.video.ui.section.LocalPortraitTransitionHandoff
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.video.ui.section.VideoOutputRouter
 import com.android.purebilibili.feature.video.util.captureSurfaceViewBitmap
 import com.android.purebilibili.feature.video.util.captureVideoScreenshot
@@ -102,11 +115,17 @@ internal class PortraitVideoEnhancementSession internal constructor(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     internal fun matchesExpectedMedia(mediaId: String?): Boolean =
         mediaId != null && mediaId in expectedMediaIds
 
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    internal fun matchesExpectedMedia(mediaId: String?): Boolean =
+        mediaId != null && mediaId in expectedMediaIds
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal fun onFrameRendered(mediaId: String, output: Any, renderTimeMs: Long): Boolean {
         if (mediaId !in expectedMediaIds || renderTimeMs < mediaStartTimeMs) return false
         if (!pipelineActive && output !== inputSurface && nativeView?.player === player) {
@@ -296,10 +315,13 @@ internal fun PortraitVideoEnhancementSurface(
         active = !preferTexture || session.usePipeline,
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
     BoxWithConstraints(modifier) {
         val expectedWidth = if (constraints.hasBoundedWidth) constraints.maxWidth else 0
         val expectedHeight = if (constraints.hasBoundedHeight) constraints.maxHeight else 0
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var containerSize by remember { mutableStateOf(IntSize.Zero) }
     val expectedWidth = containerSize.width
     val expectedHeight = containerSize.height
@@ -312,7 +334,10 @@ internal fun PortraitVideoEnhancementSurface(
         }
     }
     Box(modifier.onSizeChanged { containerSize = it }) {
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         key(session.player, preferTexture) {
             val lastViewportRefreshState = remember { arrayOfNulls<Any>(7) }
             AndroidView(
@@ -324,9 +349,13 @@ internal fun PortraitVideoEnhancementSurface(
                         session.nativeFirstFrame = false
                         session.nativeView = this
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         portraitHandoff?.activePlayerView = this
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        portraitHandoff?.activePlayerView = this
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         latestViewChanged(this)
                         player = if (!session.pipelineActive) session.player else null
                         useController = false
@@ -343,9 +372,13 @@ internal fun PortraitVideoEnhancementSurface(
                 update = { view ->
                     session.nativeView = view
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     portraitHandoff?.activePlayerView = view
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    portraitHandoff?.activePlayerView = view
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     latestViewChanged(view)
                     if (!session.pipelineActive && view.player !== session.player) {
                         session.nativeFirstFrame = false
@@ -398,11 +431,17 @@ internal fun PortraitVideoEnhancementSurface(
                     lastViewportRefreshState.fill(null)
                     cancelPlayerViewViewportRefresh(view)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     if (portraitHandoff?.activePlayerView === view) {
                         portraitHandoff.activePlayerView = null
                     }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    if (portraitHandoff?.activePlayerView === view) {
+                        portraitHandoff.activePlayerView = null
+                    }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     if (session.nativeView === view) {
                         session.nativeFirstFrame = false
                         session.nativeView = null

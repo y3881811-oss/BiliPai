@@ -100,10 +100,15 @@ internal fun resolveVideoDetailBadges(info: ViewInfo, context: android.content.C
     if (info.isUpowerExclusive) {
         badges += context?.getString(if (info.isUpowerPreview) com.android.purebilibili.R.string.w10v_charge_exclusive_preview else com.android.purebilibili.R.string.w10v_charge_exclusive) ?: if (info.isUpowerPreview) "充电专属 · 可试看" else "充电专属"
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     } else if (info.isInteractiveVideo) {
         badges += context?.getString(com.android.purebilibili.R.string.w10v_interactive_video) ?: "互动视频"
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    } else if (info.isInteractiveVideo) {
+        badges += context?.getString(com.android.purebilibili.R.string.w10v_interactive_video) ?: "互动视频"
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     if (info.isCooperation) {
         badges += context?.getString(com.android.purebilibili.R.string.w10v_joint_submission) ?: "联合投稿"

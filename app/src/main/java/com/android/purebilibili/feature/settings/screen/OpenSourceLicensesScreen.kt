@@ -412,6 +412,7 @@ fun LicenseCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val wallpaperVisible = com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible.current
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -427,12 +428,16 @@ fun LicenseCard(
 =======
     val wallpaperVisible = com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible.current
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val wallpaperVisible = com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible.current
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     AppSurface(
         modifier = modifier
             .fillMaxWidth()
             .padding(bottom = 8.dp)
             .clip(AppShapes.container(ContainerLevel.Card))
             .clickable(onClick = onClick),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -460,6 +465,10 @@ fun LicenseCard(
         color = com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor(),
         shadowElevation = if (wallpaperVisible) 0.dp else 1.dp
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        color = com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor(),
+        shadowElevation = if (wallpaperVisible) 0.dp else 1.dp
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         Row(
             modifier = Modifier

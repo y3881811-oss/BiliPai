@@ -1,8 +1,11 @@
 package com.android.purebilibili.core.plugin.skin
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.store.HomeSettings
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.store.HomeHeaderBlurMode
 import com.android.purebilibili.core.store.HomeSettings
 import com.android.purebilibili.core.ui.AppLiquidGlassScene
@@ -90,7 +93,10 @@ fun resolveUiSkinSettingRestrictions(uiSkinState: UiSkinState): UiSkinSettingRes
         restrictAccentColor = hasAccentColor,
     )
 }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 fun resolveUiSkinState(
     selection: UiSkinSelection,
@@ -128,15 +134,21 @@ fun resolveUiSkinState(
         )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     val allSurfaces = rawSkin.manifest.surfaces
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val supportedSurfaces = rawSkin.manifest.surfaces.filterTo(linkedSetOf()) { it.isSupportedSurface() }
     val activeSurfaces = if (selection.disabledSurfaces.isEmpty()) {
         supportedSurfaces
     } else {
         supportedSurfaces - selection.disabledSurfaces
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val forcedColorMode = when (selection.tonePolicy) {
         UiSkinTonePolicy.AUTO -> rawSkin.manifest.colors.colorMode
         UiSkinTonePolicy.FORCE_LIGHT_BG -> "light"
@@ -144,10 +156,14 @@ fun resolveUiSkinState(
     }
     val effectiveManifest = rawSkin.manifest.copy(
 <<<<<<< HEAD
+<<<<<<< HEAD
         surfaces = if (selection.disabledSurfaces.isEmpty()) allSurfaces else (allSurfaces - selection.disabledSurfaces),
 =======
         surfaces = activeSurfaces,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        surfaces = activeSurfaces,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         colors = if (forcedColorMode != rawSkin.manifest.colors.colorMode) {
             rawSkin.manifest.colors.copy(colorMode = forcedColorMode)
         } else {
@@ -163,12 +179,17 @@ fun resolveUiSkinState(
         enabled = true,
         activeSkin = effectiveSkin,
 <<<<<<< HEAD
+<<<<<<< HEAD
         availableSurfaces = allSurfaces,
         disabledSurfaces = selection.disabledSurfaces,
 =======
         availableSurfaces = supportedSurfaces,
         disabledSurfaces = selection.disabledSurfaces.filterTo(linkedSetOf()) { it.isSupportedSurface() },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        availableSurfaces = supportedSurfaces,
+        disabledSurfaces = selection.disabledSurfaces.filterTo(linkedSetOf()) { it.isSupportedSurface() },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         customFanNumber = normalizedFanNumber,
         tonePolicy = selection.tonePolicy,
     )
@@ -179,8 +200,11 @@ fun resolveUiSkinHomeSettings(
     uiSkinState: UiSkinState
 ): HomeSettings {
 <<<<<<< HEAD
+<<<<<<< HEAD
     return homeSettings
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val restrictions = resolveUiSkinSettingRestrictions(uiSkinState)
     if (!restrictions.hasAnyRestriction) {
         return homeSettings
@@ -204,5 +228,8 @@ fun resolveUiSkinHomeSettings(
         isHomeSearchLiquidGlassEnabled = if (restrictions.restrictTopBarGlassAndBlur) false else homeSettings.isHomeSearchLiquidGlassEnabled,
         liquidGlassScenes = effectiveGlassScenes,
     )
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

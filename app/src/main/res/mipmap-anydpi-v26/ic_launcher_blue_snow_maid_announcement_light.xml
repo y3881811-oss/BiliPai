@@ -4,6 +4,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <background android:drawable="@drawable/ic_launcher_blue_snow_maid_announcement_background" />
 =======
     <background android:drawable="@drawable/ic_launcher_blue_snow_maid_announcement_background_light" />
@@ -17,6 +18,9 @@
 =======
     <background android:drawable="@drawable/ic_launcher_blue_snow_maid_announcement_background_light" />
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    <background android:drawable="@drawable/ic_launcher_blue_snow_maid_announcement_background_light" />
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <foreground android:drawable="@mipmap/ic_launcher_blue_snow_maid_announcement_light_foreground" />
     <monochrome android:drawable="@mipmap/ic_launcher_blue_snow_maid_announcement_monochrome" />
 </adaptive-icon>

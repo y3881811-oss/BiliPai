@@ -93,6 +93,7 @@ fun SplashWallpaperPickerSheet(
     var selectedUrl by remember { mutableStateOf<String?>(null) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val offersBundledWallpaper = target == WallpaperPickerTarget.HOME
 =======
     val isHomeTarget = target == WallpaperPickerTarget.HOME || target == WallpaperPickerTarget.HOME_DARK
@@ -104,6 +105,11 @@ fun SplashWallpaperPickerSheet(
     val isDarkHomeTarget = target == WallpaperPickerTarget.HOME_DARK
     val offersBundledWallpaper = isHomeTarget
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val isHomeTarget = target == WallpaperPickerTarget.HOME || target == WallpaperPickerTarget.HOME_DARK
+    val isDarkHomeTarget = target == WallpaperPickerTarget.HOME_DARK
+    val offersBundledWallpaper = isHomeTarget
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val bundledWallpaperSelected = selectedUrl == ALPINE_PAGE_WALLPAPER_URI
     var saveToGallery by remember { mutableStateOf(false) }
     var showSplashAdjustmentSheet by remember { mutableStateOf(false) }
@@ -114,17 +120,23 @@ fun SplashWallpaperPickerSheet(
         .collectAsStateWithLifecycle(initialValue = HomeWallpaperEffectMode.SOFT_BLUR)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val homeCustomBlurDp by SettingsManager.getHomeWallpaperCustomBlurDp(context)
         .collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_BLUR_DP)
     val homeDimPercent by SettingsManager.getHomeWallpaperDimPercent(context)
         .collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_DIM_PERCENT)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var isImportingWallpaper by remember { mutableStateOf(false) }
     var importedWallpaper by remember { mutableStateOf<File?>(null) }
     val importScope = rememberCoroutineScope()
@@ -148,6 +160,7 @@ fun SplashWallpaperPickerSheet(
                 try {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     val file = if (target == WallpaperPickerTarget.HOME) importWallpaperMedia(
 =======
                     val file = if (isHomeTarget) importWallpaperMedia(
@@ -155,6 +168,9 @@ fun SplashWallpaperPickerSheet(
 =======
                     val file = if (isHomeTarget) importWallpaperMedia(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    val file = if (isHomeTarget) importWallpaperMedia(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         context, uri, File(context.cacheDir, "wallpaper_imports"),
                     ) else importWallpaperImage(
                         context = context,
@@ -167,6 +183,7 @@ fun SplashWallpaperPickerSheet(
                     showSplashAdjustmentSheet = target == WallpaperPickerTarget.SPLASH
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     showHomeAdjustmentSheet = target == WallpaperPickerTarget.HOME
 =======
                     showHomeAdjustmentSheet = isHomeTarget
@@ -174,6 +191,9 @@ fun SplashWallpaperPickerSheet(
 =======
                     showHomeAdjustmentSheet = isHomeTarget
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    showHomeAdjustmentSheet = isHomeTarget
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (error: Exception) {
@@ -190,6 +210,7 @@ fun SplashWallpaperPickerSheet(
             customWallpaperPickerLauncher.launch(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 PickVisualMediaRequest(if (target == WallpaperPickerTarget.HOME) ActivityResultContracts.PickVisualMedia.ImageAndVideo else ActivityResultContracts.PickVisualMedia.ImageOnly)
 =======
                 PickVisualMediaRequest(if (isHomeTarget) ActivityResultContracts.PickVisualMedia.ImageAndVideo else ActivityResultContracts.PickVisualMedia.ImageOnly)
@@ -197,6 +218,9 @@ fun SplashWallpaperPickerSheet(
 =======
                 PickVisualMediaRequest(if (isHomeTarget) ActivityResultContracts.PickVisualMedia.ImageAndVideo else ActivityResultContracts.PickVisualMedia.ImageOnly)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                PickVisualMediaRequest(if (isHomeTarget) ActivityResultContracts.PickVisualMedia.ImageAndVideo else ActivityResultContracts.PickVisualMedia.ImageOnly)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }
     }
@@ -205,12 +229,16 @@ fun SplashWallpaperPickerSheet(
         WallpaperPickerTarget.HOME -> stringResource(R.string.appearance_home_wallpaper_choose)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         WallpaperPickerTarget.HOME_DARK -> stringResource(R.string.appearance_home_wallpaper_dark_choose)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
         WallpaperPickerTarget.HOME_DARK -> stringResource(R.string.appearance_home_wallpaper_dark_choose)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        WallpaperPickerTarget.HOME_DARK -> stringResource(R.string.appearance_home_wallpaper_dark_choose)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         WallpaperPickerTarget.SUBSCRIPTION_ARTICLE -> localizedString(R.string.w14_wp_choose_article, "选择正文壁纸")
     }
     val actionText = when (target) {
@@ -218,12 +246,16 @@ fun SplashWallpaperPickerSheet(
         WallpaperPickerTarget.HOME -> stringResource(R.string.appearance_home_wallpaper_apply)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         WallpaperPickerTarget.HOME_DARK -> stringResource(R.string.appearance_home_wallpaper_dark_apply)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
         WallpaperPickerTarget.HOME_DARK -> stringResource(R.string.appearance_home_wallpaper_dark_apply)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        WallpaperPickerTarget.HOME_DARK -> stringResource(R.string.appearance_home_wallpaper_dark_apply)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         WallpaperPickerTarget.SUBSCRIPTION_ARTICLE -> localizedString(R.string.w14_wp_set_article_title, "设为正文壁纸")
     }
 
@@ -427,6 +459,7 @@ fun SplashWallpaperPickerSheet(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             if (target == WallpaperPickerTarget.HOME && isUserSelectedSplashWallpaperUri(selectedUrl) && !showHomeAdjustmentSheet) {
 =======
             if (isHomeTarget && isUserSelectedSplashWallpaperUri(selectedUrl) && !showHomeAdjustmentSheet) {
@@ -434,6 +467,9 @@ fun SplashWallpaperPickerSheet(
 =======
             if (isHomeTarget && isUserSelectedSplashWallpaperUri(selectedUrl) && !showHomeAdjustmentSheet) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            if (isHomeTarget && isUserSelectedSplashWallpaperUri(selectedUrl) && !showHomeAdjustmentSheet) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 com.android.purebilibili.core.ui.wallpaper.WallpaperMedia(
                     uri = selectedUrl.orEmpty(),
                     playbackPriority = 5,
@@ -466,6 +502,7 @@ fun SplashWallpaperPickerSheet(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 WallpaperPickerTarget.HOME -> {
 =======
                                 WallpaperPickerTarget.HOME,
@@ -475,6 +512,10 @@ fun SplashWallpaperPickerSheet(
                                 WallpaperPickerTarget.HOME,
                                 WallpaperPickerTarget.HOME_DARK -> {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                WallpaperPickerTarget.HOME,
+                                WallpaperPickerTarget.HOME_DARK -> {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     showHomeAdjustmentSheet = true
                                 }
                             }
@@ -483,6 +524,7 @@ fun SplashWallpaperPickerSheet(
 
                     if (showHomeAdjustmentSheet && selectedUrl != null) {
                         val previewUri = normalizeSplashWallpaperUrl(selectedUrl)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                         val sameSelection = previewUri == homeSelection.uri
@@ -498,6 +540,8 @@ fun SplashWallpaperPickerSheet(
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         val sameSelection = if (isDarkHomeTarget) previewUri == homeSelection.darkUri
                             else previewUri == homeSelection.uri
                         HomeWallpaperAdjustmentSheet(
@@ -514,9 +558,12 @@ fun SplashWallpaperPickerSheet(
                             customBlurRadiusDp = homeCustomBlurDp,
                             customDimPercent = homeDimPercent,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             saving = isSaving,
                             saveError = (saveState as? WallpaperSaveState.Error)?.message,
                             onDismiss = {
@@ -529,10 +576,13 @@ fun SplashWallpaperPickerSheet(
                                     onDismiss()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     AppStatusPillBus.showOrToast(context, context.getString(R.string.w14_wp_bg_set_ok))
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     AppStatusPillBus.showOrToast(
                                         context,
                                         context.getString(
@@ -541,9 +591,12 @@ fun SplashWallpaperPickerSheet(
                                         ),
                                     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 }
                                 if (bundledWallpaperSelected || isUserSelectedSplashWallpaperUri(previewUri)) {
                                     viewModel.setLocalHomeWallpaper(
@@ -552,12 +605,16 @@ fun SplashWallpaperPickerSheet(
                                         tabletTransform = tablet,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                         isDarkVariant = isDarkHomeTarget,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
                                         isDarkVariant = isDarkHomeTarget,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                        isDarkVariant = isDarkHomeTarget,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         onComplete = done,
                                     )
                                 } else {
@@ -568,12 +625,16 @@ fun SplashWallpaperPickerSheet(
                                         tabletTransform = tablet,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                         isDarkVariant = isDarkHomeTarget,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
                                         isDarkVariant = isDarkHomeTarget,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                        isDarkVariant = isDarkHomeTarget,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         onComplete = done,
                                     )
                                 }

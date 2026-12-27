@@ -5,6 +5,7 @@ package com.android.purebilibili.feature.settings
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.Dispatchers
 =======
 =======
@@ -15,10 +16,13 @@ import kotlinx.coroutines.Dispatchers
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -32,12 +36,15 @@ import kotlinx.coroutines.ensureActive
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -58,6 +65,8 @@ import com.android.purebilibili.R
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -76,6 +85,7 @@ import com.android.purebilibili.core.store.GithubMirrorStore
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -85,6 +95,8 @@ import com.android.purebilibili.core.store.GithubMirrorStore
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.util.localizedString
 
 data class AppUpdateAsset(
@@ -176,6 +188,7 @@ object AppUpdateChecker {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private const val CONNECT_TIMEOUT_MS = 6000
     private const val READ_TIMEOUT_MS = 8000
     private val releaseJson = Json { ignoreUnknownKeys = true }
@@ -188,6 +201,8 @@ object AppUpdateChecker {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private const val CONNECT_TIMEOUT_MS = 6000L
     private const val READ_TIMEOUT_MS = 8000L
     private const val CALL_TIMEOUT_MS = 15000L
@@ -208,6 +223,7 @@ object AppUpdateChecker {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -217,12 +233,15 @@ object AppUpdateChecker {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     suspend fun check(
         currentVersion: String,
         currentVersionCode: Int,
         includePrerelease: Boolean = false
     ): Result<AppUpdateCheckResult> = withContext(Dispatchers.IO) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -251,6 +270,10 @@ object AppUpdateChecker {
         try {
             val release = loadReleaseCandidate(GithubMirrorStore.getSync(), includePrerelease, ::fetchRemoteText)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        try {
+            val release = loadReleaseCandidate(GithubMirrorStore.getSync(), includePrerelease, ::fetchRemoteText)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 ?: throw IllegalStateException(
                     if (includePrerelease) {
                         localizedString(R.string.w16a_upd_no_pre_apk, "未获取到包含安装包的测试版 Release")
@@ -278,6 +301,7 @@ object AppUpdateChecker {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     fetchRemoteText(metadataUrl, required = false)
 =======
                     fetchOptionalMetadata(metadataUrl)
@@ -294,6 +318,9 @@ object AppUpdateChecker {
 =======
                     fetchOptionalMetadata(metadataUrl)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    fetchOptionalMetadata(metadataUrl)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
                 ?.let(::parseBuildMetadata)
             val verificationMetadata = assets
@@ -305,6 +332,7 @@ object AppUpdateChecker {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     fetchRemoteText(metadataUrl, required = false)
 =======
                     fetchOptionalMetadata(metadataUrl)
@@ -321,6 +349,9 @@ object AppUpdateChecker {
 =======
                     fetchOptionalMetadata(metadataUrl)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    fetchOptionalMetadata(metadataUrl)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
                 ?.let(::parseVerificationMetadata)
             val updateAvailable = shouldOfferUpdate(
@@ -335,6 +366,7 @@ object AppUpdateChecker {
                 localizedString(R.string.w16a_upd_up_to_date, "已是最新版本")
             }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -388,6 +420,8 @@ object AppUpdateChecker {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             Result.success(
                 AppUpdateCheckResult(
                     isUpdateAvailable = updateAvailable,
@@ -485,6 +519,7 @@ object AppUpdateChecker {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -494,6 +529,8 @@ object AppUpdateChecker {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 

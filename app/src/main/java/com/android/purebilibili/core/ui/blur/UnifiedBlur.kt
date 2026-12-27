@@ -5,10 +5,15 @@ import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.draw.BlurredEdgeTreatment
@@ -109,12 +114,15 @@ fun Modifier.unifiedBlur(
     if (!shouldAllowRenderEffectBackedHazeEffect(Build.VERSION.SDK_INT)) return this
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     // 运行时视觉守卫：连续掉帧时把毛玻璃/液态玻璃一并降级。调用点自带的
     // motionTier / forceLowBudget 语义正交，这里取更保守者而非覆盖。
     val guard = LocalRuntimeVisualGuard.current.value
     val effectiveMotionTier = minMotionTier(motionTier, guard.effectiveMotionTier)
     val effectiveForceLowBudget = forceLowBudget || guard.forceLowBlurBudget
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 运行时视觉守卫：连续掉帧时把毛玻璃/液态玻璃一并降级。仅订阅实际影响模糊的二元组，
     // 避免守卫内无关字段波动触发全屏所有 unifiedBlur 节点连带重组。
     val guardState = LocalRuntimeVisualGuard.current
@@ -126,7 +134,10 @@ fun Modifier.unifiedBlur(
     }
     val effectiveMotionTier = minMotionTier(motionTier, guardBlurPolicy.first)
     val effectiveForceLowBudget = forceLowBudget || guardBlurPolicy.second
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     val budget = remember(
         surfaceType,

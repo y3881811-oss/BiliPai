@@ -16,6 +16,7 @@ import androidx.compose.runtime.State
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -25,11 +26,14 @@ import androidx.compose.runtime.State
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
 import com.android.purebilibili.core.store.danmaku.DanmakuSettingsStore
 import com.android.purebilibili.feature.video.viewmodel.VideoComposerDraftState
 import com.android.purebilibili.feature.video.viewmodel.VideoPlaybackUiState
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -43,6 +47,8 @@ import com.android.purebilibili.feature.video.viewmodel.VideoPlaybackUiState
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -58,6 +64,7 @@ import com.android.purebilibili.data.model.response.MentionSearchUser
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -70,6 +77,9 @@ import com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext
 =======
 import com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.video.ui.components.CommentInputDialog
 import com.android.purebilibili.feature.video.ui.components.DanmakuSendDialog
 import com.android.purebilibili.feature.video.ui.components.shouldUseInlineDanmakuComposer
@@ -133,6 +143,7 @@ private data class CommentInputActions(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun VideoDetailInputOverlayAdapter(
@@ -145,6 +156,8 @@ internal fun VideoDetailInputOverlayAdapter(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal class DetailInputState(
     val showDanmaku: State<Boolean>,
     val sendingDanmaku: State<Boolean>,
@@ -177,6 +190,7 @@ internal fun VideoDetailInputOverlayAdapter(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -186,6 +200,8 @@ internal fun VideoDetailInputOverlayAdapter(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     context: Context,
     configuration: Configuration,
     viewModel: VideoPlaybackViewModel,
@@ -198,6 +214,7 @@ internal fun VideoDetailInputOverlayAdapter(
     hideStatusBars: Boolean,
     currentVideoPositionMsProvider: () -> Long,
 ): VideoDetailInputOverlayLayoutInfo {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -224,6 +241,8 @@ internal fun VideoDetailInputOverlayAdapter(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val visibleStatusBarHeightDp = WindowInsets.statusBars.asPaddingValues().calculateTopPadding().value
     val statusBarIgnoringVisibilityHeightDp = WindowInsets.statusBarsIgnoringVisibility
         .asPaddingValues().calculateTopPadding().value
@@ -263,6 +282,7 @@ internal fun VideoDetailInputOverlayAdapter(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     VideoDetailDanmakuInputOverlayContent(
         snapshot = DanmakuInputSnapshot(
             visible = showDanmakuDialog && !shouldUseInlineDanmakuComposer(isFullscreenMode),
@@ -280,6 +300,8 @@ internal fun VideoDetailInputOverlayAdapter(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     DetailDanmakuInputHost(context, viewModel, inputState, isFullscreenMode, topReservedPx)
     DetailCommentInputHost(
         viewModel, inputState, commentStateHandle, showCommentInput && !isPortraitFullscreen,
@@ -319,6 +341,7 @@ private fun DetailDanmakuInputHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -328,6 +351,8 @@ private fun DetailDanmakuInputHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             initialText = composerDrafts.danmaku.text,
             initialAttentionCommand = composerDrafts.danmaku.attentionCommand,
         ),
@@ -350,6 +375,7 @@ private fun DetailDanmakuInputHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
 =======
@@ -360,6 +386,8 @@ private fun DetailDanmakuInputHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 @Composable
@@ -378,6 +406,7 @@ private fun DetailCommentInputHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -387,6 +416,8 @@ private fun DetailCommentInputHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val isSendingComment by viewModel.isSendingComment.collectAsStateWithLifecycle()
     val replyingToComment by viewModel.replyingToComment.collectAsStateWithLifecycle()
     val emotePackages by viewModel.emotePackages.collectAsStateWithLifecycle()
@@ -411,6 +442,7 @@ private fun DetailCommentInputHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     VideoDetailCommentInputOverlayContent(
         snapshot = CommentInputSnapshot(
             // 竖屏全屏由当前 Pager 页持有输入框，底层详情不能同时弹出并争抢键盘焦点。
@@ -426,6 +458,8 @@ private fun DetailCommentInputHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val bpxVideoContextProvider = remember(viewModel) {
         {
             val info = (viewModel.uiState.value as? VideoPlaybackUiState.Success)?.info
@@ -450,6 +484,7 @@ private fun DetailCommentInputHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -457,6 +492,8 @@ private fun DetailCommentInputHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             draftKey = draftKey,
             isSending = isSendingComment,
             replyToName = replyingToComment?.member?.uname,
@@ -494,6 +531,7 @@ private fun DetailCommentInputHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     )
 <<<<<<< HEAD
     val screenHeightPx = with(LocalDensity.current) { configuration.screenHeightDp.dp.roundToPx() }
@@ -516,6 +554,10 @@ private fun DetailCommentInputHost(
         bpxVideoContextProvider = bpxVideoContextProvider,
     )
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        bpxVideoContextProvider = bpxVideoContextProvider,
+    )
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 @Composable
@@ -550,6 +592,7 @@ private fun VideoDetailCommentInputOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     bpxVideoContextProvider: () -> BpxComposerVideoContext?,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -562,6 +605,9 @@ private fun VideoDetailCommentInputOverlayContent(
 =======
     bpxVideoContextProvider: () -> BpxComposerVideoContext?,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    bpxVideoContextProvider: () -> BpxComposerVideoContext?,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     CommentInputDialog(
         visible = snapshot.visible,
@@ -585,6 +631,7 @@ private fun VideoDetailCommentInputOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         bpxVideoContextProvider = bpxVideoContextProvider,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -597,6 +644,9 @@ private fun VideoDetailCommentInputOverlayContent(
 =======
         bpxVideoContextProvider = bpxVideoContextProvider,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        bpxVideoContextProvider = bpxVideoContextProvider,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         onSend = actions.send,
     )
 }

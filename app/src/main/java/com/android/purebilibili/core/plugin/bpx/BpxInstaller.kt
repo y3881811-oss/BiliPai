@@ -5,6 +5,7 @@ import android.content.Context
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.plugin.PluginChange
 import com.android.purebilibili.core.plugin.PluginLifecycle
@@ -21,6 +22,10 @@ import com.android.purebilibili.core.plugin.PluginLifecycle
 import com.android.purebilibili.core.plugin.PluginChange
 import com.android.purebilibili.core.plugin.PluginLifecycle
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.plugin.PluginChange
+import com.android.purebilibili.core.plugin.PluginLifecycle
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.plugin.json.JsonPluginManager
 import com.android.purebilibili.core.plugin.json.JsonRulePlugin
 import com.android.purebilibili.core.plugin.skin.UiSkinColorTokens
@@ -29,6 +34,7 @@ import com.android.purebilibili.core.plugin.skin.UiSkinManifest
 import com.android.purebilibili.core.plugin.skin.UiSkinSelection
 import com.android.purebilibili.core.plugin.skin.UiSkinSettingsStore
 import com.android.purebilibili.core.plugin.skin.UiSkinSurface
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -52,10 +58,14 @@ import com.android.purebilibili.core.plugin.web.PluginSafety
 =======
 import com.android.purebilibili.core.plugin.web.PluginSafety
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.plugin.web.PluginSafety
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -67,6 +77,8 @@ import java.util.zip.ZipOutputStream
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -82,6 +94,7 @@ import kotlinx.serialization.json.Json
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -89,6 +102,8 @@ import kotlinx.serialization.json.Json
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 object BpxInstaller {
     private val json = Json {
@@ -98,6 +113,7 @@ object BpxInstaller {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         encodeDefaults = true
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -110,6 +126,9 @@ object BpxInstaller {
 =======
         encodeDefaults = true
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        encodeDefaults = true
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     private val _extensionsFlow = MutableStateFlow<List<InstalledBpxRecord>>(emptyList())
@@ -118,6 +137,7 @@ object BpxInstaller {
     @Volatile
     private var loadedOnce = false
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -149,6 +169,8 @@ object BpxInstaller {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal val mutations = Mutex()
     private fun root(context: Context) = File(context.applicationContext.filesDir, "bpx_extensions")
 
@@ -278,6 +300,7 @@ object BpxInstaller {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -285,10 +308,13 @@ object BpxInstaller {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun installAndActivate(
         context: Context,
         preview: BpxPreviewPackage,
         settingValues: Map<String, String> = emptyMap(),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -520,6 +546,8 @@ object BpxInstaller {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         enableAfterInstall: Boolean = true,
         approvedPrevious: InstalledBpxRecord? = null,
     ): Result<InstalledBpxRecord> = withContext(Dispatchers.IO) {
@@ -727,6 +755,7 @@ object BpxInstaller {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -734,10 +763,13 @@ object BpxInstaller {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     private fun installSkinFromBpx(context: Context, bpx: BpxManifest) {
         val spec = bpx.skin ?: return
         val surfaces = spec.surfaces.mapNotNullTo(linkedSetOf()) { name ->
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -755,6 +787,9 @@ object BpxInstaller {
 =======
             if (name == "PLAYER_CHROME") UiSkinSurface.PLAYER_PROGRESS else UiSkinSurface.entries.find { it.name == name }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            if (name == "PLAYER_CHROME") UiSkinSurface.PLAYER_PROGRESS else UiSkinSurface.entries.find { it.name == name }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }.ifEmpty { setOf(UiSkinSurface.HOME_TOP_CHROME, UiSkinSurface.HOME_BOTTOM_BAR) }
 
         val light = spec.tokens.light
@@ -811,6 +846,7 @@ object BpxInstaller {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -822,6 +858,8 @@ object BpxInstaller {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     private fun deactivateSkinForBpx(context: Context, skinId: String) {
         val currentSelection = UiSkinSettingsStore.readSelection(context)
@@ -852,6 +890,7 @@ object BpxInstaller {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .forEach { pkg -> store.deleteInstalledPackage(pkg.installId) }
     }
 <<<<<<< HEAD
@@ -874,4 +913,8 @@ object BpxInstaller {
             .forEach { pkg -> store.deleteInstalledPackage(pkg.installId).getOrThrow() }
     }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            .forEach { pkg -> store.deleteInstalledPackage(pkg.installId).getOrThrow() }
+    }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

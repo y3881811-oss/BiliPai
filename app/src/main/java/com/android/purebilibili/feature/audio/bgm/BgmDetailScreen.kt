@@ -446,9 +446,12 @@ private fun BgmVideos(detail: BgmDetailData, videos: List<BgmRecommendVideo>, on
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 val videoKeys = com.android.purebilibili.feature.list.resolveCommonListRenderKeys(videos.map { "${it.bvid}:${it.cid}" })
+<<<<<<< HEAD
                 val alignedRows = if (alignRows) {
                     com.android.purebilibili.feature.home.resolveHomeFeedAlignedRows(videos.size, columns)
                 } else emptyList()
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val renderVideo: @Composable (Int, Modifier) -> Unit = { index, cardModifier ->
                     val video = videos[index]
                     Column(modifier = cardModifier) {
@@ -461,10 +464,17 @@ private fun BgmVideos(detail: BgmDetailData, videos: List<BgmRecommendVideo>, on
                             glassEnabled = false,
                             blurEnabled = false,
                             compactCornerFooter = true,
+<<<<<<< HEAD
                             bottomAlignedMetadata = alignRows,
                             singleColumn = columns == 1,
                             cardWidthDp = bgmCardWidthDp,
                             modifier = if (alignRows) Modifier.weight(1f, fill = true) else Modifier,
+=======
+                            titleMinLines = if (alignRows) 2 else 1,
+                            singleColumn = columns == 1,
+                            cardWidthDp = bgmCardWidthDp,
+                            modifier = Modifier.fillMaxWidth(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             onClick = { _, _ -> onVideoClick(video.bvid, video.cid, video.cover) },
                         )
                         val labels = remember(video.labelList, video.label) {
@@ -473,6 +483,7 @@ private fun BgmVideos(detail: BgmDetailData, videos: List<BgmRecommendVideo>, on
                         if (labels.isNotEmpty()) AppText(labels, style = MaterialTheme.typography.labelSmall)
                     }
                 }
+<<<<<<< HEAD
                 if (!alignRows) {
                     itemsIndexed(videos, key = { index, _ -> videoKeys[index] }, contentType = { _, _ -> "bgm_video" }) { index, _ -> renderVideo(index, Modifier) }
                 } else {
@@ -489,6 +500,9 @@ private fun BgmVideos(detail: BgmDetailData, videos: List<BgmRecommendVideo>, on
                         }
                     }
                 }
+=======
+                itemsIndexed(videos, key = { index, _ -> videoKeys[index] }, contentType = { _, _ -> "bgm_video" }) { index, _ -> renderVideo(index, Modifier) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }

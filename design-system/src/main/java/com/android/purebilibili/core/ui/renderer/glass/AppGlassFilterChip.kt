@@ -1,9 +1,13 @@
 package com.android.purebilibili.core.ui.renderer.glass
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -19,10 +23,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.shape.CircleShape
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -69,10 +77,14 @@ internal fun AppGlassFilterChip(
     val dark = isAppInDarkTheme()
     val motionEnabled = LocalComponentMotionEnabled.current && !LocalSystemReduceMotion.current
 <<<<<<< HEAD
+<<<<<<< HEAD
     val resolvedShape = if (shape == FilterChipDefaults.shape) CircleShape else shape
 =======
     val resolvedShape = if (shape == FilterChipDefaults.shape) GlassCapsuleShape else shape.withGlassCorners()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val resolvedShape = if (shape == FilterChipDefaults.shape) GlassCapsuleShape else shape.withGlassCorners()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val accent = liquidControlThemeColor()
     val targetContainer = if (selected) {
         accent.copy(alpha = if (dark) 0.86f else 0.90f)

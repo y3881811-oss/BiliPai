@@ -16,7 +16,11 @@ fun PortraitCommentSheet(
     commentViewModel: VideoCommentViewModel,
     aid: Long,
     upMid: Long = 0,
+<<<<<<< HEAD
     expectedReplyCount: Int = 0,
+=======
+    expectedReplyCount: Int? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     emoteMap: Map<String, String> = emptyMap(),
     maxTimestampMs: Long? = null,
     onRootCommentClick: (() -> Unit)? = null,
@@ -24,6 +28,7 @@ fun PortraitCommentSheet(
     onUserClick: (Long) -> Unit,
     onOpenBilibiliLink: ((String) -> Unit)? = null,
     preferEndSideSheet: Boolean = false,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -40,6 +45,9 @@ fun PortraitCommentSheet(
 =======
     bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     if (!active) return
 
@@ -74,6 +82,7 @@ fun PortraitCommentSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         bpxVideoContextProvider = bpxVideoContextProvider,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -86,5 +95,8 @@ fun PortraitCommentSheet(
 =======
         bpxVideoContextProvider = bpxVideoContextProvider,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        bpxVideoContextProvider = bpxVideoContextProvider,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 }

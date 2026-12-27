@@ -92,6 +92,7 @@ internal fun PersonalMediaCardFrame(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val minimumHeight = resolvePersonalMediaCardMinHeightDp(fontScale).dp
 =======
     val resolvedCoverAspectRatio = coverAspectRatio ?: com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
@@ -113,6 +114,10 @@ internal fun PersonalMediaCardFrame(
     val resolvedCoverAspectRatio = coverAspectRatio ?: com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio()
     val minimumHeight = resolvePersonalMediaCardMinHeightDp(fontScale, resolvedCoverAspectRatio).dp
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val resolvedCoverAspectRatio = coverAspectRatio ?: com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio()
+    val minimumHeight = resolvePersonalMediaCardMinHeightDp(fontScale, resolvedCoverAspectRatio).dp
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val cardShape = AppShapes.container(ContainerLevel.Card)
     val cardSurface = wallpaperMediaCardSurface(AppSurfaceTokens.cardContainer(), cardShape)
 
@@ -138,6 +143,7 @@ internal fun PersonalMediaCardFrame(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val stackedCoverAspectRatio = coverAspectRatio ?: com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
 =======
                 val stackedCoverAspectRatio = resolvedCoverAspectRatio
@@ -154,6 +160,9 @@ internal fun PersonalMediaCardFrame(
 =======
                 val stackedCoverAspectRatio = resolvedCoverAspectRatio
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                val stackedCoverAspectRatio = resolvedCoverAspectRatio
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 Column(
                     modifier = if (stackedSupportingContentAtBottom) Modifier.fillMaxHeight() else Modifier,
                 ) {
@@ -297,6 +306,7 @@ internal fun PersonalMediaCardSkeleton(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
@@ -316,6 +326,8 @@ internal fun PersonalMediaCardSkeleton(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val gateModifier: Modifier
     val color: () -> Color
     if (blockColor != null) {
@@ -337,6 +349,7 @@ internal fun PersonalMediaCardSkeleton(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -348,6 +361,8 @@ internal fun PersonalMediaCardSkeleton(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .fillMaxWidth(),
         shape = cardShape,
         color = AppSurfaceTokens.cardContainer(),

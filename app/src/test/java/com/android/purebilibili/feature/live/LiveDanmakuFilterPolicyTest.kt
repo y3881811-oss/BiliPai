@@ -20,6 +20,7 @@ class LiveDanmakuFilterPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     ) = LiveDanmakuItem(
         text = text,
         uid = uid,
@@ -32,6 +33,8 @@ class LiveDanmakuFilterPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         inlineEmotes: Map<String, com.android.purebilibili.data.model.response.LiveMessageEmote> = emptyMap(),
         emoticon: com.android.purebilibili.data.model.response.LiveMessageEmote? = null,
     ) = LiveDanmakuItem(
@@ -39,6 +42,7 @@ class LiveDanmakuFilterPolicyTest {
         uid = uid,
         inlineEmotes = inlineEmotes,
         emoticon = emoticon,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -52,6 +56,8 @@ class LiveDanmakuFilterPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         userLevel = userLevel,
         userLevelKnown = userLevelKnown,
         userRank = userRank,
@@ -59,6 +65,7 @@ class LiveDanmakuFilterPolicyTest {
     )
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -73,6 +80,8 @@ class LiveDanmakuFilterPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun `image only danmaku blocks only when the switch is enabled`() {
         val item = item(text = "[热]", inlineEmotes = mapOf(
             "[热]" to com.android.purebilibili.data.model.response.LiveMessageEmote("https://example.com/hot.png")
@@ -146,6 +155,7 @@ class LiveDanmakuFilterPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -155,6 +165,8 @@ class LiveDanmakuFilterPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun `keyword and user rules independently block matching messages`() {
         val filter = LiveDanmakuFilterPolicy(
             LiveShieldInfo(

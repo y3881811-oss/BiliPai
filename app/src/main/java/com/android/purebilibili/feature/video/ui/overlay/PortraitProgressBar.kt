@@ -1,9 +1,13 @@
 package com.android.purebilibili.feature.video.ui.overlay
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -325,10 +329,14 @@ fun ThinWigglyProgressBar(
                     .background(
                         Color.White.copy(alpha = 0.3f),
 <<<<<<< HEAD
+<<<<<<< HEAD
                         RoundedCornerShape(layoutPolicy.trackCornerRadiusDp.dp)
 =======
                         if (glassTrackHighlight != null) GlassCapsuleShape else RoundedCornerShape(layoutPolicy.trackCornerRadiusDp.dp)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        if (glassTrackHighlight != null) GlassCapsuleShape else RoundedCornerShape(layoutPolicy.trackCornerRadiusDp.dp)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     )
             )
 
@@ -339,10 +347,14 @@ fun ThinWigglyProgressBar(
                     .background(
                         Color.White.copy(alpha = 0.55f),
 <<<<<<< HEAD
+<<<<<<< HEAD
                         RoundedCornerShape(layoutPolicy.trackCornerRadiusDp.dp)
 =======
                         if (glassTrackHighlight != null) GlassCapsuleShape else RoundedCornerShape(layoutPolicy.trackCornerRadiusDp.dp)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        if (glassTrackHighlight != null) GlassCapsuleShape else RoundedCornerShape(layoutPolicy.trackCornerRadiusDp.dp)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     )
             )
 
@@ -354,10 +366,14 @@ fun ThinWigglyProgressBar(
                     .background(
                         Color.White.copy(alpha = 0.9f),
 <<<<<<< HEAD
+<<<<<<< HEAD
                         RoundedCornerShape(layoutPolicy.trackCornerRadiusDp.dp)
 =======
                         if (glassTrackHighlight != null) GlassCapsuleShape else RoundedCornerShape(layoutPolicy.trackCornerRadiusDp.dp)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        if (glassTrackHighlight != null) GlassCapsuleShape else RoundedCornerShape(layoutPolicy.trackCornerRadiusDp.dp)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     )
             )
         }

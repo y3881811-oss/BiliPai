@@ -714,9 +714,12 @@ class SharedContainerFreeDragTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun bottomSwipeUpClaimsInsideBottomEdgeEvenWhenChildConsumedAndYieldsAbove() {
         val density = 3f
         val hostHeight = 2400f
@@ -783,9 +786,12 @@ class SharedContainerFreeDragTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun sharedContainerReturnLandingDispatchesOnceForCommittedReturnsRegardlessOfFreeDrag() {
         // Still hidden above handoff window (0.03f) -> waits until near reveal so cushion does not play unseen.
         assertFalse(

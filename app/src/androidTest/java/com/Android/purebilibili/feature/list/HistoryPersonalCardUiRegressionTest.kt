@@ -34,6 +34,7 @@ import com.android.purebilibili.data.model.response.HistoryData
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.home.HomeAlignedVideoRow
 =======
 =======
@@ -44,10 +45,13 @@ import com.android.purebilibili.feature.home.HomeAlignedVideoRow
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.data.model.response.Stat
 import com.android.purebilibili.feature.home.HomeAlignedVideoRow
 import com.android.purebilibili.feature.home.components.cards.PersonalVideoCardCoverMetadata
 import com.android.purebilibili.feature.home.components.cards.VideoCardCoverDurationText
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -61,6 +65,8 @@ import com.android.purebilibili.feature.home.components.cards.VideoCardCoverDura
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -75,6 +81,7 @@ class HistoryPersonalCardUiRegressionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -84,6 +91,8 @@ class HistoryPersonalCardUiRegressionTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun gridStatsStayAtBottomWhenLongProgressNoLongerFits() {
         val width = mutableStateOf(280.dp)
         val progress = "00:02/21:28"
@@ -122,6 +131,7 @@ class HistoryPersonalCardUiRegressionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -131,6 +141,8 @@ class HistoryPersonalCardUiRegressionTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun stackedCardsAlignAuthorViewedTimeAndOverflowAcrossDifferentTitleHeights() {
         val style = mutableStateOf(AppUiStyle.MATERIAL3)
         val glassEnabled = mutableStateOf(false)
@@ -139,6 +151,7 @@ class HistoryPersonalCardUiRegressionTest {
         val titles = listOf("短标题", TITLE)
         val keys = listOf("short_title_card", "long_title_card")
         val items = titles.indices.map { index ->
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -154,6 +167,8 @@ class HistoryPersonalCardUiRegressionTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             HistoryData(
                 title = titles[index],
                 author_name = owners[index],
@@ -168,6 +183,7 @@ class HistoryPersonalCardUiRegressionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -177,6 +193,8 @@ class HistoryPersonalCardUiRegressionTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         rule.setContent {
             CompositionLocalProvider(
@@ -223,6 +241,7 @@ class HistoryPersonalCardUiRegressionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -232,10 +251,13 @@ class HistoryPersonalCardUiRegressionTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 rule.onNodeWithText("876", useUnmergedTree = true).assertDoesNotExist()
                 rule.onNodeWithText("123", useUnmergedTree = true).assertDoesNotExist()
                 val progressBounds = items.map { textBounds(resolveHistoryProgressLabel(it.progress, 120)) }
                 assertEquals(progressBounds[0].bottom, progressBounds[1].bottom, 1f)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -249,6 +271,8 @@ class HistoryPersonalCardUiRegressionTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val authorBounds = owners.map { textBounds(it) }
                 val timeBounds = viewedAt.map { textBounds(FormatUtils.formatHistoryViewTime(it)) }
                 assertTrue(textBounds(TITLE).height > textBounds(titles.first()).height)

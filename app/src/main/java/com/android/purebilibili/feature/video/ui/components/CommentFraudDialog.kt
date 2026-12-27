@@ -28,6 +28,7 @@ import androidx.compose.ui.platform.LocalContext
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -43,6 +44,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * [新增] 评论反诈检测结果弹窗
@@ -146,6 +150,7 @@ fun CommentFraudResultDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w10v_got_it)) }
 =======
             AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w10v_got_it)) }
@@ -162,6 +167,9 @@ fun CommentFraudResultDialog(
 =======
             AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w10v_got_it)) }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w10v_got_it)) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         },
         dismissButton = onAppeal?.let { appeal ->
             { AppTextButton(onClick = appeal) { AppText(stringResource(R.string.w10v_appeal)) } }

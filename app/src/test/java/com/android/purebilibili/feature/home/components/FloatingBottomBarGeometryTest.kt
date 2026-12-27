@@ -305,6 +305,7 @@ class FloatingBottomBarGeometryTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(36f, resolveFloatingDockIndicatorHeightDp(
 =======
         assertEquals(30f, resolveFloatingDockIndicatorHeightDp(
@@ -321,6 +322,9 @@ class FloatingBottomBarGeometryTest {
 =======
         assertEquals(30f, resolveFloatingDockIndicatorHeightDp(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertEquals(30f, resolveFloatingDockIndicatorHeightDp(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             30f, 48f, FloatingBottomBarGeometryMode.Segmented, 40f,
         ), 0.001f)
         // Dock 模式也留静止边距（56dp 壳 → 56 × 4/64 = 3.5dp/侧 → 49dp 指示器）。
@@ -704,6 +708,7 @@ class FloatingBottomBarGeometryTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             tabWidthDp = 42f,
 =======
             tabWidthDp = 36f,
@@ -720,6 +725,9 @@ class FloatingBottomBarGeometryTest {
 =======
             tabWidthDp = 36f,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            tabWidthDp = 36f,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
         val geometry = com.android.purebilibili.core.ui.resolveMatchedLiquidIndicatorGeometry(
             dockHeightDp = 44f,
@@ -849,6 +857,7 @@ class FloatingBottomBarGeometryTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -858,6 +867,8 @@ class FloatingBottomBarGeometryTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun `scroll edge fade width is zero at content edge and ramps smoothly to cap`() {
         assertEquals(0f, resolveFloatingDockScrollEdgeFadeWidthPx(0f, 16f), 0.001f)
@@ -987,6 +998,7 @@ class FloatingBottomBarGeometryTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -996,4 +1008,6 @@ class FloatingBottomBarGeometryTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

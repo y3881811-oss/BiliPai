@@ -83,6 +83,7 @@ import androidx.compose.material3.MaterialTheme
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material3.rememberModalBottomSheetState
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -96,6 +97,8 @@ import androidx.compose.material3.rememberModalBottomSheetState
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -166,6 +169,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.shape.CornerBasedShape
 =======
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -179,6 +183,8 @@ import androidx.compose.foundation.shape.CornerBasedShape
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalContext
@@ -939,6 +945,7 @@ fun SubscriptionFeedPage(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 (MaterialTheme.shapes.medium as? CornerBasedShape)?.topStart
                     ?.toPx(Size.Unspecified, this)?.toDp()?.value
             } ?: 12f,
@@ -966,6 +973,10 @@ fun SubscriptionFeedPage(
                 MaterialTheme.shapes.medium.topStart.toPx(Size.Unspecified, this).toDp().value
             },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                MaterialTheme.shapes.medium.topStart.toPx(Size.Unspecified, this).toDp().value
+            },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             onDismiss = {
                 previewImages = emptyList()
                 previewSourceRects = emptyMap()
@@ -1043,6 +1054,7 @@ private fun SubscriptionFeedGrid(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val skeletonBlockColor = if (showSkeleton) {
         rememberContentSkeletonBlockColor(rememberContentSkeletonPulseState())
 =======
@@ -1056,6 +1068,8 @@ private fun SubscriptionFeedGrid(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val skeletonAnimationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
@@ -1063,6 +1077,7 @@ private fun SubscriptionFeedGrid(
         rememberContentSkeletonBlockColor(
             rememberContentSkeletonPulseState(animated = skeletonAnimationGate.active)
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1079,6 +1094,8 @@ private fun SubscriptionFeedGrid(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     } else null
     val haptics = LocalHapticFeedback.current
     val focusManager = LocalFocusManager.current
@@ -1105,6 +1122,7 @@ private fun SubscriptionFeedGrid(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             .then(skeletonAnimationGate.modifier)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -1123,6 +1141,9 @@ private fun SubscriptionFeedGrid(
 =======
             .then(skeletonAnimationGate.modifier)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            .then(skeletonAnimationGate.modifier)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .homeFeedPinchZoom(
                 enabled = pinchEnabled,
                 currentColumns = gridColumns.coerceAtLeast(1),
@@ -2182,6 +2203,7 @@ private fun SubscriptionArticleScreen(
         .collectAsStateWithLifecycle(initialValue = false)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val configuredWallpaperUri by remember(context) { SettingsManager.getHomeWallpaperUri(context) }
         .collectAsStateWithLifecycle(initialValue = "")
 =======
@@ -2192,6 +2214,10 @@ private fun SubscriptionArticleScreen(
     val configuredWallpaperSelection by remember(context) { SettingsManager.getHomeWallpaperSelection(context) }
         .collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.home.HomeWallpaperSelection())
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val configuredWallpaperSelection by remember(context) { SettingsManager.getHomeWallpaperSelection(context) }
+        .collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.home.HomeWallpaperSelection())
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val splashWallpaperUri by remember(context) { SettingsManager.getSplashWallpaperUri(context) }
         .collectAsStateWithLifecycle(initialValue = "")
     val customArticleWallpaperUri by remember(context) {
@@ -2199,6 +2225,7 @@ private fun SubscriptionArticleScreen(
     }.collectAsStateWithLifecycle(initialValue = "")
     val wallpaperMode by remember(context) { SettingsManager.getHomeWallpaperEffectMode(context) }
         .collectAsStateWithLifecycle(initialValue = HomeWallpaperEffectMode.SOFT_BLUR)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     //  [独立壁纸] RSS 阅读页可设置专属壁纸；为空时回退首页壁纸链。
@@ -2211,6 +2238,8 @@ private fun SubscriptionArticleScreen(
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val wallpaperCustomBlurDp by remember(context) { SettingsManager.getHomeWallpaperCustomBlurDp(context) }
         .collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_BLUR_DP)
     val wallpaperDimPercent by remember(context) { SettingsManager.getHomeWallpaperDimPercent(context) }
@@ -2232,9 +2261,12 @@ private fun SubscriptionArticleScreen(
         dataSaverActive,
     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         resolveHomeWallpaperBackdropAppearance(
             hasWallpaper = wallpaperEnabled && wallpaperUri.isNotBlank(),
             effectMode = if (wallpaperMode == HomeWallpaperEffectMode.OFF) HomeWallpaperEffectMode.SOFT_BLUR else wallpaperMode,
@@ -2243,6 +2275,7 @@ private fun SubscriptionArticleScreen(
             globalWallpaper = true,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             customBlurRadiusDp = wallpaperCustomBlurDp,
             customDimPercent = wallpaperDimPercent,
@@ -2251,6 +2284,10 @@ private fun SubscriptionArticleScreen(
             customBlurRadiusDp = wallpaperCustomBlurDp,
             customDimPercent = wallpaperDimPercent,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            customBlurRadiusDp = wallpaperCustomBlurDp,
+            customDimPercent = wallpaperDimPercent,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
     var actionsExpanded by remember { mutableStateOf(false) }
@@ -2379,12 +2416,17 @@ private fun SubscriptionArticleScreen(
         imageUrls.withIndex().associate { it.value to it.index }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val imageSourceRects = remember(item.sourceId, item.id, item.link) {
         mutableMapOf<Int, androidx.compose.ui.geometry.Rect>()
 =======
     val imageSourceCoords = remember(item.sourceId, item.id, item.link) {
         mutableMapOf<Int, androidx.compose.ui.layout.LayoutCoordinates>()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val imageSourceCoords = remember(item.sourceId, item.id, item.link) {
+        mutableMapOf<Int, androidx.compose.ui.layout.LayoutCoordinates>()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     val layoutDirection = LocalLayoutDirection.current
     val articleTopBar: @Composable () -> Unit = {
@@ -2771,10 +2813,14 @@ private fun SubscriptionArticleScreen(
                                             imageUrls = imageUrls,
                                             imageIndexMap = imageIndexMap,
 <<<<<<< HEAD
+<<<<<<< HEAD
                                             imageSourceRects = imageSourceRects,
 =======
                                             imageSourceCoords = imageSourceCoords,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                            imageSourceCoords = imageSourceCoords,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                             onOpenUrl = onReadingLinkClick,
                                             onOpenImages = onOpenImages,
                                         )
@@ -2990,10 +3036,14 @@ internal fun FeedReadingBlock(
     textScale: Float,
     imageUrls: List<String>,
 <<<<<<< HEAD
+<<<<<<< HEAD
     imageSourceRects: MutableMap<Int, androidx.compose.ui.geometry.Rect>,
 =======
     imageSourceCoords: MutableMap<Int, androidx.compose.ui.layout.LayoutCoordinates>,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    imageSourceCoords: MutableMap<Int, androidx.compose.ui.layout.LayoutCoordinates>,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     modifier: Modifier = Modifier,
     imageIndexMap: Map<String, Int> = emptyMap(),
     onOpenUrl: (String) -> Unit,
@@ -3065,10 +3115,13 @@ internal fun FeedReadingBlock(
                 alt = block.alt,
                 pageIndex = imageIndex,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 galleryRects = imageSourceRects,
                 onClick = { rect ->
                     onOpenImages(imageUrls, imageIndex, rect, imageSourceRects.toMap())
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 galleryCoords = imageSourceCoords,
                 onClick = { rect ->
                     val resolvedGallery = buildMap(imageSourceCoords.size) {
@@ -3077,7 +3130,10 @@ internal fun FeedReadingBlock(
                         }
                     }
                     onOpenImages(imageUrls, imageIndex, rect, resolvedGallery)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 },
             )
             val caption = block.caption.ifBlank { "" }
@@ -3224,6 +3280,7 @@ private fun FeedBodySkeleton(modifier: Modifier = Modifier) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val pulse = rememberContentSkeletonPulseState()
     val blockColor = rememberContentSkeletonBlockColor(pulse)
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -3238,6 +3295,8 @@ private fun FeedBodySkeleton(modifier: Modifier = Modifier) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = false,
     )
@@ -3254,6 +3313,7 @@ private fun FeedBodySkeleton(modifier: Modifier = Modifier) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -3265,6 +3325,8 @@ private fun FeedBodySkeleton(modifier: Modifier = Modifier) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         listOf(0.92f, 1f, 0.78f, 1f, 0.64f).forEach { fraction ->
             ContentSkeletonBlock(
                 color = blockColor,
@@ -3283,20 +3345,28 @@ private fun FeedArticleImage(
     alt: String,
     pageIndex: Int,
 <<<<<<< HEAD
+<<<<<<< HEAD
     galleryRects: MutableMap<Int, androidx.compose.ui.geometry.Rect>,
 =======
     galleryCoords: MutableMap<Int, androidx.compose.ui.layout.LayoutCoordinates>,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    galleryCoords: MutableMap<Int, androidx.compose.ui.layout.LayoutCoordinates>,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     modifier: Modifier = Modifier,
     onClick: (androidx.compose.ui.geometry.Rect?) -> Unit,
 ) {
     var failed by remember(url) { mutableStateOf(false) }
     val sourceRect = rememberImagePreviewSourceRect()
 <<<<<<< HEAD
+<<<<<<< HEAD
     val sourceHidden = isImagePreviewSourceHidden(sourceRect.value)
 =======
     val sourceHidden = isImagePreviewSourceHidden { sourceRect.value }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val sourceHidden = isImagePreviewSourceHidden { sourceRect.value }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (failed) {
         Box(
             modifier = modifier
@@ -3320,12 +3390,17 @@ private fun FeedArticleImage(
                 .alpha(if (sourceHidden) 0f else 1f)
                 .imagePreviewSourceBounds(sourceRect)
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .onGloballyPositioned { coordinates ->
                     galleryRects[pageIndex] = coordinates.boundsInWindow()
 =======
                 .onPlaced { coordinates ->
                     galleryCoords[pageIndex] = coordinates
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                .onPlaced { coordinates ->
+                    galleryCoords[pageIndex] = coordinates
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
                 .clickable(
                     interactionSource = null,
@@ -3459,6 +3534,7 @@ private fun SavedArticleNotesSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     AppModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -3487,6 +3563,10 @@ private fun SavedArticleNotesSheet(
     AppModalBottomSheet(
         onDismissRequest = onDismiss,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    AppModalBottomSheet(
+        onDismissRequest = onDismiss,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         Column(
             modifier = Modifier

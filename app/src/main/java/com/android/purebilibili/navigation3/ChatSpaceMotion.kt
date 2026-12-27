@@ -1,6 +1,7 @@
 package com.android.purebilibili.navigation3
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.lerp
@@ -9,6 +10,8 @@ import com.android.purebilibili.core.ui.transition.CardMotionTiming
 import top.yukonga.miuix.kmp.nav.transition.NavMotion
 import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.liquidglass.primitives.glassVerticalCornerSpan
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.ui.geometry.Offset
@@ -23,7 +26,10 @@ import top.yukonga.miuix.kmp.nav.transition.NavMotion
 import top.yukonga.miuix.kmp.nav.transition.NavSettlePhase
 import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
 import top.yukonga.miuix.kmp.nav.transition.NavSwipeEdge
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal val ChatSpaceOpenCurve = CubicBezierEasing(0.30f, 0.06f, 0.22f, 1f)
 // 自动返回起步即有速度，松手路径仍由导航驱动匹配实际速度。
@@ -32,14 +38,19 @@ internal val ChatSpaceCloseCurve = CubicBezierEasing(0.28f, 0.08f, 0.24f, 1f)
 internal const val ChatSpaceOpenMillis = 360
 internal const val ChatSpaceCloseMillis = 300
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 private const val CHAT_SPACE_PREVIEW_FRACTION = 0.36f
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+private const val CHAT_SPACE_PREVIEW_FRACTION = 0.36f
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private const val CHAT_SPACE_CAPSULE_PAD_RATIO = 0.22f
 
 internal fun chatSpaceMotion(
     closing: Boolean,
     cardTiming: CardMotionTiming? = null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 ): NavMotion {
     if (cardTiming != null && !cardTiming.config.isDefaultStandard) {
@@ -47,19 +58,27 @@ internal fun chatSpaceMotion(
     }
     return NavMotion(
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     glass: Boolean = false,
 ): NavMotion {
     val motion = if (cardTiming != null && !cardTiming.config.isDefaultStandard) {
         sharedCardMotion(cardTiming, closing)
     } else NavMotion(
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         programmatic = if (closing) NavSettleSpec.Tween(ChatSpaceCloseMillis, ChatSpaceButtonCloseCurve)
             else NavSettleSpec.Tween(ChatSpaceOpenMillis, ChatSpaceOpenCurve),
         commit = NavSettleSpec.Tween(260, ChatSpaceCloseCurve, matchReleaseVelocity = true),
         cancel = NavSettleSpec.Spring(stiffness = 720f, visibilityThreshold = 0.0005f),
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (!glass) return motion
     // 手指仍在屏幕上时保留资料内容，松手后再越过玻璃交接点。手势判定仍使用完整行程。
     return NavMotion(
@@ -68,7 +87,10 @@ internal fun chatSpaceMotion(
         cancel = motion.cancel,
         previewFraction = CHAT_SPACE_PREVIEW_FRACTION,
     )
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 internal fun chatSpacePhase(start: Float, end: Float, progress: Float): Float {
@@ -77,7 +99,10 @@ internal fun chatSpacePhase(start: Float, end: Float, progress: Float): Float {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 横向跟随实际拖距，靠近上限时逐渐增加阻力。无触点的平台沿手势起始边估算。 */
 private fun chatSpaceDragDistance(anchor: Float, delta: Float, limit: Float): Float {
     val remaining = if (delta >= 0f) limit - anchor else limit + anchor
@@ -233,7 +258,10 @@ internal class ChatSpaceReturnDrag {
     }
 }
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun chatSpaceShellHorizontalProgress(open: Float): Float {
     val p = open.coerceIn(0f, 1f)
     return 1f - (1f - p) * (1f - p)
@@ -247,10 +275,14 @@ internal fun chatSpaceShellVerticalProgress(open: Float): Float {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun chatSpaceShell(avatar: Rect, host: IntSize, rtl: Boolean, open: Float): Rect {
 =======
 internal fun chatSpaceShell(avatar: Rect, host: IntSize, rtl: Boolean, open: Float, glass: Boolean = false): Rect {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+internal fun chatSpaceShell(avatar: Rect, host: IntSize, rtl: Boolean, open: Float, glass: Boolean = false): Rect {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val p = open.coerceIn(0f, 1f)
     val width = host.width.toFloat().coerceAtLeast(0f)
     val height = host.height.toFloat().coerceAtLeast(0f)
@@ -283,7 +315,10 @@ internal fun chatSpaceShell(avatar: Rect, host: IntSize, rtl: Boolean, open: Flo
     }
     val full = Rect(0f, 0f, width, height)
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (glass) {
         // 顶边留在顶栏附近，底边先向内容区展开。宽度略领先高度，接近全屏时一起减速。
         val down = chatSpacePhase(0f, 1f, p)
@@ -296,7 +331,10 @@ internal fun chatSpaceShell(avatar: Rect, host: IntSize, rtl: Boolean, open: Flo
             start.bottom + (height - start.bottom) * down,
         )
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val horizontal = chatSpaceShellHorizontalProgress(p)
     val vertical = chatSpaceShellVerticalProgress(p)
     val wide = lerp(start, full, horizontal)
@@ -427,11 +465,16 @@ internal fun chatSpaceShellOpacity(open: Float): Float =
     chatSpacePhase(BACK_MORPH_HANDOFF_MIN, 0.045f, open)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun chatSpaceContentAlpha(open: Float): Float = chatSpacePhase(0.14f, 0.76f, open)
 =======
 internal fun chatSpaceContentAlpha(open: Float, glass: Boolean = false): Float =
     if (glass) chatSpacePhase(0.40f, 0.80f, open) else chatSpacePhase(0.14f, 0.76f, open)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+internal fun chatSpaceContentAlpha(open: Float, glass: Boolean = false): Float =
+    if (glass) chatSpacePhase(0.40f, 0.80f, open) else chatSpacePhase(0.14f, 0.76f, open)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 private const val CHAT_SPACE_HANDOFF_START = 0.80f
 
@@ -449,10 +492,14 @@ internal fun chatSpaceFlightIdentityAlpha(open: Float): Float =
 /**
  * 计算私信↔空间飞行头像与标题帧：
 <<<<<<< HEAD
+<<<<<<< HEAD
  * 纵向位移与尺寸缩放与 [chatSpaceShell] 的纵向展开曲线保持同步，并约束在壳层垂直范围内，
 =======
  * 玻璃头像的水平位置、下沉和放大分别插值，纵向约束在 [chatSpaceShell] 内，
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+ * 玻璃头像的水平位置、下沉和放大分别插值，纵向约束在 [chatSpaceShell] 内，
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  * 避免胶囊已收拢至顶栏高度时头像与标题仍悬垂在胶囊下方遮挡聊天内容。
  */
 internal fun chatSpaceIdentityFrame(
@@ -462,14 +509,20 @@ internal fun chatSpaceIdentityFrame(
     open: Float,
     avatar: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     glass: Boolean = false,
     landing: Boolean = false,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    glass: Boolean = false,
+    landing: Boolean = false,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): Rect {
     val p = open.coerceIn(0f, 1f)
     // 交叉淡入开始时两份头像和文字必须已经重合，收回时沿同一路径反向移动。
     val travel = (p / CHAT_SPACE_HANDOFF_START).coerceIn(0f, 1f)
+<<<<<<< HEAD
 <<<<<<< HEAD
     val vertical = chatSpaceShellVerticalProgress(travel)
     val horizontal = if (avatar) travel else travel * (0.86f + 0.14f * travel)
@@ -481,6 +534,8 @@ internal fun chatSpaceIdentityFrame(
     val maxTop = (shell.bottom - height).coerceAtLeast(minTop)
     val top = rawTop.coerceIn(minTop, maxTop)
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 小窗内壳边可能比目标先碰到头像。交接前逐渐解除位置约束，越界部分仍由外层裁切。
     val release = if (glass) chatSpacePhase(0.60f, CHAT_SPACE_HANDOFF_START, p) else 0f
     val vertical = if (glass) {
@@ -510,7 +565,10 @@ internal fun chatSpaceIdentityFrame(
     val maxTop = (shell.bottom - height).coerceAtLeast(minTop)
     val boundedTop = rawTop.coerceIn(minTop, maxTop)
     val top = boundedTop + (rawTop - boundedTop) * release
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     return Rect(left, top, left + width, top + height)
 }
 
@@ -531,10 +589,13 @@ internal fun chatSpaceCornerRadius(
     open: Float,
     targetCornerRadiusPx: Float = 0f,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Float {
     val startHeight = source.height * (1f + CHAT_SPACE_CAPSULE_PAD_RATIO * 2f)
     val startRadius = startHeight * 0.5f
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     glass: Boolean = false,
     returning: Boolean = false,
 ): Float {
@@ -545,20 +606,29 @@ internal fun chatSpaceCornerRadius(
         val flatten = chatSpacePhase(if (returning) 0.72f else 0.48f, 1f, open)
         return swollen + (targetCornerRadiusPx - swollen) * flatten
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val settle = chatSpacePhase(0.55f, 1f, open)
     return startRadius + (targetCornerRadiusPx - startRadius) * settle
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun chatSpaceBlurFraction(open: Float): Float =
     (0.32f + 0.68f * chatSpacePhase(0f, 0.38f, open)) * (1f - chatSpacePhase(0.76f, 1f, open))
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal const val CHAT_SPACE_GLASS_OPAQUE = 0.56f
 
 internal fun chatSpaceBlurFraction(open: Float): Float =
     (0.32f + 0.68f * chatSpacePhase(0f, 0.38f, open)) * (1f - chatSpacePhase(0.40f, CHAT_SPACE_GLASS_OPAQUE, open))
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal fun chatSpaceSurfaceAlpha(
     glass: Boolean,
@@ -571,10 +641,14 @@ internal fun chatSpaceSurfaceAlpha(
         0.34f + 0.36f * chatSpacePhase(0.06f, 0.38f, open)
     } else 0.82f
 <<<<<<< HEAD
+<<<<<<< HEAD
     val settle = chatSpacePhase(0.68f, 1f, open)
 =======
     val settle = chatSpacePhase(0.40f, CHAT_SPACE_GLASS_OPAQUE, open)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val settle = chatSpacePhase(0.40f, CHAT_SPACE_GLASS_OPAQUE, open)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     return enter * (base + (1f - base) * settle)
 }
 
@@ -602,7 +676,10 @@ internal fun chatSpaceBackMorph(
     hasSourceLabel = hasLabel,
 )
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal data class ChatSpaceGlassOutline(
     val bounds: Rect,
@@ -685,4 +762,7 @@ internal fun chatSpaceReturnScale(open: Float): Float {
     val compression = chatSpacePhase(0.045f, 0.11f, open) * (1f - chatSpacePhase(0.11f, 0.22f, open))
     return 1f - 0.055f * lift - 0.028f * compression
 }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

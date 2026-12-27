@@ -34,6 +34,7 @@ internal suspend fun runVideoDetailEntryWorkHandoff(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     // A frame callback runs before composition/draw. Two boundaries give the preceding
     // phase a frame to render; a single boundary can batch both phases into one frame.
     if (startPhase < VideoDetailEntryWorkPhase.Playback) {
@@ -48,11 +49,14 @@ internal suspend fun runVideoDetailEntryWorkHandoff(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 正文 onPlaced 已经过组合与测量，只需跨到下一帧。没有布局信号时仍留完整绘制帧。
     if (startPhase < VideoDetailEntryWorkPhase.Playback) {
         if (bodyPlaced != null) snapshotFlow { bodyPlaced.value }.first { it }
         else withFrameNanos { }
         withFrameNanos { }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -66,6 +70,8 @@ internal suspend fun runVideoDetailEntryWorkHandoff(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         onPlaybackReady()
     }
     if (startPhase < VideoDetailEntryWorkPhase.Comments) {

@@ -20,6 +20,7 @@ import kotlinx.coroutines.delay
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -35,6 +36,11 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.withContext
 import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
@@ -59,6 +65,7 @@ object DynamicRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val _unreadClearedSignal = MutableSharedFlow<AccountSessionIdentity>(extraBufferCapacity = 4)
     val unreadClearedSignal: SharedFlow<AccountSessionIdentity> = _unreadClearedSignal.asSharedFlow()
@@ -71,6 +78,10 @@ object DynamicRepository {
     private val _unreadClearedSignal = MutableSharedFlow<AccountSessionIdentity>(extraBufferCapacity = 4)
     val unreadClearedSignal: SharedFlow<AccountSessionIdentity> = _unreadClearedSignal.asSharedFlow()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    private val _unreadClearedSignal = MutableSharedFlow<AccountSessionIdentity>(extraBufferCapacity = 4)
+    val unreadClearedSignal: SharedFlow<AccountSessionIdentity> = _unreadClearedSignal.asSharedFlow()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val feedPagination get() = paginationForAccount().feed
     private val userFeedPagination get() = paginationForAccount().users
     private val detailSeeds = object : LinkedHashMap<String, DynamicItem>(16, 0.75f, true) {
@@ -197,6 +208,7 @@ object DynamicRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -206,6 +218,8 @@ object DynamicRepository {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     fun syncUpdateBaseline(
         scope: DynamicFeedScope = DynamicFeedScope.DYNAMIC_SCREEN,
@@ -221,6 +235,7 @@ object DynamicRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     }
 <<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -231,10 +246,13 @@ object DynamicRepository {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (type == "all") {
             _unreadClearedSignal.tryEmit(TokenManager.accountIdentity.value)
         }
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -242,6 +260,8 @@ object DynamicRepository {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     
     /**
      *  [新增] 获取指定用户的动态列表
@@ -603,6 +623,7 @@ object DynamicRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 if (updateBaseline.isBlank()) {
                     return@withContext Result.success(0)
@@ -628,6 +649,11 @@ object DynamicRepository {
                     return@withContext Result.success(0)
                 }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                if (updateBaseline.isBlank()) {
+                    return@withContext Result.success(0)
+                }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 // 轻量未读接口：只返回新动态条数，避免轮询时拉全量 feed。
                 val updateResponse = NetworkModule.dynamicApi.getDynamicUpdateCount(
                     type = type,
@@ -745,6 +771,7 @@ internal fun resolveDynamicUpdateCountBaseline(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -754,11 +781,14 @@ internal fun resolveDynamicUpdateCountBaseline(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun shouldSyncDynamicUpdateBaseline(
     currentBaseline: String,
     advanceBaseline: Boolean,
 ): Boolean = advanceBaseline || currentBaseline.isBlank()
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -772,6 +802,8 @@ internal fun shouldSyncDynamicUpdateBaseline(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun shouldUseDynamicIncrementalRefresh(
     refresh: Boolean,
     incrementalRefreshEnabled: Boolean,

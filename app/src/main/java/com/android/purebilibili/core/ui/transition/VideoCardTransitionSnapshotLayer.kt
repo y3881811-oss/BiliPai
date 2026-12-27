@@ -27,6 +27,7 @@ internal class VideoCardTransitionBackgroundFrameCache {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private var lastBlurProgress = Float.NaN
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -42,6 +43,9 @@ internal class VideoCardTransitionBackgroundFrameCache {
 =======
     private var lastBlurProgress = Float.NaN
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    private var lastBlurProgress = Float.NaN
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private var lastMaskProgress = Float.NaN
     private var lastPhase: VideoCardTransitionBackgroundPhase? = null
     private var lastMotionTier: MotionTier? = null
@@ -72,6 +76,7 @@ internal class VideoCardTransitionBackgroundFrameCache {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     ): VideoCardTransitionBackgroundFrame {
         if (
             progress != lastProgress ||
@@ -84,11 +89,14 @@ internal class VideoCardTransitionBackgroundFrameCache {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         blurProgress: Float = progress,
     ): VideoCardTransitionBackgroundFrame {
         if (
             progress != lastProgress ||
             blurProgress != lastBlurProgress ||
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -102,6 +110,8 @@ internal class VideoCardTransitionBackgroundFrameCache {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             maskProgress != lastMaskProgress ||
             phase != lastPhase ||
             motionTier != lastMotionTier ||
@@ -117,6 +127,7 @@ internal class VideoCardTransitionBackgroundFrameCache {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             lastBlurProgress = blurProgress
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -132,6 +143,9 @@ internal class VideoCardTransitionBackgroundFrameCache {
 =======
             lastBlurProgress = blurProgress
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            lastBlurProgress = blurProgress
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             lastMaskProgress = maskProgress
             lastPhase = phase
             lastMotionTier = motionTier
@@ -155,6 +169,7 @@ internal class VideoCardTransitionBackgroundFrameCache {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 blurProgress = blurProgress,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -170,6 +185,9 @@ internal class VideoCardTransitionBackgroundFrameCache {
 =======
                 blurProgress = blurProgress,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                blurProgress = blurProgress,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }
         return cached
@@ -217,6 +235,7 @@ internal class VideoCardTransitionSnapshotLayerState {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -226,6 +245,8 @@ internal class VideoCardTransitionSnapshotLayerState {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 未展开完就返回时，从最后实际绘制的景深交接，避免直接套完整返回曲线而突然变清晰。
     private var openingDepth = 1f
 
@@ -247,6 +268,7 @@ internal class VideoCardTransitionSnapshotLayerState {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -256,6 +278,8 @@ internal class VideoCardTransitionSnapshotLayerState {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var freezeRecording: Boolean = false
     var hasRecordedContent: Boolean = false
     /**
@@ -280,6 +304,7 @@ internal class VideoCardTransitionSnapshotLayerState {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         openingDepth = 1f
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -295,6 +320,9 @@ internal class VideoCardTransitionSnapshotLayerState {
 =======
         openingDepth = 1f
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        openingDepth = 1f
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         blurEffects.clear()
         freezeRecording = false
         hasRecordedContent = false

@@ -208,7 +208,10 @@ class PlaybackLifecycleCoordinatorTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun pauseDecision_refreshesForegroundBinding_whenBackgroundAudioContinuesWithoutLeaveHint() {
         val videoBackground = resolvePlaybackPauseDecision(
             isMiniMode = false,
@@ -244,7 +247,10 @@ class PlaybackLifecycleCoordinatorTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun resumeDecision_doesNotResumeWhenNavigationLeaveWasMarked() {
         val decision = resolvePlaybackResumeDecision(
             wasPlaybackActive = true,

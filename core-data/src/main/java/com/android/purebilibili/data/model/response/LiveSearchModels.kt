@@ -45,6 +45,7 @@ data class LiveAppSearchUser(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val roomid: Long,
 =======
     val roomid: Long = 0,
@@ -66,6 +67,10 @@ data class LiveAppSearchUser(
     val roomid: Long = 0,
     val uid: Long = 0,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val roomid: Long = 0,
+    val uid: Long = 0,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val name: String = "",
     val face: String = "",
     @SerialName("live_status") val liveStatus: Int = 0,

@@ -116,6 +116,7 @@ class HomeFeedBackgroundMergeTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val tagFilter = VideoTagFilter(loadTags = { id ->
             if (id == "blocked") listOf("剧透") else listOf("日常")
         })
@@ -128,6 +129,8 @@ class HomeFeedBackgroundMergeTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val tagFilter = VideoTagFilter(
             loadTags = { id ->
                 if (id == "blocked") listOf("剧透") else listOf("日常")
@@ -135,6 +138,7 @@ class HomeFeedBackgroundMergeTest {
             requestScope = backgroundScope,
             requestIntervalMs = 0L,
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -148,6 +152,8 @@ class HomeFeedBackgroundMergeTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val filter: suspend (List<VideoItem>) -> List<VideoItem> = { items ->
             tagFilter.filter(items, listOf("剧透"), VideoItem::bvid)
         }

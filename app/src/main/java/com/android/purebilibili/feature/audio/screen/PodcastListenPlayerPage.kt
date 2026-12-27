@@ -1,9 +1,13 @@
 package com.android.purebilibili.feature.audio.screen
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.view.LayoutInflater
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -286,6 +290,7 @@ private fun <T> PodcastAnchoredOptionMenu(
                 }
             }
         } else if (expanded) {
+<<<<<<< HEAD
             WindowListPopup(
                 show = expanded,
                 onDismissRequest = onDismissRequest,
@@ -296,6 +301,9 @@ private fun <T> PodcastAnchoredOptionMenu(
                 ),
                 enableWindowDim = false,
             ) {
+=======
+            val menuContent: @Composable () -> Unit = {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 Column(modifier = Modifier.widthIn(min = 148.dp, max = 240.dp)) {
                     options.forEach { option ->
                         val selected = option.value == selectedValue
@@ -323,6 +331,28 @@ private fun <T> PodcastAnchoredOptionMenu(
                     footerContent?.invoke()
                 }
             }
+<<<<<<< HEAD
+=======
+            if (com.android.purebilibili.core.theme.LocalAppUiStyle.current == com.android.purebilibili.core.theme.AppUiStyle.MATERIAL3) {
+                com.android.purebilibili.core.ui.components.AppDropdownMenu(
+                    expanded = true,
+                    onDismissRequest = onDismissRequest,
+                ) { menuContent() }
+            } else {
+                WindowListPopup(
+                    show = expanded,
+                    onDismissRequest = onDismissRequest,
+                    alignment = fallbackAlignment,
+                    popupPositionProvider = ListPopupDefaults.dropdownPositionProvider(
+                        verticalMargin = 8.dp,
+                        horizontalMargin = 12.dp,
+                    ),
+                    enableWindowDim = false,
+                ) {
+                    menuContent()
+                }
+            }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 }
@@ -1184,10 +1214,14 @@ private fun PodcastCreatorAndTitleSection(
                     }
                 )
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val followShape = AppShapes.container(ContainerLevel.Pill)
 =======
                 val followShape = AppShapes.container(ContainerLevel.Pill).withGlassCorners(glassEnabled)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                val followShape = AppShapes.container(ContainerLevel.Pill).withGlassCorners(glassEnabled)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val useGlass = glassEnabled && miuixBackdrop != null
                 val containerColor = if (isFollowed) {
                     MusicContentColor.copy(alpha = 0.12f)
@@ -1381,10 +1415,14 @@ private fun PodcastEngagementSpeedRow(
         }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         val speedShape = AppShapes.container(ContainerLevel.Pill)
 =======
         val speedShape = AppShapes.container(ContainerLevel.Pill).withGlassCorners(glassEnabled)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val speedShape = AppShapes.container(ContainerLevel.Pill).withGlassCorners(glassEnabled)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val useGlass = glassEnabled && miuixBackdrop != null
         val speedSurfaceColor = MusicContentColor.copy(alpha = 0.14f)
         var speedMenuExpanded by remember { mutableStateOf(false) }

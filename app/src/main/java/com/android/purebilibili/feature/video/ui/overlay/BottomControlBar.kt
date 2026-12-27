@@ -5,6 +5,7 @@ package com.android.purebilibili.feature.video.ui.overlay
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.appGlassMenuSource
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.*
@@ -17,6 +18,8 @@ import androidx.compose.foundation.layout.*
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.appElasticPress
 import com.android.purebilibili.core.ui.components.appGlassMenuSource
 import android.content.res.Configuration
@@ -24,6 +27,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
 import androidx.compose.ui.graphics.graphicsLayer
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -37,6 +41,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
 import androidx.compose.material.icons.automirrored.filled.ViewList
@@ -247,9 +253,13 @@ fun BottomControlBar(
     onViewPointsToggle: () -> Unit = {},
     videoshotData: com.android.purebilibili.data.model.response.VideoshotData? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     videoAspectRatio: Float? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    videoAspectRatio: Float? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     viewPoints: List<com.android.purebilibili.data.model.response.ViewPoint> = emptyList(),
     sponsorMarkers: List<SponsorProgressMarker> = emptyList(),
     pbpRidgeSamples: List<PbpRidgeSample> = emptyList(),
@@ -273,6 +283,7 @@ fun BottomControlBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     portraitFullscreenChrome: Boolean = isFullscreen && simplifiedPortrait,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -288,16 +299,24 @@ fun BottomControlBar(
 =======
     portraitFullscreenChrome: Boolean = isFullscreen && simplifiedPortrait,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    portraitFullscreenChrome: Boolean = isFullscreen && simplifiedPortrait,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     menuRequest: PlayerControlAnchor? = null,
     onMenuRequestConsumed: () -> Unit = {},
     showPlayPauseButton: Boolean = false,
     isPlaying: Boolean = false,
     onPlayPauseClick: () -> Unit = {},
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isMuted: Boolean = false,
     onMuteToggle: (() -> Unit)? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    isMuted: Boolean = false,
+    onMuteToggle: (() -> Unit)? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     danmakuEnabled: Boolean = true,
     onDanmakuToggle: () -> Unit = {},
     onSendDanmakuClick: () -> Unit = {},
@@ -350,6 +369,7 @@ fun BottomControlBar(
             onActionSourceChanged(action, menuSources.getValue(action))
         }.appGlassMenuSource(menuSources.getValue(action))
     val density = LocalDensity.current
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -411,12 +431,17 @@ fun BottomControlBar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 竖屏全屏使用独立布局；内嵌、横屏与小窗竖向全屏保留原有参数、槽位与菜单行为。
     if (portraitFullscreenChrome) {
         // 进度条继承播放器采样许可，按钮行仍沿用竖屏原生布局。
         val portraitControlsTheme = com.android.purebilibili.core.ui.LocalAppThemeConfig.current
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         var fineScrubbingActive by remember { mutableStateOf(false) }
         LaunchedEffect(isSeekScrubbing) {
             if (!isSeekScrubbing) fineScrubbingActive = false
@@ -427,7 +452,10 @@ fun BottomControlBar(
             animationSpec = tween(durationMillis = if (reducedMotion) 0 else 130),
             label = "portrait_bottom_controls_fine_scrub_alpha",
         )
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         Column(
             modifier = modifier
                 .fillMaxWidth()
@@ -449,10 +477,15 @@ fun BottomControlBar(
                     seekAreaHeight = 40.dp,
                     horizontalSeekOnly = true,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     fineScrubBottomOffsetDp = PILI_PLAYER_BOTTOM_ROW_HEIGHT_DP.dp,
                     onFineScrubbingChanged = { fineScrubbingActive = it },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    fineScrubBottomOffsetDp = PILI_PLAYER_BOTTOM_ROW_HEIGHT_DP.dp,
+                    onFineScrubbingChanged = { fineScrubbingActive = it },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onSeek = onSeek,
                     onSeekStart = onSeekStart,
                     onSeekDragStart = onSeekDragStart,
@@ -460,9 +493,13 @@ fun BottomControlBar(
                     onSeekDragCancel = onSeekDragCancel,
                     videoshotData = videoshotData,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     videoAspectRatio = videoAspectRatio,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    videoAspectRatio = videoAspectRatio,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     viewPoints = if (showViewPoints) viewPoints else emptyList(),
                     sponsorMarkers = sponsorMarkers,
                     pbpRidgeSamples = if (heatmapEnabled) pbpRidgeSamples else emptyList(),
@@ -484,6 +521,7 @@ fun BottomControlBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -493,6 +531,8 @@ fun BottomControlBar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 PortraitPlaybackControls(
                     isPlaying = isPlaying,
                     onPlayPause = onPlayPauseClick,
@@ -502,6 +542,7 @@ fun BottomControlBar(
                     quality = currentQualityLabel,
                     onSpeedClick = onSpeedClick,
                     onQualityClick = onQualityClick,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -518,10 +559,13 @@ fun BottomControlBar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     speedModifier = anchor(PlayerControlAnchor.SPEED, "player_speed_action")
                         .appElasticPress(enabled = glass, immediatePress = true),
                     qualityModifier = anchor(PlayerControlAnchor.QUALITY, "player_quality_action")
                         .appElasticPress(enabled = glass, immediatePress = true),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -535,6 +579,8 @@ fun BottomControlBar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     danmakuEnabled = danmakuEnabled,
                     onDanmakuToggle = onDanmakuToggle,
                     onSendDanmakuClick = onSendDanmakuClick,
@@ -542,9 +588,12 @@ fun BottomControlBar(
                     onSubtitleClick = { localMenu = PlayerControlAnchor.SUBTITLE },
                     subtitleModifier = anchor(PlayerControlAnchor.SUBTITLE, "player_subtitle_action"),
 <<<<<<< HEAD
+<<<<<<< HEAD
                     onExitFullscreen = onToggleFullscreen,
                     modifier = Modifier.fillMaxWidth().testTag("player_control_row"),
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     isMuted = isMuted,
                     onMuteToggle = onMuteToggle,
                     onExitFullscreen = onToggleFullscreen,
@@ -552,13 +601,17 @@ fun BottomControlBar(
                         .fillMaxWidth()
                         .graphicsLayer { alpha = bottomControlsAlpha }
                         .testTag("player_control_row"),
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
             }
         }
     } else {
         // Reference player chrome uses fixed 13sp labels; menus still respect system font scaling.
         CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 1f)) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -573,6 +626,8 @@ fun BottomControlBar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             var fineScrubbingActive by remember { mutableStateOf(false) }
             LaunchedEffect(isSeekScrubbing) {
                 if (!isSeekScrubbing) fineScrubbingActive = false
@@ -588,6 +643,7 @@ fun BottomControlBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -597,6 +653,8 @@ fun BottomControlBar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             Column(
                 modifier = modifier.fillMaxWidth()
                     .semantics { testTagsAsResourceId = true }
@@ -619,6 +677,7 @@ fun BottomControlBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         .padding(bottom = (if (compactInline) 2 else PILI_PLAYER_PROGRESS_GAP_DP).dp)
 =======
                         .padding(bottom = progressGapDp.dp)
@@ -635,6 +694,9 @@ fun BottomControlBar(
 =======
                         .padding(bottom = progressGapDp.dp)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        .padding(bottom = progressGapDp.dp)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         .height(progressSlotHeight.dp),
                 ) {
                     PlayerControlProgressBar(
@@ -643,6 +705,7 @@ fun BottomControlBar(
                         isSeekScrubbing = isSeekScrubbing,
                         layoutPolicy = progressLayout,
                         seekAreaHeight = seekAreaHeightDp.dp,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -668,6 +731,10 @@ fun BottomControlBar(
                         fineScrubBottomOffsetDp = (PILI_PLAYER_BOTTOM_ROW_HEIGHT_DP + progressGapDp).dp,
                         onFineScrubbingChanged = { fineScrubbingActive = it },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        fineScrubBottomOffsetDp = (PILI_PLAYER_BOTTOM_ROW_HEIGHT_DP + progressGapDp).dp,
+                        onFineScrubbingChanged = { fineScrubbingActive = it },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         onSeek = onSeek,
                         onSeekStart = onSeekStart,
                         onSeekDragStart = onSeekDragStart,
@@ -675,9 +742,13 @@ fun BottomControlBar(
                         onSeekDragCancel = onSeekDragCancel,
                         videoshotData = videoshotData,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         videoAspectRatio = videoAspectRatio,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        videoAspectRatio = videoAspectRatio,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         viewPoints = if (showViewPoints) viewPoints else emptyList(),
                         sponsorMarkers = sponsorMarkers,
                         pbpRidgeSamples = if (heatmapEnabled) pbpRidgeSamples else emptyList(),
@@ -719,6 +790,7 @@ fun BottomControlBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp).height(PILI_PLAYER_BOTTOM_ROW_HEIGHT_DP.dp)
 =======
 =======
@@ -729,10 +801,13 @@ fun BottomControlBar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     modifier = Modifier.fillMaxWidth()
                         .padding(horizontal = 10.dp)
                         .height(PILI_PLAYER_BOTTOM_ROW_HEIGHT_DP.dp)
                         .graphicsLayer { alpha = bottomControlsAlpha }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -746,6 +821,8 @@ fun BottomControlBar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         .testTag("player_control_row"),
                     left = {
                         if (showPlayPauseButton) {
@@ -769,7 +846,10 @@ fun BottomControlBar(
                             )
                         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         if (onMuteToggle != null) {
                             PlayerControlMuteAction(
                                 isMuted = isMuted,
@@ -781,7 +861,10 @@ fun BottomControlBar(
                                 modifier = Modifier.testTag("player_mute_toggle"),
                             )
                         }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         if (!simplifiedPortrait && hasEpisodeEntry) {
                             PlayerControlIconAction(
                                 icon = Icons.Filled.SkipPrevious, description = stringResource(R.string.w9v_entry_previous_episode),
@@ -858,6 +941,7 @@ fun BottomControlBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         if ((!simplifiedPortrait || !isFullscreen) && subtitleControlState.trackAvailable) {
 =======
                         if ((!simplifiedPortrait || !portraitFullscreenChrome) && subtitleControlState.trackAvailable) {
@@ -874,6 +958,9 @@ fun BottomControlBar(
 =======
                         if ((!simplifiedPortrait || !portraitFullscreenChrome) && subtitleControlState.trackAvailable) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        if ((!simplifiedPortrait || !portraitFullscreenChrome) && subtitleControlState.trackAvailable) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             PlayerControlIconAction(
                                 icon = if (subtitleControlState.enabled) Icons.Filled.ClosedCaption else Icons.Outlined.ClosedCaptionOff,
                                 description = stringResource(R.string.w9v_entry_subtitles), width = slotWidth, height = 30.dp,
@@ -925,6 +1012,7 @@ fun BottomControlBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         if (!isFullscreen || viewportIsLandscape) {
 =======
 =======
@@ -935,12 +1023,15 @@ fun BottomControlBar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         if (shouldShowBottomFullscreenToggle(
                                 isFullscreen = isFullscreen,
                                 viewportIsLandscape = viewportIsLandscape,
                                 portraitFullscreenChrome = portraitFullscreenChrome,
                             )
                         ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -954,6 +1045,8 @@ fun BottomControlBar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             PlayerControlIconAction(
                                 icon = if (isFullscreen) Icons.Outlined.FullscreenExit else Icons.Outlined.Fullscreen,
                                 description = stringResource(if (isFullscreen) R.string.w9v_fs_exit else R.string.w9v_fs_enter),

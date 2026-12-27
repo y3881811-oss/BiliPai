@@ -3,14 +3,20 @@
 package com.android.purebilibili.core.ui.renderer.material3
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.shape.CircleShape
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 import androidx.compose.foundation.shape.CircleShape
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
 import androidx.compose.foundation.interaction.MutableInteractionSource
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -38,12 +44,18 @@ internal fun AppMaterial3IconButton(
     val resolvedInteractionSource = interactionSource ?: remember { MutableInteractionSource() }
     val glassSurfaceProvided = LocalAppIconButtonGlassSurfaceProvided.current
 <<<<<<< HEAD
+<<<<<<< HEAD
     val nativeShape = if (glassSurfaceProvided) CircleShape else when (variant) {
 =======
     val nativeShape = if (glassSurfaceProvided) {
         if (LocalAppThemeConfig.current.liquidGlassEnabled) GlassCapsuleShape else CircleShape
     } else when (variant) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val nativeShape = if (glassSurfaceProvided) {
+        if (LocalAppThemeConfig.current.liquidGlassEnabled) GlassCapsuleShape else CircleShape
+    } else when (variant) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         AppIconButtonVariant.Standard -> IconButtonDefaults.standardShape
         AppIconButtonVariant.Filled -> IconButtonDefaults.filledShape
     }

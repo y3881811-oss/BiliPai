@@ -6,6 +6,7 @@ import androidx.compose.animation.core.Animatable
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.animation.core.AnimationVector1D
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -21,6 +22,9 @@ import androidx.compose.animation.core.AnimationVector1D
 =======
 import androidx.compose.animation.core.AnimationVector1D
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.animation.core.AnimationVector1D
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
@@ -53,6 +57,7 @@ internal fun rememberVideoDetailInlineExpandedHeight(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     windowWidth: Dp = Dp.Unspecified,
     windowHeight: Dp = Dp.Unspecified,
@@ -73,10 +78,15 @@ internal fun rememberVideoDetailInlineExpandedHeight(
     windowWidth: Dp = Dp.Unspecified,
     windowHeight: Dp = Dp.Unspecified,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    windowWidth: Dp = Dp.Unspecified,
+    windowHeight: Dp = Dp.Unspecified,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): State<Dp> {
     val reducedMotion = rememberSystemReduceMotion()
     val animate = animationEnabled && LocalComponentMotionEnabled.current && !reducedMotion
     val immediateHeight = rememberUpdatedState(targetHeight)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -94,12 +104,15 @@ internal fun rememberVideoDetailInlineExpandedHeight(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val firstPlacement = remember(bvid) { booleanArrayOf(true) }
     androidx.compose.runtime.SideEffect { firstPlacement[0] = false }
     val height = remember(bvid, windowWidth, windowHeight) {
         val usePreview = animate && firstPlacement[0]
         Animatable(
             initialValue = if (usePreview) defaultPreviewHeight ?: targetHeight else targetHeight,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -113,6 +126,8 @@ internal fun rememberVideoDetailInlineExpandedHeight(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             typeConverter = Dp.VectorConverter,
         )
     }
@@ -135,6 +150,7 @@ internal fun rememberVideoDetailFirstFrameReveal(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     entryCover: com.android.purebilibili.feature.video.VideoDetailEntryCover?,
     playerMediaReady: () -> Boolean,
@@ -155,6 +171,10 @@ internal fun rememberVideoDetailFirstFrameReveal(
     entryCover: com.android.purebilibili.feature.video.VideoDetailEntryCover?,
     playerMediaReady: () -> Boolean,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    entryCover: com.android.purebilibili.feature.video.VideoDetailEntryCover?,
+    playerMediaReady: () -> Boolean,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     enabled: Boolean,
 ): State<Float> {
     val reduceMotion = rememberSystemReduceMotion()
@@ -162,6 +182,7 @@ internal fun rememberVideoDetailFirstFrameReveal(
         // Reused/live players already showing a frame must never acquire a new cover.
         Animatable(if (hasRenderedFirstFrame) 1f else 0f)
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -194,6 +215,8 @@ internal fun rememberVideoDetailFirstFrameReveal(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val animate = enabled && LocalComponentMotionEnabled.current
     val latestFirstFrame = rememberUpdatedState(hasRenderedFirstFrame)
     // 一旦开始交接，后续的缓冲或换源不能把旧封面停在半透明状态。
@@ -211,6 +234,7 @@ internal fun rememberVideoDetailFirstFrameReveal(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -220,10 +244,13 @@ internal fun rememberVideoDetailFirstFrameReveal(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     return reveal.asState()
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -238,6 +265,8 @@ internal fun rememberVideoDetailFirstFrameReveal(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 解码回调可能早于播放器封面或输出面的实际绘制，等下层可见再开始淡出。 */
 internal suspend fun revealVideoDetailFirstFrame(
     reveal: Animatable<Float, AnimationVector1D>,
@@ -259,6 +288,7 @@ internal suspend fun revealVideoDetailFirstFrame(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -268,6 +298,8 @@ internal suspend fun revealVideoDetailFirstFrame(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * Call inside the success-content identity. Decide once on mounting: early/cached content
  * continues to use the root morph; only content arriving after landing gets this fade.
@@ -282,6 +314,7 @@ internal fun rememberVideoDetailLateContentReveal(
     contentVisible: Boolean = true,
 ): State<Float> {
     val reduceMotion = rememberSystemReduceMotion()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -307,6 +340,8 @@ internal fun rememberVideoDetailLateContentReveal(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val componentMotionEnabled = LocalComponentMotionEnabled.current
     val reveal = remember {
         Animatable(if ((!animateOnMount || !componentMotionEnabled) && contentVisible) 1f else 0f)
@@ -329,6 +364,7 @@ internal fun rememberVideoDetailLateContentReveal(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -338,6 +374,8 @@ internal fun rememberVideoDetailLateContentReveal(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
     return reveal.asState()

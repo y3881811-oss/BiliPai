@@ -1,5 +1,9 @@
 package com.android.purebilibili.feature.live
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.util.toUserFriendlyMessage
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.android.purebilibili.core.network.NetworkModule
@@ -100,7 +104,11 @@ internal class LiveMatchViewModel : ViewModel() {
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
+<<<<<<< HEAD
                 mutableState.update { it.copy(seasonsLoading = false, seasonsError = error.message ?: localizedString(R.string.w12_match_seasons_load_failed, "赛季列表加载失败")) }
+=======
+                mutableState.update { it.copy(seasonsLoading = false, seasonsError = error.toUserFriendlyMessage(localizedString(R.string.w12_match_seasons_load_failed, "赛季列表加载失败"))) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
@@ -117,7 +125,11 @@ internal class LiveMatchViewModel : ViewModel() {
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
+<<<<<<< HEAD
                 mutableState.update { it.copy(gamesError = error.message ?: localizedString(R.string.w12_match_games_load_failed, "分类加载失败")) }
+=======
+                mutableState.update { it.copy(gamesError = error.toUserFriendlyMessage(localizedString(R.string.w12_match_games_load_failed, "分类加载失败"))) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
@@ -160,7 +172,11 @@ internal class LiveMatchViewModel : ViewModel() {
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
+<<<<<<< HEAD
                 mutableState.update { it.copy(loading = false, loadingMore = false, error = error.message ?: localizedString(R.string.w12_match_schedule_load_failed, "赛程加载失败")) }
+=======
+                mutableState.update { it.copy(loading = false, loadingMore = false, error = error.toUserFriendlyMessage(localizedString(R.string.w12_match_schedule_load_failed, "赛程加载失败"))) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }

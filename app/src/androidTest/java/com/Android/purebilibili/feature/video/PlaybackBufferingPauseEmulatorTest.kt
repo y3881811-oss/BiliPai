@@ -50,6 +50,7 @@ class PlaybackBufferingPauseEmulatorTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             applyPlaybackButtonUserAction(it, isShowingPauseIcon = false)
             assertFalse(it.playWhenReady)
             applyPlaybackButtonUserAction(it, isShowingPauseIcon = true)
@@ -62,11 +63,14 @@ class PlaybackBufferingPauseEmulatorTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             applyPlaybackButtonUserAction(it)
             assertFalse(it.playWhenReady)
             applyPlaybackButtonUserAction(it)
             assertTrue(it.playWhenReady)
             applyPlaybackButtonUserAction(it)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -77,6 +81,8 @@ class PlaybackBufferingPauseEmulatorTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         assertBufferingCanBePaused(false, ::togglePlayerPlaybackFromUserAction)
         assertBufferingCanBePaused(false) { it.handleAudioModePlayPause() }

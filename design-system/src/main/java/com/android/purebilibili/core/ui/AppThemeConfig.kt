@@ -56,6 +56,7 @@ data class AppThemeConfig(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val skeletonBreathingEnabled: Boolean = false,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -74,6 +75,9 @@ data class AppThemeConfig(
 =======
     val skeletonBreathingEnabled: Boolean = false,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val skeletonBreathingEnabled: Boolean = false,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 fun isMiuixNonGlassEnabled(uiStyle: AppUiStyle, liquidGlassEnabled: Boolean): Boolean =

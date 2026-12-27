@@ -3,9 +3,13 @@ package com.android.purebilibili.navigation
 import android.app.Application
 import androidx.compose.runtime.Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.CompositionLocalProvider
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.runtime.CompositionLocalProvider
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.remember
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.android.purebilibili.feature.settings.AppearanceSettingsScreen
@@ -15,9 +19,13 @@ import com.android.purebilibili.feature.settings.SettingsViewModel
 import com.android.purebilibili.feature.settings.resolveSettingsCategoryNavKey
 import com.android.purebilibili.feature.settings.resolveSettingsSearchNavigation
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.settings.screen.LocalSettingsRootCategorySelect
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.feature.settings.screen.LocalSettingsRootCategorySelect
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.settings.screen.SettingsCategoryScreen
 import com.android.purebilibili.feature.settings.screen.SettingsSearchScreen
 import com.android.purebilibili.feature.settings.screen.SettingsTabletNavEntryShell
@@ -28,9 +36,13 @@ import com.android.purebilibili.feature.settings.webdav.WebDavBackupViewModelFac
 import com.android.purebilibili.navigation3.BiliPaiNavEntryContentRole
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.navigation3.pushOrReplaceSettingsRootDestinationNavKey
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.navigation3.pushOrReplaceSettingsRootDestinationNavKey
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import dev.chrisbanes.haze.HazeState
 
 /**
@@ -52,8 +64,11 @@ internal fun RenderAppSettingsNavigationDestination(
     onNavigateToVideo: (String, Long, String) -> Unit,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     when (role) {
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     CompositionLocalProvider(
         LocalSettingsRootCategorySelect provides { category ->
             onReplaceBackStack(
@@ -65,7 +80,10 @@ internal fun RenderAppSettingsNavigationDestination(
         },
     ) {
         when (role) {
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         BiliPaiNavEntryContentRole.ONBOARDING -> {
             com.android.purebilibili.feature.onboarding.OnboardingScreen(
                 onBack = onSystemBack,
@@ -77,7 +95,10 @@ internal fun RenderAppSettingsNavigationDestination(
                 onSystemBack = onSystemBack,
                 onPushKey = onPushKey,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 defaultTabletDetailContent = {
                     AppearanceSettingsScreen(
                         viewModel = settingsViewModelProvider(),
@@ -86,7 +107,10 @@ internal fun RenderAppSettingsNavigationDestination(
                         onNavigateToThemeSkins = { onPushKey(BiliPaiNavKey.ThemeSkins) },
                     )
                 },
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ) {
                 SettingsScreen(
                     viewModel = settingsViewModelProvider(),
@@ -192,11 +216,14 @@ internal fun RenderAppSettingsNavigationDestination(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         BiliPaiNavEntryContentRole.SETTINGS_ASSISTANT -> {
             SettingsTabletNavEntryShell(key, onSystemBack, onPushKey) {
                 com.android.purebilibili.feature.settings.SettingsAssistantScreen(
@@ -208,11 +235,14 @@ internal fun RenderAppSettingsNavigationDestination(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         BiliPaiNavEntryContentRole.SETTINGS_SEARCH -> {
             SettingsTabletNavEntryShell(
                 key = key,
@@ -254,9 +284,13 @@ internal fun RenderAppSettingsNavigationDestination(
                     onBack = onSystemBack,
                     onNavigateToIconSettings = { onPushKey(BiliPaiNavKey.IconSettings) },
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     onNavigateToThemeSkins = { onPushKey(BiliPaiNavKey.ThemeSkins) },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    onNavigateToThemeSkins = { onPushKey(BiliPaiNavKey.ThemeSkins) },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
             }
         }
@@ -285,7 +319,10 @@ internal fun RenderAppSettingsNavigationDestination(
             }
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         BiliPaiNavEntryContentRole.THEME_SKINS -> {
             SettingsTabletNavEntryShell(
                 key = key,
@@ -298,7 +335,10 @@ internal fun RenderAppSettingsNavigationDestination(
                 )
             }
         }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         BiliPaiNavEntryContentRole.ANIMATION_SETTINGS -> {
             SettingsTabletNavEntryShell(
                 key = key,
@@ -550,7 +590,11 @@ internal fun RenderAppSettingsNavigationDestination(
         else -> Unit
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

@@ -558,7 +558,10 @@ class ImagePreviewTransitionPolicyTest {
         assertTrue(swiping.translateYDp > 0f)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun resolveImagePreviewVerticalDismissDecision_supportsFastFlickAndReverseSnapBack() {
@@ -612,5 +615,8 @@ class ImagePreviewTransitionPolicyTest {
         assertTrue(diagonal < yOnly, "diagonal fling toward source should carry faster return velocity: $diagonal vs $yOnly")
         assertTrue(diagonal <= 0f)
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

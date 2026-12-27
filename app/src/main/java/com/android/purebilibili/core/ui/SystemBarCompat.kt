@@ -8,9 +8,13 @@ import android.os.Build
 import android.view.WindowManager
 import android.view.Window
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.activity.SystemBarStyle
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.activity.SystemBarStyle
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.compositionLocalOf
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -18,7 +22,10 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveEdgeToEdgeSystemBarStyle(useDarkTheme: Boolean): SystemBarStyle {
     return if (useDarkTheme) {
         SystemBarStyle.dark(Color.TRANSPARENT)
@@ -27,7 +34,10 @@ internal fun resolveEdgeToEdgeSystemBarStyle(useDarkTheme: Boolean): SystemBarSt
     }
 }
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal val LocalHideGlobalStatusBar = compositionLocalOf { false }
 
 internal fun applyGlobalStatusBarPolicy(

@@ -6,6 +6,7 @@ package com.android.purebilibili.feature.download
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.network.buildAppDns
 =======
 import com.android.purebilibili.core.network.NetworkModule
@@ -37,6 +38,11 @@ import com.android.purebilibili.core.network.NetworkModule
 import com.android.purebilibili.core.network.buildAppDns
 import com.android.purebilibili.core.store.NetworkProxyStore
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.network.NetworkModule
+import com.android.purebilibili.core.network.buildAppDns
+import com.android.purebilibili.core.store.NetworkProxyStore
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.store.AccountSessionIdentity
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.store.TokenManager
@@ -128,6 +134,7 @@ object DownloadManager {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .protocols(com.android.purebilibili.core.network.NetworkModule.resolveSharedNetworkProtocols())
 =======
             .proxySelector(NetworkModule.buildAppProxySelector())
@@ -153,6 +160,10 @@ object DownloadManager {
             .proxySelector(NetworkModule.buildAppProxySelector())
             .protocols(NetworkModule.resolveSharedNetworkProtocols())
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            .proxySelector(NetworkModule.buildAppProxySelector())
+            .protocols(NetworkModule.resolveSharedNetworkProtocols())
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .followRedirects(true)
             .addNetworkInterceptor { chain ->
                 val request = chain.request()
@@ -160,6 +171,7 @@ object DownloadManager {
                 chain.proceed(if (acceptsAccountCookie) request else request.newBuilder().removeHeader("Cookie").build())
             }
             .build()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -180,6 +192,8 @@ object DownloadManager {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .also { NetworkModule.registerIdleConnectionPool(it.connectionPool) }
     }
 
@@ -201,6 +215,7 @@ object DownloadManager {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -212,6 +227,8 @@ object DownloadManager {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     
     private val initializationMutex = Mutex()
     private val initializationReady = CompletableDeferred<Unit>()
@@ -1502,6 +1519,7 @@ object DownloadManager {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val response = client.newCall(request).execute()
         if (!response.isSuccessful) {
             throw Exception("HTTP ${response.code}")
@@ -1541,6 +1559,11 @@ object DownloadManager {
             if (!response.isSuccessful) throw java.io.IOException("HTTP ${response.code}")
             FileOutputStream(file).use { output -> response.body.byteStream().copyTo(output) }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        client.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) throw java.io.IOException("HTTP ${response.code}")
+            FileOutputStream(file).use { output -> response.body.byteStream().copyTo(output) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
     

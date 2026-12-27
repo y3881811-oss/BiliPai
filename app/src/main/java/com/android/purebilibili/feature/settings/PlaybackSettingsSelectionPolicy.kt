@@ -6,6 +6,7 @@ package com.android.purebilibili.feature.settings
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.AppOrientationPolicy
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -24,10 +25,14 @@ import com.android.purebilibili.core.store.AppOrientationPolicy
 =======
 import com.android.purebilibili.core.store.AppOrientationPolicy
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.store.AppOrientationPolicy
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.store.FullscreenAspectRatio
 import com.android.purebilibili.core.store.FullscreenMode
 import com.android.purebilibili.core.store.player.DEFAULT_AUDIO_QUALITY_FOLLOW_LAST
 import com.android.purebilibili.core.store.HomeFeedCardWidthPreset
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -44,11 +49,14 @@ import com.android.purebilibili.core.store.PortraitPlayerCollapseMode
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.store.TabletCommentPanelWidthPreset
 import com.android.purebilibili.core.store.TabletSecondaryDefaultTab
 import com.android.purebilibili.core.ui.components.AppSegmentOption
 import com.android.purebilibili.core.ui.components.AppTagChipSize
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -66,11 +74,14 @@ import com.android.purebilibili.core.ui.components.AppTagChipSize
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.util.AppDisplayContext
 import com.android.purebilibili.core.util.AppFoldPosture
 import com.android.purebilibili.core.util.resolveEffectiveAutoRotateSensorEnabled
 import com.android.purebilibili.core.util.resolveEffectiveHorizontalAdaptationEnabled
 import com.android.purebilibili.core.util.shouldUsePhonePlayerOrientation
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -87,6 +98,8 @@ import com.android.purebilibili.core.util.shouldUsePhonePlayerOrientation
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.screenshot.AppScreenshotCaptureMode
 import com.android.purebilibili.feature.screenshot.AppScreenshotGestureMode
 import com.android.purebilibili.R
@@ -223,6 +236,7 @@ internal fun resolveFullscreenAspectRatioSegmentOptions(): List<AppSegmentOption
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal fun resolvePortraitPlayerCollapseModeSegmentOptions(): List<AppSegmentOption<PortraitPlayerCollapseMode>> {
     return listOf(
         AppSegmentOption(PortraitPlayerCollapseMode.OFF, localizedString(R.string.w15_off, "关闭")),
@@ -243,6 +257,8 @@ internal fun resolvePortraitPlayerCollapseModeSegmentOptions(): List<AppSegmentO
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveHomeFeedCardWidthPresetSegmentOptions(): List<AppSegmentOption<HomeFeedCardWidthPreset>> {
     return listOf(
         AppSegmentOption(HomeFeedCardWidthPreset.AUTO, localizedString(R.string.w12_auto, "自动")),
@@ -296,6 +312,7 @@ internal fun resolveAppScreenshotCaptureModeSegmentOptions(): List<AppSegmentOpt
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -307,6 +324,8 @@ internal fun resolveAppScreenshotCaptureModeSegmentOptions(): List<AppSegmentOpt
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal enum class PlaybackOrientationDisableReason {
     NONE,
@@ -392,6 +411,7 @@ internal fun resolvePlaybackOrientationSettingsState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -403,3 +423,5 @@ internal fun resolvePlaybackOrientationSettingsState(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

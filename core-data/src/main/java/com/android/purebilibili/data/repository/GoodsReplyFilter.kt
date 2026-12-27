@@ -8,6 +8,7 @@ import com.android.purebilibili.data.model.response.ReplyItem
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.model.response.ReplyMember
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -23,6 +24,9 @@ import com.android.purebilibili.data.model.response.ReplyMember
 =======
 import com.android.purebilibili.data.model.response.ReplyMember
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.data.model.response.ReplyMember
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.serialization.json.contentOrNull
 import com.android.purebilibili.core.store.ContentFilterRules
 import com.android.purebilibili.core.store.ContentFilterScope
@@ -61,6 +65,7 @@ class ReplyContentFilter(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ) {
     private val historySession = TokenManager.accountIdentity.value
 <<<<<<< HEAD
@@ -79,6 +84,8 @@ class ReplyContentFilter(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val runDualEngineAiBlocking: Boolean = false,
 ) {
     private val historySession = TokenManager.accountIdentity.value
@@ -105,11 +112,14 @@ class ReplyContentFilter(
     private val aiAuthors = if (aiFilterEnabled && !dualEngineEnabled) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         detector.detectAuthors(evidence, exemptAiAuthors)
     } else {
         detector.clear()
@@ -140,6 +150,7 @@ class ReplyContentFilter(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val hardReason = when {
 =======
 =======
@@ -150,6 +161,8 @@ class ReplyContentFilter(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val mid = reply.authorMid()
         val nickname = reply.member.uname.takeUnless { mid <= 0L && it == unknownNickname }.orEmpty()
         val hardReason = when {
@@ -157,6 +170,7 @@ class ReplyContentFilter(
                 (rules.commentBlockRules.enabled && rules.commentBlockRules.pureEmotionOnly &&
                     reply.content.isPureEmoteComment()) ->
                 ContentFilterReason.LOCAL_COMMENT_RULE
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -170,6 +184,8 @@ class ReplyContentFilter(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             rules.blocksUser(reply.member.mid.toLongOrNull() ?: 0L) -> ContentFilterReason.BLOCKED_USER
             rules.blocksText(reply.content.message, ContentFilterScope.COMMENT) -> ContentFilterReason.KEYWORD
             rules.blockGoodsReplies && !isThreadRoot && isGoodsReply(reply) -> ContentFilterReason.GOODS
@@ -177,6 +193,7 @@ class ReplyContentFilter(
         }
         if (hardReason != null) {
             record(reply, hardReason)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -195,6 +212,8 @@ class ReplyContentFilter(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             return if (hardReason == ContentFilterReason.LOCAL_COMMENT_RULE && keepThreadContext) {
                 ReplyItem(
                     rpid = reply.rpid,
@@ -215,6 +234,7 @@ class ReplyContentFilter(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -224,10 +244,13 @@ class ReplyContentFilter(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val aiEligible = aiFilterEnabled && mid !in exemptAiAuthors
         val aiManualMatch = aiEligible && mid in rules.aiReplyConfirmedMids
         // 从已投影的预览进入楼中楼时，手动标记仍以当前设置为准。
         val inheritedAiMatch = reply.aiBotFolded && !reply.aiManuallyFolded
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -243,6 +266,8 @@ class ReplyContentFilter(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val dualEngineMatch = dualEngineEnabled && reply.rpid in dualEngineHits
         val heuristicMatch = !dualEngineEnabled && mid in aiAuthors
         val isAiBot = aiEligible && (aiManualMatch || dualEngineMatch || heuristicMatch || inheritedAiMatch)
@@ -260,17 +285,21 @@ class ReplyContentFilter(
             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         if (isRepeated && (foldDetectedReplies || !keepThreadContext)) {
             if (!isAiBot) record(reply, ContentFilterReason.REPEATED_REPLY)
             if (!foldDetectedReplies) return null
         }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -284,6 +313,9 @@ class ReplyContentFilter(
 =======
         val aiFolded = !hideAiDirectly && foldAiReplies && isAiBot
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val aiFolded = !hideAiDirectly && foldAiReplies && isAiBot
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val aiManuallyFolded = aiFolded && aiManualMatch
         val repeatedFolded = foldDetectedReplies && isRepeated
         val children = reply.replies?.let(::filter)
@@ -350,6 +382,7 @@ internal suspend fun filterCommentRepliesIfEnabled(data: ReplyData): ReplyData {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val rules = ContentFilterRules.snapshot(context)
     return withContext(Dispatchers.Default) {
         val active = rules.blockGoodsReplies || rules.blockedMids.isNotEmpty() || rules.hideAiReplies ||
@@ -378,6 +411,11 @@ internal suspend fun filterCommentRepliesIfEnabled(data: ReplyData): ReplyData {
     return withContext(Dispatchers.Default) {
         val active = rules.commentBlockRules.active || rules.blockGoodsReplies || rules.blockedMids.isNotEmpty() || rules.hideAiReplies ||
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val rules = ContentFilterRules.commentSnapshot(context)
+    return withContext(Dispatchers.Default) {
+        val active = rules.commentBlockRules.active || rules.blockGoodsReplies || rules.blockedMids.isNotEmpty() || rules.hideAiReplies ||
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             (rules.keywordFilteringEnabled && (rules.filterRepeatedReplies ||
                 (ContentFilterScope.COMMENT in rules.scopes && rules.keywords.isNotEmpty())))
         if (!active) return@withContext data
@@ -385,6 +423,7 @@ internal suspend fun filterCommentRepliesIfEnabled(data: ReplyData): ReplyData {
             data.replies.orEmpty().asSequence() + data.hots.orEmpty().asSequence() +
             data.collectTopReplies().asSequence()
         val filter = ReplyContentFilter(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -404,6 +443,11 @@ internal suspend fun filterCommentRepliesIfEnabled(data: ReplyData): ReplyData {
             foldAiReplies = rules.aiReplyDisplayMode == com.android.purebilibili.core.store.AiReplyDisplayMode.FOLD,
             runDualEngineAiBlocking = true,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            rules, evidence, upMid = data.upper?.mid ?: 0L, recordHits = true,
+            foldAiReplies = rules.aiReplyDisplayMode == com.android.purebilibili.core.store.AiReplyDisplayMode.FOLD,
+            runDualEngineAiBlocking = true,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
         data.copy(
             replies = data.replies?.let(filter::filter),

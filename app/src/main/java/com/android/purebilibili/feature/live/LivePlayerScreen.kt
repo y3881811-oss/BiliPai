@@ -18,6 +18,7 @@ import com.android.purebilibili.core.player.withAppVideoDecoderPreference
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.state.applyAppPlaybackDefaults
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -43,6 +44,10 @@ import com.android.purebilibili.feature.video.state.applyAppPlaybackDefaults
 import com.android.purebilibili.feature.video.state.applyAppPlaybackDefaults
 
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.feature.video.state.applyAppPlaybackDefaults
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.appGlassMenuSource
 import com.android.purebilibili.core.ui.AppContentColors
 
@@ -51,6 +56,7 @@ import androidx.compose.ui.graphics.Color
 import com.android.purebilibili.core.ui.components.AppDurationPicker
 import com.android.purebilibili.core.ui.components.AppFilterChip
 import com.android.purebilibili.feature.video.ui.components.resolvePlayerSleepTimerPresets
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -69,6 +75,8 @@ import com.android.purebilibili.core.theme.resolveAccessibleContainerColors
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -87,6 +95,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.annotation.OptIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -124,12 +133,18 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.*
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.*
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import com.android.purebilibili.core.ui.components.appVerticalScroll as verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ForwardToInbox
 import androidx.compose.material.icons.filled.MoreVert
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -148,11 +163,14 @@ import androidx.compose.material.icons.outlined.Check
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Devices
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.OpenInBrowser
 import androidx.compose.material.icons.outlined.Share
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -169,6 +187,8 @@ import androidx.compose.material.icons.outlined.Refresh
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.AppIcon
 import androidx.compose.material3.MaterialTheme
 import com.android.purebilibili.core.ui.components.AppSlider
@@ -185,6 +205,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.graphicsLayer
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -211,6 +232,8 @@ import androidx.compose.ui.input.key.onKeyEvent
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -225,6 +248,7 @@ import androidx.compose.ui.layout.positionInRoot
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -234,10 +258,13 @@ import androidx.compose.ui.layout.positionInRoot
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -255,10 +282,14 @@ import androidx.compose.ui.unit.sp
 =======
 import androidx.compose.ui.zIndex
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.zIndex
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewmodel.compose.viewModel
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -276,12 +307,15 @@ import androidx.media3.common.C
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionParameters
 import com.android.purebilibili.feature.video.danmaku.rememberPlayerDanmakuTargetFrameRateHz
 import com.android.purebilibili.feature.video.danmaku.shouldUseIndependentDanmakuSurface
 import com.android.purebilibili.core.ui.LocalVisualWorkAllowed
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -302,6 +336,9 @@ import com.android.purebilibili.core.ui.shouldKeepPlayerDanmakuWorkForReturn
 =======
 import com.android.purebilibili.core.ui.shouldKeepPlayerDanmakuWorkForReturn
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.shouldKeepPlayerDanmakuWorkForReturn
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.shouldRunVisualWork
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.okhttp.OkHttpDataSource
@@ -322,6 +359,7 @@ import com.android.purebilibili.core.store.SettingsManager
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.store.resolveDanmakuSettingsScope
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -333,11 +371,14 @@ import com.android.purebilibili.core.store.resolveDanmakuSettingsScope
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.util.LocalWindowSizeClass
 import com.android.purebilibili.core.util.AppFoldPosture
 import com.android.purebilibili.core.util.tabletopUpperViewportLayout
 import com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo
 import com.android.purebilibili.core.util.applyPlayerRequestedOrientation
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -363,6 +404,8 @@ import com.android.purebilibili.feature.live.components.LivePlayerControls
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.data.repository.LiveRedPocketInfo
 import com.android.purebilibili.feature.video.screen.findActivity
 import com.android.purebilibili.feature.live.components.LiveChatInputBar
@@ -371,6 +414,7 @@ import com.android.purebilibili.feature.live.components.LiveContributionRankShee
 import com.android.purebilibili.feature.live.components.LiveDmBlockSheet
 import com.android.purebilibili.feature.live.components.LiveEmoticonPanel
 import com.android.purebilibili.feature.live.components.LivePlayerSubtitle
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -384,10 +428,13 @@ import com.android.purebilibili.feature.live.components.LivePlayerSubtitle
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.live.components.LiveReportDialog
 import com.android.purebilibili.feature.live.components.LiveSendDanmakuSheet
 import com.android.purebilibili.feature.live.components.LiveStreamSourceSheet
 import com.android.purebilibili.feature.live.components.LiveSuperChatSection
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -404,12 +451,15 @@ import com.android.purebilibili.feature.live.components.LiveVotePanel
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.live.components.LiveSuperChatFlashOverlay
 import com.android.purebilibili.feature.live.components.LiveSuperChatStrip
 import com.android.purebilibili.feature.live.components.LocalLiveSuperChatSelectionActions
 import com.android.purebilibili.feature.live.components.LiveShareToMessageSheet
 import com.android.purebilibili.core.ui.components.AppSegmentOption
 import com.android.purebilibili.core.ui.components.AppThemeAdaptiveTabRow
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -427,6 +477,8 @@ import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.video.player.MiniPlayerManager
 import com.android.purebilibili.feature.video.player.shouldContinuePlaybackDuringPause
 import com.android.purebilibili.feature.video.state.isPlaybackActiveForLifecycle
@@ -440,6 +492,7 @@ import com.android.purebilibili.feature.video.ui.components.VideoAspectRatio
 import com.android.purebilibili.feature.video.player.PlayerKeyAction
 import com.android.purebilibili.feature.video.player.resolvePlayerKeyAction
 import com.android.purebilibili.feature.video.ui.components.createVideoPlayerView
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -477,6 +530,8 @@ import com.android.purebilibili.core.ui.rememberAppAnalyticsIcon
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.video.ui.section.BasicDesktopPlayerContextMenu
 import com.android.purebilibili.feature.video.ui.section.rememberVideoPlayerDesktopPointerState
 import com.android.purebilibili.feature.video.ui.section.withBasicDesktopPlayerPointerInteractions
@@ -485,6 +540,7 @@ import com.android.purebilibili.feature.video.ui.section.PlayerPageBackdropCaptu
 import com.android.purebilibili.feature.video.ui.section.PlayerSurfaceGlassLayer
 import com.android.purebilibili.feature.video.ui.section.playerOutputViewport
 import androidx.compose.animation.ExperimentalSharedTransitionApi
+<<<<<<< HEAD
 <<<<<<< HEAD
 import com.android.purebilibili.core.ui.LocalSharedTransitionScope
 import com.android.purebilibili.core.ui.LocalAnimatedVisibilityScope
@@ -501,12 +557,17 @@ import com.android.purebilibili.core.ui.rememberAppBackIcon
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import com.android.purebilibili.core.ui.LocalSharedTransitionScope
 import com.android.purebilibili.core.ui.LocalAnimatedVisibilityScope
 import com.android.purebilibili.core.ui.rememberAppBackIcon
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.AppSpacingTokens
 import com.android.purebilibili.core.theme.AppUiStyle
@@ -514,6 +575,7 @@ import com.android.purebilibili.core.theme.LocalAppUiStyle
 import com.android.purebilibili.core.ui.AppIconStyle
 import com.android.purebilibili.core.ui.LocalAppIconStyle
 import com.android.purebilibili.core.ui.AppSurfaceTokens
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -531,11 +593,14 @@ import com.android.purebilibili.core.ui.motion.rememberSystemReduceMotion
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.ContainerLevel
 import com.android.purebilibili.core.ui.components.AppButton
 import com.android.purebilibili.core.ui.components.AppIconButton
 import com.android.purebilibili.core.ui.components.AppWindowAction
 import com.android.purebilibili.core.ui.components.AppWindowActionMenu
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -559,6 +624,8 @@ import kotlinx.coroutines.sync.withLock
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.AppSurface
 import com.android.purebilibili.core.ui.components.AppSwitch
 import com.android.purebilibili.core.ui.components.AppTextButton
@@ -571,6 +638,7 @@ import kotlinx.coroutines.launch
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -580,6 +648,8 @@ import kotlinx.coroutines.launch
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlin.math.roundToInt
 import androidx.lifecycle.compose.currentStateAsState
 import com.android.purebilibili.feature.video.playback.session.PlaybackWindowLifecycle
@@ -590,6 +660,7 @@ import com.android.purebilibili.core.util.localizedString
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -604,6 +675,8 @@ import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 private const val TAG = "LivePlayerScreen"
 
@@ -680,6 +753,7 @@ private fun LiveRoomScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val sharedTextureSurfaceVisible =
         com.android.purebilibili.navigation3.LocalNavigationSharedTextureSurfaceVisible.current
@@ -700,6 +774,10 @@ private fun LiveRoomScreen(
     val sharedTextureSurfaceVisible =
         com.android.purebilibili.navigation3.LocalNavigationSharedTextureSurfaceVisible.current
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val sharedTextureSurfaceVisible =
+        com.android.purebilibili.navigation3.LocalNavigationSharedTextureSurfaceVisible.current
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val bilibiliRoomId = roomId.toLongOrNull() ?: 0L
     val context = LocalContext.current
     val activity = remember(context) { context.findActivity() }
@@ -728,6 +806,7 @@ private fun LiveRoomScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val liveKeyboardFocusRequester = remember { FocusRequester() }
 
 =======
@@ -740,6 +819,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // Shared Element Transition Scopes
     val sharedTransitionScope = LocalSharedTransitionScope.current
     val animatedVisibilityScope = LocalAnimatedVisibilityScope.current
@@ -747,6 +828,7 @@ private fun LiveRoomScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val roomAccount by com.android.purebilibili.core.store.TokenManager.accountIdentity.collectAsStateWithLifecycle()
     val canInteractWithRoom = (roomAccount.mid ?: 0L) > 0L
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -789,11 +871,14 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val roomColorTokens = resolveLiveBiliPaiRoomColorTokens()
 
     val panels = key(roomId, siteId, roomAccount) { rememberLiveRoomPanels() }
     val liveDanmakuSettingsSource = com.android.purebilibili.core.ui.components.rememberAppGlassMenuSource()
     val liveInteractionWindowSource = com.android.purebilibili.core.ui.components.rememberAppGlassMenuSource()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -807,11 +892,14 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun openDanmakuInput(showEmoticons: Boolean = false) {
         if (siteId == "bilibili" && !canInteractWithRoom) {
             showLiveFeedback(context.getString(R.string.sm_live_not_logged_in))
             return
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -847,10 +935,16 @@ private fun LiveRoomScreen(
         panels.showSendDanmakuSheet = true
     }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        panels.showEmoticonSheet = showEmoticons
+        panels.showSendDanmakuSheet = true
+    }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var fullscreenRequested by rememberSaveable { mutableStateOf(startFullscreen) }
     var manualFullscreenRequested by rememberSaveable { mutableStateOf(startFullscreen) }
     var manualPortraitHoldActive by rememberSaveable { mutableStateOf(false) }
     var retainLandscapeFullscreen by rememberSaveable(roomId, siteId) { mutableStateOf(false) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -901,6 +995,11 @@ private fun LiveRoomScreen(
     val playback = remember(roomId, siteId) { LivePlaybackSignals() }
     val chatState = key(roomId, siteId) { rememberLiveChatState() }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val controls = rememberLiveRoomControlState(roomId, siteId)
+    val playback = remember(roomId, siteId) { LivePlaybackSignals() }
+    val chatState = key(roomId, siteId) { rememberLiveChatState() }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val isPipRequestedState = remember { mutableStateOf(false) }
     var isPipRequested by isPipRequestedState
     val resumePlaybackOnForegroundState = remember { mutableStateOf(false) }
@@ -908,6 +1007,7 @@ private fun LiveRoomScreen(
     val playerViewRefState = remember { mutableStateOf<PlayerView?>(null) }
     var playerViewRef by playerViewRefState
     var trackSelectionBeforeAudioOnly by remember { mutableStateOf<TrackSelectionParameters?>(null) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -943,6 +1043,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var shutdownAtMillis by rememberSaveable(roomId, siteId) { mutableStateOf<Long?>(null) }
     var shutdownMinutes by rememberSaveable(roomId, siteId) { mutableStateOf<Int?>(null) }
     var shutdownExitsApp by rememberSaveable(roomId, siteId) { mutableStateOf(false) }
@@ -968,15 +1070,21 @@ private fun LiveRoomScreen(
     val roomInfo = successState?.roomInfo ?: RoomInfo()
     val anchorInfo = successState?.anchorInfo ?: AnchorInfo()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     var medalRefreshTrigger by remember(roomId, siteId, roomAccount) { mutableIntStateOf(0) }
     var liveLikeBurstCount by remember(roomId, siteId, roomAccount) { mutableIntStateOf(0) }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    var medalRefreshTrigger by remember(roomId, siteId, roomAccount) { mutableIntStateOf(0) }
+    var liveLikeBurstCount by remember(roomId, siteId, roomAccount) { mutableIntStateOf(0) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val medalContent = key(roomId, siteId, roomAccount, anchorInfo.uid) {
         if (siteId == "bilibili" && canInteractWithRoom && anchorInfo.uid > 0L) {
             rememberLiveRoomMedalControl(
                 userId = roomAccount.mid ?: 0L,
                 anchorId = anchorInfo.uid,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1000,11 +1108,17 @@ private fun LiveRoomScreen(
                 onUserClick = onUserClick,
                 refreshTrigger = medalRefreshTrigger,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                panelVisibleState = panels.medalVisible,
+                onUserClick = onUserClick,
+                refreshTrigger = medalRefreshTrigger,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         } else {
             null
         }
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1024,6 +1138,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val isPortraitLive = shouldPresentLiveAsPortrait(
         isPortraitStream = roomInfo.isPortrait,
         fullscreenRequested = fullscreenRequested,
@@ -1078,6 +1194,7 @@ private fun LiveRoomScreen(
         isPortraitLive = isPortraitLive,
         hasObstructingHinge = hingeAdaptiveInfo.shouldAvoidHinge,
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1178,6 +1295,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val liveVisualWorkActive = com.android.purebilibili.core.ui.rememberVisualWorkActive()
     val preferences = rememberLiveRoomPreferences(roomId, siteId, isLandscape, isFullscreen)
     LivePreferenceEffects(preferences, viewModel)
@@ -1185,6 +1304,7 @@ private fun LiveRoomScreen(
     fun toggleFullscreen() {
         val targetFullscreen = !fullscreenRequested
         if (!targetFullscreen) controls.interactionRequested = false
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1198,6 +1318,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         manualFullscreenRequested = targetFullscreen
         manualPortraitHoldActive = !targetFullscreen
         val orientationMode = resolveLiveRequestedOrientationMode(
@@ -1224,6 +1346,7 @@ private fun LiveRoomScreen(
         )
         fullscreenRequested = targetFullscreen
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1258,11 +1381,17 @@ private fun LiveRoomScreen(
     fun toggleLiveDanmaku() {
         val current = successState?.isDanmakuEnabled ?: preferences.enabled
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+
+    fun toggleLiveDanmaku() {
+        val current = successState?.isDanmakuEnabled ?: preferences.enabled
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val next = !current
         viewModel.setDanmakuEnabled(next)
         coroutineScope.launch { SettingsManager.setLiveDanmakuEnabled(context, next) }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1290,6 +1419,10 @@ private fun LiveRoomScreen(
     LaunchedEffect(roomId, preferences.enabled, successState?.playUrl) {
         if (successState != null) viewModel.setDanmakuEnabled(preferences.enabled)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    LaunchedEffect(roomId, preferences.enabled, successState?.playUrl) {
+        if (successState != null) viewModel.setDanmakuEnabled(preferences.enabled)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     fun exitLiveRoom() {
@@ -1338,6 +1471,7 @@ private fun LiveRoomScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (canInteractWithRoom) showBlockDialog = true
 =======
         if (canInteractWithRoom) panels.showBlockDialog = true
@@ -1354,6 +1488,9 @@ private fun LiveRoomScreen(
 =======
         if (canInteractWithRoom) panels.showBlockDialog = true
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        if (canInteractWithRoom) panels.showBlockDialog = true
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         else showLiveFeedback(context.getString(R.string.sm_live_not_logged_in))
     }
 
@@ -1367,6 +1504,7 @@ private fun LiveRoomScreen(
     }
 
     fun shareLiveToMessage() {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1388,6 +1526,9 @@ private fun LiveRoomScreen(
 =======
         panels.showShareMessageSheet = true
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        panels.showShareMessageSheet = true
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
 
@@ -1416,6 +1557,7 @@ private fun LiveRoomScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val sourceRatio = if (liveVideoSize.width > 0 && liveVideoSize.height > 0) {
                 liveVideoSize.width * liveVideoSize.pixelWidthHeightRatio / liveVideoSize.height
 =======
@@ -1438,6 +1580,10 @@ private fun LiveRoomScreen(
             val sourceRatio = if (playback.videoSize.width > 0 && playback.videoSize.height > 0) {
                 playback.videoSize.width * playback.videoSize.pixelWidthHeightRatio / playback.videoSize.height
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            val sourceRatio = if (playback.videoSize.width > 0 && playback.videoSize.height > 0) {
+                playback.videoSize.width * playback.videoSize.pixelWidthHeightRatio / playback.videoSize.height
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             } else if (isPortraitLive) 9f / 16f else 16f / 9f
             val pipRatio = sourceRatio.coerceIn(1f / 2.39f, 2.39f)
             val paramsBuilder = android.app.PictureInPictureParams.Builder()
@@ -1457,6 +1603,7 @@ private fun LiveRoomScreen(
     val likeBulletinController by rememberUpdatedState(
         LocalAppBulletinController.current.takeUnless { pipPresentation },
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1494,6 +1641,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     LiveRoomEventEffect(viewModel, panels, showLiveFeedback) { event ->
         likeBulletinController.showOrToast(
             context = context,
@@ -1502,6 +1651,7 @@ private fun LiveRoomScreen(
             compact = true,
             durationMs = 1_200L,
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1515,6 +1665,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     // 全屏返回先恢复直播间布局。
@@ -1530,6 +1682,7 @@ private fun LiveRoomScreen(
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1655,6 +1808,8 @@ private fun LiveRoomScreen(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val exoPlayer = rememberLivePlayer(roomId, miniPlayerManager)
     val backgroundSession = com.android.purebilibili.feature.video.player.rememberPlayerBackgroundPlaybackSession(exoPlayer, "live:$bilibiliRoomId")
     com.android.purebilibili.feature.video.screen.VideoDetailKeepScreenOnEffect(
@@ -1663,7 +1818,10 @@ private fun LiveRoomScreen(
         enabled = !isLiveAudioOnly,
     )
     val liveHdrSurfaceRequired = com.android.purebilibili.feature.video.ui.components.rememberVideoSurfaceHdrRequired(exoPlayer)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 横竖屏播放器共用玻璃采样；关闭玻璃后不改变原生控件布局。
     val liveGlassRuntimeSupported =
         com.android.purebilibili.core.ui.blur.shouldAllowHomeChromeLiquidGlass(android.os.Build.VERSION.SDK_INT) &&
@@ -1679,6 +1837,7 @@ private fun LiveRoomScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1688,6 +1847,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val liveHostLifecycleState by lifecycleOwner.lifecycle.currentStateAsState()
     LaunchedEffect(liveHostLifecycleState, pipPresentation, exoPlayer) {
         // 从系统小窗直接关闭时，页面已经暂停，需在窗口结束后重新应用后台播放开关。
@@ -1702,22 +1863,29 @@ private fun LiveRoomScreen(
     }
     val livePageActive = LocalVisualWorkAllowed.current
 <<<<<<< HEAD
+<<<<<<< HEAD
     val liveDanmakuInVisibleMultiWindow = shouldKeepLiveDanmakuActiveInMultiWindow(
         pageActive = livePageActive,
         lifecycleState = liveHostLifecycleState,
         inMultiWindowPlayback = rememberIsInMultiWindowPlaybackMode(),
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val liveInMultiWindowPlayback = rememberIsInMultiWindowPlaybackMode() ||
         (isLiveActivityInMultiWindowMode && !pipPresentation)
     val liveDanmakuInVisibleMultiWindow = shouldKeepLiveDanmakuActiveInMultiWindow(
         pageActive = livePageActive,
         lifecycleState = liveHostLifecycleState,
         inMultiWindowPlayback = liveInMultiWindowPlayback,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
     val liveChatWorkActive = liveVisualWorkActive || liveDanmakuInVisibleMultiWindow
     val landscapeInteractionAvailable = isLandscape &&
         (isFullscreen || liveLayoutMode == LiveRoomLayoutMode.LandscapeOverlay)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1738,6 +1906,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val landscapeInteractionVisible = controls.interactionRequested && landscapeInteractionAvailable &&
         liveChatWorkActive && !miniPlayerManager.isMiniMode && !pipPresentation &&
         controls.danmakuInteractive
@@ -1746,6 +1916,7 @@ private fun LiveRoomScreen(
     val keepLiveDanmakuForReturn = liveNavigationScope?.let {
         shouldKeepPlayerDanmakuWorkForReturn(it.gestureActive, it.isRemoving)
     } == true
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1759,6 +1930,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val liveTransitionCapturePaused by remember(liveNavigationScope) {
         derivedStateOf {
             liveNavigationScope?.let {
@@ -1766,6 +1939,7 @@ private fun LiveRoomScreen(
             } == true
         }
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1802,6 +1976,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val liveFreeDragRegion = com.android.purebilibili.navigation3.LocalVideoFreeDragRegionState.current
     val liveFreeDragNestedScrollObserver = remember(liveFreeDragRegion) {
         liveFreeDragRegion?.let {
@@ -1828,12 +2004,16 @@ private fun LiveRoomScreen(
         hdr = liveHdrSurfaceRequired,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         glassSupported = livePageGlassSupported,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
         glassSupported = livePageGlassSupported,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        glassSupported = livePageGlassSupported,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         existingTextureRequest = sessionTextureRequest && !liveHdrSurfaceRequired,
     )
     val effectiveSharedSurfaceVisible =
@@ -1875,6 +2055,7 @@ private fun LiveRoomScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1884,6 +2065,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         drawVideoDirectly = true,
     )
 
@@ -1913,6 +2096,7 @@ private fun LiveRoomScreen(
         uname = uname,
         siteId = siteId,
         successState = successState,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2115,6 +2299,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         liveDanmakuEnabledPreference = preferences.enabled,
         currentQualityDesc = currentQualityDesc,
     )
@@ -2128,6 +2314,7 @@ private fun LiveRoomScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2137,6 +2324,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     LivePlaybackWindowLifecycleEffect(
         lifecycleOwner = lifecycleOwner,
@@ -2152,6 +2341,7 @@ private fun LiveRoomScreen(
         playerViewRefState = playerViewRefState,
     )
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2216,6 +2406,9 @@ private fun LiveRoomScreen(
 =======
     LiveRoomSystemBars(activity, isLandscape, liveLayoutMode, isFullscreen)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    LiveRoomSystemBars(activity, isLandscape, liveLayoutMode, isFullscreen)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     LiveRoomOrientationEffects(
         activity = activity,
         displayContext = displayContext,
@@ -2223,6 +2416,7 @@ private fun LiveRoomScreen(
         liveRequestedOrientationMode = liveRequestedOrientationMode,
         pipPresentation = pipPresentation,
         isPortraitLive = isPortraitLive,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2246,11 +2440,15 @@ private fun LiveRoomScreen(
 =======
         isScreenLocked = controls.locked,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        isScreenLocked = controls.locked,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         isLiveOrientationDriven = isLiveOrientationDriven,
         isFullscreen = isFullscreen,
         manualFullscreenRequested = manualFullscreenRequested,
         manualPortraitHoldActive = manualPortraitHoldActive,
         isLiveActivityInMultiWindowMode = isLiveActivityInMultiWindowMode,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2271,10 +2469,13 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         onReleaseManualPortraitHold = { manualPortraitHoldActive = false },
         onSensorEnterLandscape = { fullscreenRequested = true },
         onSensorExitToPortrait = {
             controls.interactionRequested = false
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2288,12 +2489,15 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             retainLandscapeFullscreen = false
             fullscreenRequested = false
         },
     )
 
     // 布局结构
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2315,6 +2519,9 @@ private fun LiveRoomScreen(
 =======
     val superChatOverlayEnabled = preferences.superChatEnabled && preferences.flashEnabled
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val superChatOverlayEnabled = preferences.superChatEnabled && preferences.flashEnabled
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val showFullscreenSuperChat = shouldShowLiveSuperChatFlash(
         showMediaOverlays = isFullscreen && !pipPresentation && successState != null,
         isLandscape = isLandscape,
@@ -2322,6 +2529,7 @@ private fun LiveRoomScreen(
         flashEnabled = superChatOverlayEnabled,
     )
     val onSuperChatCountdownPauseChange: (LiveDanmakuItem, Boolean) -> Unit = { item, paused ->
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2363,12 +2571,15 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         viewModel.setSuperChatMenuOpen(successState?.roomInfo?.roomId?.takeIf { it > 0L } ?: bilibiliRoomId, item.superChatId, paused)
     }
     val onSuperChatReport: (LiveDanmakuItem) -> Unit = { item ->
         if (canInteractWithRoom) panels.reportTarget = item
         else showLiveFeedback(context.getString(R.string.sm_live_not_logged_in))
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
     // 房间内的原生菜单和醒目留言窗口可以接管焦点，画面仍在可见的直播页面内。
     val liveDanmakuVisualWorkActive = {
@@ -2389,6 +2600,8 @@ private fun LiveRoomScreen(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 弹幕是画面内容，打开菜单/弹层或在系统分屏/自由小窗可见时不因失焦暂停，进后台后停止。
     val liveDanmakuVisualWorkActive = {
         com.android.purebilibili.feature.video.ui.overlay.shouldRunLiveDanmakuRenderWork(
@@ -2399,13 +2612,17 @@ private fun LiveRoomScreen(
             keepForReturn = keepLiveDanmakuForReturn,
         )
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     val superChatStrip: @Composable (Modifier) -> Unit = { modifier ->
         key(roomId, siteId) {
             LiveRoomUpdates(viewModel.superChatItems) { items ->
                 LiveSuperChatStrip(
                     items = items,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2430,6 +2647,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     persistent = preferences.persistent,
                     countdownEnabled = !miniPlayerManager.isMiniMode,
                     remainingSeconds = viewModel::superChatRemainingSeconds,
@@ -2444,6 +2663,7 @@ private fun LiveRoomScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2453,12 +2673,15 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     modifier = modifier,
                 )
             }
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2809,6 +3032,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val durationClock = rememberLiveDurationClock(roomInfo.liveStartTime, liveVisualWorkActive)
     val playerContent = @Composable {
         val liveDesktopPointerState = rememberVideoPlayerDesktopPointerState()
@@ -2893,6 +3118,7 @@ private fun LiveRoomScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2902,11 +3128,14 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 BoxWithConstraints(Modifier.matchParentSize().safeDrawingPadding()) {
                     superChatStrip(Modifier.padding(top = maxOf(72.dp, maxHeight * 0.34f)))
                 }
             }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2942,6 +3171,11 @@ private fun LiveRoomScreen(
                 pointerState = liveDesktopPointerState,
                 isPlaying = playback.playWhenReady,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            BasicDesktopPlayerContextMenu(
+                pointerState = liveDesktopPointerState,
+                isPlaying = playback.playWhenReady,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 isFullscreen = isFullscreen,
                 danmakuEnabled = successState?.isDanmakuEnabled ?: true,
                 onTogglePlayPause = {
@@ -2958,6 +3192,7 @@ private fun LiveRoomScreen(
                 onCopyLinkFeedback = showLiveFeedback,
             )
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3057,11 +3292,14 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             LivePlaybackStatus(exoPlayer, uiState, roomColorTokens, viewModel::retry)
         }
     }
 
     val interactionInput: @Composable () -> Unit = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3075,11 +3313,14 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         LiveChatInputBar(
             compact = landscapeInteractionAvailable,
             isOverlay = true,
             isDanmakuEnabled = successState?.isDanmakuEnabled ?: true,
             onToggleDanmaku = { toggleLiveDanmaku() },
+<<<<<<< HEAD
 <<<<<<< HEAD
             onLike = { count -> viewModel.clickLike(count) },
             onOpenEmote = { openDanmakuInput(showEmoticons = true) },
@@ -3107,6 +3348,8 @@ private fun LiveRoomScreen(
             showPageIndicator = preferences.superChatEnabled && preferences.panelEnabled,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             onLike = { count ->
                 viewModel.clickLike(count) {
                     // 点赞是点亮灰勋章的直接途径；提交成功后立刻回读房间勋章状态。
@@ -3117,22 +3360,32 @@ private fun LiveRoomScreen(
             onOpenSend = { openDanmakuInput() },
             selectedPage = chatState.selectedTab,
             showPageIndicator = preferences.superChatEnabled && preferences.panelEnabled,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             canLike = canInteractWithRoom,
             onLikeUnavailable = {
                 likeBulletinController.showOrToast(context, context.getString(R.string.sm_live_not_logged_in))
             },
             medalContent = medalContent,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             onLikeCountChange = { count ->
                 if (liveLikeBurstCount != count) liveLikeBurstCount = count
             },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            onLikeCountChange = { count ->
+                if (liveLikeBurstCount != count) liveLikeBurstCount = count
+            },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 
     val interactionContent: @Composable (Boolean, Boolean) -> Unit = { isOverlay, includeFooter ->
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3175,6 +3428,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         LivePrimaryInteractionPanel(
             compact = landscapeInteractionAvailable,
             isOverlay = isOverlay,
@@ -3222,9 +3477,12 @@ private fun LiveRoomScreen(
 
     val keyboardModifier = liveRoomKeyboardModifier(
 <<<<<<< HEAD
+<<<<<<< HEAD
         preferences, panels, liveLayoutMode, pipPresentation, exoPlayer,
         ::toggleFullscreen, ::toggleLiveDanmaku, ::captureLiveScreenshot, viewModel::clickLike,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         preferences = preferences,
         panels = panels,
         liveLayoutMode = liveLayoutMode,
@@ -3241,7 +3499,10 @@ private fun LiveRoomScreen(
         toggleLiveDanmaku = ::toggleLiveDanmaku,
         captureLiveScreenshot = ::captureLiveScreenshot,
         onLike = viewModel::clickLike,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 
     val roomAppBar: @Composable () -> Unit = {
@@ -3285,6 +3546,7 @@ private fun LiveRoomScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -3294,10 +3556,13 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3426,10 +3691,13 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     LiveFreeDragCoordinator(
         liveFreeDragRegion, !isFullscreen && !pipPresentation && !isLandscape && !controls.locked,
         liveLayoutMode, panels,
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3443,6 +3711,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     // 统一容器承载直播布局和页面级浮层。
     Box(
@@ -3453,6 +3723,7 @@ private fun LiveRoomScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -3462,11 +3733,14 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .then(
                 if (liveFreeDragNestedScrollObserver != null) {
                     Modifier.nestedScroll(liveFreeDragNestedScrollObserver)
                 } else Modifier
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3480,6 +3754,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .then(keyboardModifier)
 
     ) {
@@ -3495,6 +3771,7 @@ private fun LiveRoomScreen(
         header = roomAppBar,
         player = playerContent,
         interaction = interactionContent,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3516,6 +3793,9 @@ private fun LiveRoomScreen(
 =======
         inputFooter = interactionInput,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        inputFooter = interactionInput,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         superChat = if (!isLandscape && !isFullscreen && !pipPresentation &&
             successState != null && superChatOverlayEnabled
         ) {
@@ -3527,6 +3807,7 @@ private fun LiveRoomScreen(
         } else null,
     )
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     if (landscapeInteractionVisible) {
         com.android.purebilibili.feature.live.components.LiveLandscapeInteractionWindow(
@@ -3557,6 +3838,8 @@ private fun LiveRoomScreen(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (!pipPresentation && liveLikeBurstCount > 0) {
         val burstScale = remember { Animatable(0.84f) }
         val burstAlpha = remember { Animatable(0f) }
@@ -3599,7 +3882,10 @@ private fun LiveRoomScreen(
     if (landscapeInteractionVisible) {
         com.android.purebilibili.feature.live.components.LiveLandscapeInteractionWindow(
             roomKey = "$siteId:$roomId",
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             glass = com.android.purebilibili.core.ui.LocalAppThemeConfig.current.popupGlassEnabled,
             source = liveInteractionWindowSource,
             backdrop = livePlayerBackdrop.readyBackdrop,
@@ -3618,6 +3904,7 @@ private fun LiveRoomScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -3627,6 +3914,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 maxLines = 1,
                             )
                         }
@@ -3637,6 +3926,7 @@ private fun LiveRoomScreen(
     }
 
     if (showFullscreenSuperChat && !isLandscape) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3721,6 +4011,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         LiveFlashStyleContent(preferences.flashStyle) { style ->
             LiveSuperChatFlashOverlay(
                 flashFlow = viewModel.superChatFlashFlow,
@@ -3740,9 +4032,13 @@ private fun LiveRoomScreen(
         viewModel = viewModel,
         exoPlayer = exoPlayer,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         isLandscape = isLandscape,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        isLandscape = isLandscape,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         showVolumeDialogState = panels.showVolumeDialogState,
         showPlaybackPreferencesState = panels.showPlaybackPreferencesState,
     )
@@ -3772,9 +4068,13 @@ private fun LiveRoomScreen(
     LiveRoomSheetDialogs(
         panels = panels,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         isLandscape = isLandscape,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        isLandscape = isLandscape,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         successState = successState,
         playback = playback,
         showLiveFeedback = showLiveFeedback,
@@ -3782,6 +4082,7 @@ private fun LiveRoomScreen(
         liveRoomTitle = liveRoomTitle,
         currentQualityDesc = currentQualityDesc,
         controls = controls,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3795,6 +4096,8 @@ private fun LiveRoomScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         shutdownAtMillis = shutdownAtMillis,
         shutdownMinutes = shutdownMinutes,
         shutdownExitsApp = shutdownExitsApp,
@@ -3802,6 +4105,7 @@ private fun LiveRoomScreen(
         onApplyShutdownMinutes = { minutes ->
             shutdownMinutes = minutes.takeIf { it > 0 }
             shutdownAtMillis = shutdownMinutes?.let { SystemClock.elapsedRealtime() + it * 60_000L }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3823,6 +4127,9 @@ private fun LiveRoomScreen(
 =======
             panels.showShutdownTimerDialog = false
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            panels.showShutdownTimerDialog = false
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val message = if (minutes == 0) {
                 context.getString(R.string.sm_live_timer_cancelled)
             } else if (shutdownExitsApp) {
@@ -3832,6 +4139,7 @@ private fun LiveRoomScreen(
             }
             showLiveFeedback(message)
         },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3871,6 +4179,11 @@ private fun LiveRoomScreen(
         roomInfo = roomInfo,
         onUserClick = onUserClick,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        anchorInfo = anchorInfo,
+        roomInfo = roomInfo,
+        onUserClick = onUserClick,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         liveCoverForUi = liveCoverForUi,
     )
 
@@ -3879,6 +4192,7 @@ private fun LiveRoomScreen(
         danmakuPermission = successState?.danmakuPermission,
         medalContent = medalContent,
         showLiveFeedback = showLiveFeedback,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3912,11 +4226,17 @@ private fun LiveRoomScreen(
         showEmoticonSheetState = panels.showEmoticonSheetState,
         danmakuDraftState = panels.danmakuDraftState,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        showSendDanmakuSheetState = panels.showSendDanmakuSheetState,
+        showEmoticonSheetState = panels.showEmoticonSheetState,
+        danmakuDraftState = panels.danmakuDraftState,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 
     LiveStreamSourceSheetHost(
         viewModel = viewModel,
         showLiveFeedback = showLiveFeedback,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3938,6 +4258,9 @@ private fun LiveRoomScreen(
 =======
         showStreamSourceSheetState = panels.showStreamSourceSheetState,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        showStreamSourceSheetState = panels.showStreamSourceSheetState,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 
     if (!pipPresentation) {
@@ -4066,6 +4389,7 @@ private fun LiveRoomAudioTimerAndNearbyEffects(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private fun LiveRoomSettingsAndSheetDialogsHost(
     context: Context,
     coroutineScope: kotlinx.coroutines.CoroutineScope,
@@ -4149,6 +4473,8 @@ private fun LiveRoomSettingsAndSheetDialogsHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun LiveDanmakuPreferencesDialog(
     context: Context,
     coroutineScope: kotlinx.coroutines.CoroutineScope,
@@ -4182,6 +4508,7 @@ private fun LiveDanmakuPreferencesDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -4191,6 +4518,8 @@ private fun LiveDanmakuPreferencesDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             advancedSettings = liveDanmakuSettings,
             opacity = liveDanmakuSettings.opacity,
             speed = liveDanmakuSettings.speed,
@@ -4198,6 +4527,7 @@ private fun LiveDanmakuPreferencesDialog(
             allowTop = liveDanmakuSettings.allowTop,
             allowBottom = liveDanmakuSettings.allowBottom,
             allowColorful = liveDanmakuSettings.allowColorful,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4282,6 +4612,8 @@ private fun LiveDanmakuPreferencesDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             superChatEnabled = preferences.superChatEnabled,
             onSuperChatEnabledChange = { enabled ->
                 coroutineScope.launch { SettingsManager.setLiveSuperChatEnabled(context, enabled) }
@@ -4320,6 +4652,7 @@ private fun LiveDanmakuPreferencesDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -4329,10 +4662,13 @@ private fun LiveDanmakuPreferencesDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
             },
             onToggleAllowTop = {
                 coroutineScope.launch {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4354,10 +4690,14 @@ private fun LiveDanmakuPreferencesDialog(
 =======
                     SettingsManager.setDanmakuAllowTop(context, !liveDanmakuSettings.allowTop, preferences.scope)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    SettingsManager.setDanmakuAllowTop(context, !liveDanmakuSettings.allowTop, preferences.scope)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
             },
             onToggleAllowBottom = {
                 coroutineScope.launch {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4379,10 +4719,14 @@ private fun LiveDanmakuPreferencesDialog(
 =======
                     SettingsManager.setDanmakuAllowBottom(context, !liveDanmakuSettings.allowBottom, preferences.scope)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    SettingsManager.setDanmakuAllowBottom(context, !liveDanmakuSettings.allowBottom, preferences.scope)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
             },
             onToggleAllowColorful = {
                 coroutineScope.launch {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4404,10 +4748,14 @@ private fun LiveDanmakuPreferencesDialog(
 =======
                     SettingsManager.setDanmakuAllowColorful(context, !liveDanmakuSettings.allowColorful, preferences.scope)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    SettingsManager.setDanmakuAllowColorful(context, !liveDanmakuSettings.allowColorful, preferences.scope)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
             },
             onToggleSuperChatFlash = {
                 coroutineScope.launch {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4429,6 +4777,8 @@ private fun LiveDanmakuPreferencesDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     SettingsManager.setLiveSuperChatFlashEnabled(context, !preferences.flashEnabled)
                 }
             },
@@ -4436,6 +4786,7 @@ private fun LiveDanmakuPreferencesDialog(
                 viewModel.setSuperChatPersistence(!preferences.persistent)
                 coroutineScope.launch {
                     SettingsManager.setLiveSuperChatPersistent(context, !preferences.persistent)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4449,10 +4800,13 @@ private fun LiveDanmakuPreferencesDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
             },
             onToggleKeyboardControls = {
                 coroutineScope.launch {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4474,6 +4828,9 @@ private fun LiveDanmakuPreferencesDialog(
 =======
                     SettingsManager.setLiveKeyboardControlsEnabled(context, !preferences.keyboardEnabled)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    SettingsManager.setLiveKeyboardControlsEnabled(context, !preferences.keyboardEnabled)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
             },
             onOpenBlock = {
@@ -4483,6 +4840,7 @@ private fun LiveDanmakuPreferencesDialog(
             onDismiss = onDismissDanmakuSettingsDialog,
         )
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4505,15 +4863,21 @@ private fun LiveDanmakuPreferencesDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 @Composable
 private fun LiveRoomSheetDialogs(
     panels: LiveRoomPanels,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isLandscape: Boolean,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    isLandscape: Boolean,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     successState: LivePlayerState.Success?,
     playback: LivePlaybackSignals,
     showLiveFeedback: (String) -> Unit,
@@ -4536,6 +4900,7 @@ private fun LiveRoomSheetDialogs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -4545,10 +4910,13 @@ private fun LiveRoomSheetDialogs(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         LivePlayerInfoDialog(
             roomId = bilibiliRoomId,
             roomTitle = liveRoomTitle,
             currentQuality = currentQualityDesc,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4572,19 +4940,26 @@ private fun LiveRoomSheetDialogs(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             videoFit = localizedVideoAspectRatioLabel(controls.aspectRatio),
             isAudioOnly = successState?.isAudioOnly ?: false,
             isPlaying = playback.playing,
             playUrl = successState?.playUrl.orEmpty(),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             isLandscape = isLandscape,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            isLandscape = isLandscape,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             onDismiss = { panels.showPlayerInfoDialog = false },
         )
     }
 
     if (panels.showShutdownTimerDialog) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4598,10 +4973,13 @@ private fun LiveRoomSheetDialogs(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         LiveShutdownTimerDialog(
             activeTargetMillis = shutdownAtMillis,
             selectedMinutes = shutdownMinutes,
             exitApp = shutdownExitsApp,
+<<<<<<< HEAD
 <<<<<<< HEAD
             onExitAppChange = onShutdownExitsAppChange,
             onSetMinutes = onApplyShutdownMinutes,
@@ -4626,11 +5004,17 @@ private fun LiveRoomSheetDialogs(
             onExitAppChange = onShutdownExitsAppChange,
             onSetMinutes = onApplyShutdownMinutes,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            isLandscape = isLandscape,
+            onExitAppChange = onShutdownExitsAppChange,
+            onSetMinutes = onApplyShutdownMinutes,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             onDismiss = { panels.showShutdownTimerDialog = false },
         )
     }
 
     if (panels.showContributionRankSheet) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4644,11 +5028,14 @@ private fun LiveRoomSheetDialogs(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         LiveContributionRankSheet(
             roomTitle = liveRoomTitle,
             anchorInfo = anchorInfo,
             roomInfo = roomInfo,
             onUserClick = onUserClick,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4672,6 +5059,8 @@ private fun LiveRoomSheetDialogs(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             onDismiss = { panels.showContributionRankSheet = false },
         )
     }
@@ -4685,6 +5074,7 @@ private fun LiveRoomSheetDialogs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -4694,11 +5084,14 @@ private fun LiveRoomSheetDialogs(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             mobileUserAgent = true,
             sheetHeightFraction = 0.8f,
         )
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4720,12 +5113,16 @@ private fun LiveRoomSheetDialogs(
 =======
     if (panels.showShareMessageSheet) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    if (panels.showShareMessageSheet) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         LiveShareToMessageSheet(
             roomId = bilibiliRoomId,
             roomTitle = liveRoomTitle,
             cover = liveCoverForUi,
             author = anchorInfo.uname,
             authorId = anchorInfo.uid,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4747,6 +5144,9 @@ private fun LiveRoomSheetDialogs(
 =======
             onDismiss = { panels.showShareMessageSheet = false },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            onDismiss = { panels.showShareMessageSheet = false },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             onResult = { _, message -> showLiveFeedback(message) },
         )
     }
@@ -4756,6 +5156,7 @@ private fun LiveRoomSheetDialogs(
 private fun LivePortraitOverlayAppBar(
     roomTitle: String,
     anchorInfo: AnchorInfo,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4782,6 +5183,10 @@ private fun LivePortraitOverlayAppBar(
     watchedText: String,
     durationText: String,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    watchedText: String,
+    durationText: String,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onBack: () -> Unit,
     onUserClick: (Long) -> Unit,
     onOpenFansPanel: (() -> Unit)?,
@@ -4812,6 +5217,7 @@ private fun LivePortraitOverlayAppBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 modifier = Modifier.size(if (glass) 34.dp else 40.dp)
 =======
                 modifier = Modifier.size(if (glass) 34.dp else 48.dp)
@@ -4828,6 +5234,9 @@ private fun LivePortraitOverlayAppBar(
 =======
                 modifier = Modifier.size(if (glass) 34.dp else 48.dp)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                modifier = Modifier.size(if (glass) 34.dp else 48.dp)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ) {
                 AppIcon(
                     backIcon,
@@ -4839,6 +5248,7 @@ private fun LivePortraitOverlayAppBar(
 
         Row(
             modifier = Modifier.weight(1f).padding(horizontal = 10.dp)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4860,6 +5270,9 @@ private fun LivePortraitOverlayAppBar(
 =======
                 .clickable(enabled = anchorInfo.uid > 0L) { onUserClick(anchorInfo.uid) }.heightIn(min = 48.dp),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                .clickable(enabled = anchorInfo.uid > 0L) { onUserClick(anchorInfo.uid) }.heightIn(min = 48.dp),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -4875,6 +5288,7 @@ private fun LivePortraitOverlayAppBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 Row(verticalAlignment = Alignment.CenterVertically) {
 =======
 =======
@@ -4885,11 +5299,14 @@ private fun LivePortraitOverlayAppBar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4903,6 +5320,8 @@ private fun LivePortraitOverlayAppBar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppText(
                         anchorInfo.uname.ifBlank { roomTitle },
                         modifier = Modifier.weight(1f, fill = false),
@@ -4910,6 +5329,7 @@ private fun LivePortraitOverlayAppBar(
                         style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     )
                     if (onlineRankText.isNotBlank()) {
+<<<<<<< HEAD
 <<<<<<< HEAD
                         AppText(
                             onlineRankText,
@@ -4941,6 +5361,8 @@ private fun LivePortraitOverlayAppBar(
                             softWrap = false,
                             overflow = TextOverflow.Ellipsis,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         com.android.purebilibili.core.ui.components.AppAnimatedCounterText(
                             text = onlineRankText,
                             modifier = Modifier.clickable(onClick = onOpenRank),
@@ -4948,7 +5370,10 @@ private fun LivePortraitOverlayAppBar(
                             style = MaterialTheme.typography.bodySmall,
                             identity = anchorInfo.uid,
                             tabularFigures = true,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         )
                     }
                 }
@@ -4960,6 +5385,7 @@ private fun LivePortraitOverlayAppBar(
                 ) {
                     if (watchedText.isNotBlank()) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                         AppText(
                             watchedText,
                             color = subtitleColor,
@@ -4968,13 +5394,18 @@ private fun LivePortraitOverlayAppBar(
                             softWrap = false,
                             overflow = TextOverflow.Ellipsis,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         com.android.purebilibili.core.ui.components.AppAnimatedCounterText(
                             text = watchedText,
                             color = subtitleColor,
                             style = MaterialTheme.typography.bodySmall,
                             identity = anchorInfo.uid,
                             tabularFigures = true,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         )
                     }
                     if (durationText.isNotBlank()) {
@@ -4993,6 +5424,7 @@ private fun LivePortraitOverlayAppBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -5002,6 +5434,8 @@ private fun LivePortraitOverlayAppBar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
         LiveRoomHeaderGlassButton(
@@ -5013,6 +5447,7 @@ private fun LivePortraitOverlayAppBar(
                 compact = glass,
                 source = moreSource.takeIf { glass },
                 sourceCapturedByParent = glass,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5040,6 +5475,10 @@ private fun LivePortraitOverlayAppBar(
                 anchorModifier = Modifier.size(if (glass) 34.dp else 48.dp),
                 modifier = Modifier.size(if (glass) 34.dp else 48.dp),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                anchorModifier = Modifier.size(if (glass) 34.dp else 48.dp),
+                modifier = Modifier.size(if (glass) 34.dp else 48.dp),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 groups = listOf(
                     buildList {
                         if (nearbyHandoff != null && com.android.purebilibili.feature.nearby.NEARBY_HANDOFF_ENABLED) {
@@ -5121,6 +5560,7 @@ private fun LiveRoomHeaderGlassButton(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private fun LivePrimaryInteractionPanel(
     compact: Boolean = false,
     isOverlay: Boolean = false,
@@ -5187,6 +5627,8 @@ private fun LivePrimaryInteractionPanel(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @kotlin.OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 private fun LiveDanmakuSettingsDialog(
     uiStyle: AppUiStyle,
@@ -5221,6 +5663,7 @@ private fun LiveDanmakuSettingsDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onDisplayAreaSelected: (Float) -> Unit,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -5232,6 +5675,8 @@ private fun LiveDanmakuSettingsDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onStylePreview: (LiveDanmakuStyleOption, Float) -> Unit,
     onStyleChanged: (LiveDanmakuStyleOption, Float) -> Unit,
     onTextColorChanged: (Int) -> Unit = {},
@@ -5304,6 +5749,7 @@ private fun LiveDanmakuSettingsDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             onAreaSelected = onDisplayAreaSelected
 =======
                             onPreview = { onStylePreview(LiveDanmakuStyleOption.DisplayArea, it) },
@@ -5325,6 +5771,10 @@ private fun LiveDanmakuSettingsDialog(
                             onPreview = { onStylePreview(LiveDanmakuStyleOption.DisplayArea, it) },
                             onAreaSelected = { onStyleChanged(LiveDanmakuStyleOption.DisplayArea, it) }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                            onPreview = { onStylePreview(LiveDanmakuStyleOption.DisplayArea, it) },
+                            onAreaSelected = { onStyleChanged(LiveDanmakuStyleOption.DisplayArea, it) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         )
                         LiveDanmakuStyleSliderRow(
                             label = stringResource(R.string.sm_live_dm_normal_size),
@@ -5509,6 +5959,7 @@ private fun LiveDanmakuAreaSelector(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onPreview: (Float) -> Unit,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -5524,6 +5975,9 @@ private fun LiveDanmakuAreaSelector(
 =======
     onPreview: (Float) -> Unit,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    onPreview: (Float) -> Unit,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onAreaSelected: (Float) -> Unit
 ) {
     com.android.purebilibili.feature.video.ui.components.DanmakuSettingsSlider(
@@ -5533,6 +5987,7 @@ private fun LiveDanmakuAreaSelector(
         steps = 2,
         defaultValue = 0.5f,
         valueText = { "${(it * 100).roundToInt()}%" },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5554,6 +6009,9 @@ private fun LiveDanmakuAreaSelector(
 =======
         onValuePreview = onPreview,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        onValuePreview = onPreview,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         onValueChangeFinished = onAreaSelected,
     )
 }
@@ -5584,6 +6042,7 @@ private fun LivePlayerInfoDialog(
     isAudioOnly: Boolean,
     isPlaying: Boolean,
     playUrl: String,
+<<<<<<< HEAD
 <<<<<<< HEAD
     onDismiss: () -> Unit
 ) {
@@ -5622,6 +6081,8 @@ private fun LivePlayerInfoDialog(
         }
     )
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     isLandscape: Boolean,
     onDismiss: () -> Unit,
 ) {
@@ -5675,7 +6136,10 @@ private fun LivePlayerInfoDialog(
             }
         }
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 @Composable
@@ -5688,9 +6152,13 @@ private fun LiveInfoLine(
             text = label,
             color = AppContentColors.secondaryText(),
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             style = MaterialTheme.typography.bodyMedium,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            style = MaterialTheme.typography.bodyMedium,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             modifier = Modifier.width(
                 AppSpacingTokens.TripleExtraLarge + AppSpacingTokens.ExtraLarge
             )
@@ -5698,14 +6166,20 @@ private fun LiveInfoLine(
         AppText(
             text = value,
 <<<<<<< HEAD
+<<<<<<< HEAD
             modifier = Modifier.weight(1f),
             maxLines = 3,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             color = AppContentColors.primaryText(),
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.weight(1f),
             maxLines = 4,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             overflow = TextOverflow.Ellipsis
         )
     }
@@ -5718,17 +6192,25 @@ private fun LiveShutdownTimerDialog(
     selectedMinutes: Int?,
     exitApp: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isLandscape: Boolean,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    isLandscape: Boolean,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onExitAppChange: (Boolean) -> Unit,
     onSetMinutes: (Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val configuration = LocalConfiguration.current
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val configuration = LocalConfiguration.current
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var customMinutes by rememberSaveable(selectedMinutes) { mutableIntStateOf(selectedMinutes ?: 30) }
     var editingCustomTime by rememberSaveable { mutableStateOf(false) }
     val remainingSeconds by produceState<Long?>(null, activeTargetMillis) {
@@ -5745,6 +6227,7 @@ private fun LiveShutdownTimerDialog(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     AppAlertDialog(
         onDismissRequest = onDismiss,
         title = { AppText(stringResource(R.string.sm_live_timer_title)) },
@@ -5752,6 +6235,8 @@ private fun LiveShutdownTimerDialog(
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     com.android.purebilibili.feature.live.components.LiveRoomSharpSheet(
         isLandscape = isLandscape,
         onDismissRequest = onDismiss,
@@ -5773,12 +6258,16 @@ private fun LiveShutdownTimerDialog(
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp)
                     .padding(bottom = AppSpacingTokens.Large),
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 verticalArrangement = Arrangement.spacedBy(AppSpacingTokens.Small),
             ) {
                 remainingSeconds?.let { seconds ->
                     val minutes = seconds / 60
                     val secondsWithinMinute = (seconds % 60).toString().padStart(2, '0')
+<<<<<<< HEAD
 <<<<<<< HEAD
                     AppText(stringResource(R.string.sm_live_timer_remaining, minutes, secondsWithinMinute), color = AppContentColors.accent())
                 }
@@ -5802,6 +6291,8 @@ private fun LiveShutdownTimerDialog(
                 }
                 AppTextButton(onClick = { editingCustomTime = !editingCustomTime }) { AppText(stringResource(R.string.common_custom)) }
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppText(
                         stringResource(R.string.sm_live_timer_remaining, minutes, secondsWithinMinute),
                         color = AppContentColors.accent(),
@@ -5830,13 +6321,17 @@ private fun LiveShutdownTimerDialog(
                 AppTextButton(onClick = { editingCustomTime = !editingCustomTime }) {
                     AppText(stringResource(R.string.common_custom))
                 }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 if (editingCustomTime) {
                     AppDurationPicker(
                         minutes = customMinutes,
                         onMinutesChange = { customMinutes = it },
                         modifier = Modifier.fillMaxWidth(),
                     )
+<<<<<<< HEAD
 <<<<<<< HEAD
                 }
                 AppText(stringResource(R.string.sm_live_timer_end_action))
@@ -5888,6 +6383,8 @@ private fun LiveShutdownTimerDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
     )
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                         com.android.purebilibili.core.ui.components.AppButton(
                             enabled = customMinutes > 0,
@@ -5919,11 +6416,15 @@ private fun LiveShutdownTimerDialog(
             }
         }
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 
 @Composable
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5945,6 +6446,9 @@ internal fun localizedVideoAspectRatioLabel(
 =======
 internal fun localizedVideoAspectRatioLabel(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+internal fun localizedVideoAspectRatioLabel(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ratio: com.android.purebilibili.feature.video.ui.components.VideoAspectRatio,
 ): String = when (ratio) {
     com.android.purebilibili.feature.video.ui.components.VideoAspectRatio.FIT -> stringResource(R.string.sm_live_ratio_fit)
@@ -5982,6 +6486,7 @@ private fun LivePlaybackWindowLifecycleEffect(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -5991,12 +6496,15 @@ private fun LivePlaybackWindowLifecycleEffect(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     DisposableEffect(exoPlayer, miniPlayerManager) {
         miniPlayerManager.retainPlayerForPage(exoPlayer)
         onDispose {
             miniPlayerManager.releasePlayerFromPage(exoPlayer)
         }
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -6011,6 +6519,9 @@ private fun LivePlaybackWindowLifecycleEffect(
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
     DisposableEffect(lifecycleOwner, activity) {
+=======
+    DisposableEffect(lifecycleOwner, activity, exoPlayer) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val playbackLifecycle = PlaybackWindowLifecycle()
         val observer = LifecycleEventObserver { _, event ->
             val keepVisiblePlayback = activity.isInMultiWindowPlaybackMode() ||
@@ -6047,11 +6558,17 @@ private fun LivePlaybackWindowLifecycleEffect(
                         CrashReporter.markLivePlaybackStage("lifecycle_pause")
                     } else {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         if (isBackgroundAudioEnabled && wasPlaybackActive) {
                             miniPlayerManager.refreshMediaSessionBinding()
                         }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        if (isBackgroundAudioEnabled && wasPlaybackActive) {
+                            miniPlayerManager.refreshMediaSessionBinding()
+                        }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         CrashReporter.markLivePlaybackStage("lifecycle_pause_keep_playing")
                     }
                 }
@@ -6089,6 +6606,7 @@ private fun LivePlaybackWindowLifecycleEffect(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                             suppressionReason = exoPlayer.playbackSuppressionReason,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -6107,6 +6625,9 @@ private fun LivePlaybackWindowLifecycleEffect(
 =======
                             suppressionReason = exoPlayer.playbackSuppressionReason,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                            suppressionReason = exoPlayer.playbackSuppressionReason,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             playWhenReady = exoPlayer.playWhenReady,
                             isPlaying = exoPlayer.isPlaying,
                             playbackState = exoPlayer.playbackState
@@ -6137,10 +6658,14 @@ private fun LivePlaybackWindowLifecycleEffect(
                 Logger.d(TAG, "📺 播放器被小窗持有，保留")
             }
 <<<<<<< HEAD
+<<<<<<< HEAD
             activity?.window?.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 =======
             activity?.window?.let(com.android.purebilibili.feature.video.screen.AppWindowKeepScreenOnCoordinator::clearIfIdle)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            activity?.window?.let(com.android.purebilibili.feature.video.screen.AppWindowKeepScreenOnCoordinator::clearIfIdle)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             viewModel.pauseLiveHeartbeat()
         }
     }
@@ -6148,6 +6673,7 @@ private fun LivePlaybackWindowLifecycleEffect(
 
 @Composable
 private fun LivePlaybackDialogs(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -6179,12 +6705,18 @@ private fun LivePlaybackDialogs(
     exoPlayer: ExoPlayer,
     isLandscape: Boolean,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    viewModel: LivePlayerViewModel,
+    exoPlayer: ExoPlayer,
+    isLandscape: Boolean,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     showVolumeDialogState: MutableState<Boolean>,
     showPlaybackPreferencesState: MutableState<Boolean>,
 ) {
     var showVolumeDialog by showVolumeDialogState
     var showPlaybackPreferences by showPlaybackPreferencesState
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -6217,12 +6749,18 @@ private fun LivePlaybackDialogs(
         com.android.purebilibili.feature.live.components.LivePlaybackPreferencesDialog(
             isLandscape = isLandscape,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    if (showPlaybackPreferences) {
+        com.android.purebilibili.feature.live.components.LivePlaybackPreferencesDialog(
+            isLandscape = isLandscape,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             onDismiss = { showPlaybackPreferences = false },
             onQualityChanged = viewModel::reloadPlaybackPreferences,
         )
     }
 
     if (showVolumeDialog) {
+<<<<<<< HEAD
 <<<<<<< HEAD
         var volume by remember(exoPlayer) { mutableFloatStateOf(exoPlayer.volume) }
         AppAlertDialog(
@@ -6252,18 +6790,26 @@ private fun LivePlaybackDialogs(
             confirmButton = { AppDialogAction(onClick = { showVolumeDialog = false }) { AppText(stringResource(R.string.common_done)) } },
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         LiveVolumeSheet(
             exoPlayer = exoPlayer,
             isLandscape = isLandscape,
             onDismiss = { showVolumeDialog = false },
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 }
 
 @Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun LiveVolumeSheet(
     exoPlayer: ExoPlayer,
     isLandscape: Boolean,
@@ -6311,11 +6857,15 @@ private fun LiveVolumeSheet(
 }
 
 @Composable
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun LiveModerationDialogs(
     viewModel: LivePlayerViewModel,
     showBlockDialogState: MutableState<Boolean>,
     reportTargetState: MutableState<LiveDanmakuItem?>,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -6341,6 +6891,10 @@ private fun LiveModerationDialogs(
     blockImageOnlyDanmaku: Boolean,
     onBlockImageOnlyDanmakuChange: (Boolean) -> Unit,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    blockImageOnlyDanmaku: Boolean,
+    onBlockImageOnlyDanmakuChange: (Boolean) -> Unit,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     var showBlockDialog by showBlockDialogState
     var reportTarget by reportTargetState
@@ -6363,6 +6917,7 @@ private fun LiveModerationDialogs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             blockImageOnlyDanmaku = blockImageOnlyDanmaku,
             onBlockImageOnlyDanmakuChange = onBlockImageOnlyDanmakuChange,
@@ -6383,6 +6938,10 @@ private fun LiveModerationDialogs(
             blockImageOnlyDanmaku = blockImageOnlyDanmaku,
             onBlockImageOnlyDanmakuChange = onBlockImageOnlyDanmakuChange,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            blockImageOnlyDanmaku = blockImageOnlyDanmaku,
+            onBlockImageOnlyDanmakuChange = onBlockImageOnlyDanmakuChange,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             onDismiss = { showBlockDialog = false }
         )
     }
@@ -6482,6 +7041,7 @@ private fun LiveStreamSourceSheetHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         showLiveFeedback("已切换至实测最快直播线路")
                     } else {
                         showLiveFeedback("当前已是实测最快线路")
@@ -6510,6 +7070,11 @@ private fun LiveStreamSourceSheetHost(
                     } else {
                         showLiveFeedback(context.getString(R.string.live_already_fastest))
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        showLiveFeedback(context.getString(R.string.live_switched_route))
+                    } else {
+                        showLiveFeedback(context.getString(R.string.live_already_fastest))
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
                 },
                 onSelect = { candidateIndex, urlIndex ->
@@ -6542,6 +7107,7 @@ private fun LiveRoomOrientationEffects(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     autoRotateEnabled: Boolean,
     systemAutoRotateEnabled: Boolean,
 =======
@@ -6554,11 +7120,14 @@ private fun LiveRoomOrientationEffects(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     isLiveOrientationDriven: Boolean,
     isFullscreen: Boolean,
     manualFullscreenRequested: Boolean,
     manualPortraitHoldActive: Boolean,
     isLiveActivityInMultiWindowMode: Boolean,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -6576,10 +7145,13 @@ private fun LiveRoomOrientationEffects(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onReleaseManualPortraitHold: () -> Unit,
     onSensorEnterLandscape: () -> Unit,
     onSensorExitToPortrait: () -> Unit,
 ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -6594,6 +7166,8 @@ private fun LiveRoomOrientationEffects(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val context = LocalContext.current
     val autoRotateEnabled by remember(context) {
         SettingsManager.getAutoRotateEnabled(context)
@@ -6611,6 +7185,7 @@ private fun LiveRoomOrientationEffects(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -6620,6 +7195,8 @@ private fun LiveRoomOrientationEffects(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var previousLiveDisplayRole by remember {
         mutableStateOf(displayContext.foldableDisplayRole)
     }
@@ -6690,6 +7267,7 @@ private fun LiveRoomOrientationEffects(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -6699,6 +7277,8 @@ private fun LiveRoomOrientationEffects(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @OptIn(UnstableApi::class)
 @Composable
@@ -6762,9 +7342,13 @@ private fun LiveFreeDragCoordinator(
             region.allowHorizontalSwipe = liveFreeDragInPanelMode
             region.allowPullDown = liveFreeDragInPanelMode
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             region.allowBottomSwipeUp = liveFreeDragPageAllowed
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            region.allowBottomSwipeUp = liveFreeDragPageAllowed
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
     DisposableEffect(liveFreeDragRegion) {
@@ -6923,11 +7507,14 @@ private fun LiveRoomPlaybackEffects(
         glassFrame = livePlayerBackdrop.surfaceFrame,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         glassFeedbackVisible = livePlayerBackdrop.feedbackVisible,
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 
     DisposableEffect(exoPlayer, viewModel, playback) {
@@ -7430,11 +8017,17 @@ private fun liveRoomKeyboardModifier(
     liveLayoutMode: LiveRoomLayoutMode,
     pipPresentation: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     isFullscreen: Boolean,
     isScreenLocked: Boolean,
     onToggleScreenLock: () -> Unit,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    isFullscreen: Boolean,
+    isScreenLocked: Boolean,
+    onToggleScreenLock: () -> Unit,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     exoPlayer: ExoPlayer,
     toggleFullscreen: () -> Unit,
     toggleLiveDanmaku: () -> Unit,
@@ -7444,11 +8037,17 @@ private fun liveRoomKeyboardModifier(
     val context = LocalContext.current
     val liveKeyboardFocusRequester = remember { FocusRequester() }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val latestIsFullscreen by rememberUpdatedState(isFullscreen)
     val latestIsScreenLocked by rememberUpdatedState(isScreenLocked)
     val latestToggleScreenLock by rememberUpdatedState(onToggleScreenLock)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val latestIsFullscreen by rememberUpdatedState(isFullscreen)
+    val latestIsScreenLocked by rememberUpdatedState(isScreenLocked)
+    val latestToggleScreenLock by rememberUpdatedState(onToggleScreenLock)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     LaunchedEffect(preferences.keyboardEnabled, liveLayoutMode) {
         if (preferences.keyboardEnabled) liveKeyboardFocusRequester.requestFocus()
@@ -7464,16 +8063,23 @@ private fun liveRoomKeyboardModifier(
                 val action = resolvePlayerKeyAction(
                     event = event,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     isScreenLocked = latestIsScreenLocked,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    isScreenLocked = latestIsScreenLocked,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     isInPipMode = pipPresentation,
                     isTextInputActive = false,
                     overrides = liveKeyboardShortcutOverrides,
                 ) ?: return@onKeyEvent false
                 when (action) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     PlayerKeyAction.ToggleScreenLock -> {
                         if (latestIsFullscreen || latestIsScreenLocked) {
                             latestToggleScreenLock()
@@ -7482,7 +8088,10 @@ private fun liveRoomKeyboardModifier(
                             false
                         }
                     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     PlayerKeyAction.PlayPause -> {
                         if (exoPlayer.playWhenReady) exoPlayer.pause() else exoPlayer.play()
                         true
@@ -7533,6 +8142,7 @@ private fun liveRoomKeyboardModifier(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -7542,3 +8152,5 @@ private fun liveRoomKeyboardModifier(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

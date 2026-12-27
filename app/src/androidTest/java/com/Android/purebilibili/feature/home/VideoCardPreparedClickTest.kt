@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.geometry.Rect
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -30,6 +31,9 @@ import androidx.compose.ui.geometry.Rect
 =======
 import androidx.compose.ui.geometry.Rect
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.geometry.Rect
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
@@ -39,6 +43,7 @@ import com.android.purebilibili.core.ui.transition.recordNativeVideoCardLayer
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.CardPositionManager
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -54,6 +59,9 @@ import com.android.purebilibili.core.util.CardPositionManager
 =======
 import com.android.purebilibili.core.util.CardPositionManager
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.util.CardPositionManager
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.home.components.cards.VideoCardCaptureState
 import com.android.purebilibili.feature.home.components.cards.VideoCardPreparedClickEffect
 import com.android.purebilibili.feature.home.components.cards.VideoCardSourceInteraction
@@ -108,6 +116,7 @@ class VideoCardPreparedClickTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -117,6 +126,8 @@ class VideoCardPreparedClickTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun laterRecordedSourceSupersedesAnEarlierGridTap() {
         rule.setContent { Source(allowed = true, recordOverlay = true) }
         try {
@@ -142,6 +153,7 @@ class VideoCardPreparedClickTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -151,6 +163,8 @@ class VideoCardPreparedClickTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun replacingContentWhileWaitingDoesNotNavigateToThePreviousVideo() {
         var identity by mutableStateOf("first")
         var overlay by mutableStateOf(false)

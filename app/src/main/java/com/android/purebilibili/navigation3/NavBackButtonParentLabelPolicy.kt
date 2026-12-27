@@ -49,6 +49,7 @@ private fun isSettingsBackCapsuleKey(key: BiliPaiNavKey): Boolean = when (key) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     BiliPaiNavKey.SettingsAssistant,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -59,12 +60,17 @@ private fun isSettingsBackCapsuleKey(key: BiliPaiNavKey): Boolean = when (key) {
     BiliPaiNavKey.HomeSettings,
     BiliPaiNavKey.IconSettings,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     BiliPaiNavKey.SettingsAssistant,
     BiliPaiNavKey.AppearanceSettings,
     BiliPaiNavKey.HomeSettings,
     BiliPaiNavKey.IconSettings,
     BiliPaiNavKey.ThemeSkins,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     BiliPaiNavKey.AnimationSettings,
     BiliPaiNavKey.PlaybackSettings,
     BiliPaiNavKey.PermissionSettings,
@@ -103,6 +109,7 @@ internal fun resolveLocalizedParentBackLabelText(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     BiliPaiNavKey.SettingsAssistant -> context.getString(R.string.settings_ai_assistant_title)
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -115,6 +122,11 @@ internal fun resolveLocalizedParentBackLabelText(
     BiliPaiNavKey.AppearanceSettings -> context.getString(R.string.nav_back_label_appearance)
     BiliPaiNavKey.ThemeSkins -> "主题皮肤"
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    BiliPaiNavKey.SettingsAssistant -> context.getString(R.string.settings_ai_assistant_title)
+    BiliPaiNavKey.AppearanceSettings -> context.getString(R.string.nav_back_label_appearance)
+    BiliPaiNavKey.ThemeSkins -> "主题皮肤"
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     BiliPaiNavKey.PlaybackSettings -> context.getString(R.string.nav_back_label_playback)
     is BiliPaiNavKey.PluginsSettings -> context.getString(R.string.nav_back_label_plugins)
     BiliPaiNavKey.HomeSettings -> context.getString(R.string.nav_back_label_home)

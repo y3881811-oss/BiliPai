@@ -152,6 +152,7 @@ internal fun rememberReplyPreviewState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val rules by ContentFilterRules.current.collectAsStateWithLifecycle()
 =======
         val rules by ContentFilterRules.commentSnapshots.collectAsStateWithLifecycle(initialValue = null)
@@ -168,6 +169,9 @@ internal fun rememberReplyPreviewState(
 =======
         val rules by ContentFilterRules.commentSnapshots.collectAsStateWithLifecycle(initialValue = null)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val rules by ContentFilterRules.commentSnapshots.collectAsStateWithLifecycle(initialValue = null)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // 原有预览已由页面投影，补拉的回复按当前规则处理后才进入展示列表。
         val snapshot = rules
         val root = remember(item, replies) { item.copy(replies = replies) }
@@ -185,6 +189,7 @@ internal fun rememberReplyPreviewState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         foldAiReplies = snapshot.aiReplyDisplayMode == com.android.purebilibili.core.store.AiReplyDisplayMode.FOLD,
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -194,6 +199,9 @@ internal fun rememberReplyPreviewState(
 =======
                         foldAiReplies = snapshot.aiReplyDisplayMode == com.android.purebilibili.core.store.AiReplyDisplayMode.FOLD,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        foldAiReplies = snapshot.aiReplyDisplayMode == com.android.purebilibili.core.store.AiReplyDisplayMode.FOLD,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         recordHits = true,
                     )
                     replies.mapNotNull { reply ->

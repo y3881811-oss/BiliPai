@@ -1,5 +1,9 @@
 package com.android.purebilibili.feature.list
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.home.alignedVideoRows
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.appActionWithFeedback
 
 import com.android.purebilibili.core.ui.AppContentColors
@@ -818,9 +822,12 @@ private fun FavoriteCategoryGrid(
             verticalItemSpacing = AppSpacingTokens.Medium,
         ) {
             val itemKeys = items.map { "${it.section}_${it.id}" }
+<<<<<<< HEAD
             val alignedRows = if (alignRows) {
                 com.android.purebilibili.feature.home.resolveHomeFeedAlignedRows(items.size, columns)
             } else emptyList()
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val renderCard: @Composable (Int, Modifier) -> Unit = { index, cardModifier ->
                 val item = items[index]
                 if (
@@ -889,6 +896,7 @@ private fun FavoriteCategoryGrid(
                     renderCard(index, Modifier)
                 }
             } else {
+<<<<<<< HEAD
                 alignedRows
                     .forEach { row ->
                         item(
@@ -906,6 +914,16 @@ private fun FavoriteCategoryGrid(
                             )
                         }
                     }
+=======
+                alignedVideoRows(
+                    itemKeys = itemKeys,
+                    columns = columns,
+                    keyPrefix = "favorite_category_row_",
+                    contentType = "favorite_category_row",
+                    horizontalArrangement = Arrangement.spacedBy(AppSpacingTokens.Medium),
+                    content = renderCard,
+                )
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
             if (state.isPgc && state.error != null) {
                 item(key = "favorite_category_error", span = androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan.FullLine) {
@@ -1045,10 +1063,14 @@ private fun FavoriteGenericCategoryCard(
     PersonalMediaCardFrame(
         modifier = modifier.then(container?.modifier ?: Modifier),
 <<<<<<< HEAD
+<<<<<<< HEAD
         coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio(),
 =======
         coverAspectRatio = com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        coverAspectRatio = com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         horizontalCoverMaxWidthDp = com.android.purebilibili.feature.home.components.cards.WIDE_LIST_COVER_MAX_WIDTH_DP,
         selected = selected,
         headlineContent = {
@@ -1083,6 +1105,7 @@ private fun FavoriteGenericCategoryCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 contentScale = ContentScale.Crop,
 =======
                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(
@@ -1109,6 +1132,11 @@ private fun FavoriteGenericCategoryCard(
                     com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio()
                 ),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(
+                    com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio()
+                ),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 modifier = Modifier.fillMaxSize(),
             )
         },

@@ -7,6 +7,7 @@ import com.android.purebilibili.core.ui.adaptive.DeviceThermalTier
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.danmaku.engine.DanmakuRefreshPreference
 import com.android.purebilibili.danmaku.engine.DanmakuRenderLoad
@@ -27,6 +28,10 @@ import com.android.purebilibili.danmaku.engine.DanmakuRenderLoad
 import com.android.purebilibili.danmaku.engine.DanmakuRefreshPreference
 import com.android.purebilibili.danmaku.engine.DanmakuRenderLoad
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.danmaku.engine.DanmakuRefreshPreference
+import com.android.purebilibili.danmaku.engine.DanmakuRenderLoad
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -45,6 +50,7 @@ class DanmakuSurfacePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 capturePlayerPage = false,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -56,6 +62,8 @@ class DanmakuSurfacePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.R,
                 preferCompatibleTextureSurface = false,
@@ -64,6 +72,7 @@ class DanmakuSurfacePolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -85,10 +94,14 @@ class DanmakuSurfacePolicyTest {
 =======
     fun `disables independent SurfaceView when incompatible with TextureView, Anime4K, PiP, or older SDK`() {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    fun `disables independent SurfaceView when incompatible with TextureView, Anime4K, PiP, or older SDK`() {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertFalse(
             shouldUseIndependentDanmakuSurface(
                 useTextureVideoSurface = true,
                 anime4kActive = false,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -105,6 +118,8 @@ class DanmakuSurfacePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
                 preferCompatibleTextureSurface = false,
@@ -119,6 +134,7 @@ class DanmakuSurfacePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 capturePlayerPage = false,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -130,6 +146,8 @@ class DanmakuSurfacePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
                 preferCompatibleTextureSurface = false,
@@ -139,6 +157,7 @@ class DanmakuSurfacePolicyTest {
             shouldUseIndependentDanmakuSurface(
                 useTextureVideoSurface = false,
                 anime4kActive = false,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -165,6 +184,8 @@ class DanmakuSurfacePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 isInPipMode = true,
                 sdkInt = Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
                 preferCompatibleTextureSurface = false,
@@ -179,6 +200,7 @@ class DanmakuSurfacePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 capturePlayerPage = false,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -190,6 +212,8 @@ class DanmakuSurfacePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.Q,
                 preferCompatibleTextureSurface = false,
@@ -204,6 +228,7 @@ class DanmakuSurfacePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 capturePlayerPage = false,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -215,6 +240,8 @@ class DanmakuSurfacePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.TIRAMISU,
                 preferCompatibleTextureSurface = true,
@@ -233,6 +260,7 @@ class DanmakuSurfacePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 capturePlayerPage = false,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -244,6 +272,8 @@ class DanmakuSurfacePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 isInPipMode = false,
                 sdkInt = Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
                 preferCompatibleTextureSurface = false,
@@ -291,6 +321,7 @@ class DanmakuSurfacePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 preference = com.android.purebilibili.danmaku.engine.DanmakuRefreshPreference.POWER_SAVING,
 =======
                 preference = DanmakuRefreshPreference.POWER_SAVING,
@@ -307,6 +338,9 @@ class DanmakuSurfacePolicyTest {
 =======
                 preference = DanmakuRefreshPreference.POWER_SAVING,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                preference = DanmakuRefreshPreference.POWER_SAVING,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ),
         )
         assertEquals(
@@ -317,6 +351,7 @@ class DanmakuSurfacePolicyTest {
                 isPlaying = true,
                 thermalTier = DeviceThermalTier.NORMAL,
                 pinnedDisplayRefreshRateHz = 120f,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -338,6 +373,9 @@ class DanmakuSurfacePolicyTest {
 =======
                 preference = DanmakuRefreshPreference.SMOOTH,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                preference = DanmakuRefreshPreference.SMOOTH,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ),
         )
         assertEquals(
@@ -409,6 +447,7 @@ class DanmakuSurfacePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -418,6 +457,8 @@ class DanmakuSurfacePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun `auto preserves even video pacing and smooth ignores jank but respects thermal caps`() {
@@ -475,6 +516,7 @@ class DanmakuSurfacePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 =======
@@ -483,6 +525,8 @@ class DanmakuSurfacePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun `display mode lock holds briefly across pause and releases immediately on hard boundaries`() {
@@ -607,6 +651,7 @@ class DanmakuSurfacePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -614,4 +659,6 @@ class DanmakuSurfacePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
